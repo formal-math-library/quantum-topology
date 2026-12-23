@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DefectTQFT.Orbifold.SpecialDatum</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DefectTQFT.Orbifold.SpecialDatum</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DefectTQFT/Orbifold/SpecialDatum.lean">Lean file</a></p><section id="DefectTQFT.SpecialOrbifoldDatum"><h2>Special orbifold datum in a ribbon category</h2><p class="lean">definition <code>DefectTQFT.SpecialOrbifoldDatum</code></p><p>A special orbifold datum <code>(A, T, α, ᾱ, ψ, φ)</code> in a ribbon category whose scalars <code>k</code> are the endomorphisms of the unit object: a Δ-separable symmetric Frobenius algebra <code>A</code>, an <code>A</code>–<code>A ⊗ A</code>-bimodule <code>T</code> with its two right actions, maps of multimodules <code>α : T ⊗₂ T ⟶ T ⊗₁ T</code> and <code>ᾱ</code> in the other direction, an invertible bimodule endomorphism <code>ψ</code> of <code>A</code> and an invertible scalar <code>φ</code>, subject to the eight identities of the oriented 2-3 and 1-4 Pachner moves, the first seven for the former and the last for the bubble.  Maps out of or into <code>M ⊗<sub>i</sub> N</code> are maps on <code>M ⊗ N</code> unchanged by the idempotent of the contracted action.</p><dl><dt>See more</dt><dd><a href="../s/cmrss-reshetikhin-turaev-tqfts.html">Carqueville, Mulevicius, Runkel, Schaumann, Scherl (2021)</a> p.9; <a href="../s/crs-orbifolds-reshetikhin-turaev.html">Carqueville, Runkel, Schaumann (2019)</a> p.45; <a href="../s/crs-orbifolds-reshetikhin-turaev.html">Carqueville, Runkel, Schaumann (2019)</a> p.40</dd><dt>Convention</dt><dd>the last bent law joins action 2 of <code>T</code> to 1 of its dual, as on p.44 of CRS; <code>k = End(𝟙)</code>, as for a modular fusion category, so <code>φ ∈ kˣ</code> is CRS's automorphism <code>φ</code> of <code>𝟙</code>; here any ribbon category; diagrams read upwards, left to right as in CRS, <code>β_ X Y</code> drawing <code>X</code> over <code>Y</code>; the first action of <code>A ⊗ A</code> is the inner one; a bubble, three ways a map <code>A ⟶ 𝟙</code>, is <code>φ⁻² (ε ∘ ψ²)</code>.</dd></dl><details><summary>Lean code <span class="count">110 lines</span></summary><pre><code>structure SpecialOrbifoldDatum (k : Type w) [Monoid k] [SMul k (End (𝟙_ C))] (θ : 𝟭 C ≅ 𝟭 C)
+    where
+  /-- The scalars are the endomorphisms of the unit object. -/
+  exists_mulEquiv_end : ∃ e : k ≃* End (𝟙_ C), ∀ c, e c = c • 1
+  /-- The twist is a ribbon structure. -/
+  isRibbon : TensorCat.IsRibbon θ
+  /-- The label `A` of surfaces. -/
+  A : C
+  [frobenius : FrobeniusObj A]
+  /-- `A` is Δ-separable. -/
+  comul_mul : Δ[A] ≫ μ[A] = 𝟙 A
+  /-- `A` is symmetric. -/
+  symmetric : TensorCat.IsSymmetricAlgebra A θ ε[A]
+  /-- The label `T` of lines. -/
+  T : C
+  /-- The bimodule structure of `T`. -/
+  bimodule : BimoduleStructure A (A ⊗ A) T
+  /-- The morphism `α : T ⊗₂ T ⟶ T ⊗₁ T`. -/
+  alpha : T ⊗ T ⟶ T ⊗ T
+  /-- The morphism `ᾱ : T ⊗₁ T ⟶ T ⊗₂ T`. -/
+  alphaBar : T ⊗ T ⟶ T ⊗ T
+  /-- The surface weight `ψ`. -/
+  psi : A ≅ A
+  /-- The volume weight `φ`. -/
+  phi : kˣ
+  psi_mul_left : μ[A] ≫ psi.hom = A ◁ psi.hom ≫ μ[A]
+  psi_mul_right : μ[A] ≫ psi.hom = psi.hom ▷ A ≫ μ[A]
+  contraction_alpha :
+    contraction (actFactorSnd bimodule.actRight) bimodule.actLeft ≫ alpha = alpha
+  alpha_contraction :
+    alpha ≫ contraction (actFactorFst bimodule.actRight) bimodule.actLeft = alpha
+  contraction_alphaBar :
+    contraction (actFactorFst bimodule.actRight) bimodule.actLeft ≫ alphaBar = alphaBar
+  alphaBar_contraction :
+    alphaBar ≫ contraction (actFactorSnd bimodule.actRight) bimodule.actLeft = alphaBar
+  alpha_left : actFirstLeft bimodule.actLeft T ≫ alpha =
+    A ◁ alpha ≫ actFirstLeft bimodule.actLeft T
+  alpha_right_first : actFirstRight false (actFactorFst bimodule.actRight) T ≫ alpha =
+    alpha ▷ A ≫ actSecondRight (actFactorFst bimodule.actRight) T
+  alpha_right_second : actSecondRight (actFactorFst bimodule.actRight) T ≫ alpha =
+    alpha ▷ A ≫ actSecondRight (actFactorSnd bimodule.actRight) T
+  alpha_right_third : actSecondRight (actFactorSnd bimodule.actRight) T ≫ alpha =
+    alpha ▷ A ≫ actFirstRight true (actFactorSnd bimodule.actRight) T
+  alphaBar_left : actFirstLeft bimodule.actLeft T ≫ alphaBar =
+    A ◁ alphaBar ≫ actFirstLeft bimodule.actLeft T
+  alphaBar_right_first : actSecondRight (actFactorFst bimodule.actRight) T ≫ alphaBar =
+    alphaBar ▷ A ≫ actFirstRight false (actFactorFst bimodule.actRight) T
+  alphaBar_right_second : actSecondRight (actFactorSnd bimodule.actRight) T ≫ alphaBar =
+    alphaBar ▷ A ≫ actSecondRight (actFactorFst bimodule.actRight) T
+  alphaBar_right_third : actFirstRight true (actFactorSnd bimodule.actRight) T ≫ alphaBar =
+    alphaBar ▷ A ≫ actSecondRight (actFactorSnd bimodule.actRight) T
+  pentagon :
+    let p₀ := actLeftBy bimodule.actLeft psi.hom
+    alpha ▷ T ≫ (α_ T T T).hom ≫ T ◁ (β_ T T).inv ≫ (α_ T T T).inv ≫ alpha ▷ T =
+      (α_ T T T).hom ≫ T ◁ alpha ≫ (α_ T T T).inv ≫ (alpha ⊗ₘ (p₀ ≫ p₀)) ≫
+        (α_ T T T).hom ≫ T ◁ alpha ≫ (α_ T T T).inv
+  alphaBar_alpha :
+    let p₀ := actLeftBy bimodule.actLeft psi.hom
+    let q₀ := actLeftBy bimodule.actLeft psi.inv
+    alphaBar ≫ T ◁ (p₀ ≫ p₀) ≫ alpha =
+      contraction (actFactorFst bimodule.actRight) bimodule.actLeft ≫ T ◁ (q₀ ≫ q₀)
+  alpha_alphaBar :
+    let p₀ := actLeftBy bimodule.actLeft psi.hom
+    let q₀ := actLeftBy bimodule.actLeft psi.inv
+    alpha ≫ T ◁ (p₀ ≫ p₀) ≫ alphaBar =
+      contraction (actFactorSnd bimodule.actRight) bimodule.actLeft ≫ T ◁ (q₀ ≫ q₀)
+  crossed_alpha_alphaBar :
+    let r₁ := actFactorFst bimodule.actRight
+    let p₂ := actRightBy (actFactorSnd bimodule.actRight) psi.hom
+    let q₁ := actRightBy r₁ psi.inv
+    crossedCap θ alpha ≫ (p₂ ≫ p₂) ▷ (Tᘁ : C) ≫ crossedCup θ alphaBar =
+      (q₁ ≫ q₁) ▷ (Tᘁ : C) ≫ contraction r₁ (dualActRight θ r₁)
+  crossed_alphaBar_alpha :
+    let r₂ := actFactorSnd bimodule.actRight
+    let p₁ := actRightBy (actFactorFst bimodule.actRight) psi.hom
+    let q₂ := actRightBy r₂ psi.inv
+    crossedCup θ alphaBar ≫ (p₁ ≫ p₁) ▷ (Tᘁ : C) ≫ crossedCap θ alpha =
+      (q₂ ≫ q₂) ▷ (Tᘁ : C) ≫ contraction r₂ (dualActRight θ r₂)
+  bent_alpha_alphaBar :
+    let p₂ := actRightBy (actFactorSnd bimodule.actRight) psi.hom
+    let q₀ := actLeftBy bimodule.actLeft psi.inv
+    bentLeftTop alpha ≫ (p₂ ≫ p₂) ▷ (Tᘁ : C) ≫ bentLeftBottom θ alphaBar =
+      (Tᘁ : C) ◁ (q₀ ≫ q₀) ≫ contraction (dualActLeft bimodule.actLeft) bimodule.actLeft
+  bent_alphaBar_alpha :
+    let r₁ := actFactorFst bimodule.actRight
+    let r₂ := actFactorSnd bimodule.actRight
+    let p₀ := actLeftBy bimodule.actLeft psi.hom
+    let q₂ := actRightBy r₂ psi.inv
+    bentLeftBottom θ alphaBar ≫ (Tᘁ : C) ◁ (p₀ ≫ p₀) ≫ bentLeftTop alpha =
+      (q₂ ≫ q₂) ▷ (Tᘁ : C) ≫ contraction r₂ (dualActRight θ r₁)
+  loop_fst_snd :
+    let p₁ := actRightBy (actFactorFst bimodule.actRight) psi.hom
+    let p₂ := actRightBy (actFactorSnd bimodule.actRight) psi.hom
+    (ρ_ A).inv ≫ A ◁ (η_ T (Tᘁ : C) ≫ (p₂ ≫ p₂ ≫ p₁ ≫ p₁) ▷ (Tᘁ : C)) ≫
+        (α_ A T (Tᘁ : C)).inv ≫ bimodule.actLeft ▷ (Tᘁ : C) ≫ evaluationTwisted θ T =
+      psi.hom ≫ psi.hom ≫ ε[A] ≫ (((phi ^ (-2 : ℤ) : kˣ) : k) • (1 : End (𝟙_ C)))
+  loop_zero_fst :
+    let p₀ := actLeftBy bimodule.actLeft psi.hom
+    let p₁ := actRightBy (actFactorFst bimodule.actRight) psi.hom
+    (λ_ A).inv ≫ TensorCat.coevaluationTwisted θ T ▷ A ≫ (α_ (Tᘁ : C) T A).hom ≫
+        (Tᘁ : C) ◁ ((p₁ ≫ p₁ ≫ p₀ ≫ p₀) ▷ A ≫ actFactorSnd bimodule.actRight) ≫
+        ε_ T (Tᘁ : C) =
+      psi.hom ≫ psi.hom ≫ ε[A] ≫ (((phi ^ (-2 : ℤ) : kˣ) : k) • (1 : End (𝟙_ C)))
+  loop_zero_snd :
+    let p₀ := actLeftBy bimodule.actLeft psi.hom
+    let p₂ := actRightBy (actFactorSnd bimodule.actRight) psi.hom
+    (λ_ A).inv ≫ TensorCat.coevaluationTwisted θ T ▷ A ≫ (α_ (Tᘁ : C) T A).hom ≫
+        (Tᘁ : C) ◁ ((p₂ ≫ p₂ ≫ p₀ ≫ p₀) ▷ A ≫ actFactorFst bimodule.actRight) ≫
+        ε_ T (Tᘁ : C) =
+      psi.hom ≫ psi.hom ≫ ε[A] ≫ (((phi ^ (-2 : ℤ) : kˣ) : k) • (1 : End (𝟙_ C)))</code></pre></details><details><summary>In English</summary><p>Let C be a braided monoidal category with right duals, k a monoid acting on End(1), and θ an automorphism of the identity functor. A datum requires c ↦ c•1 to be a monoid isomorphism k ≅ End(1), and <a href="../d/Canon.TensorCat.Ribbon.html#TensorCat.IsRibbon"><code>TensorCat.IsRibbon</code></a> for θ.</p><p>It contains a <a href="../d/Canon.CategoryTheory.Monoidal.Frobenius.html#CategoryTheory.FrobeniusObj"><code>CategoryTheory.FrobeniusObj</code></a> A with μΔ = id, symmetric by <a href="../d/Canon.TensorCat.FRS.SpecialFrobenius.html#TensorCat.IsSymmetricAlgebra"><code>TensorCat.IsSymmetricAlgebra</code></a>; an object T with <a href="../d/Canon.CategoryTheory.Monoidal.BimoduleStructure.html#CategoryTheory.BimoduleStructure"><code>CategoryTheory.BimoduleStructure</code></a> over A and A⊗A; endomorphisms α, ᾱ of T⊗T; an automorphism ψ of A commuting with left and right multiplication; and a unit φ of k.</p><p>Write l for the left action and r1, r2 for <code>DefectTQFT.actFactorFst</code>, <code>DefectTQFT.actFactorSnd</code>. Let E be <code>DefectTQFT.contraction</code>, and ei = E(ri,l). Then αe2 = α = e1α and ᾱe1 = ᾱ = e2ᾱ. Both maps respect <code>DefectTQFT.actFirstLeft</code>. α carries r1 on the first factor (passing under), r1 on the second, r2 on the second to r1 on the second, r2 on the second, r2 on the first (passing over), respectively. ᾱ reverses this. These use <code>DefectTQFT.actFirstRight</code> and <code>DefectTQFT.actSecondRight</code>.</p><p>Let p0, p1, p2 be the actions of ψη through l, r1, r2, and qi those of ψ⁻¹η (<code>DefectTQFT.actLeftBy</code>, <code>DefectTQFT.actRightBy</code>). Composing right to left: (α⊗1)(1⊗β⁻¹)(α⊗1) = (1⊗α)(α⊗p0²)(1⊗α); α(1⊗p0²)ᾱ = (1⊗q0²)e1; ᾱ(1⊗p0²)α = (1⊗q0²)e2.</p><p>Put a = <code>DefectTQFT.crossedCap</code> of α, b = <code>DefectTQFT.crossedCup</code> of ᾱ, c = <code>DefectTQFT.bentLeftTop</code> of α, d = <code>DefectTQFT.bentLeftBottom</code> of ᾱ. These bend strands using duals. With stars for <code>DefectTQFT.dualActLeft</code> and <code>DefectTQFT.dualActRight</code>: b(p2²⊗1)a = E(r1,r1*)(q1²⊗1); a(p1²⊗1)b = E(r2,r2*)(q2²⊗1); d(p2²⊗1)c = E(l*,l)(1⊗q0²); c(1⊗p0²)d = E(r2,r1*)(q2²⊗1).</p><p>Three T-loops, with A acting through l, r2, r1 and weights p1²p2², p0²p1², p0²p2², each equal φ⁻²εψ². They use <code>DefectTQFT.evaluationTwisted</code> and <code>TensorCat.coevaluationTwisted</code>.</p><p>C need not be linear, semisimple or modular. Relative tensor products are not constructed.</p></details><details><summary>Used by <span class="count">15</span></summary><ul class="names"><li><a href="../d/Canon.DefectTQFT.Orbifold.DualGraph.html#DefectTQFT.SpecialOrbifoldDatum.IsDualGraph">A ribbon graph in a bordism that is Poincaré dual to a triangulation of that bordism</a> <code>DefectTQFT.SpecialOrbifoldDatum.IsDualGraph</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.CrossingObject.bubbleBraiding">Bubble braiding of two crossing objects</a> <code>DefectTQFT.SpecialOrbifoldDatum.CrossingObject.bubbleBraiding</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.IsCanonicalStructure">Compatibility of a chosen ribbon-type structure on crossing objects with the underlying A-bimodule and tensor-product structure</a> <code>DefectTQFT.SpecialOrbifoldDatum.IsCanonicalStructure</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.CrossingObject">Crossing objects (line defects crossing the T-surface) for a special orbifold datum</a> <code>DefectTQFT.SpecialOrbifoldDatum.CrossingObject</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.CrossingObject.forget">Forgetful functor from crossing objects to C</a> <code>DefectTQFT.SpecialOrbifoldDatum.CrossingObject.forget</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.DualGraph.Ribbonisation.html#DefectTQFT.SpecialOrbifoldDatum.pointLabel">label of the point dual to a tetrahedron</a> <code>DefectTQFT.SpecialOrbifoldDatum.pointLabel</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.CrossingObject.Hom">Morphisms of crossing objects</a> <code>DefectTQFT.SpecialOrbifoldDatum.CrossingObject.Hom</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.sqrtDim">Normalised scalar r / (φ⁴ · trace(ψ⁴))</a> <code>DefectTQFT.SpecialOrbifoldDatum.sqrtDim</code></li><li><a href="../d/Canon.FurtherTheorems.GeneralisedOrbifolds.GraphTheory.html#FurtherTheorems.GeneralisedOrbifolds.OrbifoldGraphTheory">Orbifold graph theory of a Reshetikhin–Turaev theory</a> <code>FurtherTheorems.GeneralisedOrbifolds.OrbifoldGraphTheory</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.DualGraph.Ribbonisation.html#DefectTQFT.SpecialOrbifoldDatum.discLabel">point label on the disc dual to an edge</a> <code>DefectTQFT.SpecialOrbifoldDatum.discLabel</code></li><li><a href="../d/Canon.FurtherTheorems.GeneralisedOrbifolds.Foam.html#FurtherTheorems.GeneralisedOrbifolds.IsRibbonDiagram">Ribbon diagrams of a bordism on the foam dual to a triangulation</a> <code>FurtherTheorems.GeneralisedOrbifolds.IsRibbonDiagram</code></li><li><a href="../d/Canon.FurtherTheorems.GeneralisedOrbifolds.Foam.html#FurtherTheorems.GeneralisedOrbifolds.IsFoamification">Ribbonised foams of a bordism with ribbon graph</a> <code>FurtherTheorems.GeneralisedOrbifolds.IsFoamification</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.CrossingCategory.html#DefectTQFT.SpecialOrbifoldDatum.IsSimple">Simplicity of a special orbifold datum</a> <code>DefectTQFT.SpecialOrbifoldDatum.IsSimple</code></li><li><a href="../d/Canon.FurtherTheorems.GeneralisedOrbifolds.Foam.html#FurtherTheorems.GeneralisedOrbifolds.Skeleton">Skeleta of a surface with punctures coloured by crossing objects</a> <code>FurtherTheorems.GeneralisedOrbifolds.Skeleton</code></li><li><a href="../d/Canon.DefectTQFT.Orbifold.DualGraph.html#DefectTQFT.SpecialOrbifoldDatum.dualSurface">The decorated surface dual to a triangulated surface</a> <code>DefectTQFT.SpecialOrbifoldDatum.dualSurface</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

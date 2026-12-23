@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Published2.EnvelopingTwist</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Published2.EnvelopingTwist</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Published2/EnvelopingTwist.lean">Lean file</a></p><section id="Published2.EnvelopingTwist.IsQuasitriangularTwist"><h2>Quasitriangular structure R on U(g)[[ℏ]] with coproduct twisted by J</h2><p class="lean">definition <code>Published2.EnvelopingTwist.IsQuasitriangularTwist</code></p><p>The element <code>J</code> is a twist, and the algebra <code>U(g)[[ℏ]]</code> is a <b>quasitriangular QUE-algebra</b>, a quantized universal enveloping algebra that is a quasitriangular Hopf algebra, with the coproduct <code>Δ<sup>J</sup> = J⁻¹ Δ J</code> twisted by <code>J</code>, the counit <code>ε</code> of <code>U(g)</code> and the R-matrix <code>R</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks; <a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.215; <a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.128</dd><dt>Convention</dt><dd><code>J</code> and <code>R</code> are <code>1</code> modulo <code>ℏ</code>, so that <code>U(g)</code> is the classical limit; the antipode is no part of the structure, as it exists for every such <code>J</code>.</dd></dl><details><summary>Lean code <span class="count">33 lines</span></summary><pre><code>structure IsQuasitriangularTwist
+    (J R : (PowerSeries (⨂[k] (_ : Fin 2), UniversalEnvelopingAlgebra k g))ˣ) : Prop where
+  /-- `J` is `1` modulo `ℏ`. -/
+  coeff_zero : coeff 0 J.val = 1
+  /-- `R` is `1` modulo `ℏ`. -/
+  coeff_zero_rMatrix : coeff 0 R.val = 1
+  /-- `(ε ⊗ id)(J) = 1 = (id ⊗ ε)(J)`: the normalisation of a twist. It makes `ε` a counit
+  of `Δ^J`. -/
+  counit (i : Fin 2) : map (counitAt k g i).toRingHom J.val = 1
+  /-- `(Δ^J ⊗ id) Δ^J = (id ⊗ Δ^J) Δ^J`. -/
+  coassoc (a : PowerSeries (UniversalEnvelopingAlgebra k g)) :
+    map (legs k g Fin.castSuccEmb).toRingHom J⁻¹.val *
+        map (comulAt k g 0).toRingHom (twistedComul k g J a) *
+        map (legs k g Fin.castSuccEmb).toRingHom J.val =
+      map (legs k g (Fin.succEmb 2)).toRingHom J⁻¹.val *
+        map (comulAt k g 1).toRingHom (twistedComul k g J a) *
+        map (legs k g (Fin.succEmb 2)).toRingHom J.val
+  /-- `R Δ^J(a) = Δ^J(a)₂₁ R`. -/
+  comul_op (a : PowerSeries (UniversalEnvelopingAlgebra k g)) :
+    R.val * twistedComul k g J a =
+      map (legs k g (Equiv.swap (0 : Fin 2) 1).toEmbedding).toRingHom (twistedComul k g J a) * R.val
+  /-- `(Δ^J ⊗ id)(R) = R₁₃ R₂₃`. -/
+  comul_fst :
+    map (legs k g Fin.castSuccEmb).toRingHom J⁻¹.val * map (comulAt k g 0).toRingHom R.val *
+        map (legs k g Fin.castSuccEmb).toRingHom J.val =
+      map (legs k g (Fin.succAboveEmb 1)).toRingHom R.val *
+        map (legs k g (Fin.succEmb 2)).toRingHom R.val
+  /-- `(id ⊗ Δ^J)(R) = R₁₃ R₁₂`. -/
+  comul_snd :
+    map (legs k g (Fin.succEmb 2)).toRingHom J⁻¹.val * map (comulAt k g 1).toRingHom R.val *
+        map (legs k g (Fin.succEmb 2)).toRingHom J.val =
+      map (legs k g (Fin.succAboveEmb 1)).toRingHom R.val *
+        map (legs k g Fin.castSuccEmb).toRingHom R.val</code></pre></details><details><summary>In English</summary><p>Let k be a commutative ring and g a Lie algebra over k. Let U(g) be its enveloping algebra, with standard coproduct Δ and counit ε. Let J and R be invertible elements of (U(g) ⊗ U(g))[[ℏ]]. Write Δ<sup>J</sup>(a) = J⁻¹ Δ(a) J for the twisted coproduct <a href="../d/Canon.Published.Quantization.EnvelopingTwist.html#Published.Quantization.twistedComul"><code>Published.Quantization.twistedComul</code></a>. Maps on tensor powers are extended coefficientwise to power series. Subscripts give tensor positions, via <a href="../d/Canon.Lie.EnvelopingTensorPower.html#UniversalEnvelopingAlgebra.legs"><code>UniversalEnvelopingAlgebra.legs</code></a>. Δ and ε are applied to one factor via <a href="../d/Canon.Lie.EnvelopingTensorPower.html#UniversalEnvelopingAlgebra.comulAt"><code>UniversalEnvelopingAlgebra.comulAt</code></a> and <a href="../d/Canon.Lie.EnvelopingTensorPower.html#UniversalEnvelopingAlgebra.counitAt"><code>UniversalEnvelopingAlgebra.counitAt</code></a>. The namespace of these last three names is inferred from the file's open line.</p><p>The property of the pair (J, R) says that all of the following hold. J and R both have constant coefficient 1. Applying ε to either factor of J gives 1. For every a in U(g)[[ℏ]], the twisted coproduct is coassociative: J₁₂⁻¹ (Δ ⊗ id)(Δ<sup>J</sup>(a)) J₁₂ = J₂₃⁻¹ (id ⊗ Δ)(Δ<sup>J</sup>(a)) J₂₃. For every such a, R Δ<sup>J</sup>(a) = Δ<sup>J</sup>(a)₂₁ R, where 21 means the two factors are swapped. Finally, J₁₂⁻¹ (Δ ⊗ id)(R) J₁₂ = R₁₃ R₂₃, and J₂₃⁻¹ (id ⊗ Δ)(R) J₂₃ = R₁₃ R₁₂.</p><p>The twist (cocycle) equation (Δ ⊗ id)(J) J₁₂ = (id ⊗ Δ)(J) J₂₃ is not required. Only the weaker coassociativity of Δ<sup>J</sup> is. No antipode is part of the data. R is not required to be triangular, that is, to satisfy R₂₁ R = 1. No formula relating R to J is imposed. k need not be a field or have characteristic zero, and g need not be finite-dimensional.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.DoubleCategory.Pseudo</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.DoubleCategory.Pseudo</h1><p class="quiet">2 declarations. <a href="../../library/Canon/CategoryTheory/DoubleCategory/Pseudo.lean">Lean file</a></p><section id="CategoryTheory.PseudoDoubleCategory"><h2>Pseudo double category (weak horizontally, strict vertically) whose vertical category is a given category C</h2><p class="lean">definition <code>CategoryTheory.PseudoDoubleCategory</code></p><details><summary>Lean code <span class="count">94 lines</span></summary><pre><code>structure PseudoDoubleCategory (C : Type u) [Category.{v} C] where
+  Hor : C → C → Type w
+  Sq : ∀ {a b c d : C}, Hor a b → Hor c d → Type w
+  left : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d}, Sq M N → (a ⟶ c)
+  right : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d}, Sq M N → (b ⟶ d)
+  vid : ∀ {a b : C} (M : Hor a b), Sq M M
+  vcomp : ∀ {a b c d e f : C} {M : Hor a b} {N : Hor c d} {P : Hor e f}, Sq M N → Sq N P → Sq M P
+  left_vid : ∀ {a b : C} (M : Hor a b), left (vid M) = 𝟙 a
+  right_vid : ∀ {a b : C} (M : Hor a b), right (vid M) = 𝟙 b
+  left_vcomp : ∀ {a b c d e f : C} {M : Hor a b} {N : Hor c d} {P : Hor e f} (φ : Sq M N)
+    (ψ : Sq N P), left (vcomp φ ψ) = left φ ≫ left ψ
+  right_vcomp : ∀ {a b c d e f : C} {M : Hor a b} {N : Hor c d} {P : Hor e f} (φ : Sq M N)
+    (ψ : Sq N P), right (vcomp φ ψ) = right φ ≫ right ψ
+  vid_vcomp : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d} (φ : Sq M N), vcomp (vid M) φ = φ
+  vcomp_vid : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d} (φ : Sq M N), vcomp φ (vid N) = φ
+  vcomp_assoc : ∀ {a b c d e f g h : C} {M : Hor a b} {N : Hor c d} {P : Hor e f} {Q : Hor g h}
+    (φ : Sq M N) (ψ : Sq N P) (χ : Sq P Q), vcomp (vcomp φ ψ) χ = vcomp φ (vcomp ψ χ)
+  hId : ∀ a : C, Hor a a
+  hIdSq : ∀ {a b : C}, (a ⟶ b) → Sq (hId a) (hId b)
+  left_hIdSq : ∀ {a b : C} (f : a ⟶ b), left (hIdSq f) = f
+  right_hIdSq : ∀ {a b : C} (f : a ⟶ b), right (hIdSq f) = f
+  hIdSq_id : ∀ a : C, hIdSq (𝟙 a) = vid (hId a)
+  hIdSq_comp : ∀ {a b c : C} (f : a ⟶ b) (g : b ⟶ c), hIdSq (f ≫ g) = vcomp (hIdSq f) (hIdSq g)
+  hComp : ∀ {a b c : C}, Hor b c → Hor a b → Hor a c
+  hCompSq : ∀ {a b c a' b' c' : C} {M : Hor b c} {M' : Hor b' c'} {N : Hor a b} {N' : Hor a' b'}
+    (φ : Sq M M') (ψ : Sq N N'), left φ = right ψ → Sq (hComp M N) (hComp M' N')
+  left_hCompSq : ∀ {a b c a' b' c' : C} {M : Hor b c} {M' : Hor b' c'} {N : Hor a b}
+    {N' : Hor a' b'} (φ : Sq M M') (ψ : Sq N N') (h : left φ = right ψ),
+    left (hCompSq φ ψ h) = left ψ
+  right_hCompSq : ∀ {a b c a' b' c' : C} {M : Hor b c} {M' : Hor b' c'} {N : Hor a b}
+    {N' : Hor a' b'} (φ : Sq M M') (ψ : Sq N N') (h : left φ = right ψ),
+    right (hCompSq φ ψ h) = right φ
+  hCompSq_vid : ∀ {a b c : C} (M : Hor b c) (N : Hor a b),
+    hCompSq (vid M) (vid N) (by rw [left_vid, right_vid]) = vid (hComp M N)
+  hCompSq_vcomp : ∀ {a b c a' b' c' a'' b'' c'' : C} {M : Hor b c} {M' : Hor b' c'}
+    {M'' : Hor b'' c''} {N : Hor a b} {N' : Hor a' b'} {N'' : Hor a'' b''} (φ : Sq M M')
+    (φ' : Sq M' M'') (ψ : Sq N N') (ψ' : Sq N' N'') (h : left φ = right ψ)
+    (h' : left φ' = right ψ'), vcomp (hCompSq φ ψ h) (hCompSq φ' ψ' h') =
+      hCompSq (vcomp φ φ') (vcomp ψ ψ') (by rw [left_vcomp, right_vcomp, h, h'])
+  hAssoc : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    Sq (hComp (hComp M N) P) (hComp M (hComp N P))
+  hAssocInv : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    Sq (hComp M (hComp N P)) (hComp (hComp M N) P)
+  left_hAssoc : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    left (hAssoc M N P) = 𝟙 a
+  right_hAssoc : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    right (hAssoc M N P) = 𝟙 d
+  left_hAssocInv : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    left (hAssocInv M N P) = 𝟙 a
+  right_hAssocInv : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    right (hAssocInv M N P) = 𝟙 d
+  hAssoc_hAssocInv : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    vcomp (hAssoc M N P) (hAssocInv M N P) = vid _
+  hAssocInv_hAssoc : ∀ {a b c d : C} (M : Hor c d) (N : Hor b c) (P : Hor a b),
+    vcomp (hAssocInv M N P) (hAssoc M N P) = vid _
+  hAssoc_naturality : ∀ {a b c d a' b' c' d' : C} {M : Hor c d} {M' : Hor c' d'} {N : Hor b c}
+    {N' : Hor b' c'} {P : Hor a b} {P' : Hor a' b'} (φ : Sq M M') (ψ : Sq N N') (χ : Sq P P')
+    (h₁ : left φ = right ψ) (h₂ : left ψ = right χ),
+    vcomp (hCompSq (hCompSq φ ψ h₁) χ (by rw [left_hCompSq, h₂])) (hAssoc M' N' P') =
+      vcomp (hAssoc M N P) (hCompSq φ (hCompSq ψ χ h₂) (by rw [right_hCompSq, h₁]))
+  hLeftUnitor : ∀ {a b : C} (M : Hor a b), Sq (hComp (hId b) M) M
+  hLeftUnitorInv : ∀ {a b : C} (M : Hor a b), Sq M (hComp (hId b) M)
+  left_hLeftUnitor : ∀ {a b : C} (M : Hor a b), left (hLeftUnitor M) = 𝟙 a
+  right_hLeftUnitor : ∀ {a b : C} (M : Hor a b), right (hLeftUnitor M) = 𝟙 b
+  left_hLeftUnitorInv : ∀ {a b : C} (M : Hor a b), left (hLeftUnitorInv M) = 𝟙 a
+  right_hLeftUnitorInv : ∀ {a b : C} (M : Hor a b), right (hLeftUnitorInv M) = 𝟙 b
+  hLeftUnitor_hLeftUnitorInv : ∀ {a b : C} (M : Hor a b),
+    vcomp (hLeftUnitor M) (hLeftUnitorInv M) = vid _
+  hLeftUnitorInv_hLeftUnitor : ∀ {a b : C} (M : Hor a b),
+    vcomp (hLeftUnitorInv M) (hLeftUnitor M) = vid M
+  hLeftUnitor_naturality : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d} (φ : Sq M N),
+    vcomp (hCompSq (hIdSq (right φ)) φ (left_hIdSq _)) (hLeftUnitor N) = vcomp (hLeftUnitor M) φ
+  hRightUnitor : ∀ {a b : C} (M : Hor a b), Sq (hComp M (hId a)) M
+  hRightUnitorInv : ∀ {a b : C} (M : Hor a b), Sq M (hComp M (hId a))
+  left_hRightUnitor : ∀ {a b : C} (M : Hor a b), left (hRightUnitor M) = 𝟙 a
+  right_hRightUnitor : ∀ {a b : C} (M : Hor a b), right (hRightUnitor M) = 𝟙 b
+  left_hRightUnitorInv : ∀ {a b : C} (M : Hor a b), left (hRightUnitorInv M) = 𝟙 a
+  right_hRightUnitorInv : ∀ {a b : C} (M : Hor a b), right (hRightUnitorInv M) = 𝟙 b
+  hRightUnitor_hRightUnitorInv : ∀ {a b : C} (M : Hor a b),
+    vcomp (hRightUnitor M) (hRightUnitorInv M) = vid _
+  hRightUnitorInv_hRightUnitor : ∀ {a b : C} (M : Hor a b),
+    vcomp (hRightUnitorInv M) (hRightUnitor M) = vid M
+  hRightUnitor_naturality : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d} (φ : Sq M N),
+    vcomp (hCompSq φ (hIdSq (left φ)) (right_hIdSq _).symm) (hRightUnitor N) =
+      vcomp (hRightUnitor M) φ
+  pentagon : ∀ {a b c d e : C} (M : Hor d e) (N : Hor c d) (P : Hor b c) (Q : Hor a b),
+    vcomp (hCompSq (vid M) (hAssocInv N P Q) (by rw [left_vid, right_hAssocInv]))
+      (vcomp (hAssocInv M (hComp N P) Q)
+        (hCompSq (hAssocInv M N P) (vid Q) (by rw [left_hAssocInv, right_vid]))) =
+      vcomp (hAssocInv M N (hComp P Q)) (hAssocInv (hComp M N) P Q)
+  triangle : ∀ {a b c : C} (M : Hor b c) (N : Hor a b),
+    vcomp (hAssocInv M (hId b) N)
+        (hCompSq (hRightUnitor M) (vid N) (by rw [left_hRightUnitor, right_vid])) =
+      hCompSq (vid M) (hLeftUnitor N) (by rw [left_vid, right_hLeftUnitor])</code></pre></details><details><summary>In English</summary><p>Arguments. C is a type of objects, in universe u. The instance argument makes C a category (<code>CategoryTheory.Category</code>, morphisms in universe v). The vertical arrows of the structure are exactly the morphisms of C. Composition in C is written f ≫ g, which means first f, then g (that is, g∘f), and 𝟙 a is the identity of a. The result is a type of structures (data, not a class) in universe max(u, v, w+1). The universe w is a free parameter and is not determined by C. Notation used below. M ⊙ N stands for hComp M N. φ ; ψ stands for vcomp φ ψ, the vertical composite, with φ on top. φ ⊙ ψ stands for hCompSq φ ψ h, where the proof h is left implicit. Data and laws:</p><ul><li class="n">(1) Horizontal arrows and squares.</li><li>For objects a, b there is a type Hor a b, in universe w.</li><li>For M : Hor a b and N : Hor c d there is a type Sq M N, in universe w, of squares with top M and bottom N. The type is indexed only by the two horizontal arrows, not by vertical boundaries.</li><li>Each square φ : Sq M N carries left φ : a ⟶ c and right φ : b ⟶ d. These are functions of the square, so equal squares have equal boundaries.</li></ul><ul><li class="n">(2) Vertical structure.</li><li>For each M there is vid M : Sq M M.</li><li>For φ : Sq M N and ψ : Sq N P there is φ ; ψ : Sq M P.</li><li>left(vid M) = 𝟙 a and right(vid M) = 𝟙 b, for M : Hor a b.</li><li>left(φ;ψ) = left φ ≫ left ψ and right(φ;ψ) = right φ ≫ right ψ.</li><li>vid M ; φ = φ, φ ; vid N = φ, and (φ;ψ);χ = φ;(ψ;χ).</li></ul><ul><li class="n">(3) Horizontal identities.</li><li>For each object a there is hId a : Hor a a.</li><li>For f : a ⟶ b there is hIdSq f : Sq (hId a) (hId b) with left = right = f.</li><li>hIdSq (𝟙 a) = vid (hId a), and hIdSq (f ≫ g) = hIdSq f ; hIdSq g.</li></ul><ul><li class="n">(4) Horizontal composition.</li><li>For M : Hor b c and N : Hor a b there is M ⊙ N : Hor a c. Note the argument order: the second-applied arrow is written first.</li><li>Take φ : Sq M M' with M : Hor b c and M' : Hor b' c', and ψ : Sq N N' with N : Hor a b and N' : Hor a' b'. Given a proof that left φ = right ψ (both are maps b ⟶ b'), there is φ ⊙ ψ : Sq (M⊙N) (M'⊙N').</li><li>left(φ⊙ψ) = left ψ and right(φ⊙ψ) = right φ.</li><li>vid M ⊙ vid N = vid (M⊙N).</li><li>Interchange: (φ⊙ψ) ; (φ'⊙ψ') = (φ;φ') ⊙ (ψ;ψ').</li></ul><ul><li class="n">(5) Associator. For M : Hor c d, N : Hor b c and P : Hor a b:</li><li>hAssoc M N P : Sq ((M⊙N)⊙P) (M⊙(N⊙P)), and hAssocInv M N P goes in the opposite direction.</li><li>Both have left = 𝟙 a and right = 𝟙 d.</li><li>hAssoc ; hAssocInv = vid((M⊙N)⊙P) and hAssocInv ; hAssoc = vid(M⊙(N⊙P)).</li><li>Naturality: for φ : Sq M M', ψ : Sq N N' and χ : Sq P P' with left φ = right ψ and left ψ = right χ, ((φ⊙ψ)⊙χ) ; hAssoc M' N' P' = hAssoc M N P ; (φ⊙(ψ⊙χ)).</li></ul><ul><li class="n">(6) Left unitor. For M : Hor a b:</li><li>hLeftUnitor M : Sq (hId b ⊙ M) M, with inverse hLeftUnitorInv M : Sq M (hId b ⊙ M).</li><li>All four boundaries are identities: 𝟙 a on the left and 𝟙 b on the right.</li><li>Both composites are vertical identities.</li><li>Naturality: for φ : Sq M N, (hIdSq(right φ) ⊙ φ) ; hLeftUnitor N = hLeftUnitor M ; φ.</li></ul><ul><li class="n">(7) Right unitor. For M : Hor a b:</li><li>hRightUnitor M : Sq (M ⊙ hId a) M, with an inverse.</li><li>All boundaries are identities, and both composites are vertical identities.</li><li>Naturality: (φ ⊙ hIdSq(left φ)) ; hRightUnitor N = hRightUnitor M ; φ.</li></ul><ul><li class="n">(8) Pentagon, stated with inverse associators. For M : Hor d e, N : Hor c d, P : Hor b c and Q : Hor a b: (vid M ⊙ hAssocInv N P Q) ; hAssocInv M (N⊙P) Q ; (hAssocInv M N P ⊙ vid Q) = hAssocInv M N (P⊙Q) ; hAssocInv (M⊙N) P Q.</li></ul><ul><li class="n">(9) Triangle. For M : Hor b c and N : Hor a b: hAssocInv M (hId b) N ; (hRightUnitor M ⊙ vid N) = vid M ⊙ hLeftUnitor N.</li></ul><p>What is not required or done.</p><ul><li>Squares are not typed by their vertical boundaries; those are extracted by left and right.</li><li>The vertical direction is strict. Only the horizontal direction is weak.</li><li>The pentagon and the triangle are stated only in the inverse-associator form given.</li><li>No further coherence beyond the listed laws is required.</li><li>No claim is made that any type of squares is a set with extra properties.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CategoryTheory.DoubleCategory.Pseudo.html#CategoryTheory.SymmetricMonoidalPseudoDoubleCategory">Symmetric monoidal pseudo double category over a symmetric monoidal category C</a> <code>CategoryTheory.SymmetricMonoidalPseudoDoubleCategory</code></li></ul></details></section><section id="CategoryTheory.SymmetricMonoidalPseudoDoubleCategory"><h2>Symmetric monoidal pseudo double category over a symmetric monoidal category C</h2><p class="lean">definition <code>CategoryTheory.SymmetricMonoidalPseudoDoubleCategory</code></p><details><summary>Lean code <span class="count">167 lines</span></summary><pre><code>structure SymmetricMonoidalPseudoDoubleCategory (C : Type u) [Category.{v} C] [MonoidalCategory C]
+    [SymmetricCategory C] extends PseudoDoubleCategory.{w} C where
+  tensorHor : ∀ {a b c d : C}, Hor a b → Hor c d → Hor (a ⊗ c) (b ⊗ d)
+  tensorSq : ∀ {a b c d a' b' c' d' : C} {M : Hor a b} {N : Hor c d} {M' : Hor a' b'}
+    {N' : Hor c' d'}, Sq M N → Sq M' N' → Sq (tensorHor M M') (tensorHor N N')
+  left_tensorSq : ∀ {a b c d a' b' c' d' : C} {M : Hor a b} {N : Hor c d} {M' : Hor a' b'}
+    {N' : Hor c' d'} (φ : Sq M N) (ψ : Sq M' N'), left (tensorSq φ ψ) = left φ ⊗ₘ left ψ
+  right_tensorSq : ∀ {a b c d a' b' c' d' : C} {M : Hor a b} {N : Hor c d} {M' : Hor a' b'}
+    {N' : Hor c' d'} (φ : Sq M N) (ψ : Sq M' N'), right (tensorSq φ ψ) = right φ ⊗ₘ right ψ
+  tensorSq_vid : ∀ {a b c d : C} (M : Hor a b) (N : Hor c d),
+    tensorSq (vid M) (vid N) = vid (tensorHor M N)
+  tensorSq_vcomp : ∀ {a b c d e f a' b' c' d' e' f' : C} {M : Hor a b} {N : Hor c d}
+    {P : Hor e f} {M' : Hor a' b'} {N' : Hor c' d'} {P' : Hor e' f'} (φ : Sq M N) (φ' : Sq N P)
+    (ψ : Sq M' N') (ψ' : Sq N' P'),
+    tensorSq (vcomp φ φ') (vcomp ψ ψ') = vcomp (tensorSq φ ψ) (tensorSq φ' ψ')
+  tensorAssoc : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    Sq (tensorHor (tensorHor M N) P) (tensorHor M (tensorHor N P))
+  tensorAssocInv : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    Sq (tensorHor M (tensorHor N P)) (tensorHor (tensorHor M N) P)
+  left_tensorAssoc : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    left (tensorAssoc M N P) = (α_ a c e).hom
+  right_tensorAssoc : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    right (tensorAssoc M N P) = (α_ b d f).hom
+  tensorAssoc_tensorAssocInv : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    vcomp (tensorAssoc M N P) (tensorAssocInv M N P) = vid _
+  tensorAssocInv_tensorAssoc : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    vcomp (tensorAssocInv M N P) (tensorAssoc M N P) = vid _
+  tensorAssoc_naturality : ∀ {a b c d e f a' b' c' d' e' f' : C} {M : Hor a b} {M' : Hor a' b'}
+    {N : Hor c d} {N' : Hor c' d'} {P : Hor e f} {P' : Hor e' f'} (φ : Sq M M') (ψ : Sq N N')
+    (χ : Sq P P'), vcomp (tensorSq (tensorSq φ ψ) χ) (tensorAssoc M' N' P') =
+      vcomp (tensorAssoc M N P) (tensorSq φ (tensorSq ψ χ))
+  tensor_pentagon : ∀ {a b c d e f g h : C} (M : Hor a b) (N : Hor c d) (P : Hor e f)
+    (Q : Hor g h), vcomp (tensorSq (tensorAssoc M N P) (vid Q))
+      (vcomp (tensorAssoc M (tensorHor N P) Q) (tensorSq (vid M) (tensorAssoc N P Q))) =
+      vcomp (tensorAssoc (tensorHor M N) P Q) (tensorAssoc M N (tensorHor P Q))
+  tensorLeftUnitor : ∀ {a b : C} (M : Hor a b), Sq (tensorHor (hId (𝟙_ C)) M) M
+  tensorLeftUnitorInv : ∀ {a b : C} (M : Hor a b), Sq M (tensorHor (hId (𝟙_ C)) M)
+  left_tensorLeftUnitor : ∀ {a b : C} (M : Hor a b), left (tensorLeftUnitor M) = (λ_ a).hom
+  right_tensorLeftUnitor : ∀ {a b : C} (M : Hor a b), right (tensorLeftUnitor M) = (λ_ b).hom
+  tensorLeftUnitor_inv : ∀ {a b : C} (M : Hor a b),
+    vcomp (tensorLeftUnitor M) (tensorLeftUnitorInv M) = vid _
+  tensorLeftUnitorInv_hom : ∀ {a b : C} (M : Hor a b),
+    vcomp (tensorLeftUnitorInv M) (tensorLeftUnitor M) = vid M
+  tensorLeftUnitor_naturality : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d} (φ : Sq M N),
+    vcomp (tensorSq (vid (hId (𝟙_ C))) φ) (tensorLeftUnitor N) = vcomp (tensorLeftUnitor M) φ
+  tensorRightUnitor : ∀ {a b : C} (M : Hor a b), Sq (tensorHor M (hId (𝟙_ C))) M
+  tensorRightUnitorInv : ∀ {a b : C} (M : Hor a b), Sq M (tensorHor M (hId (𝟙_ C)))
+  left_tensorRightUnitor : ∀ {a b : C} (M : Hor a b), left (tensorRightUnitor M) = (ρ_ a).hom
+  right_tensorRightUnitor : ∀ {a b : C} (M : Hor a b), right (tensorRightUnitor M) = (ρ_ b).hom
+  tensorRightUnitor_inv : ∀ {a b : C} (M : Hor a b),
+    vcomp (tensorRightUnitor M) (tensorRightUnitorInv M) = vid _
+  tensorRightUnitorInv_hom : ∀ {a b : C} (M : Hor a b),
+    vcomp (tensorRightUnitorInv M) (tensorRightUnitor M) = vid M
+  tensorRightUnitor_naturality : ∀ {a b c d : C} {M : Hor a b} {N : Hor c d} (φ : Sq M N),
+    vcomp (tensorSq φ (vid (hId (𝟙_ C)))) (tensorRightUnitor N) = vcomp (tensorRightUnitor M) φ
+  tensor_triangle : ∀ {a b c d : C} (M : Hor a b) (N : Hor c d),
+    vcomp (tensorAssoc M (hId (𝟙_ C)) N) (tensorSq (vid M) (tensorLeftUnitor N)) =
+      tensorSq (tensorRightUnitor M) (vid N)
+  braid : ∀ {a b c d : C} (M : Hor a b) (N : Hor c d), Sq (tensorHor M N) (tensorHor N M)
+  left_braid : ∀ {a b c d : C} (M : Hor a b) (N : Hor c d), left (braid M N) = (β_ a c).hom
+  right_braid : ∀ {a b c d : C} (M : Hor a b) (N : Hor c d), right (braid M N) = (β_ b d).hom
+  braid_naturality : ∀ {a b c d a' b' c' d' : C} {M : Hor a b} {M' : Hor a' b'} {N : Hor c d}
+    {N' : Hor c' d'} (φ : Sq M M') (ψ : Sq N N'),
+    vcomp (tensorSq φ ψ) (braid M' N') = vcomp (braid M N) (tensorSq ψ φ)
+  braid_hexagon : ∀ {a b c d e f : C} (M : Hor a b) (N : Hor c d) (P : Hor e f),
+    vcomp (tensorAssoc M N P) (vcomp (braid M (tensorHor N P)) (tensorAssoc N P M)) =
+      vcomp (tensorSq (braid M N) (vid P))
+        (vcomp (tensorAssoc N M P) (tensorSq (vid N) (braid M P)))
+  braid_braid : ∀ {a b c d : C} (M : Hor a b) (N : Hor c d),
+    vcomp (braid M N) (braid N M) = vid (tensorHor M N)
+  hIdTensor : ∀ a b : C, Sq (tensorHor (hId a) (hId b)) (hId (a ⊗ b))
+  hIdTensorInv : ∀ a b : C, Sq (hId (a ⊗ b)) (tensorHor (hId a) (hId b))
+  left_hIdTensor : ∀ a b : C, left (hIdTensor a b) = 𝟙 (a ⊗ b)
+  right_hIdTensor : ∀ a b : C, right (hIdTensor a b) = 𝟙 (a ⊗ b)
+  hIdTensor_inv : ∀ a b : C, vcomp (hIdTensor a b) (hIdTensorInv a b) = vid _
+  hIdTensorInv_hom : ∀ a b : C, vcomp (hIdTensorInv a b) (hIdTensor a b) = vid _
+  hIdTensor_naturality : ∀ {a b a' b' : C} (f : a ⟶ a') (g : b ⟶ b'),
+    vcomp (tensorSq (hIdSq f) (hIdSq g)) (hIdTensor a' b') =
+      vcomp (hIdTensor a b) (hIdSq (f ⊗ₘ g))
+  hIdTensor_assoc : ∀ a b c : C,
+    vcomp (tensorSq (hIdTensor a b) (vid (hId c)))
+        (vcomp (hIdTensor (a ⊗ b) c) (hIdSq (α_ a b c).hom)) =
+      vcomp (tensorAssoc (hId a) (hId b) (hId c))
+        (vcomp (tensorSq (vid (hId a)) (hIdTensor b c)) (hIdTensor a (b ⊗ c)))
+  hIdTensor_leftUnitor : ∀ a : C,
+    vcomp (hIdTensor (𝟙_ C) a) (hIdSq (λ_ a).hom) = tensorLeftUnitor (hId a)
+  hIdTensor_rightUnitor : ∀ a : C,
+    vcomp (hIdTensor a (𝟙_ C)) (hIdSq (ρ_ a).hom) = tensorRightUnitor (hId a)
+  hIdTensor_braid : ∀ a b : C,
+    vcomp (braid (hId a) (hId b)) (hIdTensor b a) = vcomp (hIdTensor a b) (hIdSq (β_ a b).hom)
+  hCompTensor : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'),
+    Sq (tensorHor (hComp M N) (hComp M' N')) (hComp (tensorHor M M') (tensorHor N N'))
+  hCompTensorInv : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'),
+    Sq (hComp (tensorHor M M') (tensorHor N N')) (tensorHor (hComp M N) (hComp M' N'))
+  left_hCompTensor : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'), left (hCompTensor M N M' N') = 𝟙 (a ⊗ a')
+  right_hCompTensor : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'), right (hCompTensor M N M' N') = 𝟙 (c ⊗ c')
+  hCompTensor_inv : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'), vcomp (hCompTensor M N M' N') (hCompTensorInv M N M' N') = vid _
+  hCompTensorInv_hom : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'), vcomp (hCompTensorInv M N M' N') (hCompTensor M N M' N') = vid _
+  hCompTensor_naturality : ∀ {a b c a₁ b₁ c₁ a' b' c' a₁' b₁' c₁' : C} {M : Hor b c}
+    {M₁ : Hor b₁ c₁} {N : Hor a b} {N₁ : Hor a₁ b₁} {M' : Hor b' c'} {M₁' : Hor b₁' c₁'}
+    {N' : Hor a' b'} {N₁' : Hor a₁' b₁'} (φ : Sq M M₁) (ψ : Sq N N₁) (φ' : Sq M' M₁')
+    (ψ' : Sq N' N₁') (h : left φ = right ψ) (h' : left φ' = right ψ'),
+    vcomp (tensorSq (hCompSq φ ψ h) (hCompSq φ' ψ' h')) (hCompTensor M₁ N₁ M₁' N₁') =
+      vcomp (hCompTensor M N M' N')
+        (hCompSq (tensorSq φ φ') (tensorSq ψ ψ') (by rw [left_tensorSq, right_tensorSq, h, h']))
+  hCompTensor_assoc : ∀ {a b c a' b' c' a'' b'' c'' : C} (M : Hor b c) (N : Hor a b)
+    (M' : Hor b' c') (N' : Hor a' b') (M'' : Hor b'' c'') (N'' : Hor a'' b''),
+    vcomp (tensorSq (hCompTensor M N M' N') (vid (hComp M'' N'')))
+      (vcomp (hCompTensor (tensorHor M M') (tensorHor N N') M'' N'')
+        (hCompSq (tensorAssoc M M' M'') (tensorAssoc N N' N'')
+          (by rw [left_tensorAssoc, right_tensorAssoc]))) =
+    vcomp (tensorAssoc (hComp M N) (hComp M' N') (hComp M'' N''))
+      (vcomp (tensorSq (vid (hComp M N)) (hCompTensor M' N' M'' N''))
+        (hCompTensor M N (tensorHor M' M'') (tensorHor N' N'')))
+  hCompUnit : Sq (hId (𝟙_ C)) (hComp (hId (𝟙_ C)) (hId (𝟙_ C)))
+  hCompUnitInv : Sq (hComp (hId (𝟙_ C)) (hId (𝟙_ C))) (hId (𝟙_ C))
+  left_hCompUnit : left hCompUnit = 𝟙 (𝟙_ C)
+  right_hCompUnit : right hCompUnit = 𝟙 (𝟙_ C)
+  hCompUnit_inv : vcomp hCompUnit hCompUnitInv = vid _
+  hCompUnitInv_hom : vcomp hCompUnitInv hCompUnit = vid _
+  hCompTensor_leftUnitor : ∀ {a b c : C} (M : Hor b c) (N : Hor a b),
+    vcomp (tensorSq hCompUnit (vid (hComp M N)))
+      (vcomp (hCompTensor (hId (𝟙_ C)) (hId (𝟙_ C)) M N)
+        (hCompSq (tensorLeftUnitor M) (tensorLeftUnitor N)
+          (by rw [left_tensorLeftUnitor, right_tensorLeftUnitor]))) =
+      tensorLeftUnitor (hComp M N)
+  hCompTensor_rightUnitor : ∀ {a b c : C} (M : Hor b c) (N : Hor a b),
+    vcomp (tensorSq (vid (hComp M N)) hCompUnit)
+      (vcomp (hCompTensor M N (hId (𝟙_ C)) (hId (𝟙_ C)))
+        (hCompSq (tensorRightUnitor M) (tensorRightUnitor N)
+          (by rw [left_tensorRightUnitor, right_tensorRightUnitor]))) =
+      tensorRightUnitor (hComp M N)
+  hCompTensor_braid : ∀ {a b c a' b' c' : C} (M : Hor b c) (N : Hor a b) (M' : Hor b' c')
+    (N' : Hor a' b'), vcomp (hCompTensor M N M' N')
+      (hCompSq (braid M M') (braid N N') (by rw [left_braid, right_braid])) =
+      vcomp (braid (hComp M N) (hComp M' N')) (hCompTensor M' N' M N)
+  hAssoc_tensor : ∀ {a b c d a' b' c' d' : C} (M : Hor c d) (N : Hor b c) (P : Hor a b)
+    (M' : Hor c' d') (N' : Hor b' c') (P' : Hor a' b'),
+    vcomp (hCompTensor (hComp M N) P (hComp M' N') P')
+      (vcomp (hCompSq (hCompTensor M N M' N') (vid (tensorHor P P'))
+          (by rw [left_hCompTensor, right_vid]))
+        (hAssoc (tensorHor M M') (tensorHor N N') (tensorHor P P'))) =
+    vcomp (tensorSq (hAssoc M N P) (hAssoc M' N' P'))
+      (vcomp (hCompTensor M (hComp N P) M' (hComp N' P'))
+        (hCompSq (vid (tensorHor M M')) (hCompTensor N P N' P')
+          (by rw [left_vid, right_hCompTensor])))
+  hAssoc_unit : vcomp hCompUnit (vcomp (hCompSq hCompUnit (vid (hId (𝟙_ C)))
+      (by rw [left_hCompUnit, right_vid])) (hAssoc (hId (𝟙_ C)) (hId (𝟙_ C)) (hId (𝟙_ C)))) =
+    vcomp hCompUnit (hCompSq (vid (hId (𝟙_ C))) hCompUnit (by rw [left_vid, right_hCompUnit]))
+  hLeftUnitor_tensor : ∀ {a b a' b' : C} (M : Hor a b) (M' : Hor a' b'),
+    vcomp (hCompTensor (hId b) M (hId b') M')
+      (vcomp (hCompSq (hIdTensor b b') (vid (tensorHor M M'))
+          (by rw [left_hIdTensor, right_vid]))
+        (hLeftUnitor (tensorHor M M'))) = tensorSq (hLeftUnitor M) (hLeftUnitor M')
+  hLeftUnitor_unit : vcomp hCompUnit (hLeftUnitor (hId (𝟙_ C))) = vid (hId (𝟙_ C))
+  hRightUnitor_tensor : ∀ {a b a' b' : C} (M : Hor a b) (M' : Hor a' b'),
+    vcomp (hCompTensor M (hId a) M' (hId a'))
+      (vcomp (hCompSq (vid (tensorHor M M')) (hIdTensor a a')
+          (by rw [left_vid, right_hIdTensor]))
+        (hRightUnitor (tensorHor M M'))) = tensorSq (hRightUnitor M) (hRightUnitor M')
+  hRightUnitor_unit : vcomp hCompUnit (hRightUnitor (hId (𝟙_ C))) = vid (hId (𝟙_ C))</code></pre></details><details><summary>In English</summary><p>Arguments. C is a type in universe u with three instances:</p><ul><li>a category structure (<code>CategoryTheory.Category</code>);</li><li>a monoidal structure (<code>CategoryTheory.MonoidalCategory</code>), with tensor ⊗ on objects, ⊗ on morphisms, unit 𝟙<sub>C</sub>, associator α, left unitor λ and right unitor ρ;</li><li>a symmetric braiding (<code>CategoryTheory.SymmetricCategory</code>), with braiding β. Isomorphisms are used through their forward maps (.hom). The structure extends a <a href="../d/Canon.CategoryTheory.DoubleCategory.Pseudo.html#CategoryTheory.PseudoDoubleCategory"><code>CategoryTheory.PseudoDoubleCategory</code></a> on C, in universe w. Its notation below is as for that notion: Hor, Sq, left, right, vid, φ;ψ for vcomp, hId, hIdSq, M⊙N for hComp, φ⊙ψ for hCompSq, hAssoc, hLeftUnitor and hRightUnitor. Write I for hId(𝟙<sub>C</sub>). The result is a type in universe max(u, v, w+1). Additional data and laws:</li><li class="n">(1) Tensor.</li><li>For M : Hor a b and M' : Hor c d there is M ⊠ M' : Hor (a⊗c) (b⊗d).</li><li>For φ : Sq M N and ψ : Sq M' N' there is φ ⊠ ψ : Sq (M⊠M') (N⊠N').</li><li>left(φ⊠ψ) = left φ ⊗ left ψ and right(φ⊠ψ) = right φ ⊗ right ψ, the tensor of morphisms.</li><li>vid M ⊠ vid N = vid(M⊠N).</li><li>(φ;φ') ⊠ (ψ;ψ') = (φ⊠ψ) ; (φ'⊠ψ').</li></ul><ul><li class="n">(2) Tensor associator. For M : Hor a b, N : Hor c d and P : Hor e f:</li><li>tensorAssoc M N P : Sq ((M⊠N)⊠P) (M⊠(N⊠P)), with left = α(a,c,e).hom and right = α(b,d,f).hom.</li><li>There is an inverse, and both composites are vertical identities.</li><li>Naturality: ((φ⊠ψ)⊠χ) ; tensorAssoc M' N' P' = tensorAssoc M N P ; (φ⊠(ψ⊠χ)).</li><li>Pentagon: (tensorAssoc M N P ⊠ vid Q) ; tensorAssoc M (N⊠P) Q ; (vid M ⊠ tensorAssoc N P Q) = tensorAssoc (M⊠N) P Q ; tensorAssoc M N (P⊠Q).</li></ul><ul><li class="n">(3) Tensor unitors. For M : Hor a b:</li><li>tensorLeftUnitor M : Sq (I⊠M) M, with left = λ(a).hom and right = λ(b).hom.</li><li>tensorRightUnitor M : Sq (M⊠I) M, with left = ρ(a).hom and right = ρ(b).hom.</li><li>Each has a two-sided inverse in the sense of vertical composition.</li><li>Naturality: (vid I ⊠ φ) ; tensorLeftUnitor N = tensorLeftUnitor M ; φ, and (φ ⊠ vid I) ; tensorRightUnitor N = tensorRightUnitor M ; φ.</li><li>Triangle: tensorAssoc M I N ; (vid M ⊠ tensorLeftUnitor N) = tensorRightUnitor M ⊠ vid N.</li></ul><ul><li class="n">(4) Braiding. For M : Hor a b and N : Hor c d:</li><li>braid M N : Sq (M⊠N) (N⊠M), with left = β(a,c).hom and right = β(b,d).hom.</li><li>Naturality: (φ⊠ψ) ; braid M' N' = braid M N ; (ψ⊠φ).</li><li>One hexagon: tensorAssoc M N P ; braid M (N⊠P) ; tensorAssoc N P M = (braid M N ⊠ vid P) ; tensorAssoc N M P ; (vid N ⊠ braid M P).</li><li>Symmetry: braid M N ; braid N M = vid(M⊠N).</li></ul><ul><li class="n">(5) Tensor of horizontal identities.</li><li>hIdTensor a b : Sq (hId a ⊠ hId b) (hId(a⊗b)), with both boundaries 𝟙(a⊗b), and an inverse.</li><li>Naturality: for f : a ⟶ a' and g : b ⟶ b', (hIdSq f ⊠ hIdSq g) ; hIdTensor a' b' = hIdTensor a b ; hIdSq(f⊗g).</li><li>Associativity: (hIdTensor a b ⊠ vid(hId c)) ; hIdTensor (a⊗b) c ; hIdSq(α(a,b,c).hom) = tensorAssoc (hId a)(hId b)(hId c) ; (vid(hId a) ⊠ hIdTensor b c) ; hIdTensor a (b⊗c).</li><li>Unitors: hIdTensor 𝟙<sub>C</sub> a ; hIdSq(λ(a).hom) = tensorLeftUnitor(hId a), and hIdTensor a 𝟙<sub>C</sub> ; hIdSq(ρ(a).hom) = tensorRightUnitor(hId a).</li><li>Braiding: braid(hId a)(hId b) ; hIdTensor b a = hIdTensor a b ; hIdSq(β(a,b).hom).</li></ul><ul><li class="n">(6) Interchange of tensor with horizontal composition. For M : Hor b c, N : Hor a b, M' : Hor b' c' and N' : Hor a' b':</li><li>hCompTensor M N M' N' : Sq ((M⊙N)⊠(M'⊙N')) ((M⊠M')⊙(N⊠N')), with left = 𝟙(a⊗a') and right = 𝟙(c⊗c'), and a two-sided inverse.</li><li>Naturality: for φ : Sq M M₁, ψ : Sq N N₁, φ' : Sq M' M₁' and ψ' : Sq N' N₁' with left φ = right ψ and left φ' = right ψ', ((φ⊙ψ)⊠(φ'⊙ψ')) ; hCompTensor M₁ N₁ M₁' N₁' = hCompTensor M N M' N' ; ((φ⊠φ')⊙(ψ⊠ψ')).</li><li>Associativity: (hCompTensor M N M' N' ⊠ vid(M''⊙N'')) ; hCompTensor (M⊠M')(N⊠N') M'' N'' ; (tensorAssoc M M' M'' ⊙ tensorAssoc N N' N'') = tensorAssoc (M⊙N)(M'⊙N')(M''⊙N'') ; (vid(M⊙N) ⊠ hCompTensor M' N' M'' N'') ; hCompTensor M N (M'⊠M'') (N'⊠N'').</li><li>Braiding: hCompTensor M N M' N' ; (braid M M' ⊙ braid N N') = braid (M⊙N)(M'⊙N') ; hCompTensor M' N' M N.</li><li>Compatibility with hAssoc, for M : Hor c d, N : Hor b c, P : Hor a b and primed versions: hCompTensor (M⊙N) P (M'⊙N') P' ; (hCompTensor M N M' N' ⊙ vid(P⊠P')) ; hAssoc (M⊠M')(N⊠N')(P⊠P') = (hAssoc M N P ⊠ hAssoc M' N' P') ; hCompTensor M (N⊙P) M' (N'⊙P') ; (vid(M⊠M') ⊙ hCompTensor N P N' P').</li><li>Compatibility with horizontal unitors, for M : Hor a b and M' : Hor a' b': hCompTensor (hId b) M (hId b') M' ; (hIdTensor b b' ⊙ vid(M⊠M')) ; hLeftUnitor(M⊠M') = hLeftUnitor M ⊠ hLeftUnitor M'. Likewise, hCompTensor M (hId a) M' (hId a') ; (vid(M⊠M') ⊙ hIdTensor a a') ; hRightUnitor(M⊠M') = hRightUnitor M ⊠ hRightUnitor M'.</li></ul><ul><li class="n">(7) Unit comparison.</li><li>hCompUnit : Sq I (I⊙I), with both boundaries 𝟙(𝟙<sub>C</sub>), and a two-sided inverse hCompUnitInv.</li><li>For M : Hor b c and N : Hor a b: (hCompUnit ⊠ vid(M⊙N)) ; hCompTensor I I M N ; (tensorLeftUnitor M ⊙ tensorLeftUnitor N) = tensorLeftUnitor(M⊙N).</li><li>The mirror law: (vid(M⊙N) ⊠ hCompUnit) ; hCompTensor M N I I ; (tensorRightUnitor M ⊙ tensorRightUnitor N) = tensorRightUnitor(M⊙N).</li><li>hCompUnit ; (hCompUnit ⊙ vid I) ; hAssoc I I I = hCompUnit ; (vid I ⊙ hCompUnit).</li><li>hCompUnit ; hLeftUnitor I = vid I, and hCompUnit ; hRightUnitor I = vid I.</li></ul><p>What is not required or done.</p><ul><li>The boundaries of the inverse squares are not stated: tensorAssocInv, the inverse tensor unitors, hIdTensorInv, hCompTensorInv and hCompUnitInv. They are forced by the inverse laws together with left/right of vertical composites.</li><li>The monoidal unit for horizontal arrows is I = hId(𝟙<sub>C</sub>). There is no separate unit datum.</li><li>hCompUnit is forced to be the inverse of hLeftUnitor I, and also of hRightUnitor I.</li><li>Only one hexagon is imposed.</li><li>The tensor is not packaged as a pseudo double functor. Only the listed coherence laws are imposed.</li><li>The monoidal and symmetric structure on vertical arrows is C's own, given by the instance arguments, and is not built from the double category.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

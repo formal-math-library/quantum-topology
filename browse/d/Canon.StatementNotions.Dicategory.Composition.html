@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.StatementNotions.Dicategory.Composition</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.StatementNotions.Dicategory.Composition</h1><p class="quiet">1 declaration. <a href="../../library/Canon/StatementNotions/Dicategory/Composition.lean">Lean file</a></p><section id="StatementNotions.HomBicategory.composition"><h2>composition pseudofunctor in the tricategory of a dicategory object</h2><p class="lean">definition <code>StatementNotions.HomBicategory.composition</code></p><p>Composition in the tricategory of a dicategory object, from <code>a</code> to <code>c</code> through <code>b</code>, as a pseudofunctor. Of two 2-morphisms side by side the left one comes first, with the interchange to compare composites.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.5</dd><dt>Convention</dt><dd>of two 2-morphisms side by side the left one comes first; the other order gives an isomorphic composite.</dd></dl><details><summary>Lean code <span class="count">41 lines</span></summary><pre><code>def composition (a b c : ZeroCell C) :
+    HomBicategory C a b × HomBicategory C b c ⥤ᵖ HomBicategory C a c where
+  obj X := hcomp X.1 X.2
+  map f := beside f.1 f.2
+  map₂ η := besideMap η.1 η.2
+  mapId X := whiskerRightIso (expandR X.1 X.2) _ ≪≫ λ_ _ ≪≫ expandL X.1 X.2
+  mapComp f g := interchange (dewhiskerR f.1 g.1 _) (dewhiskerL _ f.2 g.2) (switch g.1 f.2)
+  map₂_id f := by
+    show whiskerRMap (𝟙 f.1) _ ▷ _ ≫ _ ◁ whiskerLMap _ (𝟙 f.2) = _
+    rw [whiskerRMap_id, whiskerLMap_id, id_whiskerRight, whiskerLeft_id, Category.comp_id]
+  map₂_comp η θ := by
+    show whiskerRMap (η.1 ≫ θ.1) _ ▷ _ ≫ _ ◁ whiskerLMap _ (η.2 ≫ θ.2) = _
+    rw [whiskerRMap_comp, whiskerLMap_comp, comp_whiskerRight, whiskerLeft_comp]
+    simp only [besideMap, Category.assoc]
+    rw [← whisker_exchange_assoc]
+  map₂_whisker_left f g h η := by
+    rw [← Category.assoc, Iso.eq_comp_inv]
+    exact interchange_naturality_left _ (dewhiskerR _ _ _) (dewhiskerR _ _ _) _
+      (whiskerRMap_whiskerLeft _ _ _) _ (dewhiskerL _ _ _) (dewhiskerL _ _ _) _
+      (whiskerLMap_whiskerLeft _ _ _) (switch _ _) (switch _ _) _ (switch_naturality_left _ _)
+  map₂_whisker_right η h := by
+    rw [← Category.assoc, Iso.eq_comp_inv]
+    exact interchange_naturality_right _ (dewhiskerR _ _ _) (dewhiskerR _ _ _) _
+      (whiskerRMap_whiskerRight _ _ _) _ (dewhiskerL _ _ _) (dewhiskerL _ _ _) _
+      (whiskerLMap_whiskerRight _ _ _) (switch _ _) (switch _ _) _ (switch_naturality_right _ _)
+  map₂_associator f g h := by
+    have := interchange_associator (switch g.1 f.2) (switch h.1 f.2) (switch h.1 g.2)
+      (dewhiskerR _ _ _) (dewhiskerR _ _ _) (dewhiskerR _ _ _) (dewhiskerR _ _ _) _
+      (dewhiskerR_assoc f.1 g.1 h.1 _) (dewhiskerL _ _ _) (dewhiskerL _ _ _) (dewhiskerL _ _ _)
+      (dewhiskerL _ _ _) _ (dewhiskerL_assoc _ f.2 g.2 h.2) (dewhiskerL _ _ _) (dewhiskerR _ _ _)
+      (switch _ _) (switch _ _) (switch_comp_right _ _ _) (switch_comp_left _ _ _)
+    refine ((Iso.eq_comp_inv _).2 ((Iso.eq_comp_inv (whiskerLeftIso _ _)).2
+      ((Category.assoc _ _ _).trans this))).trans ?_
+    simp only [Category.assoc]
+    rfl
+  map₂_left_unitor f := interchange_leftUnitor (expandR _ _) (expandL _ _) (expandL _ _) _
+    (dewhiskerR _ _ _) (dewhiskerR_leftUnitor _ _) _ (dewhiskerL _ _ _) (dewhiskerL_leftUnitor _ _)
+    (switch _ _) (switch_id_right _ _)
+  map₂_right_unitor f := interchange_rightUnitor (expandR _ _) (expandR _ _) (expandL _ _) _
+    (dewhiskerR _ _ _) (dewhiskerR_rightUnitor _ _) _ (dewhiskerL _ _ _)
+    (dewhiskerL_rightUnitor _ _) (switch _ _) (switch_id_left _ _)</code></pre></details><details><summary>In English</summary><p>Let <code>K</code> be a <code>ConcreteTwoCategory</code>, let <code>C</code> be a <code>Dicategory</code> in <code>K</code>, and let <code>a</code>, <code>b</code> and <code>c</code> be zero-cells of <code>C</code>. This defines a pseudofunctor from the product bicategory of <code>HomBicategory C a b</code> and <code>HomBicategory C b c</code> to the bicategory <code>HomBicategory C a c</code>. It sends a pair of objects (X1, X2) to their composite <code>hcomp</code> X1 X2. It sends a pair of 1-morphisms (f1, f2) to <code>beside</code> f1 f2, which is f1 whiskered on the right followed by f2 whiskered on the left. It sends a pair of 2-morphisms (h1, h2) to <code>besideMap</code> h1 h2, which combines the right whiskering of h1 with the left whiskering of h2 in the same order. The comparison isomorphism for the identity of (X1, X2) applies <code>expandR</code> to the first factor, then the left unitor, then <code>expandL</code>. The comparison isomorphism for the composite of (f1, f2) followed by (g1, g2) is the <code>interchange</code> isomorphism built from <code>dewhiskerR</code> for f1 and g1, <code>dewhiskerL</code> for f2 and g2, and <code>switch</code> for g1 and f2.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>Composition of 1-morphisms is constructed for every structure that the library's definition admits. In some unusual settings that definition leaves out structures that the source's general one includes, so they get no composition. The source's own case, ordinary categories, is fully covered.</p></li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.StatementNotions.Dicategory.Tricategory.Unitors.html#StatementNotions.HomBicategory.leftUnitor">Left unitor equivalence for the hom-bicategories of a dicategory.</a> <code>StatementNotions.HomBicategory.leftUnitor</code></li><li><a href="../d/Canon.StatementNotions.Dicategory.Tricategory.html#FieldTheoryResults.Dicategory.tricategory">The algebraic tricategory associated with a dicategory</a> <code>FieldTheoryResults.Dicategory.tricategory</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

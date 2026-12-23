@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haah's cubic code: stabilizer structure, logical qubits and the absence of strings</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Haah's cubic code: stabilizer structure, logical qubits and the absence of strings</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="haah-cubic-code-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We give an account of four theorems on Haah's cubic code, a code with two qubits at each site of a three-dimensional cubic lattice. On the periodic lattice of side \(L\), the cube terms commute, those of each type are translates of one another, and together they generate a stabilizer group with non-zero code space. For \(L\ge2\) the code space has dimension \(2^{k(L)}\), where \(k(L)\) is twice the dimension of an explicit quotient of a polynomial ring over \(\mathbb F_2\). The value of \(k(L)\) is stated in closed form for \(2\le L\le200\) and for all powers of two; in particular it is unbounded. On the infinite lattice we outline the formal proof of a no-strings rule in two forms. If the excitations of a finitely supported Pauli operator lie in two boxes of width \(w\) whose distance exceeds a fixed multiple of \(w\), then the excitations in either box are created by an operator supported near that box. The formal proofs of the finer results encode excitations as polynomials and restrict these to a line on which both syndrome polynomials vanish.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><strong>The question.</strong> A stabilizer code is the space of vectors fixed by a commuting group of Pauli operators that does not contain \(-\mathrm{Id}\). When the group is generated by operators of bounded size on a lattice, a Pauli error is detected by the generators with which it anticommutes. We call these its excitations. Two questions then arise. How many logical qubits does the code space hold, and how does this number depend on the size of the lattice? Can an isolated group of excitations be carried far away by an operator that creates no others on the way? An operator of the second kind would act, informally, as a string with excitations only at its ends.</p>
+<p>The cubic code, its basic properties in Theorem A, and the absence of strings, of which Theorems C and D are variants, are due to Haah (2011), <em>Local stabilizer codes in three dimensions without string logical operators</em>. The algebraic method behind the formal proofs of Theorems C and D is from Haah's thesis (2013), <em>Lattice quantum codes and exotic topological phases of matter</em>. Lemma 5.3.1 and Theorem 5.1 there contain the restriction to a line, the fact that its kernel is the ideal of the two syndrome polynomials, and the comparison of degrees for distant boxes. Theorem B, on the number of logical qubits, is credited to Haah (2013), <em>Commuting Pauli Hamiltonians as maps between free modules</em>; its formula for \(2\le L\le200\) was stated earlier by Haah (2011). We claim no priority. Our purpose is to state precise versions of these results for one code and to outline their formal proofs.</p>
+<p><strong>The code on the torus.</strong> Theorem A (<a class="own" href="#r-Bb4208e8a">Theorem GN 1.29</a>) concerns the periodic lattice \((\mathbb Z/L)^3\). Each cube term is supported in a cube of eight sites, translations permute the terms of each type, and all terms commute. They generate a stabilizer group, and its code space is not zero.</p>
+<p><strong>Logical qubits.</strong> Theorem B (<a class="own" href="#r-Bd39e932b">Theorem GN 1.35</a>) says that for \(L\ge2\) the code space has dimension \(2^{k(L)}\), where \(k(L)\) is twice the dimension over \(\mathbb F_2\) of a quotient \(R_L/I_L\) of a polynomial ring. It gives a closed formula for \(2\le L\le200\) and the value \(4L-2\) at every power of two \(L\ge2\). The number of logical qubits is therefore neither constant nor bounded.</p>
+<p><strong>No strings.</strong> Theorems C and D (<a class="own" href="#r-Bd60fc91d">Theorem GN 2.19</a>, <a class="own" href="#r-Be7787839">Theorem GN 2.20</a>) concern the infinite lattice \(\mathbb Z^3\). Suppose that all excitations of a finitely supported Pauli operator lie in two boxes of width \(w\), and that the boxes are further apart than a constant times \(w\). Then the excitations in either box are exactly the excitations of some operator supported near that box. Informally, the distant box was not needed to create them, so no operator acts as a non-trivial string between the two.</p>
+<p><strong>Relation to the literature.</strong> Our statements differ from those of Haah (2011) in the following respects.</p><ul><li>We treat only Code 1, the cubic code. In Haah (2011), the theorem on strings concerns Codes 1–4, and the table of numbers of logical qubits also covers other codes.</li><li>Theorem A is set on a finite torus, whereas Conditions 1–4 of Haah (2011) are stated on the infinite lattice. It is narrower than the list of conditions in Haah (2011): it does not claim Conditions 3–4 there. Haah (2011) finds the code by solving equations for the commutation of corner operators. Here commutation is checked directly, and an explicit vector shows that the code space is not zero.</li><li>Theorem B, which is credited to Haah (2013), includes a formula for \(k(L)\) in terms of a polynomial ring. This formula is not part of the table in Haah (2011), which is described there as empirical and exact for \(2\le L\le200\). The closed formula in Theorem B is proved for the same range and is not claimed beyond it. The value at powers of two, without an upper limit on \(L\), is also in Haah (2013), together with values for other families of \(L\) that we do not treat.</li><li>Theorems C and D express the absence of strings through the local creation of excitations, whereas Haah (2011) bounds the length of non-trivial logical string segments of width \(w\). For the cubic code that bound is linear in \(w\), as is our separation threshold. We do not show here that the two formulations are equivalent. Bravyi and Haah (2011), <em>On the energy landscape of 3D spin Hamiltonians with topological order</em>, state a no-strings rule in terms of neutral clusters of defects, which is closer to our form. They note that the cubic code obeys it with constant 15, and that its neutral clusters can be created within distance 1 of the smallest cube enclosing them. The formal proof does not deform string segments, as Haah (2011) does. It takes the algebraic route of Haah's thesis (2013), and adds a dimension count that keeps the creating operator inside the box.</li></ul>
+<p><strong>Strategy.</strong> The terms of the code are of two types, products of \(\sigma^x\) and products of \(\sigma^z\). Every question about them becomes a question about bit patterns over \(\mathbb F_2\). Commutation reduces to the fact that patterns of opposite type overlap in an even number of qubits (<a class="ext" href="../index.html#B24d07144">[1, Lemma GN 1.25]</a>). The dimension of the code space is then determined by the ranks of the two families of patterns (<a class="ext" href="../index.html#B92bb1a7d">[1, Proposition GN 1.27]</a>).</p><p>The finer results come from algebra. Patterns on the lattice are encoded as polynomials in \(x,y,z\), and the excitations created by bit flips become combinations of two polynomials, \(1+x+y+z\) and \(1+xy+yz+zx\). Over a field containing a primitive cube root of unity, both vanish on an explicit line. Restriction to this line, the charge map, detects membership in the ideal they generate (<a class="ext" href="../index.html#B9d86d4b8">[1, Proposition GN 2.5]</a>). The charge map serves twice. The membership criterion enters the computation of \(\dim(R_L/I_L)\). On the infinite lattice, the vanishing of the charge on the ideal is combined with a comparison of degrees and a dimension count in a cube, to show that excitations in two distant boxes are separately creatable (<a class="own" href="#r-Be654114c">Proposition GN 2.14</a>).</p>
+<p><strong>Organisation.</strong> Section 2 fixes the notation, and Section 3 states the main results. Section 4 outlines the formal proof of commutation and of the existence of a non-zero code vector. Section 5 introduces the charge map and outlines the count of logical qubits. Section 6 outlines how syndromes are split between distant boxes and how the no-strings rule follows. Section 7 is a guide to the background. Every stage is carried out in <a class="ext" href="../index.html#paper-gn-cubic-code">[1]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Throughout, \(L\) is a positive integer and \(\mathbb F_2\) is the field with two elements. We write \(e_1,e_2,e_3\) for the unit vectors. The ring \(R\) of coordinates is \(\mathbb Z/L\) on the torus and \(\mathbb Z\) on the infinite lattice.</p>
+<div class="recall"><p><strong>Qubits.</strong> The set \(\mathrm{Qubit}(R)\) consists of the pairs \((u,j)\) with site \(u\in R^3\) and label \(j\in\{0,1\}\). Thus each site carries two qubits (<a class="ext" href="../index.html#Bd9d5e58b">[1, Definition GN 1.5]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bd9d5e58b">[1, Definition GN 1.5]</a></summary><div class="stmt exact"><p>Let \(R\) be a type. The <em>set of qubits</em> \(\mathrm{Qubit}(R)\) is the set of pairs \((u,j)\) with \(u\in R^3\) and \(j\in\{0,1\}\). The element \(u\) is a site and \(j\) is a label. The label \(0\) is the first qubit of the site and the label \(1\) is the second.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.Qubit</code> <span class="loc">Canon/Quantum/CubicCode/Qubit.lean:20–25</span></summary><pre><code>/-- The qubits of the cubic code on the lattice with coordinates in `R`: a site and one of the
+two labels, `0` for the qubit `1` of the site and `1` for its qubit `2`.
+
+See more: haah-local-stabilizer-codes p.4
+Convention: two qubits per site, the qubit 1 has label 0 and the qubit 2 label 1. -/
+abbrev Qubit (R : Type*) : Type _ := (Fin 3 → R) × Fin 2</code></pre></details></div>
+<div class="recall"><p><strong>Patterns of \(X\)-type.</strong> For \(v\in R^3\), the pattern \(\alpha_v\colon\mathrm{Qubit}(R)\to\mathbb F_2\) counts, modulo 2, the occurrences of each qubit in a fixed list translated by \(v\) (<a class="ext" href="../index.html#B2b74a026">[1, Definition GN 1.8]</a>). The list consists of the sites \(v,\ v+e_1+e_2,\ v+e_2+e_3,\ v+e_3+e_1\) with label 0, and \(v,\ v+e_1,\ v+e_2,\ v+e_3\) with label 1.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 5; <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B2b74a026">[1, Definition GN 1.8]</a></summary><div class="stmt exact"><p>Let \(R\) be a ring and \(v\in R^3\). Let \(\delta_q\) be the function on \(\mathrm{Qubit}(R)\) that is \(1\) at the qubit \(q\) and \(0\) elsewhere. The <em>pattern of the \(X\)-type generator based at \(v\)</em> is the finitely supported function \(\alpha_v\colon\mathrm{Qubit}(R)\to\mathbb F_2\). It is given by</p>\[\alpha_v=\sum_{j\in\{0,1\}}\ \sum_{o}\delta_{(v+o,\,j)}.\]<p>The inner sum runs over the entries \(o\) of the offset list of label \(j\) in <a class="ext" href="../index.html#B6e265951">[1, Definition GN 1.6]</a>, counted with repetition. The qubits are those of <a class="ext" href="../index.html#Bd9d5e58b">[1, Definition GN 1.5]</a>. The value of \(\alpha_v\) at a qubit is the number, modulo 2, of times the qubit occurs.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.xPattern</code> <span class="loc">Canon/Quantum/CubicCode.lean:49–57</span></summary><pre><code>/-- The pattern of the `X`-type generator `A_v` of Haah's cubic code (Code 1) based at the site
+`v`: the bit of a qubit is the number, modulo 2, of times it occurs among the qubit `1` of the
+sites `v`, `v + e₁ + e₂`, `v + e₂ + e₃`, `v + e₃ + e₁` and the qubit `2` of the sites `v`,
+`v + e₁`, `v + e₂`, `v + e₃`. Qubits that coincide are counted with multiplicity.
+
+See more: haah-local-stabilizer-codes p.5 ; haah-local-stabilizer-codes p.4
+Convention: Code 1 in the usual coordinates, with polynomials 1+xy+yz+zx and 1+x+y+z for the X-type generator, based at the corner of least coordinates; the qubit 1 has label 0 and the qubit 2 label 1. -/
+noncomputable def xPattern (v : Fin 3 → R) : Qubit R →₀ ZMod 2 :=
+  ∑ j : Fin 2, ((xOffsets j).map fun o =&gt; Finsupp.single (v + o, j) 1).sum</code></pre></details></div>
+<div class="recall"><p><strong>Patterns of \(Z\)-type.</strong> The pattern \(\beta_v\) is defined in the same way (<a class="ext" href="../index.html#B20fdfddb">[1, Definition GN 1.9]</a>). Its list consists of the sites \(v,\ v-e_1,\ v-e_2,\ v-e_3\) with label 0, and \(v,\ v-e_1-e_2,\ v-e_2-e_3,\ v-e_3-e_1\) with label 1.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 5; <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B20fdfddb">[1, Definition GN 1.9]</a></summary><div class="stmt exact"><p>Let \(R\) be a ring and \(v\in R^3\). Let \(\delta_q\) be the function on \(\mathrm{Qubit}(R)\) that is \(1\) at the qubit \(q\) and \(0\) elsewhere. The <em>pattern of the \(Z\)-type generator based at \(v\)</em> is the finitely supported function \(\beta_v\colon\mathrm{Qubit}(R)\to\mathbb F_2\). It is given by</p>\[\beta_v=\sum_{j\in\{0,1\}}\ \sum_{o}\delta_{(v+o,\,j)}.\]<p>The inner sum runs over the entries \(o\) of the offset list of label \(j\) in <a class="ext" href="../index.html#B180007ba">[1, Definition GN 1.7]</a>, counted with repetition. The value of \(\beta_v\) at a qubit is the number, modulo 2, of times the qubit occurs.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.zPattern</code> <span class="loc">Canon/Quantum/CubicCode.lean:59–68</span></summary><pre><code>/-- The pattern of the `Z`-type generator `B_v` of Haah's cubic code (Code 1) based at the site
+`v`: the bit of a qubit is the number, modulo 2, of times it occurs among the qubit `1` of the
+sites `v`, `v - e₁`, `v - e₂`, `v - e₃` and the qubit `2` of the sites `v`, `v - e₁ - e₂`,
+`v - e₂ - e₃`, `v - e₃ - e₁`. It is the pattern of `A_v` inverted about `v`, with the two qubits
+of every site exchanged.
+
+See more: haah-local-stabilizer-codes p.5 ; haah-local-stabilizer-codes p.4
+Convention: the inverse of xPattern, based at the corner of greatest coordinates; the qubit 1 has label 0 and the qubit 2 label 1. -/
+noncomputable def zPattern (v : Fin 3 → R) : Qubit R →₀ ZMod 2 :=
+  ∑ j : Fin 2, ((zOffsets j).map fun o =&gt; Finsupp.single (v + o, j) 1).sum</code></pre></details></div>
+<p>The two lists are those of <a class="ext" href="../index.html#B6e265951">[1, Definition GN 1.6]</a> and <a class="ext" href="../index.html#B180007ba">[1, Definition GN 1.7]</a>.</p><p><strong>Operators on the torus.</strong> Let \(\mathcal H_L\) be the space of complex functions on the bit strings \(\mathrm{Qubit}(\mathbb Z/L)\to\mathbb F_2\). For a bit pattern \(\gamma\), let \(X(\gamma)\) and \(Z(\gamma)\) be the products of \(\sigma^x\), respectively \(\sigma^z\), over the qubits where \(\gamma\) is 1. The <em>cube terms</em> are \(A_v=X(\alpha_v)\) and \(B_v=Z(\beta_v)\) for \(v\in(\mathbb Z/L)^3\). They generate the group \(\mathcal S_L\), and \(\mathcal C_L\) is the space of vectors fixed by every \(A_v\) and every \(B_v\). These are the objects of <a class="own" href="#r-Bb4208e8a">Theorem GN 1.29</a>.</p>
+<div class="recall"><p><strong>Support.</strong> The support of an operator is the set of sites belonging to every finite set \(S\) for which the operator has the form \(A\otimes\mathrm{Id}\) with \(A\) acting on \(S\) (<a class="ext" href="../index.html#B1c99a402">[1, Definition GN 1.20]</a>). Here the sites of the system are the individual qubits.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1c99a402">[1, Definition GN 1.20]</a></summary><div class="stmt exact"><p>Let \(O\) be an operator on the space of complex functions on the configurations of all sites, with sites \(X\) and states \(V_x\) as above. The <em>support</em> \(\operatorname{supp}(O)\) is the set of sites \(u\) with the following property. For every finite set \(S\) of sites, if there is a matrix \(A\) on the configurations on \(S\) with \(O=A\otimes\mathrm{Id}\), then \(u\in S\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.support</code> <span class="loc">Canon/Quantum/SiteOperator.lean:37–47</span></summary><pre><code>/-- The support of an operator `O` on a system with sites `X` and basis states `L x` at the site
+`x`: the set of the sites that belong to every set `S` of sites for which `O` is of the form
+`A ⊗ Id`, with an operator `A` on the tensor factors in `S` and the identity on the others. It is
+the smallest such set: the operator acts only on the tensor factors in its support, and it is
+of the form `A ⊗ Id` for a set `S` of sites exactly when `S` contains its support. A multiple of
+the identity has empty support.
+
+See more: rowell-wang-math-tqc p.30
+Convention: an operator is supported on a set S of sites when it is A ⊗ Id for an operator A on the tensor factors in S; its support is the smallest such set. -/
+def support (O : EuclideanSpace ℂ (∀ x, L x) →L[ℂ] EuclideanSpace ℂ (∀ x, L x)) : Set X :=
+  {x | ∀ S : Finset X, (∃ A : Matrix (∀ i : S, L i) (∀ i : S, L i) ℂ, O = localOpOn S A) → x ∈ S}</code></pre></details></div>
+<div class="recall"><p><strong>Transport.</strong> A bijection \(\varepsilon\) between two sets of qubits carries an operator \(A\) to an operator \(\varepsilon_*A\) by relabelling the bit strings that index its matrix entries (<a class="ext" href="../index.html#Ba7a313be">[1, Definition GN 1.18]</a>). For \(a\in(\mathbb Z/L)^3\) we write \(\varepsilon_a\) for the shift \((u,j)\mapsto(u+a,j)\).</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba7a313be">[1, Definition GN 1.18]</a></summary><div class="stmt exact"><p>Let \(\iota\) and \(\kappa\) be finite types with decidable equality. Let \(\varepsilon\colon\iota\to\kappa\) be a bijection. Let \(A\) be an operator on the space \(\mathcal H_\iota\) of complex functions on the bit strings \(\iota\to\mathbb F_2\).</p><p>The <em>transport of \(A\) along the relabelling \(\varepsilon\)</em> is the operator \(\varepsilon_*A\) on \(\mathcal H_\kappa\). Its matrix entry at bit strings \(\mathbf x,\mathbf y\colon\kappa\to\mathbb F_2\) is the entry of \(A\) at the bit strings \(\mathbf x\circ\varepsilon\) and \(\mathbf y\circ\varepsilon\). Matrix entries are taken in the basis of bit strings.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.relabel</code> <span class="loc">Canon/Quantum/Relabel.lean:17–30</span></summary><pre><code>/-- Transport of an operator along a relabelling `e : ι ≃ κ` of the qubits of a register: the
+operator `A` on the register indexed by `ι` becomes the operator on the register indexed by `κ`
+whose matrix entry at the bit strings `x`, `y` is the entry of `A` at the bit strings `x ∘ e`,
+`y ∘ e`, whose bit at `j` is the bit of `x`, `y` at `e j`. This is the operator `W A W⁻¹`, where `W`
+is the unitary map sending the basis vector of a bit string `x : ι → ZMod 2` to the basis vector of
+`x ∘ e.symm`. The transport is linear and multiplicative, commutes with adjoints, and carries an
+operator acting on the qubit `j` to the same operator acting on the qubit `e j`.
+
+See more: standard textbooks -/
+noncomputable def relabel (e : ι ≃ κ)
+    (A : EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2)) :
+    EuclideanSpace ℂ (κ → ZMod 2) →L[ℂ] EuclideanSpace ℂ (κ → ZMod 2) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ)
+    (Matrix.of fun x y : κ → ZMod 2 =&gt; (Matrix.toEuclideanCLM (𝕜 := ℂ)).symm A (x ∘ e) (y ∘ e))</code></pre></details></div>
+<div class="recall"><p><strong>Pauli group.</strong> The Pauli group consists of the operators \(\mathrm i^aX(\gamma)Z(\delta)\) with \(a\in\mathbb N\) and bit patterns \(\gamma,\delta\) (<a class="ext" href="../index.html#B8ec22ff4">[1, Definition GN 1.22]</a>). Only the four phases \(1,\mathrm i,-1,-\mathrm i\) occur.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B8ec22ff4">[1, Definition GN 1.22]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. The <em>Pauli group</em> \(\mathcal P_\iota\) is the subgroup of the unitary group of operators on \(\mathcal H_\iota\) defined as follows. It consists of the unitary operators \(P\) for which there are \(a\in\mathbb N\) and bit strings \(\gamma,\delta\colon\iota\to\mathbb F_2\) with \(P=\mathrm{i}^{a}X(\gamma)Z(\delta)\).</p><p>The product \(X(\gamma)Z(\delta)\) applies \(Z(\delta)\) first. The definition verifies that this set contains the identity and is closed under products and inverses.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliGroup</code> <span class="loc">Canon/Quantum/Stabilizer.lean:32–51</span></summary><pre><code>variable (ι) in
+/-- The Pauli group of the register of qubits indexed by `ι`: the group of the unitary operators
+`i ^ a • X(x) Z(z)`, where `X(x)` is the product of the `σˣ` on the qubits `j` with `x j = 1` and
+`Z(z)` that of the `σᶻ` on the qubits with `z j = 1`. Since `σʸ = i σˣ σᶻ`, these are the operators
+`λ P₁ ⊗ … ⊗ Pₙ` with `λ ∈ {1, i, -1, -i}` and each `Pⱼ` one of `I, σˣ, σʸ, σᶻ`: the subgroup
+generated by `i I` and all `σˣ` and `σᶻ` on single qubits.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+def pauliGroup : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) where
+  carrier := {P | ∃ (a : ℕ) (x z : ι → ZMod 2),
+    (P : QubitSpace ι →L[ℂ] QubitSpace ι) = Complex.I ^ a • (pauliXString x * pauliZString z)}
+  one_mem' := ⟨0, 0, 0, by simp [pauliXString_zero, pauliZString_zero]⟩
+  mul_mem' := by
+    rintro P P' ⟨a, x, z, hP⟩ ⟨a', x', z', hP'⟩
+    obtain ⟨b, hb⟩ := exists_I_pow_smul_pauliString_mul a a' x z x' z'
+    exact ⟨b, x + x', z + z', by rw [Submonoid.coe_mul, hP, hP', hb]⟩
+  inv_mem' := by
+    rintro P ⟨a, x, z, hP⟩
+    obtain ⟨b, hb⟩ := exists_star_I_pow_smul_pauliString a x z
+    exact ⟨b, x, z, by rw [← Unitary.star_eq_inv, Unitary.coe_star, hP, hb]⟩</code></pre></details></div>
+<div class="recall"><p><strong>Stabilizer group.</strong> A stabilizer group is a commutative group of Pauli operators that does not contain \(-\mathrm{Id}\) (<a class="ext" href="../index.html#Bdf02a163">[1, Definition GN 1.23]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bdf02a163">[1, Definition GN 1.23]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. Let \(S\) be a subgroup of the unitary group of operators on \(\mathcal H_\iota\). Call \(S\) a <em>stabilizer group</em> when three conditions hold.</p><ol><li>Every element of \(S\) lies in the Pauli group \(\mathcal P_\iota\).</li><li>Any two elements of \(S\) commute.</li><li>The operator \(-\mathrm{Id}\) is not an element of \(S\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Quantum.IsStabilizerGroup</code> <span class="loc">Canon/Quantum/Stabilizer.lean:62–72</span></summary><pre><code>/-- A stabilizer group on a register of qubits: a group of Pauli operators that is abelian and does
+not contain `-I`.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+structure IsStabilizerGroup (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) : Prop where
+  /-- The elements are Pauli operators. -/
+  le_pauliGroup : S ≤ pauliGroup ι
+  /-- Any two elements commute. -/
+  commute : ∀ s ∈ S, ∀ t ∈ S, Commute s t
+  /-- The operator `-I` is not an element. -/
+  neg_one_notMem : (-1 : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) ∉ S</code></pre></details></div>
+<div class="recall"><p><strong>Code space.</strong> The code space of a group of unitary operators is the subspace of vectors fixed by all its elements (<a class="ext" href="../index.html#B78026d48">[1, Definition GN 1.24]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B78026d48">[1, Definition GN 1.24]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. Let \(S\) be a subgroup of the unitary group of operators on \(\mathcal H_\iota\). The <em>code space</em> \(\mathcal H^{S}\) of \(S\) is the subspace of \(\mathcal H_\iota\) of the vectors \(\psi\) with \(s\psi=\psi\) for every \(s\in S\). It is the intersection of the eigenspaces of eigenvalue \(1\) of the elements of \(S\). The definition is made for every such subgroup, not only for stabilizer groups.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.stabilizerCodeSpace</code> <span class="loc">Canon/Quantum/Stabilizer.lean:74–82</span></summary><pre><code>/-- The code space of a stabilizer group `S`: the subspace of the vectors `ψ` with `s ψ = ψ` for
+every `s` in `S`, the joint eigenspace of eigenvalue `1`. The formula is kept for every group of
+unitary operators.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+noncomputable def stabilizerCodeSpace (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) :
+    Submodule ℂ (QubitSpace ι) :=
+  ⨅ s ∈ S, Module.End.eigenspace
+    ((s : QubitSpace ι →L[ℂ] QubitSpace ι) : QubitSpace ι →ₗ[ℂ] QubitSpace ι) 1</code></pre></details></div>
+<div class="recall"><p><strong>The torus ring.</strong> The ring \(R_L\) is the quotient of \(\mathbb F_2[x,y,z]\) by the ideal generated by \(x^L-1\), \(y^L-1\) and \(z^L-1\) (<a class="ext" href="../index.html#B88d797fc">[1, Definition GN 1.33]</a>).</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B88d797fc">[1, Definition GN 1.33]</a></summary><div class="stmt exact"><p>Let \(L\) be a natural number. The <em>ring of patterns on the torus</em> \(R_L\) is the quotient of the polynomial ring \(\mathbb F_2[x,y,z]\) by the ideal generated by \(x^{L}-1\), \(y^{L}-1\) and \(z^{L}-1\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.torusRing</code> <span class="loc">Canon/Quantum/CubicCode/TorusRing.lean:26–33</span></summary><pre><code>/-- The ring `R_L = 𝔽₂[x, y, z] / (x ^ L - 1, y ^ L - 1, z ^ L - 1)` of patterns on the sites of
+the `L × L × L` torus.
+
+See more: standard textbooks
+Convention: meant for `L ≥ 1`; at `L = 0`, outside the source's domain, the relations vanish and the default is the polynomial ring. -/
+abbrev torusRing : Type :=
+  MvPolynomial (Fin 3) (ZMod 2) ⧸
+    Ideal.span (Set.range fun i : Fin 3 =&gt; (X i : MvPolynomial (Fin 3) (ZMod 2)) ^ L - 1)</code></pre></details></div>
+<div class="recall"><p><strong>The cubic ideal.</strong> The ideal \(I_L\subset R_L\) is generated by the images of \(1+x+y+z\) and \(1+xy+yz+zx\) (<a class="ext" href="../index.html#B5b8a9991">[1, Definition GN 1.34]</a>).</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5b8a9991">[1, Definition GN 1.34]</a></summary><div class="stmt exact"><p>Let \(L\) be a natural number. The <em>cubic ideal</em> \(I_L\) is the ideal of the ring \(R_L\) of <a class="ext" href="../index.html#B88d797fc">[1, Definition GN 1.33]</a> generated by the images of \(1+x+y+z\) and \(1+xy+yz+zx\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.cubicIdeal</code> <span class="loc">Canon/Quantum/CubicCode/TorusRing.lean:35–41</span></summary><pre><code>/-- The ideal `I_L` of `R_L` generated by `1 + x + y + z` and `1 + x y + y z + z x`, the two
+polynomials of Haah's cubic code.
+
+See more: standard textbooks -/
+noncomputable def cubicIdeal : Ideal (torusRing L) :=
+  Ideal.span {Ideal.Quotient.mk _ (1 + X 0 + X 1 + X 2),
+    Ideal.Quotient.mk _ (1 + X 0 * X 1 + X 1 * X 2 + X 2 * X 0)}</code></pre></details></div>
+<p><strong>Operators on the infinite lattice.</strong> Here we work with Pauli operators up to phase. A <em>Pauli pattern</em> is a finitely supported function \(P\colon\mathrm{Qubit}(\mathbb Z)\to\mathbb F_2\times\mathbb F_2\). Its value at a qubit is a pair consisting of an \(x\)-bit and a \(z\)-bit.</p>
+<div class="recall"><p><strong>Commutation form.</strong> For Pauli patterns \(P\) and \(Q\), the element \(\omega(P,Q)\in\mathbb F_2\) is the number, modulo 2, of qubits at which they carry anticommuting Pauli matrices (<a class="ext" href="../index.html#B943d142c">[1, Definition GN 1.21]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B943d142c">[1, Definition GN 1.21]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a type. Let \(P,Q\colon\iota\to\mathbb F_2\times\mathbb F_2\) be finitely supported functions. Each gives at a qubit a pair of an \(x\)-bit and a \(z\)-bit. The pair \((1,0)\) stands for \(\sigma^x\) and \((0,1)\) stands for \(\sigma^z\). The pair \((1,1)\) stands for \(\sigma^y\) and \((0,0)\) for the identity.</p><p>The <em>commutation form</em> \(\omega(P,Q)\in\mathbb F_2\) is the sum over the qubits \(i\) at which \(P\) is non-zero of \(a_1(Q_i)_2+a_2(Q_i)_1\). Here \(P_i=(a_1,a_2)\) and \(Q_i=((Q_i)_1,(Q_i)_2)\). The sum is taken in \(\mathbb F_2\).</p><p>This is the number, modulo 2, of qubits at which the two operators carry anticommuting Pauli matrices.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliForm</code> <span class="loc">Canon/Quantum/PauliCommutation.lean:22–30</span></summary><pre><code>/-- The commutation form of two finitely supported Pauli operators up to phase, each given by its
+`x`-bit and `z`-bit at every qubit: the number, modulo 2, of qubits at which the two operators
+carry anticommuting Pauli matrices. It is `1` exactly when the operators anticommute and `0`
+exactly when they commute.
+
+See more: haah-local-stabilizer-codes p.2
+Convention: the pair at a qubit is (x-bit, z-bit): (1, 0) is σˣ, (0, 1) is σᶻ, (1, 1) is σʸ and (0, 0) the identity. -/
+def pauliForm (P Q : ι →₀ ZMod 2 × ZMod 2) : ZMod 2 :=
+  P.sum fun i a =&gt; a.1 * (Q i).2 + a.2 * (Q i).1</code></pre></details></div>
+<div class="recall"><p><strong>Generators.</strong> The labels are \((A,v)\) and \((B,v)\) with \(v\in\mathbb Z^3\), and we say that such a label is based at \(v\). The generator \(g_{(A,v)}\) has \(x\)-bits \(\alpha_v\) and no \(z\)-bits, while \(g_{(B,v)}\) has \(z\)-bits \(\beta_v\) and no \(x\)-bits (<a class="ext" href="../index.html#Ba4b86a23">[1, Definition GN 2.15]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 4; <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba4b86a23">[1, Definition GN 2.15]</a></summary><div class="stmt exact"><p>The label set is the disjoint union \(\mathbb Z^3\sqcup\mathbb Z^3\). A label is written \((A,v)\) or \((B,v)\) with \(v\in\mathbb Z^3\). The <em>generator labelled by \(t\)</em> is a finitely supported function \(g_t\colon\mathrm{Qubit}(\mathbb Z)\to\mathbb F_2\times\mathbb F_2\). Its values are pairs of an \(x\)-bit and a \(z\)-bit.</p><p>For \(t=(A,v)\) the value of \(g_t\) at a qubit \(q\) is \((\alpha_v(q),0)\), where \(\alpha_v\) is the pattern <a class="ext" href="../index.html#B2b74a026">[1, Definition GN 1.8]</a>. For \(t=(B,v)\) the value is \((0,\beta_v(q))\), where \(\beta_v\) is the pattern <a class="ext" href="../index.html#B20fdfddb">[1, Definition GN 1.9]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.generator</code> <span class="loc">Canon/Quantum/CubicCode/Lattice.lean:22–31</span></summary><pre><code>/-- The generators of the cubic code on `ℤ³` as Pauli operators up to phase: the label `inl v`
+stands for `A_v`, the product of `σˣ` over the pattern of `A_v`, and `inr v` for `B_v`, the
+product of `σᶻ` over the pattern of `B_v`.
+
+See more: haah-local-stabilizer-codes p.4 ; haah-local-stabilizer-codes p.5
+Convention: Sum.inl labels the X-type and Sum.inr the Z-type generators, each by its base site. -/
+noncomputable def generator :
+    (Fin 3 → ℤ) ⊕ (Fin 3 → ℤ) → (Qubit ℤ →₀ ZMod 2 × ZMod 2) :=
+  Sum.elim (fun v =&gt; (xPattern v).mapRange (fun a =&gt; (a, 0)) rfl)
+    fun v =&gt; (zPattern v).mapRange (fun a =&gt; (0, a)) rfl</code></pre></details></div>
+<div class="recall"><p><strong>Excitations.</strong> The excitation set \(\mathrm{Exc}(P)\) is the set of labels \(t\) with \(\omega(P,g_t)=1\) (<a class="ext" href="../index.html#B64aac67f">[1, Definition GN 2.16]</a>). It is a set of labels, not of sites. For a set \(B\) of sites we write \(\mathrm{Exc}(P)|_B\) for the set of labels in \(\mathrm{Exc}(P)\) based at a site of \(B\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 20; <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B64aac67f">[1, Definition GN 2.16]</a></summary><div class="stmt exact"><p>Let \(P\colon\mathrm{Qubit}(\mathbb Z)\to\mathbb F_2\times\mathbb F_2\) be a finitely supported function. The <em>excitation set</em> \(\mathrm{Exc}(P)\) of \(P\) is the set of labels \(t\) with \(\omega(P,g_t)=1\). Here \(\omega\) is the commutation form <a class="ext" href="../index.html#B943d142c">[1, Definition GN 1.21]</a> and \(g_t\) is the generator <a class="ext" href="../index.html#Ba4b86a23">[1, Definition GN 2.15]</a>. The set \(\mathrm{Exc}(P)\) is a set of labels, not of sites.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.excitation</code> <span class="loc">Canon/Quantum/CubicCode/Lattice.lean:33–39</span></summary><pre><code>/-- The excitation set of a Pauli operator with finite support on `ℤ³`, taken up to phase: the
+set of the generators of the cubic code that anticommute with it.
+
+See more: haah-local-stabilizer-codes p.20 ; haah-local-stabilizer-codes p.2 -/
+noncomputable def excitation (P : Qubit ℤ →₀ ZMod 2 × ZMod 2) :
+    Set ((Fin 3 → ℤ) ⊕ (Fin 3 → ℤ)) :=
+  {t | pauliForm P (generator t) = 1}</code></pre></details></div>
+<div class="recall"><p><strong>Boxes.</strong> For \(v\in\mathbb Z^3\) and \(w\in\mathbb N\), \(\mathrm{Box}(v,w)\) is the set of \(u\in\mathbb Z^3\) with \(v_i\le u_i&lt;v_i+w\) for \(i=1,2,3\) (<a class="ext" href="../index.html#B45463922">[1, Definition GN 2.17]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-haah-local-stabilizer-codes">Haah (2011)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B45463922">[1, Definition GN 2.17]</a></summary><div class="stmt exact"><p>Let \(v\in\mathbb Z^3\) and let \(w\) be a natural number. The <em>box of width \(w\) with least corner \(v\)</em> is the set \(\mathrm{Box}(v,w)\) of the \(u\in\mathbb Z^3\) with \(v_i\le u_i&lt;v_i+w\) for \(i=1,2,3\). It has \(w^3\) sites.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CubicCode.box</code> <span class="loc">Canon/Quantum/CubicCode/Lattice.lean:41–46</span></summary><pre><code>/-- The box of width `w` with least corner `v`: the cube of the `w ^ 3` sites `v + a`, with every
+coordinate of `a` in `{0, …, w - 1}`.
+
+See more: haah-local-stabilizer-codes p.11 -/
+def box (v : Fin 3 → ℤ) (w : ℕ) : Set (Fin 3 → ℤ) :=
+  {u | ∀ i, v i ≤ u i ∧ u i &lt; v i + w}</code></pre></details></div>
+<p>Distances on \(\mathbb Z^3\) are \(\ell^\infty\) distances. For a real number \(\alpha\), we call \(\mathrm{Box}(v_1,w)\) and \(\mathrm{Box}(v_2,w)\) <em>\(\alpha\)-separated</em> if \(\alpha w&lt;\operatorname{dist}(x,y)\) for all \(x\) in the first and all \(y\) in the second. We say that a Pauli pattern \(Q\) is <em>supported within distance \(d\)</em> of a box if every qubit at which \(Q\) is non-zero has its site within distance \(d\) of some site of the box. The scalar \(\alpha\) is not to be confused with the patterns \(\alpha_v\).</p>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the code on the torus.</p>
+<div class="res theorem" id="r-Bb4208e8a"><p class="rhead"><b>Theorem A <span class="alt">(Theorem GN 1.29)</span>.</b></p><div class="stmt"><p>Let \(L\ge1\).</p><ol><li>For every \(v\in(\mathbb Z/L)^3\), the support of \(A_v\) is contained in the set of qubits with site in \(v+\{0,1\}^3\), and the support of \(B_v\) is contained in the set of qubits with site in \(v-\{0,1\}^3\), where \(\{0,1\}^3\) is read in \((\mathbb Z/L)^3\).</li><li>For all \(v,a\in(\mathbb Z/L)^3\), \(\varepsilon_{a*}A_v=A_{v+a}\) and \(\varepsilon_{a*}B_v=B_{v+a}\).</li><li>For all \(u,v\in(\mathbb Z/L)^3\), the operators \(A_u\) and \(A_v\) commute, \(B_u\) and \(B_v\) commute, and \(A_u\) and \(B_v\) commute.</li><li>The group \(\mathcal S_L\) is a stabilizer group.</li><li>The code space of \(\mathcal S_L\) is \(\mathcal C_L\).</li><li>The space \(\mathcal C_L\) is not zero.</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Haah (2011), Local stabilizer codes in three dimensions without string logical operators, p. 4 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this is due to Haah (2011), who introduced the cubic code and its commuting, translation-invariant cube terms. The statement here spells out the basic properties of the code separately.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(L\) be a non-zero natural number. Let \(A_v\) and \(B_v\) be the cube terms on \(\mathcal H_L\) for \(v\in(\mathbb Z/L)^3\), and let \(\mathcal S_L\) and \(\mathcal C_L\) be the stabilizer group and the code space of the cubic code. Then the following six statements hold.</p><ol>
+<li>For every \(v\in(\mathbb Z/L)^3\), the support of \(A_v\) is contained in the set of qubits whose site is \(v+a\) for some \(a\in\{0,1\}^3\). The support of \(B_v\) is contained in the set of qubits whose site is \(v-a\) for some \(a\in\{0,1\}^3\). Here \(a\) is read in \(\mathbb Z/L\). The support is that of <a class="ext" href="../index.html#B1c99a402">[1, Definition GN 1.20]</a>, for the system whose sites are the qubits of \(\mathrm{Qubit}(\mathbb Z/L)\) and whose basis states at each qubit are the elements of \(\mathbb F_2\).</li>
+<li>For all \(v,a\in(\mathbb Z/L)^3\), let \(\varepsilon_a\) be the bijection of \(\mathrm{Qubit}(\mathbb Z/L)\) sending \((u,j)\) to \((u+a,j)\). Then the transport <a class="ext" href="../index.html#Ba7a313be">[1, Definition GN 1.18]</a> satisfies \(\varepsilon_{a*}A_v=A_{v+a}\) and \(\varepsilon_{a*}B_v=B_{v+a}\).</li>
+<li>For all \(u,v\in(\mathbb Z/L)^3\), the operators \(A_u\) and \(A_v\) commute, the operators \(B_u\) and \(B_v\) commute, and the operators \(A_u\) and \(B_v\) commute.</li>
+<li>The group \(\mathcal S_L\) is a stabilizer group in the sense of <a class="ext" href="../index.html#Bdf02a163">[1, Definition GN 1.23]</a>.</li>
+<li>The code space of \(\mathcal S_L\) in the sense of <a class="ext" href="../index.html#B78026d48">[1, Definition GN 1.24]</a> equals \(\mathcal C_L\).</li>
+<li>The code space \(\mathcal C_L\) is not the zero subspace.</li></ol></div><p class="src"><a href="../index.html#Bb4208e8a">Open Theorem GN 1.29 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.CubicCode.isStabilizerCode_proved</code> <span class="loc">Canon/Quantum/CubicCode/Proofs/StabilizerCode.lean:128–190</span></summary><pre><code>/-- **Haah's cubic code is a commuting translation-invariant stabilizer code.** The strings of the
+two patterns commute because the patterns overlap evenly, and the indicator of the span of the
+`X`-type patterns is a non-zero vector fixed by all of them, hence by the group that they
+generate.
+
+Route: direct. The source turns the commutation of the generators at every relative position into
+linear equations on the commutation relations of the corner operators, and finds this code among
+their solutions by an exhaustive search; neither is used. Here the overlaps are paired by
+exchanging the two offset lists (`CubicCode.sum_single_dotProduct_offsets_eq_zero`). That the code
+space is not zero, and so `-I` not in the group, is shown by an explicit vector that all the cube
+terms fix (`Quantum.exists_ne_zero_forall_string_eq_self`); the source takes it for granted. -/
+theorem isStabilizerCode_proved (L : ℕ) [NeZero L] :
+    (∀ v : Fin 3 → ZMod L,
+      support (L := fun _ : Qubit (ZMod L) =&gt; ZMod 2) (xTerm L v) ⊆
+        {q | ∃ a : Fin 3 → Fin 2, q.1 = v + fun i =&gt; ((a i : ℕ) : ZMod L)} ∧
+      support (L := fun _ : Qubit (ZMod L) =&gt; ZMod 2) (zTerm L v) ⊆
+        {q | ∃ a : Fin 3 → Fin 2, q.1 = v - fun i =&gt; ((a i : ℕ) : ZMod L)}) ∧
+    (∀ v w : Fin 3 → ZMod L,
+      relabel (Equiv.prodCongr (Equiv.addRight w) (Equiv.refl (Fin 2))) (xTerm L v) =
+        xTerm L (v + w) ∧
+      relabel (Equiv.prodCongr (Equiv.addRight w) (Equiv.refl (Fin 2))) (zTerm L v) =
+        zTerm L (v + w)) ∧
+    (∀ u v : Fin 3 → ZMod L, Commute (xTerm L u) (xTerm L v) ∧
+      Commute (zTerm L u) (zTerm L v) ∧ Commute (xTerm L u) (zTerm L v)) ∧
+    IsStabilizerGroup (stabilizerGroup L) ∧
+    stabilizerCodeSpace (stabilizerGroup L) = codeSpace L ∧
+    codeSpace L ≠ ⊥ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Section 4 outlines the formal proof. Patterns of opposite type overlap evenly (<a class="ext" href="../index.html#B24d07144">[1, Lemma GN 1.25]</a>), so the terms commute by the sign rule <a class="ext" href="../index.html#B72282ed7">[1, Lemma GN 1.16]</a>. The same orthogonality gives a non-zero vector fixed by all terms (<a class="ext" href="../index.html#B44c73029">[1, Lemma GN 1.28]</a>). This vector shows that \(\mathcal C_L\ne0\) and that \(-\mathrm{Id}\notin\mathcal S_L\). The terms are Pauli operators, and a vector fixed by the generators is fixed by the group. The statements on supports and translations follow from the corresponding properties of the patterns \(\alpha_v\) and \(\beta_v\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first prove two facts that several of the six statements use.</p>
+<p><em>Commutation.</em> Any two \(X\)-strings commute by <a class="ref leanonly">Quantum.commute_pauliXString</a>, so \(A_u\) and \(A_v\) commute. Any two \(Z\)-strings commute by <a class="ref leanonly">Quantum.commute_pauliZString</a>, so \(B_u\) and \(B_v\) commute.</p>
+<p>By <a class="ref leanonly">Quantum.CubicCode.xPattern_dotProduct_zPattern</a>, the dot product \(\alpha_u\cdot\beta_v\) is \(0\). By <a class="ref leanonly">Quantum.commute_pauliXString_pauliZString</a>, an \(X\)-string and a \(Z\)-string whose patterns have dot product \(0\) commute. So \(A_u\) and \(B_v\) commute. This is the third statement.</p>
+<p><em>A fixed vector.</em> By <a class="ref leanonly">Quantum.CubicCode.xPattern_dotProduct_zPattern</a>, the families \((\alpha_v)_v\) and \((\beta_v)_v\) have pairwise dot product \(0\). So <a class="ext" href="../index.html#B44c73029">[1, Lemma GN 1.28]</a> gives a non-zero vector \(\psi_0\in\mathcal H_L\) with \(A_v\psi_0=\psi_0\) and \(B_v\psi_0=\psi_0\) for every \(v\).</p>
+<p><em>First statement.</em> By <a class="ref leanonly">Quantum.support_pauliXString_subset</a>, the support of \(A_v=X(\alpha_v)\) lies in the set of qubits where \(\alpha_v\) is non-zero. By <a class="ref leanonly">Quantum.CubicCode.xPattern_ne_zero_subset</a>, every such qubit has its site of the form \(v+a\) with \(a\in\{0,1\}^3\).</p>
+<p>The same argument applies to \(B_v\). It uses <a class="ref leanonly">Quantum.support_pauliZString_subset</a> and <a class="ref leanonly">Quantum.CubicCode.zPattern_ne_zero_subset</a>, and gives sites of the form \(v-a\).</p>
+<p><em>Second statement.</em> Let \(\varepsilon_a\) be the shift by \(a\). By <a class="ref leanonly">Quantum.relabel_pauliXString</a>, transport along \(\varepsilon_a\) carries \(X(\alpha_v)\) to \(X(\alpha_v\circ\varepsilon_a^{-1})\).</p>
+<p>So it is enough to show that \(\alpha_v\circ\varepsilon_a^{-1}=\alpha_{v+a}\). We check this at each qubit \(q\). By <a class="ref leanonly">Quantum.CubicCode.xPattern_translate</a>, the value of \(\alpha_v\) at the qubit \((q_1-a,q_2)\), that is, \(q\) moved back by \(a\), equals the value of \(\alpha_{v+a}\) at \(q\).</p>
+<p>A direct simplification, rewriting subtraction as addition of the negative and unfolding the map on pairs, finishes the check. The case of \(B_v\) is identical, with <a class="ref leanonly">Quantum.relabel_pauliZString</a> and <a class="ref leanonly">Quantum.CubicCode.zPattern_translate</a> in place of the \(X\)-string lemmas.</p>
+<p><em>Fourth statement.</em> We prove the three conditions of a stabilizer group <a class="ext" href="../index.html#Bdf02a163">[1, Definition GN 1.23]</a> for \(\mathcal S_L\). This group is generated by the \(A_v\) and \(B_v\).</p>
+<p>For the Pauli condition, it suffices to show that each generator lies in the Pauli group <a class="ext" href="../index.html#B8ec22ff4">[1, Definition GN 1.22]</a>, because that group is a subgroup. We have \(A_v=X(\alpha_v)Z(0)\) and \(B_v=X(0)Z(\beta_v)\). Here \(Z(0)\) and \(X(0)\) are the identity by <a class="ref leanonly">Quantum.pauliZString_zero</a> and <a class="ref leanonly">Quantum.pauliXString_zero</a>, and we take the exponent of \(\mathrm{i}\) to be \(0\).</p>
+<p>For commutativity, the generators commute pairwise by the commutation facts above, in all four combinations of types. By <a class="ref leanonly">CubicCode.commute_of_mem_closure</a>, a group generated by pairwise commuting elements is commutative.</p>
+<p>For \(-\mathrm{Id}\notin\mathcal S_L\), the vector \(\psi_0\) is fixed by every generator. By <a class="ref leanonly">CubicCode.neg_one_notMem_closure_of_fixed</a>, unitary operators with a common non-zero fixed vector generate a group that does not contain \(-\mathrm{Id}\). Every element of such a group fixes that vector, while \(-\mathrm{Id}\) sends \(\psi_0\) to \(-\psi_0\neq\psi_0\).</p>
+<p><em>Fifth statement.</em> By <a class="ref leanonly">Quantum.CubicCode.stabilizerCodeSpace_stabilizerGroup</a>, the code space of \(\mathcal S_L\) in the sense of <a class="ext" href="../index.html#B78026d48">[1, Definition GN 1.24]</a> equals \(\mathcal C_L\). The reason is that a vector fixed by the generators is fixed by the group they generate.</p>
+<p><em>Sixth statement.</em> The vector \(\psi_0\) is non-zero and is fixed by all \(A_v\) and \(B_v\). So it lies in \(\mathcal C_L\), which is therefore not the zero subspace.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/CubicCode/Proofs/StabilizerCode.lean:128–190</span></summary><pre><code> by
+  have hcomm : ∀ u v : Fin 3 → ZMod L, Commute (xTerm L u) (xTerm L v) ∧
+      Commute (zTerm L u) (zTerm L v) ∧ Commute (xTerm L u) (zTerm L v) := fun u v =&gt;
+    ⟨commute_pauliXString _ _, commute_pauliZString _ _,
+      commute_pauliXString_pauliZString (xPattern_dotProduct_zPattern u v)⟩
+  obtain ⟨ψ₀, hψ₀, hx₀, hz₀⟩ := exists_ne_zero_forall_string_eq_self
+    (fun v : Fin 3 → ZMod L =&gt; ⇑(xPattern v)) (fun v =&gt; ⇑(zPattern v))
+    xPattern_dotProduct_zPattern
+  refine ⟨fun v =&gt; ⟨?_, ?_⟩, fun v w =&gt; ⟨?_, ?_⟩, hcomm, ⟨?_, fun s hs t ht =&gt; ?_, ?_⟩, ?_, ?_⟩
+  · exact fun q hq =&gt; xPattern_ne_zero_subset v q (support_pauliXString_subset _ hq)
+  · exact fun q hq =&gt; zPattern_ne_zero_subset v q (support_pauliZString_subset _ hq)
+  · rw [xTerm, xTerm, relabel_pauliXString]
+    congr 1
+    funext q
+    rw [← xPattern_translate v w q]
+    simp [sub_eq_add_neg, Prod.map]
+  · rw [zTerm, zTerm, relabel_pauliZString]
+    congr 1
+    funext q
+    rw [← zPattern_translate v w q]
+    simp [sub_eq_add_neg, Prod.map]
+  · rw [stabilizerGroup, Subgroup.closure_le]
+    rintro u (⟨v, h⟩ | ⟨v, h⟩)
+    · exact ⟨0, ⇑(xPattern v), 0, by rw [h, xTerm, pauliZString_zero, pow_zero, mul_one, one_smul]⟩
+    · exact ⟨0, 0, ⇑(zPattern v), by rw [h, zTerm, pauliXString_zero, pow_zero, one_mul, one_smul]⟩
+  · refine _root_.CubicCode.commute_of_mem_closure ?_ hs ht
+    rintro a (⟨u, ha⟩ | ⟨u, ha⟩) b (⟨v, hb⟩ | ⟨v, hb⟩) &lt;;&gt;
+      refine Subtype.ext ?_ &lt;;&gt; simp only [Submonoid.coe_mul] &lt;;&gt; rw [ha, hb]
+    · exact (hcomm u v).1
+    · exact (hcomm u v).2.2
+    · exact (hcomm v u).2.2.symm
+    · exact (hcomm u v).2.1
+  · refine _root_.CubicCode.neg_one_notMem_closure_of_fixed hψ₀ ?_
+    rintro a (⟨v, ha⟩ | ⟨v, ha⟩) &lt;;&gt; rw [ha]
+    exacts [hx₀ v, hz₀ v]
+  · exact stabilizerCodeSpace_stabilizerGroup L
+  · exact (Submodule.ne_bot_iff _).2 ⟨ψ₀, ⟨hx₀, hz₀⟩, hψ₀⟩</code></pre></details>
+<p><em>Remark.</em> The statements on supports are inclusions, not equalities, and the cube for \(B_v\) extends in the negative directions. In <a class="own" href="#r-Bb4208e8a">Theorem GN 1.29</a>, \(A_v\) has no factor at \(v+(1,1,1)\) and \(B_v\) has none at \(v-(1,1,1)\). For \(L=1\) both terms are the identity. The theorem does not claim Conditions 3–4 of Haah (2011). The same statement is announced as <a class="ext" href="../index.html#B4fdc0cb8">[1, Theorem GN 1.1]</a>.</p><p>The next theorem determines the size of the code space.</p>
+<div class="res theorem" id="r-Bd39e932b"><p class="rhead"><b>Theorem B <span class="alt">(Theorem GN 1.35)</span>.</b></p><div class="stmt"><p>There is a function \(k\colon\mathbb N\to\mathbb N\) with the following properties.</p><ol><li>For every \(L\ge2\), all the cube terms \(A_v\) and \(B_v\) commute with one another, \(\mathcal C_L\ne0\), and \[\dim_{\mathbb C}\mathcal C_L=2^{k(L)},\qquad k(L)=2\dim_{\mathbb F_2}(R_L/I_L).\]</li><li>For \(2\le L\le200\), \[k(L)=2\bigl(1-2q_2+2^{r+1}(q_2+12q_{15}+60q_{63})\bigr),\] where \(q_n\) is 1 if \(n\) divides \(L\) and 0 otherwise, and \(r\) is the exponent of 2 in \(L\).</li><li>For every \(m\ge1\), \(k(2^m)=4\cdot2^m-2\).</li><li>There are \(L,L'\ge2\) with \(k(L)\ne k(L')\).</li><li>For every \(N\in\mathbb N\) there is \(L\ge2\) with \(k(L)>N\).</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Haah (2011), Local stabilizer codes in three dimensions without string logical operators, p. 17 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the expression of \(k(L)\) through a quotient ring and its values at powers of two are due to Haah (2013). The formula for \(2\le L\le200\) was stated earlier by Haah (2011), as an empirical formula, in Table II of the preprint. The statement here joins these with the commutation of the cube terms.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Then there is a function \(k\colon\mathbb N\to\mathbb N\) with the following five properties. Let \(A_v\) and \(B_v\) be the cube terms and \(\mathcal C_L\) the code space of the cubic code. Let \(R_L\) be the ring <a class="ext" href="../index.html#B88d797fc">[1, Definition GN 1.33]</a> and \(I_L\) the ideal <a class="ext" href="../index.html#B5b8a9991">[1, Definition GN 1.34]</a>.</p><ol>
+<li>For every non-zero natural number \(L\ge2\), the following four statements hold. For all \(u,v\in(\mathbb Z/L)^3\) the operators \(A_u\) and \(A_v\) commute, \(B_u\) and \(B_v\) commute, and \(A_u\) and \(B_v\) commute. The space \(\mathcal C_L\) is not zero. Its dimension over \(\mathbb C\) is \(2^{k(L)}\). Also \(k(L)=2\dim_{\mathbb F_2}(R_L/I_L)\).</li>
+<li>For every \(L\) with \(2\le L\le200\), the integer \(k(L)\) is given by \[k(L)=2\bigl(1-2q_2+2^{r+1}(q_2+12q_{15}+60q_{63})\bigr).\] Here \(q_n\) is \(1\) if \(n\) divides \(L\) and \(0\) otherwise, and \(r\) is the exponent of \(2\) in \(L\).</li>
+<li>For every natural number \(m\ge1\), \(k(2^m)=4\cdot2^m-2\), with subtraction in \(\mathbb N\).</li>
+<li>There are natural numbers \(L,L'\ge2\) with \(k(L)\ne k(L')\).</li>
+<li>For every natural number \(N\) there is a natural number \(L\ge2\) with \(N&lt;k(L)\).</li></ol></div><p class="src"><a href="../index.html#Bd39e932b">Open Theorem GN 1.35 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.CubicCode.numLogicalQubits_proved</code> <span class="loc">Canon/Quantum/CubicCode/Proofs/LogicalQubits.lean:152–188</span></summary><pre><code>/-- The formula for the number of logical qubits of the cubic code, its values for `L ≤ 200` and
+on the powers of two, and its unboundedness.
+
+Route: the code space is the fixed space of two families of strings with even overlaps, of
+dimension `2 ^ (n - rank - rank)` by `Quantum.finrank_eq_two_pow_of_mem_iff_forall_string_eq_self`;
+the ranks are given by `CubicCode.finrank_span_xOffsets_add` and
+`CubicCode.finrank_span_zOffsets_add`; the values at powers of two by
+`CubicCode.finrank_quotient_powerTwo`, and those for `L ≤ 200` by
+`CubicCode.finrank_quotient_le_two_hundred`. The source gives its table empirically; here the
+quotient is computed on the curve of the two polynomials and the table is checked from that. -/
+theorem numLogicalQubits_proved :
+    ∃ k : ℕ → ℕ,
+      (∀ (L : ℕ) [NeZero L], 2 ≤ L →
+        (∀ u v : Fin 3 → ZMod L, Commute (xTerm L u) (xTerm L v) ∧
+          Commute (zTerm L u) (zTerm L v) ∧ Commute (xTerm L u) (zTerm L v)) ∧
+        codeSpace L ≠ ⊥ ∧
+        Module.finrank ℂ (codeSpace L) = 2 ^ k L ∧
+        k L = 2 * Module.finrank (ZMod 2) (torusRing L ⧸ cubicIdeal L)) ∧
+      (∀ L : ℕ, 2 ≤ L → L ≤ 200 → (k L : ℤ) =
+        2 * (1 - 2 * (if 2 ∣ L then 1 else 0) + 2 ^ (padicValNat 2 L + 1) *
+          ((if 2 ∣ L then 1 else 0) + 12 * (if 15 ∣ L then 1 else 0) +
+            60 * (if 63 ∣ L then 1 else 0)))) ∧
+      (∀ m : ℕ, 1 ≤ m → k (2 ^ m) = 4 * 2 ^ m - 2) ∧
+      (∃ L L' : ℕ, 2 ≤ L ∧ 2 ≤ L' ∧ k L ≠ k L') ∧
+      ∀ N : ℕ, ∃ L : ℕ, 2 ≤ L ∧ N &lt; k L :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Put \(k(L)=2\dim_{\mathbb F_2}(R_L/I_L)\). The commutation statements and \(\mathcal C_L\ne0\) are proved as in Theorem A. The dimension of \(\mathcal C_L\) comes from the rank formula <a class="ext" href="../index.html#B92bb1a7d">[1, Proposition GN 1.27]</a> and the comparison of ranks with quotients of group algebras <a class="ext" href="../index.html#Bc53ee31b">[1, Proposition GN 1.32]</a>; see Section 5. The dimension of the quotient is computed through the charge map, by <a class="ext" href="../index.html#B7446a3d2">[1, Proposition GN 1.31]</a>. The evaluations for \(2\le L\le200\) and for powers of two both apply this result; their details are not set out here. The last two properties follow from the third: \(k(2)=6\) and \(k(4)=14\), while \(L=2^{N+1}\) gives \(k(L)>N\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We define \(k(L)=2\dim_{\mathbb F_2}(R_L/I_L)\) for every natural number \(L\). We prove the five properties in turn.</p>
+<p><em>Property 1.</em> Let \(L\ge2\). The commutation statements follow as in the proof that the cubic code is a stabilizer code. Any two \(X\)-strings commute by <a class="ref leanonly">Quantum.commute_pauliXString</a>, and any two \(Z\)-strings commute by <a class="ref leanonly">Quantum.commute_pauliZString</a>.</p>
+<p>An \(X\)-string and a \(Z\)-string commute by <a class="ref leanonly">Quantum.commute_pauliXString_pauliZString</a>, because \(\alpha_u\cdot\beta_v=0\) by <a class="ref leanonly">Quantum.CubicCode.xPattern_dotProduct_zPattern</a>.</p>
+<p>By <a class="ref leanonly">Quantum.CubicCode.codeSpace_ne_bot</a>, the code space is not zero. By <a class="ref leanonly">Quantum.CubicCode.finrank_codeSpace</a>, its dimension over \(\mathbb C\) is \(2^{2\dim_{\mathbb F_2}(R_L/I_L)}\). This is \(2^{k(L)}\) by the definition of \(k\), and the last equation \(k(L)=2\dim_{\mathbb F_2}(R_L/I_L)\) holds by definition.</p>
+<p><em>Property 2.</em> For \(2\le L\le200\), the closed formula is the statement of <a class="ref leanonly">Quantum.CubicCode.two_mul_finrank_quotient_eq_formula</a>, applied to the definition of \(k\).</p>
+<p><em>Property 3.</em> For \(m\ge1\), <a class="ref leanonly">Quantum.CubicCode.two_mul_finrank_quotient_two_pow</a> says that \(2\dim_{\mathbb F_2}(R_{2^m}/I_{2^m})=4\cdot2^m-2\). This is \(k(2^m)\).</p>
+<p><em>Property 4.</em> We take \(L=2\) and \(L'=4\). By Property 3, \(k(2)=4\cdot2-2=6\) and \(k(4)=4\cdot4-2=14\). These numbers differ, by a direct computation.</p>
+<p><em>Property 5.</em> Let \(N\) be a natural number. We take \(L=2^{N+1}\). Then \(L\ge2\), since a power \(2^{N+1}\) is at least \(2\).</p>
+<p>By Property 3, \(k(L)=4\cdot2^{N+1}-2\). Since \(N+1&lt;2^{N+1}\), we have \(4\cdot2^{N+1}-2>N\). This is a direct check on natural numbers, so \(N&lt;k(L)\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/CubicCode/Proofs/LogicalQubits.lean:152–188</span></summary><pre><code> by
+  refine ⟨fun L =&gt; 2 * finrank (ZMod 2) (torusRing L ⧸ cubicIdeal L), fun L _ _ =&gt;
+    ⟨fun u v =&gt; ⟨commute_pauliXString _ _, commute_pauliZString _ _,
+      commute_pauliXString_pauliZString (xPattern_dotProduct_zPattern u v)⟩,
+      codeSpace_ne_bot L, finrank_codeSpace L, rfl⟩,
+    fun L h2 h =&gt; two_mul_finrank_quotient_eq_formula h2 h,
+    fun m _ =&gt; two_mul_finrank_quotient_two_pow m, ⟨2 ^ 1, 2 ^ 2, ?_⟩, fun N =&gt; ?_⟩
+  · simp only [two_mul_finrank_quotient_two_pow]
+    norm_num
+  · refine ⟨2 ^ (N + 1), Nat.le_self_pow N.succ_ne_zero 2, ?_⟩
+    simp only [two_mul_finrank_quotient_two_pow]
+    have := Nat.lt_two_pow_self (n := N + 1)
+    omega</code></pre></details>
+<p><em>Remark.</em> The theorem asserts only that a function \(k\) exists. Its values for \(L\ge2\) are determined by the first property, and its other values carry no meaning. The subtraction in the third property is that of natural numbers, which here agrees with the usual one. The same statement is announced as <a class="ext" href="../index.html#B54710d06">[1, Theorem GN 1.2]</a>.</p><p>As an illustration, the second property gives \(k(3)=2\), \(k(15)=50\) and \(k(63)=242\). The dependence on \(L\) is thus arithmetic and not monotone: \(k(4)=14\), for example, while \(k(5)=2\).</p><p>We now pass to the infinite lattice. The no-strings rule is stated in two forms, which differ in how far from the box the creating operator may extend.</p>
+<div class="res theorem" id="r-Bd60fc91d"><p class="rhead"><b>Theorem C <span class="alt">(Theorem GN 2.19)</span>.</b></p><div class="stmt"><ol><li>For all labels \(s\) and \(t\), \(\omega(g_s,g_t)=0\).</li><li>For every Pauli pattern \(P\), the set \(\mathrm{Exc}(P)\) is finite.</li><li>There are real numbers \(\alpha\ge1\) and \(c\ge0\) with the following property. Let \(w\ge1\) be an integer, let \(v_1,v_2\in\mathbb Z^3\) be such that \(\mathrm{Box}(v_1,w)\) and \(\mathrm{Box}(v_2,w)\) are \(\alpha\)-separated, and let \(P\) be a Pauli pattern all of whose excitations are based in the union of these boxes. Then for each \(v\in\{v_1,v_2\}\) there is a Pauli pattern \(Q\), supported within distance \(cw\) of \(\mathrm{Box}(v,w)\), with \[\mathrm{Exc}(Q)=\mathrm{Exc}(P)|_{\mathrm{Box}(v,w)}.\]</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Haah (2011), Local stabilizer codes in three dimensions without string logical operators, p. 12 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the absence of strings in the cubic code was first proved by Haah (2011), in Theorem 2 of the preprint. The rule for clusters of excitations is from Bravyi and Haah (2011), and the algebraic proof followed here is from Haah's thesis (2013), Theorem 5.1. The statement here is a variant: it says that the excitations in each of two well-separated boxes of width \(w\) can be created separately, by an operator supported within distance \(cw\) of that box.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(g_t\) be the generators <a class="ext" href="../index.html#Ba4b86a23">[1, Definition GN 2.15]</a> and let \(\mathrm{Exc}(P)\) be the excitation sets <a class="ext" href="../index.html#B64aac67f">[1, Definition GN 2.16]</a>. Let \(\omega\) be the commutation form <a class="ext" href="../index.html#B943d142c">[1, Definition GN 1.21]</a>. Then the following three statements hold.</p><ol>
+<li>For all labels \(s\) and \(t\), the commutation form \(\omega(g_s,g_t)\) is \(0\).</li>
+<li>For every finitely supported function \(P\colon\mathrm{Qubit}(\mathbb Z)\to\mathbb F_2\times\mathbb F_2\), the set \(\mathrm{Exc}(P)\) is finite.</li>
+<li>There are real numbers \(\alpha\ge1\) and \(c\ge0\) with the following property. Let \(w\) be a natural number, let \(v_1,v_2\in\mathbb Z^3\), and let \(P\) be a finitely supported function from \(\mathrm{Qubit}(\mathbb Z)\) to \(\mathbb F_2\times\mathbb F_2\). Suppose \(1\le w\). Suppose every label in \(\mathrm{Exc}(P)\) is based at a site of \(\mathrm{Box}(v_1,w)\cup\mathrm{Box}(v_2,w)\). Suppose \(\alpha w&lt;\operatorname{dist}(x,y)\) for all \(x\in\mathrm{Box}(v_1,w)\) and \(y\in\mathrm{Box}(v_2,w)\). Then for every \(v\in\{v_1,v_2\}\) there is a finitely supported \(Q\) with two properties. Every qubit at which \(Q\) is non-zero has a site within distance \(cw\) of some site of \(\mathrm{Box}(v,w)\). The set \(\mathrm{Exc}(Q)\) is the set of labels of \(\mathrm{Exc}(P)\) that are based at a site of \(\mathrm{Box}(v,w)\).</li></ol><p>Here \(\operatorname{dist}\) is the \(\ell^\infty\) distance on \(\mathbb Z^3\), and \(\mathrm{Box}(v,w)\) is the box <a class="ext" href="../index.html#B45463922">[1, Definition GN 2.17]</a>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The statement only asserts that constants \(\alpha\ge1\) and \(c\ge0\) exist. The proof takes \(\alpha=3\) and \(c=0\).</p><p class="src"><a href="../index.html#Bd60fc91d">Open Theorem GN 2.19 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.CubicCode.noStringsRule_proved</code> <span class="loc">Canon/Quantum/CubicCode/Proofs/NoStrings.lean:12–44</span></summary><pre><code>/-- The generators on `ℤ³` commute, every excitation set is finite, and for `α = 3`, `c = 0` the
+excitations in either of two boxes of width `w` farther apart than `3 w` are created by an
+operator supported in that box.
+
+Route: a departure from the published argument, which erases layers until the segment is a union of
+flat ones along the axes, turns these by the threefold symmetry and excludes long ones by confusing
+constraints; none of these steps is used. The syndromes that can be created form the ideal of `1 + x
++ y + z` and `1 + xy + yz + zx`, so their restriction to one of the two lines of the zero set of
+this ideal vanishes (`CubicCode.charge_eq_zero_of_mem`). The restrictions of the parts in two
+distant boxes cannot cancel, by comparing multiplicities of zeros with degrees
+(`CubicCode.charge_eq_zero_of_far`), so both vanish, and a syndrome of restriction zero in a box is
+created inside the box by a dimension count (`CubicCode.exists_mem_cube_of_charge_eq_zero`), which
+takes the place of the erasing technique.
+The phase flips are the bit flips after inversion of the lattice
+(`Quantum.CubicCode.pauliForm_generator_inl`, `Quantum.CubicCode.exists_creator`). -/
+theorem noStringsRule_proved :
+    (∀ s t, pauliForm (generator s) (generator t) = 0) ∧
+    (∀ P, (excitation P).Finite) ∧
+    ∃ α c : ℝ, 1 ≤ α ∧ 0 ≤ c ∧
+      ∀ (w : ℕ) (v₁ v₂ : Fin 3 → ℤ) (P : Qubit ℤ →₀ ZMod 2 × ZMod 2), 1 ≤ w →
+        (∀ t ∈ excitation P, Sum.elim id id t ∈ box v₁ w ∪ box v₂ w) →
+        (∀ x ∈ box v₁ w, ∀ y ∈ box v₂ w, α * w &lt; dist x y) →
+        ∀ v ∈ ({v₁, v₂} : Set (Fin 3 → ℤ)), ∃ Q : Qubit ℤ →₀ ZMod 2 × ZMod 2,
+          (∀ q ∈ Q.support, ∃ u ∈ box v w, dist q.1 u ≤ c * w) ∧
+          excitation Q = {t ∈ excitation P | Sum.elim id id t ∈ box v w} :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The first two statements are separate steps on the generators, discussed in Section 6. For the third, take \(\alpha=3\) and \(c=0\). The least corners of the boxes belong to the boxes, so some coordinate satisfies \(|(v_1)_i-(v_2)_i|>3w>3(w-1)\). Then <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a> gives \(Q\) supported in \(\mathrm{Box}(v_1,w)\) itself. The hypotheses are symmetric in the two boxes, so exchanging them treats \(v=v_2\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The first statement is <a class="ref leanonly">Quantum.CubicCode.pauliForm_generator_generator</a>. The second statement is <a class="ref leanonly">Quantum.CubicCode.finite_excitation</a>.</p>
+<p>For the third statement we take \(\alpha=3\) and \(c=0\). Then \(1\le\alpha\) and \(0\le c\) hold by a direct check.</p>
+<p>Let \(w\), \(v_1\), \(v_2\) and \(P\) satisfy the hypotheses. Since the distance between the two boxes exceeds \(3w\), <a class="ref leanonly">Quantum.CubicCode.exists_far_coordinate</a> gives a coordinate \(i\) with \(3(w-1)&lt;|(v_1)_i-(v_2)_i|\).</p>
+<p>The statement of that lemma has two sides, one for the ordered pair \((v_1,v_2)\) and one for \((v_2,v_1)\). We split on whether \(v=v_1\) or \(v=v_2\).</p>
+<p>Suppose \(v=v_1\). We apply <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a> with the boxes at \(v_1\) and \(v_2\). It gives a finitely supported \(Q\) with \(\mathrm{Exc}(Q)\) equal to the labels of \(\mathrm{Exc}(P)\) based in \(\mathrm{Box}(v_1,w)\).</p>
+<p>It also gives that every qubit in the support of \(Q\) has its site in \(\mathrm{Box}(v_1,w)\). For such a qubit \(q\) we take \(u=q_1\), its own site. Then \(u\in\mathrm{Box}(v,w)\) and \(\operatorname{dist}(q_1,u)=0\le c\,w\).</p>
+<p>Suppose \(v=v_2\). The union of the two boxes is symmetric, so the hypothesis on \(\mathrm{Exc}(P)\) also holds with the two boxes swapped. We apply <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a> with the boxes at \(v_2\) and \(v_1\), using the second far-apart inequality.</p>
+<p>The conclusion is as before, with \(v_2\) in place of \(v_1\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/CubicCode/Proofs/NoStrings.lean:12–44</span></summary><pre><code> by
+  refine ⟨pauliForm_generator_generator, finite_excitation, 3, 0, by norm_num, le_rfl,
+    fun w v₁ v₂ P hw hP hd v hv =&gt; ?_⟩
+  obtain ⟨i, h₁₂, h₂₁⟩ := exists_far_coordinate hw hd
+  rcases hv with rfl | rfl
+  · obtain ⟨Q, h, hQ⟩ := exists_creator w hw v v₂ h₁₂ P hP
+    exact ⟨Q, fun q hq =&gt; ⟨q.1, hQ q hq, by simp⟩, h⟩
+  · obtain ⟨Q, h, hQ⟩ := exists_creator w hw v v₁ h₂₁ P fun t ht =&gt; (hP t ht).symm
+    exact ⟨Q, fun q hq =&gt; ⟨q.1, hQ q hq, by simp⟩, h⟩</code></pre></details>
+<div class="res theorem" id="r-Be7787839"><p class="rhead"><b>Theorem D <span class="alt">(Theorem GN 2.20)</span>.</b></p><div class="stmt"><ol><li>For all labels \(s\) and \(t\), \(\omega(g_s,g_t)=0\).</li><li>There are real numbers \(\alpha\ge1\) and \(c\ge0\) with the following property. Let \(w\ge1\) be an integer, let \(v_1,v_2\in\mathbb Z^3\) be such that \(\mathrm{Box}(v_1,w)\) and \(\mathrm{Box}(v_2,w)\) are \(\alpha\)-separated, and let \(P\) be a Pauli pattern all of whose excitations are based in the union of these boxes. Then for each \(v\in\{v_1,v_2\}\) there is a Pauli pattern \(Q\), supported within distance \(c\) of \(\mathrm{Box}(v,w)\), with \[\mathrm{Exc}(Q)=\mathrm{Exc}(P)|_{\mathrm{Box}(v,w)}.\]</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Haah (2011), Local stabilizer codes in three dimensions without string logical operators, p. 12 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the absence of strings in the cubic code was first proved by Haah (2011), in Theorem 2 of the preprint. The rule for clusters of excitations is from Bravyi and Haah (2011), and the algebraic proof followed here is from Haah's thesis (2013), Theorem 5.1. The statement here is a variant: it says that the excitations in each of two well-separated boxes can be created separately, by an operator supported within a constant distance \(c\) of that box, whatever its width.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(g_t\) be the generators <a class="ext" href="../index.html#Ba4b86a23">[1, Definition GN 2.15]</a> and let \(\mathrm{Exc}(P)\) be the excitation sets <a class="ext" href="../index.html#B64aac67f">[1, Definition GN 2.16]</a>. Let \(\omega\) be the commutation form <a class="ext" href="../index.html#B943d142c">[1, Definition GN 1.21]</a>. Then the following two statements hold.</p><ol>
+<li>For all labels \(s\) and \(t\), the commutation form \(\omega(g_s,g_t)\) is \(0\).</li>
+<li>There are real numbers \(\alpha\ge1\) and \(c\ge0\) with the following property. Let \(w\) be a natural number and let \(v_1,v_2\in\mathbb Z^3\). Suppose \(1\le w\). Suppose \(\alpha w&lt;\operatorname{dist}(x,y)\) for all \(x\in\mathrm{Box}(v_1,w)\) and \(y\in\mathrm{Box}(v_2,w)\). Let \(P\) be a finitely supported function from \(\mathrm{Qubit}(\mathbb Z)\) to \(\mathbb F_2\times\mathbb F_2\). Suppose every label in \(\mathrm{Exc}(P)\) is based at a site of \(\mathrm{Box}(v_1,w)\cup\mathrm{Box}(v_2,w)\). Then for every \(v\in\{v_1,v_2\}\) there is a finitely supported \(Q\) with two properties. Every qubit at which \(Q\) is non-zero has a site within distance \(c\) of some site of \(\mathrm{Box}(v,w)\). The set \(\mathrm{Exc}(Q)\) is the set of labels of \(\mathrm{Exc}(P)\) that are based at a site of \(\mathrm{Box}(v,w)\).</li></ol><p>Here \(\operatorname{dist}\) is the \(\ell^\infty\) distance on \(\mathbb Z^3\), and \(\mathrm{Box}(v,w)\) is the box <a class="ext" href="../index.html#B45463922">[1, Definition GN 2.17]</a>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> As for the no-strings statement, the proof uses the values \(\alpha=3\) and \(c=0\). The statement only asserts that constants \(\alpha\ge1\) and \(c\ge0\) exist.</p><p class="src"><a href="../index.html#Be7787839">Open Theorem GN 2.20 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.CubicCode.noStringsRule_absolute_proved</code> <span class="loc">Canon/Quantum/CubicCode/Proofs/NoStrings.lean:46–71</span></summary><pre><code>/-- The generators on `ℤ³` commute, and for `α = 3`, `c = 0` the excitations in either of two
+boxes of width `w` farther apart than `3 w` are created by an operator supported in that box.
+
+Route: as for `Quantum.CubicCode.noStringsRule_proved`: a departure from the published deformation
+argument, through the vanishing of the restriction of creatable syndromes to a line of their
+zero set (`CubicCode.charge_eq_zero_of_mem`), the comparison of multiplicities
+(`CubicCode.charge_eq_zero_of_far`) and the local creation in a cube
+(`CubicCode.exists_mem_cube_of_charge_eq_zero`), combined in `Quantum.CubicCode.exists_creator`. -/
+theorem noStringsRule_absolute_proved :
+    (∀ s t, pauliForm (generator s) (generator t) = 0) ∧
+    ∃ α c : ℝ, 1 ≤ α ∧ 0 ≤ c ∧
+      ∀ (w : ℕ) (v₁ v₂ : Fin 3 → ℤ), 1 ≤ w →
+        (∀ x ∈ box v₁ w, ∀ y ∈ box v₂ w, α * w &lt; dist x y) →
+        ∀ P : Qubit ℤ →₀ ZMod 2 × ZMod 2,
+          (∀ t ∈ excitation P, Sum.elim id id t ∈ box v₁ w ∪ box v₂ w) →
+          ∀ v ∈ ({v₁, v₂} : Set (Fin 3 → ℤ)), ∃ Q : Qubit ℤ →₀ ZMod 2 × ZMod 2,
+            (∀ q ∈ Q.support, ∃ u ∈ box v w, dist q.1 u ≤ c) ∧
+            excitation Q = {t ∈ excitation P | Sum.elim id id t ∈ box v w} :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The proof is that of Theorem C, with the same constants \(\alpha=3\) and \(c=0\). The proposition <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a> produces \(Q\) supported inside the chosen box, so its distance from the box is zero and no dependence on \(w\) arises.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The first statement is <a class="ref leanonly">Quantum.CubicCode.pauliForm_generator_generator</a>. For the second statement we take \(\alpha=3\) and \(c=0\). Then \(1\le\alpha\) and \(0\le c\) hold by a direct check.</p>
+<p>Let \(w\), \(v_1\) and \(v_2\) satisfy \(1\le w\) and the distance condition, and let \(P\) satisfy the hypothesis on \(\mathrm{Exc}(P)\). By <a class="ref leanonly">Quantum.CubicCode.exists_far_coordinate</a>, there is a coordinate \(i\) with \(3(w-1)&lt;|(v_1)_i-(v_2)_i|\), and the same holds with the two boxes exchanged.</p>
+<p>Suppose \(v=v_1\). We apply <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a> with the boxes at \(v_1\) and \(v_2\). It gives a finitely supported \(Q\) whose excitation set is that of \(P\) restricted to labels based in \(\mathrm{Box}(v_1,w)\).</p>
+<p>Every qubit \(q\) in the support of \(Q\) has its site \(q_1\) in \(\mathrm{Box}(v,w)\). We take \(u=q_1\). Then \(\operatorname{dist}(q_1,u)=0\le c\), since the distance from a point to itself is zero.</p>
+<p>Suppose \(v=v_2\). The union of the two boxes is symmetric, so we apply <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a> with the boxes at \(v_2\) and \(v_1\). The conclusion is the same, with \(v_2\) in place of \(v_1\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/CubicCode/Proofs/NoStrings.lean:46–71</span></summary><pre><code> by
+  refine ⟨pauliForm_generator_generator, 3, 0, by norm_num, le_rfl,
+    fun w v₁ v₂ hw hd P hP v hv =&gt; ?_⟩
+  obtain ⟨i, h₁₂, h₂₁⟩ := exists_far_coordinate hw hd
+  rcases hv with rfl | rfl
+  · obtain ⟨Q, h, hQ⟩ := exists_creator w hw v v₂ h₁₂ P hP
+    exact ⟨Q, fun q hq =&gt; ⟨q.1, hQ q hq, (dist_self _).le⟩, h⟩
+  · obtain ⟨Q, h, hQ⟩ := exists_creator w hw v v₁ h₂₁ P fun t ht =&gt; (hP t ht).symm
+    exact ⟨Q, fun q hq =&gt; ⟨q.1, hQ q hq, (dist_self _).le⟩, h⟩</code></pre></details>
+<p><em>Remark.</em> Both theorems assert only that constants exist, while their proofs give \(\alpha=3\) and \(c=0\). Since \(w\ge1\), a bound by \(c\) is also a bound by \(cw\), so the second part of Theorem D implies the third part of Theorem C. Both cover only the cubic code, whereas the theorem of Haah (2011) concerns Codes 1–4 and is phrased through the length of string segments. The rule is also announced in the forms <a class="ext" href="../index.html#B58f2fa03">[1, Theorem GN 1.3]</a> and <a class="ext" href="../index.html#B49b1f835">[1, Theorem GN 1.4]</a>.</p><p>Theorem D may be read informally as saying that point excitations are immobile. Suppose that an operator removed a group of excitations from one box and placed another group in a distant box, with no other effect. Then each group could be created, and hence removed, by an operator supported near its own box. A group that cannot be created locally cannot be moved in this way.</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Commuting terms and a non-zero code space</h2>
+<p>The definitions leave open whether the cube terms commute and whether they fix any non-zero vector. This first stage, carried out in <a class="ext" href="../index.html#paper-gn-cubic-code">[1]</a>, settles both points and proves Theorem A.</p><p><strong>Commutation.</strong> Two \(X\)-strings always commute, and so do two \(Z\)-strings. An \(X\)-string with pattern \(a\) and a \(Z\)-string with pattern \(b\) commute up to the sign \((-1)^{a\cdot b}\), by <a class="ext" href="../index.html#B72282ed7">[1, Lemma GN 1.16]</a>. It remains to see that \(\alpha_u\cdot\beta_v=0\) for all \(u\) and \(v\), and this is the even overlap of the two patterns, <a class="ext" href="../index.html#B24d07144">[1, Lemma GN 1.25]</a>.</p><p>The reason can be read off the lists of Section 2. Put \(S=\{0,e_1,e_2,e_3\}\) and \(T=\{0,e_1+e_2,e_2+e_3,e_3+e_1\}\). The overlap at label 0 counts the pairs \((t,s)\in T\times S\) with \(u+t=v-s\). The overlap at label 1 counts the pairs \((s,t)\in S\times T\) with \(u+s=v-t\). Both are the number of ways to write \(v-u\) as \(s+t\), so their sum is even.</p>
+<p><strong>A fixed vector.</strong> Commutation alone does not exclude \(-\mathrm{Id}\) from the group generated by the terms. What excludes it is a common fixed vector. By <a class="ext" href="../index.html#B44c73029">[1, Lemma GN 1.28]</a>, whenever a family of \(X\)-patterns and a family of \(Z\)-patterns have pairwise dot product zero, the corresponding strings have a common non-zero fixed vector. Applied to \((\alpha_v)_v\) and \((\beta_v)_v\), this gives \(\psi_0\ne0\) with \(A_v\psi_0=B_v\psi_0=\psi_0\) for every \(v\).</p><p>Every element of \(\mathcal S_L\) then fixes \(\psi_0\), while \(-\mathrm{Id}\) does not. Hence \(-\mathrm{Id}\notin\mathcal S_L\). The generators are Pauli operators that commute pairwise, so \(\mathcal S_L\) is a commutative group of Pauli operators, and therefore a stabilizer group. A vector fixed by the generators is fixed by the whole group, so the two descriptions of the code space agree. As \(\psi_0\) lies in \(\mathcal C_L\), that space is not zero. These deductions are made in the proof of <a class="own" href="#r-Bb4208e8a">Theorem GN 1.29</a>.</p>
+<p><strong>Locality and translations.</strong> The support of a string lies in the set of qubits where its pattern is non-zero. For \(\alpha_v\) these qubits have sites in \(v+\{0,1\}^3\), and for \(\beta_v\) in \(v-\{0,1\}^3\). On a small torus some entries of the lists may coincide and cancel modulo 2, which is one reason to state inclusions only. Transport along the shift \(\varepsilon_a\) moves the pattern of a string by \(a\), and the shifted pattern of \(\alpha_v\) is \(\alpha_{v+a}\); the same holds for \(\beta_v\). This completes our outline of the formal proof of <a class="own" href="#r-Bb4208e8a">Theorem GN 1.29</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> The charge map and the number of logical qubits</h2>
+<p>The previous stage shows that the code space is non-zero but leaves its dimension undetermined. The present stage, also in <a class="ext" href="../index.html#paper-gn-cubic-code">[1]</a>, expresses the dimension through the ring \(R_L\) and introduces the algebra on which the rest of the paper depends.</p><p><strong>From dimension to rank.</strong> For families of \(X\)-patterns and \(Z\)-patterns that are orthogonal to each other, the space fixed by all the strings has dimension \(2^{n-r_a-r_b}\), by <a class="ext" href="../index.html#B92bb1a7d">[1, Proposition GN 1.27]</a>. Here \(n\) is the number of qubits, and \(r_a\) and \(r_b\) are the ranks of the two families. In our case \(n=2L^3\).</p><p><strong>From rank to a quotient ring.</strong> Each family consists of the translates of a single pattern. For such a family, the rank plus the dimension of a quotient of the group algebra equals the order of the group, by <a class="ext" href="../index.html#Bc53ee31b">[1, Proposition GN 1.32]</a>. The group is \((\mathbb Z/L)^3\), of order \(L^3\), and its group algebra over \(\mathbb F_2\) may be identified with \(R_L\). The outcome is that \(r_a+r_b=2L^3-2\dim_{\mathbb F_2}(R_L/I_L)\), which gives the exponent \(k(L)=2\dim_{\mathbb F_2}(R_L/I_L)\) of <a class="own" href="#r-Bd39e932b">Theorem GN 1.35</a>. The detailed assembly of these facts is a separate step, not set out here.</p>
+<p><strong>The syndrome polynomials.</strong> To evaluate the quotient one works first in the polynomial ring, before imposing periodicity.</p>
+<div class="recall"><p><strong>The syndrome ideal.</strong> The ideal \(J\subset\mathbb F_2[x,y,z]\) is generated by \(1+x+y+z\) and \(1+xy+yz+zx\) (<a class="ext" href="../index.html#Bee155290">[1, Definition GN 2.3]</a>). These are the syndrome polynomials of a flip of the qubit of label 0 (<a class="ext" href="../index.html#B02eec593">[1, Definition GN 2.1]</a>) and of label 1 (<a class="ext" href="../index.html#B1606c0c3">[1, Definition GN 2.2]</a>).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bee155290">[1, Definition GN 2.3]</a></summary><div class="stmt exact"><p>The <em>ideal of creatable syndromes</em> \(J\) is the ideal of \(\mathbb F_2[x,y,z]\) generated by <a class="ext" href="../index.html#B02eec593">[1, Definition GN 2.1]</a> and <a class="ext" href="../index.html#B1606c0c3">[1, Definition GN 2.2]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CubicCode.syndromeIdeal</code> <span class="loc">Canon/Lemmas/CubicCode/Curve.lean:37–40</span></summary><pre><code>/-- The ideal of all syndromes that can be created: it is generated by `1 + x + y + z` and
+`1 + xy + yz + zx`. -/
+noncomputable def syndromeIdeal : Ideal (MvPolynomial (Fin 3) (ZMod 2)) :=
+  Ideal.span {syndromePoly₁, syndromePoly₂}</code></pre></details></div>
+<div class="recall"><p><strong>The charge map.</strong> Let \(K\) be a field containing \(\mathbb F_2\), and let \(\omega\in K\). The charge map \(\chi_\omega\colon\mathbb F_2[x,y,z]\to K[t]\) is the homomorphism of \(\mathbb F_2\)-algebras with \[x\mapsto\omega t+\omega^2,\qquad y\mapsto t,\qquad z\mapsto\omega^2t+\omega\] (<a class="ext" href="../index.html#Bb5edf3e1">[1, Definition GN 2.4]</a>). We use it with \(\omega^2+\omega+1=0\). This element \(\omega\) is unrelated to the commutation form.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb5edf3e1">[1, Definition GN 2.4]</a></summary><div class="stmt exact"><p>Let \(K\) be a field that is an algebra over \(\mathbb F_2\), and let \(\omega\in K\). The <em>charge map</em> \(\chi_\omega\colon\mathbb F_2[x,y,z]\to K[t]\) is the \(\mathbb F_2\)-algebra homomorphism with \(x\mapsto\omega t+\omega^2\), \(y\mapsto t\) and \(z\mapsto\omega^2t+\omega\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CubicCode.charge</code> <span class="loc">Canon/Lemmas/CubicCode/Curve.lean:52–55</span></summary><pre><code>/-- The charge map: the restriction to the line `t ↦ (ω t + ω², t, ω² t + ω)`. -/
+noncomputable def charge (ω : K) : MvPolynomial (Fin 3) (ZMod 2) →ₐ[ZMod 2] Polynomial K :=
+  aeval ![Polynomial.C ω * Polynomial.X + Polynomial.C (ω ^ 2), Polynomial.X,
+    Polynomial.C (ω ^ 2) * Polynomial.X + Polynomial.C ω]</code></pre></details></div>
+<p>Substitution shows that both generators of \(J\) have charge zero. For the first, \[1+(\omega t+\omega^2)+t+(\omega^2t+\omega)=(1+\omega+\omega^2)(1+t)=0,\] and the second is checked in the same way. Geometrically, \(\chi_\omega\) restricts a polynomial to a line in the zero set of \(J\). The essential fact is the converse: a polynomial has charge zero exactly when it lies in \(J\), by <a class="ext" href="../index.html#B9d86d4b8">[1, Proposition GN 2.5]</a>. Membership in an ideal of a ring in three variables is thereby reduced to the vanishing of one polynomial in one variable.</p>
+<p><strong>Imposing the periods.</strong> The ring \(R_L/I_L\) is the quotient of \(\mathbb F_2[x,y,z]\) by \(J\) together with the period ideal, generated by \(x^L-1\), \(y^L-1\) and \(z^L-1\). Take \(K\) with four elements and write \(L=2^rm\) with \(m\) odd. Let \(G\) be a greatest common divisor in \(K[t]\) of the charges of \(x^m-1\), \(y^m-1\) and \(z^m-1\). Then the quotient has dimension \(2^{r+1}\deg G-1\), by <a class="ext" href="../index.html#B7446a3d2">[1, Proposition GN 1.31]</a>, whose proof uses the charge map. Haah (2013) also expresses the number of logical qubits through the degree of a greatest common divisor, using lines in the same zero set. Counting logical qubits thus becomes a computation with polynomials in one variable.</p><p>Two evaluations complete the proof of <a class="own" href="#r-Bd39e932b">Theorem GN 1.35</a>. One covers the finite range \(2\le L\le200\) and yields the closed formula. The other covers \(L=2^m\) for every \(m\ge1\) and yields \(4L-2\). Neither is set out here. They agree where they overlap: for \(L=2^r\) with \(r\ge1\) we have \(q_2=1\) and \(q_{15}=q_{63}=0\), and the closed formula becomes \(2(2^{r+1}-1)=4L-2\).</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Splitting syndromes and the absence of strings</h2>
+<p>The count of logical qubits uses the charge map on a torus but says nothing about where excitations can be created. This last stage, again in <a class="ext" href="../index.html#paper-gn-cubic-code">[1]</a>, returns to the infinite lattice and controls the position of the creating operator. It proves Theorems C and D.</p>
+<div class="recall"><p><strong>Syndromes.</strong> For \(p,q\colon\mathbb Z^3\to\mathbb F_2\), thought of as flips of the qubits of label 0 and label 1, the syndrome at \(v\) is \[\begin{aligned}\mathrm{syn}(p,q)(v)={}&amp;p(v)+p(v-e_1)+p(v-e_2)+p(v-e_3)\\&amp;+q(v)+q(v-e_1-e_2)+q(v-e_2-e_3)+q(v-e_3-e_1)\end{aligned}\] (<a class="ext" href="../index.html#Beb62822d">[1, Definition GN 2.12]</a>).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Beb62822d">[1, Definition GN 2.12]</a></summary><div class="stmt exact"><p>Let \(p,q\colon\mathbb Z^3\to\mathbb F_2\) and \(v\in\mathbb Z^3\). The <em>syndrome</em> \(\mathrm{syn}(p,q)(v)\in\mathbb F_2\) is \(p(v)+p(v-e_1)+p(v-e_2)+p(v-e_3)+q(v)+q(v-e_1-e_2)+q(v-e_2-e_3)+q(v-e_3-e_1)\). Here \(e_1,e_2,e_3\) are the unit vectors.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CubicCode.syndrome</code> <span class="loc">Canon/Lemmas/CubicCode/Strings.lean:26–30</span></summary><pre><code>/-- The value at a site of the syndrome of a pair of patterns of flips. -/
+def syndrome (p q : (Fin 3 → ℤ) → ZMod 2) (v : Fin 3 → ℤ) : ZMod 2 :=
+  p v + p (v - Pi.single 0 1) + p (v - Pi.single 1 1) + p (v - Pi.single 2 1) +
+    (q v + q (v - (Pi.single 0 1 + Pi.single 1 1)) + q (v - (Pi.single 1 1 + Pi.single 2 1)) +
+      q (v - (Pi.single 2 1 + Pi.single 0 1)))</code></pre></details></div>
+<p>If \(p\) and \(q\) are encoded as polynomials, after a translation that makes all exponents non-negative, then the syndrome is encoded by \(p\,(1+x+y+z)+q\,(1+xy+yz+zx)\). A syndrome created by finitely many flips therefore lies in \(J\) and has charge zero. Two further ingredients are needed.</p><p><strong>Local creation.</strong> A polynomial of charge zero lies in \(J\), but the cofactors that express this might a priori be large. They can be kept in a cube. Let \(\mathrm{Cube}_n\) be the space of polynomials whose exponents lie in the cube of side \(n\) (<a class="ext" href="../index.html#Ba2e9143e">[1, Definition GN 2.7]</a>), and consider its image under \(\chi_\omega\) (<a class="ext" href="../index.html#B4467ba9f">[1, Definition GN 2.8]</a>). One bound concerns the dimension of this image (<a class="ext" href="../index.html#B578d006f">[1, Lemma GN 2.9]</a>), and a second concerns the combinations of the two syndrome polynomials with cofactors in a cube (<a class="ext" href="../index.html#Bf73c4188">[1, Lemma GN 2.10]</a>). The conclusion is that a syndrome of charge zero in a larger cube is such a combination (<a class="ext" href="../index.html#Bc4533bc9">[1, Lemma GN 2.11]</a>).</p>
+<p><strong>Charges of distant boxes do not cancel.</strong> The charges of two distant small cubes can cancel only if each vanishes, by <a class="ext" href="../index.html#B2f0f31b1">[1, Lemma GN 2.13]</a>. The following informal computation explains the distance \(3(w-1)\) that appears below. The charge map sends \(x,y,z\) to non-zero multiples of \(t+\omega\), \(t\) and \(t+\omega^2\), which are pairwise coprime. A syndrome in a box of width \(w\) with least corner \(\mu\) has the form \(x^{\mu_1}y^{\mu_2}z^{\mu_3}f\), where every exponent of \(f\) is less than \(w\), so that \(\chi_\omega(f)\) has degree at most \(3(w-1)\).</p><p>Suppose that the charges of two such syndromes, with corners \(\mu\) and \(\nu\), add to zero, and that \(\nu_i-\mu_i>3(w-1)\) for some \(i\). Then the linear factor belonging to the coordinate \(i\) divides \(\chi_\omega(f)\) more than \(3(w-1)\) times. This exceeds the possible degree, so \(\chi_\omega(f)=0\), and then the other charge vanishes too.</p><p>Together these ingredients give the main technical result.</p>
+<div class="res proposition" id="r-Be654114c"><p class="rhead"><b>Proposition GN 2.14.</b></p><div class="stmt"><p>Let \(p,q\colon\mathbb Z^3\to\mathbb F_2\) have finite support, let \(w\in\mathbb N\) and let \(a,b\in\mathbb Z^3\). Suppose that \(\mathrm{syn}(p,q)\) vanishes outside \(\mathrm{Box}(a,w)\cup\mathrm{Box}(b,w)\), and that \(3(w-1)&lt;|a_i-b_i|\) for some \(i\in\{1,2,3\}\). Then there are \(p',q'\colon\mathbb Z^3\to\mathbb F_2\), both vanishing outside \(\mathrm{Box}(a,w)\), such that \(\mathrm{syn}(p',q')\) equals \(\mathrm{syn}(p,q)\) on \(\mathrm{Box}(a,w)\) and is zero elsewhere.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, the absence of strings in the cubic code was first proved by Haah in <em>Local stabilizer codes in three dimensions without string logical operators</em> (2011). The splitting of excitations between distant boxes, by restriction to a line and comparison of degrees, is from Haah's thesis <em>Lattice quantum codes and exotic topological phases of matter</em> (2013), Lemma 5.3.1 and Theorem 5.1. Our statement, for one type of excitation, adds that the excitations in one box are created by an operator inside that box.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(p,q\colon\mathbb Z^3\to\mathbb F_2\) have finite support. Let \(w\) be a natural number and \(a,b\in\mathbb Z^3\). Suppose that \(\mathrm{syn}(p,q)(v)\ne0\) implies that \(v\) lies in one of the two sets \(\{v: a_j\le v_j&lt;a_j+w\text{ for all }j\}\) and \(\{v: b_j\le v_j&lt;b_j+w\text{ for all }j\}\). Here \(\mathrm{syn}\) is the syndrome <a class="ext" href="../index.html#Beb62822d">[1, Definition GN 2.12]</a>.</p><p>Let \(i\in\{1,2,3\}\) with \(3(w-1)&lt;|a_i-b_i|\). Then there are \(p',q'\colon\mathbb Z^3\to\mathbb F_2\) with three properties. First, \(p'(v)\ne0\) implies \(a_j\le v_j&lt;a_j+w\) for all \(j\). Second, the same holds for \(q'\). Third, for every \(v\), \(\mathrm{syn}(p',q')(v)\) equals \(\mathrm{syn}(p,q)(v)\) if \(a_j\le v_j&lt;a_j+w\) for all \(j\), and equals \(0\) otherwise.</p></div><p class="src"><a href="../index.html#Be654114c">Open Proposition GN 2.14 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>CubicCode.exists_creator_in_box</code> <span class="loc">Canon/Lemmas/CubicCode/Strings.lean:300–390</span></summary><pre><code>/-- If the syndrome of a finitely supported pair of patterns vanishes outside two boxes of width
+`w` whose corners differ by more than `3 (w - 1)` in some coordinate, then its part in the first
+box is the syndrome of a pair of patterns supported in that box. -/
+theorem exists_creator_in_box {p q : (Fin 3 → ℤ) → ZMod 2} (hp : p.support.Finite)
+    (hq : q.support.Finite) (w : ℕ) (a b : Fin 3 → ℤ)
+    (hsupp : ∀ v, syndrome p q v ≠ 0 →
+      (∀ i, a i ≤ v i ∧ v i &lt; a i + w) ∨ ∀ i, b i ≤ v i ∧ v i &lt; b i + w)
+    {i : Fin 3} (hfar : 3 * (w - 1) &lt; (a i - b i).natAbs) :
+    ∃ p' q' : (Fin 3 → ℤ) → ZMod 2,
+      (∀ v, p' v ≠ 0 → ∀ j, a j ≤ v j ∧ v j &lt; a j + w) ∧
+      (∀ v, q' v ≠ 0 → ∀ j, a j ≤ v j ∧ v j &lt; a j + w) ∧
+      ∀ v, syndrome p' q' v =
+        if ∀ j, a j ≤ v j ∧ v j &lt; a j + w then syndrome p q v else 0 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Fix a field with four elements and \(\omega\) in it with \(\omega^2+\omega+1=0\). Translate the lattice so that the supports of \(p\) and \(q\) and the corners \(a\) and \(b\) have non-negative coordinates, and encode the patterns as polynomials. The whole syndrome lies in \(J\), so its charge is zero. It is the sum of a part in each box, and since the boxes are far apart in one coordinate, each part has charge zero (<a class="ext" href="../index.html#B2f0f31b1">[1, Lemma GN 2.13]</a>). By <a class="ext" href="../index.html#Bc4533bc9">[1, Lemma GN 2.11]</a>, the part in the first box is a combination of the two syndrome polynomials with cofactors inside that box. Translating back gives \(p'\) and \(q'\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We encode the two flip patterns as polynomials. We show that the part of the syndrome in the first box has charge zero. Then we apply <a class="ext" href="../index.html#Bc4533bc9">[1, Lemma GN 2.11]</a> to create that part inside the box.</p>
+<p>The field with four elements contains an element \(\omega\) with \(\omega^2+\omega+1=0\), by <a class="ref leanonly">CubicCode.exists_cubeRoot</a>. We fix such a field \(K\) and such an \(\omega\).</p>
+<p><em>Step 1: a common window.</em> Let \(T\) be the finite set of sites consisting of the supports of \(p\) and \(q\) together with \(a\) and \(b\). Let \(R\) be the largest absolute value of a coordinate of a point of \(T\).</p>
+<p>Let \(c=(-R,-R,-R)\). Let \(\mu\) and \(\nu\) be the exponent vectors with \(\mu_j=a_j+R\) and \(\nu_j=b_j+R\). These are natural numbers, since \(|a_j|,|b_j|\le R\), and \(c+\mu=a\) and \(c+\nu=b\).</p>
+<p>The map from a function on the lattice to a polynomial, and its inverse, are given by <a class="ref leanonly">CubicCode.cubePoly</a> and <a class="ref leanonly">CubicCode.latticeCoeff</a>. For a side \(n\) and a base point \(c\), the polynomial of a function \(g\) has the monomial \(x^{s}\) with coefficient \(g(c+s)\) for each \(s\) in the cube of side \(n\).</p>
+<p>Let \(P'\) and \(Q'\) be the polynomials of \(p\) and \(q\) with base \(c\) and side \(2R+1\). By <a class="ref leanonly">CubicCode.latticeCoeff_cubePoly</a>, recovering the function from such a polynomial gives back \(g\) at every point of the window, and zero elsewhere.</p>
+<p>Every point of \(T\) lies in the window \(c+\{0,\dots,2R\}^3\). So recovering from \(P'\) gives \(p\), and recovering from \(Q'\) gives \(q\).</p>
+<p><em>Step 2: the syndrome as a polynomial identity.</em> Let \(e_1\) be the polynomial of \(\mathrm{syn}(p,q)\) with base \(a\) and side \(w\). Let \(e_2\) be the polynomial with base \(b\) and side \(w\) of the function that equals \(\mathrm{syn}(p,q)\) outside \(\mathrm{Box}(a,w)\) and \(0\) inside it.</p>
+<p>We claim \(P'\,s_1+Q'\,s_2=e_1x^{\mu}+e_2x^{\nu}\). Both sides are polynomials, and recovery of the lattice function with base \(c\) is injective by <a class="ref leanonly">CubicCode.latticeCoeff_injective</a>. So it suffices to compare the recovered functions at each site \(v\).</p>
+<p>By <a class="ref leanonly">CubicCode.syndrome_latticeCoeff</a>, recovering \(P's_1+Q's_2\) gives \(\mathrm{syn}(p,q)(v)\). By <a class="ref leanonly">CubicCode.latticeCoeff_add_poly</a> and <a class="ref leanonly">CubicCode.latticeCoeff_mul_monomial</a>, recovery is additive, and multiplying by \(x^{\mu}\) moves the base point from \(c\) to \(c+\mu=a\).</p>
+<p>So the recovered right side at \(v\) is the sum of two terms, each given by <a class="ref leanonly">CubicCode.latticeCoeff_cubePoly</a>. The first term is \(\mathrm{syn}(p,q)(v)\) if \(v\in\mathrm{Box}(a,w)\) and \(0\) otherwise. The second term is \(\mathrm{syn}(p,q)(v)\) if \(v\in\mathrm{Box}(b,w)\setminus\mathrm{Box}(a,w)\) and \(0\) otherwise.</p>
+<p>If \(v\in\mathrm{Box}(a,w)\), the second term is zero and the sum is \(\mathrm{syn}(p,q)(v)\). If \(v\notin\mathrm{Box}(a,w)\) but \(v\in\mathrm{Box}(b,w)\), the first term is zero and the sum is again \(\mathrm{syn}(p,q)(v)\).</p>
+<p>If \(v\) lies in neither box, both terms are zero. Then \(\mathrm{syn}(p,q)(v)=0\), for otherwise the hypothesis would put \(v\) in one of the boxes. So the two sides agree everywhere.</p>
+<p><em>Step 3: the part in the first box has charge zero.</em> The polynomials \(e_1\) and \(e_2\) lie in \(\mathrm{Cube}_w\) by <a class="ref leanonly">CubicCode.cubePoly_mem_cube</a>.</p>
+<p>Since \(c+\mu=a\) and \(c+\nu=b\), we have \(\mu_i-\nu_i=a_i-b_i\). So the hypothesis \(3(w-1)&lt;|a_i-b_i|\) gives \(\mu_i+3(w-1)&lt;\nu_i\) or \(\nu_i+3(w-1)&lt;\mu_i\).</p>
+<p>The sum \(P's_1+Q's_2\) lies in \(J\) by <a class="ref leanonly">CubicCode.mem_syndromeIdeal</a>. Its charge is zero by <a class="ref leanonly">CubicCode.charge_eq_zero_of_mem</a>.</p>
+<p>By Step 2 this sum equals \(e_1x^\mu+e_2x^\nu\). So <a class="ext" href="../index.html#B2f0f31b1">[1, Lemma GN 2.13]</a> applies and gives \(\chi_\omega(e_1)=0\).</p>
+<p><em>Step 4: creation inside the box.</em> We now find \(p',q'\in\mathrm{Cube}_w\) with \(p's_1+q's_2=e_1\).</p>
+<p>If \(w=0\), the cube of side \(0\) has no monomials, so \(e_1=0\). We take \(p'=q'=0\).</p>
+<p>If \(w=m+1\), then \(e_1\in\mathrm{Cube}_{m+1}\) has charge zero, and <a class="ext" href="../index.html#Bc4533bc9">[1, Lemma GN 2.11]</a> gives \(p',q'\in\mathrm{Cube}_m\) with \(p's_1+q's_2=e_1\). A cube of side \(m\) lies in the cube of side \(m+1\), so \(p',q'\in\mathrm{Cube}_w\).</p>
+<p><em>Step 5: the output.</em> We take for the required functions the recovered functions of \(p'\) and \(q'\) with base \(a\).</p>
+<p>By <a class="ref leanonly">CubicCode.mem_box_of_latticeCoeff_ne_zero</a>, they vanish outside \(\mathrm{Box}(a,w)\), because \(p'\) and \(q'\) lie in \(\mathrm{Cube}_w\). This is the first and second property.</p>
+<p>For the third, the syndrome of the recovered functions is the recovered function of \(p's_1+q's_2=e_1\), by <a class="ref leanonly">CubicCode.syndrome_latticeCoeff</a>. By <a class="ref leanonly">CubicCode.latticeCoeff_cubePoly</a> this is \(\mathrm{syn}(p,q)(v)\) for \(v\in\mathrm{Box}(a,w)\) and \(0\) elsewhere.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/CubicCode/Strings.lean:300–390</span></summary><pre><code> by
+  classical
+  have : Fintype (GaloisField 2 2) := Fintype.ofFinite _
+  obtain ⟨ω, hω⟩ := exists_cubeRoot (K := GaloisField 2 2) (by
+    rw [Fintype.card_eq_nat_card, GaloisField.card 2 2 two_ne_zero]
+    norm_num)
+  set T : Finset (Fin 3 → ℤ) := hp.toFinset ∪ hq.toFinset ∪ {a, b} with hT
+  set R : ℕ := T.sup fun v =&gt; Finset.univ.sup fun j =&gt; (v j).natAbs
+  have hR : ∀ v ∈ T, ∀ j, (v j).natAbs ≤ R := fun v hv j =&gt;
+    (Finset.le_sup (f := fun j =&gt; (v j).natAbs) (Finset.mem_univ j)).trans
+      (Finset.le_sup (f := fun v =&gt; Finset.univ.sup fun j =&gt; (v j).natAbs) hv)
+  set c : Fin 3 → ℤ := fun _ =&gt; -(R : ℤ) with hc
+  set α : Fin 3 →₀ ℕ := Finsupp.equivFunOnFinite.symm fun j =&gt; (a j + R).toNat with hαd
+  set β : Fin 3 →₀ ℕ := Finsupp.equivFunOnFinite.symm fun j =&gt; (b j + R).toNat with hβd
+  have ha := hR a (by simp [hT])
+  have hb := hR b (by simp [hT])
+  have hα : (c + fun j =&gt; (α j : ℤ)) = a := funext fun j =&gt; by
+    have := ha j
+    simp [hc, hαd]
+    omega
+  have hβ : (c + fun j =&gt; (β j : ℤ)) = b := funext fun j =&gt; by
+    have := hb j
+    simp [hc, hβd]
+    omega
+  set P := cubePoly c (2 * R + 1) p
+  set Q := cubePoly c (2 * R + 1) q
+  have hcov : ∀ (g : (Fin 3 → ℤ) → ZMod 2), (∀ v, g v ≠ 0 → v ∈ T) →
+      latticeCoeff c (cubePoly c (2 * R + 1) g) = g := by
+    intro g hg
+    funext v
+    rw [latticeCoeff_cubePoly]
+    split_ifs with h
+    · rfl
+    · by_contra hne
+      refine h fun j =&gt; ?_
+      have := hR v (hg v (Ne.symm hne)) j
+      simp only [hc]
+      push_cast
+      omega
+  have hPc : latticeCoeff c P = p := hcov p fun v hv =&gt; by simp [hT, hv]
+  have hQc : latticeCoeff c Q = q := hcov q fun v hv =&gt; by simp [hT, hv]
+  set inA : (Fin 3 → ℤ) → Prop := fun v =&gt; ∀ j, a j ≤ v j ∧ v j &lt; a j + w
+  set e₁ := cubePoly a w (syndrome p q)
+  set e₂ := cubePoly b w fun v =&gt; if inA v then 0 else syndrome p q v
+  have hsum : P * syndromePoly₁ + Q * syndromePoly₂ = e₁ * monomial α 1 + e₂ * monomial β 1 := by
+    refine latticeCoeff_injective c (funext fun v =&gt; ?_)
+    rw [← syndrome_latticeCoeff, hPc, hQc, latticeCoeff_add_poly, latticeCoeff_mul_monomial,
+      latticeCoeff_mul_monomial, hα, hβ, latticeCoeff_cubePoly, latticeCoeff_cubePoly]
+    by_cases h : inA v
+    · rw [if_pos h, if_pos h, ite_self, add_zero]
+    · rw [if_neg h, if_neg h, zero_add]
+      split_ifs with h'
+      · rfl
+      · by_contra hne
+        exact (hsupp v hne).elim h h'
+  have hcharge : charge ω e₁ = 0 := by
+    refine charge_eq_zero_of_far hω (e₂ := e₂) (cubePoly_mem_cube _ _ _) (cubePoly_mem_cube _ _ _)
+      (α := α) (β := β) (i := i) ?_ ?_
+    · have h1 := congrFun hα i
+      have h2 := congrFun hβ i
+      simp only [Pi.add_apply] at h1 h2
+      omega
+    · rw [← hsum]
+      exact charge_eq_zero_of_mem hω (mem_syndromeIdeal.2 ⟨P, Q, rfl⟩)
+  obtain ⟨p', hp', q', hq', hpq⟩ : ∃ p' ∈ cube w, ∃ q' ∈ cube w,
+      p' * syndromePoly₁ + q' * syndromePoly₂ = e₁ := by
+    rcases w with _ | m
+    · refine ⟨0, zero_mem _, 0, zero_mem _, ?_⟩
+      rw [zero_mul, zero_mul, add_zero]
+      ext s
+      rw [coeff_zero, coeff_cubePoly, if_neg fun h =&gt; Nat.not_lt_zero _ (h 0)]
+    · obtain ⟨p', hp', q', hq', hpq⟩ :=
+        exists_mem_cube_of_charge_eq_zero hω (cubePoly_mem_cube a (m + 1) _) hcharge
+      have hmono : cube m ≤ cube (m + 1) := restrictSupport_mono _ fun s hs j =&gt;
+        (hs j).trans (Nat.lt_succ_self m)
+      exact ⟨p', hmono hp', q', hmono hq', hpq⟩
+  refine ⟨latticeCoeff a p', latticeCoeff a q', fun v h =&gt; mem_box_of_latticeCoeff_ne_zero hp' h,
+    fun v h =&gt; mem_box_of_latticeCoeff_ne_zero hq' h, fun v =&gt; ?_⟩
+  rw [syndrome_latticeCoeff, hpq, latticeCoeff_cubePoly]</code></pre></details>
+<p>This result concerns one type of flip. A general Pauli pattern has both \(x\)-bits and \(z\)-bits, and its excitations are of both types. The next result combines them.</p>
+<div class="res proposition" id="r-B42c5c58f"><p class="rhead"><b>Proposition GN 2.18.</b></p><div class="stmt"><p>Let \(w\ge1\) be an integer, let \(a,b\in\mathbb Z^3\), and suppose that \(3(w-1)&lt;|a_i-b_i|\) for some \(i\in\{1,2,3\}\). Let \(P\) be a Pauli pattern all of whose excitations are based in \(\mathrm{Box}(a,w)\cup\mathrm{Box}(b,w)\). Then there is a Pauli pattern \(Q\) such that every qubit at which \(Q\) is non-zero has its site in \(\mathrm{Box}(a,w)\), and \[\mathrm{Exc}(Q)=\mathrm{Exc}(P)|_{\mathrm{Box}(a,w)}.\]</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, the absence of strings in the cubic code was first proved by Haah in <em>Local stabilizer codes in three dimensions without string logical operators</em> (2011). The splitting of excitations between distant boxes, by restriction to a line and comparison of degrees, is from Haah's thesis <em>Lattice quantum codes and exotic topological phases of matter</em> (2013), Lemma 5.3.1 and Theorem 5.1. Our statement, for Pauli operators on the infinite lattice, adds that the excitations in one box are created inside that box.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(w\) be a natural number with \(1\le w\). Let \(a,b\in\mathbb Z^3\). Let \(i\in\{1,2,3\}\) with \(3(w-1)&lt;|a_i-b_i|\). Let \(P\colon\mathrm{Qubit}(\mathbb Z)\to\mathbb F_2\times\mathbb F_2\) be finitely supported. Suppose every label in \(\mathrm{Exc}(P)\) is based at a site of the union of \(\mathrm{Box}(a,w)\) and \(\mathrm{Box}(b,w)\).</p><p>Then there is a finitely supported \(Q\). The set \(\mathrm{Exc}(Q)\) is the set of labels of \(\mathrm{Exc}(P)\) based at a site of \(\mathrm{Box}(a,w)\). Also every qubit at which \(Q\) is non-zero has its site in \(\mathrm{Box}(a,w)\). The boxes are <a class="ext" href="../index.html#B45463922">[1, Definition GN 2.17]</a> and the excitation sets are <a class="ext" href="../index.html#B64aac67f">[1, Definition GN 2.16]</a>.</p></div><p class="src"><a href="../index.html#B42c5c58f">Open Proposition GN 2.18 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.CubicCode.exists_creator</code> <span class="loc">Canon/Lemmas/CubicCode/LatticeExcitation.lean:71–137</span></summary><pre><code>/-- Creation of the part of the excitation in the first of two distant boxes, inside that box. -/
+theorem exists_creator (w : ℕ) (hw : 1 ≤ w) (a b : Fin 3 → ℤ) {i : Fin 3}
+    (hfar : 3 * (w - 1) &lt; (a i - b i).natAbs) (P : Qubit ℤ →₀ ZMod 2 × ZMod 2)
+    (hP : ∀ t ∈ excitation P, Sum.elim id id t ∈ box a w ∪ box b w) :
+    ∃ Q : Qubit ℤ →₀ ZMod 2 × ZMod 2,
+      excitation Q = {t ∈ excitation P | Sum.elim id id t ∈ box a w} ∧
+      ∀ q ∈ Q.support, q.1 ∈ box a w :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The excitations of type \(B\) depend only on the \(x\)-bits of \(P\), and \(\omega(P,g_{(B,v)})=\mathrm{syn}(p_1,q_1)(v)\), where \(p_1\) and \(q_1\) are the \(x\)-bits at labels 0 and 1. The excitations of type \(A\) depend only on the \(z\)-bits, and \(\omega(P,g_{(A,v)})=\mathrm{syn}(p_2,q_2)(-v)\), where \(p_2(u)\) and \(q_2(u)\) are the \(z\)-bits at \((-u,1)\) and \((-u,0)\). Apply <a class="own" href="#r-Be654114c">Proposition GN 2.14</a> to each pair. In the second case the boxes are reflected, which does not change the separation of their corners in any coordinate. The patterns obtained are the \(x\)-bits and \(z\)-bits of \(Q\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The commutation form of \(P\) with a generator is a syndrome of the bit flips of \(P\), and <a class="own" href="#r-Be654114c">Proposition GN 2.14</a> creates the part of such a syndrome in one box. We use it twice, once for the \(x\)-bits and once for the \(z\)-bits.</p>
+<p>Write \(p_1(u)\) and \(q_1(u)\) for the \(x\)-bits of \(P\) at the qubits \((u,0)\) and \((u,1)\). Write \(p_2(u)\) and \(q_2(u)\) for the \(z\)-bits of \(P\) at the qubits \((-u,1)\) and \((-u,0)\). These functions have finite support because \(P\) does.</p>
+<p>By <a class="ref leanonly">Quantum.CubicCode.pauliForm_generator_inr</a>, the commutation form <a class="ext" href="../index.html#B943d142c">[1, Definition GN 1.21]</a> of \(P\) with the generator \((B,v)\) is \(\mathrm{syn}(p_1,q_1)(v)\). By <a class="ref leanonly">Quantum.CubicCode.pauliForm_generator_inl</a>, the commutation form with \((A,v)\) is \(\mathrm{syn}(p_2,q_2)(-v)\). The lattice is inverted in the second case.</p>
+<p>Here the values of the form are \(0\) or \(1\) in \(\mathbb F_2\). So a label lies in \(\mathrm{Exc}(P)\) exactly when the corresponding syndrome is non-zero.</p>
+<p><em>The first application.</em> If \(\mathrm{syn}(p_1,q_1)(v)\neq0\), then \((B,v)\in\mathrm{Exc}(P)\). By hypothesis \(v\) lies in \(\mathrm{Box}(a,w)\cup\mathrm{Box}(b,w)\).</p>
+<p>So <a class="own" href="#r-Be654114c">Proposition GN 2.14</a> applies with these boxes and the given coordinate \(i\). It gives \(p_1',q_1'\) supported in \(\mathrm{Box}(a,w)\), whose syndrome is that of \(p_1,q_1\) on the box and zero off it.</p>
+<p><em>The second application.</em> Let \(a'=-a-(w-1)\) and \(b'=-b-(w-1)\), all coordinates shifted alike. A site \(v\) lies in \(\mathrm{Box}(c,w)\) exactly when \(-v\) lies in the box of width \(w\) with least corner \(-c-(w-1)\). This is a direct check on the inequalities.</p>
+<p>If \(\mathrm{syn}(p_2,q_2)(v)\neq0\), then \((A,-v)\in\mathrm{Exc}(P)\). So \(-v\) lies in \(\mathrm{Box}(a,w)\cup\mathrm{Box}(b,w)\), and \(v\) lies in the box at \(a'\) or at \(b'\).</p>
+<p>Also \(|a'_i-b'_i|=|a_i-b_i|\), so the distance condition is unchanged. Applying <a class="own" href="#r-Be654114c">Proposition GN 2.14</a> gives \(p_2',q_2'\) supported in the box at \(a'\), with the analogous syndrome.</p>
+<p><em>The operator \(Q\).</em> We define \(Q\) at the qubit \((u,j)\). Its \(x\)-bit is \(p_1'(u)\) for \(j=0\) and \(q_1'(u)\) for \(j=1\). Its \(z\)-bit is \(q_2'(-u)\) for \(j=0\) and \(p_2'(-u)\) for \(j=1\).</p>
+<p>If \(u\notin\mathrm{Box}(a,w)\), then \(p_1'(u)=q_1'(u)=0\). Also \(p_2'(-u)=q_2'(-u)=0\), since \(-u\) does not lie in the box at \(a'\). So \(Q\) vanishes at such qubits.</p>
+<p>Hence \(Q\) is supported on the finitely many qubits whose site lies in \(\mathrm{Box}(a,w)\). It is a finitely supported function, and every qubit in its support has its site in \(\mathrm{Box}(a,w)\).</p>
+<p>It remains to compute \(\mathrm{Exc}(Q)\). By the same two formulas, applied to \(Q\), the form of \(Q\) with \((A,v)\) is \(\mathrm{syn}(p_2',q_2')(-v)\), and with \((B,v)\) it is \(\mathrm{syn}(p_1',q_1')(v)\).</p>
+<p>Take a label \((A,v)\). If \(v\in\mathrm{Box}(a,w)\), then \(-v\) lies in the box at \(a'\). The syndrome of \(p_2',q_2'\) equals that of \(p_2,q_2\) there, which is the form of \(P\) with \((A,v)\). If \(v\notin\mathrm{Box}(a,w)\), the form of \(Q\) is zero.</p>
+<p>The labels \((B,v)\) are treated in the same way with \(p_1',q_1'\). So in both cases \(\omega(Q,g_t)=\omega(P,g_t)\) when the label is based in \(\mathrm{Box}(a,w)\), and \(\omega(Q,g_t)=0\) otherwise.</p>
+<p>Therefore \(\mathrm{Exc}(Q)\) is the set of labels of \(\mathrm{Exc}(P)\) based at a site of \(\mathrm{Box}(a,w)\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/CubicCode/LatticeExcitation.lean:71–137</span></summary><pre><code> by
+  classical
+  have key : ∀ x : ZMod 2, x ≠ 0 → x = 1 := by decide
+  have hfin := finite_support_bits P
+  have hpos : ∀ j : Fin 2, Function.Injective fun u : Fin 3 → ℤ =&gt; ((u, j) : Qubit ℤ) :=
+    fun j u v h =&gt; congrArg Prod.fst h
+  have hneg : ∀ j : Fin 2, Function.Injective fun u : Fin 3 → ℤ =&gt; ((-u, j) : Qubit ℤ) :=
+    fun j u v h =&gt; neg_injective (congrArg Prod.fst h)
+  obtain ⟨p₁, q₁, hp₁, hq₁, hs₁⟩ := exists_creator_in_box
+    (hfin _ (hpos 0) Prod.fst rfl) (hfin _ (hpos 1) Prod.fst rfl) w a b (i := i) (fun v hv =&gt; by
+      have := hP (Sum.inr v) ((pauliForm_generator_inr P v).trans (key _ hv))
+      exact this) hfar
+  set a' : Fin 3 → ℤ := fun j =&gt; -a j - ((w - 1 : ℕ) : ℤ) with ha'
+  set b' : Fin 3 → ℤ := fun j =&gt; -b j - ((w - 1 : ℕ) : ℤ) with hb'
+  have hrefl : ∀ (c v : Fin 3 → ℤ), v ∈ box c w ↔
+      ∀ j, -c j - ((w - 1 : ℕ) : ℤ) ≤ (-v) j ∧ (-v) j &lt; -c j - ((w - 1 : ℕ) : ℤ) + w :=
+    fun c v =&gt; forall_congr' fun j =&gt; by
+      have : ((w - 1 : ℕ) : ℤ) = w - 1 := by omega
+      rw [this, Pi.neg_apply]
+      omega
+  obtain ⟨p₂, q₂, hp₂, hq₂, hs₂⟩ := exists_creator_in_box
+    (hfin _ (hneg 1) Prod.snd rfl) (hfin _ (hneg 0) Prod.snd rfl) w a' b' (i := i) (fun v hv =&gt; by
+      have := hP (Sum.inl (-v))
+        ((pauliForm_generator_inl P (-v)).trans (by rw [neg_neg]; exact key _ hv))
+      rcases this with h | h
+      · exact Or.inl fun j =&gt; by simpa only [ha', neg_neg] using (hrefl a (-v)).1 h j
+      · exact Or.inr fun j =&gt; by simpa only [hb', neg_neg] using (hrefl b (-v)).1 h j)
+    (by simp only [ha', hb']; omega)
+  set F : Qubit ℤ → ZMod 2 × ZMod 2 := fun q =&gt;
+    (![p₁ q.1, q₁ q.1] q.2, ![q₂ (-q.1), p₂ (-q.1)] q.2) with hF
+  have hbox : ∀ q : Qubit ℤ, F q ≠ 0 → q.1 ∈ box a w := by
+    rintro ⟨u, j⟩ h
+    by_contra hu
+    have e1 : p₁ u = 0 := by_contra fun h1 =&gt; hu (hp₁ u h1)
+    have e2 : q₁ u = 0 := by_contra fun h1 =&gt; hu (hq₁ u h1)
+    have e3 : p₂ (-u) = 0 := by_contra fun h1 =&gt; hu ((hrefl a u).2 (hp₂ _ h1))
+    have e4 : q₂ (-u) = 0 := by_contra fun h1 =&gt; hu ((hrefl a u).2 (hq₂ _ h1))
+    exact h (by fin_cases j &lt;;&gt; simp [hF, e1, e2, e3, e4])
+  set S : Finset (Qubit ℤ) :=
+    (Fintype.piFinset fun j =&gt; Finset.Ico (a j) (a j + w)) ×ˢ Finset.univ
+  refine ⟨Finsupp.onFinset S F fun q hq =&gt; Finset.mem_product.2 ⟨Fintype.mem_piFinset.2 fun j =&gt;
+    Finset.mem_Ico.2 (hbox q hq j), Finset.mem_univ _⟩, ?_, fun q hq =&gt; hbox q
+      (by simpa using hq)⟩
+  ext t
+  rcases t with v | v
+  · simp only [excitation, Set.mem_ofPred_eq, pauliForm_generator_inl, Sum.elim_inl, id_eq,
+      Finsupp.onFinset_apply, hF, Matrix.cons_val_one, Matrix.cons_val_zero, neg_neg]
+    rw [hs₂]
+    by_cases h : v ∈ box a w
+    · rw [if_pos (show ∀ j, a' j ≤ (-v) j ∧ (-v) j &lt; a' j + w from (hrefl a v).1 h)]
+      simp [h]
+    · rw [if_neg fun h' : ∀ j, a' j ≤ (-v) j ∧ (-v) j &lt; a' j + w =&gt; h ((hrefl a v).2 h')]
+      simp [h]
+  · simp only [excitation, Set.mem_ofPred_eq, pauliForm_generator_inr, Sum.elim_inr, id_eq,
+      Finsupp.onFinset_apply, hF, Matrix.cons_val_one, Matrix.cons_val_zero]
+    rw [hs₁]
+    by_cases h : v ∈ box a w
+    · rw [if_pos (show ∀ j, a j ≤ v j ∧ v j &lt; a j + w from h)]
+      simp [h]
+    · rw [if_neg (show ¬∀ j, a j ≤ v j ∧ v j &lt; a j + w from h)]
+      simp [h]</code></pre></details>
+<p><strong>Conclusion of the proof.</strong> The third part of <a class="own" href="#r-Bd60fc91d">Theorem GN 2.19</a> and the second part of <a class="own" href="#r-Be7787839">Theorem GN 2.20</a> follow from <a class="own" href="#r-B42c5c58f">Proposition GN 2.18</a>, as described in Section 3. The only remaining point is to pass from the distance between boxes to a coordinate in which their corners are far apart. The operator obtained lies in the box itself, which is why both theorems hold with \(c=0\).</p><p>The other parts of the two theorems are separate steps. That \(\omega(g_s,g_t)=0\) is the counterpart on the infinite lattice of the commutation of the cube terms, and can be seen by the counting argument of Section 4; the formal proof computes with syndromes instead. That \(\mathrm{Exc}(P)\) is finite reflects the fact that each qubit belongs to only finitely many generators, while \(P\) is non-zero at only finitely many qubits.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> A guide to the background</h2>
+<p>All stages are carried out in a single work, <a class="ext" href="../index.html#paper-gn-cubic-code">[1]</a>. Its first part treats the code on the torus and supplies Sections 4 and 5: the qubits and patterns, the commutation of the terms, the non-zero code space, and the number of logical qubits as twice the dimension of a quotient of the torus ring. Its second part treats the infinite lattice and supplies Section 6: the line of zeros of the syndrome polynomials, local creation in a cube, the splitting of syndromes between distant boxes, and the no-strings rule.</p><p>The two parts depend on each other in a limited way. The second uses the definitions of qubits, patterns and the commutation form from the first, but not its theorems. The first uses the polynomial results of the second, above all the criterion <a class="ext" href="../index.html#B9d86d4b8">[1, Proposition GN 2.5]</a>, to count logical qubits.</p><p>A reader interested mainly in the absence of strings may start from <a class="own" href="#r-Be654114c">Proposition GN 2.14</a> and follow its two ingredients, <a class="ext" href="../index.html#Bc4533bc9">[1, Lemma GN 2.11]</a> and <a class="ext" href="../index.html#B2f0f31b1">[1, Lemma GN 2.13]</a>. A reader interested mainly in the number of logical qubits may start from <a class="ext" href="../index.html#B92bb1a7d">[1, Proposition GN 1.27]</a>, <a class="ext" href="../index.html#Bc53ee31b">[1, Proposition GN 1.32]</a> and <a class="ext" href="../index.html#B7446a3d2">[1, Proposition GN 1.31]</a>.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>The cubic code: stabilizer structure, logical qubits and the absence of strings</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-gn-cubic-code"><em>The cubic code: logical qubits and the no-strings rule for excitations</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bravyi-terhal-no-go-theorem">Bravyi, Terhal (2009), A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes. <a href="https://arxiv.org/abs/0810.1983">https://arxiv.org/abs/0810.1983</a></li><li id="lit-haah-local-stabilizer-codes">Haah (2011), Local stabilizer codes in three dimensions without string logical operators. <a href="https://arxiv.org/abs/1101.1962">https://arxiv.org/abs/1101.1962</a></li><li id="lit-rowell-wang-math-tqc">Rowell, Wang (2018), Mathematics of topological quantum computing. <a href="https://arxiv.org/abs/1705.06206">https://arxiv.org/abs/1705.06206</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Haah (2011), Local stabilizer codes in three dimensions without string logical operators</li><li>Haah (2011), Local stabilizer codes in three dimensions without string logical operators (empirical formula for 2 ≤ L ≤ 200)</li><li>Haah (2013), Commuting Pauli Hamiltonians as maps between free modules (quotient ring expression and values at powers of two)</li><li>Haah (2011), Local stabilizer codes in three dimensions without string logical operators (absence of string logical operators)</li><li>Bravyi, Haah (2011), On the energy landscape of 3D spin Hamiltonians with topological order (form as a no-strings rule)</li><li>Haah (2013), Lattice quantum codes and exotic topological phases of matter (algebraic proof of the rule)</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

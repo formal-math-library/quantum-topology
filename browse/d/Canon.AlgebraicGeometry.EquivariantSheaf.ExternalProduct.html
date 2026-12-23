@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicGeometry.EquivariantSheaf.ExternalProduct</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicGeometry.EquivariantSheaf.ExternalProduct</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicGeometry/EquivariantSheaf/ExternalProduct.lean">Lean file</a></p><section id="AlgebraicGeometry.GradedRingDiagram.externalProduct"><h2>external product bifunctor for modules on graded ring diagrams</h2><p class="lean">definition <code>AlgebraicGeometry.GradedRingDiagram.externalProduct</code></p><p><b>The external product</b> <code>M ⊠ N</code>: on <code>U × V</code> its sections of weight <code>k</code> are the sums of the tensors of a section of <code>M</code> on <code>U</code> of weight <code>i</code> and one of <code>N</code> on <code>V</code> of weight <code>j</code>, for <code>i + j = k</code>, and a product <code>a ⊗ b</code> of functions acts by <code>a ⊗ b</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>the torus acts diagonally, so weights add.</dd></dl><pre><code>def externalProduct (X : GradedRingDiagram P) (Y : GradedRingDiagram Q) :
+    X.Modules ⥤ Y.Modules ⥤ (X.prod Y).Modules where
+  obj M :=
+    { obj := External.obj M
+      map := fun ψ =&gt; External.map (𝟙 M) ψ
+      map_id := fun N =&gt; External.hom_ext fun A i j x y _ =&gt; Subtype.ext &lt;|
+        External.pairTotMap_totOf (𝟙 M) (𝟙 N) A.pos i j x y
+      map_comp := fun ψ ψ' =&gt; External.hom_ext fun A i j x y _ =&gt; Subtype.ext &lt;|
+        (External.pairTotMap_totOf (𝟙 M) (ψ ≫ ψ') A.pos i j x y).trans
+          ((congrArg (External.pairTotMap (𝟙 M) ψ' A.pos)
+            (External.pairTotMap_totOf (𝟙 M) ψ A.pos i j x y)).trans
+              (External.pairTotMap_totOf (𝟙 M) ψ' A.pos i j _ _)).symm }
+  map φ :=
+    { app := fun N =&gt; External.map φ (𝟙 N)
+      naturality := fun N N' ψ =&gt; External.hom_ext fun A i j x y _ =&gt; Subtype.ext &lt;|
+        ((congrArg (External.pairTotMap φ (𝟙 N') A.pos)
+            (External.pairTotMap_totOf (𝟙 _) ψ A.pos i j x y)).trans
+              (External.pairTotMap_totOf φ (𝟙 N') A.pos i j _ _)).trans
+          ((congrArg (External.pairTotMap (𝟙 _) ψ A.pos)
+            (External.pairTotMap_totOf φ (𝟙 N) A.pos i j x y)).trans
+              (External.pairTotMap_totOf (𝟙 _) ψ A.pos i j _ _)).symm }
+  map_id M := NatTrans.ext &lt;| funext fun N =&gt; External.hom_ext fun A i j x y _ =&gt; Subtype.ext &lt;|
+    External.pairTotMap_totOf (𝟙 M) (𝟙 N) A.pos i j x y
+  map_comp φ φ' := NatTrans.ext &lt;| funext fun N =&gt; External.hom_ext fun A i j x y _ =&gt;
+    Subtype.ext &lt;|
+      (External.pairTotMap_totOf (φ ≫ φ') (𝟙 N) A.pos i j x y).trans
+        ((congrArg (External.pairTotMap φ' (𝟙 N) A.pos)
+          (External.pairTotMap_totOf φ (𝟙 N) A.pos i j x y)).trans
+            (External.pairTotMap_totOf φ' (𝟙 N) A.pos i j _ _)).symm</code></pre><details><summary>In English</summary><p>Let P and Q be types in the lowest universe, each with a preorder. Let X be a <code>GradedRingDiagram</code> on P and let Y be a <code>GradedRingDiagram</code> on Q. This defines a functor from <code>X.Modules</code> to the category of functors from <code>Y.Modules</code> to <code>(X.prod Y).Modules</code>, that is, a bifunctor sending a module M on X and a module N on Y to a module on the product <code>X.prod Y</code>. The value at M and N is <code>External.obj M N</code>, described as follows. At an object A of the site of <code>X.prod Y</code>, with position (U, V) and integer weight k, its sections form a complex vector space. This space is the complex linear span, inside the tensor product over the complex numbers of <code>Tot M U</code> and <code>Tot N V</code>, of the tensors x ⊗ y. Here x is a section of M on U of weight i, y is a section of N on V of weight j, and i and j range over all integers with i + j = k. Let f be a morphism of the site from A to B. If the position of A is at most the position of B, then f acts by restricting both tensor factors to the position of B and then acting by the function underlying f, where a function a ⊗ b acts as a on the first factor and b on the second. If the position of A is not at most the position of B, then f acts as zero. On morphisms, a map φ from M to M' and a map ψ from N to N' induce the map sending x ⊗ y to φ(x) ⊗ ψ(y). The functor in N for fixed M uses the identity of M as φ, and the natural transformation induced by φ uses the identity of N as ψ.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicGeometry.EquivariantSheaf.DerivedTensor.html#AlgebraicGeometry.GradedRingDiagram.derivedExternalProduct">External tensor product on derived categories of graded ring diagrams, obtained by descending the total complex of the termwise external product.</a> <code>AlgebraicGeometry.GradedRingDiagram.derivedExternalProduct</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

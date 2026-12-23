@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FoamCategories.Sl2.SkewHoweRepresentation.Foamation</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FoamCategories.Sl2.SkewHoweRepresentation.Foamation</h1><p class="quiet">2 declarations. <a href="../../library/Canon/FoamCategories/Sl2/SkewHoweRepresentation/Foamation.lean">Lean file</a></p><section id="FoamCat.Sl2.CategorifiedSl.foamation"><h2>foamation 2-functor on sums of shifted words</h2><p class="lean">definition <code>FoamCat.Sl2.CategorifiedSl.foamation</code></p><p>The foamation 2-functor from <code>U<sub>Q</sub>(sl<sub>m</sub>)</code> to <code>sl_2</code> foams with the sum of labels <code>N</code>, a <code>ℤ</code>-linear 2-functor. It sends</p><ul><li>a weight <code>λ</code> to its sequence of labels, with sum <code>N</code> and <code>a<sub>i+1</sub> - a<sub>i</sub> = λ<sub>i</sub></code>, or to the zero object,</li><li>a word in <code>E<sub>i</sub></code> and <code>F<sub>i</sub></code> to the ladder with a rung labelled <code>1</code> for every letter and the same shift, or to zero if there is no such ladder,</li><li>a diagram to the foam that is drawn for it.</li></ul><p>By <code>FurtherNotions.Foamation.hasFoamationValues</code> its extension <a href="../d/Canon.FoamCategories.Sl2.SkewHoweRepresentation.Foamation.html#FoamCat.Sl2.foamation"><code>FoamCat.Sl2.foamation</code></a> has the values that the source lists for weights, words and generating diagrams, and by <code>Supplements.SkewHowe.nonempty_equivalence_of_values</code> they determine it up to equivalence. The 2-functors on <code>U̇<sub>Q</sub>(sl<sub>m</sub>)</code> with these values are exactly those whose restriction to <code>U<sub>Q</sub>(sl<sub>m</sub>)</code> is isomorphic to it, <code>FoamCat.Sl2.isSkewHowe_iff_categorifiedSl_foamation</code>.</p><dl><dt>See more</dt><dd><a href="../s/lqr-khovanov-homology-skew.html">Lauda, Queffelec, Rose (2012)</a> p.65; <a href="../s/lqr-khovanov-homology-skew.html">Lauda, Queffelec, Rose (2012)</a> p.63</dd><dt>Convention</dt><dd>labels are listed from <code>a<sub>m</sub></code> to <code>a<sub>1</sub></code>. <code>x{t}</code> is its <code>x{-t}</code>, <code>W{t}</code> its <code>q<sup>-t</sup>W</code>; over <code>ℤ</code>; bubbles <code>slBubble</code>, so <code>sourceSign</code> turns the library's diagrams into those of p. 65; scalars of p. 48.</dd></dl><details><summary>Lean code <span class="count">32 lines</span></summary><pre><code>def CategorifiedSl.foamation :
+    {Φ : Pseudofunctor (CategorifiedSl ℤ m) (Foam m) // Φ.IsLinear ℤ} where
+  val :=
+    { obj a := Foam.obj m (regionLabels N a)
+      map F := ladders N F
+      map₂ φ := foams N φ
+      mapId a := laddersId N a
+      mapComp F G := laddersComp N F G
+      map₂_id F := by
+        rw [foams_eq]
+        exact (translation true N).toPseudofunctor.map₂_id F
+      map₂_comp φ ψ := by
+        simp only [foams_eq]
+        exact (translation true N).toPseudofunctor.map₂_comp φ ψ
+      map₂_whisker_left F _ _ φ := by
+        simp only [foams_eq, laddersComp_eq]
+        exact (translation true N).toPseudofunctor.map₂_whisker_left F φ
+      map₂_whisker_right φ F := by
+        simp only [foams_eq, laddersComp_eq]
+        exact (translation true N).toPseudofunctor.map₂_whisker_right φ F
+      map₂_associator F G H := by
+        simp only [foams_eq, laddersComp_eq]
+        exact (translation true N).toPseudofunctor.map₂_associator F G H
+      map₂_left_unitor F := by
+        simp only [foams_eq, laddersComp_eq, laddersId_eq]
+        exact (translation true N).toPseudofunctor.map₂_left_unitor F
+      map₂_right_unitor F := by
+        simp only [foams_eq, laddersComp_eq, laddersId_eq]
+        exact (translation true N).toPseudofunctor.map₂_right_unitor F }
+  property := isLinear_of_map₂_add fun φ ψ =&gt; by
+    simp only [foams_eq]
+    exact (translation true N).toPseudofunctor_map₂_add φ ψ</code></pre></details><details><summary>In English</summary><p>Let m and N be natural numbers. This defines a pseudofunctor from <code>CategorifiedSl ℤ m</code> to <code>Foam m</code>, together with the fact that it is ℤ-linear. An object a is sent to the object of <code>Foam m</code> given by <code>regionLabels N a</code>, which is the label sequence that <code>ofWeight N</code> assigns to the weight of a (read through <code>weightFrom true</code>), or the zero object if there is no such sequence. A 1-morphism F is a formal sum of shifted words in the letters E<sub>i</sub> and F<sub>i</sub>. It is sent to <code>ladders N F</code>, the formal sum of the ladders <code>ladderOf true</code> of these words, each with the same shift as its word, where the summands whose ladder meets the zero object are left out. A 2-morphism φ is a matrix, and it is sent to the matrix <code>foams N φ</code> indexed by the remaining summands. Each entry of <code>foams N φ</code> is the foam that <code>diagramFoam true</code> assigns to a chosen linear combination of diagrams representing the corresponding entry of φ. The comparison isomorphism for identities is <code>laddersId</code>, which identifies the ladder of the empty word with the identity. The comparison isomorphism for composites is <code>laddersComp</code>, which matches the summands of the ladders of a composite with pairs of summands of the ladders of its factors.</p></details></section><section id="FoamCat.Sl2.foamation"><h2>foamation 2-functor on the Karoubi envelope</h2><p class="lean">definition <code>FoamCat.Sl2.foamation</code></p><p>The foamation 2-functor from the Karoubi envelope <code>U̇<sub>Q</sub>(sl<sub>m</sub>)</code> to <code>sl_2</code> foams with the sum of labels <code>N</code>, a <code>ℤ</code>-linear 2-functor. It extends the one on <code>U<sub>Q</sub>(sl<sub>m</sub>)</code>: a 1-morphism given by an idempotent goes to the image of the idempotent in foams, where all idempotents split. It has the values that the source lists for weights, words and generating diagrams, <code>FurtherNotions.Foamation.hasFoamationValues</code> and <code>FoamCat.Sl2.isSkewHowe_foamation</code>, and the 2-functors with these values are exactly those isomorphic to it, <code>FoamCat.Sl2.isSkewHowe_iff_foamation</code>.</p><dl><dt>See more</dt><dd><a href="../s/lqr-khovanov-homology-skew.html">Lauda, Queffelec, Rose (2012)</a> p.65; <a href="../s/lqr-khovanov-homology-skew.html">Lauda, Queffelec, Rose (2012)</a> p.63; <a href="../s/lqr-khovanov-homology-skew.html">Lauda, Queffelec, Rose (2012)</a> p.45</dd><dt>Convention</dt><dd>on <code>U̇<sub>Q</sub></code>, to which p. 63's 2-functor extends uniquely (p. 45); idempotents split in <code>Foam m</code>, so it is its own Karoubi envelope, and their images are chosen; the order of the labels, shifts and signs are those of <a href="../d/Canon.FoamCategories.Sl2.SkewHoweRepresentation.Foamation.html#FoamCat.Sl2.CategorifiedSl.foamation"><code>CategorifiedSl.foamation</code></a>.</dd></dl><pre><code>def foamation : {Φ : Pseudofunctor (UdotSl ℤ m) (Foam m) // Φ.IsLinear ℤ} where
+  val :=
+    { obj a := (CategorifiedSl.foamation N).1.obj a
+      map P := (exists_splitting N P).choose
+      map₂ {_ _ P Q} φ :=
+        imageInclusion N P ≫ (CategorifiedSl.foamation N).1.map₂ φ.f ≫ imageProjection N Q
+      mapId a :=
+        { hom := imageInclusion N (𝟙 a) ≫ ((CategorifiedSl.foamation N).1.mapId a).hom
+          inv := ((CategorifiedSl.foamation N).1.mapId a).inv ≫ imageProjection N (𝟙 a)
+          hom_inv_id := (splitting N (𝟙 a)).unitIso.hom_inv_id
+          inv_hom_id := (splitting N (𝟙 a)).unitIso.inv_hom_id }
+      mapComp P Q :=
+        { hom := imageInclusion N (P ≫ Q) ≫
+            ((CategorifiedSl.foamation N).1.mapComp P.X Q.X).hom ≫
+              hcomp₂ (imageProjection N P) (imageProjection N Q)
+          inv := hcomp₂ (imageInclusion N P) (imageInclusion N Q) ≫
+            ((CategorifiedSl.foamation N).1.mapComp P.X Q.X).inv ≫ imageProjection N (P ≫ Q)
+          hom_inv_id := ((splitting N P).compIso (splitting N Q) (splitting N (P ≫ Q))).hom_inv_id
+          inv_hom_id :=
+            ((splitting N P).compIso (splitting N Q) (splitting N (P ≫ Q))).inv_hom_id }
+      map₂_id := (imageLift _ (splitting N)).map₂_id
+      map₂_comp := (imageLift _ (splitting N)).map₂_comp
+      map₂_whisker_left := (imageLift _ (splitting N)).map₂_whisker_left
+      map₂_whisker_right := (imageLift _ (splitting N)).map₂_whisker_right
+      map₂_associator := (imageLift _ (splitting N)).map₂_associator
+      map₂_left_unitor := (imageLift _ (splitting N)).map₂_left_unitor
+      map₂_right_unitor := (imageLift _ (splitting N)).map₂_right_unitor }
+  property := isLinear_of_map₂_add fun η θ =&gt;
+    imageLift_map₂_add _ (fun _ _ =&gt; ((CategorifiedSl.foamation N).2.additive _ _).map_add)
+      (splitting N) η θ _ rfl</code></pre><details><summary>In English</summary><p>Let m and N be natural numbers. This defines a pseudofunctor from <code>UdotSl ℤ m</code> to <code>Foam m</code>, together with the fact that it is ℤ-linear. On objects it agrees with <code>CategorifiedSl.foamation N</code>. A 1-morphism P of <code>UdotSl ℤ m</code> consists of a 1-morphism P.X of <code>CategorifiedSl ℤ m</code> and an idempotent 2-morphism P.p on P.X. It is sent to a chosen image of the idempotent that <code>CategorifiedSl.foamation N</code> assigns to P.p. This image comes with a chosen inclusion into the image of P.X under <code>CategorifiedSl.foamation N</code> and a chosen projection from it. The inclusion followed by the projection is the identity, and the projection followed by the inclusion is the image of P.p. A 2-morphism φ from P to Q is sent to the composite of the inclusion for P, the image under <code>CategorifiedSl.foamation N</code> of the 2-morphism underlying φ, and the projection for Q. The comparison isomorphisms for identities and composites are obtained from those of <code>CategorifiedSl.foamation N</code> by composing with the chosen inclusions and projections.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

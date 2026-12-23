@@ -1,0 +1,139 @@
+import Canon.Lemmas.FurtherTheory.FusionLoops.Segal.SegalSpace
+
+/-!
+# The homotopy category of a Segal space on its points
+
+* `HoPoint`: a point of level `0` of a Segal space, as an object of its homotopy category.
+* `arrow`: a morphism, as an arrow of the homotopy category with its ends.
+* `map`: the functor of a map of Segal spaces.
+* `map_comp`: the functor of a composite of maps is the composite of the functors.
+-/
+
+namespace FurtherTheory.FusionLoops
+
+open FurtherTheory.FusionLoops
+open _root_.HigherCat
+
+universe u
+
+open CategoryTheory Simplicial Opposite MonoidalCategory CartesianMonoidalCategory
+
+namespace HigherCat
+
+/-- A point of level `0` of a Segal space, as an object of its homotopy category. -/
+structure HoPoint {Z : SimplicialObject SSet.{u}} (hZ : IsSegalSpace Z) : Type u where
+  /-- The point. -/
+  point : (Z _⦋0⦌) _⦋0⦌
+
+namespace HoPoint
+
+variable {Z Z' Z'' : SimplicialObject SSet.{u}} {hZ : IsSegalSpace Z} {hZ' : IsSegalSpace Z'}
+  {hZ'' : IsSegalSpace Z''}
+
+/-- The composite of two classes of arrows of a Segal space, the unique one given by the
+composition witnesses. -/
+noncomputable def composite (hZ : IsSegalSpace Z) {x y z : (Z _⦋0⦌) _⦋0⦌}
+    (u : SSet.π₀ (mapSpace Z x y)) (v : SSet.π₀ (mapSpace Z y z)) : SSet.π₀ (mapSpace Z x z) :=
+  (existsUnique_isComposite_of_isSegalSpace Z hZ u v).exists.choose
+
+/-- The composite is a composite. -/
+theorem isComposite_composite (hZ : IsSegalSpace Z) {x y z : (Z _⦋0⦌) _⦋0⦌}
+    (u : SSet.π₀ (mapSpace Z x y)) (v : SSet.π₀ (mapSpace Z y z)) :
+    HigherCat.IsComposite Z u v (composite hZ u v) :=
+  (existsUnique_isComposite_of_isSegalSpace Z hZ u v).exists.choose_spec
+
+/-- Every composite is the composite. -/
+theorem composite_eq (hZ : IsSegalSpace Z) {x y z : (Z _⦋0⦌) _⦋0⦌}
+    {u : SSet.π₀ (mapSpace Z x y)} {v : SSet.π₀ (mapSpace Z y z)} {w : SSet.π₀ (mapSpace Z x z)}
+    (h : HigherCat.IsComposite Z u v w) : composite hZ u v = w :=
+  (existsUnique_isComposite_of_isSegalSpace Z hZ u v).unique (isComposite_composite hZ u v) h
+
+/-- The homotopy category: morphisms are path components of the spaces of arrows. -/
+noncomputable instance category : Category.{u} (HoPoint hZ) where
+  Hom p q := SSet.π₀ (mapSpace Z p.point q.point)
+  id p := SSet.π₀.mk (mapSpace.idPoint Z p.point)
+  comp f g := composite hZ f g
+  id_comp f := composite_eq hZ (isComposite_idPoint_left Z (hZ.1 0) f)
+  comp_id f := composite_eq hZ (isComposite_idPoint_right Z (hZ.1 0) f)
+  assoc f g h := (composite_eq hZ (isComposite_assoc_of_isSegalSpace Z hZ
+    (isComposite_composite hZ f g) (isComposite_composite hZ _ h)
+    (isComposite_composite hZ g h))).symm
+
+/-- A morphism, as an arrow of the homotopy category with its ends. -/
+noncomputable def arrow {p q : HoPoint hZ} (f : p ⟶ q) : HoArrow Z :=
+  ⟨p.point, q.point, f⟩
+
+/-- Parallel morphisms with the same arrow are equal. -/
+theorem arrow_injective {p q : HoPoint hZ} : Function.Injective (arrow : (p ⟶ q) → HoArrow Z) :=
+  fun _ _ h => eq_of_heq (Sigma.mk.inj (eq_of_heq (Sigma.mk.inj h).2)).2
+
+/-- Every arrow with the given ends is the arrow of a morphism. -/
+theorem exists_arrow_eq (u : HoArrow Z) {p q : HoPoint hZ} (hs : u.src = p.point)
+    (ht : u.tgt = q.point) : ∃ f : p ⟶ q, arrow f = u := by
+  obtain ⟨x, y, c⟩ := u
+  obtain rfl : x = p.point := hs
+  obtain rfl : y = q.point := ht
+  exact ⟨c, rfl⟩
+
+section Map
+
+/-- The functor of a map of Segal spaces. -/
+noncomputable def map (φ : Z ⟶ Z') : HoPoint hZ ⥤ HoPoint hZ' where
+  obj p := ⟨(φ.app (op ⦋0⦌)).app (op ⦋0⦌) p.point⟩
+  map {p q} f := SSet.mapπ₀ (mapSpace.map φ p.point q.point) f
+  map_id p := arrow_injective (HoArrow.map_id_arrow φ p.point)
+  map_comp f g := (composite_eq hZ' ((isComposite_composite hZ f g).map φ)).symm
+
+/-- The arrow of the image of a morphism is the image of its arrow. -/
+theorem arrow_map (φ : Z ⟶ Z') {p q : HoPoint hZ} (f : p ⟶ q) :
+    arrow ((map (hZ' := hZ') φ).map f) = (arrow f).map φ := rfl
+
+/-- Two functors into the homotopy category agree when they agree on points and arrows. -/
+theorem functor_ext {C : Type*} [Category C] {F G : C ⥤ HoPoint hZ}
+    (hobj : ∀ p, F.obj p = G.obj p)
+    (hmap : ∀ {p q : C} (f : p ⟶ q), arrow (F.map f) = arrow (G.map f)) : F = G := by
+  have key : ∀ {a b a' b' : HoPoint hZ} (s : a ⟶ b) (t : a' ⟶ b'), a = a' → b = b' →
+      arrow s = arrow t → HEq s t := by
+    rintro a b a' b' s t rfl rfl h
+    exact heq_of_eq (arrow_injective h)
+  exact Functor.hext hobj fun p q f => key _ _ (hobj p) (hobj q) (hmap f)
+
+/-- The identity map fixes every arrow. -/
+theorem map_id_arrow_eq (u : HoArrow Z) : u.map (𝟙 Z) = u := by
+  obtain ⟨x, y, c⟩ := u
+  obtain ⟨p, rfl⟩ := SSet.π₀.mk_surjective c
+  refine congrArg (fun a => (⟨x, y, a⟩ : HoArrow Z)) ((SSet.mapπ₀_mk _ _).trans ?_)
+  refine congrArg SSet.π₀.mk ?_
+  have h : mapSpace.map (𝟙 Z) x y = 𝟙 (mapSpace Z x y) := by
+    refine hoPullback.hom_ext ?_ ?_ ?_ <;> simp [mapSpace.map] <;> rfl
+  exact congrArg (fun k => k.app (op ⦋0⦌) p) h
+
+/-- The functor of a composite of maps is the composite of the functors. -/
+theorem map_comp (φ : Z ⟶ Z') (ψ : Z' ⟶ Z'') :
+    map (hZ := hZ) (hZ' := hZ'') (φ ≫ ψ) = map (hZ' := hZ') φ ⋙ map ψ :=
+  functor_ext (fun _ => rfl) fun f => (HoArrow.map_map φ ψ (arrow f)).symm
+
+end Map
+
+section Paths
+
+/-- Points of level `0` in one path component are isomorphic. -/
+theorem nonempty_iso_of_π₀_eq {p q : HoPoint hZ}
+    (h : SSet.π₀.mk p.point = SSet.π₀.mk q.point) : Nonempty (p ≅ q) := by
+  have := hZ.1 0
+  have := hZ.1 1
+  obtain ⟨e⟩ := nonempty_edge_of_π₀_mk_eq _ h
+  obtain ⟨f, g, t, t', t₁, t₂, t₃, t₁', t₂', ⟨e'⟩⟩ := exists_inverse_arrows_of_edge Z e
+  exact ⟨
+    { hom := SSet.π₀.mk f
+      inv := SSet.π₀.mk g
+      hom_inv_id := composite_eq hZ ⟨t, congrArg _ t₁, congrArg _ t₂, congrArg _ t₃⟩
+      inv_hom_id := composite_eq hZ ⟨t', congrArg _ t₁', congrArg _ t₂', SSet.π₀.sound e'⟩ }⟩
+
+end Paths
+
+end HoPoint
+
+end HigherCat
+
+end FurtherTheory.FusionLoops

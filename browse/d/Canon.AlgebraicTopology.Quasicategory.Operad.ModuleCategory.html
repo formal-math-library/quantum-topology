@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.Quasicategory.Operad.ModuleCategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.Quasicategory.Operad.ModuleCategory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicTopology/Quasicategory/Operad/ModuleCategory.lean">Lean file</a></p><section id="CategoryTheory.Ass.wedge"><h2>The smash (wedge) functor from the associative operator category times inert finite pointed sets to the associative operator category.</h2><p class="lean">definition <code>CategoryTheory.Ass.wedge</code></p><p>The smash product, lifted to associative operations. Sizes are multiplied, and over <code>(k, l)</code> the fibre of <code>f ∧ g</code> consists of the pairs <code>(i, pre g l)</code>, where <code>i</code> runs through the fibre of <code>f</code> over <code>k</code> in its given order.</p><dl><dt>See more</dt><dd><a href="../s/lurie-ha.html">Lurie (2017)</a> p.551</dd></dl><details><summary>Lean code <span class="count">42 lines</span></summary><pre><code>def Ass.wedge : Assoc × Triv ⥤ Assoc where
+  obj P := Nat.mul (P.1 : ℕ) (P.2 : ℕ)
+  map {P Q} f :=
+    { toFinPointed := smash.map (X := (FinPointed.of P.1, FinPointed.of P.2))
+        (Y := (FinPointed.of Q.1, FinPointed.of Q.2)) (f.1.toFinPointed, f.2.1)
+      fibre := fun c =&gt; (f.1.fibre (finProdFinEquiv.symm c).1).map fun e =&gt;
+        finProdFinEquiv (e, Triv.pre f.2 (finProdFinEquiv.symm c).2)
+      nodup := fun c =&gt; by
+        refine (f.1.nodup _).map ?_
+        intro _ _ h
+        exact (Prod.mk.inj (finProdFinEquiv.injective h)).1
+      mem_fibre := fun e c =&gt; by
+        obtain ⟨⟨c₁, c₂⟩, rfl⟩ := finProdFinEquiv.surjective c
+        refine Iff.symm ?_
+        change ((f.1.toFinPointed.hom.toFun (some (finProdFinEquiv.symm e).1)).bind fun a =&gt;
+          (f.2.1.hom.toFun (some (finProdFinEquiv.symm e).2)).map fun b =&gt;
+            finProdFinEquiv (a, b)) = some (finProdFinEquiv (c₁, c₂)) ↔ _
+        obtain ⟨⟨e₁, e₂⟩, rfl⟩ := finProdFinEquiv.surjective e
+        simp only [List.mem_map, Option.bind_eq_some_iff, Option.map_eq_some_iff,
+          Equiv.symm_apply_apply, EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq]
+        constructor
+        · rintro ⟨a, ha, b, hb, rfl, rfl⟩
+          exact ⟨e₁, (f.1.mem_fibre _ _).2 ha, rfl, (Triv.eq_pre f.2 hb).symm⟩
+        · rintro ⟨a, ha, rfl, rfl⟩
+          exact ⟨c₁, (f.1.mem_fibre _ _).1 ha, c₂, Triv.map_pre f.2 c₂, rfl, rfl⟩ }
+  map_id P := by
+    refine Ass.Hom.ext (smash.map_id (FinPointed.of P.1, FinPointed.of P.2)) ?_
+    funext c
+    obtain ⟨⟨c₁, c₂⟩, rfl⟩ := finProdFinEquiv.surjective c
+    change List.map _ [_] = [_]
+    simp only [Equiv.symm_apply_apply, List.map_cons, List.map_nil]
+    exact congrArg (fun z =&gt; [finProdFinEquiv (c₁, z)]) (Triv.pre_id P.2 c₂)
+  map_comp {P Q R} φ ψ := by
+    refine Ass.Hom.ext (smash.map_comp (X := (FinPointed.of P.1, FinPointed.of P.2))
+      (Y := (FinPointed.of Q.1, FinPointed.of Q.2)) (Z := (FinPointed.of R.1, FinPointed.of R.2))
+      (φ.1.toFinPointed, φ.2.1) (ψ.1.toFinPointed, ψ.2.1)) ?_
+    funext c
+    change List.map _ ((ψ.1.fibre _).flatMap φ.1.fibre) =
+      (List.map _ (ψ.1.fibre _)).flatMap fun _ =&gt; List.map _ (φ.1.fibre _)
+    simp only [Equiv.symm_apply_apply, List.flatMap_map, List.map_flatMap]
+    have hsnd : (φ ≫ ψ).2 = φ.2 ≫ ψ.2 := rfl
+    rw [hsnd, Triv.pre_comp]</code></pre></details><details><summary>In English</summary><p>This declaration takes no arguments and no instance arguments. It defines a functor from the product category <code>Assoc × FinPointed.Triv</code> to <code>Assoc</code>. The two categories involved, unfolded:</p><ul><li>An object of <code>Assoc</code> is a natural number m. A morphism m → n is an <code>Ass.Hom m n</code>. Such a morphism consists of a morphism of <code>FinPointed</code> from <code>FinPointed.of m</code> to <code>FinPointed.of n</code>, which is a basepoint-preserving map. It also consists of, for each j in Fin n, a duplicate-free list ("fibre") of elements of Fin m. An element i lies in the list for j exactly when the pointed map sends i to j. - The identity of <code>Assoc</code> has the identity pointed map and fibre [j] at j. - Composition of f : l → m with g : m → n composes the pointed maps (first f, then g). The fibre of the composite at k is the concatenation, over j running through g's fibre list at k in its order, of f's fibre list at j. - An object of <code>FinPointed.Triv</code> is also a natural number n. A morphism m → n is a <code>FinPointed</code> morphism g from <code>FinPointed.of m</code> to <code>FinPointed.of n</code> that is inert. Inert means: for every j in Fin n there is exactly one element i of the source pointed set with g(i) = j. The source pointed set includes the basepoint, but the basepoint goes to the basepoint, so i is a genuine element. - Identity and composition in <code>FinPointed.Triv</code> are those of <code>FinPointed</code>. - For such a g and j in Fin n, pre g j denotes this unique preimage, an element of Fin m. Objects: the pair (m, n) is sent to the product m·n. Morphisms: let f : m → m' in <code>Assoc</code> and g : n → n' in <code>FinPointed.Triv</code>. Elements of Fin(m·n) are identified with pairs (a, b) in Fin m × Fin n through Mathlib's <code>finProdFinEquiv</code>. This bijection sends (a, b) to b + n·a, so the first coordinate is the major one.</li><li>The pointed-map part is the <code>FinPointed.smash</code> functor applied to (underlying pointed map of f, g). It sends (a, b) to (f(a), g(b)) when both f(a) and g(b) are non-basepoint elements. Otherwise it sends (a, b) to the basepoint. - The fibre list at k = (k₁, k₂) in Fin(m'·n') is f's fibre list at k₁, taken in order, with each i replaced by the pair (i, pre g k₂). The source proves that these lists are duplicate-free, that they are exactly the preimages, and that identities and composition are preserved. A reader might expect some points that the Lean does not build in:</li><li>The product ordering is the specific lexicographic one of <code>finProdFinEquiv</code>. - Morphisms in the second factor need only be inert. They need not be injective or surjective: elements may go to the basepoint. - The ordering within each fibre comes entirely from the <code>Assoc</code> factor.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.Quasicategory.Operad.ModuleCategory.OverAlgebra.html#SSet.leftModuleOperadOver">Left-module "operad" over a fixed side algebra A (a pullback of simplicial sets)</a> <code>SSet.leftModuleOperadOver</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

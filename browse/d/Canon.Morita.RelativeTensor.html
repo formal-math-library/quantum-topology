@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Morita.RelativeTensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Morita.RelativeTensor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Morita/RelativeTensor.lean">Lean file</a></p><section id="Morita.Bimodule.tensor"><h2>The tensor product over B of an A–B bimodule and a B–C bimodule, as an A–C bimodule</h2><p class="lean">definition <code>Morita.Bimodule.tensor</code></p><p>The relative tensor product <code>X ⊗<sub>B</sub> Y</code> of an <code>(A, B)</code>-bimodule <code>X</code> and a <code>(B, C)</code>-bimodule <code>Y</code>, as an <code>(A, C)</code>-bimodule: <code>A</code> acts on the left factor and <code>C</code> on the right factor of the quotient of <code>X ⊗[k] Y</code> by the relations <code>(x · b) ⊗ y = x ⊗ (b · y)</code>.</p><dl><dt>See more</dt><dd><a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.57; <a href="../s/schommer-pries-thesis-2d-extended-tqft.html">Schommer-Pries (2011)</a> p.264</dd></dl><details><summary>Lean code <span class="count">44 lines</span></summary><pre><code>def tensor (s : Bimodule k A B X) (t : Bimodule k B C Y) : Bimodule k A C (Tensor s t) where
+  lsmul := AlgHom.ofLinearMap
+    { toFun := fun a =&gt; Tensor.map (s.lsmul a) LinearMap.id (fun b x =&gt; s.lsmul_rsmul a b x)
+        fun _ _ =&gt; rfl
+      map_add' := fun a a' =&gt; by
+        ext x y
+        simp only [LinearMap.compr₂_apply, Tensor.map_tmul, map_add, LinearMap.add_apply,
+          LinearMap.id_apply]
+      map_smul' := fun r a =&gt; by
+        ext x y
+        simp only [LinearMap.compr₂_apply, Tensor.map_tmul, map_smul, LinearMap.smul_apply,
+          LinearMap.id_apply, RingHom.id_apply] }
+    (by
+      ext x y
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.compr₂_apply, Tensor.map_tmul,
+        map_one, Module.End.one_apply, LinearMap.id_apply])
+    (fun a a' =&gt; by
+      ext x y
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.compr₂_apply, Tensor.map_tmul,
+        map_mul, Module.End.mul_apply, LinearMap.id_apply])
+  rsmul := AlgHom.ofLinearMap
+    { toFun := fun c =&gt; Tensor.map LinearMap.id (t.rsmul c) (fun _ _ =&gt; rfl)
+        fun b y =&gt; (t.lsmul_rsmul b c y).symm
+      map_add' := fun c c' =&gt; by
+        ext x y
+        simp only [LinearMap.compr₂_apply, Tensor.map_tmul, map_add, LinearMap.add_apply,
+          LinearMap.id_apply]
+      map_smul' := fun r c =&gt; by
+        ext x y
+        simp only [LinearMap.compr₂_apply, Tensor.map_tmul, map_smul, LinearMap.smul_apply,
+          LinearMap.id_apply, RingHom.id_apply] }
+    (by
+      ext x y
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.compr₂_apply, Tensor.map_tmul,
+        map_one, Module.End.one_apply, LinearMap.id_apply])
+    (fun c c' =&gt; by
+      ext x y
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.compr₂_apply, Tensor.map_tmul,
+        map_mul, Module.End.mul_apply, LinearMap.id_apply])
+  lsmul_rsmul a c z := by
+    induction z using Tensor.induction_on with
+    | zero =&gt; simp only [map_zero]
+    | tmul x y =&gt; rfl
+    | add z w hz hw =&gt; simp only [map_add, hz, hw]</code></pre></details><details><summary>In English</summary><p>Arguments, all implicit except s and t. A commutative ring k. Types A, B, C, each a ring and a k-algebra. Types X and Y, each an additive commutative group and a k-module. An element s of <a href="../d/Canon.Morita.Bimodule.html#Morita.Bimodule"><code>Morita.Bimodule</code></a> k A B X and an element t of <a href="../d/Canon.Morita.Bimodule.html#Morita.Bimodule"><code>Morita.Bimodule</code></a> k B C Y. For s, write a·x for its <code>lsmul</code> applied to a ∈ A and then to x. Write x·b for its <code>rsmul</code> applied to op b (b ∈ B) and then to x. For t, write b·y and y·c in the same way (c ∈ C). The carrier type is Tensor s t. It is the quotient of the k-tensor product X ⊗<sub>k</sub> Y by the k-submodule "balancing s t". That submodule is the k-linear span of all elements (x·b) ⊗ y − x ⊗ (b·y), with x ∈ X, b ∈ B, y ∈ Y. The additive group and the k-module structure on Tensor s t are the usual quotient ones. Write [x ⊗ y] for the class of x ⊗ y; the map (x, y) ↦ [x ⊗ y] is the k-bilinear map <code>tmul</code>. The helper "Tensor.map" works as follows. Take k-linear maps f : X → X' and g : Y → Y'. Suppose f commutes with the right B-actions of the source and target structures, and g commutes with their left B-actions. Then Tensor.map is the k-linear map on the quotients sending [x ⊗ y] to [f x ⊗ g y]. It is obtained by descending the induced map on X ⊗<sub>k</sub> Y ("Tensor.lift"). The output is the element of <a href="../d/Canon.Morita.Bimodule.html#Morita.Bimodule"><code>Morita.Bimodule</code></a> k A C (Tensor s t) built with <code>Morita.Bimodule.mk</code> from these fields: (1) lsmul: the k-algebra homomorphism from A to the k-linear endomorphisms of Tensor s t sending a to Tensor.map(x ↦ a·x, identity). So a acts by [x ⊗ y] ↦ [(a·x) ⊗ y]. This is well defined because a·(x·b) = (a·x)·b, by the commutation law of s. Additivity, k-linearity, preservation of 1 and multiplicativity in a are proved. (2) rsmul: the k-algebra homomorphism from Cᵐᵒᵖ to the k-linear endomorphisms of Tensor s t sending c to Tensor.map(identity, y ↦ y·c). So c acts by [x ⊗ y] ↦ [x ⊗ (y·c)]. This is well defined because b·(y·c) = (b·y)·c, by the commutation law of t. (3) The commutation law: for every a ∈ A, c ∈ Cᵐᵒᵖ and z in Tensor s t, the action of a applied to (the action of c on z) equals the action of c applied to (the action of a on z). This is proved by induction on z over zero, pure classes and sums. This is a definition (data), not a theorem. Nothing is assumed beyond the structures listed. A, B and C need not be commutative. No flatness, finiteness or projectivity is required. There is no Morita-equivalence hypothesis. A reader might expect Mathlib's tensor product over B, or a statement that this construction is isomorphic to it. The Lean builds its own quotient of the k-tensor product and asserts no such comparison.</p></details><details><summary>Used by <span class="count">4</span></summary><ul class="names"><li><a href="../d/Canon.Morita.FinDim.html#Morita.FinAlg.bicategory">The Morita bicategory of finite-dimensional algebras and finite-dimensional bimodules</a> <code>Morita.FinAlg.bicategory</code></li><li><a href="../d/Canon.Morita.Bicategory.html#Morita.Alg2.bicategory">The Morita bicategory of k-algebras, bimodules and bimodule maps</a> <code>Morita.Alg2.bicategory</code></li><li><a href="../d/Canon.Morita.Rep.html#CategoryTheory.MoritaAlg.rep">The pseudofunctor from the Morita bicategory of finite-dimensional algebras to linear categories, sending A to finite-dimensional k–A bimodules</a> <code>CategoryTheory.MoritaAlg.rep</code></li><li><a href="../d/Canon.Morita.Transfer.html#Morita.Stellar.transfer">Transport of a stellar structure along a Morita context</a> <code>Morita.Stellar.transfer</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/reutter-semisimple-tft-stable.html">Semisimple 4d field theories and stable diffeomorphism</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

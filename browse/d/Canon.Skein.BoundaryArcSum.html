@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Skein.BoundaryArcSum</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Skein.BoundaryArcSum</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Skein/BoundaryArcSum.lean">Lean file</a></p><section id="Skein.BoundaryArcSurface.sum"><h2>disjoint union of two marked surfaces with boundary arcs</h2><p class="lean">definition <code>Skein.BoundaryArcSurface.sum</code></p><p>The <b>disjoint union</b> of two marked surfaces: the disjoint union of the two surfaces, with the orientation that restricts to the given orientation of each of them; its boundary arcs are the boundary arcs of the two surfaces, each followed by the inclusion of its surface.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>the two surfaces have their carriers in one universe; a boundary arc of the disjoint union is a boundary arc of one of the two surfaces followed by the inclusion of this surface, so the disjoint union of surfaces with <code>m</code> and <code>n</code> boundary arcs has <code>m + n</code> boundary arcs.</dd></dl><pre><code>noncomputable def sum (M N : BoundaryArcSurface.{u}) : BoundaryArcSurface.{u} where
+  carrier := M ⊕ N
+  orientation := M.orientation.sum N.orientation
+  arcs := (fun a =&gt; Sum.inl ∘ a) '' M.arcs ∪ (fun a =&gt; Sum.inr ∘ a) '' N.arcs
+  finite_arcs := (M.finite_arcs.image _).union (N.finite_arcs.image _)
+  isBoundaryArc := by
+    rintro _ (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩)
+    · exact (M.isBoundaryArc a ha).inl _
+    · exact (N.isBoundaryArc a ha).inr _
+  disjoint := by
+    rintro _ (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩) _ (⟨b, hb, rfl⟩ | ⟨b, hb, rfl⟩) hne
+    · simp only [Set.image_comp]
+      exact (Set.disjoint_image_iff Sum.inl_injective).2
+        (M.disjoint a ha b hb fun e =&gt; hne (by rw [e]))
+    · simp only [Set.image_comp]
+      exact Set.disjoint_left.2 (by rintro _ ⟨x, -, rfl⟩ ⟨y, -, h⟩; exact Sum.inr_ne_inl h)
+    · simp only [Set.image_comp]
+      exact Set.disjoint_left.2 (by rintro _ ⟨x, -, rfl⟩ ⟨y, -, h⟩; exact Sum.inl_ne_inr h)
+    · simp only [Set.image_comp]
+      exact (Set.disjoint_image_iff Sum.inr_injective).2
+        (N.disjoint a ha b hb fun e =&gt; hne (by rw [e]))</code></pre><details><summary>In English</summary><p>Let <code>M</code> and <code>N</code> be marked surfaces with boundary arcs (<a href="../d/Canon.Skein.BoundaryArcSurface.html#Skein.BoundaryArcSurface"><code>Skein.BoundaryArcSurface</code></a>), both in the same universe. Then <code>sum</code> is the marked surface with boundary arcs, in that same universe, whose underlying surface is the disjoint union of <code>M</code> and <code>N</code>. Its orientation is the sum of the orientations of <code>M</code> and <code>N</code>, that is, the orientation of the disjoint union given by those of the two summands. Its set of boundary arcs is the union of two sets. The first consists of the boundary arcs of <code>M</code>, each followed by the left inclusion into the disjoint union. The second consists of the boundary arcs of <code>N</code>, each followed by the right inclusion into the disjoint union.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Skein.BoundaryArcSum.html#Skein.BoundaryArcSurface.Embedding.sumMap">disjoint union of two embeddings of marked surfaces</a> <code>Skein.BoundaryArcSurface.Embedding.sumMap</code></li><li><a href="../d/Canon.Skein.BoundaryArcCategory.html#Skein.BoundaryArcSurface.monoidalCategory">Monoidal category of surfaces with boundary arcs under disjoint union</a> <code>Skein.BoundaryArcSurface.monoidalCategory</code></li></ul></details></section><section id="Skein.BoundaryArcSurface.Embedding.sumMap"><h2>disjoint union of two embeddings of marked surfaces</h2><p class="lean">definition <code>Skein.BoundaryArcSurface.Embedding.sumMap</code></p><p>The <b>disjoint union</b> of two embeddings of marked surfaces <code>f : M → N</code> and <code>g : M&#x27; → N&#x27;</code>, an embedding of the disjoint union of <code>M</code> and <code>M&#x27;</code> into the disjoint union of <code>N</code> and <code>N&#x27;</code> (<a href="../d/Canon.Skein.BoundaryArcSum.html#Skein.BoundaryArcSurface.sum"><code>Skein.BoundaryArcSurface.sum</code></a>): the disjoint union of the two maps, with the orders of the two embeddings.  Two arcs of <code>M</code> are related as they are for <code>f</code>, two arcs of <code>M&#x27;</code> as they are for <code>g</code>, and an arc of <code>M</code> and an arc of <code>M&#x27;</code>, which are sent into different boundary arcs, are not related.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>the order data of the disjoint union are those of the two embeddings: the arcs sent into a boundary arc of <code>N</code> are ordered as by <code>f</code>, those sent into a boundary arc of <code>N&#x27;</code> as by <code>g</code>, and no arc of <code>M</code> is compared with an arc of <code>M&#x27;</code>.</dd></dl><details><summary>Lean code <span class="count">65 lines</span></summary><pre><code>noncomputable def sumMap (f : Embedding M N) (g : Embedding M' N') :
+    Embedding (M.sum M') (N.sum N') where
+  toFun := Sum.map f.toFun g.toFun
+  contMDiff := ContMDiff.sumMap f.contMDiff g.contMDiff
+  isEmbedding := ((f.contMDiff.continuous.sumMap g.contMDiff.continuous).isClosedEmbedding
+    (Sum.map_injective.2 ⟨f.isEmbedding.injective, g.isEmbedding.injective⟩)).isEmbedding
+  isProperMap := (f.contMDiff.continuous.sumMap g.contMDiff.continuous).isProperMap
+  preserves := Manifold.Orientation.Preserves.sumMap f.preserves g.preserves
+  exists_sendsInto := by
+    rintro _ (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩)
+    · obtain ⟨b, hb, h⟩ := f.exists_sendsInto a ha
+      exact ⟨Sum.inl ∘ b, Or.inl ⟨b, hb, rfl⟩, sendsInto_sumMap_inl_iff.2 h⟩
+    · obtain ⟨b, hb, h⟩ := g.exists_sendsInto a ha
+      exact ⟨Sum.inr ∘ b, Or.inr ⟨b, hb, rfl⟩, sendsInto_sumMap_inr_iff.2 h⟩
+  le c₁ c₂ := (∃ a₁ a₂, f.le a₁ a₂ ∧ c₁ = Sum.inl ∘ a₁ ∧ c₂ = Sum.inl ∘ a₂) ∨
+    ∃ a₁ a₂, g.le a₁ a₂ ∧ c₁ = Sum.inr ∘ a₁ ∧ c₂ = Sum.inr ∘ a₂
+  exists_of_le := by
+    rintro _ _ (⟨a₁, a₂, h, rfl, rfl⟩ | ⟨a₁, a₂, h, rfl, rfl⟩)
+    · obtain ⟨h₁, h₂, b, hb, hb₁, hb₂⟩ := f.exists_of_le a₁ a₂ h
+      exact ⟨Or.inl ⟨a₁, h₁, rfl⟩, Or.inl ⟨a₂, h₂, rfl⟩, Sum.inl ∘ b, Or.inl ⟨b, hb, rfl⟩,
+        sendsInto_sumMap_inl_iff.2 hb₁, sendsInto_sumMap_inl_iff.2 hb₂⟩
+    · obtain ⟨h₁, h₂, b, hb, hb₁, hb₂⟩ := g.exists_of_le a₁ a₂ h
+      exact ⟨Or.inr ⟨a₁, h₁, rfl⟩, Or.inr ⟨a₂, h₂, rfl⟩, Sum.inr ∘ b, Or.inr ⟨b, hb, rfl⟩,
+        sendsInto_sumMap_inr_iff.2 hb₁, sendsInto_sumMap_inr_iff.2 hb₂⟩
+  le_refl := by
+    rintro _ (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩)
+    · exact Or.inl ⟨a, a, f.le_refl a ha, rfl, rfl⟩
+    · exact Or.inr ⟨a, a, g.le_refl a ha, rfl, rfl⟩
+  le_trans := by
+    rintro _ _ _ (⟨a₁, a₂, h, rfl, rfl⟩ | ⟨a₁, a₂, h, rfl, rfl⟩)
+      (⟨a₂', a₃, h', e, rfl⟩ | ⟨a₂', a₃, h', e, rfl⟩)
+    · obtain rfl := inl_comp_inj.1 e
+      exact Or.inl ⟨a₁, a₃, f.le_trans _ _ _ h h', rfl, rfl⟩
+    · exact absurd e inl_comp_ne_inr_comp
+    · exact absurd e.symm inl_comp_ne_inr_comp
+    · obtain rfl := inr_comp_inj.1 e
+      exact Or.inr ⟨a₁, a₃, g.le_trans _ _ _ h h', rfl, rfl⟩
+  le_antisymm := by
+    rintro _ _ (⟨a₁, a₂, h, rfl, rfl⟩ | ⟨a₁, a₂, h, rfl, rfl⟩)
+      (⟨a₂', a₁', h', e, e'⟩ | ⟨a₂', a₁', h', e, e'⟩)
+    · obtain rfl := inl_comp_inj.1 e
+      obtain rfl := inl_comp_inj.1 e'
+      rw [f.le_antisymm _ _ h h']
+    · exact absurd e inl_comp_ne_inr_comp
+    · exact absurd e.symm inl_comp_ne_inr_comp
+    · obtain rfl := inr_comp_inj.1 e
+      obtain rfl := inr_comp_inj.1 e'
+      rw [g.le_antisymm _ _ h h']
+  le_total := by
+    rintro _ (⟨a₁, ha₁, rfl⟩ | ⟨a₁, ha₁, rfl⟩) _ (⟨a₂, ha₂, rfl⟩ | ⟨a₂, ha₂, rfl⟩) _
+      (⟨b, hb, rfl⟩ | ⟨b, hb, rfl⟩) h₁ h₂
+    · rcases f.le_total a₁ ha₁ a₂ ha₂ b hb (sendsInto_sumMap_inl_iff.1 h₁)
+        (sendsInto_sumMap_inl_iff.1 h₂) with h | h
+      · exact Or.inl (Or.inl ⟨a₁, a₂, h, rfl, rfl⟩)
+      · exact Or.inr (Or.inl ⟨a₂, a₁, h, rfl, rfl⟩)
+    · exact absurd h₁ not_sendsInto_sumMap_inl_inr
+    · exact absurd h₂ not_sendsInto_sumMap_inr_inl
+    · exact absurd h₁ not_sendsInto_sumMap_inl_inr
+    · exact absurd h₁ not_sendsInto_sumMap_inr_inl
+    · exact absurd h₂ not_sendsInto_sumMap_inl_inr
+    · exact absurd h₁ not_sendsInto_sumMap_inr_inl
+    · rcases g.le_total a₁ ha₁ a₂ ha₂ b hb (sendsInto_sumMap_inr_iff.1 h₁)
+        (sendsInto_sumMap_inr_iff.1 h₂) with h | h
+      · exact Or.inl (Or.inr ⟨a₁, a₂, h, rfl, rfl⟩)
+      · exact Or.inr (Or.inr ⟨a₂, a₁, h, rfl, rfl⟩)</code></pre></details><details><summary>In English</summary><p>Let <code>M</code>, <code>N</code>, <code>M&#x27;</code> and <code>N&#x27;</code> be marked surfaces with boundary arcs (<a href="../d/Canon.Skein.BoundaryArcSurface.html#Skein.BoundaryArcSurface"><code>Skein.BoundaryArcSurface</code></a>), all in the same universe. Let <code>f</code> be an embedding of <code>M</code> into <code>N</code>, and let <code>g</code> be an embedding of <code>M&#x27;</code> into <code>N&#x27;</code>, both in the sense of <a href="../d/Canon.Skein.BoundaryArcSurface.html#Skein.BoundaryArcSurface.Embedding"><code>Skein.BoundaryArcSurface.Embedding</code></a>. Then <code>sumMap</code> is an embedding, in the same sense, of the disjoint union of <code>M</code> and <code>M&#x27;</code> into the disjoint union of <code>N</code> and <code>N&#x27;</code>, where disjoint unions are given by <a href="../d/Canon.Skein.BoundaryArcSum.html#Skein.BoundaryArcSurface.sum"><code>Skein.BoundaryArcSurface.sum</code></a>. Its underlying map applies <code>f</code> to points of <code>M</code> and <code>g</code> to points of <code>M&#x27;</code>, and it respects the two summands. Its order relation <code>le</code> holds between two maps c1 and c2 from the unit interval to the disjoint union of <code>M</code> and <code>M&#x27;</code> exactly when one of two cases occurs. In the first case, c1 and c2 are maps a1 and a2 into <code>M</code> followed by the left inclusion, and a1 is related to a2 by the relation <code>le</code> of <code>f</code>. In the second case, c1 and c2 are maps a1 and a2 into <code>M&#x27;</code> followed by the right inclusion, and a1 is related to a2 by the relation <code>le</code> of <code>g</code>. In particular, an arc of <code>M</code> and an arc of <code>M&#x27;</code> are never related.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

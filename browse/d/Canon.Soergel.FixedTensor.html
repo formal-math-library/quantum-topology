@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Soergel.FixedTensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Soergel.FixedTensor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Soergel/FixedTensor.lean">Lean file</a></p><section id="Soergel.fixedTensor"><h2>The bimodule P ⊗<sub>P<sup>σ</sup></sub> P over the σ-fixed subalgebra, as a bigraded complex with zero differential</h2><p class="lean">definition <code>Soergel.fixedTensor</code></p><p>The graded bimodule <code>R ⊗ R(1)</code> over the polynomials fixed by the degree-preserving endomorphism <code>σ</code> of <code>R</code>, with <code>1 ⊗ 1</code> in internal degree <code>-1</code>, in homological degree zero with zero differential. For a simple reflection <code>σ</code> it is Soergel's bimodule <code>B<sub>s</sub></code>.</p><dl><dt>See more</dt><dd><a href="../s/jensen-2-braid-group.html">Jensen (2015)</a> p.8</dd><dt>Convention</dt><dd><code>σ</code> is any algebra endomorphism preserving degrees, the source's case being a simple reflection; <code>(1)</code> lowers degrees by one, so <code>1 ⊗ 1</code> has degree <code>-1</code>.</dd></dl><details><summary>Lean code <span class="count">46 lines</span></summary><pre><code>def fixedTensor (σ : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin n) k)
+    (hσ : IsDegreePreserving σ) : BimoduleComplex k n where
+  carrier := MvPolynomial (Fin n) k ⊗[fixedPoly σ] MvPolynomial (Fin n) k
+  xl j := LinearMap.mulLeft k (MvPolynomial.X j ⊗ₜ[fixedPoly σ] 1)
+  xr j := LinearMap.mulLeft k (1 ⊗ₜ[fixedPoly σ] MvPolynomial.X j)
+  xl_comm j l := by ext t; simp [mul_left_comm]
+  xr_comm j l := by ext t; simp [mul_left_comm]
+  xl_xr_comm j l := by ext t; simp [mul_left_comm]
+  piece a b := if b = 0 then fixedTensorPiece σ (a + 1) else ⊥
+  isInternal := Internal.isInternal_slice (fun a =&gt; fixedTensorPiece σ (a + 1))
+    (Internal.isInternal_comp_equiv (fixedTensorPiece σ) (isInternal_fixedTensorPiece hσ)
+      (Equiv.addRight 1)) 0
+  xl_mem j a b t ht := by
+    by_cases hb : b = 0
+    · simp only [hb, if_true] at ht ⊢
+      induction ht using Submodule.span_induction with
+      | mem t ht =&gt;
+        obtain ⟨p, f, g, hf, hg, rfl⟩ := ht
+        rw [LinearMap.mulLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+        refine Submodule.subset_span ⟨p + 2, _, g, X_mul_mem_polyPiece k n j p f hf, ?_, rfl⟩
+        rwa [show a + 2 + 1 - (p + 2) = a + 1 - p by ring]
+      | zero =&gt; simp
+      | add x y _ _ hx hy =&gt; rw [map_add]; exact add_mem hx hy
+      | smul c x _ hx =&gt; rw [map_smul]; exact Submodule.smul_mem _ c hx
+    · simp only [hb, if_false, Submodule.mem_bot] at ht ⊢
+      simp [ht]
+  xr_mem j a b t ht := by
+    by_cases hb : b = 0
+    · simp only [hb, if_true] at ht ⊢
+      induction ht using Submodule.span_induction with
+      | mem t ht =&gt;
+        obtain ⟨p, f, g, hf, hg, rfl⟩ := ht
+        rw [LinearMap.mulLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+        refine Submodule.subset_span ⟨p, f, _, hf, ?_, rfl⟩
+        rw [show a + 2 + 1 - p = a + 1 - p + 2 by ring]
+        exact X_mul_mem_polyPiece k n j _ g hg
+      | zero =&gt; simp
+      | add x y _ _ hx hy =&gt; rw [map_add]; exact add_mem hx hy
+      | smul c x _ hx =&gt; rw [map_smul]; exact Submodule.smul_mem _ c hx
+    · simp only [hb, if_false, Submodule.mem_bot] at ht ⊢
+      simp [ht]
+  d := 0
+  d_xl j := by simp
+  d_xr j := by simp
+  d_mem a b m hm := by simp
+  d_comp_d := by simp</code></pre></details><details><summary>In English</summary><p>Arguments. The following are given: (1) a type k (in the lowest universe) with a commutative ring structure (instance argument); (2) a natural number n (implicit); (3) a k-algebra homomorphism σ from P to itself, where P = k[x<sub>0</sub>, …, x<sub>n-1</sub>] is the polynomial ring in variables indexed by Fin n; (4) a proof hσ that σ is "degree preserving". Degree preserving means the following. For every integer a and every f in polyPiece(a), σ(f) lies again in polyPiece(a). Here polyPiece(a) is the k-submodule of P of weighted-homogeneous polynomials of weighted degree a, with every variable given weight 2 (as integers). So polyPiece(a) is spanned by the monomials x<sup>e</sup> with 2·(e<sub>0</sub> + … + e<sub>n-1</sub>) = a. It is the zero submodule when a is odd or negative. The zero polynomial lies in every piece. Definition. The result is an object of <a href="../d/Canon.Soergel.Basic.html#Soergel.BimoduleComplex"><code>Soergel.BimoduleComplex</code></a> k n. It is built with <code>Soergel.BimoduleComplex.mk</code> from the data below. Let R = fixedPoly(σ). This is the k-subalgebra of P consisting of all f with σ(f) = f, namely the equalizer of σ and the identity.</p><ul><li>Carrier. The tensor product P ⊗<sub>R</sub> P of P with itself over R. Its additive group structure is the tensor product one. Its k-module structure comes from the left factor: c·(f⊗g) = (c f)⊗g.</li><li>xl<sub>j</sub>, for j in Fin n. The k-linear map "multiply on the left by x<sub>j</sub> ⊗ 1". The multiplication is the usual ring structure on the tensor product of R-algebras, (f⊗g)(f'⊗g') = ff'⊗gg'. On pure tensors xl<sub>j</sub> sends f⊗g to x<sub>j</sub> f ⊗ g.</li><li>xr<sub>j</sub>. Left multiplication by 1 ⊗ x<sub>j</sub>, so f⊗g goes to f ⊗ x<sub>j</sub> g.</li><li>The three required commutation laws are proved. The xl<sub>i</sub> commute with each other, the xr<sub>i</sub> commute with each other, and every xl<sub>i</sub> commutes with every xr<sub>j</sub>.</li><li>Pieces, for integers a and b.</li><li>If b = 0, piece(a, b) is fixedTensorPiece(σ, a+1).</li><li>For every b ≠ 0, piece(a, b) is the zero submodule.</li><li>fixedTensorPiece(σ, c) is the k-linear span of all pure tensors f⊗g for which there is an integer p with f in polyPiece(p) and g in polyPiece(c − p).</li><li>So piece(a, 0) is spanned by pure tensors f⊗g with deg f + deg g = a + 1 (weighted degrees, weight 2 per variable). A pure tensor of total weighted degree d thus sits in first index d − 1, a shift down by one.</li><li>Because all weighted degrees are even, piece(a, 0) can be nonzero only for odd a.</li></ul><ul><li>It is proved that the family (a, b) ↦ piece(a, b), indexed by ℤ × ℤ, gives an internal direct sum decomposition of the carrier (<code>DirectSum.IsInternal</code>). This proof uses hσ.</li><li>It is proved that xl<sub>j</sub> and xr<sub>j</sub> map piece(a, b) into piece(a + 2, b).</li><li>The differential d is the zero map. The laws d∘xl<sub>j</sub> = xl<sub>j</sub>∘d, d∘xr<sub>j</sub> = xr<sub>j</sub>∘d, d(piece(a, b)) ⊆ piece(a, b + 1) and d∘d = 0 all hold trivially. What is not required. - σ need not be an involution, a reflection, or even bijective. It is any k-algebra endomorphism that preserves the weighted degree pieces. For example, σ = identity gives R = P. - There is no assumption on k: no field hypothesis, no characteristic condition, no invertibility of 2. - n may be 0. - The structure records only multiplication by the variables x<sub>j</sub> on the left and right factors, not the full P-actions. - The complex lives entirely in second index b = 0 and has zero differential. - The degree-preserving hypothesis hσ is used only in proving the direct sum decomposition; it does not appear in the data.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Soergel.CartanRouquier.html#Soergel.reflectionBimodule">The bimodule B<sub>s</sub> attached to a simple reflection</a> <code>Soergel.reflectionBimodule</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

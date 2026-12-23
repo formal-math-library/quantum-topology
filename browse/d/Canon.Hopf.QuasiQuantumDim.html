@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Hopf.QuasiQuantumDim</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Hopf.QuasiQuantumDim</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Hopf/QuasiQuantumDim.lean">Lean file</a></p><section id="Hopf.RibbonWeakQuasiHopf"><h2>Ribbon weak quasi-Hopf algebra (a structure carrying data and axioms)</h2><p class="lean">definition <code>Hopf.RibbonWeakQuasiHopf</code></p><p>A ribbon weak quasi-Hopf algebra structure on an algebra <code>H</code> with unit <code>e</code> over a field <code>k</code>. It consists of</p><ul><li>a coproduct <code>Δ : H → H ⊗ H</code>, linear and multiplicative, with <code>Δ(e) ≠ e ⊗ e</code> allowed, a counit <code>ε : H → k</code>, an associator <code>φ</code> in <code>H ⊗ H ⊗ H</code> and a quasi-inverse <code>ϕ</code> of it, such that <code>φ</code> is a re-associator for <code>(H, Δ, ε)</code> with quasi-inverse <code>ϕ</code> — in particular <code>φ (Δ ⊗ id)Δ(ξ) = (id ⊗ Δ)Δ(ξ) φ</code>, <code>φ ϕ = (id ⊗ Δ)Δ(e)</code>, <code>ϕ φ = (Δ ⊗ id)Δ(e)</code> and <code>φ ϕ φ = φ</code> and the pentagon <code>(id ⊗ id ⊗ Δ)(φ) (Δ ⊗ id ⊗ id)(φ) = (e ⊗ φ) (id ⊗ Δ ⊗ id)(φ) (φ ⊗ e)</code> — and <code>ϕ φ ϕ = ϕ</code>;</li><li>an antipode <code>(S, α, β)</code>: a bijective linear map <code>S : H → H</code> with <code>S(a b) = S(b) S(a)</code> and elements <code>α</code>, <code>β</code> of <code>H</code> with <code>∑ S(ξ¹) α ξ² = ε(ξ) α</code> and <code>∑ ξ¹ β S(ξ²) = ε(ξ) β</code> for all <code>ξ</code>, where <code>Δ(ξ) = ∑ ξ¹ ⊗ ξ²</code>, with <code>∑ φ¹ β S(φ²) α φ³ = e</code> and <code>∑ S(ϕ¹) α ϕ² β S(ϕ³) = e</code>;</li><li>a universal R-element <code>R</code> in <code>H ⊗ H</code> with a quasi-inverse <code>R⁻¹</code>: <code>R R⁻¹ = Δ&#x27;(e)</code>, <code>R⁻¹ R = Δ(e)</code> and <code>Δ&#x27;(ξ) R = R Δ(ξ)</code> for all <code>ξ</code>, where <code>Δ&#x27;</code> is <code>Δ</code> followed by the flip, <code>(Δ ⊗ id)(R) = φ₃₁₂ R₁₃ ϕ₁₃₂ R₂₃ φ</code> and <code>(id ⊗ Δ)(R) = ϕ₂₃₁ R₁₃ φ₂₁₃ R₁₂ ϕ</code>;</li><li>a ribbon element <code>v</code>: an invertible element in the centre of <code>H</code> with <code>v² = u S(u)</code>, <code>S(v) = v</code>, <code>ε(v) = 1</code> and <code>Δ(v) = R⁻¹ (R⁻¹)&#x27; (v ⊗ v)</code>, where <code>u = ∑ S(ϕ² β S(ϕ³)) S(r²) α r¹ ϕ¹</code> is the Drinfel'd element, <code>R = ∑ r¹ ⊗ r²</code>, and <code>(R⁻¹)&#x27;</code> is the flip of <code>R⁻¹</code>.</li></ul><p>Here <code>φ₃₁₂</code> has the first factor of <code>φ</code> in the third place, the second in the first place and the third in the second place, and likewise for the other indices.</p><dl><dt>See more</dt><dd><a href="../s/alekseev-grosse-schomerus-i.html">Alekseev, Grosse, Schomerus (1995)</a> p.38; <a href="../s/alekseev-grosse-schomerus-i.html">Alekseev, Grosse, Schomerus (1995)</a> p.36; <a href="../s/alekseev-grosse-schomerus-i.html">Alekseev, Grosse, Schomerus (1995)</a> p.37</dd><dt>Convention</dt><dd>no <code>*</code>-operation is part of the structure, so the law <code>v* = v⁻¹</code> of the source's Hopf-<code>*</code>-algebras is absent; the quasi-inverse of the associator is normalised by <code>ϕ φ ϕ = ϕ</code>; <code>(R&#x27;R)⁻¹</code> in <code>Δ(v)</code> is read as <code>R⁻¹ (R⁻¹)&#x27;</code>.</dd></dl><details><summary>Lean code <span class="count">72 lines</span></summary><pre><code>structure RibbonWeakQuasiHopf (k : Type u) (H : Type v) [Field k] [Ring H] [Algebra k H] where
+  /-- The coproduct `Δ`, multiplicative and not necessarily unital. -/
+  comul : H →ₙₐ[k] H ⊗[k] H
+  /-- The counit `ε`. -/
+  counit : H →ₐ[k] k
+  /-- The associator `φ`. -/
+  assoc : (H ⊗[k] H) ⊗[k] H
+  /-- The quasi-inverse `ϕ` of the associator. -/
+  assocInv : (H ⊗[k] H) ⊗[k] H
+  /-- The antipode `S`. -/
+  antipode : H →ₗ[k] H
+  /-- The element `α` of the antipode. -/
+  alpha : H
+  /-- The element `β` of the antipode. -/
+  beta : H
+  /-- The universal R-element `R`. -/
+  rMatrix : H ⊗[k] H
+  /-- The quasi-inverse `R⁻¹` of the universal R-element. -/
+  rMatrixInv : H ⊗[k] H
+  /-- The ribbon element `v`. -/
+  ribbon : Hˣ
+  /-- `φ` is a re-associator for `(H, Δ, ε)` with quasi-inverse `ϕ`. -/
+  isReassociator : comul.IsReassociator counit (TensorProduct.assoc k H H H assoc)
+    (TensorProduct.assoc k H H H assocInv)
+  /-- `ϕ φ ϕ = ϕ`. -/
+  assocInv_mul_assoc_mul : assocInv * assoc * assocInv = assocInv
+  /-- `S` is bijective. -/
+  antipode_bijective : Function.Bijective antipode
+  /-- `S` reverses products. -/
+  antipode_mul : ∀ a b : H, antipode (a * b) = antipode b * antipode a
+  /-- `∑ S(ξ¹) α ξ² = ε(ξ) α`. -/
+  antipode_alpha : ∀ ξ : H, mulInsertTwo antipode alpha LinearMap.id (comul ξ) = counit ξ • alpha
+  /-- `∑ ξ¹ β S(ξ²) = ε(ξ) β`. -/
+  antipode_beta : ∀ ξ : H, mulInsertTwo LinearMap.id beta antipode (comul ξ) = counit ξ • beta
+  /-- `∑ φ¹ β S(φ²) α φ³ = e`. -/
+  antipode_assoc : mulInsertThree LinearMap.id beta antipode alpha LinearMap.id assoc = 1
+  /-- `∑ S(ϕ¹) α ϕ² β S(ϕ³) = e`. -/
+  antipode_assocInv : mulInsertThree antipode alpha LinearMap.id beta antipode assocInv = 1
+  /-- `R R⁻¹ = Δ'(e)`. -/
+  rMatrix_mul_rMatrixInv : rMatrix * rMatrixInv = TensorProduct.comm k H H (comul 1)
+  /-- `R⁻¹ R = Δ(e)`. -/
+  rMatrixInv_mul_rMatrix : rMatrixInv * rMatrix = comul 1
+  /-- `Δ'(ξ) R = R Δ(ξ)`. -/
+  comul_flip_mul_rMatrix : ∀ ξ : H, TensorProduct.comm k H H (comul ξ) * rMatrix =
+    rMatrix * comul ξ
+  /-- `(Δ ⊗ id)(R) = φ₃₁₂ R₁₃ ϕ₁₃₂ R₂₃ φ`. -/
+  hexagon_fst : (comul : H →ₗ[k] H ⊗[k] H).rTensor H rMatrix =
+    swapLast k H (swapFirst k H assoc) *
+      Algebra.TensorProduct.map (Algebra.TensorProduct.includeLeft : H →ₐ[k] H ⊗[k] H)
+        (AlgHom.id k H) rMatrix *
+      swapLast k H assocInv *
+      Algebra.TensorProduct.map (Algebra.TensorProduct.includeRight : H →ₐ[k] H ⊗[k] H)
+        (AlgHom.id k H) rMatrix * assoc
+  /-- `(id ⊗ Δ)(R) = ϕ₂₃₁ R₁₃ φ₂₁₃ R₁₂ ϕ`. -/
+  hexagon_snd : (TensorProduct.assoc k H H H).symm
+      ((comul : H →ₗ[k] H ⊗[k] H).lTensor H rMatrix) =
+    swapFirst k H (swapLast k H assocInv) *
+      Algebra.TensorProduct.map (Algebra.TensorProduct.includeLeft : H →ₐ[k] H ⊗[k] H)
+        (AlgHom.id k H) rMatrix *
+      swapFirst k H assoc * rMatrix ⊗ₜ[k] (1 : H) * assocInv
+  /-- `v` lies in the centre of `H`. -/
+  ribbon_central : ∀ x : H, (ribbon : H) * x = x * ribbon
+  /-- `v² = u S(u)`. -/
+  ribbon_sq : (ribbon : H) * ribbon = quasiDrinfeldElement antipode alpha beta assocInv rMatrix *
+    antipode (quasiDrinfeldElement antipode alpha beta assocInv rMatrix)
+  /-- `S(v) = v`. -/
+  antipode_ribbon : antipode (ribbon : H) = ribbon
+  /-- `ε(v) = 1`. -/
+  counit_ribbon : counit (ribbon : H) = 1
+  /-- `Δ(v) = R⁻¹ (R⁻¹)' (v ⊗ v)`. -/
+  comul_ribbon : comul (ribbon : H) =
+    rMatrixInv * TensorProduct.comm k H H rMatrixInv * (ribbon : H) ⊗ₜ[k] (ribbon : H)</code></pre></details><details><summary>In English</summary><p>Parameters: a field k, a ring H, and a k-algebra structure on H (instance arguments <code>Field k</code>, <code>Ring H</code>, <code>Algebra k H</code>). Throughout, H⊗H and (H⊗H)⊗H are tensor products over k. They carry the usual tensor-product algebra structure, with factorwise multiplication and unit 1⊗1 or (1⊗1)⊗1. τ denotes the flip a⊗b ↦ b⊗a on H⊗H. An element of this type consists of the following data.</p><ul><li class="n">(i) comul Δ : H → H⊗H, a non-unital k-algebra homomorphism. It is k-linear and multiplicative. Δ(1) = 1⊗1 is NOT required.</li><li class="n">(ii) counit ε : H → k, a unital k-algebra homomorphism.</li><li class="n">(iii) Two elements assoc Φ and assocInv Φ̄ of (H⊗H)⊗H.</li><li class="n">(iv) antipode S : H → H, a k-linear map.</li><li class="n">(v) Two elements α (alpha) and β (beta) of H.</li><li class="n">(vi) Two elements rMatrix R and rMatrixInv R̄ of H⊗H.</li><li class="n">(vii) ribbon ν, a unit (invertible element) of H. Notation: write Φ = Σ (X1⊗X2)⊗X3, Φ̄ = Σ (Y1⊗Y2)⊗Y3, R = Σ r1⊗r2, and Δ(ξ) = Σ ξ1⊗ξ2. The following axioms are required.</li><li class="n">1. <a href="../d/Canon.RingTheory.HopfAlgebra.QuasiHopf.Reassociator.html#NonUnitalAlgHom.IsReassociator"><code>NonUnitalAlgHom.IsReassociator</code></a> holds for Δ, ε and the images of Φ and Φ̄ in H⊗(H⊗H). Those images are taken under the canonical reassociation (a⊗b)⊗c ↦ a⊗(b⊗c).</li><li class="n">2. Φ̄·Φ·Φ̄ = Φ̄ in (H⊗H)⊗H.</li><li class="n">3. S is bijective.</li><li class="n">4. S(ab) = S(b)S(a) for all a, b in H.</li><li class="n">5. For every ξ in H, Σ S(ξ1)·α·ξ2 = ε(ξ)α. This uses the helper mulInsertTwo(f, x, g), the linear map a⊗b ↦ f(a)·x·g(b).</li><li class="n">6. For every ξ in H, Σ ξ1·β·S(ξ2) = ε(ξ)β.</li><li class="n">7. Σ X1·β·S(X2)·α·X3 = 1. This uses the helper mulInsertThree(f, x, g, y, h), the linear map (a⊗b)⊗c ↦ f(a)·x·g(b)·y·h(c).</li><li class="n">8. Σ S(Y1)·α·Y2·β·S(Y3) = 1.</li><li class="n">9. R·R̄ = τ(Δ(1)).</li><li class="n">10. R̄·R = Δ(1).</li><li class="n">11. For every ξ, τ(Δ(ξ))·R = R·Δ(ξ).</li><li class="n">12. First hexagon. Σ Δ(r1)⊗r2 equals the following product in (H⊗H)⊗H, taken in this order: (Σ (X2⊗X3)⊗X1) · (Σ (r1⊗1)⊗r2) · (Σ (Y1⊗Y3)⊗Y2) · (Σ (1⊗r1)⊗r2) · Φ. The reorderings come from the helpers. swapFirst is the algebra map (a⊗b)⊗c ↦ (b⊗a)⊗c. swapLast is the algebra map (a⊗b)⊗c ↦ (a⊗c)⊗b. The first factor is swapLast(swapFirst Φ), and the third is swapLast Φ̄.</li><li class="n">13. Second hexagon. The image of Σ r1⊗Δ(r2) ∈ H⊗(H⊗H) in (H⊗H)⊗H, under (a⊗(b⊗c)) ↦ ((a⊗b)⊗c), equals (Σ (Y3⊗Y1)⊗Y2) · (Σ (r1⊗1)⊗r2) · (Σ (X2⊗X1)⊗X3) · (Σ (r1⊗r2)⊗1) · Φ̄. Here the first factor is swapFirst(swapLast Φ̄) and the third is swapFirst Φ.</li><li class="n">14. ν is central: νx = xν for all x in H.</li><li class="n">15. ν² = u·S(u), where u is <a href="../d/Canon.Hopf.QuasiRibbon.html#Hopf.quasiDrinfeldElement"><code>Hopf.quasiDrinfeldElement</code></a> applied to S, α, β, Φ̄ and R.</li><li class="n">16. S(ν) = ν.</li><li class="n">17. ε(ν) = 1.</li><li class="n">18. Δ(ν) = R̄ · τ(R̄) · (ν⊗ν). What is not required: - Δ need not be unital, and Φ, Φ̄ and R, R̄ need not be mutually inverse. Only the relations above, and whatever <a href="../d/Canon.RingTheory.HopfAlgebra.QuasiHopf.Reassociator.html#NonUnitalAlgHom.IsReassociator"><code>NonUnitalAlgHom.IsReassociator</code></a> contains, are imposed.</li><li>Δ is not separately required to be coassociative or counital. - H need not be finite-dimensional. - No relation between ε and S is stated. - No uniqueness of α, β or ν is asserted. - R is not required to lie in any particular subspace.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Hopf.QuasiQuantumDim.html#Hopf.quasiQuantumDim">Quantum dimension of a representation of a ribbon weak quasi-Hopf algebra</a> <code>Hopf.quasiQuantumDim</code></li></ul></details></section><section id="Hopf.quasiQuantumDim"><h2>Quantum dimension of a representation of a ribbon weak quasi-Hopf algebra</h2><p class="lean">definition <code>Hopf.quasiQuantumDim</code></p><p>The quantum dimension of a finite-dimensional representation <code>τ</code> of a ribbon weak quasi-Hopf algebra <code>G</code> with antipode <code>(S, α, β)</code>, quasi-inverse <code>ϕ</code> of the associator, universal R-element <code>R</code> and ribbon element <code>v</code>: the number <code>d = Tr τ(S(β u) v⁻¹ α)</code>, where <code>u = ∑ S(ϕ² β S(ϕ³)) S(r²) α r¹ ϕ¹</code> is the Drinfel'd element of <code>G</code> and <code>Tr</code> is the ordinary trace of linear maps on the space <code>V</code> of <code>τ</code>.</p><dl><dt>See more</dt><dd><a href="../s/alekseev-grosse-schomerus-i.html">Alekseev, Grosse, Schomerus (1995)</a> p.39</dd></dl><pre><code>noncomputable def quasiQuantumDim [Module.Finite k V] (G : RibbonWeakQuasiHopf k H)
+    (τ : H →ₐ[k] Module.End k V) : k :=
+  LinearMap.trace k V (τ (G.antipode
+    (G.beta * quasiDrinfeldElement G.antipode G.alpha G.beta G.assocInv G.rMatrix) *
+      ↑G.ribbon⁻¹ * G.alpha))</code></pre><details><summary>In English</summary><p>Arguments: - a field k, a ring H and a k-algebra structure on H; - an additive commutative group V that is a k-module, with the instance that V is finitely generated as a k-module, i.e. V is finite-dimensional;</p><ul><li>G, a <a href="../d/Canon.Hopf.QuasiQuantumDim.html#Hopf.RibbonWeakQuasiHopf"><code>Hopf.RibbonWeakQuasiHopf</code></a> structure on H over k, with antipode S, elements α and β, assocInv Φ̄, rMatrix R and ribbon unit ν;</li><li>τ : H → End<sub>k</sub>(V), a unital k-algebra homomorphism, i.e. a representation of H on V.</li></ul><p>Value: the element of k given by trace<sub>k</sub>( τ( S(β·u) · ν⁻¹ · α ) ). Here u is <a href="../d/Canon.Hopf.QuasiRibbon.html#Hopf.quasiDrinfeldElement"><code>Hopf.quasiDrinfeldElement</code></a> applied to S, α, β, Φ̄ and R. The antipode is applied only to the product β·u. The result is then multiplied on the right by the inverse ν⁻¹ of the ribbon unit, and then on the right by α. trace is the ordinary trace of an endomorphism of the finite-dimensional space V. What is not required: - τ is an arbitrary unital algebra representation. No further compatibility with the ribbon structure is required.</p><ul><li>V may be zero, in which case the value is 0. - Positivity or nonvanishing of the result is not asserted. - The formula is exactly the one above. It is not another variant, such as the trace of u·ν⁻¹ alone.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

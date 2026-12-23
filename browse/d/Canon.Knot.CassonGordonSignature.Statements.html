@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Knot.CassonGordonSignature.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Knot.CassonGordonSignature.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Knot/CassonGordonSignature/Statements.lean">Lean file</a></p><section id="Knot.exists_isMetabolizer_signature_eq_zero"><h2>casson–gordon obstruction to sliceness</h2><p class="lean">statement <code>Knot.exists_isMetabolizer_signature_eq_zero</code></p><p><b>The Casson–Gordon obstruction to sliceness.</b>  Let <code>n</code> be a prime power.  The knot <code>K</code> has an <code>n</code>-fold cyclic branched cover <code>M</code>.  Every such cover is a rational homology sphere with a nonsingular symmetric linking pairing; the first homology of its 0-surgery along the lift of <code>K</code> is <code>H₁(M) × ℤ</code> with the meridian going to <code>(0, 1)</code>; for a character of prime power order the twisted intersection form of every bounding pair has a finite basis and is nonsingular and hermitian, and there is exactly one signature invariant at each unit complex number.  If <code>K</code> is slice, the pairing has a metabolizer such that these invariants vanish for the characters that are zero on it.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-cassongordon-obstruction-to-sliceness</dd><dt>Convention</dt><dd>smooth covers; a statement about the cover is made for each model of it, and hermitian is said of the values at all unit complex numbers.</dd><dt>First proved or stated (we believe)</dt><dd>Casson–Gordon (1975), Cobordism of classical knots (Orsay notes).</dd></dl><details><summary>Lean code <span class="count">48 lines</span></summary><pre><code>theorem exists_isMetabolizer_signature_eq_zero
+    (K : Link (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) (n : ℕ) (hn : IsPrimePow n) :
+    (∃ (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M)
+      (_ : IsManifold (𝓡 3) ∞ M) (o : Manifold.Orientation (𝓡 3) M)
+      (p : M → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1), IsSmoothCyclicBranchedCover n K o p) ∧
+    ∀ (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+      [IsManifold (𝓡 3) ∞ M] (o : Manifold.Orientation (𝓡 3) M)
+      (p : M → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1), IsSmoothCyclicBranchedCover n K o p →
+      Manifold3.IsRationalHomologySphere (𝓡 3) M ∧
+      (∀ (N : Type) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
+        [IsManifold (𝓡 3) ∞ N] (oN : Manifold.Orientation (𝓡 3) N)
+        (f : C(↥((p ⁻¹' K.carrier)ᶜ), N))
+        (μ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+          (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of N)),
+        IsLiftMeridian K o p oN f μ →
+          ∃ Φ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of N) ≃+
+            ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M) × ℤ,
+            Φ μ = (0, 1) ∧ ∀ y, (Φ ((((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+                (ModuleCat.of ℤ (ULift.{0} ℤ))).map (TopCat.ofHom f)) y)).1 =
+              (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+                (ModuleCat.of ℤ (ULift.{0} ℤ))).map
+                  (TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)) y) ∧
+      (∀ m : ℕ, IsPrimePow m → ∀ χ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+          (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M) →+ ZMod m,
+        (∀ (W : Type) [TopologicalSpace W] [ChartedSpace (EuclideanHalfSpace 4) W]
+          [IsManifold (𝓡∂ 4) ∞ W] (oW : Manifold.Orientation (𝓡∂ 4) W) (r : ℕ)
+          (z : (TopCat.toSSet.obj (TopCat.of W)) _⦋4⦌ →₀ ℤ)
+          (a : (TopCat.toSSet.obj (TopCat.of W)) _⦋1⦌ → ZMod m × ℤ),
+          IsCassonGordonBoundingPair K o p χ oW r z a →
+            (∃ (k : ℕ) (A : Matrix (Fin k) (Fin k) ℂ[T;T⁻¹]),
+              IsTwistedIntersectionMatrix oW a z A) ∧
+            ∀ (k : ℕ) (A : Matrix (Fin k) (Fin k) ℂ[T;T⁻¹]),
+              IsTwistedIntersectionMatrix oW a z A → A.det ≠ 0 ∧
+                ∀ ζ : Circle, (A.map
+                  (LaurentPolynomial.eval₂ (RingHom.id ℂ) (Circle.toUnits ζ))).IsHermitian) ∧
+        ∀ ζ₀ : Circle, ∃! σ : ℚ, IsCassonGordonSignature K o p χ ζ₀ σ) ∧
+      ∃ l : AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+            (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M)) →+
+          AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+            (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M)) →+ AddCircle (1 : ℚ),
+        Manifold3.IsLinkingPairing o l ∧ (∀ x y, l x y = l y x) ∧ Function.Bijective l ∧
+        (IsSlice K → ∃ L, AddMonoidHom.IsMetabolizer l L ∧
+          ∀ m : ℕ, IsPrimePow m → ∀ χ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M) →+ ZMod m,
+            (∀ x ∈ L, χ x.1 = 0) → ∀ (ζ₀ : Circle) (σ : ℚ),
+              IsCassonGordonSignature K o p χ ζ₀ σ → σ = 0) := sorry</code></pre></details><details><summary>In English</summary><p>Let K be a one-component link in the unit 3-sphere in real 4-space, and let n be a prime power. All homology below is singular homology with integer coefficients.</p><p>First, there exist a smooth 3-manifold M, an orientation o of M, and a map p from M to the 3-sphere such that <code>IsSmoothCyclicBranchedCover n K o p</code> holds.</p><p>Second, for every smooth 3-manifold M, orientation o of M, and map p from M to the 3-sphere satisfying <code>IsSmoothCyclicBranchedCover n K o p</code>, all of the following hold.</p><ul><li class="n">(1) M is a rational homology sphere in the sense of <a href="../d/Canon.Manifold3.RationalHomologySphere.html#Manifold3.IsRationalHomologySphere"><code>Manifold3.IsRationalHomologySphere</code></a>.</li></ul><ul><li class="n">(2) Let N be any smooth 3-manifold with an orientation oN. Let f be a continuous map to N from the complement in M of the preimage of K under p, and let μ be a class in H<sub>1</sub>(N). If <code>IsLiftMeridian K o p oN f μ</code> holds, then there is an additive isomorphism Φ from H<sub>1</sub>(N) to the product of H<sub>1</sub>(M) and the integers with Φ(μ) = (0, 1). Moreover, for every class y in H<sub>1</sub> of that complement, the first component of Φ applied to the pushforward of y under f equals the image of y in H<sub>1</sub>(M) under the inclusion.</li></ul><ul><li class="n">(3) Let m be any prime power and let χ be any additive homomorphism from H<sub>1</sub>(M) to the integers modulo m. Then two statements hold.</li></ul><p>(3a) Let W be any smooth 4-manifold with boundary allowed, with an orientation oW. Let r be a natural number, let z be a finitely supported integer combination of singular 4-simplices of W, and let a be a function from singular 1-simplices of W to the product of the integers modulo m and the integers. Suppose <code>IsCassonGordonBoundingPair K o p χ oW r z a</code> holds. Then there is a finite square matrix A over the complex Laurent polynomials, of some size k, satisfying <code>IsTwistedIntersectionMatrix oW a z A</code>. Every such matrix A, of any size k, has nonzero determinant, and its evaluation at every complex number of absolute value 1 is a Hermitian matrix.</p><p>(3b) For every complex number ζ₀ of absolute value 1, there is exactly one rational number σ satisfying <code>IsCassonGordonSignature K o p χ ζ₀ σ</code>.</p><ul><li class="n">(4) There is a biadditive pairing l on the torsion subgroup of H<sub>1</sub>(M), with values in the rationals modulo the integers, such that <code>Manifold3.IsLinkingPairing o l</code> holds. The pairing l is symmetric, and the map it induces from the torsion subgroup to the group of additive homomorphisms from the torsion subgroup to the rationals modulo the integers is bijective. If K is slice in the sense of <code>IsSlice</code>, then there is an L satisfying <code>AddMonoidHom.IsMetabolizer l L</code> with the following property. For every prime power m and every additive homomorphism χ from H<sub>1</sub>(M) to the integers modulo m that vanishes on L, every rational σ satisfying <code>IsCassonGordonSignature K o p χ ζ₀ σ</code> for some complex number ζ₀ of absolute value 1 is zero. The same L works for all such m, χ and ζ₀.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/casson-gordon-slice.html">Casson–Gordon invariants and algebraically slice knots that are not slice</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

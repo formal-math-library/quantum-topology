@@ -1,0 +1,2 @@
+import Canon.Lemmas.InfinityCat.CommutativeModules.ForgetOperadMap
+import Canon.Lemmas.InfinityCat.Proofs.ModulesTensorProduct

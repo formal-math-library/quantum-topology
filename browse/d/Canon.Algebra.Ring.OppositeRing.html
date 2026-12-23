@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Algebra.Ring.OppositeRing</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Algebra.Ring.OppositeRing</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Algebra/Ring/OppositeRing.lean">Lean file</a></p><section id="Ring.opposite"><h2>The opposite ring structure on the same underlying set</h2><p class="lean">definition <code>Ring.opposite</code></p><p>The opposite ring of a ring <code>R</code>, as a ring structure on the same type: sums, zero, negatives and the unit are those of <code>R</code>, and the product of <code>a</code> and <code>b</code> is the product <code>b * a</code> of <code>R</code>. Multiples by integers and powers of one element are those of <code>R</code> as well.</p><dl><dt>See more</dt><dd><a href="../s/fkl-unicity.html">Frohman, Kania-Bartoszynska, Le (2019)</a> p.7; <a href="../s/webb-finite-group-rep-theory.html">Webb (2016)</a> p.22</dd></dl><details><summary>Lean code <span class="count">37 lines</span></summary><pre><code>@[reducible]
+def Ring.opposite (R : Type*) [Ring R] : Ring R where
+  add a b := a + b
+  zero := 0
+  neg a := -a
+  sub a b := a - b
+  nsmul n a := n • a
+  zsmul n a := n • a
+  mul a b := b * a
+  one := 1
+  natCast n := n
+  intCast n := n
+  npow n a := a ^ n
+  add_assoc := add_assoc
+  zero_add := zero_add
+  add_zero := add_zero
+  add_comm := add_comm
+  neg_add_cancel := neg_add_cancel
+  sub_eq_add_neg := sub_eq_add_neg
+  nsmul_zero := AddMonoid.nsmul_zero
+  nsmul_succ := AddMonoid.nsmul_succ
+  zsmul_zero' := SubNegMonoid.zsmul_zero'
+  zsmul_succ' := SubNegMonoid.zsmul_succ'
+  zsmul_neg' := SubNegMonoid.zsmul_neg'
+  mul_assoc a b c := (mul_assoc c b a).symm
+  one_mul := mul_one
+  mul_one := one_mul
+  zero_mul := mul_zero
+  mul_zero := zero_mul
+  left_distrib a b c := right_distrib b c a
+  right_distrib a b c := left_distrib c a b
+  natCast_zero := AddMonoidWithOne.natCast_zero
+  natCast_succ := AddMonoidWithOne.natCast_succ
+  intCast_ofNat := AddGroupWithOne.intCast_ofNat
+  intCast_negSucc := AddGroupWithOne.intCast_negSucc
+  npow_zero := pow_zero
+  npow_succ n a := pow_succ' a n</code></pre></details><details><summary>In English</summary><p>Arguments: a type R (in an arbitrary universe) and an instance argument giving a ring structure on R. No commutativity or other hypothesis is assumed.</p><p>Definition: a new ring structure on the same type R. It is not a structure on a separate copy such as a formal opposite type. It is a plain definition marked reducible and is not declared as an instance. Its operations are as follows.</p><ul><li class="n">(1) Addition: a + b is the original sum.</li><li class="n">(2) Zero: the original 0.</li><li class="n">(3) Negation: the original -a.</li><li class="n">(4) Subtraction: the original a - b.</li><li class="n">(5) Scalar multiplication by a natural number n: the original n • a.</li><li class="n">(6) Scalar multiplication by an integer n: the original n • a.</li><li class="n">(7) Multiplication: the product of a and b is b * a, the original product in reversed order. This is the one operation whose meaning changes.</li><li class="n">(8) One: the original 1.</li><li class="n">(9) Casts: the images of a natural number and of an integer are their original casts into R.</li><li class="n">(10) Powers: the n-th power of a is the original a<sup>n</sup>.</li></ul><p>Laws supplied:</p><ul><li class="n">(a) The additive laws (associativity, 0 + a = a, a + 0 = a, commutativity, -a + a = 0, a - b = a + (-b)) are the original ones.</li><li class="n">(b) The laws for the natural and integer scalar multiplications and for the casts (cast of 0 is 0, cast of n+1 is cast n + 1, agreement of the integer cast on nonnegative and negative-successor integers) are the original ones.</li><li class="n">(c) Associativity of the reversed product holds because c(ba) = (cb)a in R.</li><li class="n">(d) The left unit law for the reversed product is the original right unit law, and vice versa. Likewise 0 times a is 0 comes from a * 0 = 0, and vice versa.</li><li class="n">(e) Left distributivity a·(b+c) = a·b + a·c in the new product means (b+c)a = ba + ca, which is the original right distributivity. Right distributivity likewise comes from original left distributivity.</li><li class="n">(f) Power laws: a<sup>0</sup> = 1. The new law requires a<sup>(n+1)</sup> to equal the new product of a<sup>n</sup> and a, which is a·a<sup>n</sup> in R. This holds by the identity a<sup>(n+1)</sup> = a·a<sup>n</sup>. So powers agree with the original powers, even though the product is reversed.</li></ul><p>What a reader might expect and the Lean does not do: it does not build a ring on a distinct opposite type R<sup>op</sup> with maps between R and R<sup>op</sup>. It only puts a second ring structure on R itself, with the same additive group, 0, 1, casts and powers. It does not register this structure as an instance. If it were used as the ring structure, the notation a * b would denote the original b * a.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

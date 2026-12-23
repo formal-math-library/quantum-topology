@@ -1,0 +1,226 @@
+import Canon.Other.Proofs.Lemmas.CharacterVariety.CharacterStack.EquivariantModules
+import Canon.Other.Proofs.Lemmas.FactorizationHomology.RepLocalSystem.Coordinates
+import Mathlib.RingTheory.Adjoin.Basic
+
+/-!
+# The equivariant module of monodromy data
+
+The coordinate actions of monodromy data on a functor with right adjoint `R` make each `R e` an
+equivariant module over the algebra of homomorphisms of `Γ` into the group: this lifts `R` through
+the functor which forgets the action.
+-/
+
+open CategoryTheory TensorProduct WithConv
+open TensorProduct.AlgebraTensorModule (distribBaseChange)
+
+noncomputable section
+
+namespace Canon.RepMonodromy
+
+universe v w u
+
+open AlgebraicRep
+
+variable {k : Type u} [CommRing k] {E : Type w} [Category.{v} E] {Γ : Type u} [Group Γ]
+  {O : Type u} [CommRing O] [HopfAlgebra k O] {F : AlgebraicRep (affineGroupPoints k O) ⥤ E}
+  (θ : RepMonodromy Γ F) {R : E ⥤ AlgebraicRep (affineGroupPoints k O)} (adj : F ⊣ R)
+
+/-- Right translation by the tautological point is the comultiplication. -/
+theorem translate_universal_tmul (o : O) :
+    translate (R := CommAlgCat.of k O) (1 : (affineGroupPoints k O).obj (CommAlgCat.of k O))
+        (toConv (AlgHom.id k O)) (1 ⊗ₜ o) =
+      TensorProduct.comm k O O (Coalgebra.comul (R := k) o) := by
+  let S : CommAlgCat.{u} k := CommAlgCat.of k O
+  let x : (affineGroupPoints k O).obj S := toConv (AlgHom.id k O)
+  have h : translate (1 : (affineGroupPoints k O).obj S) x (1 ⊗ₜ o) =
+      (universalPoint k O S * (affineGroupPoints k O).map (toExtendedRing k O S) x).ofConv o := by
+    rw [translate, Algebra.TensorProduct.lift_tmul, map_one, map_one, inv_one, one_mul, one_mul]
+  refine h.trans ?_
+  show Algebra.TensorProduct.lmul' k (Algebra.TensorProduct.map
+    (Algebra.TensorProduct.includeRight : O →ₐ[k] O ⊗[k] O)
+    ((toExtendedRing k O S).hom.comp (AlgHom.id k O)) (Coalgebra.comul (R := k) o)) = _
+  induction Coalgebra.comul (R := k) o using TensorProduct.induction_on with
+  | zero => simp
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | tmul a b => simp [S, toExtendedRing, Algebra.TensorProduct.tmul_mul_tmul]
+
+/-- Moving along a product acts through the comultiplication. -/
+theorem coordAction_group_mul (γ δ : Γ) (e : E) (o : O) (v : (R.obj e).module) :
+    θ.coordAction adj (γ * δ) e o v = TensorProduct.lift
+      ((LinearMap.mul k (Module.End k (R.obj e).module)).compl₁₂
+        (θ.coordAction adj δ e) (θ.coordAction adj γ e))
+      (TensorProduct.comm k O O (Coalgebra.comul (R := k) o)) v := by
+  have h : θ.step adj (γ * δ) e =
+      (restrict (powerDiag _ Pair.{u})).map (orbit (θ.step adj γ e)) ≫ θ.step adj δ e := by
+    rw [← move_single, step, ← single_mul, move_mul]
+    rfl
+  rw [coordAction_apply, h]
+  let S : CommAlgCat.{u} k := CommAlgCat.of k O
+  let f : O ⊗[k] (R.obj e).module →ₗ[k] (R.obj e).module := (θ.step adj γ e).hom
+  let g : O ⊗[k] (R.obj e).module →ₗ[k] (R.obj e).module := (θ.step adj δ e).hom
+  show g (f.lTensor O ((functions (R.obj e)).action S (orbitPoint O) (1 ⊗ₜ[k] (o ⊗ₜ[k] v)))) = _
+  have ha : (functions (R.obj e)).action S (orbitPoint O) (1 ⊗ₜ[k] (o ⊗ₜ[k] v)) =
+      (distribBaseChange k S O (R.obj e).module).symm
+        ((TensorProduct.comm k O O (Coalgebra.comul (R := k) o)) ⊗ₜ (1 ⊗ₜ[k] v)) := by
+    refine (congrArg _ (show (1 : S) ⊗ₜ[k] (o ⊗ₜ[k] v) =
+      (distribBaseChange k S O (R.obj e).module).symm (((1 : S) ⊗ₜ o) ⊗ₜ (1 ⊗ₜ[k] v)) by
+          simp)).trans ?_
+    refine (functionsAction_symm_tmul (powerEval _ _ none) (powerEval _ _ (some PUnit.unit))
+      ((restrict (powerEval _ _ none)).obj (R.obj e)) (orbitPoint O) _ _).trans ?_
+    refine congrArg _ (congrArg₂ (fun a b ↦ a ⊗ₜ b) (translate_universal_tmul o) ?_)
+    show (R.obj e).action S 1 (1 ⊗ₜ v) = 1 ⊗ₜ v
+    rw [map_one]
+    rfl
+  rw [ha]
+  induction TensorProduct.comm k O O (Coalgebra.comul (R := k) o) using
+      TensorProduct.induction_on with
+  | zero => simp
+  | add a b ha hb => simp only [add_tmul, map_add, LinearMap.add_apply, ha, hb]
+  | tmul a b =>
+    rw [AlgebraTensorModule.distribBaseChange_symm_tmul, mul_one, LinearMap.lTensor_tmul,
+      TensorProduct.lift.tmul]
+    rfl
+
+theorem coordAction_one (γ : Γ) (e : E) : θ.coordAction adj γ e 1 = 1 := by
+  refine LinearMap.ext fun v ↦ ?_
+  -- it is an idempotent with inverse the action at the inverse element
+  have h : ∀ δ : Γ, ∀ w, θ.coordAction adj δ e 1 (θ.coordAction adj δ⁻¹ e 1 w) = w := by
+    intro δ w
+    have h₁ := θ.coordAction_group_mul adj δ⁻¹ δ e 1 w
+    rw [inv_mul_cancel, coordAction_one_point, Bialgebra.counit_one, one_smul,
+      Bialgebra.comul_one] at h₁
+    simpa [Algebra.TensorProduct.one_def] using h₁.symm
+  have hi : ∀ w, θ.coordAction adj γ e 1 (θ.coordAction adj γ e 1 w) = θ.coordAction adj γ e 1 w :=
+    fun w ↦ by rw [← Module.End.mul_apply, ← coordAction_mul, one_mul]
+  have := hi (θ.coordAction adj γ⁻¹ e 1 v)
+  rw [h γ v] at this
+  exact this
+
+/-- The commutative algebra of endomorphisms generated by the coordinate actions. -/
+def coordAlgebra (e : E) : Subalgebra k (Module.End k (R.obj e).module) :=
+  Algebra.adjoin k (Set.range fun x : Γ × O ↦ θ.coordAction adj x.1 e x.2)
+
+instance (e : E) : CommRing (θ.coordAlgebra adj e) :=
+  { (θ.coordAlgebra adj e).toRing with
+    mul_comm := (Algebra.isMulCommutative_adjoin k (by
+      rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
+      exact θ.coordAction_commute adj x.1 y.1 e x.2 y.2)).is_comm.comm }
+
+/-- The coordinates of the point of `γ` over the generated algebra. -/
+def coordPoint (γ : Γ) (e : E) : O →ₐ[k] θ.coordAlgebra adj e :=
+  AlgHom.ofLinearMap
+    { toFun := fun o ↦ ⟨θ.coordAction adj γ e o, Algebra.subset_adjoin ⟨(γ, o), rfl⟩⟩
+      map_add' := fun o o' ↦ Subtype.ext (map_add _ o o')
+      map_smul' := fun c o ↦ Subtype.ext (map_smul _ c o) }
+    (Subtype.ext (θ.coordAction_one adj γ e))
+    fun o o' ↦ Subtype.ext (θ.coordAction_mul adj γ e o o')
+
+/-- The homomorphism into the points over the generated algebra. -/
+def coordPointHom (e : E) :
+    Γ →* (affineGroupPoints k O).obj (CommAlgCat.of k (θ.coordAlgebra adj e)) :=
+  MonoidHom.mk' (fun γ ↦ toConv (θ.coordPoint adj γ e)) fun γ δ ↦ by
+    refine WithConv.ofConv_injective (A := O →ₐ[k] θ.coordAlgebra adj e) (AlgHom.ext fun o ↦ ?_)
+    refine Subtype.ext (LinearMap.ext fun v ↦ (θ.coordAction_group_mul adj γ δ e o v).trans ?_)
+    show _ = (Algebra.TensorProduct.lmul' k (Algebra.TensorProduct.map (θ.coordPoint adj γ e)
+      (θ.coordPoint adj δ e) (Coalgebra.comul (R := k) o))).1 v
+    induction Coalgebra.comul (R := k) o using TensorProduct.induction_on with
+    | zero => simp
+    | add a b ha hb =>
+      simp only [map_add, LinearMap.add_apply, ha, hb]
+      rfl
+    | tmul a b =>
+      simp only [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lmul'_apply_tmul]
+      simp only [TensorProduct.comm_tmul, TensorProduct.lift.tmul]
+      exact LinearMap.congr_fun (θ.coordAction_commute adj δ γ e b a) v
+
+/-- The action of the algebra of homomorphisms. -/
+def homAlgebraAction (e : E) : HomAlgebra k O Γ →ₐ[k] Module.End k (R.obj e).module :=
+  (θ.coordAlgebra adj e).val.comp
+    (HomAlgebra.lift (R := CommAlgCat.of k (θ.coordAlgebra adj e)) (θ.coordPointHom adj e))
+
+@[simp]
+theorem homAlgebraAction_coord (γ : Γ) (e : E) (o : O) :
+    θ.homAlgebraAction adj e (HomAlgebra.coord γ o) = θ.coordAction adj γ e o :=
+  congrArg Subtype.val (HomAlgebra.lift_coord (R := CommAlgCat.of k (θ.coordAlgebra adj e))
+    (θ.coordPointHom adj e) γ o)
+
+/-- Conjugation of a coordinate is translation of the function by the point on both sides. -/
+theorem conjMap_coord {S : CommAlgCat.{u} k} (g : (affineGroupPoints k O).obj S) (γ : Γ) (o : O) :
+    HomAlgebra.conjMap g (HomAlgebra.coord γ o) =
+      Algebra.TensorProduct.map (AlgHom.id S S) (HomAlgebra.coordHom (k := k) γ)
+        (translate g g (1 ⊗ₜ o)) := by
+  let φ : extendedRing k O S ⟶ HomAlgebra.baseChange S O Γ :=
+    CommAlgCat.ofHom ((Algebra.TensorProduct.map (AlgHom.id S S)
+      (HomAlgebra.coordHom (k := k) γ)).restrictScalars k)
+  have hs : toExtendedRing k O S ≫ φ = HomAlgebra.scalars (O := O) (Γ := Γ) S :=
+    CommAlgCat.hom_ext <| AlgHom.ext fun r ↦ by
+      show r ⊗ₜ[k] HomAlgebra.coordHom γ (1 : O) = r ⊗ₜ[k] (1 : HomAlgebra k O Γ)
+      rw [map_one]
+  have hu : (affineGroupPoints k O).map φ (universalPoint k O S) =
+      (affineGroupPoints k O).map (HomAlgebra.inclusion S) (HomAlgebra.universal γ) :=
+    WithConv.ofConv_injective (A := O →ₐ[k] S ⊗[k] HomAlgebra k O Γ) <| AlgHom.ext fun c ↦ by
+      show Algebra.TensorProduct.map (AlgHom.id S S) (HomAlgebra.coordHom (k := k) γ) (1 ⊗ₜ c) =
+        (1 : S) ⊗ₜ[k] HomAlgebra.coord γ c
+      simp
+  rw [HomAlgebra.conjMap, HomAlgebra.lift_coord, HomAlgebra.conjugate_apply, ← hu, ← hs,
+    Functor.map_comp, ConcreteCategory.comp_apply, ← map_inv, ← map_mul, ← map_mul,
+    ← map_translate_universalPoint]
+  rfl
+
+/-- The value of the right adjoint with the action of the algebra. -/
+def moduleObj (e : E) : EquivariantModule k O Γ where
+  rep := R.obj e
+  smul := θ.homAlgebraAction adj e
+  equivariant := EquivariantModule.equivariant_of_coord _ _ fun S g γ o v ↦ by
+    let f : O ⊗[k] (R.obj e).module →ₗ[k] (R.obj e).module := (θ.step adj γ e).hom
+    have key : ∀ (x : S ⊗[k] O) (y : S ⊗[k] (R.obj e).module),
+        f.lTensor S ((distribBaseChange k S O (R.obj e).module).symm (x ⊗ₜ y)) =
+          baseChangeAction (θ.homAlgebraAction adj e) S
+            (Algebra.TensorProduct.map (AlgHom.id S S) (HomAlgebra.coordHom (k := k) γ) x) y := by
+      intro x y
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | add x x' hx hx' => simp only [add_tmul, map_add, LinearMap.add_apply, hx, hx']
+      | tmul a o =>
+        induction y using TensorProduct.induction_on with
+        | zero => simp
+        | add y y' hy hy' => simp only [tmul_add, map_add, hy, hy']
+        | tmul b w =>
+          rw [Algebra.TensorProduct.map_tmul, AlgebraTensorModule.distribBaseChange_symm_tmul,
+            LinearMap.lTensor_tmul, baseChangeAction_tmul, LinearMap.baseChange_tmul,
+            HomAlgebra.coordHom_apply, homAlgebraAction_coord, smul_tmul', AlgHom.id_apply,
+            smul_eq_mul]
+          rfl
+    rw [homAlgebraAction_coord, conjMap_coord, ← key]
+    have hc := (θ.step adj γ e).comm S g ((1 : S) ⊗ₜ[k] (o ⊗ₜ[k] v))
+    refine hc.symm.trans ?_
+    refine congrArg (f.lTensor S) ?_
+    refine (congrArg _ (show (1 : S) ⊗ₜ[k] (o ⊗ₜ[k] v) =
+      (distribBaseChange k S O (R.obj e).module).symm (((1 : S) ⊗ₜ o) ⊗ₜ (1 ⊗ₜ[k] v)) by
+          simp)).trans ?_
+    exact functionsAction_symm_tmul (𝟙 _) (𝟙 _) (R.obj e) g _ _
+
+/-- The lift of the right adjoint to equivariant modules. -/
+def moduleFunctor : E ⥤ EquivariantModule k O Γ where
+  obj e := θ.moduleObj adj e
+  map {e e'} f := ⟨R.map f, fun a (v : (R.obj e).module) ↦ by
+    have ha : a ∈ Algebra.adjoin k (Set.range fun x : Γ × O ↦
+        HomAlgebra.coord (k := k) x.1 x.2) := by
+      rw [HomAlgebra.adjoin_range_coord]
+      trivial
+    show (R.map f).hom (θ.homAlgebraAction adj e a v) =
+      θ.homAlgebraAction adj e' a ((R.map f).hom v)
+    induction ha using Algebra.adjoin_induction generalizing v with
+    | mem a ha =>
+      obtain ⟨⟨γ, o⟩, rfl⟩ := ha
+      rw [homAlgebraAction_coord, homAlgebraAction_coord]
+      exact θ.coordAction_map adj γ f o v
+    | algebraMap c => simp
+    | add a b _ _ ha hb => simp [ha, hb]
+    | mul a b _ _ ha hb => simp [ha, hb]⟩
+  map_id e := EquivariantModule.Hom.ext (R.map_id e)
+  map_comp f g := EquivariantModule.Hom.ext (R.map_comp f g)
+
+end Canon.RepMonodromy
+
+end

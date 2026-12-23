@@ -1,0 +1,8 @@
+/-
+The proof has the type of its statement; its axioms are printed.
+-/
+import Canon.FurtherTheorems.TangleHypothesis.Statements
+import Canon.FurtherTheorems.TangleHypothesis.Proofs
+
+example : type_of% @FurtherTheorems.TangleHypothesis.isWeakEquivalence_evalPoint_and_isEssentiallyConstant_monoidalFun := @FurtherTheorems.TangleHypothesis.isWeakEquivalence_evalPoint_and_isEssentiallyConstant_monoidalFun_proved
+#print axioms FurtherTheorems.TangleHypothesis.isWeakEquivalence_evalPoint_and_isEssentiallyConstant_monoidalFun_proved

@@ -1,0 +1,147 @@
+import Canon.AlgebraicTopology.RelativeCupProduct
+import Canon.Lemmas.RelativeCohomology.EvalChain
+import Canon.Lemmas.RelativeCohomology.LineGenerator
+
+/-!
+# Properties of the relative cup product
+
+* `FurtherProofs.DInvariant.AlgebraicTopology.triadCupProduct_mk`: the product of the classes of
+  `φ` and `ψ` is the class of every relative cocycle of `(X, S ∪ T)` that differs from `φ ⌣ ψ` by
+  the coboundary of a cochain vanishing on `S` and on `T`.
+* `FurtherProofs.DInvariant.AlgebraicTopology.triadCupProduct_mk_of_mem`: it is the class of `φ ⌣
+  ψ` when this cochain vanishes on `S ∪ T`.
+* `FurtherProofs.DInvariant.AlgebraicTopology.map_triadCupProduct`: naturality. -/
+
+universe u v w
+
+open CategoryTheory Simplicial Opposite
+
+namespace FurtherProofs.DInvariant.AlgebraicTopology
+
+open _root_.AlgebraicTopology
+
+variable {R : Type w} [CommRing R] {X : Type u} [TopologicalSpace X]
+  {A B C : Type v} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+  [AddCommGroup C] [Module R C]
+
+variable (m : A →ₗ[R] B →ₗ[R] C) {S T : Set X}
+  (hS : IsOpen (Subtype.val ⁻¹' S : Set ↥(S ∪ T)))
+  (hT : IsOpen (Subtype.val ⁻¹' T : Set ↥(S ∪ T))) {p q : ℕ}
+
+/-- The relative cup product of the classes of relative cocycles `φ` of `(X, S)` and `ψ` of
+`(X, T)` is the class of every relative cocycle `χ` of `(X, S ∪ T)` that differs from the cup
+product `φ ⌣ ψ` by the coboundary of a cochain vanishing on `S` and on `T`. -/
+theorem triadCupProduct_mk (φ : relativeCocycles R X A S p) (ψ : relativeCocycles R X B T q)
+    {χ : singularCochain X C (p + q)} (hχ : χ ∈ relativeCocycles R X C (S ∪ T) (p + q))
+    {θ : singularCochain X C (p + q - 1)}
+    (hθ : θ ∈ relativeCochains R X C S (p + q - 1) ⊓ relativeCochains R X C T (p + q - 1))
+    (h : singularCoboundaryTo R X C (p + q) θ = χ - cochainCup m p q φ.1 ψ.1) :
+    triadCupProduct m hS hT (Submodule.Quotient.mk φ) (Submodule.Quotient.mk ψ) =
+      Submodule.Quotient.mk ⟨χ, hχ⟩ := by
+  have key : (Submodule.Quotient.mk (Submodule.inclusion
+      (relativeCocycles_union_le_triadCocycles (p + q)) ⟨χ, hχ⟩) :
+        triadCohomology R X C S T (p + q)) =
+      Submodule.Quotient.mk ⟨cochainCup m p q φ.1 ψ.1, cochainCup_mem_triadCocycles m φ.2 ψ.2⟩ :=
+    (Submodule.Quotient.eq _).2 (mem_triadCoboundaries_iff.2 ⟨θ, hθ, h⟩)
+  rw [triadCupProduct, LinearMap.compr₂_apply, LinearEquiv.coe_coe,
+    LinearEquiv.symm_apply_eq]
+  exact key.symm
+
+/-- Every relative cup product of classes is the class of such a relative cocycle. -/
+theorem exists_triadCupProduct_mk (φ : relativeCocycles R X A S p)
+    (ψ : relativeCocycles R X B T q) :
+    ∃ (χ : singularCochain X C (p + q)) (hχ : χ ∈ relativeCocycles R X C (S ∪ T) (p + q)),
+      (∃ θ ∈ relativeCochains R X C S (p + q - 1) ⊓ relativeCochains R X C T (p + q - 1),
+        singularCoboundaryTo R X C (p + q) θ = χ - cochainCup m p q φ.1 ψ.1) ∧
+      triadCupProduct m hS hT (Submodule.Quotient.mk φ) (Submodule.Quotient.mk ψ) =
+        Submodule.Quotient.mk ⟨χ, hχ⟩ := by
+  obtain ⟨χ, hχ, θ, hθ, h⟩ := exists_relativeCocycles_union_sub_eq_coboundaryTo hS hT
+    (cochainCup_mem_relativeCochains_inf m φ.2.1 ψ.2.1)
+    (cochainCup_mem_singularCocycles m φ.2.2 ψ.2.2)
+  exact ⟨χ, hχ, ⟨θ, hθ, h⟩, triadCupProduct_mk m hS hT φ ψ hχ hθ h⟩
+
+/-- When the cup product `φ ⌣ ψ` of the cocycles vanishes on `S ∪ T`, the relative cup product
+of their classes is its class. -/
+theorem triadCupProduct_mk_of_mem (φ : relativeCocycles R X A S p)
+    (ψ : relativeCocycles R X B T q)
+    (h : cochainCup m p q φ.1 ψ.1 ∈ relativeCochains R X C (S ∪ T) (p + q)) :
+    triadCupProduct m hS hT (Submodule.Quotient.mk φ) (Submodule.Quotient.mk ψ) =
+      Submodule.Quotient.mk
+        ⟨cochainCup m p q φ.1 ψ.1, cochainCup_mem_relativeCocycles_union m φ.2 ψ.2 h⟩ :=
+  triadCupProduct_mk m hS hT φ ψ _ (θ := 0) (Submodule.zero_mem _)
+    (by rw [map_zero, sub_self])
+
+/-- The value of the pull-back of a relative cup product along a map `f` on a chain `z`, when
+every pulled-back cochain has on `z` the value of the cochain on a chain `z'` whose boundary is
+the sum of a chain carried by `S` and a chain carried by `T`: the value of the cup product of
+the cocycles on `z'`. -/
+theorem evalChain_map_triadCupProduct_mk {X' : Type u} [TopologicalSpace X'] (f : C(X', X))
+    {U : Set X'} (hf : Set.MapsTo f U (S ∪ T)) (φ : relativeCocycles R X A S p)
+    (ψ : relativeCocycles R X B T q) (z : singularChain X' (p + q))
+    (hz : singularChainBoundary X' (p + q) z ∈ singularChainsIn X' U (p + q - 1))
+    (z' : singularChain X (p + q))
+    (hz' : singularChainBoundary X (p + q) z' ∈
+      singularChainsIn X S (p + q - 1) ⊔ singularChainsIn X T (p + q - 1))
+    (hzz' : ∀ χ : singularCochain X C (p + q),
+      Finsupp.linearCombination ℤ (singularCochainMap R C (p + q) f χ) z =
+        Finsupp.linearCombination ℤ χ z') :
+    relativeCohomology.evalChain R C z hz (relativeCohomology.map R C (p + q) f hf
+        (triadCupProduct m hS hT (Submodule.Quotient.mk φ) (Submodule.Quotient.mk ψ))) =
+      Finsupp.linearCombination ℤ (cochainCup m p q φ.1 ψ.1) z' := by
+  obtain ⟨χ, hχ, ⟨θ, hθ, h⟩, hprod⟩ := exists_triadCupProduct_mk m hS hT φ ψ
+  rw [hprod, relativeCohomology.map_mk, relativeCohomology.evalChain_mk]
+  change Finsupp.linearCombination ℤ (singularCochainMap R C (p + q) f χ) z = _
+  rw [hzz' χ]
+  exact linearCombination_eq_of_coboundaryTo_eq_sub hθ h hz'
+
+/-- **Naturality of the relative cup product.**  For a continuous map `f : X' → X` that maps
+`S'` into `S` and `T'` into `T`, the pull-back of a relative cup product is the relative cup
+product of the pull-backs. -/
+theorem map_triadCupProduct {X' : Type u} [TopologicalSpace X'] {S' T' : Set X'}
+    (hS' : IsOpen (Subtype.val ⁻¹' S' : Set ↥(S' ∪ T')))
+    (hT' : IsOpen (Subtype.val ⁻¹' T' : Set ↥(S' ∪ T'))) (f : C(X', X))
+    (hfS : Set.MapsTo f S' S) (hfT : Set.MapsTo f T' T) (a : relativeCohomology R X A S p)
+    (b : relativeCohomology R X B T q) :
+    relativeCohomology.map R C (p + q) f (hfS.union_union hfT)
+        (triadCupProduct m hS hT a b) =
+      triadCupProduct m hS' hT' (relativeCohomology.map R A p f hfS a)
+        (relativeCohomology.map R B q f hfT b) := by
+  obtain ⟨φ, rfl⟩ := Submodule.Quotient.mk_surjective _ a
+  obtain ⟨ψ, rfl⟩ := Submodule.Quotient.mk_surjective _ b
+  obtain ⟨χ, hχ, ⟨θ, hθ, h⟩, hprod⟩ := exists_triadCupProduct_mk m hS hT φ ψ
+  rw [hprod, relativeCohomology.map_mk, relativeCohomology.map_mk, relativeCohomology.map_mk]
+  refine (triadCupProduct_mk m hS' hT' _ _
+    (relativeCocycleMap R C (p + q) f (hfS.union_union hfT) ⟨χ, hχ⟩).2
+    (θ := singularCochainMap R C (p + q - 1) f θ)
+    ⟨singularCochainMap_mem_relativeCochains_of_mapsTo R C _ f hfS hθ.1,
+      singularCochainMap_mem_relativeCochains_of_mapsTo R C _ f hfT hθ.2⟩ ?_).symm
+  rw [← singularCochainMap_singularCoboundaryTo, h, map_sub, singularCochainMap_cochainCup]
+  rfl
+
+/-- **The unit class is a left unit** for the relative cup product, in degree `1`: the product
+of the unit class with a class of `(X, T)` of degree `1` is the class itself, read as a class of
+`(X, S ∪ T)` for the empty subset `S`. -/
+theorem triadCupProduct_unitClass_left {S T : Set X} (hS0 : S = ∅)
+    (hS : IsOpen (Subtype.val ⁻¹' S : Set ↥(S ∪ T)))
+    (hT : IsOpen (Subtype.val ⁻¹' T : Set ↥(S ∪ T)))
+    (b : relativeCohomology R X R T 1) :
+    triadCupProduct (LinearMap.mul R R) hS hT (relativeCohomology.unitClass R hS0) b =
+      relativeCohomology.map R R 1 (ContinuousMap.id X)
+        (mapsTo_id_union_of_eq_empty_left hS0 T) b := by
+  obtain ⟨ψ, rfl⟩ := Submodule.Quotient.mk_surjective _ b
+  have hcup : cochainCup (LinearMap.mul R R) 0 1 (functionCochain R fun _ : X => (1 : R)) ψ.1 =
+      ψ.1 := by
+    funext s
+    exact (cochainCup_const_left (LinearMap.mul R R) 1 1 ψ.1 s).trans (one_mul _)
+  have hmem : cochainCup (LinearMap.mul R R) 0 1 (functionCochain R fun _ : X => (1 : R)) ψ.1 ∈
+      relativeCochains R X R (S ∪ T) (0 + 1) := by
+    rw [hcup, hS0, Set.empty_union]
+    exact ψ.2.1
+  rw [relativeCohomology.unitClass, triadCupProduct_mk_of_mem _ hS hT _ ψ hmem,
+    relativeCohomology.map_mk]
+  refine congrArg Submodule.Quotient.mk (Subtype.ext ?_)
+  change _ = singularCochainMap R R 1 (ContinuousMap.id X) ψ.1
+  rw [singularCochainMap_id, LinearMap.id_apply]
+  exact hcup
+
+end FurtherProofs.DInvariant.AlgebraicTopology

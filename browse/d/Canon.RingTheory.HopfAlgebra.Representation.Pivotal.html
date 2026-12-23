@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.RingTheory.HopfAlgebra.Representation.Pivotal</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.RingTheory.HopfAlgebra.Representation.Pivotal</h1><p class="quiet">1 declaration. <a href="../../library/Canon/RingTheory/HopfAlgebra/Representation/Pivotal.lean">Lean file</a></p><section id="HopfAlgebra.FDRep.pivotalStructure"><h2>The pivotal structure on finite-dimensional modules over a Hopf algebra that comes from a pivotal element</h2><p class="lean">definition <code>HopfAlgebra.FDRep.pivotalStructure</code></p><details><summary>Lean code <span class="count">65 lines</span></summary><pre><code>noncomputable def pivotalStructure (g : PivotalElement k U) :
+    MonoidalCategory.PivotalStructure (FDRep k U) where
+  iso X := isoMk (X := X) (Y := (Xᘁ)ᘁ)
+    ((LinearEquiv.ofLinearMap (re₁₂ := RingHomInvPair.ids) (re₂₁ := RingHomInvPair.ids)
+      (X.ρ g.val) (X.ρ (antipode k g.val))
+      (by rw [← Module.End.mul_eq_comp, ← map_mul, g.isGroupLikeElem.mul_antipode_cancel,
+        map_one]; rfl)
+      (by rw [← Module.End.mul_eq_comp, ← map_mul, g.isGroupLikeElem.antipode_mul_cancel,
+        map_one]; rfl)).trans (Module.evalEquiv k X)) fun a =&gt; by
+    have hg : g.val * a = antipode k (antipode k a) * g.val := by
+      rw [g.antipode_antipode, mul_assoc (g.val * a), g.isGroupLikeElem.antipode_mul_cancel,
+        mul_one]
+    refine LinearMap.ext fun x =&gt; LinearMap.ext fun φ : Module.Dual k X =&gt; ?_
+    have h := LinearMap.congr_fun (congrArg X.ρ hg) x
+    rw [map_mul, map_mul] at h
+    exact congrArg φ h
+  naturality {X Y} f := by
+    have mate {A B : FDRep k U} (h : A ⟶ B) : (hᘁ).toLinearMap = h.toLinearMap.dualMap :=
+      LinearMap.ext fun φ =&gt; LinearMap.ext fun a =&gt;
+        congrArg (fun m : Bᘁ ⊗ A ⟶ 𝟙_ (FDRep k U) =&gt; m.toLinearMap (φ ⊗ₜ a))
+          (rightAdjointMate_comp_evaluation h)
+    refine Hom.ext ?_
+    change _ ∘ₗ f.toLinearMap = ((fᘁ)ᘁ).toLinearMap ∘ₗ _
+    rw [mate, mate]
+    refine LinearMap.ext fun x =&gt; LinearMap.ext fun φ : Module.Dual k Y =&gt; ?_
+    exact congrArg φ (LinearMap.congr_fun (f.comm g.val) x).symm
+  tensor X Y := by
+    have mate {A B : FDRep k U} (h : A ⟶ B) : (hᘁ).toLinearMap = h.toLinearMap.dualMap :=
+      LinearMap.ext fun φ =&gt; LinearMap.ext fun a =&gt;
+        congrArg (fun m : Bᘁ ⊗ A ⟶ 𝟙_ (FDRep k U) =&gt; m.toLinearMap (φ ⊗ₜ a))
+          (rightAdjointMate_comp_evaluation h)
+    have hinv (A B : FDRep k U) (ψ : Module.Dual k B) (χ : Module.Dual k A) (a : A) (b : B) :
+        DFunLike.coe (F := Module.Dual k ↥(A ⊗ B))
+          ((rightDualTensorIso A B).inv.toLinearMap (ψ ⊗ₜ χ)) (a ⊗ₜ b) = χ a * ψ b := by
+      have hP : ((rightDualTensorIso A B).hom ▷ (A ⊗ B)) ≫ ε_ (A ⊗ B) (Bᘁ ⊗ Aᘁ) =
+          ε_ (A ⊗ B) (A ⊗ B)ᘁ := by
+        have := @rightAdjointMate_comp_evaluation _ _ _ (A ⊗ B) (A ⊗ B) ⟨Bᘁ ⊗ Aᘁ⟩
+          ⟨(A ⊗ B)ᘁ⟩ (𝟙 _)
+        rw [whiskerLeft_id, Category.id_comp] at this
+        exact this
+      have hP' : ((rightDualTensorIso A B).inv ▷ (A ⊗ B)) ≫ ε_ (A ⊗ B) (A ⊗ B)ᘁ =
+          ε_ (A ⊗ B) (Bᘁ ⊗ Aᘁ) := by
+        rw [← hP, inv_hom_whiskerRight_assoc]
+      refine (congrArg (fun m : (Bᘁ ⊗ Aᘁ) ⊗ (A ⊗ B) ⟶ 𝟙_ (FDRep k U) =&gt;
+        m.toLinearMap ((ψ ⊗ₜ χ) ⊗ₜ (a ⊗ₜ b))) hP').trans ?_
+      change ψ (χ a • b) = χ a * ψ b
+      rw [map_smul, smul_eq_mul]
+    have hL (x : X) (y : Y) : (X ⊗ Y).ρ g.val (x ⊗ₜ y) = X.ρ g.val x ⊗ₜ Y.ρ g.val y := by
+      change Module.endTensorEndAlgHom
+        (Algebra.TensorProduct.map X.ρ Y.ρ (Coalgebra.comul (R := k) g.val)) (x ⊗ₜ[k] y) = _
+      rw [g.isGroupLikeElem.comul_eq_tmul_self, Algebra.TensorProduct.map_tmul,
+        Module.endTensorEndAlgHom_apply, TensorProduct.AlgebraTensorModule.map_tmul]
+    rw [← Category.assoc, ← Iso.eq_comp_inv]
+    refine Hom.ext (TensorProduct.ext' fun x y =&gt; TensorProduct.ext' fun (ψ : Module.Dual k Y)
+      (χ : Module.Dual k X) =&gt; ?_)
+    change DFunLike.coe (F := Module.Dual k ↥(Yᘁ ⊗ Xᘁ))
+        (((rightDualTensorIso X Y).invᘁ).toLinearMap
+          (Module.Dual.eval k ↥(X ⊗ Y) ((X ⊗ Y).ρ g.val (x ⊗ₜ y)))) _ =
+      DFunLike.coe (F := Module.Dual k ↥(Yᘁ ⊗ Xᘁ))
+        ((rightDualTensorIso Yᘁ Xᘁ).inv.toLinearMap
+          (Module.Dual.eval k X (X.ρ g.val x) ⊗ₜ Module.Dual.eval k Y (Y.ρ g.val y))) _
+    rw [mate, hL]
+    exact ((hinv X Y ψ χ (X.ρ g.val x) (Y.ρ g.val y)).trans (mul_comm _ _)).trans
+      (hinv Yᘁ Xᘁ (Module.Dual.eval k X (X.ρ g.val x)) (Module.Dual.eval k Y (Y.ρ g.val y))
+        ψ χ).symm</code></pre></details><details><summary>In English</summary><p>Arguments. A field k (a type in universe u) and a ring U (universe v), both implicit. An instance making U a Hopf algebra over k. The k-algebra and k-bialgebra structures used by the helpers are the ones this Hopf algebra instance gives. The one explicit argument is g, a term of <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.html#HopfAlgebra.PivotalElement"><code>HopfAlgebra.PivotalElement</code></a> k U. Such a g consists of three things: an element val of U; a proof that val satisfies <code>IsGroupLikeElem</code> over k; and the law S(S(x)) = val · x · S(val) for every x in U, where S is the antipode. Below, "g" also denotes this element val. The result is a term of <a href="../d/Canon.CategoryTheory.Monoidal.Fusion.Bimodule.Dimension.html#CategoryTheory.MonoidalCategory.PivotalStructure"><code>CategoryTheory.MonoidalCategory.PivotalStructure</code></a> over the type <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.html#HopfAlgebra.FDRep"><code>HopfAlgebra.FDRep</code></a> k U. That type depends on the following instances from the helpers. Objects. An object X of <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.html#HopfAlgebra.FDRep"><code>HopfAlgebra.FDRep</code></a> k U is a k-module (the carrier, in universe u) that is finite over k, together with a k-algebra homomorphism ρ<sub>X</sub> from U to the k-linear endomorphisms of the carrier. Morphisms. A morphism X → Y (<a href="../d/Canon.RingTheory.HopfAlgebra.Representation.html#HopfAlgebra.FDRep.Hom"><code>HopfAlgebra.FDRep.Hom</code></a>) is a k-linear map f with f ∘ ρ<sub>X</sub>(a) = ρ<sub>Y</sub>(a) ∘ f for all a in U. Identities are identity maps. Composition is ordinary composition of linear maps; in the category, f ≫ h means first f, then h. Monoidal structure. It is transported along the forgetful functor <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.Monoidal.html#HopfAlgebra.FDRep.forget"><code>HopfAlgebra.FDRep.forget</code></a> to <code>ModuleCat</code> k, with identity comparison isomorphisms. - The tensor X ⊗ Y has carrier X ⊗<sub>k</sub> Y. An element a acts as follows: apply the comultiplication (as an algebra map U → U ⊗ U), then the map ρ<sub>X</sub> ⊗ ρ<sub>Y</sub>, then the map sending φ ⊗ ψ to φ ⊗ ψ on X ⊗ Y. On elementary tensors, if Δ(a) = Σ a₁ ⊗ a₂, this gives a·(x ⊗ y) = Σ ρ<sub>X</sub>(a₁)x ⊗ ρ<sub>Y</sub>(a₂)y.</p><ul><li>The tensor of morphisms f, h is the linear map f ⊗ h. Whiskerings are tensoring with an identity.</li><li>The unit object is k itself, with a acting as multiplication by the scalar ε(a), where ε is the counit.</li><li>The associator is the standard linear isomorphism (X⊗Y)⊗Z ≅ X⊗(Y⊗Z). The left and right unitors are the standard isomorphisms k⊗X ≅ X and X⊗k ≅ X.</li></ul><p>Right rigid structure. The right dual X<sup>∨</sup> of X (helper dual) has carrier the k-linear dual Hom<sub>k</sub>(X, k). An element a acts by the transpose of ρ<sub>X</sub>(S(a)), that is, (a·φ)(x) = φ(S(a)·x). So the antipode S itself is used, not its inverse. The exact pairing of X with X<sup>∨</sup> uses the morphisms <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.Rigid.html#HopfAlgebra.FDRep.coevaluation"><code>HopfAlgebra.FDRep.coevaluation</code></a> X and <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.Rigid.html#HopfAlgebra.FDRep.evaluation"><code>HopfAlgebra.FDRep.evaluation</code></a> X. The double dual X<sup>∨</sup>∨ is this construction applied twice. The data given. For each object X, the isomorphism X ≅ X<sup>∨</sup>∨ is built with <a href="../d/Canon.RingTheory.HopfAlgebra.Representation.Monoidal.html#HopfAlgebra.FDRep.isoMk"><code>HopfAlgebra.FDRep.isoMk</code></a> from a linear equivalence of carriers. It is the composite of two linear equivalences: - first the linear map ρ<sub>X</sub>(g) : X → X, whose stated inverse is ρ<sub>X</sub>(S(g)), justified by g·S(g) = 1 = S(g)·g for the group-like g;</p><ul><li>then the canonical evaluation equivalence from X to its double linear dual (<code>Module.evalEquiv</code>), which sends x to (φ ↦ φ(x)).</li></ul><p>So the forward map sends x to the functional φ ↦ φ(g·x) on X<sup>∨</sup>. A proof shows that this map intertwines ρ<sub>X</sub>(a) with the action of a on X<sup>∨</sup>∨, for all a in U. The laws of the structure are then proved. Here f<sup>∨</sup> denotes the right adjoint mate of f, and rightDualTensorIso is Mathlib's <code>CategoryTheory.rightDualTensorIso</code>. The laws are: - Naturality: for every morphism f : X → Y, f ≫ iso(Y).hom = iso(X).hom ≫ f<sup>∨</sup>∨.</p><ul><li>Tensor compatibility: for all X, Y, iso(X ⊗ Y).hom ≫ (rightDualTensorIso X Y).inv<sup>∨</sup> ≫ (rightDualTensorIso Y<sup>∨</sup> X<sup>∨</sup>).hom = iso(X).hom ⊗ iso(Y).hom.</li></ul><p>There are no branches, defaults or junk values. The definition is noncomputable. What is not required or said: - U need not be finite-dimensional, and it need not be commutative or cocommutative.</p><ul><li>No sphericality or trace condition is imposed. - The pivotal element is not unique: different g give different structures.</li><li>The pivotal law is written as S²(x) = g x S(g) with S(g) on the right. It is not written as g⁻¹ x g, and S is not assumed bijective.</li><li>Only right duals are used; no left rigid structure is built. - Carriers must lie in the same universe u as k.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

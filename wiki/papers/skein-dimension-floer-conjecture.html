@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skein modules, character counts and framed Floer cohomology in degree zero</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Skein modules, character counts and framed Floer cohomology in degree zero</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="skein-dimension-floer-conjecture-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We compare two invariants of a closed oriented 3-manifold: the dimension of its Kauffman bracket skein module over \(\mathbb Q(A)\), and the rank in degree zero of the framed sheaf-theoretic \(\mathrm{SL}_2(\mathbb C)\) Floer cohomology of Abouzaid and Manolescu. Both are compared with the number of \(\mathrm{SL}_2(\mathbb C)\)-characters of the fundamental group. For integral homology spheres with finite reduced character scheme, the Floer rank is this number. For closed connected manifolds with tame skein module and reduced character scheme, the skein dimension is this number. For Dehn fillings of the figure-eight knot outside a finite set of slopes, and of the torus knots \(T(2,2n+1)\) under arithmetic conditions, the skein dimension is the number of characters, given by an explicit formula, and it agrees with the Floer rank. These are cases due to Detcherry, Kalfagianni and Sikora. That the two invariants agree in general was suggested by Gunningham, Jordan and Safronov and stated as a conjecture by Gunningham and Safronov. Our formal reading of that conjecture is contradicted by the surgery of slope 4 on the figure-eight knot, an example given by Gunningham, Jordan and Safronov. We outline the formal proofs and say where each step is carried out.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><em>The question.</em> A closed oriented 3-manifold \(M\) has a Kauffman bracket skein module, built from framed links in \(M\), and a framed Floer cohomology, built from representations of its fundamental group in \(\mathrm{SL}_2(\mathbb C)\). That the dimension of the first over \(\mathbb Q(A)\) is the rank of the second in degree zero was suggested by Gunningham, Jordan and Safronov (2019) and stated as a conjecture by Gunningham and Safronov (2023). The Floer theory is that of Abouzaid and Manolescu (2020), who also made the local computations behind its degree-zero part. Detcherry, Kalfagianni and Sikora (2023) related both sides to a third number, the count of characters, and so obtained families in which the two sides agree. We outline the formal proofs of those cases, and explain what happens to the general statement.</p>
+<p><em>The Floer side.</em> Theorem A (<a class="own" href="#r-B43c5e285">Theorem NW 3.19</a>) says that the framed Floer cohomology of an integral homology sphere has, in degree zero, rank equal to the number of complex points of the character scheme, provided that this scheme is finite and reduced. The local computations are due to Abouzaid and Manolescu (2020), and the character count to Detcherry, Kalfagianni and Sikora (2023).</p>
+<p><em>The skein side.</em> Theorem B (<a class="own" href="#r-B11ee0384">Theorem NW 4.9</a>) says that a tame skein module and a reduced character scheme force the skein dimension to equal the number of characters. Theorem C (<a class="own" href="#r-B22192693">Theorem NW 4.15</a>) gives the same equality, with an explicit value, for Dehn fillings of the figure-eight knot outside a finite set of slopes and for those of \(T(2,2n+1)\) under arithmetic conditions; it does not assume tameness. Both theorems are due to Detcherry, Kalfagianni and Sikora (2023). The proof of Theorem B also uses Witten's finiteness conjecture, whose history is given with the theorem. In Theorem C, the count of irreducible characters for the figure-eight knot is due to Boden and Curtis (2006), and the lens-space cases \(n=0,-1\) to Hoste and Przytycki (1993).</p>
+<p><em>The comparison.</em> Theorem D (<a class="own" href="#r-B0672b481">Theorem NW 4.6</a>), again due to Detcherry, Kalfagianni and Sikora (2023), gives three families in which the skein dimension equals the Floer rank in degree zero. For the fillings, their argument takes the Floer side from Neithalath (2020). Conjecture E (<a class="own" href="#r-Be7456b93">Statement NW 4.3</a>) is our formal reading of the general statement, suggested by Gunningham, Jordan and Safronov (2019) and stated as a conjecture by Gunningham and Safronov (2023). <em>It is not a theorem.</em> A formal proof shows that our reading is contradicted by the surgery of slope \(4\) on the figure-eight knot: the skein module has dimension at least \(7\), while the Floer rank in degree zero is \(5\) (<a class="ext" href="../index.html#paper-nw-floer">[1]</a>). The example is given by Gunningham, Jordan and Safronov, in Example 4.11 of version 5 of their 2019 paper. They state dimension \(7\) for the generic skein module of this manifold and \(5\) for the completed one; the Floer rank \(5\) comes from the formal computation. Theorem 2 of Neithalath (2020) also applies to this slope, and gives the rank as the number of characters. No mathematician has refereed the formal disproof.</p>
+<p><em>How the results stand to the literature.</em> Several statements are narrower than their sources, or set up differently.</p><ul><li>Theorem A (<a class="own" href="#r-B43c5e285">Theorem NW 3.19</a>) covers only integral homology spheres. This is the generality of Proposition 10.1 of Detcherry, Kalfagianni and Sikora (2023).</li><li>Theorem B gives only the equality of the reduced case. The two-sided bounds on the skein dimension, and the absence of \((A+1)\)-torsion, which also belong to Theorem 1.1 of that paper, are not part of <a class="own" href="#r-B11ee0384">Theorem NW 4.9</a>.</li><li>In Theorem C (<a class="own" href="#r-B22192693">Theorem NW 4.15</a>) our formal reading differs from the printed formula in one place: for negative \(n\) the factor \(n\) is replaced by \((|2n+1|-1)/2\). The condition \(p\neq0\) is added.</li><li>For the figure-eight knot, the source does not make the finite set of excluded slopes explicit. The proofs of Theorems C and D show that the slopes \(0\) and \(\pm4\) suffice, which the source does not state.</li><li>The first case of Theorem D (<a class="own" href="#r-B0672b481">Theorem NW 4.6</a>) combines two results of the source, a combination to which the source points.</li><li>Framed Floer cohomology enters only through a statement about its rank, which includes independence of all choices (<a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>).</li></ul>
+<p><em>Strategy.</em> The two invariants are never compared directly; each is compared with characters. On the Floer side, a Heegaard splitting gives two complex Lagrangians whose intersection carries a perverse sheaf. When the fundamental group is rigid, the intersection breaks into one conjugacy orbit for each character (<a class="ext" href="../index.html#B0d0d0095">[1, Proposition NW 3.25]</a>), and the degree-zero rank counts the pieces (<a class="own" href="#r-Bbbee68d1">Proposition NW 3.18</a>). On the skein side, characters bound the dimension from below at suitable roots of unity (<a class="ext" href="../index.html#Be13ca498">[1, Proposition NW 4.16]</a>). Finite generation after inverting one polynomial, with a bound on the character ring, turns the bound into an equality over \(\mathbb Q(A)\) (<a class="ext" href="../index.html#Bc409a130">[1, Proposition NW 4.17]</a>). For the figure-eight knot, the finite generation is itself a substantial step (<a class="own" href="#r-Bdc80b035">Proposition NW 1.3</a>).</p>
+<p><em>Organisation.</em> Section 2 fixes notation and Section 3 states the main results. Sections 4 and 5 treat the Floer side, Sections 6 and 7 the skein side. Section 8 puts the two together and discusses the slope at which they separate. Section 9 is a guide to the background papers.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p><em>Conventions.</em> Manifolds are smooth and Hausdorff, and 3-manifolds are modelled on \(\mathbb R^3\). A closed manifold is compact without boundary; connectedness is stated when it is assumed. The sphere \(S^3\) has its standard orientation. The exact statements also keep track of set-theoretic size: manifolds may lie in any universe, while coefficient fields lie in the lowest one. We suppress this. For a group \(\Gamma\), representations are homomorphisms \(\Gamma\to\mathrm{SL}_2(\mathbb C)\).</p>
+<div class="recall"><p><em>Characters.</em> The character of a representation \(\rho\) is the function \(\gamma\mapsto\operatorname{tr}\rho(\gamma)\). We write \(\mathrm{Ch}(\Gamma)\) for the set of all characters of \(\Gamma\) (<a class="ext" href="../index.html#Bc7b93c43">[1, Definition NW 3.2]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-chesebro-closed-surfaces-character-varieties">Chesebro (2012)</a>, p. 7.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc7b93c43">[1, Definition NW 3.2]</a></summary><div class="stmt exact"><p>Let \(G\) be a group. The <em>set of characters</em> \(\mathrm{Ch}(G)\) is the set of functions \(G\to\mathbb C\) that equal \(\chi_\rho\) <a class="ext" href="../index.html#Be88b9f28">[1, Definition NW 3.1]</a> for some homomorphism \(\rho\colon G\to \mathrm{SL}_2(\mathbb C)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CharacterVariety.characterSet</code> <span class="loc">Canon/CharacterVariety/Character.lean:25–30</span></summary><pre><code>/-- The set of all `SL₂(ℂ)`-characters of a group `G`, as a set of complex-valued functions
+on `G`: the functions that are the character of some representation.
+
+See more: chesebro-closed-surfaces-character-varieties p.7 -/
+def characterSet (G : Type*) [Group G] : Set (G → ℂ) :=
+  Set.range (character (G := G))</code></pre></details></div>
+<div class="recall"><p><em>The character ring.</em> The universal representation ring of \(\Gamma\) is generated by the entries of matrices \(X(\gamma)\) of determinant one that multiply as the elements of \(\Gamma\) do (<a class="ext" href="../index.html#B02e45adc">[1, Definition NW 3.5]</a>). The character ring \(\mathcal O_{\mathbb C}(\Gamma)\) is its subring of elements invariant under conjugation by \(\mathrm{GL}_2(\mathbb C)\) (<a class="ext" href="../index.html#B9e7e5f2a">[1, Definition NW 3.6]</a>). For \(x\in M\) we write \(X(M,x)\) for the set of \(\mathbb C\)-algebra homomorphisms \(\mathcal O_{\mathbb C}(\pi_1(M,x))\to\mathbb C\). We say that the character scheme is finite if this set is finite, and reduced if the ring is reduced.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-sikora-sln-character-varieties-graphs">Sikora (2001)</a>, p. 4; <a class="lit" href="#lit-przytycki-sikora">Przytycki and Sikora (2000)</a>, p. 29; <a class="lit" href="#lit-sikora-character-varieties">Sikora (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B9e7e5f2a">[1, Definition NW 3.6]</a></summary><div class="stmt exact"><p>Let \(k\) be a commutative ring and let \(\Gamma\) be a group. For \(P\in\mathrm{GL}_2(k)\), let \(c_P\) be the \(k\)-algebra endomorphism of \(\mathcal R_k(\Gamma)\) <a class="ext" href="../index.html#B02e45adc">[1, Definition NW 3.5]</a> that sends the entries of each \(X(\gamma)\) to the entries of \(P^{-1}X(\gamma)P\).</p>
+<p>The <em>character ring</em> \(\mathcal O_k(\Gamma)\) is the \(k\)-subalgebra of \(\mathcal R_k(\Gamma)\) consisting of the elements \(x\) with \(c_P(x)=x\) for every \(P\in\mathrm{GL}_2(k)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CharacterVariety.CharRing</code> <span class="loc">Canon/CharacterVariety/CharRing.lean:185–198</span></summary><pre><code>/-- The universal `SL₂` character ring of `Γ` over `k`: the subalgebra of the universal
+representation ring `RepRing k Γ` made of the elements fixed by `RepRing.conjHom k Γ P` for every
+`P` in `GL₂(k)`, where `RepRing.conjHom k Γ P` is the `k`-algebra endomorphism that sends the
+entries of each universal matrix `X(γ)` to the entries of `P⁻¹ * X(γ) * P`.
+
+See more: sikora-sln-character-varieties-graphs p.4
+See more: przytycki-sikora p.29
+See more: sikora-character-varieties p.21
+Convention: the case of 2 by 2 matrices; the invariants are those of the group `GL₂(k)` of `k`-points, as in the first two sources; over an algebraically closed field these are also the invariants of `SL₂(k)`, the group of the third source. -/
+def CharRing : Subalgebra k (RepRing k Γ) where
+  carrier := {x | ∀ P : Matrix.GeneralLinearGroup (Fin 2) k, RepRing.conjHom k Γ P x = x}
+  mul_mem' hx hy P := by rw [map_mul, hx P, hy P]
+  add_mem' hx hy P := by rw [map_add, hx P, hy P]
+  algebraMap_mem' r P := AlgHom.commutes _ r</code></pre></details></div>
+<div class="recall"><p><em>Skein modules.</em> For an oriented manifold \(M\), a commutative ring \(R\) and a unit \(A\in R\), the Kauffman bracket skein module \(\mathcal S(M;R,A)\) is the free \(R\)-module on isotopy classes of framed links in \(M\), divided by the skein submodule (<a class="ext" href="../index.html#B1081b85b">[2, Definition NW 1.49]</a>, <a class="ext" href="../index.html#B108c234a">[2, Definition NW 1.48]</a>). We abbreviate \(\mathcal S(M)=\mathcal S(M;\mathbb Q(A),A)\), where \(A\) is the variable, and write \(\dim\mathcal S(M)\) for its dimension over \(\mathbb Q(A)\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-przytycki-fundamentals-kbsm">Przytycki (1999)</a>, p. 4; <a class="lit" href="#lit-przytycki-fundamentals-kbsm">Przytycki (1999)</a>, p. 5; <a class="lit" href="#lit-frohman-gelca-torus">Frohman and Gelca (2000)</a>, p. 2.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Skein.SkeinModule</code> <span class="loc">Canon/Skein/Module.lean:184–196</span></summary><pre><code>/-- The Kauffman bracket skein module of the oriented manifold `M` over the commutative ring `R`
+at the unit `A`: the free `R`-module on the isotopy classes of unoriented framed links in `M`,
+the empty link included, divided by the submodule of skein relations, which is generated by the
+skein expressions `L₊ - A L₀ - A⁻¹ L∞`, one for each skein triple, and `L ⊔ O + (A² + A⁻²) L`,
+one for each framed link `L` and each union of `L` with a trivial framed knot.
+
+See more: przytycki-fundamentals-kbsm p.4
+See more: przytycki-fundamentals-kbsm p.5
+See more: frohman-gelca-torus p.2
+Convention: the manifold is any oriented smooth manifold in Mathlib's sense, with or without boundary, and framed links lie in its interior; oriented coordinate balls, hence skein triples and trivial framed knots, exist only in dimension three. -/
+def SkeinModule (o : Manifold.Orientation I M) (R : Type*) [CommRing R] (A : Rˣ) : Type _ :=
+  (LinkClass I M →₀ R) ⧸ skeinSubmodule o R A
+deriving AddCommGroup, Module R</code></pre></details></div>
+<div class="recall"><p><em>Tameness.</em> A module over \(\mathbb Q[A,A^{-1}]\) is tame if it is a direct sum of cyclic submodules and if, for some odd \(N\), it has no submodule isomorphic to \(\mathbb Q[A,A^{-1}]/(\Phi_{2N})\), where \(\Phi_{2N}\) is the cyclotomic polynomial (<a class="ext" href="../index.html#Bc4d2e8b2">[1, Definition NW 4.7]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 2; <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 12.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc4d2e8b2">[1, Definition NW 4.7]</a></summary><div class="stmt exact"><p>Let \(S\) be an abelian group with a module structure over \(\mathbb Q[A,A^{-1}]\). The module \(S\) is called <em>tame</em> if two conditions hold.</p>
+<ol>
+<li>There is a subset \(g\subseteq S\) such that \(S\) is the internal direct sum of the cyclic submodules \(\mathbb Q[A,A^{-1}]\,x\), where \(x\) runs over \(g\).</li>
+<li>There is an odd natural number \(N\) such that no submodule of \(S\) is isomorphic, as a \(\mathbb Q[A,A^{-1}]\)-module, to the quotient \(\mathbb Q[A,A^{-1}]/(\Phi_{2N})\).</li>
+</ol>
+<p>Here \(\Phi_{2N}\) is the cyclotomic polynomial of order \(2N\) over \(\mathbb Q\), mapped into the Laurent polynomial ring, and \((\Phi_{2N})\) is the ideal it generates.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Skein.IsTame</code> <span class="loc">Canon/Skein/Tame.lean:23–38</span></summary><pre><code>open scoped Classical in
+/-- A module `S` over the Laurent polynomial ring `ℚ[A, A⁻¹]` (Mathlib's `ℚ[T;T⁻¹]`) is *tame*
+if
+
+* `S` is the internal direct sum of the cyclic submodules `ℚ[A, A⁻¹] ∙ x`, with `x` running
+  over some set `g` of elements of `S`; and
+* there is an odd natural number `N` such that no submodule of `S` is linearly isomorphic to
+  `ℚ[A, A⁻¹] ⧸ (φ_{2N})`, where `φ_{2N}` is the cyclotomic polynomial of order `2N` over `ℚ`,
+  mapped into the Laurent polynomial ring.
+
+See more: detcherry-kalfagianni-sikora-small-manifolds p.2
+See more: detcherry-kalfagianni-sikora-small-manifolds p.12 -/
+def IsTame (S : Type*) [AddCommGroup S] [Module ℚ[T;T⁻¹] S] : Prop :=
+  (∃ g : Set S, DirectSum.IsInternal fun x : g =&gt; Submodule.span ℚ[T;T⁻¹] {(x : S)}) ∧
+    ∃ N : ℕ, Odd N ∧ ∀ p : Submodule ℚ[T;T⁻¹] S,
+      IsEmpty (p ≃ₗ[ℚ[T;T⁻¹]] ℚ[T;T⁻¹] ⧸ Ideal.span {toLaurent (cyclotomic (2 * N) ℚ)})</code></pre></details></div>
+<div class="recall"><p><em>Heegaard splittings.</em> A Heegaard splitting of genus \(g\) of a Hausdorff space \(Y\) is a pair of subsets \(U_0,U_1\) covering \(Y\), each homeomorphic to the standard handlebody of genus \(g\), that meet exactly in the frontier of each (<a class="ext" href="../index.html#Bba165b85">[2, Definition NW 1.88]</a>). We write \(\Sigma=U_0\cap U_1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ozsvath-szabo-holomorphic-disks">Ozsváth and Szabó (2001)</a>, p. 5; <a class="lit" href="#lit-sarkar-wang-algorithm-heegaard-floer">Sarkar and Wang (2006)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bba165b85">[2, Definition NW 1.88]</a></summary><div class="stmt exact"><p>Let \(g\) be a natural number, let \(M\) be a Hausdorff topological space, and let \(U_0,U_1\) be subsets of \(M\). We say that \((U_0,U_1)\) is a <em>Heegaard splitting of genus \(g\)</em> of \(M\) when the following three conditions hold.</p>
+<ol>
+<li>The union \(U_0\cup U_1\) is the whole of \(M\).</li>
+<li>There is a homeomorphism \(e\) from \(U_0\) onto the standard handlebody \(H_g\) (see <a class="ext" href="../index.html#Bfbd70e35">[2, Definition NW 1.87]</a>. For every \(x\in U_0\), we have \(x\in U_1\) if and only if \(e(x)\) lies in the frontier of \(H_g\) in \(\mathbb C\times\mathbb R\).</li>
+<li>There is a homeomorphism \(e\) from \(U_1\) onto \(H_g\). For every \(x\in U_1\), we have \(x\in U_0\) if and only if \(e(x)\) lies in the frontier of \(H_g\) in \(\mathbb C\times\mathbb R\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Manifold3.IsHeegaardSplitting</code> <span class="loc">Canon/Manifold3/Heegaard.lean:27–44</span></summary><pre><code>/-- The subsets `H₁` and `H₂` of the Hausdorff space `M` form a Heegaard splitting of genus `g`:
+they cover `M`, and each of them has a homeomorphism onto the standard handlebody of genus `g`
+under which its points lying in the other subset are exactly the points sent to the boundary
+surface of the standard handlebody. So `M` is the union of two handlebodies of genus `g` glued
+along their whole boundaries, and `H₁ ∩ H₂` is the Heegaard surface.
+
+See more: ozsvath-szabo-holomorphic-disks p.5 ; sarkar-wang-algorithm-heegaard-floer p.2
+Convention: the pair is ordered and the pieces are handlebodies up to homeomorphism; on an oriented manifold the Heegaard surface is oriented as the boundary of the first piece, so the source's `∂U₀ = Σ = −∂U₁` is the order of the pair and no further condition; smoothness of the Heegaard surface is not asked. -/
+structure IsHeegaardSplitting {M : Type*} [TopologicalSpace M] [T2Space M] (g : ℕ)
+    (H₁ H₂ : Set M) : Prop where
+  /-- The two pieces cover the space. -/
+  union_eq_univ : H₁ ∪ H₂ = Set.univ
+  /-- The first piece is a handlebody of genus `g` whose boundary surface is `H₁ ∩ H₂`. -/
+  exists_homeomorph_fst : ∃ e : H₁ ≃ₜ handlebody g,
+    ∀ x : H₁, (x : M) ∈ H₂ ↔ (e x : ℂ × ℝ) ∈ frontier (handlebody g)
+  /-- The second piece is a handlebody of genus `g` whose boundary surface is `H₁ ∩ H₂`. -/
+  exists_homeomorph_snd : ∃ e : H₂ ≃ₜ handlebody g,
+    ∀ x : H₂, (x : M) ∈ H₁ ↔ (e x : ℂ × ℝ) ∈ frontier (handlebody g)</code></pre></details></div>
+<div class="recall"><p><em>The framed perverse sheaf.</em> Choose standard generators of \(\pi_1(\Sigma)\) (<a class="ext" href="../index.html#B33138e25">[1, Definition NW 3.14]</a>). Each handlebody then determines a subset of the twisted character variety of genus \(g+1\). A framed perverse sheaf of the splitting is a bounded-below complex of sheaves on the intersection of these two subsets that, for some choice of the structure of a complex Lagrangian with a spin structure on each, is a perverse sheaf of the resulting pair (<a class="ext" href="../index.html#B92b02235">[1, Definition NW 3.16]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 31; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 17; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B92b02235">[1, Definition NW 3.16]</a></summary><div class="stmt exact"><p>Let \(k\) be a commutative ring and let \(Y\) be a Hausdorff space. Let \(U_0,U_1\) be a Heegaard splitting <a class="ext" href="../index.html#Bba165b85">[2, Definition NW 1.88]</a> of \(Y\) of genus \(g\), and let \(T\) be a choice of standard generators <a class="ext" href="../index.html#B33138e25">[1, Definition NW 3.14]</a> of the surface group.</p>
+<p>Let \(K\) be a bounded-below complex of sheaves of \(k\)-modules on the space <code>T.intersection</code>. Then \(K\) is the <em>framed perverse sheaf</em> of the splitting when the following data exist.</p>
+<ol><li>Two spin Lagrangians \(\Lambda_0,\Lambda_1\) <a class="ext" href="../index.html#B7c922fae">[1, Definition NW 3.9]</a> for the holomorphic symplectic form <code>FurtherNotions.isHolomorphicSymplecticForm_form</code> at genus \(g\).</li>
+<li>A map \(j\) from <code>T.intersection</code> to the twisted character variety of genus \(g+1\) <a class="ext" href="../index.html#Ba8e31be7">[1, Definition NW 3.13]</a>, which identifies <code>T.intersection</code> with the intersection of \(\Lambda_0\) and \(\Lambda_1\) <a class="ext" href="../index.html#B2700fb03">[1, Definition NW 3.11]</a>.</li></ol>
+<p>The carrier of \(\Lambda_0\) is the set <code>T.lagrangian</code> of the first handlebody \(U_0\), and the carrier of \(\Lambda_1\) is that of \(U_1\). Every point \(x\) of <code>T.intersection</code> has a twisted representation \(\rho\) extending the tuple underlying \(x\) <a class="ext" href="../index.html#B3899e780">[1, Definition NW 3.15]</a>, with \(j(x)\) the class of \(\rho\).</p>
+<p>Finally, \(K\) is a perverse sheaf of the pair \((\Lambda_0,\Lambda_1)\) on the intersection, in the sense of <code>IsPerverseSheafOfPair</code>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FarTopology.SkeinFloer.IsFramedSheaf</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/FloerCohomology/FramedSheaf.lean:75–91</span></summary><pre><code>/-- The complex `K` is the framed perverse sheaf `P_#(Y)` of Abouzaid and Manolescu: Bussi's
+perverse sheaf of the framed Lagrangians `L₀` and `L₁` of the handlebodies `U₀` and `U₁` of a
+Heegaard splitting, with spin structures.  They meet in the representation variety of `Y`, where a
+tuple of matrices stands for the class of the twisted representation which extends it.
+
+See more: abouzaid-manolescu-sheaf-theoretic-model p.31
+See more: abouzaid-manolescu-sheaf-theoretic-model p.17
+See more: abouzaid-manolescu-sheaf-theoretic-model p.5 -/
+def IsFramedSheaf (k : Type) [CommRing k] {h : Manifold3.IsHeegaardSplitting g U₀ U₁}
+    (T : SurfaceGenerators h)
+    (K : CochainComplex.Plus (T.intersection.Sheaf (ModuleCat.{0} k))) : Prop :=
+  ∃ (L₀ L₁ : SpinLagrangian (FurtherNotions.isHolomorphicSymplecticForm_form g))
+    (j : T.intersection → TwistedCharacterVariety (g + 1)) (hj : IsIntersection ⟨L₀, L₁⟩ j),
+    L₀.carrier = T.lagrangian U₀ inter_subset_left ∧
+    L₁.carrier = T.lagrangian U₁ inter_subset_right ∧
+    (∀ x, ∃ ρ, IsExtension ρ x.1 ∧ j x = TwistedCharacterVariety.mk ρ) ∧
+    FurtherTheory.LagrangianFloer.IsPerverseSheafOfPair k hj K</code></pre></details></div>
+<div class="recall"><p><em>Rank of framed Floer cohomology.</em> We say that \(\mathrm{HP}^i_\#(Y;k)\) has rank \(N\) if two things hold: some Heegaard splitting of \(Y\), with standard generators, has a framed perverse sheaf; and for every such choice the hypercohomology in degree \(i\) has rank \(N\) over \(k\) (<a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>). This is a property of \(Y\), \(k\), \(i\) and \(N\), not the construction of a group. It fails if no data exist, or if two choices give different ranks.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 31; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 5; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 40.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FarTopology.SkeinFloer.HasFramedFloerRank</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/FloerCohomology/FramedSheaf.lean:95–110</span></summary><pre><code>/-- The framed sheaf-theoretic `SL₂(ℂ)` Floer cohomology `HP_#^i(Y)` of Abouzaid and Manolescu,
+with coefficients in `k`, has finite rank `N`: some Heegaard splitting of `Y` has framed Lagrangians
+with a perverse sheaf, and for all of them the `i`-th hypercohomology of this sheaf has rank `N`.
+It is an abelian group for `k = ℤ`, and a vector space of dimension `N` for a field `k`.
+
+See more: abouzaid-manolescu-sheaf-theoretic-model p.31
+See more: abouzaid-manolescu-sheaf-theoretic-model p.5
+See more: abouzaid-manolescu-sheaf-theoretic-model p.40
+Convention: the coefficients are `ℤ` or any other integral domain, of the lowest universe; the rank is asked of every splitting, marking and sheaf, with one existing; `Y` carries no orientation, as `HP_#(Y) ≅ HP_#(-Y)` (§8), so both orders of a splitting occur; splittings are topological. -/
+def HasFramedFloerRank (k : Type) [CommRing k] [IsDomain k] (Y : Type u) [TopologicalSpace Y]
+    [T2Space Y] (i : ℤ) (N : ℕ) : Prop :=
+  (∃ (g : ℕ) (U₀ U₁ : Set Y) (h : Manifold3.IsHeegaardSplitting g U₀ U₁) (T : SurfaceGenerators h)
+    (K : CochainComplex.Plus (T.intersection.Sheaf (ModuleCat.{0} k))), IsFramedSheaf k T K) ∧
+  ∀ (g : ℕ) (U₀ U₁ : Set Y) (h : Manifold3.IsHeegaardSplitting g U₀ U₁) (T : SurfaceGenerators h)
+    (K : CochainComplex.Plus (T.intersection.Sheaf (ModuleCat.{0} k))), IsFramedSheaf k T K →
+      Module.rank k ((ClassicalLanglands.hypercohomology k T.intersection i).obj K) = (N : Cardinal)</code></pre></details></div>
+<div class="recall"><p><em>Zero-framed tubes.</em> A tube of a knot is zero-framed if the parallel that it determines is trivial in the abelianised fundamental group of the knot complement (<a class="ext" href="../index.html#B0fb1baf6">[2, Definition NW 1.79]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 61; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 239; <a class="lit" href="#lit-ni-null-homotopic-property-r">Ni (2022)</a>, p. 1.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0fb1baf6">[2, Definition NW 1.79]</a></summary><div class="stmt exact"><p>Let \(M\) be a topological space charted over \(\mathbb R^3\), let \(L\) be a link with \(n\) components in \(M\), and let \(\mathcal T\) be a tube of \(L\) <a class="ext" href="../index.html#B9e7f4845">[2, Definition NW 1.78]</a>. The tube is called <em>zero-framed</em> if the following holds for every component \(i\).</p>
+<p>Let \(\gamma_i\) be the loop \(s\mapsto\mathcal T_i(2\pi s,1)\) for \(s\in[0,1]\). It lies in the complement of the range of \(L_i\) and has base point \(\mathcal T_i(0,1)\). Then the class of \(\gamma_i\) in the abelianisation of the fundamental group of that complement at \(\mathcal T_i(0,1)\) is the identity.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Tube.IsZeroFramed</code> <span class="loc">Canon/Knot/Framing.lean:91–105</span></summary><pre><code>/-- The tube `T` is zero-framed: for each component of the link, the parallel `t ↦ T i (t, 1)`
+of the tube is null-homologous in the complement of that component, that is, its class in the
+abelianised fundamental group of the complement is trivial.
+
+For a knot in the 3-sphere this says that the parallel is the preferred longitude of the knot,
+the curve on the boundary torus that runs once along the knot and is homologically trivial in the
+complement; the Dehn surgery that glues the meridian of the new solid torus onto the parallel of
+a zero-framed tube is the `0`-surgery on the knot.
+
+See more: clay-rolfsen-ordered-groups p.61
+See more: purcell-hyperbolic-knot-theory p.239
+See more: ni-null-homotopic-property-r p.1
+Convention: the first homology of the complement is the abelianisation of its fundamental group; the ambient space is any 3-manifold, the sources' case being the 3-sphere. -/
+def IsZeroFramed (T : Tube L) : Prop :=
+  ∀ i, T.parallelHomology i = 1</code></pre></details></div>
+<div class="recall"><p><em>Surgery.</em> Oriented \(p/q\)-surgery along a tube glues a solid torus to the knot complement, compatibly with orientations, so that its meridian winds \(p\) times in the meridian direction of the knot and \(q\) times along the parallel (<a class="ext" href="../index.html#B434b946e">[2, Definition NW 1.72]</a>). For a knot \(K\subset S^3\), a <em>\(p/q\)-filling of \(K\)</em> means any oriented 3-manifold obtained from \(S^3\) by this surgery along a zero-framed tube of \(K\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-kegel-legendrian-knot-complement">Kegel (2016)</a>, p. 4; <a class="lit" href="#lit-kegel-legendrian-knot-complement">Kegel (2016)</a>, p. 5; <a class="lit" href="#lit-lyubashenko-invariants-mcg">Lyubashenko (1995)</a>, p. 52.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B434b946e">[2, Definition NW 1.72]</a></summary><div class="stmt exact"><p>Let \(Y\) be a Hausdorff smooth \(3\)-manifold with an orientation \(o_Y\). Let \(L\) be a link with \(n\) components in \(Y\), and let \(\mathcal T\) be a tubular neighbourhood of \(L\). Let \(p,q\) be functions from \(\{0,\dots,n-1\}\) to \(\mathbb Z\). Let \(M\) be a smooth manifold, possibly with boundary or corners, with an orientation \(o_M\).</p>
+<p>We say that \((M,o_M)\) is <em>obtained from \((Y,o_Y)\) by oriented Dehn surgery</em> along \(\mathcal T\) with coefficients \(p_j/q_j\) when all of the following hold.</p>
+<ol>
+<li>The space \(M\) is Hausdorff.</li>
+<li>The tube \(\mathcal T\) preserves the orientation \(o_Y\).</li>
+<li>There are a map \(\epsilon\colon Y\setminus L\to M\), maps \(h_j\colon\mathbb R\times\mathbb C\to M\) for each component \(j\), and integers \(r_j,s_j\) for each component \(j\), such that conditions (a) to (h) hold.</li>
+</ol>
+<p>Here \(Y\setminus L\) is the complement of \(L\), an open subset of \(Y\). The conditions are as follows.</p>
+<ol type="a">
+<li>The map \(\epsilon\) is an open embedding and is smooth.</li>
+<li>There is an orientation \(o_U\) of \(Y\setminus L\) that preserves orientation from \(o_U\) to \(o_Y\) along the inclusion of \(Y\setminus L\) in \(Y\).</li>
+<li>The same orientation \(o_U\) preserves orientation from \(o_U\) to \(o_M\) along \(\epsilon\).</li>
+<li>Each map \(h_j\) is smooth.</li>
+<li>Each map \(h_j\) preserves orientation from the standard orientation of \(\mathbb R\times\mathbb C\) to \(o_M\). The standard orientation is the one given by the basis \((1,0),(0,1),(0,\mathrm i)\) (see <a class="ext" href="../index.html#B6fbd9c0f">[2, Definition NW 1.67]</a>.</li>
+<li>The image of \(\epsilon\) together with the images of all the maps \(h_j\) is the whole of \(M\).</li>
+<li>For every component \(j\) we have \(s_jp_j-q_jr_j=1\).</li>
+<li>Let \(j\) be a component, let \(y\) be a point of \(Y\setminus L\), and let \(t,u,\theta\) be real numbers. Suppose that
+\[ y=\mathcal T_j\bigl(q_j\theta+s_jt,\ \exp\bigl(u+(p_j\theta+r_jt)\,\mathrm i\bigr)\bigr). \]
+Then \(\epsilon(y)=h_j\bigl(t,\exp(u+\theta\,\mathrm i)\bigr)\).</li>
+</ol>
+<p>The orientation \(o_U\) in (b) and (c) is chosen once and is the same in both.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Manifold3.IsOrientedDehnSurgery</code> <span class="loc">Canon/Manifold3/OrientedSurgery.lean:60–102</span></summary><pre><code>/-- `IsOrientedDehnSurgery oY T p q oM` says that the oriented manifold `(M, oM)` is obtained from
+the oriented 3-manifold `(Y, oY)` by Dehn surgery along the link `L` with tubular neighbourhood
+`T` and surgery coefficients `p i / q i`.
+
+The manifold `M` has to be Hausdorff and the tube `T` has to preserve orientation.  The relation
+asks for an open embedding `e` of the
+complement of `L` into `M` and for maps `h i : ℝ × ℂ → M` which parametrize solid tori in `M`,
+the first coordinate running along the core and the second one being the coordinate of a meridian
+disc.  The map `e` and the maps `h i` are smooth and preserve orientation, where `ℝ × ℂ` carries
+its standard orientation; the image of `e` and the solid tori cover `M`; and away from its core
+the `i`-th solid torus is the image under `e` of the punctured tube around the `i`-th component
+of `L`, with the two angular coordinates changed by an integral matrix of determinant one: for
+some integers `r i` and `s i` with `s i * p i - q i * r i = 1`, the point
+`h i (t, exp (u + θ * I))` is the image under `e` of the point
+`T i (q i * θ + s i * t, exp (u + (p i * θ + r i * t) * I))`.
+
+So the meridian `θ ↦ h i (t, exp (u + θ * I))` of the `i`-th new solid torus, which bounds a disc
+in `M`, is the image of a curve on a torus around the `i`-th component that winds `p i` times
+around the component, in the direction of the meridian of `T`, and `q i` times along it, in the
+direction of the parallel of `T`.  The relation can hold only if `p i` and `q i` are coprime.  The
+coefficient `1 / 0` gives `(Y, oY)` back, and the coefficient `0 / 1` is the surgery on the link
+framed by the parallels of the tube `T`.
+
+See more: kegel-legendrian-knot-complement p.4
+See more: kegel-legendrian-knot-complement p.5
+See more: lyubashenko-invariants-mcg p.52
+Convention: the coefficient `p / q` refers to the meridian and the parallel of the tube `T`, which has to preserve orientation; pieces are glued along open collars: the link complement and open solid tori cover `M`, instead of the exterior and closed solid tori meeting in tori. -/
+def IsOrientedDehnSurgery (oY : Manifold.Orientation (𝓡 3) Y) {L : Knot.Link (𝓡 3) Y n}
+    (T : Knot.Tube L) (p q : Fin n → ℤ) (oM : Manifold.Orientation I' M) : Prop :=
+  T2Space M ∧ T.PreservesOrientation oY ∧
+  ∃ (e : L.complement → M) (h : Fin n → ℝ × ℂ → M) (r s : Fin n → ℤ),
+    Topology.IsOpenEmbedding e ∧ ContMDiff (𝓡 3) I' ∞ e ∧
+    (∃ oU : Manifold.Orientation (𝓡 3) L.complement,
+      oU.Preserves oY Subtype.val ∧ oU.Preserves oM e) ∧
+    (∀ i, ContMDiff 𝓘(ℝ, ℝ × ℂ) I' ∞ (h i)) ∧
+    (∀ i, (Manifold.Orientation.ofModel 𝓘(ℝ, ℝ × ℂ) stdOrientationRealComplex).Preserves
+      oM (h i)) ∧
+    (Set.range e ∪ ⋃ i, Set.range (h i)) = Set.univ ∧
+    (∀ i, s i * p i - q i * r i = 1) ∧
+    ∀ (i : Fin n) (y : L.complement) (t u θ : ℝ),
+      (y : Y) = T i ((q i : ℝ) * θ + (s i : ℝ) * t,
+        Complex.exp ((u : ℂ) + (((p i : ℝ) * θ + (r i : ℝ) * t : ℝ) : ℂ) * Complex.I)) →
+      e y = h i (t, Complex.exp ((u : ℂ) + (θ : ℂ) * Complex.I))</code></pre></details></div>
+<div class="recall"><p><em>The knots.</em> The figure-eight knot \(4_1\) is given by an explicit closed curve in \(\mathbb R^3\) (<a class="ext" href="../index.html#B51e8fb03">[2, Definition NW 1.81]</a>) and is carried to \(S^3\) by inverse stereographic projection (<a class="ext" href="../index.html#Be9aca30b">[2, Definition NW 1.77]</a>). The torus knot \(T(2,2n+1)\) is defined for every integer \(n\) (<a class="ext" href="../index.html#Bbfdf29a3">[2, Definition NW 1.85]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-thurston-gt3m-notes">Thurston (1980)</a>, p. 13.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B51e8fb03">[2, Definition NW 1.81]</a></summary><div class="stmt exact"><p>The <em>figure-eight knot</em> is the link with one component in \(\mathbb R^3\) whose component is the curve \(t\mapsto\bigl((2+\cos 2t)\cos 3t,\ (2+\cos 2t)\sin 3t,\ \sin 4t\bigr)\). It is verified that this curve is smooth, has period \(2\pi\), has non-zero velocity, and is injective on one period.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.figureEight</code> <span class="loc">Canon/Knot/FigureEight.lean:23–32</span></summary><pre><code>/-- The figure-eight knot: the knot in `ℝ³` given by
+`t ↦ ((2 + cos 2t) cos 3t, (2 + cos 2t) sin 3t, sin 4t)`.  Its projection to the plane `z = 0` is
+the diagram with four crossings in which over- and undercrossings alternate along the knot.
+
+See more: thurston-gt3m-notes p.13
+Convention: the source draws the knot; here it is the standard closed curve with that diagram. -/
+def figureEight : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) 1 :=
+  Link.ofContDiff (fun _ =&gt; figureEightCurve) (fun _ =&gt; contDiff_figureEightCurve)
+    (fun _ =&gt; periodic_figureEightCurve) (fun _ =&gt; deriv_figureEightCurve_ne_zero)
+    (fun i j _ _ h =&gt; ⟨Subsingleton.elim i j, figureEightCurve_injective h⟩)</code></pre></details></div>
+<div class="recall"><p><em>The count for the figure-eight knot.</em> For integers \(p,q\) put \[d_{4_1}(p/q)=\tfrac12\bigl(|4q+p|+|4q-p|\bigr)-\delta,\] where \(\delta=1\) if \(p\) is odd and \(\delta=0\) if \(p\) is even (<a class="ext" href="../index.html#Bb63ffbe9">[1, Definition NW 4.11]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb63ffbe9">[1, Definition NW 4.11]</a></summary><div class="stmt exact"><p>Let \(p\) and \(q\) be integers. The rational number \(d(p/q)\) is \(\tfrac12\bigl(|4q+p|+|4q-p|\bigr)-\delta\). Here \(\delta=1\) if \(p\) is odd and \(\delta=0\) if \(p\) is even. The formula is used for every pair \((p,q)\), coprime or not.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Skein.figureEightFillingCount</code> <span class="loc">Canon/Skein/DehnFillingCount.lean:25–31</span></summary><pre><code>/-- The number `d(p/q) = (|4q + p| + |4q - p|)/2 - δ` of the figure-eight knot, where `δ` is `1`
+for odd `p` and `0` for even `p`, as a rational number.
+
+See more: detcherry-kalfagianni-sikora-small-manifolds p.4
+Convention: the formula is kept for pairs `(p, q)` that are not coprime. -/
+def figureEightFillingCount (p q : ℤ) : ℚ :=
+  (|4 * (q : ℚ) + p| + |4 * (q : ℚ) - p|) / 2 - if Odd p then 1 else 0</code></pre></details></div>
+<div class="recall"><p><em>The count for torus knots.</em> Let \(Z_n\) be the set of \(\zeta\in\mathbb C\) with \(\zeta^{2n+1}=-1\), \(\zeta\neq-1\) and \(\operatorname{Im}\zeta>0\). Put \(d_n(p/q)=\tau_{n,p,q}\,|Z_n|\), where the factor \(\tau_{n,p,q}\) is that of <a class="ext" href="../index.html#Bbccb7bea">[1, Definition NW 4.10]</a> (<a class="ext" href="../index.html#B7965c9e2">[1, Definition NW 4.12]</a>). For \(n\ge0\) the set \(Z_n\) has \(n\) elements; for \(n&lt;0\) it has \(-1-n\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 4; <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 36; <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 35.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7965c9e2">[1, Definition NW 4.12]</a></summary><div class="stmt exact"><p>Let \(n\), \(p\) and \(q\) be integers. Let \(Z_n\) be the set of complex numbers \(\zeta\) with \(\zeta^{2n+1}=-1\), \(\zeta\ne -1\) and \(\operatorname{Im}\zeta&gt;0\). The exponent \(2n+1\) is an integer.</p>
+<p>The rational number \(d(p/q)\) is the product of \(\tau_{n,p,q}\) <a class="ext" href="../index.html#Bbccb7bea">[1, Definition NW 4.10]</a> with the number of elements of \(Z_n\). This number is taken to be \(0\) if \(Z_n\) is infinite.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Skein.torusKnotFillingCount</code> <span class="loc">Canon/Skein/DehnFillingCount.lean:33–41</span></summary><pre><code>/-- The number `d(p/q) = τ_{n,p,q} · |Zₙ|` of the torus knot `T(2,2n+1)`, for any integer `n`:
+`Zₙ` is the set of the complex numbers `ζ ≠ -1` in the upper half plane with `ζ ^ (2n+1) = -1`.
+The two factors count the traces of the meridian and the values `ζ` at the irreducible characters
+of the filling.  The set has `n` elements for `n ≥ 0` and `-1 - n` for `n &lt; 0`.
+
+See more: detcherry-kalfagianni-sikora-small-manifolds p.4 ; detcherry-kalfagianni-sikora-small-manifolds p.36 ; detcherry-kalfagianni-sikora-small-manifolds p.35
+Convention: `|Zₙ|` is printed as `n`, its value for `n ≥ 0`; the set itself is taken for every integer `n`. -/
+noncomputable def torusKnotFillingCount (n p q : ℤ) : ℚ :=
+  torusKnotFillingTau n p q * ({ζ : ℂ | ζ ^ (2 * n + 1) = -1 ∧ ζ ≠ -1 ∧ 0 &lt; ζ.im}.ncard : ℚ)</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the Floer side. The local computations behind the following count are due to Abouzaid and Manolescu (2020), and the character count to Detcherry, Kalfagianni and Sikora (2023).</p>
+<div class="res theorem" id="r-B43c5e285"><p class="rhead"><b>Theorem A <span class="alt">(Theorem NW 3.19)</span>.</b></p><div class="stmt"><p>Let \(k\) be a field of characteristic zero. Let \(M\) be a closed oriented 3-manifold with the integral homology of \(S^3\), and let \(x\in M\). Suppose that the character scheme of \(\pi_1(M,x)\) is finite and reduced. Then \(\mathrm{HP}^0_\#(M;k)\) has rank \(|X(M,x)|\).</p></div></div><p class="note"><p>The orientation is a hypothesis but does not occur in the conclusion. Connectedness is not assumed; it follows from the condition on homology. Only integral homology spheres are covered.</p></p><p class="srcl"><span class="lead">See more.</span> Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds, pdf p. 40.</p><p class="firstp"><b>Remark.</b> As best we can tell, this character count was first given by Detcherry, Kalfagianni and Sikora (2023), using local computations by Abouzaid and Manolescu (2020). It is stated here for integral homology 3-spheres, with coefficients in any field of characteristic zero.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix a universe level \(u\). Let \(k\) be a field of characteristic zero, in the lowest universe. Let \(M\) be a type in universe \(u\) that is a compact Hausdorff space and a smooth 3-manifold modelled on \(\mathbb R^3\). Let \(o_M\) be an orientation of \(M\).</p>
+<p>Suppose that \(M\) has the integral homology of the 3-sphere. Let \(x\) be a point of \(M\). Suppose that the set of \(\mathbb C\)-algebra homomorphisms from the character ring \(\mathcal O_{\mathbb C}(\pi_1(M,x))\) to \(\mathbb C\) is finite. Suppose also that this ring is reduced.</p>
+<p>Let \(N\) be the number of these homomorphisms. Then the framed Floer cohomology \(\mathrm{HP}^{0}_{\#}(M;k)\) has rank \(N\), in the sense of <a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>. That is, a splitting with a framed sheaf exists, and all such choices give degree-zero hypercohomology of rank \(N\). Here the character ring is that of <a class="ext" href="../index.html#B9e7e5f2a">[1, Definition NW 3.6]</a>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The orientation \(o_M\) is a hypothesis but does not occur in the conclusion.</p><p class="src"><a href="../index.html#B43c5e285">Open Theorem NW 3.19 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FarTopology.SkeinFloer.framedFloerRank_zero_eq_characterCount_proved</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/Proofs/DegreeZero.lean:30–57</span></summary><pre><code>/-- **Degree zero counts characters** (Detcherry–Kalfagianni–Sikora, Proposition 10.1).
+
+Route: regularity of the representation scheme (Abouzaid–Manolescu, Lemma 2.4, and the trivial
+component) is `FarTopology.SkeinFloer.regular_of_isPerfect`; that the sheaf is a local system on a
+regular scheme (their Theorem 1.4) is
+`FarTopology.SkeinFloer.SplittingMarking.nonempty_stalkGenerators`, and its triviality (their
+Lemma 8.3) is `FarTopology.SkeinFloer.exists_isOrientingForm_framedPair`; the sum over the orbits
+is `FarTopology.SkeinFloer.hasFramedFloerRank_zero_of_rigid`.  Departure: a marked splitting
+comes from `FarTopology.SkeinFloer.exists_splittingMarking`, and the count holds for every one. -/
+theorem framedFloerRank_zero_eq_characterCount_proved (k : Type) [Field k] [CharZero k]
+    {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (oM : Manifold.Orientation (𝓡 3) M) (hM : AlgebraicTopology.HasHomologyOfSphere ℤ 3 M)
+    (x : M) (hfin : Finite (CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ))
+    (hred : IsReduced (CharRing ℂ (FundamentalGroup M x))) :
+    HasFramedFloerRank k M 0 (Nat.card (CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The homology condition makes \(M\) path connected and \(\pi_1(M,x)\) perfect. For a perfect group with finite reduced character scheme, reducible representations are diagonalisable and first-order deformations are conjugations. This step is not set out here. These properties, and the number of characters, do not depend on the base point. The orientation is used to find a Heegaard splitting with a marking, a further step not set out here. The points of the character scheme correspond to characters, so the count for rigid groups, <a class="own" href="#r-Bbbee68d1">Proposition NW 3.18</a>, applies with \(N=|X(M,x)|\). Sections 4 and 5 describe that count.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">FarTopology.SkeinFloer.isPerfect_fundamentalGroup_of_hasHomologyOfSphere</a>, a space with the integral homology of a sphere of dimension at least two is path connected and has perfect fundamental groups. So \(M\) is path connected and \(\pi_1(M,x)\) is perfect.</p>
+<p>The manifold \(M\) is locally path connected, by <a class="ref leanonly">Canon.locallyPathConnectedSpace_of_modelWithCorners</a>. It is second countable, because it is a charted space over \(\mathbb R^3\) that is compact and so \(\sigma\)-compact. By <a class="ref leanonly">Canon.fundamentalGroup_fg</a>, the fundamental group \(\pi_1(M,x)\) is finitely generated.</p>
+<p>We apply <a class="own" href="#r-Bbbee68d1">Proposition NW 3.18</a>, the count for rigid spaces, to the field \(k\) and the number \(N=\#\operatorname{Hom}_{\mathbb C\text{-alg}}(\mathcal O_{\mathbb C}(\pi_1(M,x)),\mathbb C)\). It needs a Heegaard splitting with a marking. This is provided by <a class="ref leanonly">FarTopology.SkeinFloer.exists_splittingMarking</a>, applied to the orientation \(o_M\).</p>
+<p>It remains to check four conditions at every point \(y\). Since \(M\) is path connected, there is an isomorphism from \(\pi_1(M,y)\) onto \(\pi_1(M,x)\), given by a path from \(y\) to \(x\).</p>
+<p>By <a class="ref leanonly">FarTopology.SkeinFloer.regular_of_isPerfect</a>, a perfect group with a finite reduced character scheme has diagonalisable reducible representations and only first-order deformations by conjugation. We apply this to \(\pi_1(M,x)\).</p>
+<p>By <a class="ref leanonly">FarTopology.SkeinFloer.regular_comp_mulEquiv</a>, these properties pass along an isomorphism of groups, and so does the number of characters. So the same two properties hold for \(\pi_1(M,y)\), and its character scheme is finite.</p>
+<p>The number of its characters equals the number of characters of \(\pi_1(M,x)\). By <a class="ref leanonly">FarTopology.SkeinFloer.natCard_charRing_points</a>, the points of the character scheme are in bijection with the characters, so the number of points is the number of characters. This gives the last condition with the number \(N\).</p>
+<p>All four conditions hold at every \(y\), so the count for rigid spaces gives the rank \(N\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/TopologicalTheories/SkeinFloer/Proofs/DegreeZero.lean:30–57</span></summary><pre><code> by
+  obtain ⟨hpc, hperf⟩ := isPerfect_fundamentalGroup_of_hasHomologyOfSphere (by norm_num) hM
+  have := hperf x
+  have : LocallyPathConnectedSpace M := Canon.locallyPathConnectedSpace_of_modelWithCorners (𝓡 3)
+  have : SecondCountableTopology M :=
+    ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) M
+  have := Canon.fundamentalGroup_fg (x₀ := x) (M := M) (𝓡 3)
+  refine hasFramedFloerRank_zero_of_rigid k _ (exists_splittingMarking oM) fun y =&gt; ?_
+  obtain ⟨hd, hrig, hf, hN⟩ := regular_comp_mulEquiv
+    (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y x)
+    (regular_of_isPerfect (H := FundamentalGroup M x)).1
+    (regular_of_isPerfect (H := FundamentalGroup M x)).2
+  exact ⟨hd, hrig, hf, hN.trans natCard_charRing_points.symm⟩</code></pre></details>
+<p>On the skein side there are two results, both due to Detcherry, Kalfagianni and Sikora (2023), pp. 2 and 4. The first is conditional on tameness.</p>
+<div class="res theorem" id="r-B11ee0384"><p class="rhead"><b>Theorem B <span class="alt">(Theorem NW 4.9)</span>.</b></p><div class="stmt"><p>Let \(M\) be a closed connected oriented 3-manifold and let \(x\in M\). Suppose that \(\mathcal S(M;\mathbb Q[A,A^{-1}],A)\) is tame and that \(\mathcal O_{\mathbb C}(\pi_1(M,x))\) is reduced. Then \(X(M,x)\) is finite and \(\dim\mathcal S(M)=|X(M,x)|\).</p></div></div><p class="note"><p>The exact statement also records that \(M\) may be modelled on any real normed space of dimension 3, through any model with corners for which \(M\) has no boundary. Only the equality of the reduced case is stated; the general bounds and the assertion about \((A+1)\)-torsion in Theorem 1.1 of the source are left out.</p></p><p class="srcl"><span class="lead">See more.</span> Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds, pdf p. 2.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Detcherry, Kalfagianni and Sikora (2023), who showed that a tame skein module and a reduced character scheme make the dimension equal to the number of characters.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix universe levels for \(E\), \(H\) and \(M\). Let \(E\) be a normed real vector space of dimension \(3\). Let \(H\) be a topological space and \(I\) a model with corners on \(H\) with values in \(E\).</p>
+<p>Let \(M\) be a topological space with a charted-space structure over \(H\) and a smooth structure of class \(C^\infty\) modelled on \(I\). Suppose that \(M\) is Hausdorff, compact, connected and without boundary.</p>
+<p>Let \(o\) be an orientation of \(M\) and let \(x\) be a point of \(M\). Suppose that the skein module \(\mathcal S(M;\mathbb Q[A,A^{-1}],A)\) of \((M,o)\) is tame, in the sense of <a class="ext" href="../index.html#Bc4d2e8b2">[1, Definition NW 4.7]</a>. Suppose that the character ring \(\mathcal O_{\mathbb C}(\pi_1(M,x))\) is reduced.</p>
+<p>Then the set of \(\mathbb C\)-algebra homomorphisms from \(\mathcal O_{\mathbb C}(\pi_1(M,x))\) to \(\mathbb C\) is finite. Moreover \(\dim_{\mathbb Q(A)}\mathcal S(M;\mathbb Q(A),A)\) equals the number of these homomorphisms, as a cardinal.</p></div><p class="src"><a href="../index.html#B11ee0384">Open Theorem NW 4.9 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Skein.finite_points_and_rank_eq_of_isTame_of_isReduced_proved</code> <span class="loc">Canon/Skein/TameReduced/Proofs.lean:24–62</span></summary><pre><code>/-- Tame skein module and reduced character scheme (Detcherry–Kalfagianni–Sikora, Theorem 1.1, the
+case of equality).
+
+Route: as in the source, the dimension bounds for tame skein modules
+(`Skein.dimension_bounds_of_isTame_proved`, by `Canon.Skein.dimension_bounds_of_shadowSupport`) give
+the equality of the dimension with the number of points, and the finiteness of skein modules
+(`Skein.finiteDimensional_skeinModule_ratFunc_proved`) makes that number finite.
+
+Beneath the lower bound stands Theorem 2.1 of the source, that every character is the shadow of a
+functional at some root of unity (`Canon.Skein.exists_root_characterVariety_subset_shadowSupport`):
+threading Chebyshev polynomials is `Canon.SkeinModule.threaded_kauffmanTriple` and
+`Canon.Skein.canPassThrough_chebyshev`; irreducible characters are covered by
+`Canon.Skein.exists_matrix_fibre_hasShadowAlong`, central ones by
+`Canon.Skein.mem_shadowSupport_central` and the other abelian ones by
+`Canon.Skein.add_inv_mem_shadowSupport`. Beneath the upper bound stands the isomorphism of the skein
+module at `-1` with the character ring (`Canon.Skein.exists_characterRingEquiv_atMinusOne`).
+Departure: the functionals at non-central abelian characters come from renormalised values of the
+unrolled quantum group, not from invariants of closed manifolds. -/
+theorem finite_points_and_rank_eq_of_isTame_of_isReduced_proved
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (hE : Module.finrank ℝ E = 3)
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [CompactSpace M] [BoundarylessManifold I M] [ConnectedSpace M]
+    (o : Manifold.Orientation I M) (x : M)
+    (hS : IsTame (SkeinModule o ℚ[T;T⁻¹] (LaurentPolynomial.isUnit_T 1).unit))
+    (hB : IsReduced (CharacterVariety.CharRing ℂ (FundamentalGroup M x))) :
+    Finite (CharacterVariety.CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ) ∧
+      Module.rank (RatFunc ℚ)
+          (SkeinModule o (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+        (Nat.card (CharacterVariety.CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ) : Cardinal) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Two steps, neither set out here, carry the proof. The first bounds dimensions for tame skein modules; in the reduced case it identifies \(\dim\mathcal S(M)\) with the number of points of the character scheme, allowing infinity as a value. The second is Witten's finiteness conjecture: \(\mathcal S(M)\) is finite-dimensional. Gunningham, Jordan and Safronov (2019, published 2023) announced it as a theorem; version 5 of their paper keeps the result for the completed module only, and credits the generic case to Belletti and Detcherry (2025) and to Jordan and Romaidis (2025). The formal proof has its own argument. Hence the set of points is finite, and the two numbers agree as natural numbers. The general passage from skein modules to characters is described in Section 7 and carried out in <a class="ext" href="../index.html#paper-nw-floer">[1]</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">Skein.dimension_bounds_of_isTame_proved</a>, the dimensions of tame skein modules are bounded. Its last part states that, when the character ring is reduced, the dimension of the skein module over \(\mathbb Q(A)\), taken in the extended natural numbers, equals the number of points of the character scheme.</p>
+<p>By <a class="ref leanonly">Skein.finiteDimensional_skeinModule_ratFunc_proved</a>, the skein module over \(\mathbb Q(A)\) is finite-dimensional. So its rank as a cardinal is its finite rank, and in the extended natural numbers the finite rank equals the number of points.</p>
+<p>The number of points is therefore smaller than infinity, because it equals a natural number. Hence the set of \(\mathbb C\)-algebra maps from the character ring to \(\mathbb C\) is finite. This is the first conclusion.</p>
+<p>Since this set is finite, its extended cardinality is the natural number given by Mathlib's <code>Nat.card</code>, that is, its number of elements. So the finite rank equals this number as natural numbers, because casting into the extended natural numbers is injective.</p>
+<p>Writing the rank as the finite rank and casting to cardinals gives the second conclusion.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Skein/TameReduced/Proofs.lean:24–62</span></summary><pre><code> by
+  have h := ((dimension_bounds_of_isTame_proved hE o x hS).2.2 hB).1
+  have := finiteDimensional_skeinModule_ratFunc_proved hE o
+  rw [← Module.finrank_eq_rank, Cardinal.toENat_nat, eq_comm] at h
+  have hfin : Finite (CharacterVariety.CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ) :=
+    ENat.card_lt_top.1 (by rw [h]; exact ENat.natCast_lt_top _)
+  refine ⟨hfin, ?_⟩
+  rw [ENat.card_eq_coe_natCard] at h
+  rw [← Module.finrank_eq_rank, Nat.cast_inj]
+  exact_mod_cast h.symm</code></pre></details>
+<p>The second replaces tameness by a geometric description of the manifold, and gives the value of the dimension.</p>
+<div class="res theorem" id="r-B22192693"><p class="rhead"><b>Theorem C <span class="alt">(Theorem NW 4.15)</span>.</b></p><div class="stmt"><ol><li>There is a finite set \(F\subset\mathbb Z^2\), containing no pair \((\pm1,q)\), with the following property. Let \(p,q\) be coprime integers with \(p\neq0\), \((p,q)\notin F\) and \((-p,-q)\notin F\). Let \(M\) be a \(p/q\)-filling of \(4_1\) and let \(x\in M\). Then \(\mathrm{Ch}(\pi_1(M,x))\) is finite, \(\mathcal S(M)\) is finite-dimensional, and \[\dim\mathcal S(M)=|\mathrm{Ch}(\pi_1(M,x))|=d_{4_1}(p/q)+1+\lfloor|p|/2\rfloor.\]</li><li>Let \(n,p,q\) be integers with \(p,q\) coprime, \(p\neq0\) and \(p\neq(4n+2)q\). Suppose that \(4\nmid p\) or \(\gcd(p,2n+1)=1\). Let \(M\) be a \(p/q\)-filling of \(T(2,2n+1)\) and let \(x\in M\). Then the conclusions of (1) hold with \(d_n(p/q)\) in place of \(d_{4_1}(p/q)\).</li></ol></div></div><p class="note"><p>For negative \(n\) the set \(Z_n\) has \(-1-n\) elements, so our count differs from the printed formula with the factor \(n\); it is the count for the mirror image. The condition \(p\neq0\) excludes \(S^2\times S^1\), which arises from slope 0 on the unknot \(T(2,\pm1)\). For \(4_1\) the proof of finite generation also differs from that of the source, and shows that, besides \(0\), only the slopes \(\pm4\) need be excluded; the source does not make its finite set explicit.</p></p><p class="srcl"><span class="lead">See more.</span> Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds, pdf p. 4.</p><p class="firstp"><b>Remark.</b> As best we can tell, these dimensions for fillings of the figure-eight knot and the \((2,2n+1)\)-torus knots were first computed by Detcherry, Kalfagianni and Sikora (2023), using for the figure-eight knot the count of irreducible characters by Boden and Curtis (2006). The lens-space cases are due to Hoste and Przytycki (1993). For negative \(n\) the count in our formal statement differs from the printed formula.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix a universe level \(u\). Then the following two statements hold. In both, the surgery relation is that of <code>Manifold3.IsOrientedDehnSurgery</code> with the integer vectors \((p)\) and \((q)\) of length one. The module \(\mathcal S(M;\mathbb Q(A),A)\) is that of <a class="ext" href="../index.html#B1081b85b">[2, Definition NW 1.49]</a>, with \(A=X\).</p>
+<ol>
+<li><p>There is a finite set \(F\subset\mathbb Z\times\mathbb Z\) with the following properties. For every integer \(q\), neither \((1,q)\) nor \((-1,q)\) lies in \(F\).</p>
+<p>Let \(p\) and \(q\) be coprime integers with \(p\neq 0\). Suppose that neither \((p,q)\) nor \((-p,-q)\) lies in \(F\). Let \(\mathcal T\) be a zero-framed tube of the figure-eight knot \(4_1\) in \(S^3\).</p>
+<p>Let \(M\) be a type in universe \(u\) that is a Hausdorff space and a smooth 3-manifold modelled on \(\mathbb R^3\). Let \(o_M\) be an orientation of \(M\) such that \((M,o_M)\) is obtained from \((S^3,o_{S^3})\) by \(p/q\)-surgery along \(\mathcal T\). Let \(x\) be a point of \(M\).</p>
+<p>Then four statements hold. The set \(\mathrm{Ch}(\pi_1(M,x))\) is finite. The module \(\mathcal S(M;\mathbb Q(A),A)\) is finite-dimensional over \(\mathbb Q(A)\). Its dimension equals the number of elements of \(\mathrm{Ch}(\pi_1(M,x))\). That number, as a rational number, equals \(d(p/q)+1+\lfloor |p|/2\rfloor\).</p>
+<p>Here \(d(p/q)\) is the number \(\mathrm{figureEightFillingCount}(p,q)\) of <a class="ext" href="../index.html#Bb63ffbe9">[1, Definition NW 4.11]</a>.</p></li>
+<li><p>Let \(n\), \(p\) and \(q\) be integers. Suppose that \(p\) and \(q\) are coprime and that \(p\neq 0\). Suppose that \(p\neq(4n+2)q\). Suppose that \(4\) does not divide \(p\), or that \(p\) and \(2n+1\) have greatest common divisor \(1\).</p>
+<p>Let \(h\) be a proof that \(2\) and \(2n+1\) have greatest common divisor \(1\). Let \(\mathcal T\) be a zero-framed tube of the torus knot \(T(2,2n+1)\) in \(S^3\), formed using \(h\).</p>
+<p>Let \(M\) be a type in universe \(u\) that is a Hausdorff space and a smooth 3-manifold modelled on \(\mathbb R^3\). Let \(o_M\) be an orientation of \(M\) such that \((M,o_M)\) is obtained from \((S^3,o_{S^3})\) by \(p/q\)-surgery along \(\mathcal T\). Let \(x\) be a point of \(M\).</p>
+<p>Then four statements hold. The set \(\mathrm{Ch}(\pi_1(M,x))\) is finite. The module \(\mathcal S(M;\mathbb Q(A),A)\) is finite-dimensional over \(\mathbb Q(A)\). Its dimension equals the number of elements of \(\mathrm{Ch}(\pi_1(M,x))\). That number, as a rational number, equals \(d(p/q)+1+\lfloor |p|/2\rfloor\).</p>
+<p>Here \(d(p/q)\) is the number \(\mathrm{torusKnotFillingCount}(n,p,q)\) of <a class="ext" href="../index.html#B7965c9e2">[1, Definition NW 4.12]</a>.</p></li>
+</ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Convention.</b> For negative \(n\) the set \(Z_n\) has \(-1-n\) elements, so the count differs from the printed formula with \(n\).</p><p class="src"><a href="../index.html#B22192693">Open Theorem NW 4.15 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Skein.rank_skeinModule_fillings_eq_characterCount_proved</code> <span class="loc">Canon/Skein/DehnFillingCount/Proofs.lean:30–99</span></summary><pre><code>/-- **Skein dimension and character count for fillings of `4₁` and `T(2,2n+1)`**
+(Detcherry–Kalfagianni–Sikora, Theorem 1.5), with the excluded slopes `±4`.
+
+Route: departs from the paper. Gelca and Sain's basis of the skein module of the figure-eight
+exterior is not used: an explicit peripheral element kills the empty skein and three generators, in
+place of Lê's for two-bridge knots, are moved into its peripheral translates by a polynomial of
+degree five in the meridian (`exists_figureEight_relations_coeffChange`, through the pairing with
+coloured Jones sequences). By `moduleFinite_filling_of_figureEight_relations`, in place of
+Detcherry's criterion, the module is finitely generated over `ℂ[A, A⁻¹]` with one coefficient
+inverted, which is non-zero at `A = -1` by evaluation at characters
+(`exists_finite_skeinModule_figureEight_surgery`). The dimension then follows as in the paper's
+Theorem 1.1 (`Filling.finrank_eq_ncard_of_finite_away`), with
+`Filling.exists_root_ncard_le_finrank` for the characters at roots of unity and
+`exists_skeinModule_neg_one_equiv_charRing_proved` for the theorem of Przytycki and Sikora on
+`A = -1`. The number of characters, which the paper takes from Boden and Curtis, and the
+reducedness, its Theorem 5.5, are both `figureEightFilling_characters_of_abs_ne`. For `T(2,2n+1)`
+the case `n ≥ 1` is Theorem 8.5 (`finrank_skeinModule_torusKnot_surgery_proved`), the case `n &lt; 0`
+follows from it by reversing the orientation and `n = 0` is that of lens spaces
+(`Filling.finrank_skeinModule_torusKnot_surgery_int`). -/
+theorem rank_skeinModule_fillings_eq_characterCount_proved :
+    (∃ F : Set (ℤ × ℤ), F.Finite ∧ (∀ q : ℤ, (1, q) ∉ F ∧ (-1, q) ∉ F) ∧
+      ∀ p q : ℤ, IsCoprime p q → p ≠ 0 → (p, q) ∉ F → (-p, -q) ∉ F →
+        ∀ (T : Knot.Tube Knot.figureEight.toSphere), T.IsZeroFramed →
+        ∀ (M : Type u) [TopologicalSpace M] [T2Space M]
+          [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+          (oM : Manifold.Orientation (𝓡 3) M),
+          Manifold3.IsOrientedDehnSurgery (Manifold.sphereOrientation 3) T ![p] ![q] oM →
+          ∀ x : M,
+            (CharacterVariety.characterSet (FundamentalGroup M x)).Finite ∧
+              FiniteDimensional (RatFunc ℚ)
+                (SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) ∧
+              Module.finrank (RatFunc ℚ)
+                  (SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+                (CharacterVariety.characterSet (FundamentalGroup M x)).ncard ∧
+              ((CharacterVariety.characterSet (FundamentalGroup M x)).ncard : ℚ) =
+                figureEightFillingCount p q + 1 + ⌊(|p| : ℚ) / 2⌋) ∧
+    (∀ n p q : ℤ, IsCoprime p q → p ≠ 0 → p ≠ (4 * n + 2) * q →
+      (¬ (4 : ℤ) ∣ p ∨ Int.gcd p (2 * n + 1) = 1) →
+        ∀ (h : Int.gcd 2 (2 * n + 1) = 1) (T : Knot.Tube (Knot.torusKnot 2 (2 * n + 1) h)),
+          T.IsZeroFramed →
+        ∀ (M : Type u) [TopologicalSpace M] [T2Space M]
+          [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+          (oM : Manifold.Orientation (𝓡 3) M),
+          Manifold3.IsOrientedDehnSurgery (Manifold.sphereOrientation 3) T ![p] ![q] oM →
+          ∀ x : M,
+            (CharacterVariety.characterSet (FundamentalGroup M x)).Finite ∧
+              FiniteDimensional (RatFunc ℚ)
+                (SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) ∧
+              Module.finrank (RatFunc ℚ)
+                  (SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+                (CharacterVariety.characterSet (FundamentalGroup M x)).ncard ∧
+              ((CharacterVariety.characterSet (FundamentalGroup M x)).ncard : ℚ) =
+                torusKnotFillingCount n p q + 1 + ⌊(|p| : ℚ) / 2⌋) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>For \(4_1\) take \(F=\{(\pm4,\pm1)\}\), with all choices of sign. Coprimality then gives \(|p|\neq4|q|\). A computation of the characters, not set out here, gives their number, where the count of the irreducible ones is due to Boden and Curtis (2006), and shows that the character ring has dimension at most that number. By <a class="own" href="#r-Bdc80b035">Proposition NW 1.3</a> the skein module is finitely generated once a suitable polynomial is inverted. Then <a class="ext" href="../index.html#Bc409a130">[1, Proposition NW 4.17]</a> gives the equality over \(\mathbb Q(A)\). For the torus knots, the case \(n\ge1\) is a separate step, not set out here; the case \(n=0\) is <a class="ext" href="../index.html#Bd94a6566">[1, Proposition NW 4.14]</a>, and negative \(n\) follows by taking mirror images. See Sections 6 and 7.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the two statements in turn. The second is the statement about the torus knots \(T(2,2n+1)\). It is exactly <a class="ref leanonly">Skein.Filling.finrank_skeinModule_torusKnot_surgery_int</a>, which holds for every integer \(n\). So we apply it to \(n\), \(p\), \(q\), the tube and the surgery.</p>
+<p>For the first statement, we take \(F=\{(4,1),(4,-1),(-4,1),(-4,-1)\}\). It is finite. For every \(q\), the pairs \((1,q)\) and \((-1,q)\) do not lie in \(F\), since their first entries are \(\pm1\).</p>
+<p>Now let \(p\) and \(q\) be coprime with \(p\neq0\), and with neither \((p,q)\) nor \((-p,-q)\) in \(F\). Let \(\mathcal T\) be a zero-framed tube of the figure-eight knot <a class="ext" href="../index.html#B51e8fb03">[2, Definition NW 1.81]</a>, <a class="ext" href="../index.html#Be9aca30b">[2, Definition NW 1.77]</a> and let \(M\) be obtained by \(p/q\)-surgery <a class="ext" href="../index.html#B434b946e">[2, Definition NW 1.72]</a>.</p>
+<p>We show \(|p|\neq4|q|\). Suppose \(|p|=4|q|\). Then \(q\) divides \(p\), so, by coprimality, \(q\) is a unit and \(q=\pm1\). Then \(|p|=4\).</p>
+<p>Checking the signs of \(p\) and \(q\), one of the pairs \((p,q)\) and \((-p,-q)\) is one of \((4,\pm1)\) or \((-4,\pm1)\). Each lies in \(F\). This is a contradiction.</p>
+<p>By <a class="ref leanonly">Skein.figureEightFilling_characters_of_abs_ne</a>, for such \(p\) and \(q\) the fundamental group of the filling has \(d(p/q)+1+\lfloor|p|/2\rfloor\) characters, where \(d(p/q)\) is <a class="ext" href="../index.html#Bb63ffbe9">[1, Definition NW 4.11]</a>. The same result gives finiteness of the set of characters, finite-dimensionality of the character ring, and the bound that the dimension of the ring is at most the number of characters.</p>
+<p>By <a class="own" href="#r-Bdc80b035">Proposition NW 1.3</a>, there is a Laurent polynomial \(d\) that does not vanish at \(-1\), such that the skein module of \(M\) over the localisation at \(d\) is finitely generated.</p>
+<p>We now apply the lemma on counting. It says that, when the skein module over the localisation is finitely generated and the dimension of the character ring is at most the number of characters, the skein module over \(\mathbb Q(A)\) is finite-dimensional. Its dimension then equals the number of characters.</p>
+<p>Its hypotheses are the two facts just obtained. The manifold \(M\) is compact and connected, as a filling of a knot complement. The lemma gives finite-dimensionality and the equality of the dimension with the number of characters.</p>
+<p>Together with the finiteness of the set of characters and the count obtained above for the figure-eight knot, these are the four required statements.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Skein/DehnFillingCount/Proofs.lean:30–99</span></summary><pre><code> by
+  refine ⟨⟨{(4, 1), (4, -1), (-4, 1), (-4, -1)}, Set.toFinite _, fun q =&gt; by simp,
+    fun p q hpq hp hF _ T hT M _ _ _ _ oM hM x =&gt; ?_⟩,
+    fun n p q hpq hp hs h4 h T hT M _ _ _ _ oM hM x =&gt;
+      Filling.finrank_skeinModule_torusKnot_surgery_int n hpq hp hs h4 h T hT hM x⟩
+  have h4 : |p| ≠ 4 * |q| := fun h =&gt; by
+    have hdvd : q ∣ p := by
+      rw [← abs_dvd_abs, h]
+      exact Dvd.intro_left 4 rfl
+    have hu := Int.isUnit_iff.1 (hpq.isUnit_of_dvd' hdvd dvd_rfl)
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hF
+    rcases hu with rfl | rfl &lt;;&gt; rcases abs_cases p with ⟨hp1, -⟩ | ⟨hp1, -⟩ &lt;;&gt;
+      rw [hp1] at h &lt;;&gt; simp at h &lt;;&gt; omega
+  obtain ⟨hfin, hcount, hfd, hle⟩ :=
+    figureEightFilling_characters_of_abs_ne hpq hp h4 T hT oM hM x
+  obtain ⟨d, hd, hmod⟩ := exists_finite_skeinModule_figureEight_surgery hp h4 hT hM
+  obtain ⟨-, h2, h3⟩ := Filling.finrank_eq_ncard_of_finite_away x hM d hd hmod hle
+  exact ⟨hfin, h2, h3, hcount⟩</code></pre></details>
+<p>For instance, for slopes \(1/q\) with \(q\neq0\) on the figure-eight knot, which are never excluded, the formula of <a class="own" href="#r-B22192693">Theorem NW 4.15</a> gives dimension \(4|q|\).</p><p>The comparison of the two invariants is also due to Detcherry, Kalfagianni and Sikora (2023); see p. 40. For the fillings they use the Floer cohomology computed by Neithalath (2020).</p>
+<div class="res theorem" id="r-B0672b481"><p class="rhead"><b>Theorem D <span class="alt">(Theorem NW 4.6)</span>.</b></p><div class="stmt"><ol><li>Let \(M\) be a closed oriented 3-manifold with the integral homology of \(S^3\), and let \(x\in M\). Suppose that the character scheme of \(\pi_1(M,x)\) is finite and reduced, and that \(\mathcal S(M;\mathbb Q[A,A^{-1}],A)\) is tame. Put \(N=|X(M,x)|\). Then \(\mathrm{HP}^0_\#(M;\mathbb C)\) has rank \(N\) and \(\dim\mathcal S(M)=N\).</li><li>There is a finite set \(F\subset\mathbb Z^2\), containing no pair \((\pm1,q)\), with the following property. Let \(p,q\) be coprime integers with \((p,q)\notin F\) and \((-p,-q)\notin F\), and let \(M\) be a \(p/q\)-filling of \(4_1\). Then there is a natural number \(N\) such that \(\mathrm{HP}^0_\#(M;\mathbb C)\) has rank \(N\) and \(\dim\mathcal S(M)=N\).</li><li>Let \(n,p,q\) be integers with \(p,q\) coprime, \(p\neq0\) and \(p\neq(4n+2)q\), and suppose that \(4\nmid p\) or \(\gcd(p,2n+1)=1\). Let \(M\) be a \(p/q\)-filling of \(T(2,2n+1)\). Then the conclusion of (2) holds.</li></ol></div></div><p class="note"><p>In (2) and (3) the manifold is not separately assumed compact or connected, and the conclusion gives a common number \(N\), not the character count. Part (2) does not assume \(p\neq0\), unlike Theorem C; in the proof, the excluded slopes are \(0\) and \(\pm4\), while the source does not make its finite set explicit. For fillings, the source uses a condition on the roots of the Alexander polynomial; the proof here uses the regularity of the representations instead. Part (1) combines two results of the source, and the meaning of tameness is taken from earlier sections of it.</p></p><p class="srcl"><span class="lead">See more.</span> Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds, pdf p. 40.</p><p class="firstp"><b>Remark.</b> As best we can tell, Detcherry, Kalfagianni and Sikora (2023) first proved that the skein module's dimension agrees with the rank of degree-zero framed Floer cohomology in these cases, using for the fillings a computation of Neithalath (2020). The general comparison was suggested by Gunningham, Jordan and Safronov (2019) and stated as a conjecture by Gunningham and Safronov (2023).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix a universe level \(u\). Then the following three statements hold.</p>
+<ol>
+<li><p>Let \(M\) be a type in universe \(u\) that is a compact Hausdorff space and a smooth 3-manifold modelled on \(\mathbb R^3\). Let \(o_M\) be an orientation of \(M\). Suppose that \(M\) has the integral homology of the 3-sphere. Let \(x\) be any point of \(M\).</p>
+<p>Suppose that the set of \(\mathbb C\)-algebra homomorphisms from \(\mathcal O_{\mathbb C}(\pi_1(M,x))\) to \(\mathbb C\) is finite. Suppose that this ring is reduced. Suppose that the skein module \(\mathcal S(M;\mathbb Q[A,A^{-1}],A)\) is tame, in the sense of <a class="ext" href="../index.html#Bc4d2e8b2">[1, Definition NW 4.7]</a>.</p>
+<p>Let \(N\) be the number of these homomorphisms. Then \(\mathrm{HP}^{0}_{\#}(M;\mathbb C)\) has rank \(N\), in the sense of <a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>. Moreover \(\dim_{\mathbb Q(A)}\mathcal S(M;\mathbb Q(A),A)\) equals \(N\) as a cardinal.</p></li>
+<li><p>There is a finite set \(F\subset\mathbb Z\times\mathbb Z\) with the following properties. For every integer \(q\), neither \((1,q)\) nor \((-1,q)\) lies in \(F\).</p>
+<p>Let \(p\) and \(q\) be coprime integers. Suppose that neither \((p,q)\) nor \((-p,-q)\) lies in \(F\). Let \(\mathcal T\) be a zero-framed tube of the figure-eight knot \(4_1\) in \(S^3\).</p>
+<p>Let \(M\) be a type in universe \(u\) that is a Hausdorff space and a smooth 3-manifold modelled on \(\mathbb R^3\). Let \(o_M\) be an orientation of \(M\) such that \((M,o_M)\) is obtained from \((S^3,o_{S^3})\) by \(p/q\)-surgery along \(\mathcal T\). Then there is a natural number \(N\) such that \(\mathrm{HP}^{0}_{\#}(M;\mathbb C)\) has rank \(N\) and \(\dim_{\mathbb Q(A)}\mathcal S(M;\mathbb Q(A),A)\) equals \(N\).</p></li>
+<li><p>Let \(n\), \(p\) and \(q\) be integers. Suppose that \(p\) and \(q\) are coprime and that \(p\neq 0\). Suppose that \(p\neq(4n+2)q\). Suppose that \(4\) does not divide \(p\), or that \(p\) and \(2n+1\) have greatest common divisor \(1\).</p>
+<p>Let \(h\) be a proof that \(2\) and \(2n+1\) have greatest common divisor \(1\). Let \(\mathcal T\) be a zero-framed tube of the torus knot \(T(2,2n+1)\) in \(S^3\), formed using \(h\).</p>
+<p>Let \(M\) be a type in universe \(u\) that is a Hausdorff space and a smooth 3-manifold modelled on \(\mathbb R^3\). Let \(o_M\) be an orientation of \(M\) such that \((M,o_M)\) is obtained from \((S^3,o_{S^3})\) by \(p/q\)-surgery along \(\mathcal T\). Then there is a natural number \(N\) such that \(\mathrm{HP}^{0}_{\#}(M;\mathbb C)\) has rank \(N\) and \(\dim_{\mathbb Q(A)}\mathcal S(M;\mathbb Q(A),A)\) equals \(N\).</p></li>
+</ol>
+<p>In the second and third statements the surgery relation is that of <code>Manifold3.IsOrientedDehnSurgery</code>, with the integer vectors \((p)\) and \((q)\) of length one, and \(o_{S^3}\) is the standard orientation of \(S^3\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> In the second and third statements \(M\) need not be compact and there is no point \(x\). The conclusion gives some \(N\), not the character count. The second statement does not assume \(p\neq0\), unlike the theorem on filling counts.</p><p class="src"><a href="../index.html#B0672b481">Open Theorem NW 4.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FarTopology.SkeinFloer.satisfiesGJSConjecture_of_detcherryKalfagianniSikora_proved</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/Proofs/Cases.lean:95–159</span></summary><pre><code>/-- **The conjecture in the cases of Detcherry, Kalfagianni and Sikora** (§10.1).
+
+Route: the skein dimensions (Theorems 1.1 and 1.5 of the paper, the latter proved there as Theorems
+6.3 and 8.5) are `Skein.finite_points_and_rank_eq_of_isTame_of_isReduced_proved`,
+`FarTopology.SkeinFloer.FigureEight.finrank_skeinModule_surgery` and
+`Skein.Filling.finrank_skeinModule_torusKnot_surgery_int`; that the character schemes of the
+fillings are finite and reduced (Theorem 1.3) is part of
+`FarTopology.SkeinFloer.FigureEight.regular_surgery` and
+`FarTopology.SkeinFloer.Torus.regular_surgery`; Proposition 10.1 is
+`FarTopology.SkeinFloer.framedFloerRank_zero_eq_characterCount_proved`, and Neithalath's Theorem 2
+is `FarTopology.SkeinFloer.hasFramedFloerRank_zero_of_rigid`. Departure: the hypothesis on the roots
+of the Alexander polynomial is replaced by the regularity of the representations that the lemmas on
+surgeries prove. -/
+theorem satisfiesGJSConjecture_of_detcherryKalfagianniSikora_proved :
+    (∀ (M : Type u) [TopologicalSpace M] [T2Space M] [CompactSpace M]
+      [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+      (oM : Manifold.Orientation (𝓡 3) M),
+      AlgebraicTopology.HasHomologyOfSphere ℤ 3 M → ∀ x : M,
+      Finite (CharacterVariety.CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ) →
+      IsReduced (CharacterVariety.CharRing ℂ (FundamentalGroup M x)) →
+      Skein.IsTame (Skein.SkeinModule oM ℚ[T;T⁻¹] (LaurentPolynomial.isUnit_T 1).unit) →
+      HasFramedFloerRank ℂ M 0
+          (Nat.card (CharacterVariety.CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ)) ∧
+        Module.rank (RatFunc ℚ)
+            (Skein.SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+          (Nat.card (CharacterVariety.CharRing ℂ (FundamentalGroup M x) →ₐ[ℂ] ℂ) : Cardinal)) ∧
+    (∃ F : Set (ℤ × ℤ), F.Finite ∧ (∀ q : ℤ, (1, q) ∉ F ∧ (-1, q) ∉ F) ∧
+      ∀ p q : ℤ, IsCoprime p q → (p, q) ∉ F → (-p, -q) ∉ F →
+        ∀ (T : Knot.Tube Knot.figureEight.toSphere), T.IsZeroFramed →
+        ∀ (M : Type u) [TopologicalSpace M] [T2Space M]
+          [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+          (oM : Manifold.Orientation (𝓡 3) M),
+          Manifold3.IsOrientedDehnSurgery (Manifold.sphereOrientation 3) T ![p] ![q] oM →
+            ∃ N : ℕ, HasFramedFloerRank ℂ M 0 N ∧
+              Module.rank (RatFunc ℚ)
+                  (Skein.SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+                (N : Cardinal)) ∧
+    (∀ n p q : ℤ, IsCoprime p q → p ≠ 0 → p ≠ (4 * n + 2) * q →
+      (¬ (4 : ℤ) ∣ p ∨ Int.gcd p (2 * n + 1) = 1) →
+        ∀ (h : Int.gcd 2 (2 * n + 1) = 1) (T : Knot.Tube (Knot.torusKnot 2 (2 * n + 1) h)),
+          T.IsZeroFramed →
+        ∀ (M : Type u) [TopologicalSpace M] [T2Space M]
+          [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+          (oM : Manifold.Orientation (𝓡 3) M),
+          Manifold3.IsOrientedDehnSurgery (Manifold.sphereOrientation 3) T ![p] ![q] oM →
+            ∃ N : ℕ, HasFramedFloerRank ℂ M 0 N ∧
+              Module.rank (RatFunc ℚ)
+                  (Skein.SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+                (N : Cardinal)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Part (1) is a step, not set out here, that gives both equalities at once; <a class="ext" href="../index.html#paper-nw-floer">[1]</a> describes it as the combination of the Floer count of Theorem A with the skein count of Theorem B. For (2), take \(F\) to consist of \((0,\pm1)\) and \((\pm4,\pm1)\), with all choices of sign. Coprimality gives \(p\neq0\) and \(|p|\neq4|q|\), and a step on fillings of \(4_1\), not set out here, gives \(N\). Part (3) uses the analogous step for \(T(2,2n+1)\). The surgery cases combine a computation of the skein dimension with the regularity of the representations and a count on the Floer side. See Section 8.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the three statements in turn. The first concerns a manifold \(M\) with the integral homology of the \(3\)-sphere, a point \(x\), a finite and reduced character scheme, and a tame skein module.</p>
+<p>For these hypotheses, the lemma that such a manifold satisfies the conjecture of Gunningham, Jordan and Safronov (<a class="ref leanonly">FarTopology.SkeinFloer.SatisfiesGJSConjecture</a>) gives a statement whose second component is exactly the required conjunction. This conjunction says that the degree-zero framed Floer cohomology has rank \(N\) and that the skein module over \(\mathbb Q(A)\) has dimension \(N\). So we take that component.</p>
+<p>For the second statement we take the finite set \(F=\{(0,1),(0,-1),(4,1),(4,-1),(-4,1),(-4,-1)\}\). It is finite because it has six elements. For every integer \(q\), the pairs \((1,q)\) and \((-1,q)\) have first entry \(\pm1\), so they do not lie in \(F\).</p>
+<p>Now let \(p\) and \(q\) be coprime with neither \((p,q)\) nor \((-p,-q)\) in \(F\). Let \(\mathcal T\) be a zero-framed tube of the figure-eight knot <a class="ext" href="../index.html#B51e8fb03">[2, Definition NW 1.81]</a>, <a class="ext" href="../index.html#B0fb1baf6">[2, Definition NW 1.79]</a> and let \(M\) be obtained by \(p/q\)-surgery along \(\mathcal T\) <a class="ext" href="../index.html#B434b946e">[2, Definition NW 1.72]</a>.</p>
+<p>First, \(p\neq0\). If \(p=0\), then coprimality forces \(q\) to be a unit, so \(q=\pm1\). Then \((p,q)\) or \((-p,-q)\) is \((0,1)\) or \((0,-1)\), which lies in \(F\). This is a contradiction.</p>
+<p>Second, \(|p|\neq4|q|\). Suppose \(|p|=4|q|\). Then \(q\) divides \(p\), and as \(p\) and \(q\) are coprime, \(q\) is a unit. So \(q=\pm1\) and \(|p|=4\).</p>
+<p>Checking the four signs of \(p\) and \(q\), the pair \((p,q)\) or \((-p,-q)\) is then one of \((4,\pm1)\) or \((-4,\pm1)\), all in \(F\). This is a contradiction, which proves the claim.</p>
+<p>With these two facts, the lemma on fillings of the figure-eight knot gives a natural number \(N\) with the degree-zero Floer rank \(N\) and skein dimension \(N\). This is the second statement.</p>
+<p>For the third statement, the hypotheses on \(n\), \(p\) and \(q\) are exactly those of the lemma on fillings of the torus knot \(T(2,2n+1)\) <a class="ext" href="../index.html#Bbfdf29a3">[2, Definition NW 1.85]</a>. Applying that lemma to the tube and the surgery gives the required natural number \(N\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/TopologicalTheories/SkeinFloer/Proofs/Cases.lean:95–159</span></summary><pre><code> by
+  refine ⟨fun M _ _ _ _ _ oM hM x hfin hred hS =&gt; ?_, ⟨{(0, 1), (0, -1), (4, 1), (4, -1), (-4, 1),
+    (-4, -1)}, Set.toFinite _, fun q =&gt; by simp, fun p q hpq hF _ T hT M _ _ _ _ oM hM =&gt; ?_⟩,
+    fun n p q hpq hp hs h4 h T hT M _ _ _ _ oM hM =&gt; ?_⟩
+  · exact (satisfiesGJS_homologySphere oM hM x hfin hred hS).2
+  · simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hF
+    have hp : p ≠ 0 := fun h =&gt; by
+      rcases Int.isUnit_iff.1 ((isCoprime_zero_left).1 (h ▸ hpq)) with rfl | rfl &lt;;&gt; simp [h] at hF
+    have h4 : |p| ≠ 4 * |q| := fun h =&gt; by
+      have hdvd : q ∣ p := by
+        rw [← abs_dvd_abs, h]
+        exact Dvd.intro_left 4 rfl
+      have hu := Int.isUnit_iff.1 (hpq.isUnit_of_dvd' hdvd dvd_rfl)
+      rcases hu with rfl | rfl &lt;;&gt; rcases abs_cases p with ⟨hp1, -⟩ | ⟨hp1, -⟩ &lt;;&gt;
+        rw [hp1] at h &lt;;&gt; simp at h &lt;;&gt; omega
+    exact satisfiesGJS_figureEight oM hpq hp h4 T hT hM
+  · exact satisfiesGJS_torusKnot oM n hpq hp hs h4 h T hT hM</code></pre></details>
+<p>The last statement is the general conjecture, suggested by Gunningham, Jordan and Safronov (2019) and stated as a conjecture by Gunningham and Safronov (2023). We print it because the preceding theorem consists of cases of its second assertion. Our formal reading of it is contradicted, and it must not be used as a theorem.</p>
+<div class="res theorem" id="r-Be7456b93"><p class="rhead"><b>Conjecture E (contradicted in our formal reading) <span class="alt">(Statement NW 4.3)</span>.</b></p><div class="stmt"><p>Let \(M\) be a closed connected oriented 3-manifold. The conjecture asserts the following.</p><ol><li>For every integer \(i\) there is a natural number \(N\) such that \(\mathrm{HP}^i_\#(M;\mathbb C)\) has rank \(N\).</li><li>There is a natural number \(N\) such that \(\mathrm{HP}^0_\#(M;\mathbb C)\) has rank \(N\) and \(\dim\mathcal S(M)=N\).</li></ol></div></div><p class="note"><p>A formal proof shows that this statement, as we read it, does not hold for every \(M\). No mathematician has refereed that disproof. The example used is given by Gunningham, Jordan and Safronov, in version 5 of their 2019 paper. The reading follows Detcherry, Kalfagianni and Sikora (2023), p. 40: the Floer group is taken to be the degree-zero part of the framed theory, whose construction is only outlined there. Assertion (1) is our addition; the printed conjecture concerns degree zero only. Connectedness is assumed so that the fundamental group is meaningful.</p></p><p class="srcl"><span class="lead">See more.</span> Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds, pdf p. 40; <a class="lit" href="#lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni and Sikora (2023)</a>, p. 40.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was suggested by Gunningham, Jordan and Safronov (2019) and stated as a conjecture by Gunningham and Safronov (2023). It is stated here without proof, and also asks for finite rank in every degree, independently of choices. Our formal reading is contradicted for \(4\)-surgery on the figure-eight knot, an example given by Gunningham, Jordan and Safronov in version 5 of their 2019 paper.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(u\) be a universe. Let \(M\) be a compact, connected Hausdorff space in \(\mathrm{Type}\,u\) that is a smooth \(3\)-manifold, and let \(o_M\) be an orientation of \(M\).</p>
+<p>This is the conjecture of Gunningham, Jordan and Safronov. It asserts the following two things.</p>
+<ol>
+<li>For every integer \(i\) there is a natural number \(N\) such that the framed Floer cohomology of \(M\) with coefficients in \(\mathbb C\) has rank \(N\) in degree \(i\) (see <a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>.</li>
+<li>There is a natural number \(N\) such that the framed Floer cohomology of \(M\) has rank \(N\) in degree \(0\), and the skein module \(\mathcal S(M;\mathbb Q(A),A)\) has dimension \(N\) over \(\mathbb Q(A)\), as a cardinal. Here \(A\) is the variable of \(\mathbb Q(A)\).</li>
+</ol>
+<p>By the definition of the rank predicate, having rank \(N\) also asserts that a Heegaard splitting with a framed sheaf exists, and that every choice gives rank \(N\).</p></div><p class="src"><a href="../index.html#Be7456b93">Open Statement NW 4.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FarTopology.SkeinFloer.skeinModule_rank_eq_framedFloerRank</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/Statements.lean:34–49</span></summary><pre><code>/-- **The conjecture of Gunningham, Jordan and Safronov.**  For a closed connected oriented
+three-manifold `M`, the Kauffman bracket skein module over `ℚ(A)` and the degree zero part of
+`HP_#(M)` are finite dimensional of the same dimension; every graded part of `HP_#(M)` is finite
+dimensional.
+
+First proved or stated (we believe): Gunningham, Jordan, Safronov (2019), The finiteness conjecture for skein modules [suggested]; Gunningham, Safronov (2023), Deformation quantization and perverse sheaves [stated as a conjecture].
+See more: detcherry-kalfagianni-sikora-small-manifolds p.40
+Catalogue: qt-thm-w-gunninghamjordansafronov-conjecture-skein-module -/
+theorem skeinModule_rank_eq_framedFloerRank {M : Type u} [TopologicalSpace M] [T2Space M]
+    [CompactSpace M] [ConnectedSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] (oM : Manifold.Orientation (𝓡 3) M) :
+    (∀ i : ℤ, ∃ N : ℕ, HasFramedFloerRank ℂ M i N) ∧
+      ∃ N : ℕ, HasFramedFloerRank ℂ M 0 N ∧
+        Module.rank (RatFunc ℚ)
+            (Skein.SkeinModule oM (RatFunc ℚ) (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) =
+          (N : Cardinal) :=</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> The perverse sheaf of a marked splitting</h2>
+<p>The definition of Section 2 speaks of a perverse sheaf on an intersection of Lagrangians, and leaves us to find such a sheaf and to describe it closely enough to compute with. This stage is carried out in <a class="ext" href="../index.html#paper-nw-floer">[1]</a>. It replaces the quotient by conjugation with explicit tuples of matrices, and describes Bussi's perverse sheaf of two complex Lagrangians through families of charts.</p>
+<p>The extra datum that makes the construction explicit is a marking of the splitting (<a class="ext" href="../index.html#B32dedd87">[1, Definition NW 2.24]</a>). It consists of a base point on \(\Sigma\), an isomorphism of the standard surface group with \(\pi_1(\Sigma)\), and two lists of \(g\) words in the standard generators. The words of the first list become a free basis of \(\pi_1(U_0)\), and those of the second a free basis of \(\pi_1(U_1)\).</p>
+<div class="recall"><p><em>Pairs of Lagrangians.</em> A pair of complex Lagrangians with volume forms, in a complex normed space, consists of an ambient subset that is symplectic for a given two-form, and of two subsets of it that are Lagrangian. Each of the two carries a continuous family of alternating forms of top degree as its volume form (<a class="ext" href="../index.html#Bf6c67f9e">[1, Definition NW 2.68]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 25; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 21.</p><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>FarTopology.SkeinFloer.PairData</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/LagrangianPair.lean:66–106</span></summary><pre><code>/-- A pair of complex Lagrangians with spin structures in a complex symplectic manifold inside a
+complex normed space: the manifold with its holomorphic closed non-degenerate two-form, two
+complex Lagrangian submanifolds and on each a continuous volume form, whose square roots are the
+spin structure.
+
+See more: abouzaid-manolescu-sheaf-theoretic-model p.25
+See more: abouzaid-manolescu-sheaf-theoretic-model p.21
+Convention: the manifold is a subset of a normed space with holomorphic immersive parametrisations; forms matter on tangent vectors only; a spin structure is the square roots of a nowhere zero continuous volume form: canonical bundles are trivial, as for the framed Lagrangians `SL₂(ℂ)ᵍ`. -/
+structure PairData (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] where
+  /-- The common degree of the two fields of top forms. -/
+  halfDim : ℕ
+  /-- The ambient subset. -/
+  ambient : Set V
+  /-- The first subset. -/
+  fst : Set V
+  /-- The second subset. -/
+  snd : Set V
+  /-- The first subset lies in the ambient one. -/
+  fst_subset : fst ⊆ ambient
+  /-- The second subset lies in the ambient one. -/
+  snd_subset : snd ⊆ ambient
+  /-- The two-form. -/
+  form : V → LinearMap.BilinForm ℂ V
+  /-- The two-form is alternating. -/
+  form_isAlt : ∀ x, (form x).IsAlt
+  /-- The field of forms on the first subset. -/
+  fstVolume : V → V [⋀^Fin halfDim]→ₗ[ℂ] ℂ
+  /-- The field of forms on the second subset. -/
+  sndVolume : V → V [⋀^Fin halfDim]→ₗ[ℂ] ℂ
+  /-- The forms on the first subset are continuous along it. -/
+  fstVolume_continuousOn :
+    ContinuousOn (fun p : V × (Fin halfDim → V) =&gt; fstVolume p.1 p.2) (fst ×ˢ Set.univ)
+  /-- The forms on the second subset are continuous along it. -/
+  sndVolume_continuousOn :
+    ContinuousOn (fun p : V × (Fin halfDim → V) =&gt; sndVolume p.1 p.2) (snd ×ˢ Set.univ)
+  /-- The ambient subset is a complex symplectic manifold. -/
+  isSymplecticAt : ∀ x ∈ ambient, IsSymplecticAt halfDim ambient form x
+  /-- The first subset is a complex Lagrangian, with a volume form. -/
+  fst_isLagrangianAt : ∀ x ∈ fst, IsLagrangianAt halfDim fst form fstVolume x
+  /-- The second subset is a complex Lagrangian, with a volume form. -/
+  snd_isLagrangianAt : ∀ x ∈ snd, IsLagrangianAt halfDim snd form sndVolume x</code></pre></details></div>
+<div class="recall"><p><em>The framed pair.</em> A marking of genus \(g\) gives such a pair of half-dimension \(3g\) in the space of tuples of \(2\times2\) matrices indexed by the surface generators. The two Lagrangians are the tuples that factor through \(\pi_1(U_0)\) and through \(\pi_1(U_1)\), and the words of the marking supply the volume forms (<a class="ext" href="../index.html#B44954c63">[1, Definition NW 2.79]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 17; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 31.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FarTopology.SkeinFloer.SplittingMarking.framedPair</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/FramedLagrangians.lean:34–59</span></summary><pre><code>/-- The pair of complex Lagrangians of a marked splitting in the twisted character variety of the
+stabilised surface, near `R(Σ)`: the tuples whose representation of the surface group factors
+through the first, and through the second, handlebody.  The spin structure of each is given by
+the invariant volume form of `Hom(π₁(Uᵢ), SL₂(ℂ)) ≅ SL₂(ℂ)^g`.
+
+See more: abouzaid-manolescu-sheaf-theoretic-model p.17
+See more: abouzaid-manolescu-sheaf-theoretic-model p.31
+Convention: the twisted character variety is replaced by its chart `twistedNeighbourhood g` around the image of `R(Σ)`, holding both Lagrangians; tuples are completed by a last pair depending on the product `C` of commutators, the fixed one at `C = 1`; spin structures are roots of the invariant volume forms. -/
+def SplittingMarking.framedPair {U₀ U₁ : Set Y} (μ : SplittingMarking g U₀ U₁) :
+    PairData (SurfaceTuple g) where
+  halfDim := g * 3
+  ambient := twistedNeighbourhood g
+  fst := factoringTuples ((inclusionMap inter_subset_left μ.base).comp μ.surfaceGroup.toMonoidHom)
+  snd :=
+    factoringTuples ((inclusionMap inter_subset_right μ.base).comp μ.surfaceGroup.toMonoidHom)
+  fst_subset := (factoringTuples_isLagrangianAt _ μ.fst_basis).1
+  snd_subset := (factoringTuples_isLagrangianAt _ μ.snd_basis).1
+  isSymplecticAt _ hx := isSymplecticAt_twistedNeighbourhood hx
+  fst_isLagrangianAt := (factoringTuples_isLagrangianAt _ μ.fst_basis).2
+  snd_isLagrangianAt := (factoringTuples_isLagrangianAt _ μ.snd_basis).2
+  form := twistedSurfaceForm stabilise
+  form_isAlt := twistedSurfaceForm_isAlt stabilise
+  fstVolume := wordVolume μ.fstWord
+  sndVolume := wordVolume μ.sndWord
+  fstVolume_continuousOn := (continuous_wordVolume μ.fstWord).continuousOn
+  sndVolume_continuousOn := (continuous_wordVolume μ.sndWord).continuousOn</code></pre></details></div>
+<p>Informally, a tuple lying in both Lagrangians is a representation of the surface group that extends over both handlebodies. The word <em>framed</em> reflects that tuples are not divided by conjugation. The twist enters by adding one last pair of matrices, which depend on the product of commutators of the tuple; this is the stabilisation of <a class="ext" href="../index.html#Be6a9b3a0">[1, Definition NW 2.15]</a>. A complex is a framed perverse sheaf in the sense of Section 2 exactly when it is a perverse sheaf of the framed pair of a marking that extends the chosen generators; this step is not set out here.</p>
+<div class="recall"><p><em>Twisted vanishing cycles.</em> Two complex-valued functions \(f\) and \(\varphi\) on a space \(U\), a continuous map \(P\to U\) and an integer \(n\) determine a complex of sheaves \(\mathrm{PV}^n_{f,\varphi}\) on \(P\), a shifted mapping cone of the twisted nearby comparison (<a class="ext" href="../index.html#Be26d4f0d">[1, Definition NW 2.52]</a>). The twist is by the double cover of square roots of \(\varphi\) (<a class="ext" href="../index.html#B48673535">[1, Definition NW 2.41]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 24; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 25; <a class="lit" href="#lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid and Manolescu (2020)</a>, p. 26.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FarTopology.SkeinFloer.twistedVanishingCycles</code> <span class="loc">Canon/TopologicalTheories/SkeinFloer/VanishingCycles.lean:137–150</span></summary><pre><code>/-- The perverse sheaf of vanishing cycles of `f`, twisted by the double cover of square roots of
+`φ`, on the subspace `i : P → U`, as a complex of sheaves: the cone of the comparison
+`i⁻¹ L → i⁻¹ Rπ_* π⁻¹ L`, shifted by `n - 1`, where `π` is the pull-back to `U` by `f` of the
+exponential cover of `ℂ ∖ {0}` and `L` the rank one local system of the double cover `s ^ 2 = φ`.
+Both terms are sheafified singular cochains, `L` being the part odd under `s ↦ -s`.  For `n` the
+complex dimension of `U` this is `φ_f[-1] (L[n])` on the critical points with critical value `0`.
+
+See more: abouzaid-manolescu-sheaf-theoretic-model p.24
+See more: abouzaid-manolescu-sheaf-theoretic-model p.25
+See more: abouzaid-manolescu-sheaf-theoretic-model p.26
+Convention: the coefficients are a field in place of the integers; derived direct images of constant sheaves are computed by sheafified singular cochains; `f` is meant to vanish on `P` (one critical value at a time) and `φ` to be continuous and nowhere zero; `n` is any integer. -/
+def twistedVanishingCycles (f φ : U → ℂ) (i : P ⟶ U) (n : ℤ) :
+    CochainComplex (P.Sheaf (ModuleCat.{0} k)) ℤ :=
+  (CochainComplex.mappingCone (twistedNearbyComparison k f φ i))⟦n - 1⟧</code></pre></details></div>
+<p>Near a point of the intersection, a pair of Lagrangians is described by a holomorphic family of charts (<a class="ext" href="../index.html#B9537ac38">[1, Definition NW 2.74]</a>), which has a critical set (<a class="ext" href="../index.html#B746d7ab9">[1, Definition NW 2.75]</a>). Maps between families (<a class="ext" href="../index.html#B132d8730">[1, Definition NW 2.76]</a>) induce pull-back maps between their vanishing cycles (<a class="ext" href="../index.html#Bff0824d6">[1, Definition NW 2.78]</a>). To compute stalks, one also needs explicit elements of them; an oriented datum provides such an element (<a class="ext" href="../index.html#B45b96e34">[1, Definition NW 2.92]</a>).</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> The count in degree zero</h2>
+<p>The previous stage describes the sheaf locally, and leaves its global hypercohomology to be computed. This is done in <a class="ext" href="../index.html#paper-nw-floer">[1]</a> under a rigidity hypothesis on the fundamental group. The result is the engine of Theorem A.</p>
+<div class="res proposition" id="r-Bbbee68d1"><p class="rhead"><b>Proposition NW 3.18.</b></p><div class="stmt"><p>Let \(k\) be a field of characteristic zero, \(Y\) a Hausdorff space and \(N\) a natural number. Suppose that \(Y\) has a Heegaard splitting with a marking. Suppose that for every \(y\in Y\) the group \(\pi=\pi_1(Y,y)\) satisfies the following four conditions.</p><ol><li>Every representation of \(\pi\) with a common eigenvector is conjugate in \(\mathrm{SL}_2(\mathbb C)\) to a diagonal one.</li><li>Let \(\sigma\colon\pi\to\mathrm{SL}_2(\mathbb C[\varepsilon])\), with \(\varepsilon^2=0\), be a homomorphism that reduces to a representation \(\rho\). Then there is a trace-zero matrix \(B\in M_2(\mathbb C)\) with \(\sigma(\gamma)=\rho(\gamma)+\varepsilon\bigl(B\rho(\gamma)-\rho(\gamma)B\bigr)\) for all \(\gamma\).</li><li>The set of \(\mathbb C\)-algebra homomorphisms \(\mathcal O_{\mathbb C}(\pi)\to\mathbb C\) is finite.</li><li>The set \(\mathrm{Ch}(\pi)\) has \(N\) elements.</li></ol><p>Then \(\mathrm{HP}^0_\#(Y;k)\) has rank \(N\).</p></div></div><p class="note"><p>In the exact statement an infinite set of characters is counted as zero, so for \(N=0\) condition (4) alone does not assert finiteness. Finiteness of the set of algebra homomorphisms is the separate condition (3).</p></p><p class="firstp"><b>Remark.</b> As best we can tell, this general form is not stated in print. For homology spheres the count is due to Detcherry, Kalfagianni and Sikora (2023), building on Abouzaid and Manolescu (posted 2017, published 2020); for many knot surgeries the Floer cohomology was computed by Neithalath (2020). The library's version replaces reducedness of the character scheme by explicit conditions on representations of the fundamental group.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) be a field of characteristic zero, let \(Y\) be a Hausdorff space, and let \(N\) be a natural number. Suppose that there exist a natural number \(g\) and subsets \(U_0,U_1\subseteq Y\) forming a Heegaard splitting of genus \(g\) <a class="ext" href="../index.html#Bba165b85">[2, Definition NW 1.88]</a> such that a marking of the splitting exists <a class="ext" href="../index.html#B32dedd87">[1, Definition NW 2.24]</a>.</p>
+<p>Suppose also that the following four conditions hold for every \(y\in Y\), where \(\pi=\pi_1(Y,y)\). Every homomorphism \(\tau\colon\pi\to \mathrm{SL}_2(\mathbb C)\) with a common eigenvector \(v\neq0\) of all \(\tau(\gamma)\) is conjugate by some \(P\in \mathrm{SL}_2(\mathbb C)\) to a homomorphism with all \((0,1)\) and \((1,0)\) entries zero.</p>
+<p>For every homomorphism \(\rho\colon\pi\to \mathrm{SL}_2(\mathbb C)\) and every homomorphism \(\sigma\colon\pi\to\mathrm{SL}_2(\mathbb C[\varepsilon])\) with \(\varepsilon^2=0\), suppose the real part of \(\sigma(\gamma)\) is \(\rho(\gamma)\) for all \(\gamma\). Then there is a matrix \(A\in M_2(\mathbb C)\) of trace zero such that the \(\varepsilon\)-part of \(\sigma(\gamma)\) is \(A\rho(\gamma)-\rho(\gamma)A\) for all \(\gamma\).</p>
+<p>The set of \(\mathbb C\)-algebra maps \(\mathcal O_{\mathbb C}(\pi)\to\mathbb C\) <a class="ext" href="../index.html#B9e7e5f2a">[1, Definition NW 3.6]</a> is finite. The set \(\mathrm{Ch}(\pi)\) <a class="ext" href="../index.html#Bc7b93c43">[1, Definition NW 3.2]</a> has exactly \(N\) elements, counted by <code>Set.ncard</code>.</p>
+<p>Then the framed Floer cohomology of \(Y\) in degree \(0\) has rank \(N\) <a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The number of characters is taken as zero for an infinite set, so for \(N=0\) that hypothesis alone does not assert finiteness. Finiteness of the set of algebra maps is a separate hypothesis.</p><p class="src"><a href="../index.html#Bbbee68d1">Open Proposition NW 3.18 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FarTopology.SkeinFloer.hasFramedFloerRank_zero_of_rigid</code> <span class="loc">Canon/Lemmas/TopologicalTheories/SkeinFloer/CountRigid.lean:33–81</span></summary><pre><code>/-- **The count for rigid spaces.** -/
+theorem hasFramedFloerRank_zero_of_rigid (k : Type) [Field k] [CharZero k] {Y : Type*}
+    [TopologicalSpace Y] [T2Space Y] (N : ℕ)
+    (hsplit : ∃ (g : ℕ) (U₀ U₁ : Set Y),
+      IsHeegaardSplitting g U₀ U₁ ∧ Nonempty (SplittingMarking g U₀ U₁))
+    (hN : ∀ y : Y,
+      (∀ τ : FundamentalGroup Y y →* SL(2, ℂ), (∃ v : Fin 2 → ℂ, v ≠ 0 ∧
+        ∀ γ, ∃ c : ℂ, (τ γ).1 *ᵥ v = c • v) →
+        ∃ P : SL(2, ℂ), ∀ γ, (P * τ γ * P⁻¹).1 0 1 = 0 ∧ (P * τ γ * P⁻¹).1 1 0 = 0) ∧
+      (∀ (ρ : FundamentalGroup Y y →* SL(2, ℂ)) (σ : FundamentalGroup Y y →* SL(2, DualNumber ℂ)),
+        (∀ γ, (σ γ).1.map fst = (ρ γ).1) → ∃ A : Matrix (Fin 2) (Fin 2) ℂ,
+          A.trace = 0 ∧ ∀ γ, (σ γ).1.map snd = A * (ρ γ).1 - (ρ γ).1 * A) ∧
+      Finite (CharRing ℂ (FundamentalGroup Y y) →ₐ[ℂ] ℂ) ∧
+      (characterSet (FundamentalGroup Y y)).ncard = N) :
+    HasFramedFloerRank k Y 0 N :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>One first shows, for every marked splitting, that a perverse sheaf of its framed pair exists and that each such sheaf has degree-zero hypercohomology of rank \(N\). This gives the rank in the sense of <a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a>, because standard generators always extend to a marking, and a complex is a framed perverse sheaf exactly when it is a perverse sheaf of the framed pair of the marking. That step is not set out here. The conditions at the base point make the intersection a finite disjoint union of open pieces, as many as there are characters. The proof takes this from a step not set out here; the description in <a class="ext" href="../index.html#paper-nw-floer">[1]</a> links it to <a class="ext" href="../index.html#B0d0d0095">[1, Proposition NW 3.25]</a>, which identifies the pieces with conjugacy orbits. By the same description, <a class="ext" href="../index.html#B616c390e">[1, Proposition NW 3.34]</a> and <a class="ext" href="../index.html#Ba6ea54c4">[1, Proposition NW 3.48]</a> serve the count by controlling tangent spaces and generators of stalks.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(k\) has characteristic zero, \(2\) is a unit of \(k\). We first prove a claim for every Heegaard splitting \((U_0,U_1)\) of genus \(g\) and every marking \(\mu\) of it. The claim has two parts. A perverse sheaf of the framed pair of \(\mu\) exists. And every such sheaf \(K\) has degree-zero hypercohomology of rank \(N\).</p>
+<p>Apply the four conditions of the statement at the base point of \(\mu\). They give the diagonalisation property, the rigidity property, finiteness of the character scheme, and the count \(\#\mathrm{Ch}=N\).</p>
+<p>By <a class="ref leanonly">FarTopology.SkeinFloer.exists_intersection_pieces_hypercohomology</a>, the intersection of the two Lagrangians is a disjoint union of open pieces \(Z_i\), indexed by a finite set \(\iota\). The number of pieces equals the number of characters.</p>
+<p>On the \(i\)-th piece the range of the commutator map of every representation over a point of the piece has a constant dimension \(m_i\). The degree-zero hypercohomology of the constant sheaf on \(Z_i\), placed in degree \(-m_i\), is isomorphic to \(k\).</p>
+<p>By <a class="ref leanonly">FarTopology.SkeinFloer.SplittingMarking.exists_charts_of_rigid</a>, rigidity gives charts of parameter dimension zero around every point. It also gives one family of charts \(c\) with an open set \(S\) of critical points. The map from \(S\) to the intersection is surjective, open, and has connected fibres.</p>
+<p>The pieces are open subsets of the intersection (<a class="ref leanonly">FarTopology.SkeinFloer.pieceOpens</a>), and by <a class="ref leanonly">FarTopology.SkeinFloer.pieceOpens_inf_eq_bot</a> two different pieces have empty intersection. The constancy of the dimension on each piece is restated for these open sets.</p>
+<p>We now construct a natural system of generators <a class="ext" href="../index.html#B0ed4fd09">[1, Definition NW 3.47]</a> by <a class="ref leanonly">FarTopology.SkeinFloer.SplittingMarking.nonempty_stalkGenerators</a>. Its hypotheses are the following. The pieces are pairwise disjoint, as just shown. The dimension is constant on each piece.</p>
+<p>Next, each non-empty piece carries an orienting form. Take a point \(x\) of the piece. By <a class="ref leanonly">FarTopology.SkeinFloer.SplittingMarking.exists_rep_of_mem_intersection</a>, it is the tuple of a representation \(\eta\) of the fundamental group.</p>
+<p>The dimension \(m_i\) is at most \(3g\), by a lemma that bounds the dimension of the range of the commutator map using the rigidity hypothesis. Hence \(3g\) splits as \((3g-m_i)+m_i\). This gives a bijection \(e\) from \(\operatorname{Fin}(3g)\), the half dimension of the framed pair, onto \(\operatorname{Fin}(3g-m_i)\oplus\operatorname{Fin}(m_i)\).</p>
+<p>A lemma on the framed pair then gives an orienting form for \(e\) on the piece. The hypothesis on \(\eta\) is the constancy of the dimension.</p>
+<p>The last hypothesis asks that pull-backs on stalks carry the element of an oriented datum to the element of the pulled-back datum. This is <a class="ref leanonly">FarTopology.SkeinFloer.OrientedDatum.stalkHomologyMap_element</a>.</p>
+<p>This yields a natural system of generators for the degrees \(-m_i\). We now apply <a class="ref leanonly">FarTopology.SkeinFloer.StalkGenerators.exists_and_rank_eq_card</a> to it, to the isomorphisms of hypercohomology of the pieces with \(k\), and to the charts above.</p>
+<p>That result gives two things. A perverse sheaf of the pair exists. And for every such sheaf \(K\), the degree-zero hypercohomology has rank equal to the number of pieces.</p>
+<p>The number of pieces is the number of characters, which is \(N\). This proves the claim.</p>
+<p>Now we prove the statement. The second part of the definition of the rank <a class="ext" href="../index.html#Bcdf52312">[1, Definition NW 3.17]</a> is the second part of the claim, applied to an arbitrary splitting and marking.</p>
+<p>For the first part, take a splitting and a marking given by the hypothesis. The claim provides a perverse sheaf \(K\) of the framed pair. Together with the splitting, the marking and \(K\), this is the existence required in the definition.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/TopologicalTheories/SkeinFloer/CountRigid.lean:33–81</span></summary><pre><code> by
+  have h2 : IsUnit (2 : k) := isUnit_iff_ne_zero.2 two_ne_zero
+  have hcount : ∀ (g : ℕ) (U₀ U₁ : Set Y), IsHeegaardSplitting g U₀ U₁ →
+      ∀ (μ : SplittingMarking g U₀ U₁),
+        (∃ K, IsPerverseSheafOfPair μ.framedPair k K) ∧
+        ∀ K, IsPerverseSheafOfPair μ.framedPair k K →
+          Module.rank k ((ClassicalLanglands.hypercohomology k μ.framedPair.intersection 0).obj K) =
+            (N : Cardinal) := by
+    intro g U₀ U₁ h μ
+    obtain ⟨hd, hrig, hfin, hcard⟩ := hN μ.base.1
+    have hP := exists_intersection_pieces_hypercohomology k h2 h μ hd hrig
+    obtain ⟨ι, _, Z, e, m, hι, he, hdis, hcov, hdeg, hval⟩ := hP
+    obtain ⟨hcharts, c, S, hsurj, hopen, hconn⟩ := μ.exists_charts_of_rigid h hrig
+    have hdim : ∀ i, ∀ x ∈ pieceOpens (he i), ∀ η : FundamentalGroup Y μ.base.1 →* SL(2, ℂ),
+        (∀ s, matrixAt x.1 s = (η (μ.spaceGenerator s)).1) →
+          Module.finrank ℂ (LinearMap.range (commutatorMap η)) = m i :=
+      fun i x hx =&gt; hdeg i x (by obtain ⟨z, -, rfl⟩ := hx; exact ⟨z, rfl⟩)
+    have hG := μ.nonempty_stalkGenerators h k hrig (fun i =&gt; pieceOpens (he i)) m
+      (fun a b hab =&gt; disjoint_iff.2 (pieceOpens_inf_eq_bot he hdis hab)) hdim
+      (fun i ⟨x, hx⟩ =&gt; by
+        obtain ⟨η, hη⟩ := μ.exists_rep_of_mem_intersection h x
+        have hle : m i ≤ g * 3 := (hdim i x hx η hη).symm ▸
+          finrank_range_commutatorMap_le h μ η fun σ hσ =&gt; (hrig η σ hσ).imp fun _ hA =&gt; hA.2
+        let e : Fin μ.framedPair.halfDim ≃ Fin (g * 3 - m i) ⊕ Fin (m i) :=
+          (finCongr (Nat.sub_add_cancel hle).symm).trans finSumFinEquiv.symm
+        exact ⟨_, e, exists_isOrientingForm_framedPair h μ hd hrig e
+          (Subtype.coe_image_subset _ _) (fun _ ⟨y, hy, hyx⟩ =&gt; hyx ▸ hdim i y hy)⟩)
+      fun n l e ν c' c f z D =&gt; D.stalkHomologyMap_element k f
+    have hboth := StalkGenerators.exists_and_rank_eq_card he hdis hcov hG.some 0
+      (fun i =&gt; (hval i).2) hcharts c S hsurj hopen hconn
+    exact ⟨hboth.1, fun K hK =&gt; by rw [hboth.2 K hK, hι, hcard]⟩
+  refine ⟨?_, fun g U₀ U₁ h μ =&gt; (hcount g U₀ U₁ h μ).2⟩
+  obtain ⟨g, U₀, U₁, h, ⟨μ⟩⟩ := hsplit
+  obtain ⟨K, hK⟩ := (hcount g U₀ U₁ h μ).1
+  exact ⟨g, U₀, U₁, h, μ, K, hK⟩</code></pre></details>
+<p>The three supporting results have distinct roles. Under diagonalisability, rigidity and finiteness, <a class="ext" href="../index.html#B0d0d0095">[1, Proposition NW 3.25]</a> gives one open and closed piece of the intersection for each character, homeomorphic to a conjugacy orbit. At a rigid representation, <a class="ext" href="../index.html#B616c390e">[1, Proposition NW 3.34]</a> says that the common tangent vectors of the two Lagrangians are exactly the infinitesimal conjugations. Informally, the Lagrangians then meet as cleanly as the conjugation action allows. Finally, <a class="ext" href="../index.html#Ba6ea54c4">[1, Proposition NW 3.48]</a> says that clean oriented pieces have a natural system of generators of the stalks of the vanishing cycles, provided that the orienting data are compatible with pull-back.</p>
+<p>The hypotheses of Theorem A are a convenient way to reach this situation. Perfectness of the fundamental group comes from homology. Together with a finite reduced character scheme it yields the first two conditions, a step that the proof of <a class="own" href="#r-B43c5e285">Theorem NW 3.19</a> cites.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Finiteness for fillings of the figure-eight knot</h2>
+<p>The Floer side is now reduced to characters, which leaves the skein side, where the first difficulty is finiteness. For the figure-eight knot this is the work of <a class="ext" href="../index.html#paper-nw-figure-eight">[2]</a>. It studies the skein module of the knot complement as a module over operators that come from the boundary torus.</p>
+<div class="recall"><p><em>The peripheral action.</em> Skeins in a collar of a boundary torus act on the skein module of the manifold. Through the identification of the skein algebra of the torus with the symmetric part \(\mathcal Q^\sigma\) of a quantum torus, this becomes an algebra homomorphism from \(\mathcal Q^\sigma\) to the endomorphisms of the skein module (<a class="ext" href="../index.html#B21c3f0da">[2, Definition NW 1.5]</a>).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-berest-samuelson-double-affine-hecke">Berest and Samuelson (2014)</a>, p. 15.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Skein.peripheralAction</code> <span class="loc">Canon/Skein/PeripheralAction.lean:41–51</span></summary><pre><code>/-- The skein module of a 3-manifold with a boundary torus as a module over the symmetric part
+of the quantum torus: `e (m, l) + e (-m, -l)` acts as the threaded curve `(m, l)_T` of the
+boundary glued along the collar. For a knot complement with the collar of a zero-framed tube the
+first coordinate counts meridians and the second one longitudes, so `X + X⁻¹` is the meridian
+and `Y + Y⁻¹` the null-homologous longitude.
+
+See more: berest-samuelson-double-affine-hecke p.15
+Convention: the parameter of the quantum torus is the Kauffman variable A; the torus is read through the isomorphism (m, l)_T ↦ e (m, l) + e (-m, -l), heights increasing towards the boundary. -/
+def peripheralAction (h : IsCollarOfEnd Surface.torusOrientation o e) (R : Type*) [CommRing R]
+    (A : Rˣ) : QuantumTorus.symmetricSubalgebra A detForm →ₐ[R] Module.End R (SkeinModule o R A) :=
+  (collarAction h R A).comp (torusIdentification R A).symm.toAlgHom</code></pre></details></div>
+<p>Three facts about the complement of the figure-eight knot lead to finiteness. First, three elements span its skein module over the polynomial ring in the meridian operator; this holds over every commutative ring and for every unit \(A\) (<a class="ext" href="../index.html#B7d7f4156">[2, Proposition NW 1.2]</a>). Second, an explicit element of the torus algebra annihilates the empty skein; it is an element of the peripheral ideal, as in the work of Gelca and Sain (posted 2003). Third, at \(A=-1\) one considers three peripheral elements applied to the empty skein and expresses them in the three spanning elements. The determinant of the resulting matrix has degree at least five. This is the next result, which we give in its exact form.</p>
+<div class="res proposition" id="r-Be32e9c54"><p class="rhead"><b>Proposition NW 1.1.</b></p><div class="stmt"><p>Let \(K\) be a knot in \(S^3\subset\mathbb R^4\), that is a link with one component. Suppose that \(K\) is isotopic to the figure-eight knot \(4_1\) seen in \(S^3\). Let \(A\) be a unit of \(\mathbb C\) with \(A=-1\). Let \(\mathcal S_K=\mathcal S(S^3\setminus K;\mathbb C,A)\) be the skein module of the knot complement, from <a class="ext" href="../index.html#B4bfd66c5">[2, Definition NW 1.6]</a>.</p>
+<p>Let \(\rho\) be a \(\mathbb C\)-algebra homomorphism from the symmetric part \(\mathcal Q^{\sigma}\) of the quantum torus at \(v=A\) with the form \(\varpi=\mathrm{det}\) to the algebra of \(\mathbb C\)-linear endomorphisms of \(\mathcal S_K\). Here the symmetric part is that of <a class="ext" href="../index.html#B11cd49a8">[2, Definition NW 1.24]</a> and the form is that of <a class="ext" href="../index.html#Ba6982c8b">[2, Definition NW 1.18]</a>. Suppose that \(\rho\) is a knot peripheral action of \(K\), in the sense of <a class="ext" href="../index.html#B02aadb0b">[2, Definition NW 1.8]</a>.</p>
+<p>Write \(\mu=\rho\bigl((1,0)_T\bigr)\), where \((a,b)_T\) is the symmetric element \(\mathbf e(a,b)+\mathbf e(-a,-b)\) of <a class="ext" href="../index.html#Bfe7f449d">[2, Definition NW 1.26]</a>. Let \(S_0,S_1,S_2\) be elements of \(\mathcal S_K\). Suppose that every \(w\in\mathcal S_K\) can be written as \(\sum_{j}d_j(\mu)(S_j)\) for some polynomials \(d_0,d_1,d_2\in\mathbb C[X]\).</p>
+<p>Let \(c=(c_{ij})\) be a \(3\times 3\) matrix with entries in \(\mathbb C[X]\). Suppose that for each \(i\in\{0,1,2\}\) the following holds. Let \(z_0=1\), \(z_1=(0,1)_T\) and \(z_2=(1,1)_T\). Then \(\rho(z_i)\) applied to the empty skein class \([\varnothing]\) equals \(\sum_j c_{ij}(\mu)(S_j)\).</p>
+<p>Then the determinant of \(c\) has degree at least \(5\) as a polynomial in \(X\).</p></div></div><p class="note"><p>The statement concerns an arbitrary spanning triple and matrix that satisfy its hypotheses. It says nothing if no such data exist; the spanning triple is the subject of <a class="ext" href="../index.html#B7d7f4156">[2, Proposition NW 1.2]</a>.</p></p><details class="fold"><summary>Source</summary><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The statement is about an arbitrary triple \(S_0,S_1,S_2\) and matrix \(c\) satisfying the two hypotheses. It says nothing if no such data exist.</p><p class="src"><a href="../index.html#Be32e9c54">Open Proposition NW 1.1 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Skein.five_le_natDegree_det_neg_one</code> <span class="loc">Canon/Bridge/Proofs/FigureEightSkein/NegOneDegree.lean:163–271</span></summary><pre><code>/-- **The degree at `A = -1`.** -/
+theorem five_le_natDegree_det_neg_one (hK : K.IsotopicB Knot.figureEight.toSphere) {A : ℂˣ}
+    (hA : (A : ℂ) = -1)
+    {ρ : symmetricSubalgebra A detForm →ₐ[ℂ] Module.End ℂ (KnotSkeinModule K ℂ A)}
+    (hρ : IsKnotPeripheralAction K A ρ) (S : Fin 3 → KnotSkeinModule K ℂ A)
+    (hspan : ∀ v, ∃ d : Fin 3 → ℂ[X],
+      v = ∑ j, aeval (ρ (threaded A detForm (1, 0))) (d j) (S j))
+    (c : Matrix (Fin 3) (Fin 3) ℂ[X])
+    (hc : ∀ i, ρ (![1, threaded A detForm (0, 1), threaded A detForm (1, 1)] i)
+        (KnotSkeinModule.empty K ℂ A) =
+      ∑ j, aeval (ρ (threaded A detForm (1, 0))) (c i j) (S j)) :
+    5 ≤ c.det.natDegree :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By definition, a knot peripheral action comes from a zero-framed tube of the knot (<a class="ext" href="../index.html#B02aadb0b">[2, Definition NW 1.8]</a>). The knot complement is path connected, and the boundary torus of the tube gives a meridian and a longitude in the knot group. Since the knot is isotopic to \(4_1\), this peripheral pair can be compared with that of the figure-eight group. At \(A=-1\) the skein module of the complement is identified with the skein algebra of the knot group, with the empty skein going to \(1\), and the boundary torus acts by multiplication. The peripheral elements become, up to sign, classes of loops on the torus. Their traces under representations of the figure-eight group then enter the estimate of the degree.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(A\) is a unit of \(\mathbb C\) with \(A=-1\), we may take \(A\) to be the unit \(-1\). By the definition of a knot peripheral action <a class="ext" href="../index.html#B02aadb0b">[2, Definition NW 1.8]</a>, there is a zero-framed tube \(\mathcal T\) of \(K\) such that \(\rho\) is the peripheral action for \(\mathcal T\).</p>
+<p>The complement of \(K\) is path connected, by <a class="ref leanonly">Knot.Link.pathConnectedSpace_complement_knot</a>, hence connected. By <a class="ref leanonly">Knot.Tube.exists_isPeripheralPair_collar</a>, the boundary torus of the tube, at height \(0\) of its collar, gives a peripheral pair \((\mu,\ell)\) of the knot group.</p>
+<p>The meridian of this pair is the class of the meridian circle or its inverse, and the longitude is that of the parallel. Call the relevant torus map \(F\) and its base point \(x_0\).</p>
+<p>Since \(K\) is isotopic to the figure-eight knot, the peripheral pair gives an isomorphism \(E\) from the knot group onto the group of the figure-eight knot (<a class="ref leanonly">FigureEightPresentation.Grp</a>). It sends \(\mu\) to the generator \(a\) (<a class="ref leanonly">FigureEightPresentation.a</a>) and \(\ell\) to the longitude (<a class="ref leanonly">FigureEightPresentation.longitude</a>), up to the choices recorded by two elements \(\sigma\) and \(\tau\).</p>
+<p>By <a class="ref leanonly">Skein.IsCollarOfEnd.exists_traceHom_neg_one</a>, at \(A=-1\) an end collar of a torus gives a linear isomorphism \(\psi\) from the skein module of the complement onto the skein algebra of the group (<a class="ref leanonly">CharacterVariety.GroupSkeinAlgebra</a>). It also gives an algebra homomorphism \(\Theta\) from the skein algebra of the torus through which the torus acts by multiplication.</p>
+<p>The isomorphism \(\psi\) sends the empty class to \(1\). Also \(\Theta\) sends the threaded element of slope \((p,q)\), for coprime \(p\) and \(q\), to a sign \(\varepsilon\) times the class of the corresponding loop.</p>
+<p>Write \(\varepsilon\), \(\varepsilon_1\) and \(\varepsilon_2\) for the signs at the slopes \((1,0)\), \((0,1)\) and \((1,1)\). The class of the slope \((1,0)\) is \(\mu^{\nu}\) with \(\nu=\pm1\), because \(\mu\) is the class of the meridian circle or its inverse.</p>
+<p>By a lemma on peripheral elements, there is an element \(g_2\) of the figure-eight group such that the traces of the peripheral elements under each representation are controlled by \(\sigma\), \(\tau\) and \(\nu\). By <a class="ref leanonly">Knot.Tube.mapOfEq_torusBaseClass_eq</a>, the classes of the slopes \((1,0)\) and \((0,1)\) commute, and their products are the classes of the slopes \((1,1)\) and \((1,-1)\). We rewrite the classes of the slopes by these facts.</p>
+<p>Next, for each \(i\in\{0,1,2\}\), the hypothesis that the \(S_j\) span lets us write \(\psi^{-1}\) of the \(i\)-th power of the class of \(ab^{-1}\) as \(\sum_jD_{ij}(\mu_{\mathrm{op}})(S_j)\). Here \(\mu_{\mathrm{op}}=\rho\bigl((1,0)_T\bigr)\) and \(D\) is a \(3\times3\) matrix of polynomials. We fix such a \(D\).</p>
+<p>By a lemma on polynomials, it suffices to prove an identity between squares for every non-zero \(m\) that satisfies the lemma's conditions. The identity involves the evaluations of \(\det c\) and \(\det D\) at \(y=\varepsilon(m+m^{-1})\). We now prove it.</p>
+<p>Fix such an \(m\), with the conditions the lemma imposes. By <a class="ref leanonly">Skein.FigureEightFilling.exists_character_triple</a>, there are three representations \(r_0,r_1,r_2\) of the figure-eight group in \(\mathrm{SL}_2(\mathbb C)\), all with trace \(m+m^{-1}\) at the meridian generator \(a\). They satisfy a determinant condition that is used at the end.</p>
+<p>Define functionals \(\varphi_k\colon\mathcal S_K\to\mathbb C\) as follows. Send \(z\) to \(\psi(z)\) in the skein algebra of the group, and then apply the trace homomorphism (<a class="ref leanonly">CharacterVariety.GroupSkeinAlgebra.traceHom</a>) of \(r_k\circ E\). For a group element \(g\), the trace homomorphism sends the class of \(g\) to the trace of its matrix, by <a class="ref leanonly">CharacterVariety.GroupSkeinAlgebra.traceHom_of</a>.</p>
+<p>By <a class="ref leanonly">Skein.peripheralAction_threaded</a>, the peripheral action of a threaded curve class is the collar action of the corresponding torus curve. So for every \(v\) and \(z\), the value \(\varphi_k\) of the action of the threaded element \(v\) on \(z\) equals the trace homomorphism of \(\Theta\) of the threaded element, times \(\varphi_k(z)\). This uses that the torus acts through \(\Theta\) by multiplication, and that trace homomorphisms are multiplicative.</p>
+<p>For \(v=(1,0)\), this gives \(\varphi_k(\mu_{\mathrm{op}}z)=y\,\varphi_k(z)\). Indeed, \(\Theta\) of the threaded element is \(\varepsilon\) times the class of \(\mu^{\nu}\). Its trace is \(\varepsilon\) times the trace of \(a^{\pm1}\) under \(r_k\), which is \(m+m^{-1}\).</p>
+<p>Consequently, for every polynomial \(p\), we have \(\varphi_k\bigl(p(\mu_{\mathrm{op}})z\bigr)=p(y)\,\varphi_k(z)\). We prove this by induction on \(p\). For a sum it is additive. For a monomial we induct on the degree, multiplying by \(X\) once at each step and using the value at \(y\).</p>
+<p>Let \(W\) be the matrix with entries \(W_{jk}=\varphi_k(S_j)\). Applying \(\varphi_k\) to the expansion of the powers of \(ab^{-1}\) gives the first matrix identity. The matrix of powers of the traces of \(ab^{-1}\) under \(r_k\) equals the evaluation of \(D\) at \(y\) times \(W\).</p>
+<p>For the second matrix identity, apply \(\varphi_k\) to the hypothesis on \(c\). This gives the second identity. Here \(c\) evaluated at \(y\), times \(W\), equals a product of two matrices. The first is the diagonal matrix with entries \(1\), \(\varepsilon_1\), \(\varepsilon_2\). The second has rows \(1\), the trace of the longitude, and the trace of \(ag_2\), under the three representations.</p>
+<p>The first row holds because \(\varphi_k\) of the empty class is the trace homomorphism of \(\psi\) of it, which is \(1\). The second row uses the slope \((0,1)\), the sign \(\varepsilon_1\), and the facts that the longitude is the image of \(\ell\) and has the prescribed trace.</p>
+<p>The third row uses the slope \((1,1)\), the sign \(\varepsilon_2\), the relation of its class to the product of \(\mu^{\nu}\) and \(\ell\), and the trace of \(ag_2\).</p>
+<p>We now take determinants. Combining the two matrix identities with the determinant condition on the three representations, a lemma on determinants of products gives the identity between squares. Finally, evaluation at \(y\) commutes with the determinant, because it is a ring homomorphism. This gives the required identity, and hence \(5\le\deg\det c\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Bridge/Proofs/FigureEightSkein/NegOneDegree.lean:163–271</span></summary><pre><code> by
+  obtain rfl : A = -1 := Units.ext (by simpa using hA)
+  obtain ⟨T, hz, h, rfl⟩ := hρ
+  have : ConnectedSpace K.complement :=
+    have := K.pathConnectedSpace_complement_knot
+    inferInstance
+  obtain ⟨F, x₀, hx, μ, ℓ, hF, hp, hμ, hℓ⟩ := T.exists_isPeripheralPair_collar hz
+  obtain ⟨E, σ, τ, hσ, hτ, hEμ, hEℓ⟩ := hp.exists_mulEquiv_figureEight hK
+  obtain ⟨ψ, Θ, hψ, hact, hΘ⟩ :=
+    h.exists_traceHom_neg_one finrank_euclideanSpace_fin F hF hx
+  obtain ⟨ν, hν, hB⟩ : ∃ ν : ℤ, |ν| = 1 ∧
+      FundamentalGroup.mapOfEq F hx (Canon.torusBaseClass 1 0) = μ ^ ν := by
+    rcases hμ with e | e
+    · exact ⟨1, abs_one, by rw [e, zpow_one]⟩
+    · exact ⟨-1, by norm_num, by rw [e, zpow_neg_one]⟩
+  obtain ⟨g₂, hg₂, htr⟩ := exists_trace_peripheral hσ hτ hν
+  obtain ⟨-, hB11, -⟩ := Knot.Tube.mapOfEq_torusBaseClass_eq F hx
+  obtain ⟨ε, hε⟩ := hΘ 1 0 isCoprime_one_left
+  obtain ⟨ε₁, hε₁⟩ := hΘ 0 1 isCoprime_one_right
+  obtain ⟨ε₂, hε₂⟩ := hΘ 1 1 isCoprime_one_left
+  rw [hB] at hε hB11
+  rw [hℓ] at hε₁ hB11
+  rw [← hB11] at hε₂
+  -- the skeins of the powers of `a b⁻¹`, in the generators
+  obtain ⟨D, hd⟩ : ∃ D : Matrix (Fin 3) (Fin 3) ℂ[X], ∀ i : Fin 3,
+      ψ.symm (GroupSkeinAlgebra.of ℂ (E.symm (a * b⁻¹)) ^ (i : ℕ)) =
+        ∑ j, aeval (peripheralAction h ℂ (-1) (threaded (-1) detForm (1, 0))) (D i j) (S j) :=
+    ⟨fun i =&gt; (hspan _).choose, fun i =&gt; (hspan _).choose_spec⟩
+  -- the identity at every trace of the meridian
+  refine five_le_natDegree_of_forall_eval_sq c.det D.det ε fun m hm h₁ h₂ =&gt; ?_
+  obtain ⟨r, hra, hV, hdet⟩ :=
+    FigureEightFilling.exists_character_triple hg₂ (mul_inv_cancel₀ hm) h₁ h₂
+  set y : ℂ := (ε : ℤ) * (m + m⁻¹)
+  let φ : Fin 3 → KnotSkeinModule K ℂ (-1) →ₗ[ℂ] ℂ := fun k =&gt;
+    (GroupSkeinAlgebra.traceHom (R := ℂ) ((r k).comp E.toMonoidHom)).toLinearMap ∘ₗ ψ.toLinearMap
+  have hval : ∀ k g, GroupSkeinAlgebra.traceHom (R := ℂ) ((r k).comp E.toMonoidHom)
+      (GroupSkeinAlgebra.of ℂ g) = (r k (E g) : Matrix (Fin 2) (Fin 2) ℂ).trace := fun k g =&gt;
+    GroupSkeinAlgebra.traceHom_of _ _
+  have hmul : ∀ k v z, φ k (peripheralAction h ℂ (-1) (threaded (-1) detForm v) z) =
+      GroupSkeinAlgebra.traceHom (R := ℂ) ((r k).comp E.toMonoidHom)
+        (Θ (torusThreaded ℂ (-1) v)) * φ k z := fun k v z =&gt; by
+    rw [peripheralAction_threaded h ℂ (-1)]
+    exact (congrArg (GroupSkeinAlgebra.traceHom ((r k).comp E.toMonoidHom)) (hact _ z)).trans
+      (map_mul _ _ _)
+  have hX : ∀ k z, φ k (peripheralAction h ℂ (-1) (threaded (-1) detForm (1, 0)) z) =
+      y * φ k z := fun k z =&gt; by
+    rw [hmul, hε, Units.smul_def, map_zsmul, hval, map_zpow, hEμ, (htr (r k)).1, hra,
+      zsmul_eq_mul]
+  have hpoly : ∀ k (p : ℂ[X]) z,
+      φ k (aeval (peripheralAction h ℂ (-1) (threaded (-1) detForm (1, 0))) p z) =
+        p.eval y * φ k z := fun k p =&gt; by
+    induction p using Polynomial.induction_on' with
+    | add p q hp hq =&gt; intro z; simp [hp, hq, add_mul]
+    | monomial n s =&gt;
+      intro z
+      induction n generalizing z with
+      | zero =&gt; simp
+      | succ n ih =&gt;
+        rw [← monomial_mul_X, map_mul, aeval_X, Module.End.mul_apply, ih, hX, eval_mul, eval_X]
+        ring
+  let W : Matrix (Fin 3) (Fin 3) ℂ := Matrix.of fun j k =&gt; φ k (S j)
+  have hV' : (Matrix.of fun (i k : Fin 3) =&gt;
+      (r k (a * b⁻¹) : Matrix (Fin 2) (Fin 2) ℂ).trace ^ (i : ℕ)) =
+        (evalRingHom y).mapMatrix D * W := by
+    ext i k
+    have e : φ k (ψ.symm (GroupSkeinAlgebra.of ℂ (E.symm (a * b⁻¹)) ^ (i : ℕ))) =
+        ∑ j, (D i j).eval y * φ k (S j) := by
+      rw [hd i, map_sum]
+      simp only [hpoly]
+    refine Eq.trans ?_ e
+    show _ = GroupSkeinAlgebra.traceHom _ (ψ (ψ.symm _))
+    rw [LinearEquiv.apply_symm_apply, map_pow, hval, E.apply_symm_apply]
+    rfl
+  have hL : (evalRingHom y).mapMatrix c * W =
+      Matrix.diagonal ![1, ((ε₁ : ℤ) : ℂ), ((ε₂ : ℤ) : ℂ)] * (Matrix.of fun (i k : Fin 3) =&gt;
+        ![1, (r k longitude : Matrix (Fin 2) (Fin 2) ℂ).trace,
+          (r k (a * g₂) : Matrix (Fin 2) (Fin 2) ℂ).trace] i) := by
+    ext i k
+    have e := congrArg (φ k) (hc i)
+    simp only [map_sum, hpoly] at e
+    rw [Matrix.diagonal_mul]
+    refine e.symm.trans ?_
+    have h0 : φ k (KnotSkeinModule.empty K ℂ (-1)) = 1 := by
+      show GroupSkeinAlgebra.traceHom _ (ψ (SkeinModule.mk _ ℂ (-1) ∅)) = 1
+      rw [hψ, map_one]
+    fin_cases i
+    · simpa using h0
+    · show φ k (peripheralAction h ℂ (-1) (threaded (-1) detForm (0, 1)) _) = _
+      rw [hmul, h0, mul_one, hε₁, Units.smul_def, map_zsmul, hval, hEℓ, (htr (r k)).2.1,
+        zsmul_eq_mul]
+      simp
+    · show φ k (peripheralAction h ℂ (-1) (threaded (-1) detForm (1, 1)) _) = _
+      rw [hmul, h0, mul_one, hε₂, Units.smul_def, map_zsmul, hval, map_mul, map_zpow, hEμ, hEℓ,
+        (htr (r k)).2.2, zsmul_eq_mul]
+      simp
+  have key := det_sq_of_mul_eq ε₁ ε₂ hV' hL hV hdet
+  rw [← RingHom.map_det, ← RingHom.map_det] at key
+  exact key</code></pre></details>
+<div class="res proposition" id="r-Bdc80b035"><p class="rhead"><b>Proposition NW 1.3.</b></p><div class="stmt"><p>Let \(p,q\) be integers with \(p\neq0\) and \(|p|\neq4|q|\), and let \(M\) be a \(p/q\)-filling of \(4_1\). Then there is a Laurent polynomial \(f\in\mathbb C[A,A^{-1}]\) with \(f(-1)\neq0\) such that, for \(B=\mathbb C[A,A^{-1}][f^{-1}]\), the skein module \(\mathcal S(M;B,A)\) is finitely generated over \(B\).</p></div></div><p class="note"><p>Detcherry (2019) proved finiteness over \(\mathbb Q(A)\) for all but finitely many slopes. Detcherry, Kalfagianni and Sikora (2023, Theorem 4.3) state more for the slopes treated here: finite generation over \(\mathbb Z[A,A^{-1}]\), with nothing inverted.</p></p><p class="firstp"><b>Remark.</b> As best we can tell, finiteness for fillings of the figure-eight knot was first proved by Detcherry (2019) over \(\mathbb Q(A)\) for all but finitely many slopes, and over \(\mathbb Z[A,A^{-1}]\) for slopes other than \(0\) and \(\pm4\) by Detcherry, Kalfagianni and Sikora (2023, Theorem 4.3). The library's version works over \(\mathbb C[A,A^{-1}]\) after inverting one element that does not vanish at \(A=-1\).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(p\) and \(q\) be integers with \(p\neq 0\) and \(|p|\neq 4|q|\). Let \(\mathcal T\) be a zero-framed tube of the figure-eight knot \(4_1\) in \(S^3\). Let \(M\) be a Hausdorff topological space with a charted-space structure over \(\mathbb R^3\) and a smooth structure of class \(C^\infty\). Let \(o_M\) be an orientation of \(M\).</p>
+<p>Suppose that \((M,o_M)\) is obtained from \((S^3,o_{S^3})\) by \(p/q\)-surgery along \(\mathcal T\). Then there is an element \(d\) of the Laurent polynomial ring \(\mathbb C[T,T^{-1}]\) whose value at \(T=-1\) is non-zero. Moreover \(d\) has the following property.</p>
+<p>Let \(B\) be the localisation of \(\mathbb C[A,A^{-1}]\) at the powers of \(d\), and let \(A_B\) be the image of \(A=T\) in \(B\). Then the skein module \(\mathcal S(M;B,A_B)\), from <a class="ext" href="../index.html#B1081b85b">[2, Definition NW 1.49]</a>, is a finitely generated \(B\)-module.</p></div><p class="src"><a href="../index.html#Bdc80b035">Open Proposition NW 1.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Skein.exists_finite_skeinModule_figureEight_surgery</code> <span class="loc">Canon/Bridge/Proofs/Skein/FigureEightFillingFinite.lean:57–128</span></summary><pre><code>/-- **Finiteness.** Away from a Laurent polynomial which does not vanish at `-1` the skein module
+of a filling of the figure-eight knot at a slope other than `±4` and `0` is finitely generated. -/
+theorem exists_finite_skeinModule_figureEight_surgery {p q : ℤ} (hp : p ≠ 0)
+    (h4 : |p| ≠ 4 * |q|) {T : Knot.Tube Knot.figureEight.toSphere} (hT : T.IsZeroFramed)
+    {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] {oM : Manifold.Orientation (𝓡 3) M}
+    (hM : Manifold3.IsOrientedDehnSurgery (Manifold.sphereOrientation 3) T ![p] ![q] oM) :
+    ∃ d : ℂ[T;T⁻¹], LaurentPolynomial.eval₂ (RingHom.id ℂ) (-1 : ℂˣ) d ≠ 0 ∧
+      Module.Finite (Localization.Away d) (SkeinModule oM (Localization.Away d)
+        (Units.map (algebraMap ℂ[T;T⁻¹] (Localization.Away d)).toMonoidHom (LaurentPolynomial.isUnit_T (R := ℂ) 1).unit)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Changing the signs of both \(p\) and \(q\) does not change the surgery, so one may take the numerator positive; the hypothesis then excludes \(p=\pm4q\). One passes to a conjugate tube, which is again zero-framed, and uses a filling map from the skein module of the knot complement. Three elements span that module over the polynomials in the meridian, and they satisfy relations given by a \(3\times3\) matrix of polynomials whose determinant has degree at most five. Let \(f\) be the coefficient of degree five. At \(A=-1\) the determinant has degree at least five by <a class="own" href="#r-Be32e9c54">Proposition NW 1.1</a>, so \(f(-1)\neq0\). An explicit element of the torus algebra also annihilates the empty skein. Once \(f\) is inverted, this element, the relations and the hypotheses on the slope together give finite generation of the skein module of the filling.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first choose coefficients with a positive numerator. Put \(p'=|p|\), so \(p'\neq0\). Put \(q'=q\) if \(p>0\) and \(q'=-q\) otherwise.</p>
+<p>We check that \(p'\neq4q'\). If \(p'=4q'\) and \(p>0\), then \(q\ge0\) and \(|p|=4|q|\), against the hypothesis. If \(p&lt;0\), then \(-p=-4q\) would give \(q\le0\) and again \(|p|=4|q|\).</p>
+<p>We check that \(p'\neq-4q'\) in the same way, by splitting on the sign of \(p\). In each case the equation forces \(|p|=4|q|\).</p>
+<p>The surgery with coefficients \((p',q')\) is the same surgery. Indeed, by <a class="ref leanonly">Manifold3.IsOrientedDehnSurgery.neg_coefficients</a>, changing the signs of both numbers of a coefficient gives the same manifold, and \((p',q')\) is \((p,q)\) or \((-p,-q)\).</p>
+<p>The conjugate tube of \(\mathcal T\) is zero-framed exactly when \(\mathcal T\) is, by <a class="ref leanonly">Knot.Tube.isZeroFramed_conj_iff</a>. So the conjugate tube is zero-framed.</p>
+<p>By <a class="ref leanonly">Skein.exists_fillingMap</a>, over \(\mathbb C[A,A^{-1}]\), a surgery has a filling map. It is a surjection from the skein module of the complement which, after the action of the boundary torus, factors through the solid torus. Call it \(h\).</p>
+<p>By <a class="ref leanonly">Skein.exists_figureEight_relations_coeffChange</a>, for the figure-eight knot there is a \(3\times3\) matrix \(c\) of polynomials. The degree of its determinant is at most \(5\). Over every ring and every value of the parameter, there are three elements \(S_j\) of the skein module of the complement that span over polynomials in the meridian. They satisfy the relations expressed by \(c\).</p>
+<p>Let \(d\) be the coefficient of \(X^5\) in \(\det c\). We now show that \(d\) does not vanish at \(-1\). Specialise to the ring \(\mathbb C\) with the evaluation at \(-1\), and take the three elements \(S_j\) it gives, with their spanning property and relations.</p>
+<p>By <a class="own" href="#r-Be32e9c54">Proposition NW 1.1</a>, the determinant of \(c\), with coefficients evaluated at \(-1\), has degree at least \(5\) as a polynomial. Evaluation commutes with the determinant, because it is a ring homomorphism.</p>
+<p>Since the degree is at most \(5\), it equals \(5\) exactly. Then the evaluated determinant is non-zero, and its leading coefficient is the evaluation of \(d\). A non-zero polynomial has non-zero leading coefficient, so \(d\) does not vanish at \(-1\).</p>
+<p>Next we show finite generation. Let \(B\) be the localisation of \(\mathbb C[A,A^{-1}]\) at the powers of \(d\). Apply the relations to \(B\), with the unit \(A\) mapped into \(B\). We get elements \(S_j\) spanning and satisfying the relations over \(B\).</p>
+<p>The determinant of \(c\) mapped to \(B\) has degree at most \(5\), by the degree bound and because mapping coefficients does not raise the degree. Its coefficient of \(X^5\) is the image of \(d\), which is a unit of \(B\).</p>
+<p>A lemma on surgeries says that a skein module of a surgery with a spanning relation matrix of degree at most \(5\), whose top coefficient is a unit, is finitely generated. It applies to the filling map \(h\), to \(p'\) and \(q'\), and to the conjugate tube. This shows that the skein module of \(M\) over \(B\) is finitely generated.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Bridge/Proofs/Skein/FigureEightFillingFinite.lean:57–128</span></summary><pre><code> by
+  -- a coefficient pair with positive first entry
+  obtain ⟨p', q', hp', h4a, h4b, hM'⟩ : ∃ (p' : ℕ) (q' : ℤ), p' ≠ 0 ∧ (p' : ℤ) ≠ 4 * q' ∧
+      (p' : ℤ) ≠ -(4 * q') ∧
+      Manifold3.IsOrientedDehnSurgery (Manifold.sphereOrientation 3) T ![(p' : ℤ)] ![q'] oM := by
+    refine ⟨p.natAbs, if 0 &lt; p then q else -q, Int.natAbs_ne_zero.2 hp, ?_, ?_, ?_⟩
+    · rw [Int.natCast_natAbs]
+      intro h
+      apply h4
+      rcases lt_or_gt_of_ne hp with hp0 | hp0
+      · rw [abs_of_neg hp0, if_neg hp0.not_gt] at h
+        rw [abs_of_neg hp0, abs_of_nonpos (show q ≤ 0 by omega)]
+        omega
+      · rw [abs_of_pos hp0, if_pos hp0] at h
+        rw [abs_of_pos hp0, abs_of_nonneg (show 0 ≤ q by omega)]
+        omega
+    · rw [Int.natCast_natAbs]
+      intro h
+      apply h4
+      rcases lt_or_gt_of_ne hp with hp0 | hp0
+      · rw [abs_of_neg hp0, if_neg hp0.not_gt] at h
+        rw [abs_of_neg hp0, abs_of_nonneg (show 0 ≤ q by omega)]
+        omega
+      · rw [abs_of_pos hp0, if_pos hp0] at h
+        rw [abs_of_pos hp0, abs_of_nonpos (show q ≤ 0 by omega)]
+        omega
+    · refine hM.neg_coefficients fun i =&gt; ?_
+      obtain rfl : i = 0 := Subsingleton.elim _ _
+      rcases lt_or_gt_of_ne hp with hp0 | hp0
+      · exact Or.inr ⟨by simp [abs_of_neg hp0], by simp [hp0.not_gt]⟩
+      · exact Or.inl ⟨by simp [abs_of_pos hp0], by simp [hp0]⟩
+  have hT' := (Knot.Tube.isZeroFramed_conj_iff T).2 hT
+  obtain ⟨h, -⟩ := exists_fillingMap hM' ℂ[T;T⁻¹] (LaurentPolynomial.isUnit_T (R := ℂ) 1).unit
+  obtain ⟨c, hdeg, hrel⟩ :=
+    exists_figureEight_relations_coeffChange h (Knot.Link.IsotopicB.refl _) hT'
+  refine ⟨c.det.coeff 5, ?_, ?_⟩
+  · -- at `A = -1` the degree is five
+    set ev : ℂ[T;T⁻¹] →+* ℂ := LaurentPolynomial.eval₂ (RingHom.id ℂ) (-1 : ℂˣ)
+    obtain ⟨S, -, hspan, hc⟩ := hrel ℂ ev (-1) (by simp [ev])
+    have h5 := five_le_natDegree_det_neg_one (Knot.Link.IsotopicB.refl _)
+      (A := (-1 : ℂˣ)) (by simp) ⟨T.conj, hT', h, rfl⟩ S hspan _ hc
+    rw [show (c.map (Polynomial.map ev)).det = c.det.map ev from
+      ((Polynomial.mapRingHom ev).map_det c).symm] at h5
+    have hle : (c.det.map ev).natDegree ≤ 5 := Polynomial.natDegree_map_le.trans hdeg
+    intro h0
+    have hne : c.det.map ev ≠ 0 := fun hz =&gt; by
+      rw [hz, Polynomial.natDegree_zero] at h5
+      omega
+    refine Polynomial.leadingCoeff_ne_zero.2 hne ?_
+    rw [Polynomial.leadingCoeff, show (c.det.map ev).natDegree = 5 by omega, Polynomial.coeff_map]
+    exact h0
+  · have hmap : ∀ f : ℂ[T;T⁻¹] →+* Localization.Away (c.det.coeff 5),
+        (c.map (Polynomial.map f)).det = c.det.map f :=
+      fun f =&gt; ((Polynomial.mapRingHom f).map_det c).symm
+    obtain ⟨S, hz, hspan, hc⟩ := hrel (Localization.Away (c.det.coeff 5))
+      (algebraMap ℂ[T;T⁻¹] (Localization.Away (c.det.coeff 5)))
+      (Units.map (algebraMap ℂ[T;T⁻¹] (Localization.Away (c.det.coeff 5))).toMonoidHom (LaurentPolynomial.isUnit_T (R := ℂ) 1).unit) rfl
+    refine moduleFinite_skeinModule_surgery_of_relations hp' h4a h4b hM' h
+      (Localization.Away (c.det.coeff 5)) _ S hz hspan _ hc ?_ ?_
+    · rw [hmap]
+      exact Polynomial.natDegree_map_le.trans hdeg
+    · rw [hmap, Polynomial.coeff_map]
+      exact IsLocalization.Away.algebraMap_isUnit _</code></pre></details>
+<p>The condition \(f(-1)\neq0\) means that \(A=-1\) survives the localisation. The hypothesis \(|p|\neq4|q|\) is the source of the exceptional slopes \(\pm4\) in the proof of <a class="own" href="#r-B22192693">Theorem NW 4.15</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> From skein modules to characters</h2>
+<p>Finite generation after inverting a polynomial does not yet give a dimension, and it remains to tie the skein module to the characters of the fundamental group. This is done in <a class="ext" href="../index.html#paper-nw-floer">[1]</a>, through specialisation at roots of unity.</p>
+<p><em>The lower bound.</em> Let \(M\) be a closed connected oriented 3-manifold. By <a class="ext" href="../index.html#Be13ca498">[1, Proposition NW 4.16]</a>, for each odd \(N\ge3\) there is a primitive \(2N\)-th root of unity \(A\) such that the number of characters is at most the dimension of the skein module over \(\mathbb C\) at \(A\), if that dimension is finite. Detcherry, Kalfagianni and Sikora (2023) prove the bound at every root of unity of order \(2N\) with \(N\) odd. The background for this bound is a theory of shadows: a linear functional on the skein module may have a character as its shadow, in the sense of <a class="ext" href="../index.html#B6fb6caa0">[1, Definition NW 4.24]</a>, and the characters that arise in this way form the set of <a class="ext" href="../index.html#Be5ac3b0e">[1, Definition NW 4.25]</a>.</p>
+<p>Two results describe which characters are shadows. The simplest characters, twice a homomorphism to \(\{\pm1\}\), are shadows by <a class="ext" href="../index.html#B77f30b5a">[1, Theorem NW 4.26]</a>. All characters are shadows by <a class="ext" href="../index.html#Bc7bda9ac">[1, Theorem NW 4.27]</a>, on the condition that functionals with abelian shadows exist on link complements in space. A third result, <a class="ext" href="../index.html#B0fe45bd6">[1, Theorem NW 4.37]</a>, concerns closed surfaces: it says that irreducible characters are Azumaya points of the skein algebra at a root of unity of odd order.</p>
+<p><em>The equality.</em> By <a class="ext" href="../index.html#Bc409a130">[1, Proposition NW 4.17]</a>, if the skein module is finitely generated away from a polynomial, and if the character ring satisfies a suitable bound, then the number of characters equals the dimension over \(\mathbb Q(A)\). In the proof of <a class="own" href="#r-B22192693">Theorem NW 4.15</a> the bound is that the dimension of the character ring is at most the number of characters. For the figure-eight knot, <a class="own" href="#r-Bdc80b035">Proposition NW 1.3</a> supplies the finite generation.</p>
+<p><em>Two routes.</em> Theorems B and C thus reach the same equality from different hypotheses. In <a class="own" href="#r-B11ee0384">Theorem NW 4.9</a> tameness controls the module over \(\mathbb Q[A,A^{-1}]\), and reducedness of the character scheme is assumed. In <a class="own" href="#r-B22192693">Theorem NW 4.15</a> neither is assumed: for the fillings of the figure-eight knot, finite generation and the bound on the character ring are established instead, and the fillings of \(T(2,2n+1)\) are treated by a separate step, not set out here. The fillings of the unknot have their own count, <a class="ext" href="../index.html#Bd94a6566">[1, Proposition NW 4.14]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> The comparison and its limit</h2>
+<p>With both sides expressed through characters, what is left is to put the counts together, and to see how far the agreement extends. This last stage is carried out in <a class="ext" href="../index.html#paper-nw-floer">[1]</a>.</p>
+<p><em>Homology spheres.</em> Let \(M\) be an integral homology sphere with finite reduced character scheme and tame skein module. Then <a class="own" href="#r-B43c5e285">Theorem NW 3.19</a> gives the Floer rank \(|X(M,x)|\), and <a class="own" href="#r-B11ee0384">Theorem NW 4.9</a> gives the skein dimension \(|X(M,x)|\). This is the content of the first part of <a class="own" href="#r-B0672b481">Theorem NW 4.6</a>.</p>
+<p><em>Fillings.</em> For a general filling the fundamental group need not be perfect, so Theorem A does not suffice. The proof of <a class="own" href="#r-B0672b481">Theorem NW 4.6</a> uses one step for the fillings of \(4_1\) and one for those of \(T(2,2n+1)\), each giving a common value for the two invariants; these are not set out here. The conclusion asserts only that a common value exists. When the hypotheses of <a class="own" href="#r-B22192693">Theorem NW 4.15</a> also hold, that theorem identifies the value, since it computes the skein dimension.</p>
+<p><em>The slope 4.</em> The slopes \(\pm4\) of the figure-eight knot are excluded in the proof of <a class="own" href="#r-B0672b481">Theorem NW 4.6</a>, and at slope \(4\) the exclusion cannot be avoided in our formal reading. There the skein dimension is at least \(7\) and the Floer rank in degree zero is \(5\), as described in <a class="ext" href="../index.html#paper-nw-floer">[1]</a>. Hence our formal reading of the second assertion of <a class="own" href="#r-Be7456b93">Statement NW 4.3</a> is contradicted by this manifold. The example is given by Gunningham, Jordan and Safronov, in Example 4.11 of version 5 of their 2019 paper. They state dimension \(7\) for the generic skein module and \(5\) for the completed one; the Floer rank \(5\) comes from the formal computation. Theorem 2 of Neithalath (2020) also applies to this slope, and gives the rank as the number of characters. The formal disproof has not been refereed by a mathematician.</p>
+<p>This does not affect Theorems A to D, none of which assumes the conjecture. It does indicate that, in our formal reading, some hypothesis is needed for the two invariants to agree.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-nw-figure-eight">[2]</a> supplies the topology and the skein theory: links, tubes and surgery in \(S^3\), framed links, skein modules and algebras, quantum tori, and the action at a boundary torus. Its main result is the finiteness theorem for fillings of the figure-eight knot, <a class="own" href="#r-Bdc80b035">Proposition NW 1.3</a>, used in Section 6 and from there in Theorem C. It also provides the Heegaard splittings on which Sections 4 and 5 rest.</p>
+<p><a class="ext" href="../index.html#paper-nw-floer">[1]</a> contains the remaining stages. For Section 4 it constructs the framed pair of a marked splitting and the twisted vanishing cycles; for Section 5 it defines the rank of framed Floer cohomology and proves the count for rigid groups, <a class="own" href="#r-Bbbee68d1">Proposition NW 3.18</a>. For Sections 7 and 8 it develops the shadow theory at roots of unity, proves the skein dimension results, and treats the general conjecture, <a class="own" href="#r-Be7456b93">Statement NW 4.3</a>, whose formal reading is contradicted.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Skein modules of three-manifolds and framed Floer cohomology</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-nw-floer"><em>Framed Floer cohomology, character counts and the skein dimension of three-manifolds</em></a></li><li value="2"><a href="../index.html#paper-nw-figure-eight"><em>Skein modules, knots and surgery, and the figure-eight knot</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-abouzaid-manolescu-sheaf-theoretic-model">Abouzaid, Manolescu (2020), A sheaf-theoretic model for SL(2,C) Floer homology. <a href="https://arxiv.org/abs/1708.00289">https://arxiv.org/abs/1708.00289</a></li><li id="lit-berest-samuelson-double-affine-hecke">Berest, Samuelson (2014), Double affine Hecke algebras and generalized Jones polynomials. <a href="https://arxiv.org/abs/1402.6032">https://arxiv.org/abs/1402.6032</a></li><li id="lit-chesebro-closed-surfaces-character-varieties">Chesebro (2012), Closed surfaces and character varieties. <a href="https://arxiv.org/abs/1201.2131">https://arxiv.org/abs/1201.2131</a></li><li id="lit-clay-rolfsen-ordered-groups">Clay, Rolfsen (2015), Ordered groups and topology. <a href="https://arxiv.org/abs/1511.05088">https://arxiv.org/abs/1511.05088</a></li><li id="lit-detcherry-kalfagianni-sikora-small-manifolds">Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds. <a href="https://arxiv.org/abs/2305.16188">https://arxiv.org/abs/2305.16188</a></li><li id="lit-frohman-gelca-torus">Frohman, Gelca (2000), Skein modules and the noncommutative torus. <a href="https://arxiv.org/abs/math/9806107">https://arxiv.org/abs/math/9806107</a></li><li id="lit-kegel-legendrian-knot-complement">Kegel (2016), The Legendrian knot complement problem. <a href="https://arxiv.org/abs/1604.05196">https://arxiv.org/abs/1604.05196</a></li><li id="lit-lyubashenko-invariants-mcg">Lyubashenko (1995), Invariants of 3-manifolds and projective representations of mapping class groups via quantum groups at roots of unity. <a href="https://arxiv.org/abs/hep-th/9405167">https://arxiv.org/abs/hep-th/9405167</a></li><li id="lit-ni-null-homotopic-property-r">Ni (2022), Null-homotopic knots have Property R. <a href="https://arxiv.org/abs/2201.10613">https://arxiv.org/abs/2201.10613</a></li><li id="lit-ozsvath-szabo-holomorphic-disks">Ozsváth, Szabó (2001), Holomorphic disks and topological invariants for closed three-manifolds. <a href="https://arxiv.org/abs/math/0101206">https://arxiv.org/abs/math/0101206</a></li><li id="lit-przytycki-fundamentals-kbsm">Przytycki (1999), Fundamentals of Kauffman bracket skein modules. <a href="https://arxiv.org/abs/math/9809113">https://arxiv.org/abs/math/9809113</a></li><li id="lit-przytycki-sikora">Przytycki, Sikora (2000), On skein algebras and Sl2(C)-character varieties. <a href="https://arxiv.org/abs/q-alg/9705011">https://arxiv.org/abs/q-alg/9705011</a></li><li id="lit-purcell-hyperbolic-knot-theory">Purcell (2020), Hyperbolic Knot Theory. <a href="https://arxiv.org/abs/2002.12652">https://arxiv.org/abs/2002.12652</a></li><li id="lit-sarkar-wang-algorithm-heegaard-floer">Sarkar, Wang (2006), An algorithm for computing some Heegaard Floer homologies. <a href="https://arxiv.org/abs/math/0607777">https://arxiv.org/abs/math/0607777</a></li><li id="lit-sikora-sln-character-varieties-graphs">Sikora (2001), SL_n-character varieties as spaces of graphs. <a href="https://arxiv.org/abs/math/9806016">https://arxiv.org/abs/math/9806016</a></li><li id="lit-sikora-character-varieties">Sikora (2012), Character varieties. <a href="https://arxiv.org/abs/0902.2589">https://arxiv.org/abs/0902.2589</a></li><li id="lit-thurston-gt3m-notes">Thurston (1980), The Geometry and Topology of Three-Manifolds. <a href="https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf">https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Abouzaid, Manolescu (2020), A sheaf-theoretic model for SL(2,C) Floer homology (local computations)</li><li>Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds (character count)</li><li>Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds</li><li>Neithalath (2020), SL(2,C) Floer cohomology for surgeries on some knots (Floer side for fillings)</li><li>Boden, Curtis (2006), The SL2(C) Casson invariant for Seifert fibered homology spheres and surgeries on twist knots (irreducible character count for 4_1)</li><li>Gunningham, Jordan, Safronov (2019), The finiteness conjecture for skein modules [suggested]</li><li>Gunningham, Safronov (2023), Deformation quantization and perverse sheaves [stated as a conjecture]</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

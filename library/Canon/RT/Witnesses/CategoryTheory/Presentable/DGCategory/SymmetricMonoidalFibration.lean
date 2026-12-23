@@ -1,0 +1,5 @@
+import Canon.CategoryTheory.Presentable.DGCategory.SymmetricMonoidalFibration
+
+namespace RT.Witnesses.CategoryTheory.Presentable.DGCategory.SymmetricMonoidalFibration
+
+end RT.Witnesses.CategoryTheory.Presentable.DGCategory.SymmetricMonoidalFibration

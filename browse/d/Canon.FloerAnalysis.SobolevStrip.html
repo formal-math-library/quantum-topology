@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FloerAnalysis.SobolevStrip</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FloerAnalysis.SobolevStrip</h1><p class="quiet">2 declarations. <a href="../../library/Canon/FloerAnalysis/SobolevStrip.lean">Lean file</a></p><section id="FloerAnalysis.sobolevSpace"><h2>first-order Sobolev space on a plane domain</h2><p class="lean">definition <code>FloerAnalysis.sobolevSpace</code></p><p>The Sobolev space <code>W<sup>1,p</sup></code> of maps on the plane domain <code>U</code> with values in <code>V</code>: the classes <code>ξ</code> in <code>L<sup>p</sup></code> with values in <code>V × V × V</code> whose second component is a weak derivative of the first in the direction of the first coordinate and whose third one is one in the direction of the second coordinate.  The first component is the map, the other two its partial derivatives, which are kept as data.</p><dl><dt>See more</dt><dd>standard; <a href="../s/ozsvath-szabo-holomorphic-disks.html">Ozsváth, Szabó (2001)</a> p.27; <a href="../s/ozsvath-szabo-holomorphic-disks.html">Ozsváth, Szabó (2001)</a> p.21</dd><dt>Convention</dt><dd>order one, no weight (<code>δ = 0</code>, as on pp. 21, 27), trivial bundle <code>V</code>, flat connection; test functions live in the interior of <code>U</code>, meant open up to a null set, as the closed strip (else only the interior is constrained); norm: <code>L<sup>p</sup></code> of the max of map and partials, an equivalent one.</dd></dl><pre><code>def sobolevSpace (U : Set (ℝ × ℝ)) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
+    Submodule ℝ (Lp (V × V × V) p (volume.restrict U)) where
+  carrier := {ξ | HasWeakPartial U (1, 0) (fun x =&gt; (ξ x).1) (fun x =&gt; (ξ x).2.1) ∧
+    HasWeakPartial U (0, 1) (fun x =&gt; (ξ x).1) (fun x =&gt; (ξ x).2.2)}
+  add_mem' {ξ η} hξ hη := by
+    have h := Lp.coeFn_add ξ η
+    refine ⟨(hξ.1.add hη.1).congr ?_ ?_, (hξ.2.add hη.2).congr ?_ ?_⟩ &lt;;&gt;
+    · filter_upwards [h] with x hx
+      rw [hx]
+      rfl
+  zero_mem' := by
+    have h := Lp.coeFn_zero (V × V × V) p (volume.restrict U)
+    refine ⟨(hasWeakPartial_zero U _).congr ?_ ?_, (hasWeakPartial_zero U _).congr ?_ ?_⟩ &lt;;&gt;
+    · filter_upwards [h] with x hx
+      rw [hx]
+      rfl
+  smul_mem' c ξ hξ := by
+    have h := Lp.coeFn_smul c ξ
+    refine ⟨(hξ.1.const_smul c).congr ?_ ?_, (hξ.2.const_smul c).congr ?_ ?_⟩ &lt;;&gt;
+    · filter_upwards [h] with x hx
+      rw [hx]
+      rfl</code></pre><details><summary>In English</summary><p>Let <code>V</code> be a complete real normed space, let <code>U</code> be any subset of the plane ℝ × ℝ, and let <code>p</code> be an extended nonnegative real number with 1 ≤ <code>p</code>; the value infinity is allowed. Then <code>sobolevSpace V U p</code> is a real linear subspace of the L<sup>p</sup> space of classes of functions with values in <code>V × V × V</code>, taken with respect to Lebesgue measure restricted to <code>U</code>. A class ξ, with components (f, g, h), belongs to it exactly when two conditions hold. First, g is a weak derivative of f on <code>U</code> along the vector (1, 0), in the sense of <code>HasWeakPartial</code>. Second, h is a weak derivative of f on <code>U</code> along the vector (0, 1), in the same sense. Here <code>HasWeakPartial U v f g</code> means the following for every smooth function w from the plane to the reals with compact support, whose topological support lies in the interior of <code>U</code>. The products of w with g and of the derivative of w along v with f are both integrable over <code>U</code>, and the integral over <code>U</code> of the first product is minus the integral over <code>U</code> of the second.</p></details></section><section id="FloerAnalysis.stripBoundarySpace"><h2>first-order Sobolev space on the strip with boundary conditions</h2><p class="lean">definition <code>FloerAnalysis.stripBoundarySpace</code></p><p>The space of maps of class <code>W<sup>1,p</sup></code> on the strip <code>[0, 1] × ℝ</code>, in the coordinates <code>(s, t)</code>, with <code>ξ (0, t)</code> in <code>F₀ t</code> and <code>ξ (1, t)</code> in <code>F₁ t</code> for every <code>t</code>: the elements of the Sobolev space with a representative continuous on the closed strip whose values on the two edges lie in these subspaces.  Such a representative is unique on the strip.</p><dl><dt>See more</dt><dd><a href="../s/ozsvath-szabo-holomorphic-disks.html">Ozsváth, Szabó (2001)</a> p.27; <a href="../s/ozsvath-szabo-holomorphic-disks.html">Ozsváth, Szabó (2001)</a> p.21</dd><dt>Convention</dt><dd><code>F₀</code> is the condition at <code>s = 0</code>, <code>F₁</code> at <code>s = 1</code> (p. 27 numbers the other way), any families of subspaces; no weight; edge values: of the representative continuous on the closed strip, which exists for <code>2 &lt; p</code>; for <code>p ≤ 2</code>, not in the source, only maps with one belong; p. 27's <code>∂f = 0</code> left out.</dd></dl><pre><code>def stripBoundarySpace (F₀ F₁ : ℝ → Submodule ℝ V) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
+    Submodule ℝ (Lp (V × V × V) p (volume.restrict (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ)))) where
+  carrier := {ξ | ξ ∈ sobolevSpace V (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ)) p ∧ ∃ u : ℝ × ℝ → V, ContinuousOn u (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ)) ∧
+    (fun x =&gt; (ξ x).1) =ᵐ[volume.restrict (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ))] u ∧
+    ∀ t : ℝ, u (0, t) ∈ F₀ t ∧ u (1, t) ∈ F₁ t}
+  add_mem' {ξ η} := by
+    rintro ⟨hξ, u, hu, he, hb⟩ ⟨hη, u', hu', he', hb'⟩
+    refine ⟨add_mem hξ hη, u + u', hu.add hu', ?_,
+      fun t =&gt; ⟨add_mem (hb t).1 (hb' t).1, add_mem (hb t).2 (hb' t).2⟩⟩
+    filter_upwards [Lp.coeFn_add ξ η, he, he'] with x hx h₁ h₂
+    rw [hx]
+    simp [h₁, h₂]
+  zero_mem' := by
+    refine ⟨zero_mem _, 0, continuousOn_const, ?_, fun t =&gt; ⟨zero_mem _, zero_mem _⟩⟩
+    filter_upwards [Lp.coeFn_zero (V × V × V) p (volume.restrict (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ)))] with x hx
+    rw [hx]
+    rfl
+  smul_mem' c ξ := by
+    rintro ⟨hξ, u, hu, he, hb⟩
+    refine ⟨Submodule.smul_mem _ c hξ, c • u, hu.const_smul c, ?_,
+      fun t =&gt; ⟨Submodule.smul_mem _ c (hb t).1, Submodule.smul_mem _ c (hb t).2⟩⟩
+    filter_upwards [Lp.coeFn_smul c ξ, he] with x hx h₁
+    rw [hx]
+    simp [h₁]</code></pre><details><summary>In English</summary><p>Let <code>V</code> be a complete real normed space, and let <code>F₀</code> and <code>F₁</code> be any functions assigning to each real number t a real linear subspace of <code>V</code>. Let <code>p</code> be an extended nonnegative real number with 1 ≤ <code>p</code>; the value infinity is allowed. Write S for the closed strip [0, 1] × ℝ. Then <code>stripBoundarySpace F₀ F₁ p</code> is a real linear subspace of the L<sup>p</sup> space of classes of functions with values in <code>V × V × V</code>, taken with respect to Lebesgue measure restricted to S. A class ξ belongs to it exactly when two conditions hold. First, ξ belongs to <code>sobolevSpace V S p</code>. Second, there is a function u from the plane to <code>V</code> that is continuous on S, equals the first component of ξ almost everywhere on S, and satisfies u(0, t) ∈ <code>F₀ t</code> and u(1, t) ∈ <code>F₁ t</code> for every real t.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.FloerAnalysis.CauchyRiemann.html#FloerAnalysis.IsCauchyRiemannOperator">D is the perturbed Cauchy–Riemann operator with zeroth-order term A on the strip</a> <code>FloerAnalysis.IsCauchyRiemannOperator</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

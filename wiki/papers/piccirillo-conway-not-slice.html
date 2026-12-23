@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Conway knot is not slice: traces, Rasmussen's invariant and an explicit companion</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>The Conway knot is not slice: traces, Rasmussen's invariant and an explicit companion</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="piccirillo-conway-not-slice-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We outline a formal proof of Piccirillo's theorem that the Conway knot does not bound a smooth disc in the 4-ball. The same conclusion holds for every knot whose mirror image is a Conway knot. Rasmussen's invariant vanishes on the Conway knot, so it gives no direct obstruction. The proof passes instead to a companion knot with the same 0-trace and non-zero Rasmussen invariant. We outline the formal proof of the trace embedding lemma: every knot has a 0-trace, and a knot is smoothly slice exactly when its 0-trace embeds smoothly in the 4-sphere, or equivalently in Euclidean 4-space. We also outline the formal proofs that Rasmussen's invariant vanishes on smoothly slice knots, as the genus-zero case of the slice-genus bound, and that it does not vanish on Piccirillo's knot, given by a diagram with 55 crossings, by means of an explicit cycle in Lee homology whose properties are checked by finite computation. The companion is built by a chain of slides of polygonal links with integer vertices. In a sharper form, with the corner of the handle rounded smoothly, a single oriented 4-manifold is, up to oriented diffeomorphism, the 0-trace of both knots.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><em>The question.</em> A knot in the 3-sphere is smoothly slice when it bounds a smooth disc properly embedded in the 4-ball. We treat one knot, the Conway knot \(C\), and outline a formal proof that it is not smoothly slice. This is a theorem of Piccirillo (2020). What makes the knot resistant to a direct attack by the invariant used here is that Rasmussen's invariant, which vanishes on slice knots, also vanishes on \(C\) <a class="ext" href="../index.html#Bfc2bf648">[1, Proposition LZ 3.14]</a>. One therefore needs a way to move the question from \(C\) to another knot.</p>
+<p><em>History.</em> The means of moving the question is the trace embedding lemma. As best we can tell, it goes back to Fox and Milnor (1966), with an early use in Kirby and Melvin (1978); Piccirillo (2020) treats it as folklore. The vanishing of the invariant \(s\) on slice knots is due to Rasmussen (2010). The companion of the Conway knot, the non-vanishing of its invariant and the resulting theorem are due to Piccirillo (2020). The companion is built there with dualizable patterns, a construction that the paper traces to Akbulut. For further reading we point to Beke and Hayden (2025) and to Rasmussen (2010).</p>
+<p><em>The Conway knot.</em> Theorem A states that no Conway knot is smoothly slice, and that the same holds for a knot whose mirror image is a Conway knot <a class="own" href="#r-Ba238955e">Theorem LZ 3.21</a>. Theorem B gives the geometric reason. Every Conway knot has a companion \(K'\) with \(s(K')\neq0\), not isotopic to \(C\), to its mirror image or to its reverse, such that one oriented 4-manifold serves as the 0-trace of both knots, up to oriented diffeomorphism <a class="own" href="#r-B709075cf">Theorem LZ 3.23a</a>.</p>
+<p><em>Traces and sliceness.</em> Theorem C is the trace embedding lemma. It states that every knot has a 0-trace, that smooth sliceness is equivalent to a smooth embedding of any 0-trace in \(S^4\) or in \(\mathbb R^4\), and that two knots with diffeomorphic 0-traces are both slice or both not slice <a class="own" href="#r-B6f88821b">Theorem LZ 1.22</a>.</p>
+<p><em>Rasmussen's invariant.</em> Theorem D states that \(s(K)=0\) for every smoothly slice knot \(K\) <a class="own" href="#r-Bd2090ebb">Theorem LZ 2.3</a>. Theorem E states that the knot given by our diagram of Piccirillo's knot <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a> exists and has non-zero invariant <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>. The two theorems work in opposite directions: the first turns a non-zero value into an obstruction, and the second supplies such a value.</p>
+<p><em>How the statements stand to the literature.</em> Some of our statements are set up differently from those in the literature, and we list the differences.</p>
+<ul><li>For the trace embedding lemma, Beke and Hayden (2025) embed the trace in \(\mathbb R^4\). Piccirillo (2020) embeds it in \(S^4\) and also states the consequence for knots with diffeomorphic traces. Theorem C contains all of these statements <a class="own" href="#r-B6f88821b">Theorem LZ 1.22</a>.</li><li>Theorem D is not a separate theorem in Rasmussen (2010). It is the genus-zero case of the inequality between \(|s(K)|\) and twice the slice genus <a class="own" href="#r-Bd2090ebb">Theorem LZ 2.3</a>. We outline the formal proof of that inequality as well. For the second half of the bound it reads a movie backwards, where Rasmussen (2010) passes to the mirror image <a class="own" href="#r-Be76ee8a6">Theorem LZ 2.7</a>.</li><li>Theorem E concerns the knot with one explicit diagram. It is narrower than a computation of the invariant: it asserts that the value is not zero, and leaves out the precise value. The proof also differs. Piccirillo (2020) computes the Khovanov homology of the knot and reads the value off it; we check an explicit cycle in Lee homology instead <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>.</li><li>Piccirillo (2020) names the companion, whereas Theorem B only asserts that there is a knot \(K'\) with the same 0-trace and \(s(K')\neq0\). In the proof, \(K'\) is the mirror image of Piccirillo's knot, up to direction. Theorem B adds three non-isotopies and an oriented diffeomorphism of traces with a smooth corner <a class="own" href="#r-B709075cf">Theorem LZ 3.23a</a>.</li><li>Theorem A excludes smooth discs only. It says nothing about locally flat discs <a class="own" href="#r-Ba238955e">Theorem LZ 3.21</a>.</li></ul>
+<p><em>Strategy.</em> Suppose that a knot \(K'\) has a 0-trace diffeomorphic to one of \(C\). If \(C\) were slice, then \(K'\) would be slice by Theorem C, and \(s(K')\) would vanish by Theorem D. So a companion with \(s(K')\neq0\) shows that \(C\) is not slice; this is the content of <a class="ext" href="../index.html#Be4d53f1a">[1, Proposition LZ 3.18]</a>. The remaining work is to produce the companion. We do so by a chain of slides of polygonal links, which starts from a link with a Conway component and ends at a polygon whose roundings have non-zero invariant <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a>. The last polygon is compared with a mirrored polygon of Piccirillo's knot through a common diagram code <a class="ext" href="../index.html#B515ca85f">[1, Theorem LZ 3.92]</a>.</p>
+<p><em>Organisation.</em> Section 2 fixes the conventions and Section 3 states the main results. Section 4 treats traces and sliceness. Section 5 outlines the formal proof of the slice-genus bound for Rasmussen's invariant, and Section 6 treats Piccirillo's knot. Section 7 describes the construction of the companion, and Section 8 explains how it follows that the Conway knot is not slice. Section 9 is a guide to the background. All stages are carried out in detail in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>, and we cite the individual results there.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p><em>Conventions.</em> Smooth means of class \(C^\infty\). A <em>smooth 4-manifold</em> is a topological space with an atlas modelled on the half-space of \(\mathbb R^4\) and a smooth structure, so it may have boundary; no separation or countability condition is included in the term. For oriented smooth 4-manifolds we write \((W,o)\cong(W',o')\) when there is a smooth diffeomorphism from \(W\) to \(W'\) whose derivative carries \(o\) to \(o'\). Orientations of manifolds are those of <a class="ext" href="../index.html#B394fbd8e">[1, Definition LZ 3.1]</a>. A <em>knot</em> is a link with one component in \(S^3\), unless another ambient space is named.</p>
+<div class="recall"><p>A <em>link</em> with \(n\) components in a Hausdorff smooth manifold is a numbered family of smooth \(2\pi\)-periodic curves with nowhere vanishing derivative. The curves are pairwise disjoint, and each is injective up to its period. Links are therefore parametrised, and their components are oriented and numbered.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 17; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 18; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 20.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Be195df17">[1, Definition LZ 1.1]</a></summary><div class="stmt exact"><p>Let \(E\) be a real normed space and \(H\) a topological space. Let \(I\) be a model with corners on \(E\) with values in \(H\). Let \(M\) be a topological space with a charted space structure modelled on \(H\). Let \(n\) be a natural number.</p>
+<p>A <em>link</em> with \(n\) components in \(M\) consists of the following data.</p>
+<ol>
+<li>The space \(M\) is a \(C^\infty\) manifold with respect to \(I\).</li>
+<li>The space \(M\) is Hausdorff.</li>
+<li>For each \(i\in\{0,\dots,n-1\}\), a map \(L_i\colon\mathbb R\to M\), called the \(i\)-th component.</li>
+<li>Each \(L_i\) is smooth.</li>
+<li>Each \(L_i\) has period \(2\pi\).</li>
+<li>The differential of each \(L_i\) is nonzero at every parameter \(t\in\mathbb R\).</li>
+<li>For all \(i,j\) and all \(s,t\in\mathbb R\), if \(L_i(s)=L_j(t)\), then \(i=j\) and \(s-t\) is an integer multiple of \(2\pi\).</li>
+</ol>
+<p>The number \(n\) may be zero.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Knot.Link</code> <span class="loc">Canon/Knot/Basic.lean:39–69</span></summary><pre><code>/-- A parametrized link with `n` components in a Hausdorff smooth manifold `M` modelled on `I`: a
+smooth embedding of the disjoint union of `n` circles into `M`.  The ambient space is part of the
+notion: `M` is a smooth manifold and a Hausdorff space (the fields `isManifold` and `t2Space`; a
+space that is not one carries no link), so that smoothness of a curve does not depend on the
+charts and an injective immersion of the circles is an embedding.  The `i`-th circle is
+`ℝ / 2πℤ`, so the `i`-th component is a smooth `2π`-periodic curve `toFun i : ℝ → M`; its
+differential vanishes nowhere, and two parameters (on the same or on different components) have
+the same image only if they are the same point of the same circle.  The number `n` of components
+may be zero (the empty link); a parametrized knot is a link with one component.
+
+See more: cdm-vassiliev-book p.17
+See more: cdm-vassiliev-book p.18
+See more: cdm-vassiliev-book p.20
+Convention: the parametrizing circle is `ℝ` modulo `2π`, as for the circle `{(cos t, sin t)}`; the ambient space is any Hausdorff smooth manifold, of any dimension and possibly with boundary, the source's case being `ℝ³`; the number of components may be zero. -/
+structure Link (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
+    (n : ℕ) where
+  /-- The ambient space is a smooth manifold: its charts are smoothly compatible. -/
+  [isManifold : IsManifold I ∞ M]
+  /-- The ambient space is a Hausdorff space. -/
+  [t2Space : T2Space M]
+  /-- The `i`-th component, as a periodic curve. -/
+  toFun (i : Fin n) : ℝ → M
+  /-- Each component is a smooth curve. -/
+  contMDiff' (i : Fin n) : ContMDiff 𝓘(ℝ, ℝ) I ∞ (toFun i)
+  /-- Each component has period `2π`. -/
+  periodic' (i : Fin n) : Function.Periodic (toFun i) (2 * Real.pi)
+  /-- The differential of each component vanishes nowhere. -/
+  mfderiv_ne_zero' (i : Fin n) (t : ℝ) : mfderiv 𝓘(ℝ, ℝ) I (toFun i) t ≠ 0
+  /-- Distinct points of the circles have distinct images. -/
+  injective' (i j : Fin n) (s t : ℝ) :
+    toFun i s = toFun j t → i = j ∧ ∃ k : ℤ, s - t = k * (2 * Real.pi)</code></pre></details></div>
+<div class="recall"><p>Two links are <em>isotopic</em> when they are joined by a family of links that depends smoothly on the parameter of the family and on the parameter of the curves jointly. Numbering and direction of the components are kept.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 19; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B83b9036a">[1, Definition LZ 1.4]</a></summary><div class="stmt exact"><p>Let \(L\) and \(L'\) be links with \(n\) components in \(M\). The links \(L\) and \(L'\) are <em>isotopic</em>, written \(L\simeq L'\), when the following holds.</p>
+<p>There is a family of links \(F_u\), for \(u\in\mathbb R\), each with \(n\) components in \(M\). For every \(i\), the map \((u,t)\mapsto F_u(i)(t)\) from \(\mathbb R\times\mathbb R\) to \(M\) is \(C^\infty\). Moreover \(F_0=L\) and \(F_1=L'\).</p>
+<p>Components keep their numbering and direction, so this is isotopy of oriented links with numbered components.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.IsotopicB</code> <span class="loc">Canon/Knot/Basic.lean:346–357</span></summary><pre><code>/-- Two parametrized links are isotopic if a smooth isotopy carries one to the other: there is a
+family `F u` of links, depending smoothly on the real parameter `u` jointly with the parameter of
+the circles, with `F 0 = L` and `F 1 = L'`.  Components keep their labels and their orientations:
+this is the equivalence of oriented links with numbered components.
+
+See more: cdm-vassiliev-book p.19
+See more: cdm-vassiliev-book p.21
+Convention: the parameter of the family runs over the whole real line and the two links sit at `0` and `1`; a smooth family over any interval reduces to this by a smooth change of parameter. -/
+def IsotopicB (L L' : Link I M n) : Prop :=
+  ∃ F : ℝ → Link I M n,
+    (∀ i, ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ fun p : ℝ × ℝ =&gt; F p.1 i p.2) ∧
+      F 0 = L ∧ F 1 = L'</code></pre></details></div>
+<div class="recall"><p>The <em>reverse</em> \(L^{\mathrm{rev}}\) of a link \(L\) is obtained by running through every component in the opposite direction.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 23.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B95ce4cf6">[1, Definition LZ 1.3]</a></summary><div class="stmt exact"><p>Let \(L\) be a link with \(n\) components in \(M\). The <em>reverse</em> \(L^{\mathrm{rev}}\) of \(L\) is the link with \(n\) components obtained from \(L\) by reversing the direction of every component.</p>
+<p>Its \(i\)-th component is \(t\mapsto L_i(-t)\), for every \(i\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.reverse</code> <span class="loc">Canon/Knot/Basic.lean:225–230</span></summary><pre><code>/-- The reverse (or inverse) of a link: every component is composed with the reversal `t ↦ -t` of
+the parametrizing circle, so that it carries the opposite orientation.
+
+See more: cdm-vassiliev-book p.23
+Convention: the parametrization reversal of the circle `ℝ` modulo `2π` is `t ↦ -t`; for a link with several components, every component is reversed. -/
+def reverse (L : Link I M n) : Link I M n := L.reorient fun _ =&gt; true</code></pre></details></div>
+<p>We write \(\overline K\) for the mirror image of a knot \(K\) in the 3-sphere <a class="ext" href="../index.html#B455c749a">[1, Definition LZ 3.7]</a>. Links of \(\mathbb R^3\) are seen in \(S^3\) through the inverse stereographic projection \(\sigma\) <a class="ext" href="../index.html#B5f8a62ed">[1, Definition LZ 1.7]</a>.</p>
+<div class="recall"><p>A knot is <em>smoothly slice</em> when the infimum of the genera of its slice surfaces is \(0\). Informally, it bounds a smooth disc properly embedded in \(B^4\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-beke-hayden-tour-dimension-four">Beke and Hayden (2025)</a>, p. 19; <a class="lit" href="#lit-livingston-survey-knot-concordance">Livingston (2003)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a></summary><div class="stmt exact"><p>Let \(K\) be a link with one component in \(S^3\), that is, a knot. The knot \(K\) is <em>slice</em> when the following holds.</p>
+<p>Consider the set of natural numbers \(g\) for which there is a set \(S\subseteq\mathbb R^4\) that is a slice surface of genus \(g\) of \(K\), in the sense of the predicate <code>Knot.IsSlice.IsSurface</code>. The infimum of this set is \(0\).</p>
+<p>The infimum of the empty set of natural numbers is \(0\), so a knot with no such surface would also be slice.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.IsSlice</code> <span class="loc">Canon/Knot/SliceKnot.lean:49–60</span></summary><pre><code>/-- A knot `K` of the three-sphere, the boundary of the closed unit ball `B⁴` of `ℝ⁴`, is
+**slice** when its slice genus is zero.  The slice genus is the least genus of a slice surface
+of `K`: a compact connected orientable surface smoothly embedded in `B⁴` whose boundary lies in
+the sphere and is `K`.
+
+See more: beke-hayden-tour-dimension-four p.19
+See more: livingston-survey-knot-concordance p.4
+See more: beke-hayden-tour-dimension-four p.19
+See more: livingston-survey-knot-concordance p.4
+Convention: smooth category, and embedded is read with adapted charts; the least genus is an infimum of natural numbers, and every knot has slice surfaces, so the value `0` of `sInf` on the empty set does not occur; the surfaces are orientable and carry no chosen orientation. -/
+def IsSlice (K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) : Prop :=
+  sInf {g | ∃ S, IsSlice.IsSurface K S g} = 0</code></pre></details></div>
+<p><em>Remark.</em> By convention the infimum of the empty set of natural numbers is \(0\), so a knot without slice surfaces would count as slice under <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a>. This case does not arise: the proof of <a class="own" href="#r-Be76ee8a6">Theorem LZ 2.7</a> uses that every knot has a slice surface. The notion of slice surface is written out twice, with the same three conditions. Hence a knot is slice exactly when its slice genus \(g_4(K)\), in the sense of <a class="ext" href="../index.html#B57673549">[1, Definition LZ 2.12]</a>, is zero.</p>
+<div class="recall"><p>A <em>tube</em> of a link thickens each component \(L_i\) to a smooth map \(T_i(t,w)\), with \(t\) real and \(w\) complex, that restricts to \(L_i\) at \(w=0\). The maps have injective differential, are injective up to the period in \(t\), and have disjoint images for different components.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 14.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3c3a9723">[1, Definition LZ 1.17]</a></summary><div class="stmt exact"><p>Let \(M\) be a topological space with a charted space structure modelled on Euclidean 3-space. Let \(L\) be a link with \(n\) components in \(M\).</p>
+<p>A <em>tube</em> \(T\) of \(L\) consists of the following data.</p>
+<ol>
+<li>For each \(i\in\{0,\dots,n-1\}\), a map \(T_i\colon\mathbb R\times\mathbb C\to M\), written \((t,w)\mapsto T_i(t,w)\).</li>
+<li>Each \(T_i\) is smooth.</li>
+<li>\(T_i(t+2\pi,w)=T_i(t,w)\) for all \(t\in\mathbb R\) and \(w\in\mathbb C\).</li>
+<li>The differential of \(T_i\) is injective at every point of \(\mathbb R\times\mathbb C\).</li>
+<li>For all \(i,j\), all \(s,t\in\mathbb R\) and all \(w,w'\in\mathbb C\), if \(T_i(s,w)=T_j(t,w')\), then \(i=j\) and \(w=w'\) and \(s-t\) is an integer multiple of \(2\pi\).</li>
+<li>\(T_i(t,0)=L_i(t)\) for all \(i\) and all \(t\in\mathbb R\).</li>
+</ol>
+<p>The solid torus of the \(i\)-th component is the image of \(w\) in the closed unit disc.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Knot.Tube</code> <span class="loc">Canon/Knot/Tube.lean:32–55</span></summary><pre><code>/-- A tubular neighbourhood of the link `L` in the 3-manifold `M`: for each component an
+embedding of the solid torus `S¹ × D²` whose core `S¹ × {0}` is that component, the solid tori of
+distinct components being disjoint.  The `i`-th solid torus is parametrized by
+`toFun i : ℝ × ℂ → M`, a smooth map with injective differential that is `2π`-periodic in the first
+variable and otherwise injective; the disc `D²` is the closed unit disc of `ℂ`, and the map embeds
+all of `S¹ × ℂ`, so that the solid torus comes with a collar.
+
+See more: purcell-hyperbolic-knot-theory p.14
+Convention: a tubular neighbourhood as in differential topology: a smooth embedding of the plane bundle S¹ × ℂ over each component, whose closed unit disc bundle is the source's solid torus S¹ × D²; S¹ is ℝ modulo 2π, as for links; any number of components, any 3-manifold. -/
+structure Tube (L : Link (𝓡 3) M n) where
+  /-- The parametrization of the `i`-th solid torus. -/
+  toFun (i : Fin n) : ℝ × ℂ → M
+  /-- Each parametrization is smooth. -/
+  contMDiff' (i : Fin n) : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) (𝓡 3) ∞ (toFun i)
+  /-- Each parametrization has period `2π` in the first variable. -/
+  periodic' (i : Fin n) (t : ℝ) (w : ℂ) : toFun i (t + 2 * Real.pi, w) = toFun i (t, w)
+  /-- The differential of each parametrization is injective. -/
+  mfderiv_injective' (i : Fin n) (p : ℝ × ℂ) :
+    Function.Injective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) (𝓡 3) (toFun i) p)
+  /-- Distinct points of the solid tori have distinct images. -/
+  injective' (i j : Fin n) (s t : ℝ) (w w' : ℂ) (h : toFun i (s, w) = toFun j (t, w')) :
+    i = j ∧ w = w' ∧ ∃ k : ℤ, s - t = k * (2 * Real.pi)
+  /-- The core of the `i`-th solid torus is the `i`-th component of the link. -/
+  core' (i : Fin n) (t : ℝ) : toFun i (t, 0) = L i t</code></pre></details></div>
+<div class="recall"><p>The <em>core pair</em> of a tube at a component consists of that component and its parallel \(t\mapsto T_i(t,1)\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bdb556edc">[1, Definition LZ 1.19]</a></summary><div class="stmt exact"><p>Let \(M\) be a topological space with a charted space structure modelled on Euclidean 3-space. Let \(L\) be a link with \(n\) components in \(M\), let \(T\) be a tube of \(L\), and let \(i\in\{0,\dots,n-1\}\).</p>
+<p>The <em>core pair</em> of \(T\) at \(i\) is the link with two components in \(M\). Its component \(j\in\{0,1\}\) is \(t\mapsto T_i(t,j)\).</p>
+<p>So component \(0\) is \(L_i\) and component \(1\) is the parallel \(t\mapsto T_i(t,1)\). The definition verifies smoothness, periodicity, nonvanishing derivative and injectivity of these two curves.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Tube.corePair</code> <span class="loc">Canon/Knot/IntFramed.lean:111–124</span></summary><pre><code>/-- The link with two components formed by the `i`-th component of a link and its parallel with
+respect to a tube `T`: the component labelled `0` is `t ↦ T i (t, 0)`, the `i`-th component of the
+link, and the component labelled `1` is `t ↦ T i (t, 1)`, the parallel `T.parallel i`. -/
+def corePair (T : Tube L) (i : Fin n) : Link (𝓡 3) M 2 where
+  isManifold := L.isManifold
+  t2Space := L.t2Space
+  toFun j t := T i (t, ((j : ℕ) : ℂ))
+  contMDiff' _ := contMDiff_comp_curve (T.contMDiff i) contDiff_id contDiff_const
+  periodic' _ t := T.periodic i t _
+  mfderiv_ne_zero' j t :=
+    mfderiv_comp_ne_zero (T.contMDiff i) (hasDerivAt_id t) (hasDerivAt_const t ((j : ℕ) : ℂ))
+      (Or.inl one_ne_zero) (T.mfderiv_injective i _)
+  injective' _ _ _ _ h :=
+    ⟨Fin.ext (Nat.cast_injective (R := ℂ) (T.injective h).2.1), (T.injective h).2.2⟩</code></pre></details></div>
+<div class="recall"><p>The <em>linking number</em> of two components of a link in \(S^3\) is computed from a link of \(\mathbb R^3\) whose image under \(\sigma\) is isotopic to the given one. A link of this kind is chosen in the definition; the value does not depend on the choice.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3a94e9f4">[1, Definition LZ 1.12]</a></summary><div class="stmt exact"><p>Let \(L\) be a link with \(n\) components in \(S^3\) and let \(i,j\in\{0,\dots,n-1\}\). The <em>linking number of the components \(i\) and \(j\) of \(L\) in the sphere</em> is defined as follows.</p>
+<p>Among the links \(L'\) of \(\mathbb R^3\) with \(n\) components such that \(\sigma\circ L'\) is isotopic to \(L\), one is chosen using the axiom of choice. The value is \(\operatorname{lk}(L'_i,L'_j)\) of <a class="ext" href="../index.html#Bccc12ddd">[1, Definition LZ 1.11]</a>, for this \(L'\).</p>
+<p>Such a link \(L'\) exists. We write the value as \(\operatorname{lk}(L_i,L_j)\).</p>
+<p>The orientation of \(S^3\) is the one for which \(\sigma\) preserves orientation.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.sphereLinkingNumber</code> <span class="loc">Canon/Knot/LinkingNumber.lean:70–81</span></summary><pre><code>/-- The linking number of the components `i` and `j` of a link `L` in the 3-sphere
+`S³ = ℝ³ ∪ {∞}`: the linking number `Knot.Link.linkingNumber` of the components `i` and `j` of a
+link of `ℝ³` whose image `Knot.Link.toSphere` in the sphere is isotopic to `L`.  There is such a
+link of `ℝ³` (`Knot.Link.exists_isotopic_toSphere`), two of them are isotopic in `ℝ³`
+(`Knot.Link.isotopic_of_isotopic_toSphere_both`), and the value does not depend on the one chosen
+(`Knot.Link.sphereLinkingNumber_eq_of_isotopic_toSphere`).
+
+See more: standard textbooks
+Convention: a component has linking number `0` with itself; the 3-sphere is oriented so that the inverse stereographic projection `Knot.stereoInv` from `ℝ³` preserves orientation (two fibres `t ↦ (e^{it} z, e^{it} w)` of the Hopf fibration then have linking number `+1`). -/
+def sphereLinkingNumber (L : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+    (i j : Fin n) : ℤ :=
+  (Classical.choose L.exists_isotopic_toSphere).linkingNumber i j</code></pre></details></div>
+<div class="recall"><p>The <em>trace</em> of a family of attaching maps is the quotient of \(B^4\) and handles \(D^2\times D^2\) in which the attaching region of each handle is identified with its image in \(\partial B^4\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5cac7d07">[1, Definition LZ 1.15]</a></summary><div class="stmt exact"><p>Let \(\tau_i\), for \(i\in\{0,\dots,r-1\}\), be as in <a class="ext" href="../index.html#Bd7c299ff">[1, Definition LZ 1.14]</a>. The <em>trace</em> of \(\tau\) is the quotient of the disjoint union of \(B^4\) and of the \(r\) handles \(D^2\times D^2\) by the smallest equivalence relation containing the gluing relation.</p>
+<p>It carries the quotient topology. A point \((a,b)\) with \(|a|=1\) in the \(i\)-th handle is identified with the point \(\tau_i(a,b)\) of \(\partial B^4\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Kirby.Trace</code> <span class="loc">Canon/Kirby/Trace.lean:45–57</span></summary><pre><code>/-- The trace of the attaching maps `t i : S¹ × D² → S³`, `i : Fin m`: the quotient of the
+disjoint union of the closed unit ball `B⁴` of `ℝ⁴` and of `m` handles `D² × D²` that glues, for
+every `i`, the part `∂D² × D²` of the `i`-th handle to the ball along `t i`, so that `(a, b)` with
+`|a| = 1` becomes the point `t i (a, b)` of the sphere `S³ = ∂B⁴`.  It is a topological space,
+with the quotient topology of the disjoint union.  This is a construction step of
+`Kirby.IsSurgery`, where the `t i` parametrise disjoint closed tubular neighbourhoods of the
+components of a framed link, the curve `t i (·, 1)` being a parallel of the `i`-th component that
+links it as many times as its framing says; those conditions are not part of this construction,
+which is made for arbitrary maps `t i`. -/
+def Trace (t : Fin m → Circle × closedBall (0 : ℂ) 1 → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
+    Type :=
+  Quot (traceRel t)
+deriving TopologicalSpace</code></pre></details></div>
+<p>A <em>0-trace</em> of a knot \(K\) is an oriented smooth 4-manifold \((W,o)\) obtained from \(B^4\) by gluing one 2-handle along a tube of \(K\) whose core pair has linking number \(0\). The corner is asked to be rounded only continuously. The exact definition is <a class="ext" href="../index.html#B43d45f41">[1, Definition LZ 3.4]</a>, and the conditions on the gluing maps are those of <a class="ext" href="../index.html#B83443241">[1, Definition LZ 3.3]</a>. Theorem B uses the following stronger notion.</p>
+<div class="recall"><p>A <em>0-trace with a smooth corner</em> is a 0-trace in which the maps of the ball and of the handle are local diffeomorphisms up to the relevant boundary, the corner being rounded as in the unit ball of \(\mathbb C^2\). Every such manifold is a 0-trace, and any two of them for the same knot are diffeomorphic by a map preserving orientations.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-beke-hayden-tour-dimension-four">Beke and Hayden (2025)</a>, p. 24; <a class="lit" href="#lit-piccirillo-conway-knot-not">Piccirillo (2020)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a></summary><div class="stmt exact"><p>Let \(K\) be a link with one component in \(S^3\) <a class="ext" href="../index.html#Be195df17">[1, Definition LZ 1.1]</a>, let \(W\) be a type with a topology, an atlas modelled on a space \(H\) through a model with corners \(I\) of any dimension, and a smooth structure of class \(C^1\), and let \(o\) be an orientation of \(W\). The oriented manifold \((W,o)\) is a <em>0-trace of \(K\) with a smooth corner</em> when \(W\) is smooth of class \(C^\infty\) and there is a tube \(T\) of \(K\) <a class="ext" href="../index.html#B3c3a9723">[1, Definition LZ 1.17]</a>, the parallel \(t\mapsto T_0(t,1)\) of whose core pair has linking number \(0\) with \(K\), such that the following holds. There are a homeomorphism \(\varphi\) from the trace of the attaching map of \(T\) onto \(W\) and maps \(g,h\colon\mathbb R^4\to W\) such that \((\varphi,g,h\circ\text{handlePoint})\) satisfy the conditions of a 0-trace <a class="ext" href="../index.html#B83443241">[1, Definition LZ 3.3]</a>, with \(g\) carrying the standard orientation of the open ball to \(o\). In addition:</p>
+<ol><li>at every point of the closed unit ball of \(\mathbb R^4\), \(g\) is a local diffeomorphism within the closed unit ball;</li>
+<li>for every point \(q\) of the product of two closed unit discs \(D^2\times D^2\), at every point of the closed unit ball of \(\mathbb R^4\) near the image of \(q\) under the coordinates of the 2-handle in the unit ball of \(\mathbb C^2\), \(h\) is a local diffeomorphism within the closed unit ball and carries neighbourhoods in the closed ball onto neighbourhoods in \(W\).</li></ol>
+<p>This is the handle glued with its corner rounded as in the unit ball of \(\mathbb C^2\), where the 2-handle complements a solid ring \(S^1\times D^3\). Every such oriented manifold is a 0-trace of \(K\) <a class="ext" href="../index.html#B43d45f41">[1, Definition LZ 3.4]</a>, and any two are diffeomorphic by a map that preserves the orientations.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Kirby.IsSmoothZeroTrace</code> <span class="loc">Canon/Lemmas/Kirby/SmoothZeroTrace.lean:66–84</span></summary><pre><code>/-- The oriented manifold `(W, o)` is the **0-trace** `X₀(K)` of the knot `K` of the three-sphere,
+its corner rounded smoothly: `W` is smooth, and it is the ball `B⁴` with a 2-handle `D² × D²`
+attached, as in `Kirby.IsSmoothZeroTraceData`, along a tube `T` of `K` whose parallel
+`t ↦ T 0 (t, 1)` has linking number `0` with `K`.
+
+It is the ball with a 2-handle of framing zero whose corner is straightened in collar coordinates:
+`Kirby.isRoundedZeroTrace_iff`.  It exists for every knot (`Kirby.exists_isSmoothZeroTrace`) and is
+unique up to orientation-preserving diffeomorphism
+(`Kirby.IsSmoothZeroTrace.orientedDiffeomorphic`).
+
+See more: beke-hayden-tour-dimension-four p.24
+See more: piccirillo-conway-knot-not p.2 -/
+def IsSmoothZeroTrace (K : Knot.Link (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1)
+    (W : Type*) [TopologicalSpace W] [ChartedSpace H W] [IsManifold I 1 W]
+    (o : Manifold.Orientation I W) : Prop :=
+  IsManifold I ∞ W ∧
+  ∃ T : Knot.Tube K, (T.corePair 0).sphereLinkingNumber 0 1 = 0 ∧
+    ∃ (φ : Trace (attachingMap T) ≃ₜ W) (g h : EuclideanSpace ℝ (Fin 4) → W),
+      IsSmoothZeroTraceData o T φ g h</code></pre></details></div>
+<p>Knots are presented by planar-diagram codes \(D\) <a class="ext" href="../index.html#B6917d6b8">[1, Definition LZ 2.32]</a> with an orientation \(o\) <a class="ext" href="../index.html#Bee5b0cc8">[1, Definition LZ 2.35]</a>. What it means for \((D,o)\) to be a diagram of a knot in \(S^3\) is fixed in <a class="ext" href="../index.html#B18017044">[1, Definition LZ 2.51]</a>. We write \(Kh'(D)\) for Lee homology <a class="ext" href="../index.html#Bbb576367">[1, Definition LZ 2.46]</a>, which carries the filtration by the \(q\)-grading <a class="ext" href="../index.html#B6e2180cb">[1, Definition LZ 2.48]</a>.</p>
+<div class="recall"><p><em>Rasmussen's invariant</em> \(s(K)\) is read off from an oriented diagram \((D,o)\) of \(K\). It is \(s_{\max}-1\), where \(s_{\max}\) is the largest filtration level attained exactly by a non-zero class of \(Kh'(D)\). The definition chooses a diagram, and all choices give the same number.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rasmussen-slice-genus">Rasmussen (2010)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B2a1c87a0">[1, Definition LZ 2.52]</a></summary><div class="stmt exact"><p>Let \(K\) be a knot in \(S^3\). Call \(h\) the fact that there exist a planar-diagram code \(D\) and an orientation \(o\) of \(D\) such that \((D,o)\) is a diagram of \(K\), in the sense of <a class="ext" href="../index.html#B18017044">[1, Definition LZ 2.51]</a>. Such a pair exists.</p>
+<p>Choose a pair \((D,o)\) using the axiom of choice on \(h\). <em>Rasmussen's invariant</em> \(s(K)\) is an integer defined as follows.</p>
+<p>Let \(X\) be the set of integers \(i\) with the following property. The Lee homology \(Kh'(D)\) of <a class="ext" href="../index.html#Bbb576367">[1, Definition LZ 2.46]</a> contains a nonzero class. This class lies in the \(i\)-th term of the filtration <a class="ext" href="../index.html#B6e2180cb">[1, Definition LZ 2.48]</a> for \(o\). It does not lie in the \((i+1)\)-st term.</p>
+<p>Then \(s(K)=\sup X-1\).</p>
+<p>The supremum is taken in the integers, so it is \(0\) if \(X\) is empty or unbounded above.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.rasmussenInvariant</code> <span class="loc">Canon/Knot/RasmussenInvariant.lean:27–42</span></summary><pre><code>/-- Rasmussen's invariant `s(K)` of a knot `K` of the three-sphere: the number `s = s_max - 1`
+of an oriented diagram `D` of `K`.  Here `s_max` is the greatest grading of a nonzero class of
+the Lee homology of `D`, with rational coefficients, and a class `x` has the grading `i` when it
+lies in the `i`-th term of the filtration of Lee homology induced by the `q`-grading of Lee's
+complex and not in the `(i + 1)`-st term.
+
+See more: rasmussen-slice-genus p.6
+See more: rasmussen-slice-genus p.6
+Convention: an oriented diagram code of the knot is chosen (every knot has one; all give the same number); the filtration decreases: term `i` is spanned by classes of cycles of `q`-grading at least `i`; the gradings of a knot diagram form a non-empty bounded set, so `sSup` is their maximum, not its default `0`. -/
+noncomputable def rasmussenInvariant
+    (K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) : ℤ :=
+  have h : ∃ (D : Diagram.PD) (o : D.Orientation), D.IsDiagramOfSphere o K :=
+    Diagram.PD.exists_isDiagramOfSphere_link K
+  sSup {i | ∃ x : KhovanovB.LeeHomology h.choose, x ≠ 0 ∧
+    x ∈ KhovanovB.leeFiltration h.choose h.choose_spec.choose i ∧
+    x ∉ KhovanovB.leeFiltration h.choose h.choose_spec.choose (i + 1)} - 1</code></pre></details></div>
+<p>For an oriented diagram we write \(s(D,o)\) for the corresponding number <a class="ext" href="../index.html#Ba5ba431e">[1, Definition LZ 2.50]</a>.</p>
+<div class="recall"><p>A knot is a <em>Conway knot</em> when the Conway diagram <a class="ext" href="../index.html#B24836dc4">[1, Definition LZ 3.9]</a>, with one of its orientations, is a diagram of it. The direction of the knot is not part of the notion.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-beke-hayden-tour-dimension-four">Beke and Hayden (2025)</a>, p. 24; <a class="lit" href="#lit-piccirillo-conway-knot-not">Piccirillo (2020)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B85af760c">[1, Definition LZ 3.10]</a></summary><div class="stmt exact"><p>Let \(K\) be a knot in \(S^3\) and let \(D\) be the Conway diagram <a class="ext" href="../index.html#B24836dc4">[1, Definition LZ 3.9]</a>. The knot \(K\) is the <em>Conway knot</em> \(C\) when there is an orientation \(o\) of \(D\) such that \((D,o)\) is a diagram of \(K\), in the sense of <a class="ext" href="../index.html#B18017044">[1, Definition LZ 2.51]</a>.</p>
+<p>The direction of \(K\) is not part of the notion.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.IsConwayKnot</code> <span class="loc">Canon/Knot/ConwayKnot.lean:70–79</span></summary><pre><code>/-- The knot `K` of the 3-sphere is the **Conway knot**, the knot `11n34` of the knot tables: the
+diagram `Knot.conwayKnotDiagram`, with one of its two directions, is a diagram of `K`.  It has
+eleven crossings and Alexander polynomial `1`, and it is a mutant of the Kinoshita–Terasaka knot
+`11n42`.
+
+See more: beke-hayden-tour-dimension-four p.24
+See more: piccirillo-conway-knot-not p.2
+Convention: one of the two mirror images is meant, the one with Jones polynomial `-t⁴ + 2t³ - 2t² + 2t + t⁻² - 2t⁻³ + 2t⁻⁴ - 2t⁻⁵ + t⁻⁶`, `t + t³ - t⁴` being the right-handed trefoil's, as for `11n42`; the other is `Knot.Link.sphereMirror`; the direction of the knot is not part of the notion. -/
+def IsConwayKnot (K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) : Prop :=
+  ∃ o : conwayKnotDiagram.Orientation, conwayKnotDiagram.IsDiagramOfSphere o K</code></pre></details></div>
+<div class="recall"><p>A knot is <em>Piccirillo's knot</em> when the explicit diagram <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a>, with one of its orientations, is a diagram of it. Again the direction is not part of the notion.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-beke-hayden-tour-dimension-four">Beke and Hayden (2025)</a>, p. 24; <a class="lit" href="#lit-piccirillo-conway-knot-not">Piccirillo (2020)</a>, p. 3; <a class="lit" href="#lit-piccirillo-conway-knot-not">Piccirillo (2020)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B8933c2d3">[1, Definition LZ 3.13]</a></summary><div class="stmt exact"><p>Let \(K\) be a knot in \(S^3\) and let \(D\) be the diagram of Piccirillo's knot <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a>. The knot \(K\) is <em>Piccirillo's knot</em> \(K'\) when there is an orientation \(o\) of \(D\) such that \((D,o)\) is a diagram of \(K\), in the sense of <a class="ext" href="../index.html#B18017044">[1, Definition LZ 2.51]</a>.</p>
+<p>The direction of \(K\) is not part of the notion.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.IsPiccirilloKnot</code> <span class="loc">Canon/Knot/PiccirilloKnot.lean:101–114</span></summary><pre><code>/-- The knot `K` of the 3-sphere is **Piccirillo's knot `K'`**: the diagram
+`Knot.piccirilloKnotDiagram`, with one of its two directions, is a diagram of `K`.  This fixes `K`
+up to isotopy and direction, so also its chirality, which is that of the knot for which the source
+tabulates Khovanov homology and finds `s = 2`: the Jones polynomial of the diagram is the graded
+Euler characteristic of that table and `2 ≤ s`, whereas the mirror image has another polynomial
+and `s ≤ -2`.  The 0-trace of `K` is diffeomorphic to that of the Conway knot, whichever mirror
+image of `11n34` is meant, in the source's sense of a diffeomorphism of manifolds.
+
+See more: beke-hayden-tour-dimension-four p.24
+See more: piccirillo-conway-knot-not p.3
+See more: piccirillo-conway-knot-not p.5
+Convention: `K'` is the figure's knot as the construction redraws it, in the handedness that the source computes for that knot (table and s = 2, pp.6–7); direction not recorded. X(K') ≅ X(C) as manifolds (the source's ≅) for both mirror images C of 11n34; oriented, C is mirror to `IsConwayKnot`'s free choice. -/
+def IsPiccirilloKnot (K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) : Prop :=
+  ∃ o : piccirilloKnotDiagram.Orientation, piccirilloKnotDiagram.IsDiagramOfSphere o K</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the two theorems on the Conway knot. The first answers the question of the Introduction, and the second describes the companion through which it is answered.</p>
+<div class="res theorem" id="r-Ba238955e"><p class="rhead"><b>Theorem A <span class="alt">(Theorem LZ 3.21)</span>.</b></p><div class="stmt"><p>Let \(C\) be a knot in \(S^3\) such that \(C\) or its mirror image \(\overline C\) is a Conway knot. Then \(C\) is not smoothly slice.</p></div></div><p class="note"><p>This theorem is due to Piccirillo (2020). It excludes smooth discs only and makes no statement about locally flat discs. The knot is specified by its diagram; descriptions by mutation or by a place in a knot table serve only to identify it.</p></p><p class="srcl"><span class="lead">See more.</span> Beke, Hayden (2025), A knot-theoretic tour of dimension four, pdf p. 24.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Piccirillo (2020) in <em>The Conway knot is not slice</em>, first made public in 2018. Our statement also covers the mirror image, which follows at once.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(C\) be a link with one component in \(S^3\). Suppose that \(C\) is a Conway knot <a class="ext" href="../index.html#B85af760c">[1, Definition LZ 3.10]</a> or that its mirror image \(\overline{C}\) is a Conway knot. Then \(C\) is not smoothly slice <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a>.</p></div><p class="src"><a href="../index.html#Ba238955e">Open Theorem LZ 3.21 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.conwayKnot_not_isSlice_proved</code> <span class="loc">Canon/Knot/ConwayKnot/Proofs.lean:20–35</span></summary><pre><code>/-- **The Conway knot is not smoothly slice.**
+
+Route: as in the published proof.  Sliding and cancelling handles shows that the 0-trace is that
+of a second knot `K'` (`Knot.CompanionChain.exists_trace_companion`), and `s(K') ≠ 0`
+(`Knot.CompanionChain.rasmussenInvariant_finish_ne_zero`, from the value on the published diagram,
+`Knot.piccirilloKnot_rasmussenInvariant_ne_zero_proved`; departure: a checked Lee cycle replaces the
+Khovanov homology computed there).  By the trace embedding lemma
+(`Knot.trace_embedding_lemma_proved`) sliceness would pass to `K'`, and `s` vanishes on slice knots
+(`Knot.rasmussenInvariant_eq_zero_of_isSlice_proved`).  Both steps are
+`Knot.not_isSlice_of_trace_companion`; the mirror image is slice only with the knot
+(`Knot.isSlice_sphereMirror_iff`). -/
+theorem conwayKnot_not_isSlice_proved :
+    ∀ C : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+      IsConwayKnot C ∨ IsConwayKnot C.sphereMirror → ¬ IsSlice C :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The chain of slides of Section 7 ends at a polygon, and every knot that rounds this polygon has non-zero Rasmussen invariant. This fact is deduced from the non-vanishing on our diagram of Piccirillo's knot, Theorem E <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>; the comparison of polygons is described in Section 7. Given this fact, <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a> yields the theorem. The passage from a companion to non-sliceness is <a class="own" href="#r-B2fc77d04">Theorem LZ 3.19</a>, explained in Section 8. It rests on Theorem C <a class="own" href="#r-B6f88821b">Theorem LZ 1.22</a> and Theorem D <a class="own" href="#r-Bd2090ebb">Theorem LZ 2.3</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(C\) be a link with one component in \(S^3\) such that \(C\) or \(\overline{C}\) is a Conway knot.</p>
+<p>By <a class="ref leanonly">Knot.CompanionChain.rasmussenInvariant_finish_ne_zero</a>, every knot of \(\mathbb R^3\) that smooths the last polygon of the chain of companions has nonzero Rasmussen invariant.</p>
+<p>We feed this into <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a>, which has two conclusions.</p>
+<p>The first conclusion describes a companion of each Conway knot, and we do not need it here.</p>
+<p>The second conclusion says that every knot \(C\) with \(C\) or \(\overline{C}\) a Conway knot is not smoothly slice <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a>.</p>
+<p>This is the claim to be proved.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Knot/ConwayKnot/Proofs.lean:20–35</span></summary><pre><code>  (CompanionChain.statements_of_companion
+    CompanionChain.rasmussenInvariant_finish_ne_zero).2</code></pre></details>
+<div class="res theorem" id="r-B709075cf"><p class="rhead"><b>Theorem B <span class="alt">(Theorem LZ 3.23a)</span>.</b></p><div class="stmt"><p>Let \(C\) be a Conway knot in \(S^3\). There is a knot \(K'\) in \(S^3\) with the following properties.</p><ol><li>\(s(K')\neq0\).</li><li>\(K'\) is not isotopic to \(C\), to \(\overline C\) or to \(C^{\mathrm{rev}}\).</li><li>There is an oriented smooth 4-manifold \((X,o)\) such that, for every oriented smooth 4-manifold \((W,o')\), the following two equivalences hold: \((W,o')\) is a 0-trace of \(C\) with a smooth corner if and only if \((X,o)\cong(W,o')\); and \((W,o')\) is a 0-trace of \(K'\) with a smooth corner if and only if \((X,o)\cong(W,o')\).</li></ol></div></div><p class="note"><p>The existence of a companion with the same 0-trace and non-zero invariant is due to Piccirillo (2020), who names one knot, proves that it has the same trace as \(C\), and computes the value \(2\) for its invariant. Beke and Hayden (2025) report both facts. Theorem B does not name the knot, so it records \(s(K')\neq0\) in the statement; a common 0-trace alone would allow \(K'=C\).</p></p><p class="srcl"><span class="lead">See more.</span> Beke, Hayden (2025), A knot-theoretic tour of dimension four, pdf p. 24.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Piccirillo (2020) in <em>The Conway knot is not slice</em>, first made public in 2018. Our statement also spells out the non-isotopy claims and describes all 0-traces with a smooth corner of both knots by one oriented manifold.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(C\) be a link with one component in \(S^3\) that is a Conway knot <a class="ext" href="../index.html#B85af760c">[1, Definition LZ 3.10]</a>. Write \(\overline{C}\) for its mirror image and \(C^{\mathrm{rev}}\) for its reverse <a class="ext" href="../index.html#B95ce4cf6">[1, Definition LZ 1.3]</a>. Then there is a link \(K'\) with one component in \(S^3\) <a class="ext" href="../index.html#Be195df17">[1, Definition LZ 1.1]</a> with the following properties.</p>
+<ol><li>The Rasmussen invariant <a class="ext" href="../index.html#B2a1c87a0">[1, Definition LZ 2.52]</a> of \(K'\) is not \(0\).</li>
+<li>The link \(K'\) is not isotopic to \(C\), not isotopic to \(\overline{C}\) and not isotopic to \(C^{\mathrm{rev}}\), as oriented numbered links.</li>
+<li>There are a type \(X\) with a topology, an atlas modelled on the half-space of \(\mathbb R^4\) and a smooth structure of class \(C^\infty\), and an orientation \(o\) of \(X\), such that the following holds for every type \(W\) with such a topology, atlas and smooth structure and every orientation \(o'\) of \(W\). The oriented manifold \((W,o')\) is a 0-trace of \(C\) with a smooth corner <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a> if and only if \((X,o)\cong(W,o')\), and \((W,o')\) is a 0-trace of \(K'\) with a smooth corner if and only if \((X,o)\cong(W,o')\). Here \(\cong\) means that there is a smooth diffeomorphism whose derivative carries the orientation \(o\) to \(o'\).</li></ol></div><p class="src"><a href="../index.html#B709075cf">Open Theorem LZ 3.23a in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.conwayKnot_exists_companion_same_trace</code> <span class="loc">Canon/Knot/ConwayKnot/Proofs/SameTrace.lean:23–43</span></summary><pre><code>/-- **The Conway knot and its companion have the same 0-trace** `X`, the corner rounded smoothly:
+the 0-traces of the Conway knot `C` and those of `K'` are exactly the oriented manifolds
+diffeomorphic to `X`.
+First proved or stated (we believe): Piccirillo (2020), The Conway knot is not slice. -/
+theorem conwayKnot_exists_companion_same_trace :
+    ∀ C : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1, IsConwayKnot C →
+      ∃ K' : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+        rasmussenInvariant K' ≠ 0 ∧
+        ¬ K'.IsotopicB C ∧ ¬ K'.IsotopicB C.sphereMirror ∧ ¬ K'.IsotopicB C.reverse ∧
+        ∃ (X : Type) (_ : TopologicalSpace X) (_ : ChartedSpace (EuclideanHalfSpace 4) X)
+          (_ : IsManifold (𝓡∂ 4) ∞ X) (o : Manifold.Orientation (𝓡∂ 4) X),
+          ∀ (W : Type) [TopologicalSpace W] [ChartedSpace (EuclideanHalfSpace 4) W]
+            [IsManifold (𝓡∂ 4) ∞ W] (o' : Manifold.Orientation (𝓡∂ 4) W),
+            (Kirby.IsSmoothZeroTrace C W o' ↔ o.Diffeomorphic o') ∧
+              (Kirby.IsSmoothZeroTrace K' W o' ↔ o.Diffeomorphic o') :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The chain of slides gives a companion \(K'\) with properties (1) and (2), together with 0-traces of \(K'\) and of \(C\), both with a smooth corner, that are diffeomorphic as oriented manifolds; compare the first conclusion of <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a>. Let \((X,o)\) be the 0-trace of \(C\). Being a 0-trace with a smooth corner passes to oriented diffeomorphic manifolds, so \((X,o)\) is also one for \(K'\). The uniqueness of the 0-trace with a smooth corner <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a> gives one direction of each equivalence, and the same transfer gives the other.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(C\) be a Conway knot. The chain of slides of polygonal links gives a companion \(K'\) of nonzero Rasmussen invariant, not isotopic to \(C\), \(\overline{C}\) or \(C^{\mathrm{rev}}\), together with 0-traces \((W,o_1)\) of \(K'\) and \((X,o)\) of \(C\), both with a smooth corner, and a diffeomorphism of oriented manifolds \((W,o_1)\cong(X,o)\). The Rasmussen invariant of the knots rounding the last polygon of the chain is nonzero, and that is what makes \(K'\) have nonzero invariant.</p>
+<p>Since being a 0-trace with a smooth corner passes to oriented diffeomorphic manifolds, \((X,o)\) is also a 0-trace of \(K'\) with a smooth corner. Now let \((W,o')\) be any oriented smooth manifold. If it is a 0-trace of \(C\) with a smooth corner, then, \((X,o)\) being one too, uniqueness of the 0-trace with a smooth corner gives \((X,o)\cong(W,o')\). Conversely, if \((X,o)\cong(W,o')\), then \((W,o')\) is a 0-trace of \(C\) with a smooth corner because \((X,o)\) is. The argument for \(K'\) is the same, using that \((X,o)\) is a 0-trace of \(K'\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Knot/ConwayKnot/Proofs/SameTrace.lean:23–43</span></summary><pre><code> by
+  intro C hC
+  obtain ⟨-, K', h0, h1, h2, h3, W, _, _, _, o, X, _, _, _, o', h, h', ho⟩ :=
+    (CompanionChain.statements_of_companion CompanionChain.rasmussenInvariant_finish_ne_zero).1 C hC
+  have h'' := h.of_diffeomorphic ho
+  exact ⟨K', h0, h1, h2, h3, X, _, _, ‹_›, o', fun V _ _ _ oV =&gt;
+    ⟨⟨h'.orientedDiffeomorphic, h'.of_diffeomorphic⟩,
+      ⟨h''.orientedDiffeomorphic, h''.of_diffeomorphic⟩⟩⟩</code></pre></details>
+<p>A related statement <a class="ext" href="../index.html#B7c30f10e">[1, Theorem LZ 3.23]</a> says that some 0-trace of \(K'\) is diffeomorphic to some 0-trace of \(C\), with corners rounded only continuously. Theorem B is stronger on this point. It does not, however, include the vanishing of the invariant on \(C\), \(\overline C\) and \(C^{\mathrm{rev}}\), which is part of that statement; it is proved as <a class="own" href="#r-B2e558e23">Theorem LZ 3.22</a>.</p>
+<p>The next theorem makes a common 0-trace useful. It turns the existence of a disc into the existence of an embedding of a 4-manifold that may belong to several knots.</p>
+<div class="res theorem" id="r-B6f88821b"><p class="rhead"><b>Theorem C <span class="alt">(Theorem LZ 1.22)</span>.</b></p><div class="stmt"><ol><li>Every knot in \(S^3\) has a 0-trace.</li><li>Let \((W,o)\) be a 0-trace of a knot \(K\) in \(S^3\). Then \(K\) is smoothly slice if and only if \(W\) embeds smoothly in \(S^4\), and also if and only if \(W\) embeds smoothly in \(\mathbb R^4\).</li><li>Let \((W,o)\) and \((W',o')\) be 0-traces of knots \(K\) and \(K'\) in \(S^3\). If there is a smooth diffeomorphism from \(W\) to \(W'\), not required to preserve orientations, then \(K\) is smoothly slice if and only if \(K'\) is smoothly slice.</li></ol></div></div><p class="note"><p>As best we can tell, the lemma goes back to Fox and Milnor (1966), with an early use in Kirby and Melvin (1978). Beke and Hayden (2025) embed the trace in \(\mathbb R^4\). The version for \(S^4\) is equivalent: the trace is compact with non-empty boundary, so an embedding in \(S^4\), pushed inwards, misses a point. This version and the consequence for diffeomorphic traces in part (3) are both stated in Piccirillo (2020).</p></p><p class="srcl"><span class="lead">See more.</span> Beke, Hayden (2025), A knot-theoretic tour of dimension four, pdf p. 24.</p><p class="firstp"><b>Remark.</b> As best we can tell, this trace embedding lemma goes back to Fox and Milnor (1966), <em>Singularities of 2-spheres in 4-space and cobordism of knots</em>, with an early use by Kirby and Melvin (1978), <em>Slice knots and property R</em>. Our statement also includes the existence of 0-traces and the consequence for knots with diffeomorphic 0-traces.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>The following three statements hold.</p>
+<ol><li>Every link \(K\) with one component in \(S^3\) <a class="ext" href="../index.html#Be195df17">[1, Definition LZ 1.1]</a> has a 0-trace. That is, there are a type \(W\) with a topology, an atlas modelled on the half-space of \(\mathbb R^4\) and a smooth structure of class \(C^\infty\). There is also an orientation \(o\) of \(W\) such that \((W,o)\) is a 0-trace of \(K\).</li>
+<li>Let \(K\) be a link with one component in \(S^3\), and let \(W\) be a type with such a structure and an orientation \(o\) such that \((W,o)\) is a 0-trace of \(K\). Then \(K\) is smoothly slice <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a> if and only if there is a smooth embedding of \(W\) into the 4-sphere \(S^4\). Also \(K\) is smoothly slice if and only if there is a smooth embedding of \(W\) into \(\mathbb R^4\).</li>
+<li>Let \(K\) and \(K'\) be links with one component in \(S^3\). Let \((W,o)\) be a 0-trace of \(K\) and \((W',o')\) a 0-trace of \(K'\), with \(W\) and \(W'\) as above. Suppose there is a smooth diffeomorphism from \(W\) to \(W'\), not required to preserve orientations. Then \(K\) is smoothly slice if and only if \(K'\) is smoothly slice.</li></ol></div><p class="src"><a href="../index.html#B6f88821b">Open Theorem LZ 1.22 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.trace_embedding_lemma_proved</code> <span class="loc">Canon/Kirby/ZeroTrace/Proofs.lean:45–94</span></summary><pre><code>/-- **Trace embedding lemma.**  Every knot has a 0-trace; the knot is slice exactly when the trace
+embeds smoothly in the 4-sphere, and exactly when it does in `ℝ⁴`; so knots with diffeomorphic
+traces are both slice or both not.
+
+Route: the source leaves the lemma as an exercise; the proof is the usual one. A trace exists, by
+gluing the bidisc to the ball along a zero-framed tube and rounding the corner
+(`Kirby.exists_isZeroTrace`). An embedded trace, straightened on the ball by the disc theorem of
+Palais and Cerf (`Manifold.exists_supportedFamily_eqOn_ball`), leaves the core of the handle
+outside the ball, and inversion makes it a slice disc
+(`Kirby.TraceGluing.isSlice_of_sphereEmbedding`, `Kirby.TraceGluing.isSlice_of_immersion`).
+Conversely a slice disc has a tube (`Knot.Tube.exists_discTube`), which extends the zero-framed
+one, as the meridian has infinite order in the homology of the complement
+(`Knot.Tube.eq_zero_of_twisted_discTube`); inverted, it lies outside the ball
+(`Kirby.TraceGluing.exists_outsideTube`), and the trace, pushed into its interior
+(`Manifold.exists_inward_push`), immerses into the ball with this tube
+(`Kirby.TraceGluing.exists_immersion_of_isSlice`). -/
+theorem trace_embedding_lemma_proved :
+    (∀ K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+      ∃ (W : Type) (_ : TopologicalSpace W) (_ : ChartedSpace (EuclideanHalfSpace 4) W)
+        (_ : IsManifold (𝓡∂ 4) ∞ W) (o : Manifold.Orientation (𝓡∂ 4) W),
+        Kirby.IsZeroTrace K W o) ∧
+    (∀ (K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) (W : Type)
+      [TopologicalSpace W] [ChartedSpace (EuclideanHalfSpace 4) W] [IsManifold (𝓡∂ 4) ∞ W]
+      (o : Manifold.Orientation (𝓡∂ 4) W), Kirby.IsZeroTrace K W o →
+        (IsSlice K ↔ ∃ f : W → Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1,
+          Manifold.IsSmoothEmbedding (𝓡∂ 4) (𝓡 4) ∞ f) ∧
+        (IsSlice K ↔ ∃ f : W → EuclideanSpace ℝ (Fin 4),
+          Manifold.IsSmoothEmbedding (𝓡∂ 4) (𝓡 4) ∞ f)) ∧
+    ∀ (K K' : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) (W : Type)
+      [TopologicalSpace W] [ChartedSpace (EuclideanHalfSpace 4) W] [IsManifold (𝓡∂ 4) ∞ W]
+      (o : Manifold.Orientation (𝓡∂ 4) W) (W' : Type) [TopologicalSpace W']
+      [ChartedSpace (EuclideanHalfSpace 4) W'] [IsManifold (𝓡∂ 4) ∞ W']
+      (o' : Manifold.Orientation (𝓡∂ 4) W'), Kirby.IsZeroTrace K W o →
+        Kirby.IsZeroTrace K' W' o' → Nonempty (W ≃ₘ^∞⟮𝓡∂ 4, 𝓡∂ 4⟯ W') →
+          (IsSlice K ↔ IsSlice K') :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Part (1) is <a class="own" href="#r-B28d42c57">Theorem LZ 1.20</a>. For part (2), a slice disc gives an injective smooth map of the trace into \(\mathbb R^4\) with injective derivative <a class="ext" href="../index.html#Bbf55ed83">[1, Proposition LZ 1.24]</a>. This map is a smooth embedding, and a further step turns it into an embedding in \(S^4\). Conversely, a trace embedded in \(\mathbb R^4\) is straightened on the ball by the disc theorem of Palais and Cerf. The core of the handle then lies outside the ball, and inversion makes it a slice disc. This is <a class="ext" href="../index.html#Ba11e90aa">[1, Proposition LZ 1.23]</a>. An embedding in \(S^4\), pushed into the interior of the trace, misses a point, and stereographic projection from that point reduces it to this case. Part (3) follows from the transfer result <a class="ext" href="../index.html#B4fa7b9f5">[1, Proposition LZ 1.21]</a>, applied to the diffeomorphism and to its inverse. Section 4 describes these results.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the three statements in order.</p>
+<p>The first statement is the existence of a 0-trace for every knot, and this is <a class="own" href="#r-B28d42c57">Theorem LZ 1.20</a>.</p>
+<p>For the second statement, let \((W,o)\) be a 0-trace of \(K\).</p>
+<p>By <a class="ref leanonly">Kirby.IsZeroTrace.exists_traceGluing</a>, there are a tube \(T\) of \(K\) with core pair of linking number \(0\), and a gluing datum \(G\) over \(T\).</p>
+<p>The space \(W\) is compact, by <a class="ref leanonly">Kirby.TraceGluing.compactSpace</a>.</p>
+<p>We prove both equivalences, each in two directions.</p>
+<p>Suppose first that \(K\) is slice, and that we want an embedding of \(W\) in \(S^4\).</p>
+<p>By <a class="ext" href="../index.html#Bbf55ed83">[1, Proposition LZ 1.24]</a>, there is a smooth injective map \(f\colon W\to\mathbb R^4\) with injective derivative.</p>
+<p>Then <a class="ref leanonly">Kirby.TraceGluing.exists_sphereEmbedding</a> turns \(f\) into a smooth embedding of \(W\) in the 4-sphere.</p>
+<p>Conversely, if \(W\) embeds smoothly in \(S^4\), then \(K\) is slice by <a class="ref leanonly">Kirby.TraceGluing.isSlice_of_sphereEmbedding</a>.</p>
+<p>Now suppose again that \(K\) is slice, and that we want an embedding in \(\mathbb R^4\).</p>
+<p>The same map \(f\) is smooth, injective, with injective derivative.</p>
+<p>By <a class="ref leanonly">Manifold.HalfSpace.isSmoothEmbedding_of_injective_mfderiv</a>, a smooth injective map of \(W\) to \(\mathbb R^4\) with injective derivative at every point is a smooth embedding.</p>
+<p>Conversely, let \(f\colon W\to\mathbb R^4\) be a smooth embedding.</p>
+<p>An embedding is injective and has injective derivative at each point, since it is an immersion at each point, by <a class="ref leanonly">Manifold.IsImmersionAt.mfderiv_injective</a>.</p>
+<p>So <a class="ext" href="../index.html#Ba11e90aa">[1, Proposition LZ 1.23]</a>, applied to \(G\) and \(f\), shows that \(K\) is slice.</p>
+<p>For the third statement, let \((W,o)\) and \((W',o')\) be 0-traces of \(K\) and \(K'\), and let \(\Phi\) be a diffeomorphism from \(W\) to \(W'\).</p>
+<p>If \(K'\) is slice, then \(K\) is slice, by <a class="ext" href="../index.html#B4fa7b9f5">[1, Proposition LZ 1.21]</a> applied to \(\Phi\).</p>
+<p>If \(K\) is slice, we apply the same result with the two traces exchanged and with \(\Phi^{-1}\).</p>
+<p>This shows that \(K'\) is slice.</p>
+<p>So \(K\) is slice exactly when \(K'\) is.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Kirby/ZeroTrace/Proofs.lean:45–94</span></summary><pre><code> by
+  refine ⟨Kirby.exists_isZeroTrace, ?_, ?_⟩
+  · intro K W _ _ _ o h
+    obtain ⟨T, hlk, ⟨G⟩⟩ := h.exists_traceGluing
+    have := G.compactSpace
+    refine ⟨⟨fun hK =&gt; ?_, fun ⟨f, hf⟩ =&gt; G.isSlice_of_sphereEmbedding hf⟩,
+      ⟨fun hK =&gt; ?_, fun ⟨f, hf⟩ =&gt; ?_⟩⟩
+    · obtain ⟨f, hf, hfi, hfd⟩ := G.exists_immersion_of_isSlice hlk hK
+      exact G.exists_sphereEmbedding hf hfi hfd
+    · obtain ⟨f, hf, hfi, hfd⟩ := G.exists_immersion_of_isSlice hlk hK
+      exact ⟨f, Manifold.HalfSpace.isSmoothEmbedding_of_injective_mfderiv (by simp) hf hfi hfd⟩
+    · exact G.isSlice_of_immersion hf.contMDiff hf.isEmbedding.injective fun x =&gt;
+        Manifold.IsImmersionAt.mfderiv_injective (by simp) (hf.isImmersion.isImmersionAt x)
+  · intro K K' W _ _ _ o W' _ _ _ o' h h' ⟨Φ⟩
+    exact ⟨fun hK =&gt; isSlice_of_diffeomorph_trace h' h Φ.symm hK,
+      fun hK =&gt; isSlice_of_diffeomorph_trace h h' Φ hK⟩</code></pre></details>
+<p>The last two theorems concern Rasmussen's invariant. Together with Theorem C they show how a non-zero value on one knot can obstruct sliceness of another.</p>
+<div class="res theorem" id="r-Bd2090ebb"><p class="rhead"><b>Theorem D <span class="alt">(Theorem LZ 2.3)</span>.</b></p><div class="stmt"><p>Let \(K\) be a smoothly slice knot in \(S^3\). Then \(s(K)=0\).</p></div></div><p class="note"><p>This is due to Rasmussen (2010), where it is not a separate theorem but the genus-zero case of the bound of \(|s(K)|\) by twice the slice genus.</p></p><p class="srcl"><span class="lead">See more.</span> Rasmussen (2010), Khovanov homology and the slice genus, pdf p. 1.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Rasmussen (2010) in <em>Khovanov homology and the slice genus</em>, first made public in 2004, as the slice case of his bound on the slice genus.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(K\) be a knot of \(S^3\). Suppose that \(K\) is smoothly slice <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a>, that is, \(K\) bounds a smooth disc properly embedded in \(B^4\).</p>
+<p>Then Rasmussen's invariant <a class="ext" href="../index.html#B2a1c87a0">[1, Definition LZ 2.52]</a> of \(K\) is zero, so \(s(K)=0\).</p></div><p class="src"><a href="../index.html#Bd2090ebb">Open Theorem LZ 2.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.rasmussenInvariant_eq_zero_of_isSlice_proved</code> <span class="loc">Canon/Khovanov/SliceVanishing/Proofs.lean:21–36</span></summary><pre><code>/-- Rasmussen's invariant of a slice knot is zero.
+
+Route: the case of genus zero of Rasmussen's Theorem 1,
+`KhovanovB.abs_rasmussenS_le_two_mul_sliceGenus_proved`, at a diagram of `K`
+(`Diagram.PD.exists_isDiagramOfSphere_link`). -/
+theorem rasmussenInvariant_eq_zero_of_isSlice_proved
+    (K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) (hK : IsSlice K) :
+    rasmussenInvariant K = 0 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Take the oriented diagram \((D,o)\) of \(K\) through which \(s(K)\) is defined <a class="ext" href="../index.html#B2a1c87a0">[1, Definition LZ 2.52]</a>. That a knot has a diagram of this kind is a step not set out here. Since \(K\) is slice, \(g_4(K)=0\). The slice-genus bound <a class="own" href="#r-Be76ee8a6">Theorem LZ 2.7</a>, the subject of Section 5, gives \(|s(D,o)|\le0\), and hence \(s(K)=0\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">Diagram.PD.exists_isDiagramOfSphere_link</a>, there are a planar-diagram code \(D\) and an orientation \(o\) of \(D\) with \((D,o)\) a diagram of \(K\).</p>
+<p>The Rasmussen invariant of \(K\) <a class="ext" href="../index.html#B2a1c87a0">[1, Definition LZ 2.52]</a> is defined through a chosen pair of this kind.</p>
+<p>So \(s(K)\) equals \(s(D',o')\) for the chosen pair \((D',o')\), and we take \((D,o)\) to be this pair.</p>
+<p>Since \(K\) is slice, its slice genus is \(0\), by the definition of being slice <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a>.</p>
+<p>We apply <a class="own" href="#r-Be76ee8a6">Theorem LZ 2.7</a> to \(K\) and \((D,o)\).</p>
+<p>It gives \(|s(D,o)|\le 2\cdot 0=0\).</p>
+<p>Hence \(s(D,o)=0\), and so \(s(K)=0\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/SliceVanishing/Proofs.lean:21–36</span></summary><pre><code> by
+  have h : ∃ (D : Diagram.PD) (o : D.Orientation), D.IsDiagramOfSphere o K :=
+    Diagram.PD.exists_isDiagramOfSphere_link K
+  have hs : rasmussenInvariant K = KhovanovB.rasmussenS h.choose h.choose_spec.choose := rfl
+  have hg : sliceGenus K = 0 := hK
+  have hb := KhovanovB.abs_rasmussenS_le_two_mul_sliceGenus_proved K h.choose h.choose_spec.choose
+    h.choose_spec.choose_spec
+  rw [hg, Nat.cast_zero, mul_zero, abs_nonpos_iff] at hb
+  rw [hs, hb]</code></pre></details>
+<div class="res theorem" id="r-Bfda2c629"><p class="rhead"><b>Theorem E <span class="alt">(Theorem LZ 2.67)</span>.</b></p><div class="stmt"><p>There is a knot in \(S^3\) that is Piccirillo's knot, and every knot \(K\) in \(S^3\) that is Piccirillo's knot satisfies \(s(K)\neq0\).</p></div></div><p class="note"><p>The result is due to Piccirillo (2020). Here the knot is fixed by a diagram with 55 crossings, obtained by redoing Piccirillo's construction, in the handedness of the Khovanov table there. The agreement of this diagram with the published figure is not part of the formal proof. It would not be enough to ask for the same 0-trace as the Conway knot, since the Conway knot itself meets that condition. The diffeomorphism of traces is not part of this statement, and neither is the precise value of the invariant.</p></p><p class="srcl"><span class="lead">See more.</span> Beke, Hayden (2025), A knot-theoretic tour of dimension four, pdf p. 24.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Piccirillo (2020) in <em>The Conway knot is not slice</em>, first made public in 2018. Our statement records only that the invariant is not zero, and adds that a knot with the given diagram exists.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>There is a link \(K\) with one component in \(S^3\) <a class="ext" href="../index.html#Be195df17">[1, Definition LZ 1.1]</a> that is Piccirillo's knot <a class="ext" href="../index.html#B8933c2d3">[1, Definition LZ 3.13]</a>. Moreover, for every link \(K\) with one component in \(S^3\) that is Piccirillo's knot, the Rasmussen invariant of \(K\) <a class="ext" href="../index.html#B2a1c87a0">[1, Definition LZ 2.52]</a> is not \(0\).</p></div><p class="src"><a href="../index.html#Bfda2c629">Open Theorem LZ 2.67 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.piccirilloKnot_rasmussenInvariant_ne_zero_proved</code> <span class="loc">Canon/Knot/PiccirilloKnot/Proofs/NonzeroInvariant.lean:63–102</span></summary><pre><code>/-- **Piccirillo's knot has nonzero Rasmussen invariant.**
+
+Route: the published proof reads `s(K') = 2` off the rational Khovanov homology of `K'`, computed
+with Bar-Natan's programs, and the bidegrees of the differentials to Lee homology.  Departure: the
+computation is replaced by a certificate checked here.  A tree joins tangles of the diagram of
+`K'` two at a time (`PiccirilloCycle.isPiece108`, by `ColourCycle.isPiece_node`); it gives a Lee
+cycle of high degree (`ColourCycle.sum_edgeSign_rootValue`, `ColourCycle.rootValue_mem_fil`) that
+is nonzero at an alternating colouring (`PiccirilloCycle.value108_witness_ne_zero`), so the
+greatest grading of a Lee class is at least `3` and `s ≠ 0`
+(`rasmussenInvariant_ne_zero_of_colourCycle`).  Lee's computation of her homology is used in the
+form of its coordinates at the alternating colourings (`KhovanovB.leeCoordEquiv`): they show that
+the cycle is not a boundary.  Her spectral sequence is not needed.  By definition `s` is one less
+than the greatest grading, for every diagram (`rasmussenInvariant_eq_of_isDiagramOfSphere`), so
+Rasmussen's theorem that Lee homology lies in the gradings `s ± 1` is not needed either.  The
+existence is that of a knot with the diagram (`exists_isPiccirilloKnot`). -/
+theorem piccirilloKnot_rasmussenInvariant_ne_zero_proved :
+    (∃ K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1, IsPiccirilloKnot K) ∧
+      ∀ K : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+        IsPiccirilloKnot K → rasmussenInvariant K ≠ 0 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Existence is a realisation result for the given diagram, not set out here. For non-vanishing we apply the criterion <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a> to an explicit family of chains indexed by the states of the diagram. The criterion has three hypotheses: local equations, a lower bound on the filtration degree, and non-vanishing at one state and one colouring. Each is reduced to finite computations on the 55 crossings. Section 6 describes the family and the three verifications.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The proof has two parts, existence and nonvanishing.</p>
+<p>The existence of a knot with the diagram of Piccirillo's knot <a class="ext" href="../index.html#B8933c2d3">[1, Definition LZ 3.13]</a> is the existence result for this diagram.</p>
+<p>For nonvanishing, let \(K\) be a knot that is Piccirillo's knot. We apply <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a>.</p>
+<p>We take the chains \(u\) given by the root value <a class="ref leanonly">KhovanovB.ColourCycle.rootValue</a> of the tree value of node \(108\) <a class="ref leanonly">Knot.PiccirilloCycle.value108</a>, along the list of crossings.</p>
+<p>It remains to verify the three hypotheses of <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a>.</p>
+<p>We first record two facts, each checked by a finite computation.</p>
+<p>First, the list of crossings in the tree is a permutation of the numbers \(0,\dots,54\).</p>
+<p>Second, for each crossing \(c\), the first and second points at \(c\) <a class="ext" href="../index.html#Bcbb3ec3a">[1, Definition LZ 2.56]</a> <a class="ext" href="../index.html#B06c1f8a8">[1, Definition LZ 2.57]</a> are the points \(2c\) and \(2c+1\) of \(\{0,\dots,109\}\).</p>
+<p>For the local equations, let \(\varsigma\) be a state and \(\kappa\) a colouring.</p>
+<p>We use <a class="ref leanonly">KhovanovB.ColourCycle.sum_edgeSign_rootValue</a>, with the points of the diagram <a class="ext" href="../index.html#B0de3e933">[1, Definition LZ 2.58]</a> and with the fact that node \(108\) is a piece <a class="ref leanonly">Knot.PiccirilloCycle.isPiece108</a>.</p>
+<p>Besides the two facts above, it asks for three further conditions, each checked by a finite computation.</p>
+<p>Its conclusion is the required sum, which vanishes.</p>
+<p>For the degree bound, we use <a class="ref leanonly">KhovanovB.ColourCycle.rootValue_mem_fil</a> with the bound \(17\).</p>
+<p>It also needs the permutation fact, three further finite computations, and one identity that holds by definition.</p>
+<p>It gives that \(u(\varsigma)\) lies in the chains of degree at least \(17-t\), where \(t\) counts the crossings in the state \(1\).</p>
+<p>For the nonvanishing, we choose the negative state <a class="ref leanonly">Knot.PiccirilloCycle.witnessState</a> and the alternating colouring <a class="ref leanonly">Knot.PiccirilloCycle.witnessColouring</a>.</p>
+<p>The colouring is invariant under the permutation of the negative state. This follows from a finite computation showing that the colouring is unchanged along each arc and smoothing of the state.</p>
+<p>Another finite computation shows that the two points of each crossing receive different colours.</p>
+<p>It remains to show that \(u\) is nonzero at this state and colouring.</p>
+<p>By definition, the root value is a product of three factors.</p>
+<p>The first is a power of \(-1\), which is nonzero.</p>
+<p>The second is the inverse of a product of roots <a class="ext" href="../index.html#B3c24af55">[1, Definition LZ 2.60]</a>, and each root is nonzero by <a class="ref leanonly">KhovanovB.ColourCycle.root_ne_zero</a>.</p>
+<p>The third is the tree value at the extension <a class="ref leanonly">KhovanovB.ColourCycle.extendState</a> of the negative state to all numbers.</p>
+<p>This extension is the witness mask, and the value there is nonzero by <a class="ref leanonly">Knot.PiccirilloCycle.value108_witness_ne_zero</a>.</p>
+<p>A product of nonzero complex numbers is nonzero, so the hypothesis of <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a> on nonvanishing holds.</p>
+<p>Therefore \(s(K)\neq 0\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Knot/PiccirilloKnot/Proofs/NonzeroInvariant.lean:63–102</span></summary><pre><code> by
+  refine ⟨exists_isPiccirilloKnot, fun K hK =&gt; ?_⟩
+  have hperm : diagramCrossings.Perm
+      (List.range piccirilloKnotDiagram.numCrossings) := by decide +kernel
+  have hab : ∀ c : piccirilloKnotDiagram.Crossing,
+      piccirilloPointFst c = point 110 (2 * c.val) ∧
+        piccirilloPointSnd c = point 110 (2 * c.val + 1) := by decide +kernel
+  refine rasmussenInvariant_ne_zero_of_colourCycle
+    (rootValue diagramCrossings value108) ?_ ?_ ?_ K hK
+  · exact fun s κ _ =&gt; sum_edgeSign_rootValue piccirilloPoints isPiece108 hperm
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (fun c =&gt; (hab c).1) (fun c =&gt; (hab c).2) s κ
+  · exact fun s =&gt; rootValue_mem_fil piccirilloPoints isPiece108 hperm (by decide +kernel)
+      (by decide +kernel) rfl (M := 17) (by decide +kernel) s
+  · refine ⟨negativeState, witnessColouring, witnessColouring_invariant, ?_, ?_⟩
+    · have h : ∀ c, witnessColouring (piccirilloPointFst c) ≠
+          witnessColouring (piccirilloPointSnd c) := by decide +kernel
+      exact h
+    · rw [rootValue, extendState_negativeState]
+      exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero))
+        (inv_ne_zero (Finset.prod_ne_zero_iff.2 fun x _ =&gt; root_ne_zero _)))
+        value108_witness_ne_zero</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Traces and slice discs</h2>
+<p>The setting leaves us with two descriptions of a knot that have yet to be related: the surfaces it bounds and the 4-manifold obtained by attaching a handle along it. This first stage relates them, and we outline the formal proof of Theorem C. It is carried out in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>. The starting point is that there is always a trace to work with.</p>
+<div class="res theorem" id="r-B28d42c57"><p class="rhead"><b>Theorem LZ 1.20.</b></p><div class="stmt"><p>Every knot \(K\) in \(S^3\) has a 0-trace: there is an oriented smooth 4-manifold \((W,o)\) that is a 0-trace of \(K\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print in this form; it is the standard construction of attaching a 2-handle to the 4-ball and smoothing the corners, taken for granted in the trace embedding lemma, which goes back to Fox and Milnor (1966).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(K\) be a link with one component in \(S^3\) <a class="ext" href="../index.html#Be195df17">[1, Definition LZ 1.1]</a>. Then there exist a type \(W\) with a topology, an atlas modelled on the half-space of \(\mathbb R^4\), and a smooth structure of class \(C^\infty\). There also exists an orientation \(o\) of \(W\) such that \((W,o)\) is a 0-trace of \(K\) <a class="ext" href="../index.html#B43d45f41">[1, Definition LZ 3.4]</a>.</p></div><p class="src"><a href="../index.html#B28d42c57">Open Theorem LZ 1.20 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Kirby.exists_isZeroTrace</code> <span class="loc">Canon/Lemmas/Kirby/ZeroTraceExistence.lean:25–39</span></summary><pre><code>/-- **Every knot in the 3-sphere has a 0-trace.** -/
+theorem exists_isZeroTrace
+    (K : Knot.Link (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1) :
+    ∃ (W : Type) (_ : TopologicalSpace W) (_ : ChartedSpace (EuclideanHalfSpace 4) W)
+      (_ : IsManifold (𝓡∂ 4) ∞ W) (o : Manifold.Orientation (𝓡∂ 4) W),
+      IsZeroTrace K W o :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>One first finds a tube of \(K\), in the sense of <a class="ext" href="../index.html#B3c3a9723">[1, Definition LZ 1.17]</a>, that preserves the orientation of \(S^3\) and whose core pair has linking number \(0\) <a class="ext" href="../index.html#B3a94e9f4">[1, Definition LZ 1.12]</a>. The bidisc is then glued to the ball along this tube and the corner is rounded. The resulting space carries a smooth structure, and it has an orientation that agrees with the standard one on the open ball. The existence of the tube with prescribed framing and the construction of the rounded gluing are separate steps that are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We build the 0-trace by gluing the bidisc to the ball along a zero-framed tube and rounding the corner.</p>
+<p>By <a class="ref leanonly">Knot.Tube.exists_preservesOrientation_sphereLinkingNumber_eq</a>, applied to \(K\) and to the framing \(0\), there is a tube \(T\) of \(K\) <a class="ext" href="../index.html#B3c3a9723">[1, Definition LZ 1.17]</a> that preserves the orientation of \(S^3\).</p>
+<p>Its core pair at \(0\) has linking number \(0\), in the sense of <a class="ext" href="../index.html#B3a94e9f4">[1, Definition LZ 1.12]</a>.</p>
+<p>Next, <a class="ref leanonly">Kirby.exists_orientation_roundedBall</a> gives an orientation \(o\) of the rounded gluing of \(T\) <a class="ref leanonly">Kirby.roundedGluing</a>.</p>
+<p>The rounded ball map <a class="ref leanonly">Kirby.roundedBall</a> preserves the orientation of \(\mathbb R^4\) to \(o\) at every point of the open unit ball.</p>
+<p>We take \(W\) to be the space of the rounded gluing, with its topology, its atlas modelled on the half-space of \(\mathbb R^4\), and its \(C^\infty\) structure.</p>
+<p>These structures come from the gluing construction, and the smooth structure is given by <a class="ref leanonly">Kirby.isManifold_roundedGluing</a>.</p>
+<p>We now check that \((W,o)\) is a 0-trace of \(K\) <a class="ext" href="../index.html#B43d45f41">[1, Definition LZ 3.4]</a>, using the tube \(T\).</p>
+<p>The homeomorphism \(\varphi\) from the trace of \(T\) onto \(W\) is the one given by <a class="ref leanonly">Kirby.roundedTraceHomeomorph</a>.</p>
+<p>The map \(g_B\) of the ball is the rounded ball map, and the map \(\eta\) of the handle is the rounded map of the handle \(0\) <a class="ref leanonly">Kirby.roundedHandle</a>.</p>
+<p>We must verify the five conditions on \(\varphi\), \(g_B\) and \(\eta\) from <a class="ext" href="../index.html#B83443241">[1, Definition LZ 3.3]</a>.</p>
+<p>The first two conditions say that \(g_B\) and \(\eta\) agree with \(\varphi\) composed with the ball map and the handle map of the trace.</p>
+<p>Both hold by definition, since \(\varphi\) is built to carry those maps onto \(g_B\) and \(\eta\).</p>
+<p>For the third condition, take a point \(p\) of the closed unit ball outside the image of the boundary torus.</p>
+<p>The point is then outside the union, over the single handle, of the images of the boundary tori.</p>
+<p>So <a class="ref leanonly">Kirby.isLocalDiffeomorphWithinAt_roundedBall</a> shows that \(g_B\) is a local diffeomorphism within the closed ball at \(p\).</p>
+<p>For the fourth condition, take a point \(q\) of \(D^2\times D^2\) outside \(S^1\times S^1\).</p>
+<p>Suppose that \(q\) had both coordinates of norm \(1\). Then \(q\) would lie in \(S^1\times S^1\), which is excluded.</p>
+<p>So <a class="ref leanonly">Kirby.isLocalDiffeomorphWithinAt_roundedHandle</a> applies, and \(\eta\) is a local diffeomorphism within \(D^2\times D^2\) at \(q\).</p>
+<p>The fifth condition is the orientation statement for \(o\) obtained above.</p>
+<p>Hence \((W,o)\) is a 0-trace of \(K\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Kirby/ZeroTraceExistence.lean:25–39</span></summary><pre><code> by
+  obtain ⟨T, -, hlk⟩ := Knot.Tube.exists_preservesOrientation_sphereLinkingNumber_eq K fun _ =&gt; 0
+  obtain ⟨o, ho⟩ := exists_orientation_roundedBall T
+  refine ⟨(roundedGluing T).Space, inferInstance, inferInstance, isManifold_roundedGluing T, o,
+    isManifold_roundedGluing T, T, hlk 0, roundedTraceHomeomorph T, roundedBall T,
+    roundedHandle T 0, fun p =&gt; rfl, fun q =&gt; rfl,
+    fun p hp =&gt; isLocalDiffeomorphWithinAt_roundedBall T hp.1
+      (by simpa [Set.mem_iUnion, Fin.exists_fin_one] using hp.2), fun q hq =&gt; ?_, ho⟩
+  refine isLocalDiffeomorphWithinAt_roundedHandle T 0 hq.1 fun h =&gt; hq.2 ?_
+  exact ⟨mem_sphere_zero_iff_norm.2 h.1, mem_sphere_zero_iff_norm.2 h.2⟩</code></pre></details>
+<p><em>From an embedded trace to a disc.</em> Suppose that a 0-trace of \(K\) maps to \(\mathbb R^4\) by an injective smooth map with injective derivative. Then \(K\) is slice <a class="ext" href="../index.html#Ba11e90aa">[1, Proposition LZ 1.23]</a>. Informally, the ball of the trace and its complement exchange roles: the core of the handle is a disc outside the embedded ball, and its boundary is the knot.</p>
+<p><em>From a disc to an embedded trace.</em> Conversely, if \(K\) is slice, a map of this kind exists <a class="ext" href="../index.html#Bbf55ed83">[1, Proposition LZ 1.24]</a>. Here the framing matters: the result assumes that the two components of the core pair have linking number \(0\). Informally, a slice disc can be thickened to a handle, and this condition makes the thickening match the handle of the 0-trace.</p>
+<p><em>Transfer.</em> If two knots have diffeomorphic 0-traces, sliceness passes from one to the other <a class="ext" href="../index.html#B4fa7b9f5">[1, Proposition LZ 1.21]</a>. No orientation needs to be preserved. Applying the result in both directions gives part (3) of Theorem C <a class="own" href="#r-B6f88821b">Theorem LZ 1.22</a>. This is the form in which traces enter the study of the Conway knot, where the lemma is restated as <a class="ext" href="../index.html#Bf6490b5d">[1, Theorem LZ 3.5]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Rasmussen's invariant and the slice genus</h2>
+<p>The previous stage lets us replace a knot by another with the same 0-trace, but it gives no means of showing that either fails to be slice. This stage provides the obstruction. It is carried out in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>, and its central result is Rasmussen's bound.</p>
+<div class="res theorem" id="r-Be76ee8a6"><p class="rhead"><b>Theorem LZ 2.7.</b></p><div class="stmt"><p>Let \((D,o)\) be an oriented diagram of a knot \(K\) in \(S^3\). Then \[|s(D,o)|\le 2\,g_4(K).\]</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Rasmussen in <em>Khovanov homology and the slice genus</em> (first public in 2004, published in 2010). Our statement computes the invariant from a planar-diagram code of the knot.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(K\) be a knot of \(S^3\). Let \(D\) be a planar-diagram code and let \(o\) be an orientation of \(D\). Suppose that \((D,o)\) is a diagram of \(K\).</p>
+<p>Then the absolute value of Rasmussen's invariant <a class="ext" href="../index.html#Ba5ba431e">[1, Definition LZ 2.50]</a> of the oriented code, \(s(D)\), is at most \(2\,g_4(K)\), where \(g_4(K)\) is the slice genus of \(K\), read as an integer.</p></div><p class="src"><a href="../index.html#Be76ee8a6">Open Theorem LZ 2.7 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement and proof · <code>KhovanovB.abs_rasmussenS_le_two_mul_sliceGenus_proved</code> <span class="loc">Canon/Khovanov/SliceGenus/Proofs.lean:20–76</span></summary><pre><code>/-- **Rasmussen's slice genus bound.**  Rasmussen's invariant of a knot of the 3-sphere, read
+off any of its oriented diagrams, is at most twice the slice genus in absolute value.
+
+Route: the source (Section 4.4) takes a surface of genus `g` bounded by the knot in the ball,
+removes a disc to get a connected cobordism of Euler characteristic `-2 g` between the knot and
+the unknot in `ℝ³ × [0, 1]`, and applies its map of Lee homology, which is filtered of degree
+`-2 g` (Section 4.2) and non-zero on a class of the largest grading (Corollary 4.2), to get
+`s(K) ≤ 2 g`; the other inequality comes from the mirror image (Proposition 3.9).  Here a slice
+surface of the least genus exists (`Knot.exists_isSliceSurface`).  It is put in general
+position with respect to the height and read as a movie of plane diagrams: chains of
+Reidemeister moves, births, deaths and saddles, from a closed curve without crossings, the
+level just above the lowest point of the surface, to a diagram of the knot; the surface of the
+movie is connected and has Euler characteristic `-2 g` (`Knot.IsSliceSurface.exists_planeMovie`).
+Along a connected movie between two knot diagrams the invariant of the last diagram is at least
+the invariant of the first plus the Euler characteristic
+(`KhovanovB.rasmussenS_add_euler_le_of_planeMovie`, which rests on
+`KhovanovB.sMin_add_le_of_exactPatterns` in place of Corollary 4.2).  The curve without crossings
+has invariant zero (`KhovanovB.rasmussenS_of_numCrossings_eq_zero`), so `-2 g ≤ s(K)`.
+Departure: Proposition 3.9 and the mirror image are not used; the movie read backwards
+(`Diagram.PlaneMovie.exists_reverse`) is a connected movie with the same Euler characteristic
+from the diagram of the knot to the curve without crossings, which gives `s(K) - 2 g ≤ 0`.  The
+invariant does not depend on the diagram (`KhovanovB.rasmussenS_eq_of_isDiagramOfSphere`). -/
+theorem abs_rasmussenS_le_two_mul_sliceGenus_proved
+    (K : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1)
+    (D : Diagram.PD) (o : D.Orientation) (hD : D.IsDiagramOfSphere o K) :
+    |rasmussenS D o| ≤ 2 * (Knot.sliceGenus K : ℤ) := by
+  -- a slice surface of the least genus
+  obtain ⟨S, hS⟩ : ∃ S, Knot.IsSliceSurface K S (Knot.sliceGenus K) :=
+    Nat.sInf_mem (s := {g | ∃ S, Knot.IsSliceSurface K S g})
+      (by obtain ⟨S, g, h⟩ := Knot.exists_isSliceSurface K; exact ⟨g, S, h⟩)
+  -- its movie, from a curve without crossings to a diagram of the knot, and the movie backwards
+  obtain ⟨k, M, D₀, D₁, hK, hD₁, hD₀, h0, hN, he, hc⟩ := hS.exists_planeMovie
+  obtain ⟨M', h0', hN', he', hc'⟩ := M.exists_reverse
+  have hM : M.IsConnected :=
+    M.isConnected_of_forall_eq hc (Fin.cast (congrArg Sigma.fst h0).symm 0)
+  have hM' : M'.IsConnected :=
+    M'.isConnected_of_forall_eq (hc' hc) (Fin.cast (congrArg Sigma.fst (h0'.trans hN)).symm 0)
+  -- codes of the levels, followed along the two movies
+  obtain ⟨X₀, hX₀⟩ := D₀.exists_isCodeOf (ℓ := fun _ =&gt; (0 : ℕ))
+    (Function.injective_of_subsingleton _)
+  obtain ⟨ℓ, X, hX, hle⟩ := rasmussenS_add_euler_le_of_planeMovie M hM h0 hN hX₀
+  obtain ⟨ℓ', X₀', hX₀', hle'⟩ :=
+    rasmussenS_add_euler_le_of_planeMovie M' hM' (h0'.trans hN) (hN'.trans h0) hX
+  -- the curve without crossings has invariant zero
+  have e₀ : rasmussenS X₀.code X₀.orient = 0 :=
+    rasmussenS_of_numCrossings_eq_zero _ hX₀.isPlanar
+      (hX₀.presents.numCrossings_eq.trans (D₀.crossingNumber_eq_zero_iff.2 hD₀))
+      hX₀.numComponents_eq
+  have e₀' : rasmussenS X₀'.code X₀'.orient = 0 :=
+    rasmussenS_of_numCrossings_eq_zero _ hX₀'.isPlanar
+      (hX₀'.presents.numCrossings_eq.trans (D₀.crossingNumber_eq_zero_iff.2 hD₀))
+      hX₀'.numComponents_eq
+  -- the last level is a diagram of the knot
+  rw [rasmussenS_eq_of_isDiagramOfSphere hD ⟨k, hK, hX.isDiagramOf hD₁⟩, abs_le]
+  rw [e₀, he] at hle
+  rw [e₀', he', he] at hle'
+  constructor &lt;;&gt; linarith</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(g=g_4(K)\), and choose a slice surface of genus \(g\) in the sense of <a class="ext" href="../index.html#B1d60f7cd">[1, Definition LZ 2.11]</a>; that slice surfaces exist is a step not set out here. By <a class="ext" href="../index.html#B1d183f0a">[1, Theorem LZ 2.25]</a> the surface gives a movie of plane diagrams. The movie starts from a diagram without crossings, ends at a diagram of a knot of \(\mathbb R^3\) whose image in \(S^3\) is isotopic to \(K\), and has Euler characteristic \(-2g\) and connected surface. Along such a movie the invariant grows by at least the Euler characteristic <a class="ext" href="../index.html#B3ea82899">[1, Theorem LZ 2.6]</a>. The invariant of a diagram without crossings is zero, so \(-2g\le s(D,o)\). The movie read backwards has the same Euler characteristic and gives \(s(D,o)\le 2g\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(g=g_4(K)\). We first choose a slice surface of genus \(g\).</p>
+<p>By <a class="ref leanonly">Knot.exists_isSliceSurface</a>, the set of genera of slice surfaces of \(K\) is nonempty.</p>
+<p>So its least element is attained, by Mathlib's <code>Nat.sInf_mem</code>, which says that the infimum of a nonempty set of natural numbers belongs to it.</p>
+<p>Hence there is a slice surface \(S\) of \(K\) of genus \(g\), in the sense of <a class="ext" href="../index.html#B1d60f7cd">[1, Definition LZ 2.11]</a>.</p>
+<p>Next we read \(S\) as a movie. By <a class="ext" href="../index.html#B1d183f0a">[1, Theorem LZ 2.25]</a>, there are a knot \(k\) of \(\mathbb R^3\), a movie \(M\) and diagrams \(D_0\) and \(D_1\).</p>
+<p>They satisfy \(K\simeq\sigma\circ k\), and \(D_1\) is a diagram of \(k\).</p>
+<p>The diagram \(D_0\) has no crossings, the first level of \(M\) is \((1,D_0)\), and the last level is \((1,D_1)\).</p>
+<p>The Euler characteristic of \(M\) is \(-2g\), and every choice of Boolean values respected by the steps is constant.</p>
+<p>We also read the movie backwards. By <a class="ref leanonly">Diagram.PlaneMovie.exists_reverse</a>, there is a movie \(M'\) whose first level is the last level of \(M\) and whose last level is the first level of \(M\).</p>
+<p>Its Euler characteristic is that of \(M\), and respected choices are again constant.</p>
+<p>Both movies are connected, by <a class="ref leanonly">Diagram.PlaneMovie.isConnected_of_forall_eq</a>.</p>
+<p>Indeed, each has a component at its first level, namely the component \(0\), and all respected choices are constant.</p>
+<p>Now we choose codes. The diagram \(D_0\) has one component, so the constant labelling \(0\) is injective.</p>
+<p>By <a class="ref leanonly">Diagram.PlaneDiagram.exists_isCodeOf</a>, there is a code \(X_0\) with labelled components of \(D_0\).</p>
+<p>We apply <a class="ext" href="../index.html#B3ea82899">[1, Theorem LZ 2.6]</a> to \(M\), \(X_0\) and the two end levels.</p>
+<p>It gives a labelling \(\ell\) and a code \(X\) of \(D_1\) with \(s(X_0)+\chi(M)\le s(X)\), in terms of <a class="ext" href="../index.html#Ba5ba431e">[1, Definition LZ 2.50]</a>.</p>
+<p>We apply <a class="ext" href="../index.html#B3ea82899">[1, Theorem LZ 2.6]</a> again, now to \(M'\), starting from the code \(X\) of its first level.</p>
+<p>It gives a code \(X_0'\) of \(D_0\) with \(s(X)+\chi(M')\le s(X_0')\).</p>
+<p>Next we show that the two invariants of the curve without crossings vanish.</p>
+<p>Let \(Z\) be either \(X_0\) or \(X_0'\), a code of \(D_0\).</p>
+<p>Its code is planar, by <a class="ref leanonly">Diagram.PlaneDiagram.IsCodeOf.isPlanar</a>.</p>
+<p>The code presents the diagram, so the number of crossings of the code equals the crossing number of \(D_0\), by <a class="ref leanonly">Diagram.PD.Presents.numCrossings_eq</a> and <a class="ref leanonly">Diagram.PlaneDiagram.IsCodeOf.presents</a>.</p>
+<p>The crossing number is zero, since \(D_0\) has no crossings, by <a class="ref leanonly">Diagram.PlaneDiagram.crossingNumber_eq_zero_iff</a>.</p>
+<p>Also \(Z\) has one component, by <a class="ref leanonly">Diagram.PlaneDiagram.IsCodeOf.numComponents_eq</a>.</p>
+<p>Hence \(s(Z)=0\), by <a class="ref leanonly">KhovanovB.rasmussenS_of_numCrossings_eq_zero</a>.</p>
+<p>We now identify the invariant of \(X\) with that of the given diagram of \(K\).</p>
+<p>By <a class="ref leanonly">Diagram.PlaneDiagram.IsCodeOf.isDiagramOf</a>, since \(X\) is a code of \(D_1\) and \(D_1\) is a diagram of \(k\), the oriented code of \(X\) is a diagram of \(k\).</p>
+<p>Since \(K\simeq\sigma\circ k\), it is a diagram of \(K\), in the sense of <a class="ext" href="../index.html#B18017044">[1, Definition LZ 2.51]</a>.</p>
+<p>By <a class="ref leanonly">KhovanovB.rasmussenS_eq_of_isDiagramOfSphere</a>, the invariant does not depend on the diagram, so \(s(D,o)=s(X)\).</p>
+<p>Finally we compute.</p>
+<p>The first inequality, with \(s(X_0)=0\) and \(\chi(M)=-2g\), gives \(-2g\le s(X)\).</p>
+<p>The second inequality, with \(s(X_0')=0\) and \(\chi(M')=-2g\), gives \(s(X)-2g\le0\).</p>
+<p>Together, \(-2g\le s(D,o)\le 2g\).</p>
+<p>This is the statement that the absolute value of \(s(D,o)\) is at most \(2g\).</p><span class="qed">∎</span></div></details>
+<p>The proof separates geometry from algebra. The geometric half is <a class="ext" href="../index.html#B1d183f0a">[1, Theorem LZ 2.25]</a>: a surface in four dimensions is cut into levels, and what remains is a sequence of plane diagrams with a known Euler characteristic. The algebraic half is <a class="ext" href="../index.html#B3ea82899">[1, Theorem LZ 2.6]</a>: it concerns only Lee homology and its filtration along the steps of a movie. The connectedness of the surface is part of what the first half delivers to the second.</p>
+<p>For a slice knot the right-hand side of the bound is zero, and Theorem D follows <a class="own" href="#r-Bd2090ebb">Theorem LZ 2.3</a>. In the contrapositive form used below, a knot with non-zero Rasmussen invariant is not smoothly slice. This cannot be applied to the Conway knot itself: for a Conway knot \(C\) the invariants of \(C\), \(\overline C\) and \(C^{\mathrm{rev}}\) are all zero <a class="ext" href="../index.html#Bfc2bf648">[1, Proposition LZ 3.14]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Piccirillo's knot</h2>
+<p>The slice-genus bound becomes an obstruction only when a non-zero value of the invariant is known, and the previous stage left open where to find one. This stage shows that Piccirillo's knot has such a value. It is carried out in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>.</p>
+<p>The diagram <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a> has 55 crossings. The argument does not compute its Khovanov homology. It exhibits one explicit family of chains, and a general criterion reduces non-vanishing of the invariant to properties of that family <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a>. The family is described by colourings of points placed on the diagram.</p>
+<div class="recall"><p>The <em>points of the diagram</em> are 110 in number, two at each crossing. The points at the crossing \(c\) are numbered \(2c\) and \(2c+1\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0de3e933">[1, Definition LZ 2.58]</a></summary><div class="stmt exact"><p>The <em>points of the diagram of Piccirillo's knot</em> <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a> are the structure of points of this diagram indexed by \(\{0,\dots,109\}\), <code>ColourCycle.Points</code>, built by <code>Points.ofInverse</code>.</p>
+<p>It is built from the dart of a point <a class="ext" href="../index.html#B05c6ab2d">[1, Definition LZ 2.54]</a>, the point at or beside a dart <a class="ext" href="../index.html#B73f3eeca">[1, Definition LZ 2.55]</a>, and the first point <a class="ext" href="../index.html#Bcbb3ec3a">[1, Definition LZ 2.56]</a> and second point <a class="ext" href="../index.html#B06c1f8a8">[1, Definition LZ 2.57]</a> at each crossing.</p>
+<p>The definition supplies proofs, by kernel computation, of the six side conditions that <code>Points.ofInverse</code> requires.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.piccirilloPoints</code> <span class="loc">Canon/Lemmas/Khovanov/ColourCycle/PiccirilloPoints.lean:48–52</span></summary><pre><code>/-- The points of the diagram of Piccirillo's knot. -/
+noncomputable def piccirilloPoints : ColourCycle.Points piccirilloKnotDiagram (Fin 110) :=
+  ColourCycle.Points.ofInverse piccirilloPointDart piccirilloDartPoint (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) piccirilloPointFst piccirilloPointSnd
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)</code></pre></details></div>
+<div class="recall"><p>Each of the two colours has a <em>root</em>, a complex number equal to \(\sqrt2\) for one colour and to \(\sqrt2\,\mathrm i\) for the other. Products of roots serve to normalise the chains.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3c24af55">[1, Definition LZ 2.60]</a></summary><div class="stmt exact"><p>Let \(b\) be a Boolean. The <em>root</em> of \(b\) is the complex number \(\sqrt2\) if \(b\) is false and \(\sqrt2\,\mathrm i\) if \(b\) is true.</p><p>Its square is \(2\operatorname{sg}(b)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.ColourCycle.root</code> <span class="loc">Canon/Lemmas/Khovanov/ColourCycle/Basic.lean:31–33</span></summary><pre><code>/-- A square root of twice a colour. -/
+noncomputable def root (b : Bool) : ℂ :=
+  if b then (Real.sqrt 2 : ℂ) * Complex.I else (Real.sqrt 2 : ℂ)</code></pre></details></div>
+<p>A state of the diagram resolves every crossing in one of two ways, and it determines a permutation of the points. The colourings considered are constant on the cycles of this permutation, as described in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>. The chain \(u(\varsigma)\) attached to a state \(\varsigma\) is given, at a colouring, by a product of three factors: a sign, the inverse of a product of roots, and a value computed along a tree that runs through the crossings <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>. The criterion is then verified in three steps, all contained in the proof of <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>.</p>
+<ol><li><em>Local equations.</em> For every state and every colouring invariant under its permutation, a signed and weighted sum of values of the family vanishes. A general result on values along trees, not set out here, reduces this to finitely many conditions, each checked by computation.</li><li><em>Degree bound.</em> The chain \(u(\varsigma)\) lies in filtration degree at least \(17-t\), where \(t\) is the number of crossings that are in state \(1\) in \(\varsigma\). This too is reduced to finite computations.</li><li><em>Non-vanishing.</em> At the negative state there is an alternating colouring that is invariant under the permutation of the state and gives different colours to the two points of each crossing. The value of the family there is non-zero, because each of its three factors is.</li></ol>
+<p>The local equations make the family a cycle. Lee's description of the homology, in the form of coordinates at the alternating colourings, shows that it is not a boundary. With these hypotheses verified, <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a> gives \(s(K)\neq0\) for every knot \(K\) with our diagram of Piccirillo's knot <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a>, which is Theorem E <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>. The result is restated for use with the Conway knot as <a class="ext" href="../index.html#B8084c1bf">[1, Theorem LZ 3.15]</a>. The method is suited to the purpose at hand: a single non-zero value is needed, and its exact size plays no part in the obstruction.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> The companion of the Conway knot</h2>
+<p>We now have a knot of non-zero invariant, but the previous stage says nothing about its relation to the Conway knot. It remains to connect the two through a common 0-trace. This stage is carried out in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>, and its outcome is the following theorem.</p>
+<div class="res theorem" id="r-B2e558e23"><p class="rhead"><b>Theorem LZ 3.22.</b></p><div class="stmt"><p>Let \(C\) be a Conway knot in \(S^3\). Then \(s(C)=s(\overline C)=s(C^{\mathrm{rev}})=0\), and there is a knot \(K'\) in \(S^3\) with the following properties.</p><ol><li>\(s(K')\neq0\).</li><li>\(K'\) is not isotopic to \(C\), to \(\overline C\) or to \(C^{\mathrm{rev}}\).</li><li>There are a 0-trace \((W,o)\) of \(K'\) and a 0-trace \((W',o')\) of \(C\) with \((W,o)\cong(W',o')\).</li></ol></div></div><p class="firstp"><b>Remark.</b> As best we can tell, the knot with the same 0-trace as the Conway knot and nonzero Rasmussen invariant is due to Piccirillo, in <em>The Conway knot is not slice</em> (2018, published 2020). Our statement gathers this with the vanishing of the invariant for the Conway knot, its mirror image and its reverse, and with the non-isotopy claims.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(C\) be a knot of \(S^3\) that is a Conway knot <a class="ext" href="../index.html#B85af760c">[1, Definition LZ 3.10]</a>. Let \(\overline{C}\) be its mirror image and \(C^{\mathrm{rev}}\) its reverse <a class="ext" href="../index.html#B95ce4cf6">[1, Definition LZ 1.3]</a>.</p>
+<p>Then all of the following hold.</p>
+<ol>
+<li>\(s(C)=0\), \(s(\overline{C})=0\) and \(s(C^{\mathrm{rev}})=0\).</li>
+<li>There is a knot \(K'\) of \(S^3\) with \(s(K')\neq 0\) for which the next two items hold.</li>
+<li>\(K'\) is not isotopic to \(C\), to \(\overline{C}\) and to \(C^{\mathrm{rev}}\), as oriented numbered links.</li>
+<li>There is a type \(W\) with a topology, a charted-space structure modelled on the half-space of \(\mathbb R^4\) and a smooth structure. It carries an orientation \(o\). There are also a second such type \(W'\) and an orientation \(o'\) of it. Moreover, \((W,o)\) is a 0-trace of \(K'\), \((W',o')\) is a 0-trace of \(C\), and \((W,o)\cong(W',o')\).</li>
+</ol></div><p class="src"><a href="../index.html#B2e558e23">Open Theorem LZ 3.22 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.conwayKnot_exists_trace_companion_proved</code> <span class="loc">Canon/Knot/ConwayKnot/Proofs/TraceCompanion.lean:17–47</span></summary><pre><code>/-- **A companion of the Conway knot with the same 0-trace.**
+
+Route: the published proof slides and cancels handles to get `X(C) ≅ X(K')`, and reads
+`s(K') ≠ 0` off the rational Khovanov homology of `K'` and the bidegrees of the differentials to
+Lee homology.  The handle moves are a checked chain of polygons
+(`CompanionChain.exists_trace_companion`, with the traces compared by
+`Kirby.DualHandles.exists_diffeomorphic_zeroTraces_of_isMeridians`).  Departures: the end of the
+chain is identified with the mirror image of the drawn diagram of `K'` by checked triangle moves
+of both to drawings of one code with 55 crossings
+(`CompanionChain.rasmussenInvariant_finish_ne_zero`); neither the Khovanov homology of `K'` nor the
+differentials are computed, a checked Lee cycle takes their place
+(`piccirilloKnot_rasmussenInvariant_ne_zero_proved`); the vanishing of `s` on `C`, its mirror image
+and its reverse is certified by Lee cycles (`IsConwayKnot.rasmussenInvariant_eq_zero`) and gives
+the three non-isotopies (`conwayKnot_exists_trace_companion_of`). -/
+theorem conwayKnot_exists_trace_companion_proved :
+    ∀ C : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1, IsConwayKnot C →
+      (rasmussenInvariant C = 0 ∧ rasmussenInvariant C.sphereMirror = 0 ∧
+        rasmussenInvariant C.reverse = 0) ∧
+      ∃ K' : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+        rasmussenInvariant K' ≠ 0 ∧
+        ¬ K'.IsotopicB C ∧ ¬ K'.IsotopicB C.sphereMirror ∧ ¬ K'.IsotopicB C.reverse ∧
+        ∃ (W : Type) (_ : TopologicalSpace W) (_ : ChartedSpace (EuclideanHalfSpace 4) W)
+          (_ : IsManifold (𝓡∂ 4) ∞ W) (o : Manifold.Orientation (𝓡∂ 4) W)
+          (W' : Type) (_ : TopologicalSpace W') (_ : ChartedSpace (EuclideanHalfSpace 4) W')
+          (_ : IsManifold (𝓡∂ 4) ∞ W') (o' : Manifold.Orientation (𝓡∂ 4) W'),
+          Kirby.IsZeroTrace K' W o ∧ Kirby.IsZeroTrace C W' o' ∧ o.Diffeomorphic o' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Every knot that rounds the last polygon of the chain of slides has non-zero invariant. This is deduced from the non-vanishing on our diagram of Piccirillo's knot <a class="own" href="#r-Bfda2c629">Theorem LZ 2.67</a>. Given this fact, the first conclusion of <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a> supplies the three vanishing invariants, the companion and its non-isotopy to the three knots. It also supplies two diffeomorphic 0-traces with a smooth corner. These are in particular 0-traces <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">Knot.CompanionChain.rasmussenInvariant_finish_ne_zero</a>, every knot smoothing the last polygon of the chain of companions has nonzero Rasmussen invariant.</p>
+<p>We apply <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a> to this fact.</p>
+<p>Its first conclusion gives the three vanishing invariants and a companion with nonzero invariant.</p>
+<p>The companion is not isotopic to the knot, its mirror image or its reverse.</p>
+<p>It also gives two diffeomorphic smooth 0-traces, of the companion and of the knot.</p>
+<p>A smooth 0-trace is in particular a 0-trace, by <a class="ref leanonly">Kirby.IsSmoothZeroTrace.isZeroTrace</a>, so the traces are 0-traces as the statement asks.</p>
+<p>The second conclusion of <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a>, on sliceness, is not needed here.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Knot/ConwayKnot/Proofs/TraceCompanion.lean:17–47</span></summary><pre><code> by
+  intro C hC
+  obtain ⟨hs, K', h0, h1, h2, h3, W, _, _, _, o, W', _, _, _, o', h, h', ho⟩ :=
+    (CompanionChain.statements_of_companion CompanionChain.rasmussenInvariant_finish_ne_zero).1 C hC
+  exact ⟨hs, K', h0, h1, h2, h3, W, _, _, ‹_›, o, W', _, _, ‹_›, o', h.isZeroTrace, h'.isZeroTrace,
+    ho⟩</code></pre></details>
+<p><em>Polygons and rounding.</em> The links in the chain are given by polygons with integer vertices, which makes each step open to exact checking. A polygon is rounded to a smooth link <a class="ext" href="../index.html#B15cba3ef">[1, Definition LZ 3.37]</a>, and the statements about traces are then made for the smooth links.</p>
+<p><em>From related links to a common trace.</em> The relation between links used here is called ring relatedness <a class="ext" href="../index.html#Bafc3eb4b">[1, Definition LZ 3.50]</a>. Let two links be ring related, with a component of the first a Conway knot and a component of the second of non-zero invariant. Suppose also that the links round embedded integer polygons in meridian position. The Conway component and its partner, which become meridians in the second link, must have linking number \(0\), and the component of non-zero invariant must be the one that was a meridian in the first. Then the companion exists, and the two 0-traces may be taken with a smooth corner <a class="ext" href="../index.html#B5b908f37">[1, Theorem LZ 3.16]</a>. Thus the 4-dimensional conclusion is reached from conditions on links in dimension three.</p>
+<p><em>The end of the chain.</em> To apply this, one must know the invariant of the knots at the end. Suppose that an embedded integer polygon and the mirrored polygon of Piccirillo's knot reach, by checked steps, drawings of one diagram code. Granted Theorem E, every knot that rounds the first polygon then has non-zero invariant <a class="ext" href="../index.html#B515ca85f">[1, Theorem LZ 3.92]</a>, because it is isotopic to the mirror image of Piccirillo's knot or to the reverse of that mirror image. For the last polygon of the chain, the steps are checked by computation. The value on the explicit diagram of Section 6 thus enters the argument for the Conway knot.</p>
+<p>The non-isotopy in (2) follows from the values of the invariant: it is zero on \(C\), \(\overline C\) and \(C^{\mathrm{rev}}\) and non-zero on \(K'\) <a class="own" href="#r-B2e558e23">Theorem LZ 3.22</a>. The companion is thus a different knot with the same 0-trace. Passing to the smoothly rounded corner, where the 0-trace of a knot is unique up to oriented diffeomorphism <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a>, gives the sharper form in Theorem B <a class="own" href="#r-B709075cf">Theorem LZ 3.23a</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> From the companion to non-sliceness</h2>
+<p>The previous stage produced the companion; what is left is to draw the conclusion for the Conway knot and for its mirror image. This last stage, carried out in <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>, combines the companion with Theorems C and D. The deduction is isolated in a conditional statement.</p>
+<div class="res theorem" id="r-B2fc77d04"><p class="rhead"><b>Theorem LZ 3.19.</b></p><div class="stmt"><p>Suppose that for every Conway knot \(C\) in \(S^3\) there are a knot \(K'\) in \(S^3\) with \(s(K')\neq0\), a 0-trace \((W,o)\) of \(K'\) with a smooth corner and a 0-trace \((W',o')\) of \(C\) with a smooth corner such that \((W,o)\cong(W',o')\). Then no knot \(C\) in \(S^3\) for which \(C\) or \(\overline C\) is a Conway knot is smoothly slice.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print; it is a step of the proof that the Conway knot is not slice, by Piccirillo in the paper <em>The Conway knot is not slice</em> (2018, published 2020). Our statement takes the existence of the companion knot as a hypothesis.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Suppose that the following holds for every knot \(C\) of \(S^3\). If \(C\) is a Conway knot, then there is a knot \(K'\) of \(S^3\) with \(s(K')\neq 0\) and with the following property. There is a type \(W\) with a topology, a charted-space structure modelled on the half-space of \(\mathbb R^4\) and a smooth structure. It carries an orientation \(o\). There are also a second such type \(W'\) and an orientation \(o'\) of it. Moreover, \((W,o)\) is a <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a> of \(K'\), \((W',o')\) is a <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a> of \(C\), and \((W,o)\cong(W',o')\).</p>
+<p>Then the following holds for every knot \(C\) of \(S^3\). If \(C\) is a Conway knot or its mirror image \(\overline{C}\) is a Conway knot, then \(C\) is not smoothly slice <a class="ext" href="../index.html#Bb02f236b">[1, Definition LZ 2.1]</a>.</p></div><p class="src"><a href="../index.html#B2fc77d04">Open Theorem LZ 3.19 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.conwayKnot_not_isSlice_of</code> <span class="loc">Canon/Knot/ConwayKnot/Proofs/NotSlice.lean:39–59</span></summary><pre><code>/-- **The Conway knot and its mirror image are not slice**, granted that every Conway knot has a
+companion with the same 0-trace and nonzero Rasmussen invariant. -/
+theorem conwayKnot_not_isSlice_of
+    (hR1 : ∀ C : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1, IsConwayKnot C →
+      ∃ K' : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+        rasmussenInvariant K' ≠ 0 ∧
+        ∃ (W : Type) (_ : TopologicalSpace W) (_ : ChartedSpace (EuclideanHalfSpace 4) W)
+          (_ : IsManifold (𝓡∂ 4) ∞ W) (o : Manifold.Orientation (𝓡∂ 4) W)
+          (W' : Type) (_ : TopologicalSpace W') (_ : ChartedSpace (EuclideanHalfSpace 4) W')
+          (_ : IsManifold (𝓡∂ 4) ∞ W') (o' : Manifold.Orientation (𝓡∂ 4) W'),
+          Kirby.IsSmoothZeroTrace K' W o ∧ Kirby.IsSmoothZeroTrace C W' o' ∧
+            o.Diffeomorphic o') :
+    ∀ C : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+      IsConwayKnot C ∨ IsConwayKnot C.sphereMirror → ¬ IsSlice C :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(C\) be a Conway knot, and take \(K'\) and the two traces from the hypothesis. A 0-trace with a smooth corner is a 0-trace <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a>. A knot whose 0-trace is diffeomorphic to that of a knot of non-zero invariant is not slice <a class="ext" href="../index.html#Be4d53f1a">[1, Proposition LZ 3.18]</a>, so \(C\) is not slice. Now let \(\overline C\) be a Conway knot. A knot is slice exactly when its mirror image is, a step not set out here. So if \(C\) were slice, the Conway knot \(\overline C\) would be slice, against the first part.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first prove that a Conway knot is not slice.</p>
+<p>Let \(C\) be a knot of \(S^3\) that is a Conway knot <a class="ext" href="../index.html#B85af760c">[1, Definition LZ 3.10]</a>.</p>
+<p>By the hypothesis, there are a knot \(K'\) with \(s(K')\neq0\), two types \(W\) and \(W'\) with orientations \(o\) and \(o'\), and the three properties of the hypothesis.</p>
+<p>These properties are that \((W,o)\) is a <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a> of \(K'\), that \((W',o')\) is a <a class="ext" href="../index.html#Be03dc1fa">[1, Definition LZ 3.4b]</a> of \(C\), and that \((W,o)\cong(W',o')\).</p>
+<p>A smooth 0-trace is in particular a 0-trace, by <a class="ref leanonly">Kirby.IsSmoothZeroTrace.isZeroTrace</a>.</p>
+<p>So <a class="ext" href="../index.html#Be4d53f1a">[1, Proposition LZ 3.18]</a> applies, and \(C\) is not smoothly slice.</p>
+<p>Now let \(C\) be a knot such that \(C\) or \(\overline{C}\) is a Conway knot.</p>
+<p>If \(C\) is a Conway knot, the first part gives the claim.</p>
+<p>Suppose that \(\overline{C}\) is a Conway knot, and that \(C\) is slice.</p>
+<p>By <a class="ref leanonly">Knot.isSlice_sphereMirror_iff</a>, the mirror image of a slice knot is slice, so \(\overline{C}\) is slice.</p>
+<p>But \(\overline{C}\) is a Conway knot, so the first part shows that it is not slice.</p>
+<p>This is a contradiction, so \(C\) is not slice.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Knot/ConwayKnot/Proofs/NotSlice.lean:39–59</span></summary><pre><code> by
+  have key : ∀ C : Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1,
+      IsConwayKnot C → ¬ IsSlice C := fun C hC =&gt; by
+    obtain ⟨K', hs, W, _, _, _, o, W', _, _, _, o', h, h', ho⟩ := hR1 C hC
+    exact not_isSlice_of_trace_companion hs h.isZeroTrace h'.isZeroTrace ho
+  rintro C (hC | hC)
+  · exact key C hC
+  · exact fun hS =&gt; key _ hC (isSlice_sphereMirror_iff.2 hS)</code></pre></details>
+<p>The criterion <a class="ext" href="../index.html#Be4d53f1a">[1, Proposition LZ 3.18]</a> is where the two theories meet. If the first knot were slice, the trace embedding lemma <a class="own" href="#r-B6f88821b">Theorem LZ 1.22</a> would make the second slice, and the vanishing theorem <a class="own" href="#r-Bd2090ebb">Theorem LZ 2.3</a> would make its invariant zero. The hypothesis of <a class="own" href="#r-B2fc77d04">Theorem LZ 3.19</a> is satisfied by Theorem B: the manifold \((X,o)\) there is a 0-trace with a smooth corner of both knots <a class="own" href="#r-B709075cf">Theorem LZ 3.23a</a>.</p>
+<p>The formal proof of Theorem A goes through <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a>, which draws both conclusions, the companion and non-sliceness, from the non-vanishing of the invariant at the end of the chain. This completes the outline of the formal proof of Theorem A <a class="own" href="#r-Ba238955e">Theorem LZ 3.21</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> A guide to the background</h2>
+<p>All the results cited here belong to one work, <a class="ext" href="../index.html#paper-lz-conway-knot">[1]</a>. It supplies the foundations on links, linking numbers, tubes and traces for Section 4, and the theory of diagram codes, Lee homology and movies for Sections 5 and 6. It also contains the polygonal constructions of Section 7 and the final deduction of Section 8.</p>
+<p>A reader who wants to check a single stage may enter at the following places.</p>
+<ul><li>For traces: the existence theorem <a class="own" href="#r-B28d42c57">Theorem LZ 1.20</a>, then the two directions <a class="ext" href="../index.html#Ba11e90aa">[1, Proposition LZ 1.23]</a> and <a class="ext" href="../index.html#Bbf55ed83">[1, Proposition LZ 1.24]</a>, and the transfer result <a class="ext" href="../index.html#B4fa7b9f5">[1, Proposition LZ 1.21]</a>.</li><li>For the slice-genus bound: the movie of a slice surface <a class="ext" href="../index.html#B1d183f0a">[1, Theorem LZ 2.25]</a>, then the estimate along a movie <a class="ext" href="../index.html#B3ea82899">[1, Theorem LZ 2.6]</a>.</li><li>For Piccirillo's knot: the diagram <a class="ext" href="../index.html#Bcc0b7777">[1, Definition LZ 3.12]</a>, then the criterion <a class="ext" href="../index.html#B2fa8ec87">[1, Proposition LZ 2.66]</a>.</li><li>For the companion: ring related links <a class="ext" href="../index.html#Bafc3eb4b">[1, Definition LZ 3.50]</a>, their consequence for traces <a class="ext" href="../index.html#B5b908f37">[1, Theorem LZ 3.16]</a>, the invariant at the end of the chain <a class="ext" href="../index.html#B515ca85f">[1, Theorem LZ 3.92]</a>, and the combined statement <a class="ext" href="../index.html#B4b460f61">[1, Theorem LZ 3.20]</a>.</li></ul>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>The Conway knot is not slice</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-lz-conway-knot"><em>The trace embedding lemma, Rasmussen's invariant and the Conway knot is not slice</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-beke-hayden-tour-dimension-four">Beke, Hayden (2025), A knot-theoretic tour of dimension four. <a href="https://arxiv.org/abs/2501.03219">https://arxiv.org/abs/2501.03219</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-livingston-survey-knot-concordance">Livingston (2003), A survey of classical knot concordance. <a href="https://arxiv.org/abs/math/0307077">https://arxiv.org/abs/math/0307077</a></li><li id="lit-piccirillo-conway-knot-not">Piccirillo (2020), The Conway knot is not slice. <a href="https://arxiv.org/abs/1808.02923">https://arxiv.org/abs/1808.02923</a></li><li id="lit-purcell-hyperbolic-knot-theory">Purcell (2020), Hyperbolic Knot Theory. <a href="https://arxiv.org/abs/2002.12652">https://arxiv.org/abs/2002.12652</a></li><li id="lit-rasmussen-slice-genus">Rasmussen (2010), Khovanov homology and the slice genus. <a href="https://arxiv.org/abs/math/0402131">https://arxiv.org/abs/math/0402131</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Fox, Milnor (1966), Singularities of 2-spheres in 4-space and cobordism of knots</li><li>Kirby, Melvin (1978), Slice knots and property R</li><li>Piccirillo (2020), The Conway knot is not slice</li><li>Rasmussen (2010), Khovanov homology and the slice genus</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

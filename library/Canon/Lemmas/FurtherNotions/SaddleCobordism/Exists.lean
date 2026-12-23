@@ -1,0 +1,94 @@
+/-
+Data on the cobordism with a saddle beside the Hopf link.
+-/
+import Canon.Lemmas.GaugeAnalysis.DefiningFunction
+import Canon.Lemmas.FurtherNotions.SaddleCobordism.Data
+import Canon.Lemmas.FurtherNotions.SaddleCobordism.Map
+import Canon.Lemmas.FurtherProofs.SingularForms.ExistsData
+
+/-!
+# The cobordism with a saddle
+
+The surface with a saddle between one circle and two circles beside the Hopf link is a cobordism,
+and there are auxiliary data on its two ends and data on it.
+
+## Main result
+
+* `FurtherNotions.SaddleCobordism.exists_cobordismData`.
+-/
+
+open scoped Quaternion ContDiff Topology
+open Metric SingularInstanton FurtherProofs.SingularModel
+
+noncomputable section
+
+namespace FurtherNotions.SaddleCobordism
+
+/-- The cylinder over the arc is a sheet for the surface, which is the cylinder over the Hopf link
+near it. -/
+theorem isSheet_saddle : IsSheet saddle greatHopf.arcCylinder := by
+  refine ArcLink.isSheet_arcCylinder_of_eventually fun p hp => ?_
+  have h : height p.2 < 12 / 13 := by
+    obtain ⟨s, -, hs⟩ := hp
+    have h1 : height (toQuaternion (greatHopf.arcCoe s)) = (3 * 0 + 4 * 0) / 5 := rfl
+    rw [hs, h1]
+    norm_num
+  filter_upwards [(continuous_height.comp continuous_snd).continuousAt.eventually_lt
+    continuousAt_const h] with q hq
+  have h1 : q ∈ saddle ↔ ‖q.2‖ = 1 ∧ hopfFn q.2 = 0 :=
+    and_congr_right fun _ => or_iff_left fun h => hq.ne h.1
+  rw [h1]
+  refine ⟨fun h => (exists_eq_greatHopf_link_iff h.1).2 h.2, fun h => ?_⟩
+  have h2 : ‖q.2‖ = 1 := by
+    obtain ⟨i, θ, h⟩ := h
+    rw [h]
+    exact ArcLink.norm_link i θ
+  exact ⟨h2, (exists_eq_greatHopf_link_iff h2).1 h⟩
+
+/-- Up to the time `0` the map does not move. -/
+private theorem saddleMap_of_nonpos {t : ℝ} (ht : t ≤ 0) (x : ℍ[ℝ]) :
+    saddleMap (t, x) = saddleMap (0, x) := by
+  simp [saddleMap, saddleFn, clock_of_nonpos ht, clock_of_nonpos le_rfl]
+
+/-- From the time `1` on the map does not move. -/
+private theorem saddleMap_of_one_le {t : ℝ} (ht : 1 ≤ t) (x : ℍ[ℝ]) :
+    saddleMap (t, x) = saddleMap (1, x) := by
+  simp [saddleMap, saddleFn, clock_of_one_le ht, clock_of_one_le le_rfl]
+
+/-- Auxiliary data for a slice of the surface at a time when the map does not move. -/
+private theorem exists_auxData {n : ℕ} {Γ : ArcLink (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n}
+    {Φ : ℍ[ℝ] → ℂ × ℂ} {t : ℝ} {s : Set ℝ} (hs : s ∈ 𝓝 t)
+    (hΦ : ∀ r ∈ s, ∀ x, saddleMap (r, x) = Φ x)
+    (hS : Prod.mk t ⁻¹' saddle = {x | ∃ i θ, x = toQuaternion (Γ.link i θ)})
+    (hR : Γ.arc = greatHopf.arc) :
+    ∃ a : AuxData Γ (pullModel Φ), a.metric = coneMetric fun x => (Φ x).1 * (Φ x).2 := by
+  have ht := mem_of_mem_nhds hs
+  have h1 := isHopfMapAlong_saddleMap.isModelMap (Γ := Γ) (t := t)
+    (by filter_upwards [hs] with r hr x using (hΦ r hr x).trans (hΦ t ht x).symm)
+    (Set.ext_iff.1 hS) fun x => by
+      rw [ArcLink.arcCylinder, ArcLink.arcCylinder]
+      simp only [ArcLink.arcCoe, hR]
+  rw [show (fun x => saddleMap (t, x)) = Φ from funext (hΦ t ht)] at h1
+  obtain ⟨f, -, hf⟩ := (GaugeAnalysis.isOrbifoldMetric_coneMetric (isDefiningFunction
+    isHopfMapAlong_saddleMap (fun p hp => hp.1) (uniqueDiffWithinAt_of_mem_nhds hs) ht hΦ
+      (Set.ext_iff.1 hS))).exists_isTame
+    (h1.1.isSingularModel fun x hx => by
+      have := h1.2 x hx
+      rwa [hΦ t ht] at this)
+  exact ⟨⟨_, _, _, hf⟩, rfl⟩
+
+/-- **The cobordism with a saddle** from the Hopf link with one circle beside it to the Hopf link
+with two circles has data for suitable auxiliary data on its ends. -/
+theorem exists_cobordismData :
+    ∃ (M₁ M₀ : Form) (a₁ : AuxData oneRing M₁) (a₀ : AuxData twoRings M₀),
+      Nonempty (CobordismData saddle a₁ a₀) := by
+  obtain ⟨a₁, ha₁⟩ := exists_auxData (Γ := oneRing) (t := -1) (Iic_mem_nhds neg_one_lt_zero)
+    (fun t ht => saddleMap_of_nonpos ht) (preimage_saddle_of_nonpos (by norm_num)) rfl
+  obtain ⟨a₀, ha₀⟩ := exists_auxData (Γ := twoRings) (t := 2) (Ici_mem_nhds one_lt_two)
+    (fun t ht => saddleMap_of_one_le ht) (preimage_saddle_of_one_le (by norm_num)) rfl
+  exact ⟨_, _, a₁, a₀, ⟨hopfMapData isHopfMapAlong_saddleMap (fun p hp => hp.1) isSheet_saddle
+    ⟨fun t ht => preimage_saddle_of_nonpos ht, fun t ht => preimage_saddle_of_one_le ht⟩
+    ⟨fun _ _ => rfl, fun _ _ => rfl⟩ (fun t ht => saddleMap_of_nonpos ht)
+    (fun t ht => saddleMap_of_one_le ht) a₁ a₀ ha₁ ha₀⟩⟩
+
+end FurtherNotions.SaddleCobordism

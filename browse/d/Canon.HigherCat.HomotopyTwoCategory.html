@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.HigherCat.HomotopyTwoCategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.HigherCat.HomotopyTwoCategory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/HigherCat/HomotopyTwoCategory.lean">Lean file</a></p><section id="HigherCat.homotopyTwoCategory"><h2>homotopy 2-category of an (n+2)-fold Segal space</h2><p class="lean">definition <code>HigherCat.homotopyTwoCategory</code></p><p>The homotopy 2-category <code>h₂ X</code> of an (n+2)-fold Segal space <code>X</code>, a bicategory on the objects of <code>X</code>. The category of 1-morphisms from <code>x</code> to <code>y</code> has the objects of the space of arrows from <code>x</code> to <code>y</code>, formed as a homotopy fibre over <code>(x, y)</code>, and as morphisms from <code>f</code> to <code>g</code> the path components of the homotopy fibre over <code>(f, g)</code> of the space of 1-morphisms of that space of arrows. A composite is the long edge of a triangle on the two arrows, chosen by an inverse of the Segal equivalence; the associator comes from the tetrahedra, the identity is the degenerate edge and the unitors come from the degenerate triangles.</p><dl><dt>See more</dt><dd><a href="../s/lurie-classification-tft-cobordism-hypothesis.html">Lurie (2009)</a> p.41; <a href="../s/calaque-scheimbauer-infinity-n-cobordisms.html">Calaque, Scheimbauer (2019)</a> p.14</dd><dt>Convention</dt><dd>for every n-fold Segal space with <code>n + 2</code> directions, complete or not, the source's (∞,n)-categories being the complete ones; a 2-morphism is a path component, which stands for the source's isomorphism class; composites are chosen, other choices giving isomorphic ones.</dd></dl><pre><code>@[instance_reducible]
+noncomputable def homotopyTwoCategory {n : ℕ} (X : NUpleSimplicialSpace.{u} (n + 2))
+    (hX : IsNFoldSegal X) : Bicategory.{u, u} X.Obj where
+  Hom x y := ArrowCat X x y
+  id x := unitArrow X x
+  comp {x y z} f g := (horizontalComp hX x y z).obj (f, g)
+  homCategory x y := inferInstanceAs (Category (ArrowCat X x y))
+  whiskerLeft f _ _ η := whiskerL hX f η
+  whiskerRight η g := whiskerR hX η g
+  associator f g h := assocApp hX f g h
+  leftUnitor {x y} f := (leftUnitorNatIso hX x y).app f
+  rightUnitor {x y} f := (rightUnitorNatIso hX x y).app f
+  whiskerLeft_id f g := whiskerL_id hX f g
+  whiskerLeft_comp f _ _ _ η θ := whiskerL_comp hX f η θ
+  id_whiskerLeft {x y _ g} η :=
+    ((Iso.eq_comp_inv ((leftUnitorNatIso hX x y).app g)).2
+      ((leftUnitorNatIso hX x y).hom.naturality η)).trans (Category.assoc _ _ _)
+  comp_whiskerLeft f g _ _ η :=
+    (Iso.eq_comp_inv _).2 (assocApp_naturality₃ hX f g η) |&gt;.trans (Category.assoc _ _ _)
+  id_whiskerRight f g := whiskerR_id hX f g
+  comp_whiskerRight η θ g := whiskerR_comp hX η θ g
+  whiskerRight_id {x y _ g} η :=
+    ((Iso.eq_comp_inv ((rightUnitorNatIso hX x y).app g)).2
+      ((rightUnitorNatIso hX x y).hom.naturality η)).trans (Category.assoc _ _ _)
+  whiskerRight_comp η g h :=
+    (Iso.eq_inv_comp _).2 (assocApp_naturality₁ hX η g h).symm
+  whisker_assoc f _ _ η h :=
+    (Iso.eq_comp_inv _).2 (assocApp_naturality₂ hX f η h) |&gt;.trans (Category.assoc _ _ _)
+  whisker_exchange η θ := whiskerL_whiskerR hX η θ
+  pentagon f g h i := horizontal_pentagon hX f g h i
+  triangle f g := horizontal_triangle hX f g</code></pre><details><summary>In English</summary><p>Let n be a natural number, and let X be an (n+2)-uple simplicial space satisfying <code>IsNFoldSegal</code>, that is, an (n+2)-fold Segal space. No completeness is assumed. This defines a bicategory structure on the type <code>X.Obj</code> of objects of X. For objects x and y, the category of 1-morphisms from x to y is <code>ArrowCat X x y</code>. Its objects are the objects of the space of arrows from x to y, formed as a homotopy fibre over (x, y). Its morphisms from f to g, which are the 2-morphisms of the bicategory, are the path components of the homotopy fibre over (f, g) of the space of 1-morphisms of that space of arrows. The identity 1-morphism of x is the unit arrow <code>unitArrow X x</code>. The composite of f from x to y and g from y to z is the value of the functor <code>horizontalComp hX x y z</code> at the pair (f, g). Left and right whiskering are given by <code>whiskerL</code> and <code>whiskerR</code>. The associator is given by <code>assocApp</code>. The left and right unitors at f are the components at f of the natural isomorphisms <code>leftUnitorNatIso hX x y</code> and <code>rightUnitorNatIso hX x y</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

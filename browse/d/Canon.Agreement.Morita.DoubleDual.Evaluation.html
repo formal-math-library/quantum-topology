@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Agreement.Morita.DoubleDual.Evaluation</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Agreement.Morita.DoubleDual.Evaluation</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Agreement/Morita/DoubleDual/Evaluation.lean">Lean file</a></p><section id="RefAgreement.evaluationAction"><h2>evaluation action of module endofunctors on a module category</h2><p class="lean">definition <code>RefAgreement.evaluationAction</code></p><p>The action of the dual category <code>C*<sub>M</sub></code> on <code>M</code> by evaluation: a module endofunctor <code>F</code> sends an object <code>m</code> to <code>F m</code> and a morphism <code>g</code> to <code>F g</code>, a morphism <code>ν</code> of module endofunctors acts at <code>m</code> by its component <code>ν<sub>m</sub></code>, and the associativity and unit constraints are identities, the tensor product being composition and the unit the identity functor.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.173</dd><dt>Convention</dt><dd>evaluation is defined for any action of any monoidal category on a linear category, with no linearity of <code>C</code> and no bilinearity of the action assumed, where the source has an exact module category over a multitensor category.</dd></dl><pre><code>@[instance_reducible]
+def evaluationAction : MonoidalLeftAction (ModuleEnd k C M) M where
+  actionObj F m := F.toFunctor.obj m
+  actionHomLeft ν m := (ModuleEnd.natTrans ν).app m
+  actionHomRight F _ _ g := F.toFunctor.map g
+  actionAssocIso F G m := Iso.refl (F.toFunctor.obj (G.toFunctor.obj m))
+  actionUnitIso m := Iso.refl m
+  actionHomRight_id F m := F.toFunctor.map_id m
+  id_actionHomLeft _ _ := rfl
+  actionHom_comp {F F' F'' m m' m''} f₁ f₂ g₁ g₂ := by
+    change (ModuleEnd.natTrans (f₁ ≫ f₂)).app m ≫ F''.toFunctor.map (g₁ ≫ g₂) =
+      ((ModuleEnd.natTrans f₁).app m ≫ F'.toFunctor.map g₁) ≫
+        ((ModuleEnd.natTrans f₂).app m' ≫ F''.toFunctor.map g₂)
+    simp
+  actionAssocIso_hom_naturality {F₁ F₂ F₃ F₄ m₁ m₂} f g h := by simp
+  actionUnitIso_hom_naturality g := by simp
+  whiskerLeft_actionHomLeft F {G G'} f m := by simp
+  whiskerRight_actionHomLeft {F F'} G f m := by simp
+  associator_actionHom F G H m := by simp
+  leftUnitor_actionHom F m := by simp
+  rightUnitor_actionHom F m := by simp</code></pre><details><summary>In English</summary><p>Let <code>k</code> be a field, let <code>C</code> be a monoidal category, and let <code>M</code> be a preadditive <code>k</code>-linear category with a left action of <code>C</code>. This defines a left action of the monoidal category <code>ModuleEnd k C M</code> on <code>M</code> by evaluation. An object <code>F</code> of <code>ModuleEnd k C M</code> sends an object <code>m</code> of <code>M</code> to the value at <code>m</code> of the underlying functor of <code>F</code>, and it sends a morphism <code>g</code> of <code>M</code> to the image of <code>g</code> under that functor. A morphism <code>ν</code> of <code>ModuleEnd k C M</code> acts at an object <code>m</code> by the component at <code>m</code> of its underlying natural transformation <code>ModuleEnd.natTrans ν</code>. The associativity isomorphism for <code>F</code>, <code>G</code> and <code>m</code> is the identity isomorphism of F(G(m)). The unit isomorphism at <code>m</code> is the identity isomorphism of <code>m</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

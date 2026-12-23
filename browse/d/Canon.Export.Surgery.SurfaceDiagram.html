@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Export.Surgery.SurfaceDiagram</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Export.Surgery.SurfaceDiagram</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Export/Surgery/SurfaceDiagram.lean">Lean file</a></p><section id="Export.IsSurfaceDiagram"><h2>multi-pointed Heegaard diagram on an oriented surface</h2><p class="lean">definition <code>Export.IsSurfaceDiagram</code></p><p>The circles <code>α</code>, <code>β</code> and the points <code>w</code> form a <i>multi-pointed Heegaard diagram</i> on the surface <code>S</code> with the orientation <code>o</code>: the surface is closed of genus <code>g</code>; each family consists of <code>g + k - 1</code> disjoint smoothly embedded circles; at a common point of the families some positive chart onto the plane has the first family as the horizontal and the second as the vertical axis; and the <code>k ≥ 1</code> basepoints avoid all circles, one in each piece that either family cuts out.</p><dl><dt>See more</dt><dd><a href="../s/sarkar-wang-algorithm-heegaard-floer.html">Sarkar, Wang (2006)</a> p.2</dd><dt>Convention</dt><dd>the diagram is abstract, the three-manifold it presents being no part of the data; a smooth surface with parametrised circles, of which only the images matter.</dd></dl><pre><code>structure IsSurfaceDiagram (o : Manifold.Orientation (𝓡 2) S) (g k : ℕ)
+    (α β : Fin (g + k - 1) → Circle → S) (w : Fin k → S) : Prop where
+  /-- The surface is closed, of genus `g`. -/
+  isOfType : Surface.IsOfType S g 0 0
+  /-- There is a basepoint. -/
+  basepoint_pos : 0 &lt; k
+  /-- The circles of the first family are smoothly embedded. -/
+  alpha_isSmoothEmbedding : ∀ i, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (α i)
+  /-- The circles of the second family are smoothly embedded. -/
+  beta_isSmoothEmbedding : ∀ i, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (β i)
+  /-- The circles of the first family are disjoint. -/
+  alpha_disjoint : Pairwise fun i j =&gt; Disjoint (range (α i)) (range (α j))
+  /-- The circles of the second family are disjoint. -/
+  beta_disjoint : Pairwise fun i j =&gt; Disjoint (range (β i)) (range (β j))
+  /-- The two families are transverse. -/
+  transverse : ∀ p ∈ circleSet α ∩ circleSet β,
+    ∃ c : OpenPartialHomeomorph S (EuclideanSpace ℝ (Fin 2)),
+      c ∈ IsManifold.maximalAtlas (𝓡 2) ∞ S ∧
+      (∀ x ∈ c.source, o.PreservesAt (Manifold.Orientation.euclidean 2) c x) ∧
+      c.target = univ ∧ p ∈ c.source ∧ c p = 0 ∧
+      (∀ x ∈ c.source, x ∈ circleSet α ↔ c x 1 = 0) ∧
+      ∀ x ∈ c.source, x ∈ circleSet β ↔ c x 0 = 0
+  /-- The basepoints avoid the circles. -/
+  basepoint_notMem : ∀ i, w i ∉ circleSet α ∪ circleSet β
+  /-- Each component off the first family has exactly one basepoint. -/
+  alpha_component : ∀ x ∈ (circleSet α)ᶜ,
+    ∃! i, w i ∈ connectedComponentIn (circleSet α)ᶜ x
+  /-- Each component off the second family has exactly one basepoint. -/
+  beta_component : ∀ x ∈ (circleSet β)ᶜ,
+    ∃! i, w i ∈ connectedComponentIn (circleSet β)ᶜ x</code></pre><details><summary>In English</summary><p>Let S be a topological space with a smooth (C-infinity) manifold structure modelled on the Euclidean plane, and let o be an orientation of S. Let g and k be natural numbers. Let <code>α</code> and <code>β</code> be two families of maps from the circle to S, each indexed by <code>Fin (g + k - 1)</code>, where the subtraction is truncated at zero. Let <code>w</code> be a family of k points of S. The proposition <code>Export.IsSurfaceDiagram o g k α β w</code> says that all of the following conditions hold. (1) S satisfies <code>Surface.IsOfType S g 0 0</code>, meaning that it is a closed surface of genus g. (2) The number k is positive. (3) Every map <code>α i</code> and every map <code>β i</code> is a smooth embedding of the circle in S. (4) The images of <code>α i</code> and <code>α j</code> are disjoint whenever i and j are distinct, and likewise the images of <code>β i</code> and <code>β j</code> are disjoint whenever i and j are distinct. (5) Write A for <code>circleSet α</code> and B for <code>circleSet β</code>, the unions of the circles in the two families. For every point p in both A and B, there is a chart c in the maximal smooth atlas of S, defined on an open subset of S containing p, whose image is the whole plane and which sends p to the origin. This chart preserves orientation at every point of its domain, from o to the standard orientation of the plane. A point x of its domain lies in A if and only if the second coordinate of c(x) is zero, and lies in B if and only if the first coordinate of c(x) is zero. (6) No point <code>w i</code> lies in A or in B. (7) Each connected component of the complement of A contains <code>w i</code> for exactly one index i. (8) Each connected component of the complement of B contains <code>w i</code> for exactly one index i.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

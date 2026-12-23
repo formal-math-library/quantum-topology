@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Diagram.TuraevGenus.RibbonGraph</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Diagram.TuraevGenus.RibbonGraph</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Diagram/TuraevGenus/RibbonGraph.lean">Lean file</a></p><section id="Diagram.PD.allARibbonGraph"><h2>all-A ribbon graph of a checkerboard-coloured link diagram</h2><p class="lean">definition <code>Diagram.PD.allARibbonGraph</code></p><p>The all-<code>A</code> ribbon graph of a link diagram.  Its vertices are the circles of the state with the <code>A</code>-smoothing at every crossing, and its edges correspond to the crossings, the edge of a crossing joining the circles of the two arcs that replace it.  Each circle is directed so that the regions coloured white by the checkerboard colouring <code>χ</code> are on the right of its arcs, and the half-edges at a vertex are ordered as they are met along the circle.</p><p>In the code, a half-edge is a dart <code>d</code> with <code>χ d = false</code>, a dart along which a circle leaves a crossing; each of the two smoothing arcs at a crossing has one of them, the two being opposite; and the next half-edge on the circle is reached along the arc of <code>d</code> and then the smoothing arc. Exchanging the two colours reverses every cyclic order.</p><dl><dt>See more</dt><dd><a href="../s/dfkls-jones-polynomial-graphs.html">Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008)</a> p.4; <a href="../s/dfkls-jones-polynomial-graphs.html">Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008)</a> p.6</dd><dt>Convention</dt><dd>the source directs a circle by the parity of its nesting; the code does not record the outer region, so the parity is given by a checkerboard colouring, white (<code>false</code>) on the right of every directed arc; a circle without crossings is a vertex without half-edges.</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>def allARibbonGraph (D : PD) (χ : Fin D.numCrossings × ZMod 4 → Bool)
+    (hχ : D.IsCheckerboardColouring χ) :
+    Combinatorics.RibbonGraph (D.Circle fun _ : Fin D.numCrossings =&gt; false)
+      {d : Fin D.numCrossings × ZMod 4 // χ d = false} where
+  vert h := D.dartCircle (fun _ =&gt; false) h.1
+  flip h := ⟨D.opp h.1, (hχ.apply_opp h.1).trans h.2⟩
+  flip_flip h := by
+    obtain ⟨⟨c, i⟩, _⟩ := h
+    refine Subtype.ext (Prod.ext rfl ?_)
+    show i + 2 + 2 = i
+    rw [add_assoc, show (2 : ZMod 4) + 2 = 0 by decide, add_zero]
+  flip_ne h e := by
+    obtain ⟨⟨c, i⟩, _⟩ := h
+    have e' : i + 2 = i := congrArg (fun x =&gt; x.1.2) e
+    exact absurd (add_eq_left.mp e') (by decide)
+  next := (D.smoothPerm (fun _ =&gt; false) * D.edgePerm).subtypePerm fun d =&gt;
+    iff_of_eq (congrArg (· = false) (hχ.apply_smoothPerm_mul_edgePerm _ d))
+  vert_next h := (D.dartCircle_smooth _ (D.edge h.1)).trans (D.dartCircle_edge _ h.1)
+  exists_pow_next_eq h h' e := by
+    rcases (D.dartCircle_eq_iff _ h.1 h'.1).1 e with e | e
+    · obtain ⟨n, hn⟩ := e.exists_nat_pow_eq
+      refine ⟨n, ?_⟩
+      rw [Equiv.Perm.subtypePerm_pow]
+      exact Subtype.ext hn
+    · obtain ⟨n, hn⟩ := e.exists_nat_pow_eq
+      have key : ∀ m : ℕ, χ (((D.smoothPerm (fun _ =&gt; false) * D.edgePerm) ^ m) h.1) = χ h.1 := by
+        intro m
+        induction m with
+        | zero =&gt; rfl
+        | succ m ih =&gt;
+          rw [pow_succ', Equiv.Perm.mul_apply, hχ.apply_smoothPerm_mul_edgePerm, ih]
+      have h1 := key n
+      rw [hn] at h1
+      have h2 : χ (D.edge h'.1) = χ h.1 := h1
+      rw [hχ.2, h.2, h'.2] at h2
+      exact absurd h2 (by decide)</code></pre></details><details><summary>In English</summary><p>Let <code>D</code> be a link diagram of type <code>PD</code>. Its darts are the pairs (c, i) with c a crossing index below <code>D.numCrossings</code> and i an integer modulo 4. Let <code>χ</code> be a function from darts to Booleans, and assume that <code>χ</code> satisfies <code>D.IsCheckerboardColouring</code>. This defines a <a href="../d/Canon.Combinatorics.RibbonGraph.html#Combinatorics.RibbonGraph"><code>Combinatorics.RibbonGraph</code></a> from these data. Its vertex type is <code>D.Circle</code> for the state that assigns <code>false</code> to every crossing, that is, the circles of that state. Its half-edges are the darts d with <code>χ</code> d = <code>false</code>. The vertex of a half-edge d is the circle given by <code>D.dartCircle</code> for this state at d. The flip map, which pairs the half-edges into edges, sends d to the opposite dart <code>D.opp</code> d at the same crossing, so (c, i) goes to (c, i + 2). The next half-edge after d is obtained by first applying <code>D.edgePerm</code> to d and then applying <code>D.smoothPerm</code> for this state. This next map is the restriction of the composite permutation to the darts with colour <code>false</code>.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Diagram.TuraevGenus.Statements.html#Diagram.PD.breadth_jones_le_numCrossings_sub_turaevGenus">Jones breadth bounded by crossings minus Turaev genus (with invariance and genus facts)</a> <code>Diagram.PD.breadth_jones_le_numCrossings_sub_turaevGenus</code></li><li><a href="../d/Canon.Diagram.TuraevGenus.Statements.html#Diagram.PD.unitCircleBracket_eq_bollobasRiordan">Kauffman bracket as a specialisation of the Bollobás–Riordan polynomial (Thistlethwaite/Dasbach et al.)</a> <code>Diagram.PD.unitCircleBracket_eq_bollobasRiordan</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/jones-ribbon-graph-turaev-genus.html">Jones polynomial, ribbon graphs and Turaev genus</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Trisection.Dichromatic.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Trisection.Dichromatic.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Trisection/Dichromatic/Statements.lean">Lean file</a></p><section id="Trisection.invariantValue_doubleTriplet_eq_dichromatic"><h2>trisection invariants of Drinfeld double triplets as dichromatic invariants</h2><p class="lean">statement <code>Trisection.invariantValue_doubleTriplet_eq_dichromatic</code></p><p><b>Trisection invariants of dichromatic Hopf triplets are dichromatic invariants</b> (Chaidez–Cotler–Cui).  Let <code>H</code> be a semisimple Hopf algebra over <code>ℂ</code>.  It has exactly one two-sided integral <code>e</code> with <code>ε e = 1</code>, and the trace <code>μ<sub>H</sub></code> of left multiplication is a two-sided integral on it.  For every semisimple Hopf algebra <code>K</code> and every morphism of Hopf algebras <code>φ : D(H) → K</code>:</p><ul><li>the restrictions of <code>φ</code> to <code>H*cop</code> and to <code>H</code> are morphisms of Hopf algebras and <code>φ</code> is their product, and <code>μ<sub>K</sub></code> is a two-sided integral on <code>K</code>;</li><li>the representations of <code>D(H)</code> form a premodular category, those of <code>K</code> a spherical fusion category, and restriction along <code>φ</code> is a pivotal functor;</li><li>for <code>ẽ = φ ((1/dim H) μ<sub>H</sub> ⊗ e)</code> the number <code>r = dim H * μ<sub>K</sub> ẽ / dim K</code> is positive, and every closed connected oriented smooth 4-manifold <code>X</code> has a balanced diagram, and for each such diagram both invariants have values and every value of the trisection invariant of the triplet of <code>φ</code> is <code>r ^ ((2 - χ(X))/3)</code> times every value of the dichromatic invariant of the restriction.</li></ul><p>For a universal R-matrix <code>R</code> on <code>H</code>, there is a morphism <code>φ (q ⊗ h) = (q ⊗ id) R * h</code> from the double to <code>K = H</code>; it has <code>μ<sub>H</sub> ẽ = 1</code>, and the two invariants are equal on balanced diagrams.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-trisection-invariants-of-dichromatic-hopf-triple</dd><dt>Convention</dt><dd>balanced diagrams, as the source defines them; connected manifolds, as a diagram has a connected surface; positive real roots and powers; the pivotal structure of <code>S² = id</code> is that of the pivotal element <code>1</code>, the twist of the double that of its Drinfeld element.</dd><dt>First proved or stated (we believe)</dt><dd>Chaidez, Cotler, Cui (2019), 4-Manifold Invariants From Hopf Algebras.</dd></dl><details><summary>Lean code <span class="count">92 lines</span></summary><pre><code>theorem invariantValue_doubleTriplet_eq_dichromatic {H : Type} [Ring H] [HopfAlgebra ℂ H]
+    [FiniteDimensional ℂ H] [IsSemisimpleRing H] :
+    (∃! e : H, Hopf.IsLeftIntegral ℂ e ∧ Hopf.IsRightIntegral ℂ e ∧
+      Coalgebra.counit (R := ℂ) e = 1) ∧
+    (Hopf.IsLeftIntegralOn ℂ (LinearMap.trace ℂ H ∘ₗ LinearMap.mul ℂ H) ∧
+      Hopf.IsRightIntegralOn ℂ (LinearMap.trace ℂ H ∘ₗ LinearMap.mul ℂ H)) ∧
+    ∀ e : H, Hopf.IsLeftIntegral ℂ e → Hopf.IsRightIntegral ℂ e →
+      Coalgebra.counit (R := ℂ) e = 1 →
+    let eD : Hopf.DrinfeldDouble ℂ H :=
+      Hopf.DrinfeldDouble.dualInclusion ℂ H (LinearMap.trace ℂ H ∘ₗ LinearMap.mul ℂ H) *
+        Hopf.DrinfeldDouble.inrBialgHom ℂ H e
+    ∃ hv : Hopf.IsRibbonElement ℂ (Hopf.DrinfeldDouble.rMatrix ℂ H)
+        (Hopf.drinfeldElement ℂ (Hopf.DrinfeldDouble.rMatrix ℂ H)),
+      letI : BraidedCategory (Hopf.FDRep ℂ (Hopf.DrinfeldDouble ℂ H)) :=
+        (Hopf.FDRep.ribbonCategory hv).1.1
+      let θ : 𝟭 (Hopf.FDRep ℂ (Hopf.DrinfeldDouble ℂ H)) ≅
+          𝟭 (Hopf.FDRep ℂ (Hopf.DrinfeldDouble ℂ H)) := (Hopf.FDRep.ribbonCategory hv).1.2
+      ∃ hD : TensorCat.IsPremodular ℂ θ,
+      (∀ {K : Type} [Ring K] [HopfAlgebra ℂ K] [FiniteDimensional ℂ K] [IsSemisimpleRing K]
+        (φ : Hopf.DrinfeldDouble ℂ H →ₐc[ℂ] K),
+        (let φ₁ : Module.Dual ℂ H →ₗ[ℂ] K :=
+            (φ : Hopf.DrinfeldDouble ℂ H →ₗ[ℂ] K) ∘ₗ Hopf.DrinfeldDouble.dualInclusion ℂ H
+         (∀ l l' : Module.Dual ℂ H,
+            φ₁ (LinearMap.mul' ℂ ℂ ∘ₗ TensorProduct.map l l' ∘ₗ Coalgebra.comul) =
+              φ₁ l * φ₁ l') ∧
+          φ₁ (Coalgebra.counit (R := ℂ) (A := H)) = 1 ∧
+          (∀ (l : Module.Dual ℂ H) (t : Module.Dual ℂ H ⊗[ℂ] Module.Dual ℂ H),
+            (∀ a b : H, TensorProduct.dualDistrib ℂ H H t (a ⊗ₜ[ℂ] b) = l (b * a)) →
+              Coalgebra.comul (R := ℂ) (φ₁ l) = TensorProduct.map φ₁ φ₁ t) ∧
+          (∀ l : Module.Dual ℂ H, Coalgebra.counit (R := ℂ) (φ₁ l) = l 1) ∧
+          (∃ φ₂ : H →ₐc[ℂ] K, ∀ h, φ₂ h = φ (Hopf.DrinfeldDouble.inrBialgHom ℂ H h)) ∧
+          ∀ (l : Module.Dual ℂ H) (h : H),
+            φ (Hopf.DrinfeldDouble.dualInclusion ℂ H l *
+                Hopf.DrinfeldDouble.inrBialgHom ℂ H h) =
+              φ₁ l * φ (Hopf.DrinfeldDouble.inrBialgHom ℂ H h)) ∧
+        (Hopf.IsLeftIntegralOn ℂ (LinearMap.trace ℂ K ∘ₗ LinearMap.mul ℂ K) ∧
+          Hopf.IsRightIntegralOn ℂ (LinearMap.trace ℂ K ∘ₗ LinearMap.mul ℂ K)) ∧
+        ∃ hK : Hopf.IsPivotalElem ℂ (1 : K),
+          letI : PivotalCategoryB (Hopf.FDRep ℂ K) := Hopf.FDRep.pivotalCategory hK
+          TensorCat.IsSphericalFusion ℂ (Hopf.FDRep ℂ K) ∧
+          ∃ hM : (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] K)).Monoidal,
+          Hopf.FDRep.underlyingMap (Functor.LaxMonoidal.ε
+              (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] K))) = LinearMap.id ∧
+          (∀ M N : Hopf.FDRep ℂ K, Hopf.FDRep.underlyingMap (Functor.LaxMonoidal.μ
+              (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] K)) M N) = LinearMap.id) ∧
+          (letI : PivotalCategoryB (Hopf.FDRep ℂ (Hopf.DrinfeldDouble ℂ H)) :=
+            TensorCat.twistPivotal θ hD.2.1;
+           TensorCat.IsPivotalFunctor
+              (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] K))) ∧
+          ∃ r : ℝ, 0 &lt; r ∧
+            (r : ℂ) = (Module.finrank ℂ H : ℂ) *
+              LinearMap.trace ℂ K (LinearMap.mulLeft ℂ ((Module.finrank ℂ H : ℂ)⁻¹ • φ eD)) / (Module.finrank ℂ K : ℂ) ∧
+            ∀ X : Manifold.OrientedManifold.{0} (𝓡 4), CompactSpace X.carrier →
+              ConnectedSpace X.carrier →
+              (∃ T : Diagram, T.k 0 = T.k 1 ∧ T.k 1 = T.k 2 ∧ IsDiagramOf T X) ∧
+              (∃ z : ℂ, Dichromatic.IsInvariant ℂ θ
+                (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] K))
+                X.carrier X.orientation z) ∧
+              ∀ T : Diagram, T.k 0 = T.k 1 → T.k 1 = T.k 2 → IsDiagramOf T X →
+                (∃ z : ℂ, IsInvariantValue (Hopf.doubleTriplet φ).pairAB
+                  (Hopf.doubleTriplet φ).pairBC (Hopf.doubleTriplet φ).pairCA T z) ∧
+                ∀ z z' : ℂ, IsInvariantValue (Hopf.doubleTriplet φ).pairAB
+                    (Hopf.doubleTriplet φ).pairBC (Hopf.doubleTriplet φ).pairCA T z →
+                  Dichromatic.IsInvariant ℂ θ
+                      (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] K))
+                      X.carrier X.orientation z' →
+                    z = ((r ^ (((2 - AlgebraicTopology.eulerCharacteristic X.carrier : ℤ) : ℝ) / 3)
+                      : ℝ) : ℂ) * z') ∧
+      ∀ R : H ⊗[ℂ] H, Hopf.IsUniversalRMatrix ℂ R →
+        ∃ hH : Hopf.IsPivotalElem ℂ (1 : H),
+          letI : PivotalCategoryB (Hopf.FDRep ℂ H) := Hopf.FDRep.pivotalCategory hH
+          ∃ (φ : Hopf.DrinfeldDouble ℂ H →ₐc[ℂ] H)
+            (hM : (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] H)).Monoidal),
+            Hopf.FDRep.underlyingMap (Functor.LaxMonoidal.ε
+              (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] H))) = LinearMap.id ∧
+            (∀ M N : Hopf.FDRep ℂ H, Hopf.FDRep.underlyingMap (Functor.LaxMonoidal.μ
+              (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] H)) M N) = LinearMap.id) ∧
+            (∀ (l : Module.Dual ℂ H) (h : H),
+              φ (Hopf.DrinfeldDouble.dualInclusion ℂ H l *
+                  Hopf.DrinfeldDouble.inrBialgHom ℂ H h) =
+                TensorProduct.lid ℂ H (l.rTensor H R) * h) ∧
+            LinearMap.trace ℂ H (LinearMap.mulLeft ℂ ((Module.finrank ℂ H : ℂ)⁻¹ • φ eD)) = 1 ∧
+            ∀ X : Manifold.OrientedManifold.{0} (𝓡 4), CompactSpace X.carrier →
+              ConnectedSpace X.carrier →
+              ∀ T : Diagram, T.k 0 = T.k 1 → T.k 1 = T.k 2 → IsDiagramOf T X → ∀ z z' : ℂ,
+                IsInvariantValue (Hopf.doubleTriplet φ).pairAB
+                  (Hopf.doubleTriplet φ).pairBC (Hopf.doubleTriplet φ).pairCA T z →
+                Dichromatic.IsInvariant ℂ θ
+                    (Hopf.FDRep.restrict (φ : Hopf.DrinfeldDouble ℂ H →ₐ[ℂ] H))
+                    X.carrier X.orientation z' →
+                  z = z' :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let H be a finite-dimensional Hopf algebra over the complex numbers that is semisimple as a ring. For a finite-dimensional algebra A, write mu<sub>A</sub> for the linear functional sending x to the trace of left multiplication by x on A. Write D(H) for <a href="../d/Canon.Hopf.DrinfeldDoubleHopfAlgebra.html#Hopf.DrinfeldDouble"><code>Hopf.DrinfeldDouble</code></a> of H, i for the linear map <a href="../d/Canon.Hopf.DrinfeldDoubleInclusion.html#Hopf.DrinfeldDouble.dualInclusion"><code>Hopf.DrinfeldDouble.dualInclusion</code></a> from the dual of H to D(H), and j for the bialgebra morphism <a href="../d/Canon.Hopf.DrinfeldDoubleInclusion.html#Hopf.DrinfeldDouble.inrBialgHom"><code>Hopf.DrinfeldDouble.inrBialgHom</code></a> from H to D(H). The following statements all hold.</p><ul><li class="n">(1) There is exactly one element e of H that is both a left and a right integral and has counit 1. The functional mu<sub>H</sub> is both a left and a right integral on H.</li></ul><ul><li class="n">(2) Let e be any two-sided integral in H with counit 1, and put E = i(mu<sub>H</sub>) j(e) in D(H). The Drinfeld element of the R-matrix <a href="../d/Canon.Hopf.DrinfeldDoubleHopfAlgebra.html#Hopf.DrinfeldDouble.rMatrix"><code>Hopf.DrinfeldDouble.rMatrix</code></a> is a ribbon element for that R-matrix. Give the category of finite-dimensional representations of D(H) the braiding and the twist theta that <a href="../d/Canon.Hopf.FDRep.RibbonCategory.html#Hopf.FDRep.ribbonCategory"><code>Hopf.FDRep.ribbonCategory</code></a> obtains from this ribbon element. With theta, this category is premodular. Moreover, (3) and (4) hold.</li></ul><ul><li class="n">(3) Let K be any finite-dimensional Hopf algebra over the complex numbers that is semisimple as a ring, and let phi: D(H) -&gt; K be any bialgebra morphism. Let phi<sub>1</sub> be the composite of phi with i. Then the following hold.</li><li>The map phi<sub>1</sub> sends the convolution product of two functionals on H to the product of their images, and it sends the counit of H to 1.</li><li>Let l be a functional on H, and let t be an element of the tensor square of the dual of H whose value on a tensor b is l(ba) for all a and b in H. Then the comultiplication of phi<sub>1</sub>(l) is (phi<sub>1</sub> tensor phi<sub>1</sub>)(t).</li><li>The counit of phi<sub>1</sub>(l) is l(1) for every functional l on H.</li><li>The composite of phi with j is a bialgebra morphism from H to K.</li><li>For every functional l on H and every h in H, phi(i(l) j(h)) = phi<sub>1</sub>(l) phi(j(h)).</li><li>The functional mu<sub>K</sub> is both a left and a right integral on K.</li><li>The element 1 of K is a pivotal element. With the pivotal structure it gives, the category of finite-dimensional representations of K is a spherical fusion category.</li><li>The restriction functor along phi, from representations of K to representations of D(H), has a monoidal structure whose unit map and tensor product maps all have the identity as underlying linear map. With this structure it is a pivotal functor, where the representations of D(H) carry the pivotal structure <a href="../d/Canon.TensorCat.TwistPivotal.html#TensorCat.twistPivotal"><code>TensorCat.twistPivotal</code></a> given by theta.</li><li>There is a positive real number r equal to dim H times mu<sub>K</sub>((1/dim H) phi(E)) divided by dim K. For this r, every compact connected oriented 4-manifold X, in the sense of <a href="../d/Canon.Manifold.OrientedManifold.html#Manifold.OrientedManifold"><code>Manifold.OrientedManifold</code></a> with model the standard Euclidean 4-space, has the following properties. Call a trisection diagram T balanced if its three numbers <code>T.k 0</code>, <code>T.k 1</code> and <code>T.k 2</code> are equal. First, X has a balanced diagram. Second, the dichromatic invariant of X for theta and the restriction functor, in the sense of <a href="../d/Canon.QuantumInvariant.Dichromatic.html#Dichromatic.IsInvariant"><code>Dichromatic.IsInvariant</code></a>, has a value. Third, for every balanced diagram T of X, the trisection invariant of T for the three pairings of <a href="../d/Canon.Hopf.DoubleTriplet.html#Hopf.doubleTriplet"><code>Hopf.doubleTriplet</code></a> of phi, in the sense of <code>IsInvariantValue</code>, has a value. Fourth, for every such T, every value z of this trisection invariant and every value z' of this dichromatic invariant, z = r^((2 - chi(X))/3) z'. Here chi(X) is the Euler characteristic of X, and the power is a real power.</li></ul><ul><li class="n">(4) Let R be any universal R-matrix on H. Then the element 1 of H is a pivotal element, and the representations of H are given the corresponding pivotal structure. There are a bialgebra morphism phi: D(H) -&gt; H and a monoidal structure on the restriction functor along phi with the following properties.</li><li>The unit map and the tensor product maps of the monoidal structure all have the identity as underlying linear map.</li><li>For every functional l on H and every h in H, phi(i(l) j(h)) = (l tensor id)(R) h.</li><li>The number mu<sub>H</sub>((1/dim H) phi(E)) is 1.</li><li>Let X be any compact connected oriented 4-manifold as in (3), and let T be any balanced diagram of X. Then every value of the trisection invariant of T for the three pairings of <a href="../d/Canon.Hopf.DoubleTriplet.html#Hopf.doubleTriplet"><code>Hopf.doubleTriplet</code></a> of phi equals every value of the dichromatic invariant of X for theta and the restriction functor along phi.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/chaidez-cotler-cui-hopf-trisection.html">Chaidez–Cotler–Cui 4-manifold invariants from Hopf triplets</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

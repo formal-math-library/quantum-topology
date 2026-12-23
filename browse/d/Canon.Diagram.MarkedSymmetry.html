@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Diagram.MarkedSymmetry</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Diagram.MarkedSymmetry</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Diagram/MarkedSymmetry.lean">Lean file</a></p><section id="Diagram.MarkedDiagram.reindex"><h2>Relabelling the components of a marked diagram along a bijection of index sets</h2><p class="lean">definition <code>Diagram.MarkedDiagram.reindex</code></p><p>The marked diagram <code>D</code> with its components relabelled along a bijection <code>e</code>: the <code>i</code>-th component of <code>D.reindex e</code> is the <code>e i</code>-th component of <code>D</code>, with the same marked corners.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><pre><code>def reindex (D : MarkedDiagram J F n) (e : Fin m ≃ Fin n) : MarkedDiagram J F m where
+  toFun i := D (e i)
+  isManifold := D.isManifold
+  t2Space := D.t2Space
+  finrank_eq_two' := D.finrank_eq_two'
+  contMDiff' i := D.contMDiff (e i)
+  periodic' i := D.periodic (e i)
+  interior' i := D.interior' (e i)
+  mfderiv_ne_zero' i := D.mfderiv_ne_zero' (e i)
+  transversal' i j s t h hne := D.transversal h fun h' =&gt; hne ⟨e.injective h'.1, h'.2⟩
+  no_triple' i j k s t u h h' := by
+    rcases D.no_triple h h' with h1 | h1 | h1
+    · exact Or.inl ⟨e.injective h1.1, h1.2⟩
+    · exact Or.inr (Or.inl ⟨e.injective h1.1, h1.2⟩)
+    · exact Or.inr (Or.inr ⟨e.injective h1.1, h1.2⟩)
+  IsAhead i := D.IsAhead (e i)
+  isAhead_periodic' i := D.isAhead_periodic (e i)
+  isAhead_crossing' i s h := by
+    obtain ⟨j, t, h1, h2⟩ := D.isAhead_crossing h
+    refine ⟨e.symm j, t, by simpa using h1, fun h3 =&gt; h2 ⟨?_, h3.2⟩⟩
+    rw [h3.1, Equiv.apply_symm_apply]</code></pre><details><summary>In English</summary><p>Arguments, all implicit or instance arguments except the last two: a real normed space E (a <code>NormedAddCommGroup</code> with a real <code>NormedSpace</code> structure); a topological space H; a model with corners J from E to H over ℝ; a topological space F with a <code>ChartedSpace</code> structure over H; natural numbers m and n. The explicit arguments are a <a href="../d/Canon.Diagram.Marked.html#Diagram.MarkedDiagram"><code>Diagram.MarkedDiagram</code></a> D for J, F with n components, and a bijection e from {0,…,m−1} onto {0,…,n−1}. The result is a <a href="../d/Canon.Diagram.Marked.html#Diagram.MarkedDiagram"><code>Diagram.MarkedDiagram</code></a> for J, F with m components, built with <code>Diagram.MarkedDiagram.mk</code>. It carries the same smooth-manifold and Hausdorff instances on F as D, and the same fact that E has real dimension 2. Its components are set as follows.</p><ul><li>Curve: for each index i &lt; m, the i-th curve ℝ → F is the curve of D with index e(i), so t ↦ D<sub>e(i)</sub>(t). The direction is new index i ↦ old index e(i).</li><li>Marker: the predicate IsAhead at (i, t) is D's IsAhead at (e(i), t). The remaining conditions of <a href="../d/Canon.Diagram.Marked.html#Diagram.MarkedDiagram"><code>Diagram.MarkedDiagram</code></a> are all proved from those of D, using injectivity of e. These are: smoothness, 2π-periodicity, interior points, nonzero derivative, transversality at non-identical parameter pairs, no triple points, periodicity of the marker, and the marker holding only at crossing points. There are no case splits or default values. Remarks for the reader: - Because a bijection between {0,…,m−1} and {0,…,n−1} is supplied, in effect m = n; m is kept as a separate variable only for convenience.</li><li>The parametrisations of the curves are not changed; only the labels are permuted.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Diagram.MarkedMoves.html#Diagram.MarkedDiagram.IsotopicVia">Ambient isotopy of marked diagrams along a bijection of components, up to reparametrisation and reorientation</a> <code>Diagram.MarkedDiagram.IsotopicVia</code></li></ul></details></section><section id="Diagram.MarkedDiagram.reorient"><h2>Reversing the orientation of selected components of a marked diagram</h2><p class="lean">definition <code>Diagram.MarkedDiagram.reorient</code></p><p>The marked diagram <code>D</code> with the direction of the <code>i</code>-th component reversed for every <code>i</code> with <code>ε i = true</code>: such a component is run through by <code>t ↦ D i (-t)</code>.  The marked corners are the same corners of the same vertices: along a reversed component the half-branch ahead of a vertex is the half-branch that was behind it, so there the marking is negated at the parameters of vertices.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><details><summary>Lean code <span class="count">78 lines</span></summary><pre><code>def reorient (D : MarkedDiagram J F n) (ε : Fin n → Bool) : MarkedDiagram J F n where
+  toFun i t := D i (PlaneDiagram.flipParam (ε i) t)
+  isManifold := D.isManifold
+  t2Space := D.t2Space
+  finrank_eq_two' := D.finrank_eq_two'
+  contMDiff' i := by
+    refine (D.contMDiff i).comp ?_
+    cases ε i
+    · exact contMDiff_id
+    · exact contDiff_neg.contMDiff
+  periodic' i t := by
+    cases h : ε i
+    · simpa [PlaneDiagram.flipParam] using D.periodic i t
+    · simp only [PlaneDiagram.flipParam, cond_true]
+      rw [neg_add, ← sub_eq_add_neg]
+      exact (D.periodic i).sub_eq (-t)
+  interior' i t := D.interior' i _
+  mfderiv_ne_zero' i t := by
+    intro h0
+    refine D.mfderiv_ne_zero' i (PlaneDiagram.flipParam (ε i) t) (ContinuousLinearMap.ext fun v =&gt; ?_)
+    have h := mfderiv_comp_flipParam (fun x =&gt; (D.contMDiff i x).mdifferentiableAt (by simp))
+      (ε i) t v
+    rw [h0] at h
+    have h2 : (bif ε i then (-1 : ℝ) else 1) ≠ 0 := by cases ε i &lt;;&gt; simp
+    exact ((smul_eq_zero.1 h.symm).resolve_left h2)
+  transversal' i j s t h hne := by
+    have h1 := D.transversal h fun h' =&gt; hne ((PlaneDiagram.sameParam_flipParam ε).1 h')
+    rw [mfderiv_comp_flipParam (fun x =&gt; (D.contMDiff i x).mdifferentiableAt (by simp)),
+      mfderiv_comp_flipParam (fun x =&gt; (D.contMDiff j x).mdifferentiableAt (by simp))]
+    have key : ∀ (x y : E) (a b c d : ℝ), a • c • x + b • d • y = 0 →
+        (a * c) • x + (b * d) • y = 0 := fun x y a b c d h =&gt; by
+      rw [mul_smul, mul_smul]
+      exact h
+    refine LinearIndependent.pair_iff.2 fun a b hab =&gt; ?_
+    have h2 := LinearIndependent.pair_iff.1 h1 (a * (bif ε i then (-1 : ℝ) else 1))
+      (b * (bif ε j then (-1 : ℝ) else 1)) (key _ _ _ _ _ _ hab)
+    have hi : (bif ε i then (-1 : ℝ) else 1) ≠ 0 := by cases ε i &lt;;&gt; simp
+    have hj : (bif ε j then (-1 : ℝ) else 1) ≠ 0 := by cases ε j &lt;;&gt; simp
+    exact ⟨(mul_eq_zero.1 h2.1).resolve_right hi, (mul_eq_zero.1 h2.2).resolve_right hj⟩
+  no_triple' i j k s t u h h' := by
+    rcases D.no_triple h h' with h1 | h1 | h1
+    · exact Or.inl ((PlaneDiagram.sameParam_flipParam ε).1 h1)
+    · exact Or.inr (Or.inl ((PlaneDiagram.sameParam_flipParam ε).1 h1))
+    · exact Or.inr (Or.inr ((PlaneDiagram.sameParam_flipParam ε).1 h1))
+  IsAhead i t :=
+    (∃ j u, D i (PlaneDiagram.flipParam (ε i) t) = D j u ∧
+        ¬ SameParam i j (PlaneDiagram.flipParam (ε i) t) u) ∧
+      (D.IsAhead i (PlaneDiagram.flipParam (ε i) t) ↔ ε i = false)
+  isAhead_periodic' i t := by
+    have key : ∀ P : ℝ → Prop, (∀ x, P (x + 2 * Real.pi) ↔ P x) →
+        (P (PlaneDiagram.flipParam (ε i) (t + 2 * Real.pi)) ↔
+          P (PlaneDiagram.flipParam (ε i) t)) := by
+      intro P hP
+      cases ε i
+      · simpa [PlaneDiagram.flipParam] using hP t
+      · simp only [PlaneDiagram.flipParam, cond_true]
+        have := hP (-(t + 2 * Real.pi))
+        rw [neg_add, neg_add_cancel_right] at this
+        rw [neg_add]
+        exact this.symm
+    refine key (fun x =&gt; (∃ j u, D i x = D j u ∧ ¬ SameParam i j x u) ∧
+      (D.IsAhead i x ↔ ε i = false)) fun x =&gt; ?_
+    rw [D.periodic i x, D.isAhead_periodic]
+    refine and_congr_left fun _ =&gt; exists_congr fun j =&gt; exists_congr fun u =&gt;
+      and_congr_right fun _ =&gt; not_congr (and_congr_right fun _ =&gt; ⟨?_, ?_⟩)
+    · rintro ⟨k, hk⟩
+      exact ⟨k - 1, by push_cast; linarith⟩
+    · rintro ⟨k, hk⟩
+      exact ⟨k + 1, by push_cast; linarith⟩
+  isAhead_crossing' i s h := by
+    obtain ⟨⟨j, t, h1, h2⟩, -⟩ := h
+    have hj : PlaneDiagram.flipParam (ε j) (PlaneDiagram.flipParam (ε j) t) = t := by
+      cases ε j &lt;;&gt; simp [PlaneDiagram.flipParam]
+    refine ⟨j, PlaneDiagram.flipParam (ε j) t, ?_, fun h3 =&gt; h2 ?_⟩
+    · rw [hj]
+      exact h1
+    · have h4 := (PlaneDiagram.sameParam_flipParam ε).2 h3
+      rwa [hj] at h4</code></pre></details><details><summary>In English</summary><p>Arguments: the same ambient data E, H, J, F as for reindex (a real normed space E, a topological space H, a model with corners J from E to H over ℝ, and a topological space F charted on H), a natural number n, a <a href="../d/Canon.Diagram.Marked.html#Diagram.MarkedDiagram"><code>Diagram.MarkedDiagram</code></a> D for J, F with n components, and a map ε from {0,…,n−1} to the Booleans. Helper flipParam(b, t) is −t when b is true and t when b is false. So flipParam reflects the parameter exactly when the Boolean is true. Helper SameParam(i, j, s, t) means i = j and s − t = k·(2π) for some integer k. The result is a <a href="../d/Canon.Diagram.Marked.html#Diagram.MarkedDiagram"><code>Diagram.MarkedDiagram</code></a> for J, F with n components, built with <code>Diagram.MarkedDiagram.mk</code>. It carries the same manifold and Hausdorff instances and the same dimension fact as D. Write t' = flipParam(ε(i), t), so t' = −t if ε(i) is true and t' = t if ε(i) is false.</p><ul><li>Curve: the i-th curve is t ↦ D<sub>i</sub>(t'). Curve i is traversed backwards exactly when ε(i) is true and is unchanged otherwise.</li><li>Marker: the new IsAhead at (i, t) holds exactly when both of the following hold.</li><li class="n">(a) There are an index j and a real u with D<sub>i</sub>(t') = D<sub>j</sub>(u) and not SameParam(i, j, t', u). That is, D<sub>i</sub>(t') is a genuine crossing point of D, stated with the original curves and parameters.</li><li class="n">(b) D's IsAhead at (i, t') holds if and only if ε(i) is false.</li></ul><p>Consequences of the marker definition: - On an unflipped curve, the new marker agrees with D's marker at crossing points. - On a flipped curve, the new marker at crossing points is the negation of D's marker. Thus the over/under information is swapped along every reversed curve.</p><ul><li>At non-crossing parameters the new marker is false. All other conditions of <a href="../d/Canon.Diagram.Marked.html#Diagram.MarkedDiagram"><code>Diagram.MarkedDiagram</code></a> are proved from those of D. These are smoothness, 2π-periodicity, interior points, nonzero derivative, transversality, no triple points, marker periodicity, and the marker holding only at crossings. The derivative of a reflected curve is −1 times the original derivative. Remarks for the reader: - Reversing orientation here is not a purely geometric operation. It also inverts the IsAhead marking on each reversed curve, and only on that curve. At a crossing of a reversed curve i with an unreversed curve j, i's marker is inverted while j's is not. So afterwards both strands, or neither, may be marked ahead there.</li><li>Nothing requires ε to be non-constant, and nothing requires the result to represent the same or the mirrored link.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Diagram.MarkedMoves.html#Diagram.MarkedDiagram.IsotopicVia">Ambient isotopy of marked diagrams along a bijection of components, up to reparametrisation and reorientation</a> <code>Diagram.MarkedDiagram.IsotopicVia</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

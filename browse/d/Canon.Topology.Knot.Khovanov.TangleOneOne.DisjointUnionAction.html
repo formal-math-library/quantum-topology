@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.Knot.Khovanov.TangleOneOne.DisjointUnionAction</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.Knot.Khovanov.TangleOneOne.DisjointUnionAction</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Topology/Knot/Khovanov/TangleOneOne/DisjointUnionAction.lean">Lean file</a></p><section id="BarNatan.Cob3.monoidalCategory"><h2>disjoint-union monoidal structure on <code>Cob3 0</code></h2><p class="lean">definition <code>BarNatan.Cob3.monoidalCategory</code></p><p>The category <code>M</code> of closed one-manifolds and oriented surfaces between them is monoidal under disjoint union, with the empty manifold as unit and the canonical identifications of disjoint unions as constraints.</p><dl><dt>See more</dt><dd><a href="../s/kock-frobenius-algebras-2d-tqft-notes.html">Kock, Frobenius algebras and 2D topological quantum field theories (sh</a> p.11; <a href="../s/kock-frobenius-algebras-2d-tqft-notes.html">Kock, Frobenius algebras and 2D topological quantum field theories (sh</a> p.13</dd><dt>Convention</dt><dd>the case <code>n = 2</code> of the source, the one that acts on <code>M1</code>; a closed one-manifold is recorded as the finite set of its circles and a class of surfaces, by the classification of surfaces, as a <a href="../d/Canon.BarNatan.Cobordism.html#BarNatan.Cobordism"><code>BarNatan.Cobordism</code></a>; the orientations of the circles are those induced by the surface and are not recorded.</dd></dl><pre><code>instance Cob3.monoidalCategory : MonoidalCategory (Cob3 0) :=
+  letI := Cob3.monoidalStruct
+  MonoidalCategory.ofTensorHom
+    (id_tensorHom_id := fun _ _ =&gt; Cobordism.disjointUnion_id _ _)
+    (id_tensorHom := fun _ _ _ _ =&gt; rfl)
+    (tensorHom_id := fun _ _ =&gt; rfl)
+    (tensorHom_comp_tensorHom := fun f₁ f₂ g₁ g₂ =&gt;
+      Cobordism.disjointUnion_comp (Cob3.cob f₁) (Cob3.cob f₂) (Cob3.cob g₁) (Cob3.cob g₂))
+    (associator_naturality := fun _ _ _ =&gt; Cobordism.disjointUnion_assoc_natural _ _ _)
+    (leftUnitor_naturality := fun _ =&gt; Cobordism.emptyUnion_natural _)
+    (rightUnitor_naturality := fun _ =&gt; Cobordism.unionEmpty_natural _)
+    (pentagon := fun _ _ _ _ =&gt; Cobordism.unionAssoc_pentagon _ _ _ _)
+    (triangle := fun _ _ =&gt; Cobordism.union_triangle _ _)</code></pre><details><summary>In English</summary><p>This instance makes the category <code>Cob3 0</code> a monoidal category, with the operations given by <code>Cob3.monoidalStruct</code>. The tensor product of two objects X and Y is the object whose smoothing is the union of the smoothing of X and the smoothing of Y. The tensor product of two morphisms is the morphism given by the disjoint union of their underlying cobordisms. Whiskering a morphism by an object on the left or on the right is disjoint union, on that side, with the identity cobordism of the object's smoothing. The unit object is the one given by <code>Smoothing.circles 0</code>, the smoothing with zero circles. The associator is the isomorphism induced by the renaming <code>Smoothing.unionAssoc</code>. The left unitor and the right unitor are the isomorphisms induced by the renamings <code>Smoothing.emptyUnion</code> and <code>Smoothing.unionEmpty</code>, respectively.</p></details></section><section id="Khovanov.IntervalCob.disjointUnionAction"><h2>left action of <code>Cob3 0</code> on <code>IntervalCob</code> by disjoint union</h2><p class="lean">definition <code>Khovanov.IntervalCob.disjointUnionAction</code></p><p><code>M1</code> as a module category over <code>M</code>: the pair of an object <code>a</code> of <code>M</code> and an object <code>α</code> of <code>M1</code> goes to <code>a ⊔ α</code>, whose interval is that of <code>α</code> with the same ends, and a pair of surfaces to their disjoint union; the two structural isomorphisms are the canonical identifications of disjoint unions.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.148</dd></dl><pre><code>instance disjointUnionAction : MonoidalLeftAction (Cob3 0) IntervalCob where
+  actionObj a α := ⟨(Cob3.smoothing a).union α.smoothing⟩
+  actionHomLeft f α := homMk ((Cob3.cob f).disjointUnion (Cobordism.id α.smoothing))
+  actionHomRight a _ _ g :=
+    homMk ((Cobordism.id (Cob3.smoothing a)).disjointUnion (surface g))
+  actionHom f g := homMk ((Cob3.cob f).disjointUnion (surface g))
+  actionAssocIso a b α :=
+    isoOfRename (Smoothing.unionAssoc (Cob3.smoothing a) (Cob3.smoothing b) α.smoothing)
+  actionUnitIso α := isoOfRename (Smoothing.emptyUnion α.smoothing)
+  actionHom_def f g := hom_ext &lt;| by
+    refine Eq.trans ?_ (Cobordism.disjointUnion_comp _ _ _ _).symm
+    rw [Cobordism.comp_id, Cobordism.id_comp]
+    rfl
+  actionHomRight_id _ _ := hom_ext (Cobordism.disjointUnion_id _ _)
+  id_actionHomLeft _ _ := hom_ext (Cobordism.disjointUnion_id _ _)
+  actionHom_comp f₁ f₂ g₁ g₂ := hom_ext (Cobordism.disjointUnion_comp _ _ _ _).symm
+  actionAssocIso_hom_naturality f g h := hom_ext (Cobordism.disjointUnion_assoc_natural _ _ _)
+  actionUnitIso_hom_naturality f := hom_ext (Cobordism.emptyUnion_natural _).symm
+  whiskerLeft_actionHomLeft a {b b'} f α := by
+    rw [← Category.assoc, Iso.eq_comp_inv]
+    exact hom_ext (Cobordism.disjointUnion_assoc_natural _ _ _)
+  whiskerRight_actionHomLeft {a a'} b f α := by
+    rw [← Category.assoc, Iso.eq_comp_inv]
+    refine hom_ext ((Cobordism.disjointUnion_assoc_natural _ _ _).trans ?_)
+    rw [Cobordism.disjointUnion_id]
+    rfl
+  associator_actionHom a b c α := hom_ext (Cobordism.unionAssoc_pentagon _ _ _ _)
+  leftUnitor_actionHom a α := hom_ext (Cobordism.emptyUnion_assoc _ _).symm
+  rightUnitor_actionHom a α := hom_ext (Cobordism.union_triangle _ _).symm</code></pre><details><summary>In English</summary><p>This instance gives a left action of the monoidal category <code>Cob3 0</code> on the category <code>IntervalCob</code>. An object a of <code>Cob3 0</code> acts on an object α of <code>IntervalCob</code> by giving the object whose smoothing is the union of the smoothing of a and the smoothing of α, in that order. A morphism f of <code>Cob3 0</code> acts on a morphism g of <code>IntervalCob</code> by giving the morphism whose surface is the disjoint union of the cobordism of f and the surface of g. When only f is given, together with an object α, the action is the disjoint union of the cobordism of f with the identity cobordism of the smoothing of α. When only g is given, together with an object a, the action is the disjoint union of the identity cobordism of the smoothing of a with the surface of g. The associativity isomorphism, from the action of the tensor product of a and b on α to the action of a on the result of b acting on α, is induced by the renaming <code>Smoothing.unionAssoc</code>. The unit isomorphism, from the action of the unit object on α to α, is induced by the renaming <code>Smoothing.emptyUnion</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

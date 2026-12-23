@@ -1,0 +1,9 @@
+import Canon.AlgebraicTopology.Spectrum.Thom.Pin2
+import Canon.AlgebraicTopology.CohomologyOperation.EssentialMap
+import Mathlib.Topology.FiberBundle.Trivialization
+import Mathlib.Topology.CWComplex.Classical.Basic
+import Mathlib.AlgebraicTopology.SingularHomology.Basic
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.Algebra.Category.ModuleCat.Colimits
+import Mathlib.Data.Nat.Prime.Int

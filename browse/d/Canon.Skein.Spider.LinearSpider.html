@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Skein.Spider.LinearSpider</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Skein.Spider.LinearSpider</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Skein/Spider/LinearSpider.lean">Lean file</a></p><section id="LinearSpider"><h2>Linear spider: a monoid-with-involution-graded family of R-modules with units, a product, rotations and contractions satisfying listed axioms</h2><p class="lean">definition <code>LinearSpider</code></p><p>A linear spider over a commutative ring <code>R</code>, on web spaces <code>W s</code> indexed by the words <code>s</code> of a strand set <code>S</code>: a monoid, with unit the empty word, and an anti-involution <code>star</code>, the duality. The web spaces are <code>R</code>-modules. The data are a bare strand <code>β<sub>a</sub></code> in <code>W (a a*)</code> for every word <code>a</code>, a bilinear join <code>u ✶ v</code> from <code>W a</code> and <code>W b</code> to <code>W (a b)</code>, a linear rotation <code>ρ<sub>a,b</sub></code> from <code>W (a b)</code> to <code>W (b a)</code> and a linear stitch <code>σ<sub>a,b</sub></code> from <code>W (a a* b)</code> to <code>W b</code>; the empty web is <code>1 = β<sub>∅</sub></code>. They satisfy the twelve axioms of a spider, the fields below, written with the middle stitch <code>σ<sub>b,a,c</sub></code> of <code>LinearSpider.midStitchOf</code>.</p><p>The case <code>R = ℤ</code> is an additive spider: each <code>W s</code> is an abelian group, the rotations and the stitches are group homomorphisms and the join is biadditive. For <code>R</code> a field this is a linear spider in the sense of the source; the definition allows any commutative ring.</p><dl><dt>See more</dt><dd><a href="../s/kuperberg-spiders.html">Kuperberg (1996)</a> p.9; <a href="../s/kuperberg-spiders.html">Kuperberg (1996)</a> p.10</dd><dt>Convention</dt><dd><code>W (a a* b)</code> is <code>W (a * star a * b)</code>. Equal words have equal web spaces, and <code>LinearEquiv.cast h</code> carries a web along an equality <code>h</code> of words. Axiom 12 is read with the middle stitch <code>σ<sub>c,a*,b</sub></code> on its right-hand side and the outer rotation <code>ρ<sub>c,b</sub></code>, as on the page.</dd></dl><details><summary>Lean code <span class="count">70 lines</span></summary><pre><code>structure LinearSpider (R : Type w) [CommRing R] {S : Type u} [Monoid S] [StarMul S]
+    (W : S → Type v) [∀ s, AddCommGroup (W s)] [∀ s, Module R (W s)] where
+  /-- The bare strand `β_a` on the word `a`, a web with boundary `a a*`. -/
+  bare (a : S) : W (a * star a)
+  /-- The join `u ✶ v` of two webs, bilinear. -/
+  join : ∀ a b : S, W a →ₗ[R] W b →ₗ[R] W (a * b)
+  /-- The rotation `ρ_{a,b}`, which moves the part `a` of the boundary behind `b`. -/
+  rotate : ∀ a b : S, W (a * b) →ₗ[R] W (b * a)
+  /-- The stitch `σ_{a,b}`, which joins the leading pair `a a*` of the boundary. -/
+  stitch : ∀ a b : S, W (a * star a * b) →ₗ[R] W b
+  /-- Axiom 1, first half: `ρ_{a,∅}` is the identity. -/
+  rotate_one_right (a : S) (u : W (a * 1)) :
+    rotate a 1 u = LinearEquiv.cast (R := R) ((mul_one a).trans (one_mul a).symm) u
+  /-- Axiom 1, second half: `ρ_{∅,a}` is the identity. -/
+  rotate_one_left (a : S) (u : W (1 * a)) :
+    rotate 1 a u = LinearEquiv.cast (R := R) ((one_mul a).trans (mul_one a).symm) u
+  /-- Axiom 2: `ρ_{a,bc} ∘ ρ_{c,ab} ∘ ρ_{b,ca}` is the identity. -/
+  rotate_rotate_rotate (a b c : S) (u : W (b * (c * a))) :
+    rotate a (b * c) (LinearEquiv.cast (R := R) (mul_assoc a b c)
+      (rotate c (a * b) (LinearEquiv.cast (R := R) (mul_assoc c a b) (rotate b (c * a) u)))) =
+      LinearEquiv.cast (R := R) (mul_assoc b c a).symm u
+  /-- Axiom 3: `ρ_{a,a*}(β_a) = β_{a*}`. -/
+  rotate_bare (a : S) :
+    rotate a (star a) (bare a) =
+      LinearEquiv.cast (R := R) (congrArg (star a * ·) (star_star a)) (bare (star a))
+  /-- Axiom 4: `(u ✶ v) ✶ x = u ✶ (v ✶ x)`. -/
+  join_assoc (a b c : S) (u : W a) (v : W b) (x : W c) :
+    join (a * b) c (join a b u v) x =
+      LinearEquiv.cast (R := R) (mul_assoc a b c).symm (join a (b * c) u (join b c v x))
+  /-- Axiom 5: `u ✶ 1 = u`, where `1 = β_∅` is the empty web. -/
+  join_empty (a : S) (u : W a) :
+    join a (1 * star 1) u (bare 1) =
+      LinearEquiv.cast (R := R) (by simp only [star_one, mul_one]) u
+  /-- Axiom 6: `ρ_{a,b}(u ✶ v) = ρ_{a,b}(u) ✶ v` for a web `v` without boundary. -/
+  rotate_join_empty (a b : S) (u : W (a * b)) (v : W 1) :
+    rotate a b (LinearEquiv.cast (R := R) (mul_one (a * b)) (join (a * b) 1 u v)) =
+      LinearEquiv.cast (R := R) (mul_one (b * a)) (join (b * a) 1 (rotate a b u) v)
+  /-- Axiom 7: `β_{ab} = ρ_{a*,abb*}(β_{a*} ✶ β_b)`. -/
+  bare_mul (a b : S) :
+    bare (a * b) = LinearEquiv.cast (R := R) (by simp only [star_mul, mul_assoc])
+      (rotate (star a) (a * b * star b) (LinearEquiv.cast (R := R)
+        (by simp only [star_star, mul_assoc])
+        (join (star a * star (star a)) (b * star b) (bare (star a)) (bare b))))
+  /-- Axiom 8: `ρ_{a,b}(u ✶ v) = v ✶ u`. -/
+  rotate_join (a b : S) (u : W a) (v : W b) : rotate a b (join a b u v) = join b a v u
+  /-- Axiom 9: `σ_{a,bd} ∘ σ_{aa*b,c,d} = σ_{b,c,d} ∘ σ_{a,bcc*d}`. -/
+  stitch_midStitch (a b c d : S) (x : W (a * star a * b * (c * star c * d))) :
+    stitch a (b * d) (LinearEquiv.cast (R := R) (mul_assoc (a * star a) b d)
+      (LinearSpider.midStitchOf R rotate stitch (a * star a * b) c d x)) =
+      LinearSpider.midStitchOf R rotate stitch b c d (stitch a (b * (c * star c * d))
+        (LinearEquiv.cast (R := R) (mul_assoc (a * star a) b (c * star c * d)) x))
+  /-- Axiom 10: `σ_{a,∅} = σ_{a*,∅} ∘ ρ_{a,a*}`. -/
+  stitch_empty (a : S) (u : W (a * star a * 1)) :
+    stitch a 1 u = stitch (star a) 1 (LinearEquiv.cast (R := R)
+      (by simp only [star_star, mul_one])
+      (rotate a (star a) (LinearEquiv.cast (R := R) (mul_one (a * star a)) u)))
+  /-- Axiom 11: `σ_{a,a*,b}(β_a ✶ u) = u`. -/
+  midStitch_bare_join (a b : S) (u : W (a * b)) :
+    LinearSpider.midStitchOf R rotate stitch a (star a) b (LinearEquiv.cast (R := R)
+      (by simp only [star_star, mul_assoc])
+      (join (a * star a) (a * b) (bare a) u)) = u
+  /-- Axiom 12: `σ_{b,a,c}(u ✶ v) = ρ_{c,b}(σ_{c,a*,b}(ρ_{a*,c}(v) ✶ ρ_{b,a}(u)))` for `u` in
+  `W (b a)` and `v` in `W (a* c)`. -/
+  midStitch_join (a b c : S) (u : W (b * a)) (v : W (star a * c)) :
+    LinearSpider.midStitchOf R rotate stitch b a c (LinearEquiv.cast (R := R)
+      (by simp only [mul_assoc])
+      (join (b * a) (star a * c) u v)) =
+      rotate c b (LinearSpider.midStitchOf R rotate stitch c (star a) b (LinearEquiv.cast (R := R)
+        (by simp only [star_star, mul_assoc])
+        (join (c * star a) (a * b) (rotate (star a) c v) (rotate b a u))))</code></pre></details><details><summary>In English</summary><p>Arguments. A commutative ring R (explicit). A type S (implicit) carrying a monoid structure and a <code>StarMul</code> structure. The latter supplies an operation a ↦ a* on S with a** = a and (ab)* = b* a*. Over a monoid this also gives 1* = 1, which the axioms below use. A family W of types indexed by S (explicit), with each W s given an additive commutative group structure and an R-module structure (instance arguments). The structure is a type in universe max u v. Notation. Products in S are written as in Lean: a a* b means (a a*) b. Several axioms use transport. When s = t in S, "cast" denotes the R-linear isomorphism W s → W t obtained by rewriting the index along that equality. It is canonical and depends only on s and t. Helper. Write M(b, a, c) for the R-linear map W(b (a a* c)) → W(b c), built from the rotate and stitch data below. It is the composite of four steps:</p><ul><li class="n">1. rotate(b, a a* c), landing in W((a a* c) b);</li><li class="n">2. cast along ((a a*) c) b = (a a*)(c b);</li><li class="n">3. stitch(a, c b), landing in W(c b);</li><li class="n">4. rotate(c, b), landing in W(b c).</li></ul><p>Data. A linear spider consists of the following.</p><ul><li>For each a in S, an element bare(a) of W(a a*).</li><li>For each a, b, an R-linear map join(a, b) from W a to the R-linear maps W b → W(a b). Thus join(a, b)(u, v) is R-bilinear in u ∈ W a and v ∈ W b.</li><li>For each a, b, an R-linear map rotate(a, b) : W(a b) → W(b a).</li><li>For each a, b, an R-linear map stitch(a, b) : W((a a*) b) → W b.</li></ul><p>Axioms (for all indicated elements).</p><ul><li class="n">(1) Rotate by 1 on the right. For u ∈ W(a·1), rotate(a, 1) u equals u cast along a·1 = 1·a.</li><li class="n">(2) Rotate by 1 on the left. For u ∈ W(1·a), rotate(1, a) u equals u cast along 1·a = a·1.</li><li class="n">(3) Three rotations. Take u ∈ W(b (c a)) and apply in turn:</li><li>rotate(b, c a), landing in W((c a) b);</li><li>cast to W(c (a b));</li><li>rotate(c, a b), landing in W((a b) c);</li><li>cast to W(a (b c));</li><li>rotate(a, b c), landing in W((b c) a). The result equals u cast along b (c a) = (b c) a.</li><li class="n">(4) Rotating bare. rotate(a, a*)(bare(a)) ∈ W(a* a) equals bare(a*) ∈ W(a* a**), cast along a* a** = a* a.</li><li class="n">(5) Associativity of join. For u ∈ W a, v ∈ W b, x ∈ W c, the element join(a b, c)(join(a, b)(u, v), x) equals join(a, b c)(u, join(b, c)(v, x)) cast along a (b c) = (a b) c.</li><li class="n">(6) Joining with bare(1). For u ∈ W a, join(a, 1·1*)(u, bare(1)) equals u cast from W a to W(a (1·1*)). The equality used is a = a (1·1*), via 1* = 1.</li><li class="n">(7) Rotation and joining an element of W 1. For u ∈ W(a b) and v ∈ W 1, consider two elements of W(b a):</li><li>join(a b, 1)(u, v), cast along (a b)1 = a b, then rotate(a, b);</li><li>join(b a, 1)(rotate(a, b) u, v), cast along (b a)1 = b a. They are equal.</li><li class="n">(8) bare of a product. bare(a b) equals the following element:</li><li>start with join(a* a**, b b*)(bare(a*), bare(b));</li><li>cast it to W(a* (a b b*)), using a** = a and associativity;</li><li>apply rotate(a*, a b b*), landing in W((a b b*) a*);</li><li>cast to W((a b)(a b)*), using (a b)* = b* a* and associativity.</li></ul><ul><li class="n">(9) Rotation swaps a join. rotate(a, b)(join(a, b)(u, v)) = join(b, a)(v, u) for u ∈ W a, v ∈ W b. No cast is needed here.</li><li class="n">(10) stitch commutes with M. For x ∈ W((a a* b)(c c* d)), the following two elements of W(b d) are equal:</li><li>M(a a* b, c, d) x, cast along ((a a*) b) d = (a a*)(b d), then stitch(a, b d);</li><li>x cast along ((a a*) b)(c c* d) = (a a*)(b (c c* d)), then stitch(a, b (c c* d)), then M(b, c, d).</li></ul><ul><li class="n">(11) stitch into W 1. For u ∈ W((a a*)1), stitch(a, 1) u equals the following element of W 1:</li><li>cast u to W(a a*);</li><li>apply rotate(a, a*), landing in W(a* a);</li><li>cast to W((a* a**)1);</li><li>apply stitch(a*, 1).</li></ul><ul><li class="n">(12) M undoes joining with bare. For u ∈ W(a b):</li><li>take join(a a*, a b)(bare(a), u);</li><li>cast it to W(a ((a* a**) b));</li><li>apply M(a, a*, b). The result is u.</li><li class="n">(13) M on a join. For u ∈ W(b a) and v ∈ W(a* c), the following two elements of W(b c) are equal:</li><li>join(b a, a* c)(u, v), cast to W(b ((a a*) c)), then M(b, a, c);</li><li>join(c a*, a b)(rotate(a*, c) v, rotate(b, a) u), cast to W(c ((a* a**) b)), then M(c, a*, b), then rotate(c, b).</li></ul><p>What is not required. S need not be commutative. Nothing says rotate is invertible, or that rotate(b, a) ∘ rotate(a, b) is the identity, beyond what the axioms give. W 1 need not be R, and no axiom makes join(1, a) with bare(1) on the left trivial; only the right-hand version (6) is imposed. The operation * on S does not act on the modules W s. There are no finiteness, freeness or nondegeneracy conditions. stitch is linked to join only through axioms (12) and (13), and to itself only through (10) and (11).</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

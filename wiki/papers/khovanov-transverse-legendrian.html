@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khovanov homology, transverse links and the Thurston–Bennequin bound</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Khovanov homology, transverse links and the Thurston–Bennequin bound</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="khovanov-transverse-legendrian-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We give a unified account of two applications of Khovanov homology to contact topology in three-space. The first is Plamenevskaya's class of a closed braid. The chain which labels every circle of the oriented resolution by the nilpotent generator is a cycle, its homological degree is zero, and its quantum degree is the self-linking number of the transverse link represented by the braid. Isomorphisms built from positive Markov moves carry its class to the corresponding class up to sign. With the transverse Markov theorem, this gives an invariant of transverse links that are transversely isotopic to closed braids. The second application is Ng's bound: every Thurston–Bennequin number of a Legendrian link is at most the difference between quantum and homological degree of any non-zero Khovanov group of the link. Both arguments use the same integral homology of oriented diagrams. We state the results for parametrized links with one or more components, make the gradings and the identifications between homology groups explicit, and outline the formal proofs, saying which steps are not set out here.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>A link in a contact three-manifold may be transverse to the contact planes or tangent to them. Each case has a classical integer invariant: the self-linking number of a transverse link and the Thurston–Bennequin number of a Legendrian link. This paper treats two questions about these invariants. Does Khovanov homology contain a class attached to a transverse link, and where does that class lie? What does the Khovanov homology of a link say about the Thurston–Bennequin numbers of its Legendrian representatives?</p>
+<p>Both questions were answered in the literature. The class of a closed braid, its grading and its transverse invariance are due to Plamenevskaya (2006). The upper bound on the Thurston–Bennequin number is due to Ng (2005). Several earlier results are also used: Reidemeister's theorem on the diagrams of a link; the invariance of Khovanov homology and the identification of its graded Euler characteristic with the Jones polynomial, both due to Khovanov (2000); the value of the Jones polynomial at \(1\), due to Jones (1985); the self-linking formula for closed braids, which goes back to Bennequin (1983); and the transverse Markov theorem, due to Orevkov and Shevchishin (2003) and to Wrinkle (2002). We claim no priority for these theorems. Our purpose is to present them together, with explicit hypotheses and conventions, on a common construction of Khovanov homology.</p>
+<p><em>The class of a closed braid.</em> Let \(w\) be a braid word on \(n\) strands. Plamenevskaya's element \(\tilde\psi(w)\) is the chain supported on the oriented resolution of the closure, with every circle labelled \(x\). Theorem A says that it is a cycle and that the resolution has \(n\) circles <a class="own" href="#r-Bf5ad55f6">Theorem IQ 2.26</a>. Theorem B places it in bidegree \((0,\mathrm{wr}(w)-n)\) and identifies the second entry with the self-linking number of the corresponding transverse link <a class="own" href="#r-Bd22b8915">Theorem IQ 2.27</a>. Theorem C says that its class is preserved up to sign by the isomorphisms attached to positive Markov moves, and relates those moves to transverse isotopy <a class="own" href="#r-Ba5c275af">Theorem IQ 2.50</a>.</p>
+<p><em>The Legendrian bound.</em> Theorem D concerns a Legendrian link \(\Lambda\). It says that the differences \(j-i\), over all non-zero groups \(\mathrm{Kh}^{i,j}(\Lambda)\), form a non-empty set that is bounded below. It also says that a Thurston–Bennequin number of \(\Lambda\) exists and that every such number is at most each of these differences <a class="own" href="#r-B162faf6d">Theorem IQ 1.79</a>.</p>
+<p><em>Relation to the literature.</em> The treatment differs from that of the sources in the following respects.</p><ul><li>Plamenevskaya works in the standard contact three-sphere and uses Jacobsson's theorem that the maps induced by link cobordisms are well defined up to sign. We work in \(\mathbb R^3\) and do not use that theorem: the isomorphisms are taken along sequences of transverse moves between closed braid diagrams <a class="own" href="#r-Ba5c275af">Theorem IQ 2.50</a>.</li><li>Plamenevskaya defines the self-linking number by an obstruction on a Seifert surface. Here it is defined by pushing the link off along a global section of the contact planes <a class="ext" href="../index.html#Bd4474f52">[1, Definition IQ 2.23]</a>, and the formula for closed braids is proved without a surface <a class="ext" href="../index.html#Bdf60e174">[1, Theorem IQ 2.25]</a>.</li><li>The Khovanov cohomology of a link is defined here only up to isomorphism <a class="ext" href="../index.html#B957fc52b">[1, Definition IQ 1.58]</a>. The invariance statement therefore compares classes in the homology of two diagrams; it does not single out an element of a canonical group attached to the link.</li><li>Plamenevskaya uses Bennequin's theorem that every transverse link is transversely isotopic to a closed braid. Here such an isotopy is a hypothesis of part (2) of Theorem B <a class="own" href="#r-Bd22b8915">Theorem IQ 2.27</a> and part (3) of Theorem C <a class="own" href="#r-Ba5c275af">Theorem IQ 2.50</a>.</li><li>Ng's main theorem is phrased with the maximal Thurston–Bennequin number and is deduced from a statement for each front. We state the bound in that second form, and add that the index set is non-empty and bounded below <a class="own" href="#r-B162faf6d">Theorem IQ 1.79</a>.</li><li>Ng (2005) writes the quantum degree first and the homological degree second. We use the opposite order, so the diagonal written \(i-j=k\) there is \(j-i=k\) here <a class="own" href="#r-B162faf6d">Theorem IQ 1.79</a>.</li></ul><p>We assert nothing about when Plamenevskaya's class is non-zero.</p>
+<p><em>Strategy.</em> Every oriented diagram of a link computes the same Khovanov groups up to isomorphism <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>. This is used in part (4) of Theorem A, part (2) of Theorem B and Theorem D. For braids, the key point is geometric: every edge of the cube leaving the oriented resolution merges two circles, and the product of their labels is \(x\cdot x=0\) <a class="own" href="#r-Bf5ad55f6">Theorem IQ 2.26</a>. The self-linking formula for closed braids then identifies the degree <a class="ext" href="../index.html#Bdf60e174">[1, Theorem IQ 2.25]</a>, and a comparison of classes under the elementary transverse moves gives invariance <a class="ext" href="../index.html#B5490b5de">[1, Proposition IQ 2.47]</a>. For Legendrian links, two opposite statements are combined. The homology of a suitable diagram of a front vanishes below a certain diagonal <a class="ext" href="../index.html#Bd82dbdb6">[1, Theorem IQ 1.77]</a>, while a non-zero Euler characteristic prevents all groups from vanishing <a class="ext" href="../index.html#Bc24d10e7">[1, Proposition IQ 1.78]</a>.</p>
+<p><em>Organisation.</em> Section 2 fixes the notation, and Section 3 states the main results. Section 4 describes the homology of diagrams and links. Sections 5, 6 and 7 treat the cycle property, the bidegree and the transverse invariance of Plamenevskaya's class. Section 8 outlines the formal proof of Ng's bound; it needs only Section 4, so a reader interested in Legendrian links may go there directly. Section 9 is a guide to the background. Some steps of the proofs have no numbered statement to which we can refer. We describe what each of them gives and say that it is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p><em>Links and diagrams.</em> A link means a parametrized link in \(\mathbb R^3\) <a class="ext" href="../index.html#B2ac9006b">[1, Definition IQ 1.24]</a>, with a finite number \(k\) of components \(L_0,\dots,L_{k-1}\). Diagrams are given by combinatorial codes that record crossings, arcs and components without crossings <a class="ext" href="../index.html#B579dd15a">[1, Definition IQ 1.7]</a>. An orientation \(o\) of a diagram \(D\) <a class="ext" href="../index.html#Be25ff46e">[1, Definition IQ 1.12]</a> gives each crossing a sign <a class="ext" href="../index.html#Bd4d6e5d5">[1, Definition IQ 1.13]</a>. We write \(n_+\) and \(n_-\) for the numbers of positive and negative crossings.</p>
+<div class="recall"><p>An oriented code is a <em>diagram of</em> a link \(L\) if it presents a plane diagram, with numbered components, that is a diagram of \(L\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bfc6c12bc">[1, Definition IQ 1.29]</a></summary><div class="stmt exact"><p>Let \(P\) be a diagram code, let \(o\) be an orientation of \(P\), and let \(L\) be a link with \(k\) components in \(\mathbb R^3\).</p>
+<p>The oriented code \((P,o)\) is a <em>diagram of \(L\)</em> if the following holds.</p>
+<p>There is a plane diagram \(D\) with \(k\) numbered components such that \((P,o)\) presents \(D\), by <code>Presents</code>, and \(D\) is a diagram of \(L\) in the sense of <a class="ext" href="../index.html#B0ea86325">[1, Definition IQ 1.28]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsDiagramOf</code> <span class="loc">Canon/Diagram/Presents.lean:86–96</span></summary><pre><code>/-- The oriented code `(P, o)` is a diagram of the link `L` in `ℝ³`: it is the code of a plane
+diagram of `L`, that is of the vertical projection of some parametrized link isotopic to `L`, with
+the higher branch passing over at every crossing.  The direction `o` of the code is the direction
+of `L`; the components of a code are not numbered.
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: cdm-vassiliev-book p.21
+Convention: a link stands for its isotopy class, as in the source, so the projected link is any link isotopic to L whose vertical projection is regular; L is directed by its parametrization and o records this direction, and a diagram of the undirected link is a code with some such o. -/
+def IsDiagramOf (P : PD) (o : P.Orientation)
+    (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k) : Prop :=
+  ∃ D : PlaneDiagram k, P.Presents o D ∧ D.IsDiagramOf L</code></pre></details></div>
+<div class="recall"><p>The <em>writhe</em> \(\mathrm{wr}(D,o)\) is the sum of the signs of the crossings, that is, \(n_+-n_-\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 22.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B707e5cc7">[1, Definition IQ 1.14]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram code and let \(o\) be an orientation of \(D\).</p>
+<p>The <em>writhe</em> \(\operatorname{wr}(D,o)\) is the sum of \(\operatorname{sgn}_o(c)\) over all crossings \(c\) of \(D\).</p>
+<p>Here \(\operatorname{sgn}_o(c)\) is the local writhe of <a class="ext" href="../index.html#Bd4d6e5d5">[1, Definition IQ 1.13]</a>.</p>
+<p>It equals \(n_+-n_-\), the number of positive crossings minus the number of negative ones.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.writhe</code> <span class="loc">Canon/Diagram/Basic.lean:306–309</span></summary><pre><code>/-- The writhe of an oriented diagram: the sum of the local writhes of its crossings.
+
+See more: cdm-vassiliev-book p.22 -/
+def writhe (D : PD) (o : D.Orientation) : ℤ := ∑ c, D.sign o c</code></pre></details></div>
+<p><em>Khovanov homology.</em> Let \(A=\mathbb Z[x]/(x^2)\). The label \(x\) is also written \(v_-\). A state chooses a resolution at each crossing, and an enhanced state also labels the resulting circles <a class="ext" href="../index.html#B789573a0">[1, Definition IQ 1.30]</a>. Chains over a commutative ring \(R\) are functions from the enhanced states to \(R\).</p>
+<div class="recall"><p>The <em>Khovanov differential</em> \(d\) is the signed sum of the edge maps that change one resolution. It raises the height by \(1\) and preserves the degree. As a matrix it acts on row vectors: the entry at \((S,S')\) is the coefficient of \(S'\) in the image of \(S\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 7.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B80055cec">[1, Definition IQ 1.41]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring and let \(D\) be a diagram code.</p>
+<p>The universe level of \(R\) is fixed in advance.</p>
+<p>The <em>Khovanov differential</em> \(d\) is an \(R\)-linear map from the functions on the enhanced states of \(D\) with values in \(R\) to themselves.</p>
+<p>It sends a function \(z\) to the function whose value at an enhanced state \(S'\) is \(\sum_S z(S)\,M(S,S')\).</p>
+<p>The sum runs over all enhanced states \(S\) of \(D\).</p>
+<p>The entry \(M(S,S')\) is the image in \(R\) of \(\sum_c\varsigma(s,c)\,E_c(S,S')\), where \(s\) is the state of \(S\).</p>
+<p>Here \(\varsigma\) is the edge sign of <a class="ext" href="../index.html#B73342908">[1, Definition IQ 1.36]</a>, and \(E_c\) is the unsigned edge matrix of <a class="ext" href="../index.html#B14d0a47c">[1, Definition IQ 1.37]</a> for the constants of <a class="ext" href="../index.html#Bd3b1b847">[1, Definition IQ 1.34]</a> and <a class="ext" href="../index.html#B3915702e">[1, Definition IQ 1.35]</a>.</p>
+<p>The map raises the height by \(1\) and keeps the degree \(q\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.differential</code> <span class="loc">Canon/Khovanov/Homology.lean:31–47</span></summary><pre><code>/-- The Khovanov differential on the free `R`-module on the enhanced states of `D` (the chains of
+all heights and degrees together): the sum over the crossings `c` of the maps of the edges of the
+cube that change `c` from the 0-smoothing to the 1-smoothing, each with the sign of its edge.  The
+coefficient of the basis vector of `y` in the image of the basis vector of `x` is the sum over `c`
+of the sign `edgeSign x.state c`, which is `-1` to the number of crossings before `c` with the
+1-smoothing in `x`, times the entry `edgeIncidence mulCoeff comulCoeff D c x y` of the edge map:
+along an edge that merges two circles the labels are multiplied by `m`, along an edge that splits
+a circle the label goes to its coproduct under `Δ`, and the labels of the other circles are kept.
+This coefficient is `differentialCoeff D y x`.  The map raises the height by one, keeps the
+degree and squares to zero.
+
+See more: bar-natan-khovanov-2002 p.7
+Convention: an edge of the cube that neither merges two circles nor splits one gets zero; in a link diagram every edge merges or splits, so the case does not occur. -/
+def differential (R : Type u) [CommRing R] (D : PD) :
+    (EnhancedState D → R) →ₗ[R] (EnhancedState D → R) :=
+  Matrix.vecMulLinear (Matrix.of fun x y =&gt;
+    ((∑ c : D.Crossing, edgeSign x.state c * edgeIncidence mulCoeff comulCoeff D c x y : ℤ) : R))</code></pre></details></div>
+<div class="recall"><p>The group \(Z^{i,j}(D,o;R)\) of <em>cycles of bidegree \((i,j)\)</em> consists of the chains of height \(i+n_-\) and degree \(j-n_++2n_-\) that are killed by \(d\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 9.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B54b6cd9b">[1, Definition IQ 1.44]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring, let \(D\) be a diagram code with an orientation \(o\), and let \(i,j\) be integers.</p>
+<p>The universe level of \(R\) is fixed in advance.</p>
+<p>Let \(n_+\) and \(n_-\) be the numbers of crossings with local writhe \(1\) and \(-1\).</p>
+<p>The <em>cycles of bidegree \((i,j)\)</em> are the following \(R\)-submodule \(Z^{i,j}(D,o;R)\) of the functions on enhanced states.</p>
+<p>It is the set of bracket chains of <a class="ext" href="../index.html#B96478abd">[1, Definition IQ 1.33]</a> of height \(i+n_-\) and degree \(j-n_++2n_-\) that lie in the kernel of the differential of <a class="ext" href="../index.html#B80055cec">[1, Definition IQ 1.41]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.shiftedCycles</code> <span class="loc">Canon/Khovanov/ShiftedCycles.lean:24–35</span></summary><pre><code>/-- The cycles of homological degree `i` and quantum degree `j` of the Khovanov complex of the
+oriented diagram `(D, o)`: the cycles of the bracket of height `i + n₋` and degree
+`j - n₊ + 2 n₋`, for `n₊` positive and `n₋` negative crossings.
+
+See more: bar-natan-khovanov-2002 p.4
+See more: bar-natan-khovanov-2002 p.9 -/
+def shiftedCycles (R : Type u) [CommRing R] (D : PD) (o : D.Orientation) (i j : ℤ) :
+    Submodule R (EnhancedState D → R) :=
+  LinearMap.ker (differential R D) ⊓ bracketPiece R D
+    (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+    (j - (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card +
+      2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)</code></pre></details></div>
+<div class="recall"><p>The <em>Khovanov homology</em> \(H^{i,j}(D,o;R)\) of an oriented diagram is the homology of the bracket complex in height \(i+n_-\) and degree \(j-n_++2n_-\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 9; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.homology</code> <span class="loc">Canon/Khovanov/Homology.lean:63–74</span></summary><pre><code>/-- The Khovanov homology `H^{i,j}` of the diagram `D` with the orientation `o`, over the ring
+`R`: the homology of the bracket shifted by `[-n₋]{n₊ - 2 n₋}`, where `n₊` and `n₋` are the numbers
+of positive and negative crossings, that is, the homology of the bracket in height `i + n₋` and
+degree `j - n₊ + 2 n₋`.
+
+See more: bar-natan-khovanov-2002 p.9
+See more: bar-natan-khovanov-2002 p.4 -/
+def homology (R : Type u) [CommRing R] (D : PD) (o : D.Orientation) (i j : ℤ) : Type u :=
+  bracketHomology R D (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+    (j - (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card +
+      2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+deriving AddCommGroup, Module R</code></pre></details></div>
+<div class="recall"><p>The <em>class map</em> \(Z^{i,j}(D,o;R)\to H^{i,j}(D,o;R)\), written \(z\mapsto[z]\), is the quotient projection.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.cycleClass</code> <span class="loc">Canon/Khovanov/CycleClass.lean:23–29</span></summary><pre><code>/-- The class in `H^{i,j}` of a cycle of homological degree `i` and quantum degree `j` of the
+Khovanov complex of an oriented diagram: the projection of the cycles modulo the boundaries.
+
+See more: bar-natan-khovanov-2002 p.4 -/
+def cycleClass (R : Type u) [CommRing R] (D : PD) (o : D.Orientation) (i j : ℤ) :
+    shiftedCycles R D o i j →ₗ[R] homology R D o i j :=
+  Submodule.mkQ _</code></pre></details></div>
+<div class="recall"><p>The <em>Khovanov cohomology</em> \(\mathrm{Kh}^{i,j}(L)\) of a link is the integral group \(H^{i,j}(D,o;\mathbb Z)\) of one chosen oriented diagram of \(L\). Another diagram gives an isomorphic group, so \(\mathrm{Kh}^{i,j}(L)\) is defined up to isomorphism only.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-kronheimer-mrowka-unknot-detector">Kronheimer and Mrowka (2011)</a>, p. 5; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 3.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.khovanovCohomology</code> <span class="loc">Canon/Khovanov/LinkCohomology.lean:34–52</span></summary><pre><code>/-- The Khovanov cohomology group `Kh^{i,j}(K)` of an oriented link `K` in `ℝ³`: the part of
+Khovanov's invariant of `K`, taken with integer coefficients, in cohomological degree `i` and
+quantum degree `j`.  It is the group `KhovanovB.homology ℤ D o i j` of an oriented diagram
+`(D, o)` of `K`, with the bigrading of Khovanov's paper: for a diagram with `n₊` positive and
+`n₋` negative crossings, the generators over a smoothing with the 1-smoothing at `r` crossings
+have cohomological degree `r - n₋`, and their quantum degree is the number of circles labelled
+`v₊` minus the number of circles labelled `v₋` plus `r + n₊ - 2n₋`.  Every link has an oriented
+diagram (`Diagram.PD.exists_isDiagramOf_link`), and the one used here is a diagram that this
+theorem provides; any other diagram of `K` gives an isomorphic group.  The groups for all `i` and
+`j` together are `Kh(K)`.
+
+See more: kronheimer-mrowka-unknot-detector p.5
+See more: bar-natan-khovanov-2002 p.3
+Convention: bidegrees are those of Khovanov's paper `A categorification of the Jones polynomial`, which is [Kh1] in Bar-Natan's bibliography; footnote 1 on p.3 of Bar-Natan's paper states that its conventions follow [Kh1], and `KhovanovB.homology` uses them: a positive diagram has its groups in degrees i ≥ 0; links are parametrized links in ℝ³ with n ≥ 0 numbered components; the group is that of one diagram of K. -/
+def khovanovCohomology {n : ℕ} (K : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n)
+    (i j : ℤ) : Type :=
+  KhovanovB.homology ℤ (Diagram.PD.exists_isDiagramOf_link K).choose
+    (Diagram.PD.exists_isDiagramOf_link K).choose_spec.choose i j
+deriving AddCommGroup</code></pre></details></div>
+<p><em>Braids.</em> Let \(w\) be a braid word on \(n\) strands, and write \([w]\) for its braid in \(B_n\).</p>
+<div class="recall"><p>The <em>braid group</em> \(B_n\) has generators \(\sigma_1,\dots,\sigma_{n-1}\), with \(\sigma_p\sigma_q=\sigma_q\sigma_p\) for \(|p-q|\ge2\) and \(\sigma_p\sigma_{p+1}\sigma_p=\sigma_{p+1}\sigma_p\sigma_{p+1}\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B834dc75e">[1, Definition IQ 2.2]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number.</p>
+<p>The <em>braid group</em> \(B_n\) on \(n\) strands is the quotient of the free group on the letters \(0,\dots,n-2\) by the normal subgroup generated by the Artin relators of <a class="ext" href="../index.html#B1ad9f29d">[1, Definition IQ 2.1]</a>.</p>
+<p>Write \(\sigma_p\) for the image of the letter \(p-1\), so that the generators are \(\sigma_1,\dots,\sigma_{n-1}\).</p>
+<p>The relations are \(\sigma_p\sigma_q=\sigma_q\sigma_p\) for \(|p-q|\ge2\), and \(\sigma_p\sigma_{p+1}\sigma_p=\sigma_{p+1}\sigma_p\sigma_{p+1}\).</p>
+<p>Its group structure is the one of the quotient.</p>
+<p>For \(n\le1\) the group is trivial.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup</code> <span class="loc">Canon/Braid/Basic.lean:31–39</span></summary><pre><code>/-- The braid group `B_n` on `n` strands, by Artin's presentation: it is generated by
+`σ 0, …, σ (n - 2)`, where `σ i` and `σ j` commute as soon as `i + 2 ≤ j`, and
+`σ i * σ j * σ i = σ j * σ i * σ j` for `j = i + 1`.
+
+See more: birman-brendle-braids-survey p.4
+Convention: the generators are numbered from 0, so that `σ i` is the generator σ_{i+1} of the sources; for `n ≤ 1` there is no generator and the group is trivial. -/
+def BraidGroup (n : ℕ) : Type :=
+  PresentedGroup (artinRelators n)
+deriving Group</code></pre></details></div>
+<div class="recall"><p>The <em>closure diagram</em> \(\widehat w\) has one crossing for each letter of \(w\) and one crossingless component for each strand position that no letter touches. At a generator letter, the strand from upper right to lower left passes over.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-murakami-intro-volume-conjecture">Murakami (2011)</a>, p. 3; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bd291ced6">[1, Definition IQ 2.13]</a></summary><div class="stmt exact"><p>Let \(w\) be a braid word on \(n\) strands with \(N\) letters \(w_j=(i_j,b_j)\).</p>
+<p>The <em>closure diagram</em> \(\widehat w\) of \(w\) is the diagram code with the following data.</p>
+<ol>
+<li>It has \(N\) crossings.</li>
+<li>Its arc pairing is \(\mathrm{edge}\) of <a class="ext" href="../index.html#B4129435a">[1, Definition IQ 2.12]</a>.</li>
+<li>A dart \((j,r)\) lies on the over strand exactly if \(r\in\{1,3\}\) agrees with \(b_j=\)<code>true</code>.</li>
+<li>Its number of components without crossings is the number of positions \(p\in\{0,\dots,n-1\}\) such that no letter \((i,b)\) of \(w\) has \(p=i\) or \(p=i+1\).</li>
+</ol>
+<p>The proofs of the side conditions are part of the body.</p>
+<p>They verify that the arc pairing is an involution without fixed darts, that over and under darts alternate around each crossing, and that the pairing is planar.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.closureDiagram</code> <span class="loc">Canon/Braid/ClosureDiagram.lean:106–128</span></summary><pre><code>/-- The diagram of the closure of a braid word `w` on `n` strands. The strands occupy the
+positions `0, …, n - 1` from left to right and the word is read from top to bottom; the letter
+`(i, b)` is a crossing of the strands at the positions `i` and `i + 1`, and the crossings are
+numbered in the order of the word. The `n` ends at the bottom are joined to the `n` ends at the
+top by parallel arcs. At each crossing the darts are `0` below on the right, `1` above on the
+right, `2` above on the left and `3` below on the left. For a letter with `b = true`, a generator,
+the strand from the upper right to the lower left is the overcrossing, and for `b = false`, the
+inverse of a generator, the strand from the upper left to the lower right. A position at which
+no letter crosses contributes a component without crossings.
+
+See more: murakami-intro-volume-conjecture p.3
+See more: cdm-vassiliev-book p.30
+Convention: first letter on top, strands numbered from the left; darts 0, 1, 2, 3 are the ends below right, above right, above left, below left, hence counterclockwise; the diagram is unoriented, `closureOrientation` directs it down the braid and then a generator is a positive crossing. -/
+def closureDiagram (w : List (Fin (n - 1) × Bool)) : Diagram.PD where
+  numCrossings := w.length
+  edge := closureEdge w
+  edge_edge := closureEdge_closureEdge w
+  edge_ne := closureEdge_ne w
+  isOver d := decide (d.2 = 1 ∨ d.2 = 3) == (w.get d.1).2
+  isOver_rot c i := overBit_rot (w.get c).2 i
+  loops := (Finset.univ.filter fun p : Fin n =&gt;
+    ∀ a ∈ w, p.val ≠ a.1.val ∧ p.val ≠ a.1.val + 1).card
+  planar := ⟨⟨closureEdge_closureEdge w, faceCount_closureEdge w⟩⟩</code></pre></details></div>
+<p>The diagram \(\widehat w\) always carries the orientation \(o_w\) running down the braid <a class="ext" href="../index.html#B2440a774">[1, Definition IQ 2.14]</a>. We write \(\mathrm{wr}(w)\) for its writhe, and abbreviate \(Z^{i,j}(\widehat w,o_w;\mathbb Z)\) and \(H^{i,j}(\widehat w,o_w;\mathbb Z)\) to \(Z^{i,j}(\widehat w)\) and \(H^{i,j}(\widehat w)\).</p>
+<div class="recall"><p>The <em>oriented resolution</em> of an oriented diagram takes the \(0\)-resolution at each positive crossing and the \(1\)-resolution at each negative crossing.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-futer-kalfagianni-purcell-slopes">Futer, Kalfagianni and Purcell (2010)</a>, p. 3; <a class="lit" href="#lit-rasmussen-slice-genus">Rasmussen (2010)</a>, p. 14.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bdd510d63">[1, Definition IQ 2.15]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram code and let \(o\) be an orientation of \(D\).</p>
+<p>The <em>oriented resolution</em> \(s_o\) is the state of \(D\) that assigns to each crossing \(c\) the value <code>true</code> if \(\operatorname{sgn}_o(c)=-1\), and <code>false</code> otherwise.</p>
+<p>So each positive crossing gets the \(0\)-resolution and each negative crossing the \(1\)-resolution.</p>
+<p>Here \(\operatorname{sgn}_o\) is the local writhe of <a class="ext" href="../index.html#Bd4d6e5d5">[1, Definition IQ 1.13]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.seifertResolution</code> <span class="loc">Canon/Diagram/SeifertResolution.lean:25–35</span></summary><pre><code>/-- The oriented resolution (Seifert resolution) of an oriented link diagram `(D, o)`: the state
+in which every crossing is resolved compatibly with the orientation, each positive crossing by
+its 0-resolution and each negative crossing by its 1-resolution.  The circles of this state are
+the Seifert circles of the diagram.
+
+See more: futer-kalfagianni-purcell-slopes p.3
+See more: rasmussen-slice-genus p.14
+See more: rasmussen-slice-genus p.14
+Convention: a state gives to every crossing the value `false` for its 0-resolution, the `A`-smoothing, or `true` for its 1-resolution, the `B`-smoothing; a crossing is positive or negative according to its sign `Diagram.PD.sign`; a diagram is a code `Diagram.PD` with an orientation. -/
+def seifertResolution (D : PD) (o : D.Orientation) : D.State :=
+  fun c =&gt; decide (D.sign o c = -1)</code></pre></details></div>
+<div class="recall"><p><em>Plamenevskaya's element</em> \(\tilde\psi(w)\) is the chain with value \(1\) at the oriented resolution of \(\widehat w\) with all circles labelled \(x\), and value \(0\) at every other enhanced state. It is the element \(v_-\otimes\cdots\otimes v_-\). We take it over \(\mathbb Z\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-plamenevskaya-transverse-knots-khovanov">Plamenevskaya (2004)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B08763c59">[1, Definition IQ 2.17]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring and let \(w\) be a braid word on \(n\) strands.</p>
+<p>The universe level of \(R\) is fixed in advance.</p>
+<p><em>Plamenevskaya's element</em> \(\tilde\psi(w)\) is a function from the enhanced states of the closure diagram \(\widehat w\) to \(R\).</p>
+<p>Its value is \(1\) at the Plamenevskaya state \(S_w\) of <a class="ext" href="../index.html#Bd3bb0cea">[1, Definition IQ 2.16]</a> and \(0\) at every other enhanced state.</p>
+<p>It is the element \(v_-\otimes\cdots\otimes v_-\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.plamenevskayaChain</code> <span class="loc">Canon/Khovanov/Plamenevskaya.lean:34–42</span></summary><pre><code>/-- **Plamenevskaya's element** `ψ̃` of the closure of a braid word: in the Khovanov complex of
+the closed braid diagram, oriented along the braid, the basis element of the oriented resolution
+in which every circle is labelled `x = v₋`, the element `v₋ ⊗ ⋯ ⊗ v₋`.
+
+See more: plamenevskaya-transverse-knots-khovanov p.6
+Convention: chains are functions on enhanced states, with coefficients in any commutative ring (the source's is `ℤ`); the label `true` is `x = v₋`; the diagram and its orientation are those of `Braid.closureDiagram`. -/
+def plamenevskayaChain (R : Type u) [CommRing R] (w : List (Fin (n - 1) × Bool)) :
+    EnhancedState (Braid.closureDiagram w) → R :=
+  Pi.single (plamenevskayaState w) 1</code></pre></details></div>
+<div class="recall"><p><em>Positive Markov equivalence</em> is the equivalence relation on pairs \((n,\beta)\), with \(\beta\in B_n\), generated by conjugation in \(B_n\) and by the positive Markov moves from \((n,\beta)\) to \((n+1,\beta\sigma_n)\), for \(n\ge1\). Here \(\beta\) is regarded as a braid in \(B_{n+1}\) by adding a last strand.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-orevkov-shevchishin-markov-theorem-transversal">Orevkov and Shevchishin (2001)</a>, p. 1.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B950d3dee">[1, Definition IQ 2.7]</a></summary><div class="stmt exact"><p>Let \(x\) and \(y\) be pairs \((n,\beta)\) of a natural number and a braid in \(B_n\).</p>
+<p>The pairs \(x\) and \(y\) are <em>positively Markov equivalent</em> if they are related by the equivalence relation generated by the following relations.</p>
+<ol>
+<li>The pair \((n,\beta)\) is related to \((n,\alpha^{-1}\beta\alpha)\) for every \(\alpha\in B_n\).</li>
+<li>A pair \(a\) is related to a pair \(b\) if there is a positive Markov move from \(a\) to \(b\) as in <a class="ext" href="../index.html#B06c7b2bb">[1, Definition IQ 2.6]</a>.</li>
+<li>A pair \(a\) is related to a pair \(b\) if there is a positive Markov move from \(b\) to \(a\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.PositiveMarkovEquiv</code> <span class="loc">Canon/Braid/PositiveStabilisation.lean:28–34</span></summary><pre><code>/-- The braid `y` can be reached from the braid `x` by a finite sequence of conjugations in braid
+groups, positive Markov moves and inverses of positive Markov moves.
+
+See more: orevkov-shevchishin-markov-theorem-transversal p.1 -/
+def PositiveMarkovEquiv (x y : Σ n, BraidGroup n) : Prop :=
+  Relation.EqvGen (fun a b =&gt; (∃ α : BraidGroup a.1, b = ⟨a.1, α⁻¹ * a.2 * α⟩) ∨
+    PositiveMarkovMove a b ∨ PositiveMarkovMove b a) x y</code></pre></details></div>
+<div class="recall"><p>An <em>invariance isomorphism of transverse moves</em> from \(w\) to \(w'\) is a family \(\Phi=(\Phi^{i,j})\) of isomorphisms \(H^{i,j}(\widehat w)\to H^{i,j}(\widehat{w'})\) obtained from an identity family by composing finitely many transverse step maps and inverses of such maps. The step maps themselves are defined in <a class="ext" href="../index.html#B7f46437f">[1, Definition IQ 2.45]</a> and described in Section 7.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-plamenevskaya-transverse-knots-khovanov">Plamenevskaya (2004)</a>, p. 8; <a class="lit" href="#lit-lee-endomorphism-khovanov">Lee (2005)</a>, §2.2.2; <a class="lit" href="#lit-plamenevskaya-transverse-knots-khovanov">Plamenevskaya (2004)</a>, p. 7.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B97225d7e">[1, Definition IQ 2.46]</a></summary><div class="stmt exact"><p>Let \(n\) and \(n'\) be natural numbers, let \(w\) be a braid word on \(n\) strands, and let \(w'\) be a braid word on \(n'\) strands.</p>
+<p>Let \(\Phi=(\Phi^{i,j})\) assign to all integers \(i,j\) a \(\mathbb Z\)-linear isomorphism from \(H^{i,j}(\widehat w,o_w;\mathbb Z)\) to \(H^{i,j}(\widehat{w'},o_{w'};\mathbb Z)\).</p>
+<p>Here the closure diagram and orientation are those of <a class="ext" href="../index.html#Bd291ced6">[1, Definition IQ 2.13]</a> and <a class="ext" href="../index.html#B2440a774">[1, Definition IQ 2.14]</a>.</p>
+<p>The statement that \(\Phi\) is an <em>invariance isomorphism of transverse moves</em> from \(w\) to \(w'\) is defined inductively by two rules.</p>
+<ol>
+<li>For every braid word \(w\), the identity family is an invariance isomorphism from \(w\) to \(w\).</li>
+<li>Let \(w''\) be a braid word on \(n''\) strands, let \(\Phi\) be an invariance isomorphism from \(w\) to \(w'\), and let \(\Gamma\) be a family of isomorphisms from \((\widehat{w'},o_{w'})\) to \((\widehat{w''},o_{w''})\) as in <a class="ext" href="../index.html#B2e3ff8d0">[1, Definition IQ 2.30]</a>. Suppose \(\Gamma\) or its inverse is a transverse step map, as in <a class="ext" href="../index.html#B7f46437f">[1, Definition IQ 2.45]</a>. Then the family with components \(\Gamma^{i,j}\circ\Phi^{i,j}\) is an invariance isomorphism from \(w\) to \(w''\).</li>
+</ol>
+<p>No other family is an invariance isomorphism of transverse moves.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean inductive type · <code>KhovanovB.IsTransverseInvarianceMap</code> <span class="loc">Canon/Khovanov/TransverseInvariance.lean:227–252</span></summary><pre><code>/-- The **invariance isomorphisms of transverse moves**: the isomorphisms of integral Khovanov
+homology from the closure diagram of the word `w` on `n` strands to that of the word `w'` on `m`
+strands that are composites, along a sequence of closure diagrams of braid words, of the
+isomorphisms of planar isotopies and of the transverse Reidemeister moves (a positive curl, a
+bigon between parallel strands, a triangle) and of their inverses.  The isomorphism of a bigon
+sends cycles to cycles because of the edge's sign; as in the source, the other versions of the
+third move are composites of its one version with second moves.
+
+See more: plamenevskaya-transverse-knots-khovanov p.8
+See more: lee-endomorphism-khovanov, §2.2.2
+See more: plamenevskaya-transverse-knots-khovanov p.7
+Convention: `ρ₁`, `ρ₂`, `ρ₃` are Khovanov's formulas, written out; one version of the third move has its own map, the others are composites; the page's `x + ι(d_e x)` is `z - d_a(z) ⊗ 1`, `ι` carrying the edge's sign; isotopy is relabelling, signed by reordering; loops match in any way; moves go either way. -/
+inductive IsTransverseInvarianceMap :
+    ∀ {n m : ℕ} (w : List (Fin (n - 1) × Bool)) (w' : List (Fin (m - 1) × Bool)),
+      (∀ i j : ℤ, homology ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) i j ≃ₗ[ℤ]
+        homology ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') i j) → Prop
+  | refl {n : ℕ} (w : List (Fin (n - 1) × Bool)) :
+      IsTransverseInvarianceMap w w fun _ _ =&gt; LinearEquiv.refl ℤ _
+  | step {n m k : ℕ} {w : List (Fin (n - 1) × Bool)} {w' : List (Fin (m - 1) × Bool)}
+      {w'' : List (Fin (k - 1) × Bool)}
+      {f : ∀ i j : ℤ, homology ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) i j ≃ₗ[ℤ]
+        homology ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') i j}
+      {g : HomologyIso ⟨Braid.closureDiagram w', Braid.closureOrientation w'⟩
+        ⟨Braid.closureDiagram w'', Braid.closureOrientation w''⟩} :
+      IsTransverseInvarianceMap w w' f → (IsTransverseStepMap g ∨ IsTransverseStepMap g.symm) →
+        IsTransverseInvarianceMap w w'' fun i j =&gt; (f i j).trans (g i j)</code></pre></details></div>
+<p><em>Transverse links.</em> For these we use the contact form \(\alpha=dx_3+x_1\,dx_2-x_2\,dx_1\) <a class="ext" href="../index.html#Bc20c6c45">[1, Definition IQ 2.19]</a>.</p>
+<div class="recall"><p>A link is <em>transverse</em> if \(\alpha\) is positive on the velocity of every component at every parameter.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-orevkov-shevchishin-markov-theorem-transversal">Orevkov and Shevchishin (2001)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Badb0440b">[1, Definition IQ 2.21]</a></summary><div class="stmt exact"><p>Let \(L\) be a link with \(k\) components in \(\mathbb R^3\), as in <a class="ext" href="../index.html#B2ac9006b">[1, Definition IQ 1.24]</a>.</p>
+<p>Write \(L_t'(\theta)\) for the derivative of \(L_t\) at \(\theta\).</p>
+<p>The link \(L\) is <em>transverse</em> if \(\alpha_{L_t(\theta)}\bigl(L_t'(\theta)\bigr)&gt;0\) for every \(t\in\{0,\dots,k-1\}\) and every real \(\theta\).</p>
+<p>Here \(\alpha\) is the form of <a class="ext" href="../index.html#Bc20c6c45">[1, Definition IQ 2.19]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.IsTransverse</code> <span class="loc">Canon/Knot/Transverse.lean:50–58</span></summary><pre><code>/-- A link in `ℝ³` is transverse to the standard contact structure, with the orientation that the
+contact form gives it: the form `α = dz + x dy - y dx` is positive on the velocity of every
+component at every time.  The form vanishes nowhere on a link exactly when one choice of
+orientations of its components makes it so (`Checks.Transverse.forall_ne_zero_iff`).
+
+See more: orevkov-shevchishin-markov-theorem-transversal p.2
+Convention: the orientation of the link is part of it and must be the one that `α` gives, so that `α` is positive, not merely nonzero, on the velocities. -/
+def IsTransverse (L : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) : Prop :=
+  ∀ i t, 0 &lt; standardContactForm (L i t) (deriv (L i) t)</code></pre></details></div>
+<div class="recall"><p>Two links with \(k\) components are <em>transversely isotopic</em> if, after a renumbering of the components of the first, they are joined by a smooth family of transverse links.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-orevkov-shevchishin-markov-theorem-transversal">Orevkov and Shevchishin (2001)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4bcf14e7">[1, Definition IQ 2.22]</a></summary><div class="stmt exact"><p>Let \(L\) and \(L'\) be links with \(k\) components in \(\mathbb R^3\).</p>
+<p>The links \(L\) and \(L'\) are <em>transversely isotopic</em> if the following holds.</p>
+<p>There are a permutation \(\pi\) of \(\{0,\dots,k-1\}\) and a family \(F_u\) of links with \(k\) components in \(\mathbb R^3\), indexed by \(u\in\mathbb R\).</p>
+<ol>
+<li>For each component \(t\), the map \((u,\theta)\mapsto F_u(t)(\theta)\) from \(\mathbb R\times\mathbb R\) to \(\mathbb R^3\) is smooth.</li>
+<li>The link \(F_0\) is \(L\) with its components renumbered by \(\pi\).</li>
+<li>The link \(F_1\) is \(L'\).</li>
+<li>Every \(F_u\) is transverse.</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.TransverselyIsotopic</code> <span class="loc">Canon/Knot/Transverse.lean:60–72</span></summary><pre><code>/-- Two oriented links in `ℝ³` are transversely isotopic: after a renumbering of the components, a
+smooth family of links, every one of which is transverse, leads from the first to the second.
+For transverse links taken as subsets of `ℝ³`, it is a family over `[0, 1]` of links on which the
+contact form vanishes nowhere: `Knot.Link.transverselyIsotopic_iff_carrier`. Up to transverse
+isotopy these are the transverse links of the three-sphere with its standard contact structure:
+`FurtherNotions.TransverseSphere.exists_transverse_correspondence`.
+
+See more: orevkov-shevchishin-markov-theorem-transversal p.2
+Convention: components are unnumbered; a link is parametrized, and the isotopy may end at the given parametrization because the increasing reparametrizations of a transverse link are transversely isotopic to it; the time runs over the real line, the two links standing at `0` and `1`. -/
+def TransverselyIsotopic (L L' : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) : Prop :=
+  ∃ (σ : Equiv.Perm (Fin n)) (F : ℝ → Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n),
+    (∀ i, ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ fun p : ℝ × ℝ =&gt; F p.1 i p.2) ∧
+      F 0 = L.reindex σ ∧ F 1 = L' ∧ ∀ u, (F u).IsTransverse</code></pre></details></div>
+<p>What it means that a link <em>represents</em> a braid, as a closed braid, is defined in <a class="ext" href="../index.html#B83029487">[1, Definition IQ 2.24]</a>. The self-linking number is defined in <a class="ext" href="../index.html#Bd4474f52">[1, Definition IQ 2.23]</a>. We treat it as a relation between a link and an integer, and therefore speak of <em>a</em> self-linking number.</p>
+<p><em>Legendrian links.</em> For these we use a different form: a link is Legendrian if it is so for \(\ker(dx_3-x_2\,dx_1)\) <a class="ext" href="../index.html#Bd26552e8">[1, Definition IQ 1.60]</a>.</p>
+<div class="recall"><p>An integer \(z\) is a <em>Thurston–Bennequin number</em> of a link \(\Lambda\) if \(\Lambda\) is Legendrian and is Legendrian isotopic to a link with a generic front whose writhe minus half its number of cusps is \(z\). A generic front has only semicubical cusps and transverse double points. At a front crossing the branch with smaller \(x_2\) is over. This, too, is a relation and not a function.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4b7a9ce1">[1, Definition IQ 1.61]</a></summary><div class="stmt exact"><p>Let \(\Lambda\) be a link with \(k\) components in \(\mathbb R^3\) and let \(z\) be an integer.</p>
+<p>The relation <em>\(z\) is the Thurston–Bennequin number of \(\Lambda\)</em> holds if \(\Lambda\) is Legendrian and the following holds.</p>
+<p>There is a link \(\Lambda'\) with \(k\) components in \(\mathbb R^3\) such that \(\Lambda\) is Legendrian isotopic to \(\Lambda'\), the link \(\Lambda'\) has a generic front, and \(z\) is the front number of \(\Lambda'\).</p>
+<p>These three conditions are the predicates <code>LegendrianIsotopic</code>, <code>HasGenericFront</code> and <code>IsFrontNumber</code>, which this file does not define.</p>
+<p>The front number is the writhe of the front minus half the number of its cusps, where at a front crossing the branch with smaller \(x_2\) is over.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.IsThurstonBennequinNumber</code> <span class="loc">Canon/Knot/Legendrian.lean:93–102</span></summary><pre><code>/-- The integer `z` is the **Thurston–Bennequin number** of the Legendrian link `L`, computed
+from the front projection perturbed generically if necessary: some Legendrian link with a generic
+front is Legendrian isotopic to `L`, and `z` is the writhe of that front minus half the number of
+its cusps.
+
+See more: standard textbooks
+Convention: a perturbation is any Legendrian isotopy to a link with generic front; a crossing of a front has the branch with smaller `y` over, and is positive when both branches move the same way in `x`; the number is a relation, and only Legendrian links have one. -/
+def IsThurstonBennequinNumber (L : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) (z : ℤ) : Prop :=
+  L.IsLegendrian ∧ ∃ L' : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n,
+    L.LegendrianIsotopic L' ∧ L'.HasGenericFront ∧ L'.IsFrontNumber z</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the three theorems on closed braids. The cycle, its grading and the transverse invariance of its class are due to Plamenevskaya (2006). The transverse Markov theorem, which appears as part (2) of Theorem C, is due to Orevkov and Shevchishin (2003) and to Wrinkle (2002). Part (4) of Theorem A rests on the invariance theorem of Khovanov (2000). The self-linking formula in part (2) of Theorem B goes back to Bennequin (1983).</p>
+<div class="res theorem" id="r-Bf5ad55f6"><p class="rhead"><b>Theorem A <span class="alt">(Theorem IQ 2.26)</span>.</b></p><div class="stmt"><p>Let \(w\) be a braid word on \(n\ge1\) strands.</p><ol><li>The Khovanov differential of \(\widehat w\) over \(\mathbb Z\) satisfies \(d\,\tilde\psi(w)=0\).</li><li>The oriented resolution of \(\widehat w\) has exactly \(n\) circles, crossingless components included.</li><li>There are integers \(i,j\) with \(\tilde\psi(w)\in Z^{i,j}(\widehat w)\).</li><li>If \(\widehat w\) is a diagram of a link \(L\), then \(H^{i,j}(\widehat w)\) and \(\mathrm{Kh}^{i,j}(L)\) are isomorphic abelian groups for all integers \(i,j\).</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Plamenevskaya (2004), Transverse knots and Khovanov homology, pdf p. 6.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Plamenevskaya (2006), in work that first appeared in 2004. The statement here also records that the homology of the closure diagram is the Khovanov homology of the link, a fact due to Khovanov.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\ge 1\) be an integer and let \(w\) be a braid word on \(n\) strands. Let \(\widehat w\) be the closure diagram of \(w\) with the orientation \(o_w\) running down the braid. Let \(\tilde\psi(w)\) be Plamenevskaya's element <a class="ext" href="../index.html#B08763c59">[1, Definition IQ 2.17]</a> over \(\mathbb Z\). Then the following four statements hold.</p>
+<ol>
+<li>The Khovanov differential <a class="ext" href="../index.html#B80055cec">[1, Definition IQ 1.41]</a> of \(\widehat w\) over \(\mathbb Z\) sends \(\tilde\psi(w)\) to \(0\).</li>
+<li>The oriented resolution of \(\widehat w\) has exactly \(n\) circles, loops included.</li>
+<li>There are integers \(i\) and \(j\) such that \(\tilde\psi(w)\) lies in the group \(Z^{i,j}(\widehat w,o_w;\mathbb Z)\) of cycles <a class="ext" href="../index.html#B54b6cd9b">[1, Definition IQ 1.44]</a>.</li>
+<li>Let \(k\) be a natural number and let \(L\) be a parametrized link with \(k\) components in \(\mathbb R^3\). Suppose that \(\widehat w\) with \(o_w\) is a diagram of \(L\). Then for all integers \(i\) and \(j\) the abelian groups \(H^{i,j}(\widehat w,o_w;\mathbb Z)\) <a class="ext" href="../index.html#B808294e3">[1, Definition IQ 1.43]</a> and \(\mathrm{Kh}^{i,j}(L)\) are isomorphic.</li>
+</ol></div><p class="src"><a href="../index.html#Bf5ad55f6">Open Theorem IQ 2.26 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.differential_plamenevskayaChain_eq_zero_proved</code> <span class="loc">Canon/Khovanov/Plamenevskaya/Proofs.lean:52–75</span></summary><pre><code>/-- **Plamenevskaya's element is a Khovanov cycle.**
+
+Route: at every crossing of the oriented resolution of a planar diagram two different circles
+meet (`Diagram.PD.IsPlanar.dartCircle_seifertResolution_ne`), so the differential only merges
+circles labelled `x` (`KhovanovB.differential_single_allX_seifertResolution`); the closure diagram
+has one Seifert circle for each strand
+(`KhovanovB.numCircles_seifertResolution_closureDiagram`); the groups of any diagram of a link
+are its Khovanov groups (`KhovanovB.nonempty_khovanovCohomology_addEquiv`). -/
+theorem differential_plamenevskayaChain_eq_zero_proved {n : ℕ} (_hn : 1 ≤ n)
+    (w : List (Fin (n - 1) × Bool)) :
+    differential ℤ (Braid.closureDiagram w) (plamenevskayaChain ℤ w) = 0 ∧
+      (Braid.closureDiagram w).numCircles
+        ((Braid.closureDiagram w).seifertResolution (Braid.closureOrientation w)) = n ∧
+      (∃ i j : ℤ, plamenevskayaChain ℤ w ∈
+        shiftedCycles ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) i j) ∧
+      ∀ (k : ℕ) (L : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k),
+        (Braid.closureDiagram w).IsDiagramOf (Braid.closureOrientation w) L →
+          ∀ i j : ℤ, Nonempty
+            (homology ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) i j ≃+
+              L.khovanovCohomology i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Every edge of the cube that leaves the oriented resolution merges two circles labelled \(x\), and \(x^2=0\). This gives (1). After smoothing, each strand closes up to one circle, which gives (2). The bidegree in (3) is the one found in Section 6. Part (4) is the independence of the diagram <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>. Details are in Sections 4 and 5.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the four statements in turn.</p>
+<p>For the first statement, recall that \(\tilde\psi(w)\) takes the value \(1\) at the oriented resolution with every circle labelled \(x\), and \(0\) elsewhere. The closure diagram \(\widehat w\) is planar by <a class="ref leanonly">Braid.isPlanar_closureDiagram</a>.</p>
+<p>Because \(\widehat w\) is planar, at every crossing of the oriented resolution the two arcs of the smoothing lie on two different circles. So the differential <a class="ext" href="../index.html#B80055cec">[1, Definition IQ 1.41]</a> only merges circles from this state, and never splits one.</p>
+<p>Only the positive crossings carry the \(0\)-resolution, so only they give edges out of this state. Each such edge merges two circles labelled \(x\).</p>
+<p>The product \(x\cdot x\) is \(0\) in the algebra. Hence every coefficient of the differential of \(\tilde\psi(w)\) vanishes. This proves the first statement. The result is <a class="ref leanonly">KhovanovB.differential_single_allX_seifertResolution</a>.</p>
+<p>The second statement says that the oriented resolution of \(\widehat w\) has \(n\) circles. Each of the \(n\) strands closes up, after smoothing, to one circle about the axis. Components without crossings count as circles of their own, as in <a class="ext" href="../index.html#B0761ee0b">[1, Definition IQ 1.11]</a>. This is <a class="ref leanonly">KhovanovB.numCircles_seifertResolution_closureDiagram</a>.</p>
+<p>For the third statement, recall that \(\tilde\psi(w)\) is a cycle by the first statement. It lies in the cycle group \(Z^{0,\,\mathrm{wr}(w)-n}\) of <a class="ext" href="../index.html#B54b6cd9b">[1, Definition IQ 1.44]</a> by <a class="ref leanonly">KhovanovB.plamenevskayaChain_mem_shiftedCycles</a>. So we may take \(i=0\) and \(j=\mathrm{wr}(w)-n\).</p>
+<p>For the fourth statement, let \(L\) be a link with \(k\) components, and suppose that \((\widehat w,o_w)\) is a diagram of \(L\) in the sense of <a class="ext" href="../index.html#Bfc6c12bc">[1, Definition IQ 1.29]</a>. Let \(i\) and \(j\) be integers.</p>
+<p>By <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>, the group \(\mathrm{Kh}^{i,j}(L)\) of <a class="ext" href="../index.html#B957fc52b">[1, Definition IQ 1.58]</a> is isomorphic to \(H^{i,j}(\widehat w,o_w;\mathbb Z)\). The inverse of this isomorphism is the required isomorphism.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/Plamenevskaya/Proofs.lean:52–75</span></summary><pre><code>  ⟨differential_single_allX_seifertResolution ℤ (Braid.isPlanar_closureDiagram w) _,
+    numCircles_seifertResolution_closureDiagram w,
+    ⟨_, _, plamenevskayaChain_mem_shiftedCycles ℤ w⟩,
+    fun _ L hL i j =&gt; (nonempty_khovanovCohomology_addEquiv L _ _ hL i j).map AddEquiv.symm⟩</code></pre></details>
+<p><em>Remark.</em> The theorem makes explicit several points that the source takes from its context: the way the braid is closed, the complex over \(\mathbb Z\), the circles of the oriented resolution, and the passage from the cycle to its class <a class="own" href="#r-Bf5ad55f6">Theorem IQ 2.26</a>.</p>
+<div class="res theorem" id="r-Bd22b8915"><p class="rhead"><b>Theorem B <span class="alt">(Theorem IQ 2.27)</span>.</b></p><div class="stmt"><p>Let \(w\) be a braid word on \(n\ge1\) strands.</p><ol><li>We have \(\tilde\psi(w)\in Z^{0,\,\mathrm{wr}(w)-n}(\widehat w)\).</li><li>Let \(L\) and \(X\) be transverse links with the same number of components. Suppose that \(X\) represents \([w]\) and that \(L\) is transversely isotopic to \(X\). Then \(\mathrm{wr}(w)-n\) is a self-linking number of \(L\), and \(\widehat w\) is a diagram of \(L\). Moreover, for every self-linking number \(z\) of \(L\), we have \(\tilde\psi(w)\in Z^{0,z}(\widehat w)\), and \(H^{0,z}(\widehat w)\) is isomorphic to \(\mathrm{Kh}^{0,z}(L)\).</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> O. Plamenevskaya, "Transverse knots and Khovanov homology", Math. Res. Lett. 13 (2006), no. 4, 571–586; the grading statement accompanying the definition of ψ.</p><p class="firstp"><b>Remark.</b> As best we can tell, the bidegree of this element was first determined by Plamenevskaya (2006), in work that first appeared in 2004. The statement here also spells out how the closure diagram and its homology are related to the transverse link. The self-linking formula in it goes back to Bennequin (1983).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\ge 1\) be an integer and let \(w\) be a braid word on \(n\) strands. Let \(\widehat w\) be the closure diagram of \(w\) with the orientation \(o_w\) running down the braid. Let \(\mathrm{wr}(w)\) be the writhe <a class="ext" href="../index.html#B707e5cc7">[1, Definition IQ 1.14]</a> of \(\widehat w\) with \(o_w\). Let \(\tilde\psi(w)\) be Plamenevskaya's element <a class="ext" href="../index.html#B08763c59">[1, Definition IQ 2.17]</a> over \(\mathbb Z\). Then the following two statements hold.</p>
+<ol>
+<li>The element \(\tilde\psi(w)\) lies in the group \(Z^{0,\,\mathrm{wr}(w)-n}(\widehat w,o_w;\mathbb Z)\) of cycles <a class="ext" href="../index.html#B54b6cd9b">[1, Definition IQ 1.44]</a>.</li>
+<li>Let \(k\) be a natural number. Let \(L\) and \(X\) be parametrized links with \(k\) components in \(\mathbb R^3\). Suppose that \(L\) and \(X\) are transverse and that \(X\) represents the braid \(\beta=[w]\) in \(B_n\). Suppose also that \(L\) is transversely isotopic to \(X\). Then the following three statements hold.
+<ol>
+<li>The integer \(\mathrm{wr}(w)-n\) is a self-linking number of \(L\).</li>
+<li>The diagram \(\widehat w\) with \(o_w\) is a diagram of \(L\).</li>
+<li>Let \(z\) be an integer that is a self-linking number of \(L\). Then \(\tilde\psi(w)\) lies in \(Z^{0,z}(\widehat w,o_w;\mathbb Z)\). Moreover the group \(H^{0,z}(\widehat w,o_w;\mathbb Z)\) <a class="ext" href="../index.html#B808294e3">[1, Definition IQ 1.43]</a> is isomorphic to \(\mathrm{Kh}^{0,z}(L)\).</li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#Bd22b8915">Open Theorem IQ 2.27 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.plamenevskayaChain_mem_shiftedCycles_selfLinking_proved</code> <span class="loc">Canon/Khovanov/Plamenevskaya/Proofs.lean:77–110</span></summary><pre><code>/-- **The bidegree of Plamenevskaya's class.**
+
+Route: the oriented resolution has height `n₋` and `n` circles, all labelled `x`
+(`KhovanovB.plamenevskayaChain_mem_shiftedCycles`); a transverse closed braid has self-linking
+number exponent sum less `n` (`Knot.Link.isTransverseSelfLinkingNumber_exponentSum_sub_proved`),
+which a transverse isotopy keeps; closed braids of words of one braid are isotopic
+(`Braid.IsClosedBraid.exists_isotopic_of_mk_eq`), so the closure diagram is a diagram of the
+link. -/
+theorem plamenevskayaChain_mem_shiftedCycles_selfLinking_proved {n : ℕ} (_hn : 1 ≤ n)
+    (w : List (Fin (n - 1) × Bool)) :
+    plamenevskayaChain ℤ w ∈ shiftedCycles ℤ (Braid.closureDiagram w) (Braid.closureOrientation w)
+        0 ((Braid.closureDiagram w).writhe (Braid.closureOrientation w) - n) ∧
+      ∀ (k : ℕ) (L X : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k),
+        L.IsTransverse → X.IsTransverse →
+        X.RepresentsBraid (Braid.BraidGroup.mk n (FreeGroup.mk w)) → L.TransverselyIsotopic X →
+          L.IsTransverseSelfLinkingNumber
+              ((Braid.closureDiagram w).writhe (Braid.closureOrientation w) - n) ∧
+            (Braid.closureDiagram w).IsDiagramOf (Braid.closureOrientation w) L ∧
+            ∀ z : ℤ, L.IsTransverseSelfLinkingNumber z →
+              plamenevskayaChain ℤ w ∈
+                  shiftedCycles ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 z ∧
+                Nonempty (homology ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 z ≃+
+                  L.khovanovCohomology 0 z) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The first part combines the cycle property with a degree count <a class="ext" href="../index.html#Bd90aa40b">[1, Lemma IQ 2.18]</a>. For the second, the writhe of \(\widehat w\) is the exponent sum of \([w]\), and a transverse closed braid has self-linking number equal to the exponent sum minus the number of strands <a class="ext" href="../index.html#Bdf60e174">[1, Theorem IQ 2.25]</a>. Self-linking numbers are preserved by transverse isotopy and are unique. The comparison with \(\mathrm{Kh}^{0,z}(L)\) is <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>. Details are in Section 6.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The first statement is <a class="ref leanonly">KhovanovB.plamenevskayaChain_mem_shiftedCycles</a>. It says that \(\tilde\psi(w)\) lies in \(Z^{0,\,\mathrm{wr}(w)-n}(\widehat w,o_w;\mathbb Z)\).</p>
+<p>For the second statement, let \(L\) and \(X\) be transverse links with \(k\) components. Suppose that \(X\) represents \(\beta=[w]\) and that \(L\) is transversely isotopic to \(X\).</p>
+<p>We begin with the self-linking number. By <a class="ref leanonly">Braid.writhe_closureOrientation</a>, the writhe of \(\widehat w\) with \(o_w\) is the exponent sum \(\exp(\beta)\) of <a class="ext" href="../index.html#B6abb6474">[1, Definition IQ 2.5]</a>. So we must show that \(\exp(\beta)-n\) is a self-linking number of \(L\).</p>
+<p>By <a class="ext" href="../index.html#Bdf60e174">[1, Theorem IQ 2.25]</a>, the integer \(\exp(\beta)-n\) is a self-linking number of \(X\). Here we use that \(X\) is transverse and represents \(\beta\).</p>
+<p>By <a class="ref leanonly">Knot.Link.TransverselyIsotopic.isTransverseSelfLinkingNumber</a>, a self-linking number of the end of a transverse isotopy is one of its beginning. Applying this to the isotopy from \(L\) to \(X\) gives the first claim.</p>
+<p>Next we show that \((\widehat w,o_w)\) is a diagram of \(L\). By <a class="ref leanonly">Knot.Link.TransverselyIsotopic.equivalent</a>, transversely isotopic links are equivalent as oriented links. So \(L\) is equivalent to \(X\).</p>
+<p>By <a class="ref leanonly">Knot.Link.RepresentsBraid.isDiagramOf_closureDiagram</a>, the closure diagram of a word for the braid of \(X\) is a diagram of every link equivalent to \(X\). This gives the second claim.</p>
+<p>Finally let \(z\) be a self-linking number of \(L\). By <a class="ref leanonly">Knot.Link.IsTransverseSelfLinkingNumber.unique</a>, a transverse link has at most one self-linking number. So \(z=\mathrm{wr}(w)-n\), by the first claim.</p>
+<p>Therefore \(\tilde\psi(w)\) lies in \(Z^{0,z}(\widehat w,o_w;\mathbb Z)\), by the first statement. By <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a> and the second claim, \(\mathrm{Kh}^{0,z}(L)\) is isomorphic to \(H^{0,z}(\widehat w,o_w;\mathbb Z)\). The inverse isomorphism completes the proof.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/Plamenevskaya/Proofs.lean:77–110</span></summary><pre><code> by
+  refine ⟨plamenevskayaChain_mem_shiftedCycles ℤ w, fun k L X hL hX hXw hLX =&gt; ?_⟩
+  have hsl : L.IsTransverseSelfLinkingNumber
+      ((Braid.closureDiagram w).writhe (Braid.closureOrientation w) - n) := by
+    rw [Braid.writhe_closureOrientation]
+    exact hLX.isTransverseSelfLinkingNumber hL
+      (X.isTransverseSelfLinkingNumber_exponentSum_sub_proved _ hX hXw)
+  have hD := hXw.isDiagramOf_closureDiagram hLX.equivalent
+  refine ⟨hsl, hD, fun z hz =&gt; ?_⟩
+  obtain rfl := hz.unique hsl
+  exact ⟨plamenevskayaChain_mem_shiftedCycles ℤ w,
+    (nonempty_khovanovCohomology_addEquiv L _ _ hD 0 _).map AddEquiv.symm⟩</code></pre></details>
+<p><em>Remark.</em> Theorem B concerns the grading only. It does not claim that the class is a transverse invariant; that is the subject of the next theorem.</p>
+<div class="res theorem" id="r-Ba5c275af"><p class="rhead"><b>Theorem C <span class="alt">(Theorem IQ 2.50)</span>.</b></p><div class="stmt"><p>Let \(w\) and \(w'\) be braid words on \(n\ge1\) and \(m\ge1\) strands, with braids \(\beta=[w]\) and \(\beta'=[w']\).</p><ol><li>Suppose that \((n,\beta)\) and \((m,\beta')\) are positively Markov equivalent. Then there is an invariance isomorphism of transverse moves from \(w\) to \(w'\). Moreover \(\mathrm{wr}(w)-n=\mathrm{wr}(w')-m\). Writing \(j\) for this integer, we have \(\tilde\psi(w)\in Z^{0,j}(\widehat w)\) and \(\tilde\psi(w')\in Z^{0,j}(\widehat{w'})\), and every invariance isomorphism \(\Phi\) of transverse moves from \(w\) to \(w'\) satisfies \[\Phi^{0,j}([\tilde\psi(w)])=\pm[\tilde\psi(w')].\]</li><li>Let \(X\) and \(X'\) be transverse links with \(k\) and \(k'\) components that represent \(\beta\) and \(\beta'\). Then \(k=k'\) and \(X\) is transversely isotopic to \(X'\) if and only if \((n,\beta)\) and \((m,\beta')\) are positively Markov equivalent.</li><li>Let \(L,L',X,X'\) be transverse links with \(k\) components, where \(X\) represents \(\beta\) and \(X'\) represents \(\beta'\). Suppose that \(L\) is transversely isotopic to \(L'\) and to \(X\), and that \(L'\) is transversely isotopic to \(X'\). Then there is an invariance isomorphism of transverse moves from \(w\) to \(w'\). For every such \(\Phi\), and every integer \(j\) with \(\tilde\psi(w)\in Z^{0,j}(\widehat w)\) and \(\tilde\psi(w')\in Z^{0,j}(\widehat{w'})\), we have \(\Phi^{0,j}([\tilde\psi(w)])=\pm[\tilde\psi(w')]\).</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Plamenevskaya (2004), Transverse knots and Khovanov homology, pdf p. 8.</p><p class="firstp"><b>Remark.</b> As best we can tell, the invariance of this class was first proved by Plamenevskaya (2006), in work that first appeared in 2004. The statement also includes the transverse Markov theorem, due to Orevkov and Shevchishin (2003) and to Wrinkle (2002).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\ge 1\) and \(m\ge 1\) be integers. Let \(w\) be a braid word on \(n\) strands and let \(w'\) be a braid word on \(m\) strands. Let \(\beta=[w]\in B_n\) and \(\beta'=[w']\in B_m\) be the braids of the words. Let \(\widehat w\) and \(\widehat{w'}\) be the closure diagrams with the orientations \(o_w\) and \(o_{w'}\). Let \(\mathrm{wr}(w)\) and \(\mathrm{wr}(w')\) be their writhes <a class="ext" href="../index.html#B707e5cc7">[1, Definition IQ 1.14]</a>.</p>
+<p>Let \(\tilde\psi(w)\) and \(\tilde\psi(w')\) be Plamenevskaya's elements <a class="ext" href="../index.html#B08763c59">[1, Definition IQ 2.17]</a>. Write \([z]\) for the class <a class="ext" href="../index.html#B5e73e3e6">[1, Definition IQ 1.45]</a> of a cycle \(z\) in the integral Khovanov homology <a class="ext" href="../index.html#B808294e3">[1, Definition IQ 1.43]</a>. Let \(Z^{i,j}\) be the group of cycles of bidegree \((i,j)\) <a class="ext" href="../index.html#B54b6cd9b">[1, Definition IQ 1.44]</a>.</p><p>Then the following three statements hold.</p>
+<ol>
+<li>Suppose that the pairs \((n,[w])\) and \((m,[w'])\) are positively Markov equivalent. Then the following two statements hold.
+<ol>
+<li>There is a family \(\Phi\) of isomorphisms that is an invariance isomorphism of transverse moves from \(w\) to \(w'\) <a class="ext" href="../index.html#B97225d7e">[1, Definition IQ 2.46]</a>.</li>
+<li>There is an integer \(j\) with \(\tilde\psi(w)\in Z^{0,j}(\widehat w,o_w;\mathbb Z)\) and \(\tilde\psi(w')\in Z^{0,j}(\widehat{w'},o_{w'};\mathbb Z)\) such that three conditions hold. First, \(j=\mathrm{wr}(w)-n\). Second, \(j=\mathrm{wr}(w')-m\). Third, every invariance isomorphism \(\Phi\) of transverse moves from \(w\) to \(w'\) satisfies \(\Phi^{0,j}([\tilde\psi(w)])=[\tilde\psi(w')]\) or \(\Phi^{0,j}([\tilde\psi(w)])=-[\tilde\psi(w')]\).</li>
+</ol></li>
+<li>Let \(k\) and \(k'\) be natural numbers. Let \(X\) be a parametrized link with \(k\) components and \(X'\) one with \(k'\) components, both in \(\mathbb R^3\). Suppose that \(X\) and \(X'\) are transverse, that \(X\) represents \(\beta\) and that \(X'\) represents \(\beta'\). Then the following two statements are equivalent.
+<ol>
+<li>We have \(k=k'\), and \(X\), with its components renumbered along this equality, is transversely isotopic to \(X'\).</li>
+<li>The pairs \((n,[w])\) and \((m,[w'])\) are positively Markov equivalent.</li>
+</ol></li>
+<li>Let \(k\) be a natural number. Let \(L\), \(L'\), \(X\) and \(X'\) be parametrized links with \(k\) components in \(\mathbb R^3\), all transverse. Suppose that \(X\) represents \(\beta\) and \(X'\) represents \(\beta'\). Suppose that \(L\) is transversely isotopic to \(L'\), that \(L\) is transversely isotopic to \(X\), and that \(L'\) is transversely isotopic to \(X'\). Then the following two statements hold.
+<ol>
+<li>There is an invariance isomorphism of transverse moves from \(w\) to \(w'\).</li>
+<li>Let \(\Phi\) be such an isomorphism and let \(j\) be an integer. Suppose that \(\tilde\psi(w)\in Z^{0,j}(\widehat w,o_w;\mathbb Z)\) and \(\tilde\psi(w')\in Z^{0,j}(\widehat{w'},o_{w'};\mathbb Z)\). Then \(\Phi^{0,j}([\tilde\psi(w)])\) equals \([\tilde\psi(w')]\) or equals \(-[\tilde\psi(w')]\).</li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#Ba5c275af">Open Theorem IQ 2.50 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.cycleClass_plamenevskayaChain_transverse_invariant_proved</code> <span class="loc">Canon/Khovanov/TransverseInvariance/Proofs.lean:25–86</span></summary><pre><code>/-- Plamenevskaya's class is a transverse link invariant.
+
+Route: `ψ` is a cycle (`KhovanovB.plamenevskayaChain_mem_shiftedCycles`); positive Markov moves give
+Khovanov's isomorphisms of the Reidemeister moves (`KhovanovB.exists_isTransverseInvarianceMap`),
+and these carry `ψ` to `±ψ` (`KhovanovB.IsTransverseInvarianceMap.apply_plamenevskayaChain`),
+together `KhovanovB.plamenevskayaChain_invariant_of_positiveMarkovEquiv`; the moves come from the
+transverse Markov theorem (`Knot.Link.transverselyIsotopic_iff_positiveMarkovEquiv_proved`).
+Departure: Jacobsson's theorem on the maps of cobordisms is not used, as the isomorphisms are taken
+along the moves. -/
+theorem cycleClass_plamenevskayaChain_transverse_invariant_proved {n m : ℕ} (_hn : 1 ≤ n)
+    (_hm : 1 ≤ m) (w : List (Fin (n - 1) × Bool)) (w' : List (Fin (m - 1) × Bool)) :
+    (Braid.PositiveMarkovEquiv ⟨n, Braid.BraidGroup.mk n (FreeGroup.mk w)⟩
+        ⟨m, Braid.BraidGroup.mk m (FreeGroup.mk w')⟩ →
+      (∃ Φ, IsTransverseInvarianceMap w w' Φ) ∧
+        ∃ (j : ℤ) (h : plamenevskayaChain ℤ w ∈
+            shiftedCycles ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 j)
+          (h' : plamenevskayaChain ℤ w' ∈
+            shiftedCycles ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') 0 j),
+          j = (Braid.closureDiagram w).writhe (Braid.closureOrientation w) - n ∧
+          j = (Braid.closureDiagram w').writhe (Braid.closureOrientation w') - m ∧
+          ∀ Φ, IsTransverseInvarianceMap w w' Φ →
+            Φ 0 j (cycleClass ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 j
+                ⟨_, h⟩) =
+                cycleClass ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') 0 j ⟨_, h'⟩ ∨
+              Φ 0 j (cycleClass ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 j
+                ⟨_, h⟩) =
+                -cycleClass ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') 0 j
+                  ⟨_, h'⟩) ∧
+    (∀ (k k' : ℕ) (X : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k)
+        (X' : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k'),
+      X.IsTransverse → X'.IsTransverse →
+      X.RepresentsBraid (Braid.BraidGroup.mk n (FreeGroup.mk w)) →
+      X'.RepresentsBraid (Braid.BraidGroup.mk m (FreeGroup.mk w')) →
+        ((∃ e : k = k', (e ▸ X).TransverselyIsotopic X') ↔
+          Braid.PositiveMarkovEquiv ⟨n, Braid.BraidGroup.mk n (FreeGroup.mk w)⟩
+            ⟨m, Braid.BraidGroup.mk m (FreeGroup.mk w')⟩)) ∧
+    ∀ (k : ℕ) (L L' X X' : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k),
+      L.IsTransverse → L'.IsTransverse → X.IsTransverse → X'.IsTransverse →
+      X.RepresentsBraid (Braid.BraidGroup.mk n (FreeGroup.mk w)) →
+      X'.RepresentsBraid (Braid.BraidGroup.mk m (FreeGroup.mk w')) →
+      L.TransverselyIsotopic L' → L.TransverselyIsotopic X → L'.TransverselyIsotopic X' →
+        (∃ Φ, IsTransverseInvarianceMap w w' Φ) ∧
+          ∀ Φ, IsTransverseInvarianceMap w w' Φ →
+            ∀ (j : ℤ) (h : plamenevskayaChain ℤ w ∈
+                shiftedCycles ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 j)
+              (h' : plamenevskayaChain ℤ w' ∈
+                shiftedCycles ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') 0 j),
+              Φ 0 j (cycleClass ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 j
+                  ⟨_, h⟩) =
+                  cycleClass ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') 0 j
+                    ⟨_, h'⟩ ∨
+                Φ 0 j (cycleClass ℤ (Braid.closureDiagram w) (Braid.closureOrientation w) 0 j
+                  ⟨_, h⟩) =
+                  -cycleClass ℤ (Braid.closureDiagram w') (Braid.closureOrientation w') 0 j
+                    ⟨_, h'⟩ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Part (1) is <a class="ext" href="../index.html#Be0a0f0af">[1, Proposition IQ 2.49]</a>. Part (2) is the transverse Markov theorem, whose proof is not set out here. For (3), composing the given isotopies shows that \(X\) and \(X'\) are transversely isotopic, so their braids are positively Markov equivalent by (2). Then <a class="ext" href="../index.html#Bc36f7e9e">[1, Proposition IQ 2.48]</a> gives an invariance isomorphism, and <a class="ext" href="../index.html#B5490b5de">[1, Proposition IQ 2.47]</a> compares the classes. Details are in Section 7.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the three statements in turn.</p>
+<p>The first statement is exactly the content of <a class="ext" href="../index.html#Be0a0f0af">[1, Proposition IQ 2.49]</a>. It gives, for positively Markov equivalent braids, an invariance isomorphism of transverse moves. It also gives the integer \(j\) with the stated bidegrees, and the claim that every such isomorphism sends the class of \(\tilde\psi(w)\) to plus or minus the class of \(\tilde\psi(w')\).</p>
+<p>The second statement is the transverse Markov theorem <a class="ref leanonly">Knot.Link.transverselyIsotopic_iff_positiveMarkovEquiv_proved</a>. It applies to the transverse links \(X\) and \(X'\) that represent \(\beta\) and \(\beta'\). It says that \(k=k'\) and a transverse isotopy from \(X\) to \(X'\) exist exactly if \((n,\beta)\) and \((m,\beta')\) are positively Markov equivalent.</p>
+<p>For the third statement, let \(L\), \(L'\), \(X\) and \(X'\) be as in the hypotheses. We first show that \(X\) is transversely isotopic to \(X'\).</p>
+<p>By <a class="ref leanonly">Knot.Link.TransverselyIsotopic.symm</a>, transverse isotopy is symmetric. So \(X\) is transversely isotopic to \(L\). By <a class="ref leanonly">Knot.Link.TransverselyIsotopic.trans</a>, transverse isotopy is transitive.</p>
+<p>Composing the isotopies from \(X\) to \(L\), from \(L\) to \(L'\) and from \(L'\) to \(X'\) gives a transverse isotopy from \(X\) to \(X'\). Here all four links have the same number \(k\) of components.</p>
+<p>By the transverse Markov theorem <a class="ref leanonly">Knot.Link.transverselyIsotopic_iff_positiveMarkovEquiv_proved</a>, the pairs \((n,\beta)\) and \((m,\beta')\) are therefore positively Markov equivalent.</p>
+<p>By <a class="ext" href="../index.html#Bc36f7e9e">[1, Proposition IQ 2.48]</a>, there is then an invariance isomorphism of transverse moves from \(w\) to \(w'\). This proves the first part of the third statement.</p>
+<p>For the second part, let \(\Phi\) be such an isomorphism, let \(j\) be an integer, and suppose that \(\tilde\psi(w)\) and \(\tilde\psi(w')\) lie in \(Z^{0,j}\). Then <a class="ext" href="../index.html#B5490b5de">[1, Proposition IQ 2.47]</a> gives \(\Phi^{0,j}[\tilde\psi(w)]=\pm[\tilde\psi(w')]\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/TransverseInvariance/Proofs.lean:25–86</span></summary><pre><code> by
+  refine ⟨plamenevskayaChain_invariant_of_positiveMarkovEquiv, fun k k' X X' hX hX' hβ hβ' =&gt;
+    Knot.Link.transverselyIsotopic_iff_positiveMarkovEquiv_proved _ _ X X' hX hX' hβ hβ',
+    fun k L L' X X' _ _ hX hX' hβ hβ' hLL' hLX hL'X' =&gt; ⟨?_, fun Φ hΦ j h h' =&gt;
+      hΦ.apply_plamenevskayaChain h h'⟩⟩
+  exact exists_isTransverseInvarianceMap
+    ((Knot.Link.transverselyIsotopic_iff_positiveMarkovEquiv_proved _ _ X X' hX hX' hβ hβ').1
+      ⟨rfl, (hLX.symm.trans hLL').trans hL'X'⟩)</code></pre></details>
+<p><em>Remarks.</em> Part (3) is phrased for every integer \(j\) for which both memberships hold; by part (1), the integer fixed by the writhe is such a \(j\). In part (2), the components of \(X\) are renumbered along the equality \(k=k'\) <a class="ext" href="../index.html#B89bb3cab">[1, Theorem IQ 2.51]</a>. The sign is not determined. The theorem concerns the isomorphisms of <a class="ext" href="../index.html#B97225d7e">[1, Definition IQ 2.46]</a>, and makes no statement about arbitrary isomorphisms between the two homology groups.</p>
+<p>The last theorem concerns Legendrian links. Its main content, the bound in part (4), is due to Ng (2005).</p>
+<div class="res theorem" id="r-B162faf6d"><p class="rhead"><b>Theorem D <span class="alt">(Theorem IQ 1.79)</span>.</b></p><div class="stmt"><p>Let \(\Lambda\) be a Legendrian link with at least one component, and let \[M=\{\,j-i : i,j\in\mathbb Z,\ \mathrm{Kh}^{i,j}(\Lambda)\neq0\,\}.\]</p><ol><li>The set \(M\) is non-empty.</li><li>The set \(M\) is bounded below.</li><li>There is an integer that is a Thurston–Bennequin number of \(\Lambda\).</li><li>If \(z\) is a Thurston–Bennequin number of \(\Lambda\) and \(\mathrm{Kh}^{i,j}(\Lambda)\neq0\), then \(z\le j-i\).</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Ng (2005), A Legendrian Thurston-Bennequin bound from Khovanov homology, pdf p. 3.</p><p class="firstp"><b>Remark.</b> As best we can tell, this bound was first proved by Ng (2005). The statement here bounds the number of each Legendrian representative, and also spells out that the minimum in the bound exists and that a Legendrian link has a Thurston–Bennequin number.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\ge1\) be an integer. Let \(\Lambda\) be a parametrized link with \(n\) components in \(\mathbb R^3\) that is Legendrian for \(\ker(dx_3-x_2\,dx_1)\). Let \(M\) be the set of integers \(j-i\) over all pairs of integers \((i,j)\) such that the group \(\mathrm{Kh}^{i,j}(\Lambda)\) is non-zero. Then the following four statements hold.</p>
+<ol>
+<li>The set \(M\) is non-empty.</li>
+<li>The set \(M\) is bounded below.</li>
+<li>There is an integer \(z\) that is a Thurston–Bennequin number of \(\Lambda\).</li>
+<li>Let \(z\) be an integer that is a Thurston–Bennequin number of \(\Lambda\). Let \(i\) and \(j\) be integers such that \(\mathrm{Kh}^{i,j}(\Lambda)\) is non-zero. Then \(z\le j-i\).</li>
+</ol></div><p class="src"><a href="../index.html#B162faf6d">Open Theorem IQ 1.79 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.Link.isThurstonBennequinNumber_le_khovanovCohomology_proved</code> <span class="loc">Canon/Knot/Legendrian/Proofs.lean:106–192</span></summary><pre><code>/-- **Ng's Khovanov bound.**
+
+Route: as in the source a Legendrian isotopy makes the front generic
+(`Knot.Link.exists_isLegendrian_family_generic`), its desingularisation is a diagram of the link
+(`Knot.Link.exists_frontDiagram`), whose code has front data
+(`Diagram.PlaneDiagram.exists_presents_frontData`), and Khovanov homology does not depend on the
+diagram (`KhovanovB.nonempty_khovanovCohomology_addEquiv`). The source's proposition on vanishing is
+`Diagram.PD.FrontData.subsingleton_bracketHomology`, here over every ring, by the same induction on
+the crossings (`KhovanovB.FrontBound.acyclicAt_fixedFrom`). For the long exact sequence of the two
+resolutions stands the cube as a cone at a crossing (`KhovanovB.FrontBound.cone_fixedFrom`).
+Departures: the first Reidemeister move is replaced by cancelling a small circle in the cube
+(`KhovanovB.FrontBound.exists_isSplitOff_of_partner`), and the isotopy that removes two cusps by a
+count of the cusps on chains of arcs (`KhovanovB.FrontBound.exists_frontChains_true`). Some group is
+non-zero (`KhovanovB.exists_nontrivial_homology`, by the Euler characteristic). -/
+theorem isThurstonBennequinNumber_le_khovanovCohomology_proved {n : ℕ} (_hn : 1 ≤ n)
+    (Λ : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) (hΛ : Λ.IsLegendrian) :
+    {m : ℤ | ∃ i j : ℤ, j - i = m ∧ Nontrivial (Λ.khovanovCohomology i j)}.Nonempty ∧
+      BddBelow {m : ℤ | ∃ i j : ℤ, j - i = m ∧ Nontrivial (Λ.khovanovCohomology i j)} ∧
+      (∃ z : ℤ, Λ.IsThurstonBennequinNumber z) ∧
+      ∀ z : ℤ, Λ.IsThurstonBennequinNumber z → ∀ i j : ℤ,
+        Nontrivial (Λ.khovanovCohomology i j) → z ≤ j - i :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a> any diagram of \(\Lambda\) may be used. The graded Euler characteristic is non-zero <a class="ext" href="../index.html#Bc24d10e7">[1, Proposition IQ 1.78]</a>, which gives (1). Only finitely many diagonals carry homology, which gives (2). A Legendrian isotopy to a link with a generic front gives (3). For (4), such a front has a diagram whose homology vanishes on every diagonal below its front number <a class="ext" href="../index.html#Bd82dbdb6">[1, Theorem IQ 1.77]</a>. Details are in Section 8.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">Diagram.PD.exists_isDiagramOf_link</a>, the link \(\Lambda\) has an oriented diagram code \((P,o)\). By <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>, \(\mathrm{Kh}^{i,j}(\Lambda)\) is isomorphic to \(H^{i,j}(P,o;\mathbb Z)\). An isomorphism of groups preserves being non-trivial.</p>
+<p>So \(\mathrm{Kh}^{i,j}(\Lambda)\) is non-zero exactly if \(H^{i,j}(P,o;\mathbb Z)\) is non-zero, for all \(i\) and \(j\). We use this equivalence throughout the first two statements.</p>
+<p>For the first statement, <a class="ref leanonly">KhovanovB.exists_nontrivial_homology</a> gives integers \(i\) and \(j\) with \(H^{i,j}(P,o;\mathbb Z)\) non-zero. It rests on <a class="ext" href="../index.html#Bc24d10e7">[1, Proposition IQ 1.78]</a>, that the Euler characteristic does not vanish. By the equivalence, \(\mathrm{Kh}^{i,j}(\Lambda)\) is non-zero, and \(j-i\) lies in \(M\).</p>
+<p>For the second statement, <a class="ref leanonly">KhovanovB.finite_setOf_diagonal_homology</a> says that the set of values \(j-i\) with \(H^{i,j}(P,o;\mathbb Z)\) non-zero is finite. By the equivalence, \(M\) is contained in this finite set. So \(M\) is bounded below.</p>
+<p>For the third statement, <a class="ref leanonly">Knot.Link.exists_isLegendrian_family_generic</a> gives a smooth family \(F_u\) of Legendrian links with \(F_0=\Lambda\) such that \(F_1\) has a generic front. This means that the cusps of \(F_1\) are non-degenerate, no double point lies at a cusp, and there is no triple point.</p>
+<p>By <a class="ref leanonly">Knot.Link.even_frontCuspCount</a>, the number of cusps of \(F_1\) is even, say \(2c\). Put \(z=\mathrm{fw}(F_1)-c\), where \(\mathrm{fw}\) is the writhe of the front of <a class="ref leanonly">Knot.Link.frontWrithe</a>.</p>
+<p>We check the definition <a class="ext" href="../index.html#B4b7a9ce1">[1, Definition IQ 1.61]</a> with \(\Lambda'=F_1\). The link \(\Lambda\) is Legendrian. It is Legendrian isotopic to \(F_1\) by the family \(F_u\), with the identity as the renumbering. For this we use <a class="ref leanonly">Knot.Link.reindex_one</a>, that renumbering by the identity changes nothing. The link \(F_1\) has a generic front, in the sense of <a class="ref leanonly">Knot.Link.HasGenericFront</a>.</p>
+<p>It remains to check that \(z\) is the front number of \(F_1\), in the sense of <a class="ref leanonly">Knot.Link.IsFrontNumber</a>. This says that \(2z=2\,\mathrm{fw}(F_1)-2c\), which holds by the choice of \(z\).</p>
+<p>For the fourth statement, let \(z\) be a Thurston–Bennequin number of \(\Lambda\), and let \(i\) and \(j\) be integers with \(\mathrm{Kh}^{i,j}(\Lambda)\) non-zero.</p>
+<p>By the definition <a class="ext" href="../index.html#B4b7a9ce1">[1, Definition IQ 1.61]</a>, there are a Legendrian link \(L\) with a generic front and a renumbering \(\pi\) with a Legendrian isotopy \(F_u\) from \(\Lambda\) renumbered by \(\pi\) to \(L\). Moreover \(z\) is the front number of \(L\). The link \(L\) is Legendrian, as the end of the isotopy.</p>
+<p>We define a function \(\zeta\) on the plane. Its value at a point \(p\) is \(1\) if some double point of the front lies over \(p\) with \(x_1'\) of the same sign at its two parameter points. Otherwise its value is \(-1\).</p>
+<p>We claim that at every double point \(\zeta\) is \(1\) if \(x_1'x_1'&gt;0\) there and \(-1\) otherwise. If the product is positive at the given pair, then \(\zeta=1\) by definition.</p>
+<p>Conversely suppose that another double point over the same plane point has a positive product. Among the three parameter points of the two pairs, two must coincide, because there are no triple points.</p>
+<p>By <a class="ref leanonly">Knot.Link.periodic_deriv</a>, the velocity of a link is periodic. So coinciding parameter points have the same \(x_1'\). Going through the three possible coincidences shows that the given pair also has a positive product. The claim follows.</p>
+<p>Now <a class="ext" href="../index.html#Bd82dbdb6">[1, Theorem IQ 1.77]</a> applies to \(L\), with this \(\zeta\). It gives a code \((P',o')\) that is a diagram of \(L\). It says that the writhe of \((P',o')\) is the sum of \(\zeta\) over the images of the double points. It also says that the homology of \((P',o')\) vanishes in bidegrees with \(2(j-i)&lt;2\,\mathrm{wr}-c'\), where \(c'\) is the number of cusps.</p>
+<p>By <a class="ref leanonly">Knot.Link.frontWrithe_eq_finsum</a>, the sum of \(\zeta\) is the writhe \(\mathrm{fw}(L)\) of the front of \(L\). So \(\mathrm{wr}(P',o')=\mathrm{fw}(L)\).</p>
+<p>Next we show that \((P',o')\) is a diagram of \(\Lambda\). The link \(\Lambda\) renumbered by \(\pi\) is isotopic to \(L\), by <a class="ref leanonly">Knot.Link.IsotopicB</a>. By <a class="ref leanonly">Diagram.PD.IsDiagramOf.of_isotopic</a>, a diagram of a link is a diagram of every isotopic link. So \((P',o')\) is a diagram of \(\Lambda\) renumbered by \(\pi\).</p>
+<p>By <a class="ref leanonly">Diagram.PD.IsDiagramOf.reindex</a>, it is also a diagram of the same link renumbered by \(\pi^{-1}\). By <a class="ref leanonly">Knot.Link.reindex_reindex</a>, renumbering twice is renumbering by the product, which here is the identity. So \((P',o')\) is a diagram of \(\Lambda\).</p>
+<p>By <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>, \(H^{i,j}(P',o';\mathbb Z)\) is therefore non-trivial, since \(\mathrm{Kh}^{i,j}(\Lambda)\) is.</p>
+<p>Suppose for contradiction that \(z&gt;j-i\). The front number condition says \(2z=2\,\mathrm{fw}(L)-c'\). So \(2(j-i)&lt;2z=2\,\mathrm{wr}(P',o')-c'\).</p>
+<p>The vanishing statement now says that \(H^{i,j}(P',o';\mathbb Z)\) has at most one element. This contradicts its non-triviality, so \(z\le j-i\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Knot/Legendrian/Proofs.lean:106–192</span></summary><pre><code> by
+  obtain ⟨P, o, hP⟩ := Diagram.PD.exists_isDiagramOf_link Λ
+  have hiff : ∀ i j, Nontrivial (Λ.khovanovCohomology i j) ↔
+      Nontrivial (KhovanovB.homology ℤ P o i j) := fun i j =&gt; by
+    obtain ⟨e⟩ := KhovanovB.nonempty_khovanovCohomology_addEquiv Λ P o hP i j
+    exact e.toEquiv.nontrivial_congr
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · obtain ⟨i, j, h⟩ := KhovanovB.exists_nontrivial_homology P o
+    exact ⟨j - i, i, j, rfl, (hiff i j).2 h⟩
+  · refine ((KhovanovB.finite_setOf_diagonal_homology ℤ P o).subset ?_).bddBelow
+    rintro m ⟨i, j, rfl, h⟩
+    exact ⟨i, j, rfl, (hiff i j).1 h⟩
+  · obtain ⟨F, hF, h0, hFleg, h1, h2, h3⟩ := exists_isLegendrian_family_generic hΛ
+    obtain ⟨c, hc⟩ := even_frontCuspCount (F 1) h1
+    refine ⟨(F 1).frontWrithe - c, hΛ, F 1, ⟨1, F, hF, by rw [h0, reindex_one], rfl, hFleg⟩,
+      ⟨hFleg 1, h1, h2, h3⟩, ?_⟩
+    rw [IsFrontNumber, hc]
+    push_cast
+    ring
+  · rintro z ⟨-, L, ⟨σ, F, hF, hF0, hF1, hFleg⟩, hgen, hz⟩ i j hnt
+    have hleg : L.IsLegendrian := hF1 ▸ hFleg 1
+    obtain ⟨-, h1, h2, h3⟩ := hgen
+    classical
+    let ζ : EuclideanSpace ℝ (Fin 2) → ℤ := fun p =&gt;
+      if ∃ i j s t, !₂[L i s 0, L i s 2] = p ∧ !₂[L j t 0, L j t 2] = p ∧
+        ¬ SameParam i j s t ∧ 0 &lt; deriv (L i) s 0 * deriv (L j) t 0 then 1 else -1
+    have hζ : ∀ i j s t, L i s 0 = L j t 0 → L i s 2 = L j t 2 → ¬ SameParam i j s t →
+        ζ !₂[L i s 0, L i s 2] = if 0 &lt; deriv (L i) s 0 * deriv (L j) t 0 then 1 else -1 := by
+      intro a b s t hx hz' hne
+      refine if_congr ⟨?_, fun h =&gt; ⟨a, b, s, t, rfl, by rw [hx, hz'], hne, h⟩⟩ rfl rfl
+      rintro ⟨a', b', s', t', e, e', hne', hpos⟩
+      have hfst : ∀ {c : Fin n} {v : ℝ}, !₂[L c v 0, L c v 2] = !₂[L a s 0, L a s 2] →
+          L c v 0 = L a s 0 ∧ L c v 2 = L a s 2 := fun h =&gt;
+        ⟨by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) =&gt; w 0) h,
+          by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) =&gt; w 1) h⟩
+      obtain ⟨x1, z1⟩ := hfst e
+      obtain ⟨x2, z2⟩ := hfst e'
+      have hval : ∀ {c d : Fin n} {v w : ℝ}, SameParam c d v w →
+          deriv (L c) v 0 = deriv (L d) w 0 := by
+        rintro c d v w ⟨rfl, m, hm⟩
+        rw [show v = w + m * (2 * Real.pi) by linarith,
+          show deriv (L c) (w + m * (2 * Real.pi)) = deriv (L c) w from
+            (L.periodic_deriv c).int_mul m w]
+      rcases h3 a' a b s' s t x1 z1 hx hz' with h | h | h
+      · rcases h3 b' a b t' s t x2 z2 hx hz' with h' | h' | h'
+        · exact absurd (h.trans h'.symm) hne'
+        · exact absurd h' hne
+        · rwa [hval h, hval h'] at hpos
+      · exact absurd h hne
+      · rcases h3 b' a b t' s t x2 z2 hx hz' with h' | h' | h'
+        · rwa [hval h, hval h', mul_comm] at hpos
+        · exact absurd h' hne
+        · exact absurd (h.trans h'.symm) hne'
+    obtain ⟨P', o', hP', hw, hvan⟩ :=
+      exists_isDiagramOf_subsingleton_homology_of_front hleg h1 h2 h3 ζ hζ
+    rw [← frontWrithe_eq_finsum ⟨hleg, h1, h2, h3⟩ hζ] at hw
+    have hiso : (Λ.reindex σ).IsotopicB L := ⟨F, hF, hF0, hF1⟩
+    have hPΛ : P'.IsDiagramOf o' Λ := by
+      have h := (hP'.of_isotopic hiso.symm).reindex σ⁻¹
+      rwa [reindex_reindex, mul_inv_cancel, reindex_one] at h
+    obtain ⟨e⟩ := KhovanovB.nonempty_khovanovCohomology_addEquiv Λ P' o' hPΛ i j
+    have hnt' : Nontrivial (KhovanovB.homology ℤ P' o' i j) := e.toEquiv.nontrivial_congr.1 hnt
+    by_contra hlt
+    refine (not_subsingleton (KhovanovB.homology ℤ P' o' i j)) (hvan ℤ i j ?_)
+    rw [IsFrontNumber, frontCuspCount] at hz
+    rw [hw]
+    omega</code></pre></details>
+<p><em>Remark.</em> Informally, the theorem says that the Thurston–Bennequin number is at most the least value of \(j-i\) on the support of Khovanov cohomology. The right-handed trefoil gives a check on the conventions: for it this least value is \(1\), which equals its maximal Thurston–Bennequin number <a class="own" href="#r-B162faf6d">Theorem IQ 1.79</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Khovanov homology of diagrams and links</h2>
+<p>The statements of Section 3 leave us first to justify passing between a link and its diagrams. The numbered results of this stage are in <a class="ext" href="../index.html#paper-iq-khovanov-transverse">[1]</a>. Sections 5 and 7 use only the complex, its cycles and its classes. The comparison of diagrams is used in part (4) of Theorem A, part (2) of Theorem B and Theorem D.</p>
+<p>The bracket complex of a diagram has the enhanced states as a basis <a class="ext" href="../index.html#B789573a0">[1, Definition IQ 1.30]</a>, and its homology is the bracket homology <a class="ext" href="../index.html#Ba6dcfe33">[1, Definition IQ 1.42]</a>. This does not depend on an orientation. The orientation enters only through \(n_+\) and \(n_-\), which shift the two gradings <a class="ext" href="../index.html#B808294e3">[1, Definition IQ 1.43]</a>. Cycles are shifted in the same way <a class="ext" href="../index.html#B54b6cd9b">[1, Definition IQ 1.44]</a>, so a cycle of bidegree \((i,j)\) has a class in \(H^{i,j}\) <a class="ext" href="../index.html#B5e73e3e6">[1, Definition IQ 1.45]</a>. It is useful to keep the cycle group and the homology group apart: Theorems A and B are statements about a chain, whereas Theorem C is a statement about its class.</p>
+<p><em>Invariance under moves.</em> The Reidemeister moves on codes are gathered into planar steps <a class="ext" href="../index.html#Bd0c984db">[1, Definition IQ 1.23]</a>. A planar step between oriented codes leaves the homology unchanged up to linear isomorphism <a class="ext" href="../index.html#B4365c6b8">[1, Proposition IQ 1.56]</a>.</p>
+<p><em>Independence of the diagram.</em> Every link in \(\mathbb R^3\) has an oriented diagram; the proof of this existence statement is not set out here. The definition of \(\mathrm{Kh}^{i,j}(L)\) selects one such diagram <a class="ext" href="../index.html#B957fc52b">[1, Definition IQ 1.58]</a>. The result that makes the definition usable is <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>: if \((D,o)\) is any oriented diagram of \(L\), then \[\mathrm{Kh}^{i,j}(L)\cong H^{i,j}(D,o;\mathbb Z)\] for all \(i\) and \(j\). Its proof joins the two diagrams by a finite chain of planar steps and applies <a class="ext" href="../index.html#B4365c6b8">[1, Proposition IQ 1.56]</a> along the chain. The chain exists by Reidemeister's theorem, whose proof is not set out here. In particular, whether \(\mathrm{Kh}^{i,j}(L)\) vanishes can be decided on any diagram. This is the form in which the result enters the proof of Theorem D. Applied to \(\widehat w\), it is the fourth part of Theorem A.</p>
+<p>An abstract isomorphism of groups is enough for questions of vanishing. It is not enough to follow an individual class from one diagram to another. For that reason Section 7 works with specified isomorphisms.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Plamenevskaya's element is a cycle</h2>
+<p>With the complex available, it remains to see that the distinguished chain of a closed braid defines a homology class. The numbered results of this stage are in <a class="ext" href="../index.html#paper-iq-khovanov-transverse">[1]</a>. We outline the formal proof of the first two parts of Theorem A.</p>
+<div class="recall"><p>The <em>number of circles</em> of a state is computed from a permutation of the ends of the arcs. Each circle through a crossing gives two cycles of this permutation, one for each direction. One therefore halves the number of cycles and adds the number of crossingless components. The halving is defined with rounding down, but it is exact for the diagrams that arise.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-futer-kalfagianni-purcell-slopes">Futer, Kalfagianni and Purcell (2010)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0761ee0b">[1, Definition IQ 1.11]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram code and let \(s\) be a state of \(D\).</p>
+<p>Let \(\tau\) be the permutation of the darts that first applies the arc pairing and then the smoothing of \(s\), given by <code>edgePerm</code> and <code>smoothPerm</code>.</p>
+<p>The <em>number of circles</em> \(|s|_\circ\) of the smoothing \(s\) is the number of cycles of \(\tau\), as in <a class="ext" href="../index.html#Ba36de42c">[1, Definition IQ 1.1]</a>, divided by \(2\) in the natural numbers, plus the number of components without crossings.</p>
+<p>Each circle through a smoothed crossing gives two cycles, one for each direction.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.numCircles</code> <span class="loc">Canon/Diagram/Basic.lean:271–278</span></summary><pre><code>/-- The number of circles into which the smoothing of a state `s` turns the diagram.  Passing
+along an arc and then along the smoothing of a crossing follows a circle; every circle through a
+smoothed crossing is followed in this way in its two directions, and the components without
+crossings are added.
+
+See more: futer-kalfagianni-purcell-slopes p.2
+Convention: the state circles are counted on the code of the diagram, as the closed curves made of arcs and smoothing arcs (each gives two cycles of the permutation, one per direction) plus the loops; they are the state circles of the diagram in the projection plane. -/
+def numCircles (D : PD) (s : D.State) : ℕ := numCycles (D.smoothPerm s * D.edgePerm) / 2 + D.loops</code></pre></details></div>
+<p><em>The differential.</em> Consider the oriented resolution of \(\widehat w\). Since the closure diagram is planar, the two arcs at each smoothed crossing lie on different circles. Changing the resolution at one crossing therefore merges two circles and never splits one. The differential changes \(0\)-resolutions to \(1\)-resolutions, and in the oriented resolution only the positive crossings carry the \(0\)-resolution <a class="ext" href="../index.html#Bdd510d63">[1, Definition IQ 2.15]</a>. So each edge leaving this state comes from a positive crossing and merges two circles. In \(\tilde\psi(w)\) both are labelled \(x\), and their product is \(x^2=0\). Every coefficient of \(d\,\tilde\psi(w)\) thus vanishes. This is the argument given for <a class="own" href="#r-Bf5ad55f6">Theorem IQ 2.26</a>.</p>
+<p>The argument shows why the label matters: what is used is precisely that \(x\) squares to zero. No cancellation between different edges is needed, so the signs in the differential have no effect on this step. Negative crossings need no separate treatment, since they give no outgoing edges from this state.</p>
+<p><em>The circles.</em> After the oriented smoothing, each of the \(n\) strands closes up to one circle about the braid axis. A strand that meets no crossing contributes a crossingless component, which is also counted. Hence there are exactly \(n\) circles <a class="own" href="#r-Bf5ad55f6">Theorem IQ 2.26</a>. The detailed combinatorial verification of the count, and that of the planarity used above, are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> The bidegree and the self-linking number</h2>
+<p>The previous section produces a cycle but does not say in which bidegree it lies. We now describe the bidegree and interpret it in contact geometry. The numbered results of this stage are in <a class="ext" href="../index.html#paper-iq-khovanov-transverse">[1]</a>. We outline the formal proof of Theorem B and of the remaining point of Theorem A.</p>
+<div class="recall"><p>The <em>exponent sum</em> \(\exp\colon B_n\to\mathbb Z\) is the homomorphism that sends every generator \(\sigma_p\) to \(1\). On the braid of a word, it is the number of generator letters minus the number of inverse letters.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 65.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6abb6474">[1, Definition IQ 2.5]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number.</p>
+<p>The <em>exponent sum</em> is the group homomorphism from \(B_n\) to the multiplicative group of the integers.</p>
+<p>It is the homomorphism given by <a class="ext" href="../index.html#B4bf7cdfa">[1, Definition IQ 2.4]</a> that sends every generator \(\sigma_p\) to the integer \(1\), that is, to <code>Multiplicative.ofAdd 1</code>.</p>
+<p>The proofs of side conditions are part of the body.</p>
+<p>They verify the far commutation relations, by commutativity of the target, and the braid relations, by direct computation.</p>
+<p>For a braid \(\beta\) the integer is written \(\exp(\beta)\).</p>
+<p>On the braid of a word it is the number of generator letters minus the number of inverse letters.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.exponentSum</code> <span class="loc">Canon/Braid/ExponentSum.lean:19–27</span></summary><pre><code>/-- The exponent sum of a braid: the homomorphism from the braid group on `n` strands to the
+integers, written multiplicatively, that sends every generator `σ i` to the integer `1`, that is,
+to `Multiplicative.ofAdd 1`. Its value on the braid of a word is the number of letters that are
+generators minus the number of letters that are inverses of generators.
+
+See more: birman-brendle-braids-survey p.65
+Convention: the target is `Multiplicative ℤ`, so that the map is a homomorphism of groups; the integer is `Multiplicative.toAdd (exponentSum n β)`. -/
+def exponentSum (n : ℕ) : BraidGroup n →* Multiplicative ℤ :=
+  lift (fun _ =&gt; Multiplicative.ofAdd 1) (fun _ _ _ =&gt; mul_comm _ _) (fun _ _ _ =&gt; rfl)</code></pre></details></div>
+<p><em>The degree count.</em> The first part of Theorem B asserts \(\tilde\psi(w)\in Z^{0,\,\mathrm{wr}(w)-n}(\widehat w)\) <a class="own" href="#r-Bd22b8915">Theorem IQ 2.27</a>. Informally, the oriented resolution has a \(1\)-resolution at each of the \(n_-\) negative crossings, and the homological shift by \(n_-\) brings its height to \(0\). In the quantum degree, the \(n\) labels \(x\) account for \(-n\), and the crossings account for the writhe. The formal count is <a class="ext" href="../index.html#Bd90aa40b">[1, Lemma IQ 2.18]</a>. With the cycle property, it gives the first part of Theorem B and the integers required in the third part of Theorem A.</p>
+<p><em>Closed braids.</em> The geometric input is <a class="ext" href="../index.html#Bdf60e174">[1, Theorem IQ 2.25]</a>: if a transverse link \(X\) represents \(\beta\in B_n\), then \(\exp(\beta)-n\) is a self-linking number of \(X\). The writhe of \(\widehat w\) equals \(\exp([w])\), so the quantum degree of \(\tilde\psi(w)\) is a self-linking number of \(X\).</p>
+<p><em>Links isotopic to a closed braid.</em> Let \(L\) be transversely isotopic to \(X\). Three further facts, whose proofs are not set out here, complete the argument for <a class="own" href="#r-Bd22b8915">Theorem IQ 2.27</a>.</p><ul><li>A self-linking number of one end of a transverse isotopy is a self-linking number of the other. Hence \(\mathrm{wr}(w)-n\) is a self-linking number of \(L\).</li><li>Transversely isotopic links are equivalent as oriented links, and the closure diagram of a word for the braid of \(X\) is a diagram of every link equivalent to \(X\). Hence \(\widehat w\) is a diagram of \(L\).</li><li>A transverse link has at most one self-linking number. Hence any self-linking number \(z\) of \(L\) equals \(\mathrm{wr}(w)-n\).</li></ul><p>The isomorphism \(H^{0,z}(\widehat w)\cong\mathrm{Kh}^{0,z}(L)\) then follows from <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> Invariance under transverse isotopy</h2>
+<p>For a link transversely isotopic to a closed braid, the bidegree now depends only on the link, but the class has so far been attached to a braid word. It remains to compare the classes of different words. The numbered results of this stage are in <a class="ext" href="../index.html#paper-iq-khovanov-transverse">[1]</a>. We outline the formal proof of Theorem C.</p>
+<div class="recall"><p>A <em>positive Markov move</em> replaces a braid \(\gamma\in B_n\), with \(n\ge1\), by \(\iota(\gamma)\sigma_n\in B_{n+1}\), where \(\iota\) adds a last strand. The generator \(\sigma_n\) occurs with positive exponent only.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-orevkov-shevchishin-markov-theorem-transversal">Orevkov and Shevchishin (2001)</a>, p. 1.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B06c7b2bb">[1, Definition IQ 2.6]</a></summary><div class="stmt exact"><p>Let \(x=(n,\gamma)\) and \(y=(n',\delta)\) be pairs of a natural number and a braid on that number of strands.</p>
+<p>There is a <em>positive Markov move</em> from \(x\) to \(y\) exactly if the following holds.</p>
+<p>There is a natural number \(i&lt;n\) with \(i+1=n\), so that \(n\ge1\).</p>
+<p>This \(i\) is a letter of \(B_{n+1}\).</p>
+<p>Moreover \(n'=n+1\) and \(\delta=\iota(\gamma)\,\sigma_n\) in \(B_{n+1}\).</p>
+<p>Here \(\iota\colon B_n\to B_{n+1}\) is the inclusion that adds a last strand, <code>BraidGroup.inclSucc</code>, and \(\sigma_n\) is the generator of \(B_{n+1}\) with letter \(i\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.PositiveMarkovMove</code> <span class="loc">Canon/Braid/PositiveStabilisation.lean:19–26</span></summary><pre><code>/-- A **positive Markov move**, or positive stabilisation, turns the braid `x = γ` of `B_n`, where
+`n ≥ 1`, into the braid `y = γ σ_n` of `B_{n+1}`, with `σ_n` the last generator of `B_{n+1}`.
+
+See more: orevkov-shevchishin-markov-theorem-transversal p.1
+Convention: generators are numbered from `0` and `γ` is read in `B_{n+1}` with the added strand last, as for `Braid.MarkovMove`; a braid on no strand has no stabilisation. -/
+def PositiveMarkovMove (x y : Σ n, BraidGroup n) : Prop :=
+  ∃ i : Fin x.1, i.val + 1 = x.1 ∧
+    y = ⟨x.1 + 1, BraidGroup.inclSucc x.1 x.2 * BraidGroup.σ (n := x.1 + 1) i⟩</code></pre></details></div>
+<p>One can see directly that such moves are compatible with Theorem B. A positive Markov move raises both the exponent sum and the number of strands by \(1\), and conjugation changes neither <a class="ext" href="../index.html#B6abb6474">[1, Definition IQ 2.5]</a>. So \(\exp(\beta)-n\) is constant on positive Markov classes. Adding \(\sigma_n^{-1}\) instead would lower this number by \(2\), and that move is not among the generators of the equivalence relation <a class="ext" href="../index.html#B950d3dee">[1, Definition IQ 2.7]</a>.</p>
+<p><em>The elementary isomorphisms.</em> Invariance isomorphisms of transverse moves are composites of isomorphisms for four kinds of change of diagram: relabellings, the positive curl <a class="ext" href="../index.html#B5283eb30">[1, Definition IQ 2.39]</a>, the parallel bigon <a class="ext" href="../index.html#Bd1db1a86">[1, Definition IQ 2.40]</a> and the triangle <a class="ext" href="../index.html#B39e2f489">[1, Definition IQ 2.44]</a>. Inverses are allowed <a class="ext" href="../index.html#B97225d7e">[1, Definition IQ 2.46]</a>. The last three correspond, informally, to the three Reidemeister moves in the forms that occur for positive stabilisation and for changes of a braid word.</p>
+<p><em>Two propositions.</em> The argument separates the existence of isomorphisms from their effect on the class.</p><ul><li><em>Effect.</em> Let \(\Phi\) be an invariance isomorphism of transverse moves from \(w\) to \(w'\). If both elements are cycles of bidegree \((0,j)\), then \(\Phi^{0,j}\) sends \([\tilde\psi(w)]\) to \(\pm[\tilde\psi(w')]\) <a class="ext" href="../index.html#B5490b5de">[1, Proposition IQ 2.47]</a>.</li><li><em>Existence.</em> If the braids of \(w\) and \(w'\) are positively Markov equivalent, there is an invariance isomorphism of transverse moves from \(w\) to \(w'\) <a class="ext" href="../index.html#Bc36f7e9e">[1, Proposition IQ 2.48]</a>.</li></ul><p>The statement in the form of the first part of Theorem C, with the common value of the quantum degree, is <a class="ext" href="../index.html#Be0a0f0af">[1, Proposition IQ 2.49]</a>. The conclusion holds for every isomorphism of the given kind, and hence does not depend on the chosen sequence of moves, apart from the sign.</p>
+<p><em>From braids to transverse links.</em> The remaining ingredient is the transverse Markov theorem. It says that two transverse links representing braids are transversely isotopic exactly when the braids are positively Markov equivalent. It is stated as the second part of Theorem C <a class="own" href="#r-Ba5c275af">Theorem IQ 2.50</a>; its proof is a separate step that is not set out here.</p>
+<p>Now let \(L\) and \(L'\) be transversely isotopic, and let them be transversely isotopic to closed braids \(X\) and \(X'\). Transverse isotopy is symmetric and transitive, so the chain from \(X\) to \(L\), from \(L\) to \(L'\) and from \(L'\) to \(X'\) joins the two closed braids. The transverse Markov theorem turns this isotopy into a positive Markov equivalence. The existence proposition gives an isomorphism, and the effect proposition identifies the classes up to sign. This is the third part of Theorem C <a class="own" href="#r-Ba5c275af">Theorem IQ 2.50</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> Ng's bound for Legendrian links</h2>
+<p>The transverse results are now complete, and what remains is the Legendrian bound of Theorem D. It returns to the invariance of Section 4 and does not use Plamenevskaya's class. The numbered results of this stage are also in <a class="ext" href="../index.html#paper-iq-khovanov-transverse">[1]</a>.</p>
+<p><em>Some group is non-zero.</em> Choose an oriented diagram of \(\Lambda\). The graded Euler characteristic of its rational homology is non-zero <a class="ext" href="../index.html#Bc24d10e7">[1, Proposition IQ 1.78]</a>. This is proved from Khovanov's identification of that characteristic with the unnormalised Jones polynomial and from the value of the Jones polynomial at \(1\); these two facts are not set out here. From this one obtains a non-zero integral group \(H^{i,j}\); this passage is not set out here. By <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a> the corresponding group \(\mathrm{Kh}^{i,j}(\Lambda)\) is non-zero, so \(M\) is non-empty. For a fixed diagram, only finitely many values \(j-i\) occur among its non-zero groups. Hence \(M\) is finite, and in particular bounded below <a class="own" href="#r-B162faf6d">Theorem IQ 1.79</a>.</p>
+<p><em>A Thurston–Bennequin number exists.</em> The link \(\Lambda\) can be moved through Legendrian links to one with a generic front: its cusps are non-degenerate, no double point lies at a cusp, and there are no triple points. The number of cusps of such a front is even. Neither fact is set out here. It follows that the writhe of the front minus half its number of cusps is an integer, and by definition it is a Thurston–Bennequin number of \(\Lambda\) <a class="ext" href="../index.html#B4b7a9ce1">[1, Definition IQ 1.61]</a>.</p>
+<p><em>Vanishing for a front.</em> The central result is <a class="ext" href="../index.html#Bd82dbdb6">[1, Theorem IQ 1.77]</a>, which is due to Ng (2005, Proposition 5). Let \(L\) be a Legendrian link with a generic front that has \(c\) cusps. Then \(L\) has an oriented diagram \((P,o)\) for which \[H^{i,j}(P,o;\mathbb Z)=0\quad\text{whenever}\quad j-i&lt;\mathrm{wr}(P,o)-\tfrac{c}{2}.\] The writhe of \((P,o)\) is the sum of the signs of the double points of the front. A double point is positive when the two branches have \(x_1\)-velocities of the same sign, and negative otherwise. The absence of triple points ensures that this sign depends only on the point of the plane. Thus \(\mathrm{wr}(P,o)\) is the writhe of the front, and the right-hand side of the inequality is the front number of \(L\).</p><p>As in Ng (2005), the vanishing is proved by induction on the crossings, but three steps are done differently. A description of the cube as a cone at one crossing replaces the long exact sequence of the two resolutions. The cancellation of a small circle in the cube replaces the first Reidemeister move. A count of cusps replaces an isotopy that removes two of them.</p>
+<p><em>Conclusion.</em> Let \(z\) be a Thurston–Bennequin number of \(\Lambda\), and suppose that \(\mathrm{Kh}^{i,j}(\Lambda)\neq0\). By definition, there is a Legendrian isotopy, up to renumbering of components, from \(\Lambda\) to a link \(L\) with a generic front and front number \(z\) <a class="ext" href="../index.html#B4b7a9ce1">[1, Definition IQ 1.61]</a>. The diagram \((P,o)\) of \(L\) is also a diagram of \(\Lambda\), because diagrams are preserved by isotopy and by renumbering; these two facts are not set out here. Hence \(H^{i,j}(P,o;\mathbb Z)\neq0\) by <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>. If \(z\) were greater than \(j-i\), this group would vanish by <a class="ext" href="../index.html#Bd82dbdb6">[1, Theorem IQ 1.77]</a>. Therefore \(z\le j-i\), which completes the outline of the formal proof of Theorem D <a class="own" href="#r-B162faf6d">Theorem IQ 1.79</a>.</p>
+<p>The proof uses the vanishing result for one particular diagram of each front, and transfers the conclusion to the link by invariance. As in Ng (2005), the argument applies to every Legendrian representative separately, so it does not require that a maximal Thurston–Bennequin number be known to exist beforehand.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> A guide to the background</h2>
+<p>The numbered results cited above are all in <a class="ext" href="../index.html#paper-iq-khovanov-transverse">[1]</a>. That paper does not set out the transverse Markov theorem, Reidemeister's theorem, or the other steps marked above as not set out. It constructs the Khovanov complex from diagram codes, with its cycles, classes and homology, and proves invariance under Reidemeister moves; this supplies Section 4. It develops closed braids, transverse links and the isomorphisms of transverse moves, which supply Sections 5 to 7. Finally, it proves the vanishing result for fronts and the non-vanishing result that together give Section 8.</p>
+<p>For particular points, the following entries are the most useful.</p><ul><li>For the comparison between a link and its diagrams: <a class="ext" href="../index.html#B4365c6b8">[1, Proposition IQ 1.56]</a> and <a class="ext" href="../index.html#B0c4763c7">[1, Proposition IQ 1.59]</a>.</li><li>For the degree count of Plamenevskaya's element: <a class="ext" href="../index.html#Bd90aa40b">[1, Lemma IQ 2.18]</a>.</li><li>For the self-linking number of a closed braid: <a class="ext" href="../index.html#Bdf60e174">[1, Theorem IQ 2.25]</a>.</li><li>For the behaviour of Plamenevskaya's class under transverse moves: <a class="ext" href="../index.html#B5490b5de">[1, Proposition IQ 2.47]</a>, <a class="ext" href="../index.html#Bc36f7e9e">[1, Proposition IQ 2.48]</a> and <a class="ext" href="../index.html#Be0a0f0af">[1, Proposition IQ 2.49]</a>.</li><li>For the two halves of the Legendrian argument: <a class="ext" href="../index.html#Bd82dbdb6">[1, Theorem IQ 1.77]</a> and <a class="ext" href="../index.html#Bc24d10e7">[1, Proposition IQ 1.78]</a>.</li></ul>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Khovanov homology, the Thurston–Bennequin bound and Plamenevskaya's transverse invariant</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-iq-khovanov-transverse"><em>Khovanov homology, Ng's bound and Plamenevskaya's class of a closed braid</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bar-natan-khovanov-2002">Bar-Natan (2002), On Khovanov's categorification of the Jones polynomial. <a href="https://arxiv.org/abs/math/0201043">https://arxiv.org/abs/math/0201043</a></li><li id="lit-birman-brendle-braids-survey">Birman, Brendle (2004), Braids: a survey. <a href="https://arxiv.org/abs/math/0409205">https://arxiv.org/abs/math/0409205</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-futer-kalfagianni-purcell-slopes">Futer, Kalfagianni, Purcell (2010), Slopes and colored Jones polynomials of adequate knots. <a href="https://arxiv.org/abs/1002.0256">https://arxiv.org/abs/1002.0256</a></li><li id="lit-hass-lagarias-pippenger-complexity">Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems. <a href="https://arxiv.org/abs/math/9807016">https://arxiv.org/abs/math/9807016</a></li><li id="lit-kronheimer-mrowka-unknot-detector">Kronheimer, Mrowka (2011), Khovanov homology is an unknot-detector. <a href="https://arxiv.org/abs/1005.4346">https://arxiv.org/abs/1005.4346</a></li><li id="lit-lee-endomorphism-khovanov">Lee (2005), An endomorphism of the Khovanov invariant. <a href="https://arxiv.org/abs/math/0210213">https://arxiv.org/abs/math/0210213</a></li><li id="lit-murakami-intro-volume-conjecture">Murakami (2011), An introduction to the volume conjecture. <a href="https://arxiv.org/abs/1002.0126">https://arxiv.org/abs/1002.0126</a></li><li id="lit-orevkov-shevchishin-markov-theorem-transversal">Orevkov, Shevchishin (2001), Markov theorem for transversal links. <a href="https://arxiv.org/abs/math/0112207">https://arxiv.org/abs/math/0112207</a></li><li id="lit-plamenevskaya-transverse-knots-khovanov">Plamenevskaya (2004), Transverse knots and Khovanov homology. <a href="https://arxiv.org/abs/math/0412184">https://arxiv.org/abs/math/0412184</a></li><li id="lit-rasmussen-slice-genus">Rasmussen (2010), Khovanov homology and the slice genus. <a href="https://arxiv.org/abs/math/0402131">https://arxiv.org/abs/math/0402131</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Plamenevskaya (2006), Transverse knots and Khovanov homology</li><li>Khovanov (2000), A categorification of the Jones polynomial (invariance of Khovanov homology)</li><li>Orevkov, Shevchishin (2003), Markov theorem for transversal links (transverse Markov theorem)</li><li>Wrinkle (2002), The Markov theorem for transverse knots (transverse Markov theorem)</li><li>Bennequin (1983), Entrelacements et équations de Pfaff (self-linking formula)</li><li>Ng (2005), A Legendrian Thurston–Bennequin bound from Khovanov homology</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.AdamsSpectralSequence.Resolution
+
+namespace HT.Witnesses.AlgebraicTopology.AdamsSpectralSequence.Resolution
+
+end HT.Witnesses.AlgebraicTopology.AdamsSpectralSequence.Resolution

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Bordism.TwoSum</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Bordism.TwoSum</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Bordism/TwoSum.lean">Lean file</a></p><section id="BordismB.TwoBordism.sum"><h2>Disjoint union of two 2-bordisms (2-morphisms between bordisms)</h2><p class="lean">definition <code>BordismB.TwoBordism.sum</code></p><p>The disjoint union of two bordisms between bordisms, <code>W</code> from <code>S</code> to <code>T</code> and <code>W&#x27;</code> from <code>S&#x27;</code> to <code>T&#x27;</code>: a bordism from <code>S ⊔ S&#x27;</code> to <code>T ⊔ T&#x27;</code>.  It is the disjoint union of the underlying oriented manifolds, with the disjoint unions of the collars of the sources, of the targets and of the sides; the side <code>[0, 1] × (M ⊔ M&#x27;)</code> is the disjoint union of the sides <code>[0, 1] × M</code> and <code>[0, 1] × M&#x27;</code>.</p><dl><dt>See more</dt><dd><a href="../s/schommer-pries-thesis-2d-extended-tqft.html">Schommer-Pries (2011)</a> p.210; <a href="../s/carqueville-runkel-introductory-lectures-tqft.html">Carqueville, Runkel (2018)</a> p.33</dd><dt>Convention</dt><dd>the disjoint union of the oriented bordisms between bordisms of the second source, a bordism between the disjoint unions <code>BordismB.sum</code> of the sources and of the targets.</dd></dl><details><summary>Lean code <span class="count">101 lines</span></summary><pre><code>def sum (W : TwoBordism S T) (W' : TwoBordism S' T') : TwoBordism (S.sum S') (T.sum T') where
+  carrier := W.carrier ⊕ W'.carrier
+  orientation := W.orientation.sum W'.orientation
+  sourceCollar := Manifold.sumCollar W.sourceCollar W'.sourceCollar
+  targetCollar := Manifold.sumCollar W.targetCollar W'.targetCollar
+  inCollar := Manifold.sumCollar W.inCollar W'.inCollar ∘
+    Prod.map id (cylinderSumDiffeomorph M M')
+  outCollar := Manifold.sumCollar W.outCollar W'.outCollar ∘
+    Prod.map id (cylinderSumDiffeomorph N N')
+  isLocalDiffeomorph_sourceCollar :=
+    Manifold.isLocalDiffeomorph_sumCollar W.isLocalDiffeomorph_sourceCollar
+      W'.isLocalDiffeomorph_sourceCollar
+  injective_sourceCollar :=
+    Manifold.injective_sumCollar W.injective_sourceCollar W'.injective_sourceCollar
+  preserves_sourceCollar :=
+    Manifold.Orientation.preserves_sumCollar W.preserves_sourceCollar W'.preserves_sourceCollar
+  isLocalDiffeomorph_targetCollar :=
+    Manifold.isLocalDiffeomorph_sumCollar W.isLocalDiffeomorph_targetCollar
+      W'.isLocalDiffeomorph_targetCollar
+  injective_targetCollar :=
+    Manifold.injective_sumCollar W.injective_targetCollar W'.injective_targetCollar
+  reverses_targetCollar :=
+    Manifold.Orientation.reverses_sumCollar W.reverses_targetCollar W'.reverses_targetCollar
+  isLocalDiffeomorph_inCollar :=
+    isLocalDiffeomorph_collar_comp (cylinderSumDiffeomorph M M')
+      (Manifold.isLocalDiffeomorph_sumCollar W.isLocalDiffeomorph_inCollar
+        W'.isLocalDiffeomorph_inCollar)
+  injective_inCollar :=
+    injective_collar_comp (cylinderSumDiffeomorph M M').toEquiv
+      (Manifold.injective_sumCollar W.injective_inCollar W'.injective_inCollar)
+  isLocalDiffeomorph_outCollar :=
+    isLocalDiffeomorph_collar_comp (cylinderSumDiffeomorph N N')
+      (Manifold.isLocalDiffeomorph_sumCollar W.isLocalDiffeomorph_outCollar
+        W'.isLocalDiffeomorph_outCollar)
+  injective_outCollar :=
+    injective_collar_comp (cylinderSumDiffeomorph N N').toEquiv
+      (Manifold.injective_sumCollar W.injective_outCollar W'.injective_outCollar)
+  disjoint_range_sourceCollar_targetCollar :=
+    Manifold.disjoint_range_sumCollar _ _ W.disjoint_range_sourceCollar_targetCollar
+      W'.disjoint_range_sourceCollar_targetCollar
+  disjoint_range_inCollar_outCollar :=
+    (range_collar_comp (c := Manifold.sumCollar W.inCollar W'.inCollar)
+      (cylinderSumDiffeomorph M M').toEquiv).symm ▸
+    (range_collar_comp (c := Manifold.sumCollar W.outCollar W'.outCollar)
+      (cylinderSumDiffeomorph N N').toEquiv).symm ▸
+    Manifold.disjoint_range_sumCollar _ _ W.disjoint_range_inCollar_outCollar
+      W'.disjoint_range_inCollar_outCollar
+  exists_sourceCollar_inCollar := by
+    obtain ⟨ε, hε, h⟩ := W.exists_sourceCollar_inCollar
+    obtain ⟨δ, hδ, h'⟩ := W'.exists_sourceCollar_inCollar
+    refine ⟨min ε δ, lt_min hε hδ, fun s t x hs ht =&gt; ?_⟩
+    rcases x with x | x
+    · exact congrArg Sum.inl (h s t x (lt_of_lt_of_le hs (min_le_left _ _))
+        (lt_of_lt_of_le ht (min_le_left _ _)))
+    · exact congrArg Sum.inr (h' s t x (lt_of_lt_of_le hs (min_le_right _ _))
+        (lt_of_lt_of_le ht (min_le_right _ _)))
+  exists_sourceCollar_outCollar := by
+    obtain ⟨ε, hε, h⟩ := W.exists_sourceCollar_outCollar
+    obtain ⟨δ, hδ, h'⟩ := W'.exists_sourceCollar_outCollar
+    refine ⟨min ε δ, lt_min hε hδ, fun s t y hs ht =&gt; ?_⟩
+    rcases y with y | y
+    · exact congrArg Sum.inl (h s t y (lt_of_lt_of_le hs (min_le_left _ _))
+        (lt_of_lt_of_le ht (min_le_left _ _)))
+    · exact congrArg Sum.inr (h' s t y (lt_of_lt_of_le hs (min_le_right _ _))
+        (lt_of_lt_of_le ht (min_le_right _ _)))
+  exists_targetCollar_inCollar := by
+    obtain ⟨ε, hε, h⟩ := W.exists_targetCollar_inCollar
+    obtain ⟨δ, hδ, h'⟩ := W'.exists_targetCollar_inCollar
+    refine ⟨min ε δ, lt_min hε hδ, fun s t x hs ht =&gt; ?_⟩
+    rcases x with x | x
+    · exact congrArg Sum.inl (h s t x (lt_of_lt_of_le hs (min_le_left _ _))
+        (lt_of_lt_of_le ht (min_le_left _ _)))
+    · exact congrArg Sum.inr (h' s t x (lt_of_lt_of_le hs (min_le_right _ _))
+        (lt_of_lt_of_le ht (min_le_right _ _)))
+  exists_targetCollar_outCollar := by
+    obtain ⟨ε, hε, h⟩ := W.exists_targetCollar_outCollar
+    obtain ⟨δ, hδ, h'⟩ := W'.exists_targetCollar_outCollar
+    refine ⟨min ε δ, lt_min hε hδ, fun s t y hs ht =&gt; ?_⟩
+    rcases y with y | y
+    · exact congrArg Sum.inl (h s t y (lt_of_lt_of_le hs (min_le_left _ _))
+        (lt_of_lt_of_le ht (min_le_left _ _)))
+    · exact congrArg Sum.inr (h' s t y (lt_of_lt_of_le hs (min_le_right _ _))
+        (lt_of_lt_of_le ht (min_le_right _ _)))
+  boundary_eq := by
+    have hs := Manifold.image_sumCollar W.sourceCollar W'.sourceCollar
+      {t : EuclideanHalfSpace 1 | t.1 0 = 0}
+    have ht := Manifold.image_sumCollar W.targetCollar W'.targetCollar
+      {t : EuclideanHalfSpace 1 | t.1 0 = 0}
+    have hi := Manifold.image_sumCollar W.inCollar W'.inCollar
+      {t : EuclideanHalfSpace 1 | t.1 0 = 0}
+    have ho := Manifold.image_sumCollar W.outCollar W'.outCollar
+      {t : EuclideanHalfSpace 1 | t.1 0 = 0}
+    have hi' := image_collar_comp (c := Manifold.sumCollar W.inCollar W'.inCollar)
+      (cylinderSumDiffeomorph M M').toEquiv
+    have ho' := image_collar_comp (c := Manifold.sumCollar W.outCollar W'.outCollar)
+      (cylinderSumDiffeomorph N N').toEquiv
+    rw [ModelWithCorners.boundary_disjointUnion, W.boundary_eq, W'.boundary_eq]
+    refine Eq.trans ?_ (congrArg₂ (· ∪ ·) (congrArg₂ (· ∪ ·) hs.symm ht.symm)
+      (congrArg₂ (· ∪ ·) (hi'.trans hi).symm (ho'.trans ho).symm))
+    simp only [Set.image_union]
+    ac_rfl</code></pre></details><details><summary>In English</summary><p>Arguments (all implicit except W and W′): a natural number m; four objects M, N, M′, N′ of <a href="../d/Canon.Bordism.Basic.html#BordismB.ClosedOrientedManifold"><code>BordismB.ClosedOrientedManifold</code></a> m; two <a href="../d/Canon.Bordism.Basic.html#BordismB"><code>BordismB</code></a> M N bordisms S, T; two <a href="../d/Canon.Bordism.Basic.html#BordismB"><code>BordismB</code></a> M′ N′ bordisms S′, T′; a <a href="../d/Canon.Bordism.TwoBordism.html#BordismB.TwoBordism"><code>BordismB.TwoBordism</code></a> W from S to T; and a <a href="../d/Canon.Bordism.TwoBordism.html#BordismB.TwoBordism"><code>BordismB.TwoBordism</code></a> W′ from S′ to T′. There are no other hypotheses or instance arguments. The output is a <a href="../d/Canon.Bordism.TwoBordism.html#BordismB.TwoBordism"><code>BordismB.TwoBordism</code></a> from S ⊔ S′ to T ⊔ T′. Here ⊔ is the helper BordismB.sum, described next.</p><p>The helper BordismB.sum, for a bordism W₀ : M → N and W₀′ : M′ → N′, is a bordism from M ⊔ M′ to N ⊔ N′. Its carrier is the disjoint union of the carriers, with the disjoint-union topology and the disjoint-union atlas. Its orientation is the sum orientation: the orientation of W₀ on the left summand and of W₀′ on the right. Its in-collar sends (p, inl x) to inl(W₀.inCollar(p, x)) and (p, inr x) to inr(W₀′.inCollar(p, x)). Its out-collar is formed the same way. M ⊔ M′ (BordismB.ClosedOrientedManifold.sum) is likewise the disjoint union, with the sum topology, the sum charts and the sum orientation.</p><p>Throughout, "half line" means EuclideanHalfSpace 1. These are the points p of ℝ¹ with first coordinate p₀ ≥ 0. The combiner sumCollar(f, g), for maps f on P×A and g on P×B, sends (p, inl a) to inl(f(p, a)) and (p, inr b) to inr(g(p, b)).</p><p>The 2-bordism produced has these components:</p><ul><li class="n">(1) Carrier: the disjoint union W.carrier ⊔ W′.carrier. It carries the disjoint-union topology and the disjoint-union charted-space structure, whose charts are those of each summand. The model space is the product of the half line with the (m+1)-dimensional Euclidean half-space. The Hausdorff, compactness and smooth-manifold (C<sup>∞</sup>, for the product model with corners) fields are proved.</li><li class="n">(2) Orientation: the sum orientation. At inl x it is W's orientation at x; at inr x it is W′'s orientation at x.</li><li class="n">(3) sourceCollar = sumCollar(W.sourceCollar, W′.sourceCollar). It goes from half line × (carrier of S ⊔ S′, which is S.carrier ⊔ S′.carrier).</li><li class="n">(4) targetCollar = sumCollar(W.targetCollar, W′.targetCollar).</li><li class="n">(5) inCollar: the domain is half line × carrier of <code>BordismB.cylinder</code> (M ⊔ M′). The map first applies the identity to the half-line factor and cylinderSumDiffeomorph M M′ to the second factor. It then applies sumCollar(W.inCollar, W′.inCollar). About the cylinder and this diffeomorphism: the carrier of the cylinder on X is, as a set, [0,1] × X. It is given a changed atlas (ModelChange): each product chart, valued in half line × ℝ<sup>m</sup>, is composed with the homeomorphism onto the (m+1)-dimensional half-space. That homeomorphism sends (a, v) to (a₀, v₀, …, v<sub>m−1</sub>). Apart from this, cylinderDiffeomorph is the identity on points. cylinderSumDiffeomorph M M′ is the composite of three maps:</li><li>cylinderDiffeomorph for M ⊔ M′;</li><li>the distributivity map [0,1]×(M⊔M′) → ([0,1]×M) ⊔ ([0,1]×M′), which sends (t, inl x) to inl(t, x) and (t, inr x) to inr(t, x);</li><li>the sum of the inverse cylinder diffeomorphisms. It is a C<sup>∞</sup> diffeomorphism for the half-space model of dimension m+1. As a point map it sends (t, inl x) to inl(t, x) and (t, inr x) to inr(t, x). Hence inCollar(s, (t, inl x)) = inl(W.inCollar(s, (t, x))), and symmetrically for inr with W′.</li><li class="n">(6) outCollar: the same construction with N, N′, W.outCollar and W′.outCollar. The following required laws are proved for these data, relative to S ⊔ S′ and T ⊔ T′:</li><li>Each of the four collars is a C<sup>∞</sup> local diffeomorphism for the product models and is injective.</li></ul><ul><li>The sourceCollar preserves orientation, from the product orientation (<a href="../d/Canon.Manifold.Orientation.Prod.html#Manifold.Orientation.prod"><code>Manifold.Orientation.prod</code></a> of <code>BordismB.halfLine</code> with the orientation of S ⊔ S′) to the sum orientation. The targetCollar reverses orientation, from halfLine × (orientation of T ⊔ T′).</li></ul><ul><li>The ranges of sourceCollar and targetCollar are disjoint. The ranges of inCollar and outCollar are disjoint.</li></ul><ul><li>The four corner-compatibility conditions each hold for some ε &gt; 0. The proof takes ε = min(ε<sub>W</sub>, ε<sub>W</sub>′). For example, for all half-line points s, t with s₀ &lt; ε and t₀ &lt; ε, and all x in M ⊔ M′: sourceCollar(s, (S⊔S′).inCollar(t, x)) = inCollar(t, (cylinder(M⊔M′)).inCollar(s, x)). The cylinder's in-collar sends (s, x) to (projIcc(s₀/(1+2s₀)), x), where projIcc clamps the value into [0,1]. Its out-collar uses 1 − s₀/(1+2s₀) in place of s₀/(1+2s₀). The analogous conditions hold for (source, out, N), (target, in, M) and (target, out, N); the target conditions use the cylinder's out-collar.</li></ul><ul><li>Boundary law: the manifold boundary of the disjoint union equals (sourceCollar image of {p₀ = 0} ∪ targetCollar image of {p₀ = 0}) ∪ (inCollar image of {p₀ = 0} ∪ outCollar image of {p₀ = 0}). In each term, p₀ is the half-line coordinate of the first component.</li></ul><p>What a reader might expect but the Lean does not give:</p><ul><li>No associativity, commutativity or unit property of this sum is asserted.</li></ul><ul><li>The in- and out-collars are not literally sumCollar of the given collars. They are reindexed through cylinderSumDiffeomorph, because the cylinder on M ⊔ M′ is a different type from the disjoint union of the two cylinders.</li></ul><ul><li>The source and target are specifically BordismB.sum S S′ and BordismB.sum T T′.</li></ul><ul><li>m = 0 is allowed.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Bordism.TensorFunctor.html#Oriented.CobBicat.tensor">Disjoint union as a pseudofunctor on the oriented bordism bicategory</a> <code>Oriented.CobBicat.tensor</code></li><li><a href="../d/Canon.Bordism.BordismBicatCells.html#BordismB.BordismBicat.monoidalCells">Monoidal cell data for the oriented bordism bicategory, with identity comparison maps</a> <code>BordismB.BordismBicat.monoidalCells</code></li></ul></details><details><summary>Pinnacles above <span class="count">2</span></summary><ul><li><a href="../p/levin-wen-turaev-viro.html">Levin–Wen models, the toric code and Turaev–Viro theory</a></li><li><a href="../p/reutter-semisimple-tft-stable.html">Semisimple 4d field theories and stable diffeomorphism</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

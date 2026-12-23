@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.EquivariantCohomology.Borel</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.EquivariantCohomology.Borel</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicTopology/EquivariantCohomology/Borel.lean">Lean file</a></p><section id="Action.FiniteCellComplex"><h2>finite G-CW complex structure on a G-space</h2><p class="lean">definition <code>Action.FiniteCellComplex</code></p><p>A finite <code>G</code>-CW complex structure on a <code>G</code>-space <code>X</code> (Lurie's finite <code>T</code>-space): a filtration <code>∅ = X₀ ⟶ X₁ ⟶ ⋯ ⟶ X<sub>N</sub> ≅ X</code> with <code>X<sub>i+1</sub></code> the pushout of <code>X<sub>i</sub></code> along one cell <code>G/H × ∂Dⁿ ⟶ G/H × Dⁿ</code>, <code>H</code> a closed subgroup, and the action <code>G × X → X</code> jointly continuous. Dimension-<code>0</code> cells <code>G/H × D⁰</code> are attached along <code>∂D⁰ = ∅</code>; <code>N = 0</code> gives the empty <code>G</code>-space.</p><dl><dt>See more</dt><dd>Lurie, A survey of elliptic cohomology, p. 24, prose (§3.4).</dd><dt>Catalogue</dt><dd>ht-def-finite-g-cw-complex.</dd></dl><pre><code>structure FiniteCellComplex (X : Action TopCat.{u} G) where
+  /-- The number `N` of cells. -/
+  cells : ℕ
+  /-- The filtration `X₀ ⟶ X₁ ⟶ ⋯ ⟶ X_N`. -/
+  skeleton : Fin (cells + 1) → Action TopCat.{u} G
+  isEmpty_skeleton_zero : IsEmpty (skeleton 0).V
+  /-- The isotropy `H` of the `i`-th cell. -/
+  isotropy : Fin cells → Subgroup G
+  isClosed_isotropy (i : Fin cells) : IsClosed (isotropy i : Set G)
+  /-- The dimension `n` of the `i`-th cell `G/H × Dⁿ`. -/
+  dim : Fin cells → ℕ
+  /-- The attaching map `G/H × ∂Dⁿ ⟶ X_i`. -/
+  attach (i : Fin cells) :
+    orbit G (isotropy i) ⊗ trivial G (diskBoundary.{u} (dim i)) ⟶ skeleton i.castSucc
+  /-- The inclusion `X_i ⟶ X_{i+1}`. -/
+  incl (i : Fin cells) : skeleton i.castSucc ⟶ skeleton i.succ
+  /-- The characteristic map `G/H × Dⁿ ⟶ X_{i+1}`. -/
+  characteristic (i : Fin cells) :
+    orbit G (isotropy i) ⊗ trivial G (disk.{u} (dim i)) ⟶ skeleton i.succ
+  isPushout (i : Fin cells) :
+    IsPushout (attach i) (orbitCellInclusion (isotropy i) (dim i)) (incl i) (characteristic i)
+  /-- The identification `X_N ≅ X`. -/
+  iso : skeleton (Fin.last cells) ≅ X
+  continuous_action : Continuous fun p : G × X.V =&gt; TopCat.Hom.hom (X.ρ p.1) p.2</code></pre><details><summary>In English</summary><p>Let G be a topological group, and let X be a topological space with a left action of G in which each group element acts by a continuous map. A <code>FiniteCellComplex</code> structure on X consists of the following data and conditions. There is a natural number N of cells. There is a sequence X<sub>0</sub>, ..., X<sub>N</sub> of topological spaces, each with a G-action in which every group element acts continuously. The space X<sub>0</sub> is empty. For each i with 0 &lt;= i &lt; N, there are a closed subgroup H<sub>i</sub> of G and a natural number n<sub>i</sub>, the dimension of the cell. For each such i, there are three G-equivariant continuous maps: an attaching map from G/H<sub>i</sub> × ∂D<sup>n<sub>i</sub></sup> to X<sub>i</sub>, a map from X<sub>i</sub> to X<sub>i+1</sub>, and a characteristic map from G/H<sub>i</sub> × D<sup>n<sub>i</sub></sup> to X<sub>i+1</sub>. Here G/H<sub>i</sub> has the quotient topology, and G acts on it by left translation and acts trivially on the disk and its boundary. These three maps, together with the cell inclusion <code>orbitCellInclusion</code> from G/H<sub>i</sub> × ∂D<sup>n<sub>i</sub></sup> to G/H<sub>i</sub> × D<sup>n<sub>i</sub></sup>, form a pushout square in the category of topological spaces with such G-actions. This square exhibits X<sub>i+1</sub> as the pushout of X<sub>i</sub> and G/H<sub>i</sub> × D<sup>n<sub>i</sub></sup> along G/H<sub>i</sub> × ∂D<sup>n<sub>i</sub></sup>. There is also a chosen G-equivariant homeomorphism from X<sub>N</sub> to X. Finally, the action map G × X → X is jointly continuous.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

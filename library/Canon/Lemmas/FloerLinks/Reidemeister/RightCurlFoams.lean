@@ -1,0 +1,326 @@
+/-
+The foams that put the loop of a curl turning right in and take it out.
+-/
+import Canon.Lemmas.FloerLinks.Reidemeister.RightCurlInside
+import Canon.Lemmas.FoamCategories.Reidemeister.LoopFoams
+
+/-!
+# The foams at the loop of a curl turning right
+
+As at the standard curl, whose pentagon, read backwards, is the loop.  The dots of the strand sit
+on the piece by which it leaves the crossing, which has the pigment of the one by which it comes.
+
+* `FloerLinks.RightCurl.isPolygonStep_loop`: the step round the pentagon.
+* `FloerLinks.RightCurl.cupTerm`, `FloerLinks.RightCurl.capTerm`: the pieces.
+* `FloerLinks.RightCurl.exists_cupFoam`, `FloerLinks.RightCurl.exists_capFoam`: the foams.
+-/
+
+open GlFoam GlFoam.Witness GlFoam.DrawnDiagram GlFoam.Triangulation LinkPoly.FoamEvaluation
+  MvPolynomial FoamCat
+
+namespace FloerLinks.RightCurl
+
+open FoamCat.StandardCurl (disc centre centre_mem strandDot curlDots exists_dotted_polygonStep
+  isRealizedBy_of_shape)
+
+set_option maxSynthPendingDepth 3
+set_option synthInstance.maxHeartbeats 200000
+
+/-- The corners of the loop in the plane. -/
+noncomputable abbrev corners : Fin 5 → ℝ × ℝ := fun j => intPoint (pentagon j)
+
+/-- The loop is a convex pentagon about the centre, turning right. -/
+theorem isConvexFan_corners : IsConvexFan corners centre (-1) := by
+  refine ⟨fun j => ?_, fun j k => ?_, intPoint_injective.comp (by decide)⟩
+  · fin_cases j <;> simp [corners, centre, pentagon, FoamCat.StandardCurl.pentagon, intPoint, det2]
+      <;> norm_num
+  · fin_cases j <;> fin_cases k <;>
+      simp [corners, pentagon, FoamCat.StandardCurl.pentagon, intPoint, det2] <;> norm_num
+
+/-- The pentagon is interior to the disc and left of the strand. -/
+theorem hull_corners_subset :
+    convexHull ℝ (Set.range corners) ⊆ interior disc ∩ {x | x.1 ≤ 1} :=
+  (convexHull_mono (by rintro _ ⟨j, rfl⟩; exact ⟨j.rev, rfl⟩)).trans
+    FoamCat.StandardCurl.hull_corners_subset
+
+/-- At a smoothed crossing the strand leaves with the pigment it came with. -/
+theorem pigment_exit {D : DrawnDiagram} {N : ℕ} {R : D.State} {c : Fin D.numCrossings}
+    (hD : ∀ e, D.colour e = 1) (hR : (R c : ℕ) = 0)
+    (z : {γ // γ ∈ (D.resolution R).colourings N}) :
+    D.pieceColour R z.1 (.inr (c, bigonEntry !false)) = D.pieceColour R z.1 (.inr (c, 7)) := by
+  obtain ⟨-, h, -, -⟩ := (colouringsEquiv D N R z).2.straight (c := c)
+    (by simp [pieceThickness_smooth hD hR]) (by simp [pieceThickness_smooth hD hR])
+  exact h
+
+/-- The states of the standard strand and of the smoothed standard curl. -/
+theorem agrees_zero (pos : Bool)
+    (S : CurlStraightening (strand) (curl pos)
+      (crossingIndex (sameInside_refl (curl pos) disc 0)) false) :
+    S.Agrees 0 0 0 :=
+  ⟨fun _ => rfl, rfl⟩
+
+section Loop
+
+variable {E E' : DrawnDiagram} {m : ℕ} {pos : Bool} (hA : AgreeOutside E E' disc m)
+  (hs : SameInside (strand) E disc 0 m) (hs' : SameInside (curl pos) E' disc 0 m)
+  (S : CurlStraightening E E' (crossingIndex hs') false) {r : E.State} {R : E'.State}
+  (h : S.Agrees r R 0)
+
+include hA hs' in
+/-- The corners of the pentagon are the points round the circle. -/
+theorem exists_corners : ∃ e : 5 = (E'.bigonSide false false (crossingIndex hs')
+      (crossingIndex hs')).length,
+    ∀ j, corners j = E'.loopCycle (crossingIndex hs') false (Fin.cast e j) := by
+  obtain ⟨hn, -⟩ := exists_crossing hs'
+  obtain ⟨a, b, hat, -, hbt, -, -, hside⟩ := exists_loop hA hs'
+  refine ⟨(congrArg List.length hside).symm, fun j => ?_⟩
+  unfold DrawnDiagram.loopCycle
+  rw [List.get_of_eq hside]
+  fin_cases j <;> simp [corners, pentagon, FoamCat.StandardCurl.pentagon, DrawnDiagram.pieceTail,
+    hn, hat, hbt, nodePoints, ladderSource]
+
+include hA hs' in
+/-- The arc round the loop comes back to the crossing. -/
+theorem arcEnd_loop : E'.arcEnd (crossingIndex hs', !false) = (crossingIndex hs', false) := by
+  obtain ⟨-, -, -, -, -, -, h, -⟩ := exists_loop hA hs'
+  exact h
+
+include hA hs' h in
+/-- **The step round the pentagon.** -/
+theorem isPolygonStep_loop :
+    IsPolygonStep (E.resolution r) (E'.resolution R) 1 corners centre := by
+  have hD' : ∀ x, E'.colour x = 1 := hA.2.2.2.2.1
+  obtain ⟨e, he⟩ := exists_corners hA hs'
+  have hstep := isCycleStep_cast e he (S.isCycleStep_loop hD' h (arcEnd_loop hA hs') false)
+  refine ⟨hstep.pos, ⟨_, isConvexFan_corners⟩, hstep.step, hstep.meet, fun x => ?_, hstep.valence⟩
+  obtain ⟨y, hy, hyt, hyh⟩ : ∃ y, E'.pieceThickness R y ≠ 0 ∧
+      unionTail (E.resolution r) (E'.resolution R) x = E'.pieceTail y ∧
+        unionHead (E.resolution r) (E'.resolution R) x = E'.pieceHead y := by
+    rcases x with i | i
+    exacts [⟨_, S.thickness_piece_ne_zero hD' h (E.pieceThickness_pieceAt r i),
+      (S.tail_piece _).symm, (S.head_piece _).symm⟩,
+      ⟨_, E'.pieceThickness_pieceAt R i, rfl, rfl⟩]
+  rw [hyt, hyh]
+  obtain ⟨hn, -⟩ := exists_crossing hs'
+  obtain ⟨a, b, hat, hah, hbt, hbh, -, hside⟩ := exists_loop hA hs'
+  set c := crossingIndex hs'
+  by_cases hmem : y ∈ E'.bigonSide false false c c
+  · refine .inl ?_
+    rw [hside] at hmem
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl
+    · exact ⟨0, by simp [pieceTail, pieceHead, hn, corners, pentagon,
+        FoamCat.StandardCurl.pentagon, nodePoints, ladderSource, ladderTarget]⟩
+    · exact ⟨1, by simp [pieceTail, pieceHead, hat, hah, corners, pentagon]⟩
+    · exact ⟨2, by simp [pieceTail, pieceHead, hbt, hbh, corners, pentagon]⟩
+    · exact ⟨3, by simp [pieceTail, pieceHead, hn, corners, pentagon,
+        FoamCat.StandardCurl.pentagon, nodePoints, ladderSource, ladderTarget]⟩
+    · exact ⟨4, by simp [pieceTail, pieceHead, hn, corners, pentagon,
+        FoamCat.StandardCurl.pentagon, nodePoints, ladderSource, ladderTarget]⟩
+  refine .inr fun z hz => ?_
+  exfalso
+  obtain ⟨hzi, hz1⟩ := hull_corners_subset hz.1
+  rw [hside] at hmem
+  rcases y with f | ⟨d, k⟩
+  · rcases hA.2.2.2.2.2.2.1.2.1 f with hf | hf
+    · obtain ⟨(f₀ : Fin 6), hf₀, ht, -⟩ :=
+        exists_inDisc_of_sameInside (sameInside_symm hs') hf
+      have h4 := (inDisc_curl pos f₀).1 hf₀
+      have hplain := E'.isPlain_of_present R hy
+      have hte : ∀ {g}, E'.tail g = E'.tail f → f = g := fun q => (E'.tail_injective q).symm
+      fin_cases f₀
+      · obtain rfl := hte (g := E'.strand (c, !false)) (by
+          rw [ht]
+          exact hn 0)
+        exact E'.not_isPlain_strand _ hplain
+      · obtain rfl := hte (g := a) (by rw [hat, ht]; rfl)
+        simp at hmem
+      · obtain rfl := hte (g := b) (by rw [hbt, ht]; rfl)
+        simp at hmem
+      · obtain rfl := hte (g := E'.strand (c, false)) (by
+          rw [ht]
+          exact hn 1)
+        exact E'.not_isPlain_strand _ hplain
+      · simp at h4
+      · simp at h4
+    · exact Set.eq_empty_iff_forall_notMem.1 hf z ⟨hz.2, hzi⟩
+  · by_cases hd : d = c
+    · subst hd
+      rw [pieceThickness_ladder (fun e => hD' e), h.2] at hy
+      have hk : k = 0 ∨ k = 2 ∨ k = 7 := by
+        revert hy hmem
+        fin_cases k <;> simp [ladderLabel]
+      have key : ∀ k : Fin 8, k = 0 ∨ k = 2 ∨ k = 7 →
+          3 ≤ (nodePoints (ladderSource k)).1 ∧ 3 ≤ (nodePoints (ladderTarget k)).1 := by
+        decide
+      have hz3 : (3 : ℝ) ≤ z.1 := by
+        refine (convex_halfSpace_ge (LinearMap.fst ℝ ℝ ℝ).isLinear 3).segment_subset ?_ ?_ hz.2
+        all_goals
+          show (3 : ℝ) ≤ (E'.node c _).1
+          rw [hn]
+          show (3 : ℝ) ≤ ((nodePoints _).1 : ℝ)
+        · exact_mod_cast (key k hk).1
+        · exact_mod_cast (key k hk).2
+      have hz1' : z.1 ≤ (1 : ℝ) := hz1
+      linarith
+    · have hdm : (d : ℕ) < m := by
+        have := d.2
+        have := numCrossings_succ hs'
+        have : (d : ℕ) ≠ m := fun q => hd (Fin.ext q)
+        omega
+      exact Set.eq_empty_iff_forall_notMem.1 (hA.2.2.2.2.2.2.1.2.2.1 d hdm) z
+        ⟨(convex_convexHull ℝ _).segment_subset (E'.node_mem_hull d _) (E'.node_mem_hull d _)
+          hz.2, hzi⟩
+
+end Loop
+
+/-- The step of the standard strand and curl. -/
+theorem isPolygonStep_standard (pos : Bool) :
+    IsPolygonStep ((strand).resolution 0) ((curl pos).resolution 0) 1 corners
+      centre := by
+  obtain ⟨S, -⟩ := exists_curlStraightening (agreeOutside pos)
+    (sameInside_refl (strand) disc 0) (sameInside_refl (curl pos) disc 0)
+  exact isPolygonStep_loop (agreeOutside pos) _ S (agrees_zero pos S)
+
+variable {N : ℕ}
+
+/-- The piece of putting the loop in, with a coefficient and dots. -/
+noncomputable def cupTerm (pos : Bool) (a : SymPoly N ℤ) (i j : ℕ) : LocalTerm N :=
+  (a, localPieces disc (FoamBetween.polygonStep (isPolygonStep_standard pos) 1),
+    curlDots i j (3 / 4))
+
+/-- The piece of taking it out. -/
+noncomputable def capTerm (pos : Bool) (a : SymPoly N ℤ) (i j : ℕ) : LocalTerm N :=
+  (a, localPieces disc (FoamBetween.polygonStep (isPolygonStep_standard pos).symm 1),
+    curlDots i j (1 / 4))
+
+section Foams
+
+variable {E E' : DrawnDiagram} {m : ℕ} {pos : Bool} (hA : AgreeOutside E E' disc m)
+  (hs : SameInside (strand) E disc 0 m) (hs' : SameInside (curl pos) E' disc 0 m)
+  (S : CurlStraightening E E' (crossingIndex hs') false)
+  (hS : ∀ d : Fin E.numCrossings, ((S.crossing d).1 : ℕ) = d) {r : E.State} {R : E'.State}
+  (h : S.Agrees r R 0) (hc : E'.arcEnd (crossingIndex hs', !false) = (crossingIndex hs', false))
+include hA hs hS h
+
+/-- What the two resolutions share with those of the standard diagrams, and with each other. -/
+theorem resolutions_in_disc :
+    IsClearOutside disc (E.resolution r) ∧ IsClearOutside disc (E'.resolution R) ∧
+      IsClearOutside disc ((strand).resolution 0) ∧
+      IsClearOutside disc ((curl pos).resolution 0) ∧
+      innerSegments disc ((strand).resolution 0) = innerSegments disc (E.resolution r) ∧
+      innerSegments disc ((curl pos).resolution 0) = innerSegments disc (E'.resolution R) ∧
+      outerSegments disc (E.resolution r) = outerSegments disc (E'.resolution R) := by
+  have hU := (strictConvex_roundDisc (4 / 3, 2) (10 / 3))
+  have hint : (interior disc).Nonempty := ⟨_, centre_mem⟩
+  have clear : ∀ {D : DrawnDiagram} {n : ℕ}, FitsDisc D disc n → ∀ q : D.State,
+      IsClearOutside disc (D.resolution q) := fun hD q =>
+    isClearOutside_resolution hU.convex hint hD (hasClearSegments_of_strictConvex hU hD) q
+  obtain ⟨-, -, -, hE, hE', hf, hf', -, -⟩ := id hA
+  have hm := numCrossings_eq hs
+  have hm' := numCrossings_succ hs'
+  refine ⟨clear hf r, clear hf' R, clear fitsDisc_strand 0, clear (fitsDisc_curl pos) 0,
+    innerSegments_resolution_congr hU.convex hint (fun _ => rfl) hE hs fitsDisc_strand hf 0 r
+      fun i => ?_,
+    innerSegments_resolution_congr hU.convex hint (fun _ => rfl) hE' hs' (fitsDisc_curl pos) hf' 0
+      R fun i => ?_,
+    outerSegments_resolution_congr hA r R fun d d' hdd hd => ?_⟩
+  · rw [innerState, innerState, dif_neg (show ¬0 + i < 0 by omega), dif_neg (by omega)]
+  · rw [innerState, innerState]
+    by_cases hi : i = 0
+    · subst hi
+      rw [dif_pos (show 0 + 0 < 1 by omega), dif_pos (by omega)]
+      exact h.2.symm
+    · rw [dif_neg (show ¬0 + i < 1 by omega), dif_neg (by omega)]
+  · have := h.1 d
+    rw [show (S.crossing d).1 = d' from Fin.ext ((hS d).trans hdd)] at this
+    exact this.symm
+
+include hc
+
+open Classical in
+/-- **The foams that put the loop in**, with their matrices. -/
+theorem exists_cupFoam (i j : ℕ) :
+    ∃ W : FoamBetween (E.resolution r) (E'.resolution R),
+      (∀ a : SymPoly N ℤ, (cupTerm pos a i j).IsRealizedBy disc W) ∧
+      HasColourBlock (StateSpace.foamMap N ℤ W) (Matrix.of fun g z =>
+        algebraMap (MvPolynomial (Fin N) ℤ) (RatFun (Fin N) ℤ) ((∑ a ∈ E'.pieceColour R z.1
+            (.inr (crossingIndex hs', bigonEntry !false)), X a) ^ j) *
+          colourBlock (SlabFoam.colourMatrix N
+            ((S.isCycleStep_loop hA.2.2.2.2.1 h hc false).slab (dotPower i))) g z) := by
+  obtain ⟨q₁, q₂, q₃, q₄, q₅, q₆, q₇⟩ := resolutions_in_disc hA hs hs' S hS h
+  obtain ⟨hn, -⟩ := exists_crossing hs'
+  obtain ⟨e, he⟩ := exists_corners hA hs'
+  have hp := isPolygonStep_loop hA hs' S h
+  obtain ⟨f, hf⟩ := E'.exists_pieceAt (r := R) (x := .inr (crossingIndex hs', 7)) (by
+    rw [pieceThickness_ladder (fun e => hA.2.2.2.2.1 e), h.2]; decide)
+  have hmid : (1 / 2 : ℝ) • ((E'.resolution R).tail f + (E'.resolution R).head f) =
+      strandDot := by
+    show (1 / 2 : ℝ) • (E'.pieceTail (E'.pieceAt R f) + E'.pieceHead (E'.pieceAt R f)) = _
+    rw [hf]
+    simp [DrawnDiagram.pieceTail, DrawnDiagram.pieceHead, hn, nodePoints,
+        ladderSource, ladderTarget, intPoint, FoamCat.StandardCurl.strandDot]
+    norm_num
+  obtain ⟨W, hshape, hdots, hM⟩ := exists_dotted_polygonStep hp (E.isDualWeb_resolution N r)
+    (E'.isDualWeb_resolution N R) i j (3 / 4) _ (hmid ▸ upper_dot hp (dotPower i) f)
+    (fun _ γ' => γ' f) (fun c => hp.topPigments_polygonStep (dotPower i) c f)
+  refine ⟨W, fun a => isRealizedBy_of_shape
+    (fun k => interior_subset (hull_corners_subset (subset_convexHull ℝ _ ⟨k, rfl⟩)).1)
+    (isPolygonShaped_polygonStep _ 1) hshape rfl rfl hdots q₁ q₂ q₃ q₄ q₅ q₆ q₇, ?_⟩
+  rw [← SlabFoam.map_toSlab (E.isDualWeb_resolution N r) (E'.isDualWeb_resolution N R)]
+  convert SlabFoam.hasColourBlock_map W.toSlab (E.isDualWeb_resolution N r)
+    (E'.isDualWeb_resolution N R) using 1
+  ext g z
+  refine Eq.trans ?_ (hM g.1 z.1).symm
+  rw [(colourMatrix_polygonStep_cast e he hp (S.isCycleStep_loop hA.2.2.2.2.1 h hc false)
+    (S.hasExits_loop hA.2.2.2.2.1 h hc false) (dotPower i)).1]
+  simp only [Matrix.of_apply, colourBlock, Matrix.submatrix_apply]
+  congr 4
+  rw [pigment_exit hA.2.2.2.2.1 h.2 z, ← hf]
+  exact E'.pieceColour_pieceAt _ f
+
+open Classical in
+/-- **The foams that take the loop out**, with their matrices. -/
+theorem exists_capFoam (i j : ℕ) :
+    ∃ W : FoamBetween (E'.resolution R) (E.resolution r),
+      (∀ a : SymPoly N ℤ, (capTerm pos a i j).IsRealizedBy disc W) ∧
+      HasColourBlock (StateSpace.foamMap N ℤ W) (Matrix.of fun z g =>
+        algebraMap (MvPolynomial (Fin N) ℤ) (RatFun (Fin N) ℤ) ((∑ a ∈ E'.pieceColour R z.1
+            (.inr (crossingIndex hs', bigonEntry !false)), X a) ^ j) *
+          colourBlock (SlabFoam.colourMatrix N
+            ((S.isCycleStep_loop hA.2.2.2.2.1 h hc false).symm.slab (dotPower i))) z g) := by
+  obtain ⟨q₁, q₂, q₃, q₄, q₅, q₆, q₇⟩ := resolutions_in_disc hA hs hs' S hS h
+  obtain ⟨hn, -⟩ := exists_crossing hs'
+  obtain ⟨e, he⟩ := exists_corners hA hs'
+  have hp := isPolygonStep_loop hA hs' S h
+  obtain ⟨f, hf⟩ := E'.exists_pieceAt (r := R) (x := .inr (crossingIndex hs', 7)) (by
+    rw [pieceThickness_ladder (fun e => hA.2.2.2.2.1 e), h.2]; decide)
+  have hmid : (1 / 2 : ℝ) • ((E'.resolution R).tail f + (E'.resolution R).head f) =
+      strandDot := by
+    show (1 / 2 : ℝ) • (E'.pieceTail (E'.pieceAt R f) + E'.pieceHead (E'.pieceAt R f)) = _
+    rw [hf]
+    simp [DrawnDiagram.pieceTail, DrawnDiagram.pieceHead, hn, nodePoints,
+        ladderSource, ladderTarget, intPoint, FoamCat.StandardCurl.strandDot]
+    norm_num
+  obtain ⟨W, hshape, hdots, hM⟩ := exists_dotted_polygonStep hp.symm
+    (E'.isDualWeb_resolution N R) (E.isDualWeb_resolution N r) i j (1 / 4) _
+    (hmid ▸ lower_dot hp.symm (dotPower i) f)
+    (fun γ' _ => γ' f) (fun c => hp.symm.bottomPigments_polygonStep (dotPower i) c f)
+  refine ⟨W, fun a => isRealizedBy_of_shape
+    (fun k => interior_subset (hull_corners_subset (subset_convexHull ℝ _ ⟨_, rfl⟩)).1)
+    (isPolygonShaped_polygonStep _ 1) hshape rfl rfl hdots q₂ q₁ q₄ q₃ q₆ q₅ q₇.symm, ?_⟩
+  rw [← SlabFoam.map_toSlab (E'.isDualWeb_resolution N R) (E.isDualWeb_resolution N r)]
+  convert SlabFoam.hasColourBlock_map W.toSlab (E'.isDualWeb_resolution N R)
+    (E.isDualWeb_resolution N r) using 1
+  ext z g
+  refine Eq.trans ?_ (hM z.1 g.1).symm
+  rw [(colourMatrix_polygonStep_cast e he hp (S.isCycleStep_loop hA.2.2.2.2.1 h hc false)
+    (S.hasExits_loop hA.2.2.2.2.1 h hc false) (dotPower i)).2]
+  simp only [Matrix.of_apply, colourBlock, Matrix.submatrix_apply]
+  congr 4
+  rw [pigment_exit hA.2.2.2.2.1 h.2 z, ← hf]
+  exact E'.pieceColour_pieceAt _ f
+
+end Foams
+
+end FloerLinks.RightCurl

@@ -1,0 +1,224 @@
+import Canon.AlgebraicGeometry.Adic.ProEtale.DeRham
+import Canon.AlgebraicGeometry.Adic.ProEtale.DeRham.Sanity
+import Mathlib.Algebra.Polynomial.Derivation
+import Mathlib.NumberTheory.Padics.PadicIntegers
+
+universe u
+
+open TensorProduct Module PeriodSheaf Polynomial
+
+noncomputable section
+
+namespace NT.Witnesses.AlgebraicGeometry.Adic.ProEtale.DeRham
+
+section RankOne
+
+variable {R B ΩB : Type*} [CommRing R] [CommRing B] [Algebra R B] [AddCommGroup ΩB]
+  [Module B ΩB] [Module R ΩB]
+
+/-- If `ι u ∧ ι v = 0` for all `u, v ∈ Ω_B`, then `ω ∧ x = 0`. -/
+theorem wedgeLeft_eq_zero_of_rankOne (h : ∀ u v : ΩB, ExteriorAlgebra.ι B u *
+    ExteriorAlgebra.ι B v = 0) (M : Type*) [AddCommGroup M] [Module B M] (ω : ΩB)
+    (x : ΩB ⊗[B] M) : wedgeLeft M ω x = 0 := by
+  induction x using TensorProduct.induction_on with
+  | zero => exact map_zero _
+  | tmul u m => rw [wedgeLeft, LinearMap.rTensor_tmul, LinearMap.comp_apply,
+      LinearMap.mulLeft_apply, h, zero_tmul]
+  | add x y hx hy => rw [map_add, hx, hy, add_zero]
+
+/-- `∇ = D ⊗ 1` on `B` itself, for a derivation `D : B → Ω_B` with `⋀² Ω_B = 0`: an integrable
+connection (`∇₁ = 0`). -/
+def rankOneConn (D : Derivation R B ΩB)
+    (h : ∀ u v : ΩB, ExteriorAlgebra.ι B u * ExteriorAlgebra.ι B v = 0) :
+    IntegrableConnection (⇑D) B where
+  toFun := AddMonoidHom.mk' (fun a => D a ⊗ₜ (1 : B)) fun a b => by rw [map_add, add_tmul]
+  leibniz b m := by
+    simp only [AddMonoidHom.mk'_apply]
+    rw [smul_eq_mul b m, Derivation.leibniz]
+    simp only [add_tmul, smul_tmul', smul_tmul]
+    rw [smul_eq_mul m 1, mul_one]
+  integrable := ⟨0, fun b x => by simp [wedgeLeft_eq_zero_of_rankOne h],
+    fun b m => by simp [wedgeLeft_eq_zero_of_rankOne h], fun m => rfl⟩
+
+theorem rankOneConn_apply (D : Derivation R B ΩB)
+    (h : ∀ u v : ΩB, ExteriorAlgebra.ι B u * ExteriorAlgebra.ι B v = 0) (a : B) :
+    (rankOneConn D h).toFun a = D a ⊗ₜ 1 := rfl
+
+end RankOne
+
+/-- `d/dX` on `ℚ_2[X]`, a `ℚ_2`-derivation. -/
+abbrev dX : Derivation ℚ_[2] ℚ_[2][X] ℚ_[2][X] := derivative'
+
+/-- `O_X` of the affine line over `ℚ_2` with `∇ = d/dX`: an integrable connection.
+Model: `O_X` with `∇ = d` (Scholze, Definition 7.4). -/
+def affineLineConn : IntegrableConnection (⇑dX) ℚ_[2][X] :=
+  rankOneConn dX DeRhamSanity.ι_mul_ι_eq_zero
+
+theorem affineLineConn_apply (f : ℚ_[2][X]) :
+    affineLineConn.toFun f = derivative f ⊗ₜ 1 := rfl
+
+/-- `O_X` of the affine line over `ℚ_2` with `∇ = d/dX` and `Fil⁰ = O_X`, `Fil¹ = 0`: a filtered
+module with integrable connection.
+Model: `O_X` with `Fil⁰ = O_X`, `Fil¹ = 0`, `∇ = d` (Scholze, Definition 7.4). -/
+def affineLineFilteredConn : FilteredConnection dX ℚ_[2][X] :=
+  (DeRhamSanity.exists_filteredConnection_structureSheaf dX 0).choose
+
+theorem affineLineFilteredConn_apply (f : ℚ_[2][X]) :
+    affineLineFilteredConn.toFun f = derivative f ⊗ₜ 1 :=
+  (DeRhamSanity.exists_filteredConnection_structureSheaf dX 0).choose_spec.1 f
+
+theorem affineLineFilteredConn_fil (i : ℤ) :
+    affineLineFilteredConn.fil i = if i ≤ 0 then ⊤ else ⊥ :=
+  (DeRhamSanity.exists_filteredConnection_structureSheaf dX 0).choose_spec.2 i
+
+/-- `∇ ≠ 0`: `∇ X = 1 ⊗ 1`. -/
+theorem affineLineFilteredConn_X :
+    affineLineFilteredConn.toFun X = (1 : ℚ_[2][X]) ⊗ₜ 1 := by
+  rw [affineLineFilteredConn_apply, derivative_X]
+
+section OBdR
+
+variable {W A Binf O : Type u} [CommRing W] [CommRing A] [Algebra W A] [CommRing Binf]
+  [Algebra W Binf] [CommRing O] [Algebra W O]
+
+theorem connectionInfOB_tmul' {Ω : Type u} [AddCommGroup Ω] [Module A Ω] [Module W Ω]
+    [IsScalarTower W A Ω] (d : Derivation W A Ω) (a : A) (b : Binf) :
+    connectionInfOB d Binf (a ⊗ₜ b) = ((1 : A) ⊗ₜ b) ⊗ₜ d a := by
+  simp only [connectionInfOB, LinearEquiv.restrictScalars_toLinearMap, LinearMap.coe_comp,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, Function.comp_apply,
+    LinearMap.rTensor_tmul, Derivation.coeFn_coe, LinearEquiv.trans_apply,
+    AlgebraTensorModule.cancelBaseChange_symm_tmul, comm_tmul]
+
+/-- The Leibniz rule on `OB_inf`. -/
+theorem connectionInfOB_mul' {Ω : Type u} [AddCommGroup Ω] [Module A Ω] [Module W Ω]
+    [IsScalarTower W A Ω] (d : Derivation W A Ω) (x y : A ⊗[W] Binf) :
+    connectionInfOB d Binf (x * y) =
+      x • connectionInfOB d Binf y + y • connectionInfOB d Binf x := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp only [zero_mul, map_zero, zero_smul, smul_zero, add_zero]
+  | add x x' hx hx' => simp only [add_mul, map_add, hx, hx', add_smul, smul_add]; abel
+  | tmul a b =>
+    induction y using TensorProduct.induction_on with
+    | zero => simp only [mul_zero, map_zero, smul_zero, zero_smul, add_zero]
+    | add y y' hy hy' => simp only [mul_add, map_add, hy, hy', smul_add, add_smul]; abel
+    | tmul a' b' =>
+      simp only [Algebra.TensorProduct.tmul_mul_tmul, connectionInfOB_tmul', Derivation.leibniz,
+        tmul_add, TensorProduct.tmul_smul, TensorProduct.smul_tmul', smul_eq_mul]
+      rw [mul_comm b' b]
+
+end OBdR
+
+section Generator
+
+/-- If `Ω_B` is generated by one element, then `ι u ∧ ι v = 0` for all `u, v ∈ Ω_B`. -/
+theorem ι_mul_ι_of_generator {B ΩB : Type*} [CommRing B] [AddCommGroup ΩB] [Module B ΩB]
+    {g : ΩB} (hg : ∀ z : ΩB, ∃ b : B, z = b • g) (u v : ΩB) :
+    ExteriorAlgebra.ι B u * ExteriorAlgebra.ι B v = 0 := by
+  obtain ⟨b, rfl⟩ := hg u
+  obtain ⟨c, rfl⟩ := hg v
+  rw [map_smul, map_smul, smul_mul_smul_comm, ExteriorAlgebra.ι_sq_zero, smul_zero]
+
+/-- The horizontal elements of `rankOneConn D h` are killed by `D`. -/
+theorem eq_zero_of_rankOneConn {R B ΩB : Type*} [CommRing R] [CommRing B] [Algebra R B]
+    [AddCommGroup ΩB] [Module B ΩB] [Module R ΩB] (D : Derivation R B ΩB)
+    (h : ∀ u v : ΩB, ExteriorAlgebra.ι B u * ExteriorAlgebra.ι B v = 0) (a : B)
+    (ha : (rankOneConn D h).toFun a = 0) : D a = 0 := by
+  have h2 := congrArg (TensorProduct.rid B ΩB) ha
+  rwa [rankOneConn_apply, map_zero, TensorProduct.rid_tmul, one_smul] at h2
+
+end Generator
+
+section OBdRPlus
+
+open ComplementaryLemmas
+
+variable (p : ℕ) {W A Ainf O Ω : Type u} [CommRing W] [CommRing A] [Algebra W A] [CommRing Ainf]
+  [Algebra W Ainf] [CommRing O] [Algebra W O] [IsAdicComplete (Ideal.span {(p : O)}) O]
+  [AddCommGroup Ω] [Module A Ω] [Module W Ω] [IsScalarTower W A Ω]
+
+/-- The Leibniz rule on `OB_dR⁺`: `∇(xy) = x ∇y + y ∇x`. -/
+theorem connection_mul' (ι : A →ₐ[W] O) (θ : Ainf →ₐ[W] O) (d : Derivation W A Ω)
+    (x y : OBdRPlus p ι θ) :
+    connection p ι θ d (x * y) = x • connection p ι θ d y + y • connection p ι θ d x := by
+  first
+  | exact Derivation.leibniz _ x y
+  | exact connection_mul p ι θ d x y
+  | exact connection_leibniz p ι θ d x y
+
+/-- The connection of `OB_dR⁺` as a `W`-derivation `OB_dR⁺ → OB_dR⁺ ⊗ Ω¹`. -/
+def connectionDerivation (ι : A →ₐ[W] O) (θ : Ainf →ₐ[W] O) (d : Derivation W A Ω) :
+    Derivation W (OBdRPlus p ι θ) (OBdRPlusOmega p ι θ Ω) :=
+  Derivation.mk' (connection p ι θ d) (connection_mul' p ι θ d)
+
+/-- `⋀² (OB_dR⁺ ⊗ Ω¹) = 0` when `OB_dR⁺ ⊗ Ω¹` is generated by one element `g`. -/
+theorem ι_mul_ι_oBdRPlusOmega_self (ι : A →ₐ[W] O) (θ : Ainf →ₐ[W] O)
+    {g : OBdRPlusOmega p ι θ Ω}
+    (hg : ∀ z : OBdRPlusOmega p ι θ Ω, ∃ b : OBdRPlus p ι θ, z = b • g)
+    (u v : OBdRPlusOmega p ι θ Ω) :
+    ExteriorAlgebra.ι (OBdRPlus p ι θ) u * ExteriorAlgebra.ι (OBdRPlus p ι θ) v = 0 :=
+  ι_mul_ι_of_generator hg u v
+
+/-- `OB_dR⁺` itself, with its own connection, when `OB_dR⁺ ⊗ Ω¹` is generated by one element `g`
+(one-dimensional `X`). -/
+def oBdRPlusSelf (ι : A →ₐ[W] O) (θ : Ainf →ₐ[W] O) (d : Derivation W A Ω)
+    {g : OBdRPlusOmega p ι θ Ω}
+    (hg : ∀ z : OBdRPlusOmega p ι θ Ω, ∃ b : OBdRPlus p ι θ, z = b • g) :
+    OBdRPlusModule p ι θ d (OBdRPlus p ι θ) where
+  toIntegrableConnection :=
+    rankOneConn (connectionDerivation p ι θ d) (ι_mul_ι_oBdRPlusOmega_self p ι θ hg)
+  finite := inferInstance
+  free := inferInstance
+
+/-- `∇_M b ≠ 0` in `oBdRPlusSelf` as soon as `∇ b ≠ 0` in `OB_dR⁺ ⊗ Ω¹`. -/
+theorem oBdRPlusSelf_toFun_ne_zero (ι : A →ₐ[W] O) (θ : Ainf →ₐ[W] O) (d : Derivation W A Ω)
+    {g : OBdRPlusOmega p ι θ Ω}
+    (hg : ∀ z : OBdRPlusOmega p ι θ Ω, ∃ b : OBdRPlus p ι θ, z = b • g)
+    (b : OBdRPlus p ι θ) (hb : connection p ι θ d b ≠ 0) :
+    (oBdRPlusSelf p ι θ d hg).toFun b ≠ 0 := fun h =>
+  hb (eq_zero_of_rankOneConn (connectionDerivation p ι θ d)
+    (ι_mul_ι_oBdRPlusOmega_self p ι θ hg) b h)
+
+end OBdRPlus
+
+/-- `ℤ_2` is complete for the `2`-adic topology. -/
+instance isAdicComplete_padicInt_two :
+    IsAdicComplete (Ideal.span {((2 : ℕ) : ℤ_[2])}) ℤ_[2] := by
+  rw [← PadicInt.maximalIdeal_eq_span_p (p := 2)]
+  infer_instance
+
+/-- `d/dX` on `ℤ_2[X]`, a `ℤ_2`-derivation. -/
+abbrev dXInt : Derivation ℤ_[2] ℤ_[2][X] ℤ_[2][X] := derivative'
+
+/-- `ev₀ : ℤ_2[X] → ℤ_2`, the origin of the affine line. -/
+abbrev ev0 : ℤ_[2][X] →ₐ[ℤ_[2]] ℤ_[2] := aeval (0 : ℤ_[2])
+
+/-- `θ : ℤ_2 → ℤ_2`. -/
+abbrev theta2 : ℤ_[2] →ₐ[ℤ_[2]] ℤ_[2] := AlgHom.id ℤ_[2] ℤ_[2]
+
+/-- `OB_dR⁺` at the origin of the affine line over `ℤ_2`, free of rank one over itself, with
+`∇ = ∇_{OB_dR⁺}` extending `d/dX`: an `OB_dR⁺`-module with integrable connection, given a
+generator `g` of `OB_dR⁺ ⊗ Ω¹`.
+Model: `OB_dR⁺` with its connection (Scholze, Definition 7.1(ii)). -/
+def oBdRPlusAffineLine {g : OBdRPlusOmega 2 ev0 theta2 ℤ_[2][X]}
+    (hg : ∀ z : OBdRPlusOmega 2 ev0 theta2 ℤ_[2][X], ∃ b : OBdRPlus 2 ev0 theta2, z = b • g) :
+    OBdRPlusModule 2 ev0 theta2 dXInt (OBdRPlus 2 ev0 theta2) :=
+  oBdRPlusSelf 2 ev0 theta2 dXInt hg
+
+
+
+/-- Non-degeneracy: `∇_M (X ⊗ 1) ≠ 0` in `oBdRPlusAffineLine`, given that `∇ (X ⊗ 1) ≠ 0` in
+`OB_dR⁺ ⊗ Ω¹`. -/
+theorem oBdRPlusAffineLine_toFun_X_ne_zero {g : OBdRPlusOmega 2 ev0 theta2 ℤ_[2][X]}
+    (hg : ∀ z : OBdRPlusOmega 2 ev0 theta2 ℤ_[2][X], ∃ b : OBdRPlus 2 ev0 theta2, z = b • g)
+    (hX : connection 2 ev0 theta2 dXInt
+      (algebraMap (ℤ_[2][X] ⊗[ℤ_[2]] ℤ_[2]) (OBdRPlus 2 ev0 theta2) (X ⊗ₜ 1)) ≠ 0) :
+    (oBdRPlusAffineLine hg).toFun
+      (algebraMap (ℤ_[2][X] ⊗[ℤ_[2]] ℤ_[2]) (OBdRPlus 2 ev0 theta2) (X ⊗ₜ 1)) ≠ 0 := by
+  exact oBdRPlusSelf_toFun_ne_zero 2 ev0 theta2 dXInt hg _ hX
+  try
+  change TensorProduct.rid (OBdRPlus ev0 theta2) _ (connection ev0 theta2
+    (dX.restrictScalars ℤ_[2]) (algebraMap (ℚ_[2][X] ⊗[ℤ_[2]] ℤ_[2]) (OBdRPlus ev0 theta2)
+      (X ⊗ₜ 1)) ⊗ₜ 1) = TensorProduct.rid (OBdRPlus ev0 theta2) _ 0 at h2
+  rwa [map_zero, TensorProduct.rid_tmul, one_smul] at h2
+
+end NT.Witnesses.AlgebraicGeometry.Adic.ProEtale.DeRham

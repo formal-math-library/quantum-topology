@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integrals in Finite-Dimensional Hopf Algebras: The Larson–Sweedler Theorem</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-jk-1">JK 1. The Larson–Sweedler theorems for finite-dimensional Hopf algebras</a></summary><ol><li><a href="#art-jk-1-1">1.1 Statements of the theorems</a> <span class="n">4</span></li><li><a href="#art-jk-1-2">1.2 Derivation of the four theorems</a> <span class="n">4</span></li><li><a href="#art-jk-1-3">1.3 The dual as a Hopf module and its integrals</a> <span class="n">12</span></li><li><a href="#art-jk-1-4">1.4 Maschke's theorem for Hopf algebras</a> <span class="n">4</span></li><li><a href="#art-jk-1-5">1.5 Integrals and Frobenius traces</a> <span class="n">3</span></li><li><a href="#art-jk-1-6">1.6 Elements of the tensor square</a> <span class="n">2</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>Integrals in Finite-Dimensional Hopf Algebras: The Larson–Sweedler Theorem</h1><p class="by">The background for <em>Larson–Sweedler theorem on integrals in Hopf algebras</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="larson-sweedler-integrals.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>An integral in a Hopf algebra is an element that every other element multiplies as a scalar, the scalar being given by the counit. This book shows how much of the structure of a finite-dimensional Hopf algebra over a field can be read from its integrals. It leads to four main results, each treated in Etingof, Gelaki, Nikshych and Ostrik (2015):</p><ul><li>the uniqueness of left integrals, <a href="#B7430d869">Theorem JK 1.5</a>;</li><li>the Frobenius property, <a href="#B6a6dc5f3">Theorem JK 1.6</a>;</li><li>the invertibility of the antipode, <a href="#Bd714596b">Theorem JK 1.7</a>;</li><li>the Maschke theorem, which decides semisimplicity by the value of the counit on left integrals, <a href="#Bdf969ac4">Theorem JK 1.8</a>.</li></ul><p>The first three results share one method. The linear dual of the Hopf algebra carries an action and a coaction, and the coinvariants of the coaction have dimension one. A non-zero form obtained from them leads to the integrals, to the Frobenius property and to the injectivity of the antipode. The fourth result combines a Maschke-type argument with the existence and uniqueness of left integrals.</p><p>The reader is assumed to know linear algebra over a field, tensor products and linear duals, modules over a ring and semisimplicity, and the basic language of Hopf algebras: comultiplication, counit and antipode. Some definitions are stated over a commutative ring, but the main results concern a field.</p><p>The book consists of a single chapter, <a href="#ch-jk-1">Chapter JK 1</a>, which holds both the preparatory material and the main results. There is no separate background chapter, and the chapter relies on no other. The main results stand in <a href="#art-jk-1-2">Section 1.2</a>, ahead of several definitions that they need. A reader new to the subject may therefore begin with the definitions of left and right integrals, <a href="#Bbaedbcf9">Definition JK 1.26</a> and <a href="#B81497573">Definition JK 1.27</a>, and of a Frobenius trace, <a href="#B9bcd2032">Definition JK 1.25</a>. The action and coaction on the dual, <a href="#Ba4e2a657">Definition JK 1.10</a> and <a href="#B688343e7">Definition JK 1.12</a>, can then be read as the proofs call for them.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>In the main results \(k\) is a field and \(H\) is a finite-dimensional Hopf algebra over \(k\). Individual definitions may allow a more general base, and each states its own hypotheses.</p></li><li><p>The comultiplication, counit and antipode of \(H\) are written \(\Delta\), \(\varepsilon\) and \(S\). The comultiplication is expanded as \(\Delta(x)=\sum x_{(1)}\otimes x_{(2)}\).</p></li><li><p>The linear dual of \(H\) is written \(H^{*}\). Its elements are called forms on \(H\).</p></li><li><p>Let \(\varepsilon\colon A\to R\) be an algebra map. The left integrals of \(A\) for \(\varepsilon\) are the elements \(I\in A\) with \(xI=\varepsilon(x)I\) for every \(x\in A\). They form a submodule \(\int^{l}_{A}\) of \(A\) itself, not of its dual, and the definition allows it to be zero.</p> <span class="at">(<a href="#Bbaedbcf9">Definition JK 1.26</a>)</span></li><li><p>The right integrals of \(A\) for \(\varepsilon\) are the elements \(I\in A\) with \(Ix=\varepsilon(x)I\) for every \(x\in A\). They form the submodule \(\int^{r}_{A}\).</p> <span class="at">(<a href="#B81497573">Definition JK 1.27</a>)</span></li><li><p>When integrals of a Hopf algebra are mentioned without naming an algebra map, the map is the counit.</p></li><li><p>A Frobenius trace on a finite-dimensional algebra \(A\) over a field is a linear form \(\theta\) whose kernel contains no non-zero left ideal. The pair \((A,\theta)\) is then a Frobenius algebra.</p> <span class="at">(<a href="#B9bcd2032">Definition JK 1.25</a>)</span></li><li><p>The algebra \(H\) acts on \(H^{*}\) through the antipode, by \((h\cdot f)(x)=f(S(h)\,x)\).</p> <span class="at">(<a href="#Ba4e2a657">Definition JK 1.10</a>)</span></li><li><p>The slice map sends a form \(f\) on \(H\) to the endomorphism \(x\mapsto\sum f(x_{(1)})\,x_{(2)}\) of \(H\). The form is applied to the first tensor factor.</p> <span class="at">(<a href="#Bcea2c05b">Definition JK 1.11</a>)</span></li><li><p>The coaction of \(H\) on \(H^{*}\) takes values in \(H\otimes_k H^{*}\) and is written \(f\mapsto\sum f_{(-1)}\otimes f_{(0)}\). It is determined by \(\sum f_{(0)}(x)\,f_{(-1)}=\sum f(x_{(1)})\,x_{(2)}\) for all \(x\in H\), where \(H\) is finitely generated and projective over \(k\).</p> <span class="at">(<a href="#B688343e7">Definition JK 1.12</a>)</span></li><li><p>For a linear map \(\rho\colon M\to H\otimes_k M\), the coinvariants \(M^{\mathrm{co}\,H}\) are the elements \(m\in M\) with \(\rho(m)=1\otimes m\).</p> <span class="at">(<a href="#B18797561">Definition JK 1.9</a>)</span></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-jk-1">Chapter JK 1. The Larson–Sweedler theorems for finite-dimensional Hopf algebras</a> <span class="role">main results</span><ol><li><a href="#art-jk-1-1">1.1 Statements of the theorems</a> <span class="n">4</span></li><li><a href="#art-jk-1-2">1.2 Derivation of the four theorems</a> <span class="n">4</span></li><li><a href="#art-jk-1-3">1.3 The dual as a Hopf module and its integrals</a> <span class="n">12</span></li><li><a href="#art-jk-1-4">1.4 Maschke's theorem for Hopf algebras</a> <span class="n">4</span></li><li><a href="#art-jk-1-5">1.5 Integrals and Frobenius traces</a> <span class="n">3</span></li><li><a href="#art-jk-1-6">1.6 Elements of the tensor square</a> <span class="n">2</span></li></ol></li></ol></section><section class="chap" id="ch-jk-1"><h2 class="mj"><span class="no">Chapter JK 1.</span> The Larson–Sweedler theorems for finite-dimensional Hopf algebras <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This is the only chapter of the book. It relies on no other chapter, and it holds all four main results, which are found in <a href="#art-jk-1-2">Section 1.2</a>. The definitions and auxiliary results behind them come after the theorems, so the order of the text is not the order of the argument.</p><p>A reader who prefers to meet each notion before it is used can begin with <a href="#art-jk-1-5">Section 1.5</a>, where integrals and Frobenius traces are defined. Next comes <a href="#art-jk-1-3">Section 1.3</a>, which prepares the first three theorems and supplies the existence and uniqueness of left integrals used in the fourth. The rest of the criterion for semisimplicity is prepared by <a href="#art-jk-1-6">Section 1.6</a> and then <a href="#art-jk-1-4">Section 1.4</a>. The theorems themselves can be read last.</p><p>Five items are worth looking for. <a href="#Bbaedbcf9">Definition JK 1.26</a> and <a href="#B9bcd2032">Definition JK 1.25</a> fix the two notions around which the chapter is built. <a href="#B048db049">Theorem JK 1.13</a> is the dimension count on which the study of the dual turns. <a href="#Bb41a4402">Lemma JK 1.29</a> gives semisimplicity for modules over an algebra with a suitable tensor, and <a href="#B8c8ab9db">Proposition JK 1.23</a> draws the consequence for Hopf algebras.</p></div><div class="intro"><p>This chapter establishes four properties of a finite-dimensional Hopf algebra \(H\) over a field \(k\). Its left integrals form a line (<a href="#Be13c4519">Theorem JK 1.1</a>). It is a Frobenius algebra (<a href="#B1a92cd11">Theorem JK 1.2</a>). Its antipode is bijective (<a href="#Ba4188668">Theorem JK 1.3</a>). It is semisimple exactly when the counit is non-zero on some left integral (<a href="#Be38209f8">Theorem JK 1.4</a>). The first of these also gives a line of right integrals.</p>
+<p>The chapter first fixes the definitions. The left and right integrals of an algebra for a character are submodules of the algebra itself (<a href="#Bbaedbcf9">Definition JK 1.26</a> and <a href="#B81497573">Definition JK 1.27</a>). The definitions do not assert that a non-zero integral exists. A Frobenius trace is a linear form whose kernel contains no non-zero left ideal (<a href="#B9bcd2032">Definition JK 1.25</a>).</p>
+<p>The argument for the first three results goes through the linear dual \(H^{*}\). The algebra \(H\) acts on \(H^{*}\) by \((h\cdot f)(x)=f(S(h)\,x)\) (<a href="#Ba4e2a657">Definition JK 1.10</a>). There is also a coaction of \(H\) on \(H^{*}\) (<a href="#B688343e7">Definition JK 1.12</a>), built from the slice map (<a href="#Bcea2c05b">Definition JK 1.11</a>). Its coinvariants (<a href="#B18797561">Definition JK 1.9</a>) have dimension one (<a href="#B048db049">Theorem JK 1.13</a>). So there is a non-zero form \(\varphi\) on \(H\) with \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\) (<a href="#Bed2c4893">Proposition JK 1.14</a>). For such a form, the map \(h\mapsto h\cdot\varphi\) is a bijection of \(H\) onto \(H^{*}\) (<a href="#Bbb9c4d85">Lemma JK 1.16</a>). Hence the antipode is injective (<a href="#Bc697e1a9">Lemma JK 1.17</a>). The map \(h\mapsto\varphi(h\,\cdot)\) is also a bijection, so \(H\) is a Frobenius algebra (<a href="#B86e3e5a8">Proposition JK 1.20</a>). The same form yields a left integral \(\Lambda\), and every left integral is a multiple of it (<a href="#B9bc112e1">Proposition JK 1.18</a> and <a href="#Bc4626261">Proposition JK 1.19</a>).</p>
+<p>The argument for semisimplicity is of Maschke type. A left integral \(\Lambda\) gives a tensor \(u=\sum\Lambda_{(1)}\otimes S(\Lambda_{(2)})\) that commutes with \(H\) in the sense \((h\otimes 1)\,u=u\,(1\otimes h)\) (<a href="#B60d3b2e1">Lemma JK 1.21</a>). If \(\varepsilon(\Lambda)=1\), there is such a tensor whose tensor factors multiply to \(1\) (<a href="#Be8b7df75">Proposition JK 1.22</a>). Every module over an algebra with such a tensor is semisimple (<a href="#Bb41a4402">Lemma JK 1.29</a>). The proof averages a linear retraction into a module retraction (<a href="#Bf6fa5a4b">Lemma JK 1.28</a>). So a left integral with non-zero counit makes \(H\) semisimple (<a href="#B8c8ab9db">Proposition JK 1.23</a>). Conversely, a semisimple algebra with a character has a left integral of counit one (<a href="#Bb423857e">Proposition JK 1.24</a>).</p>
+<p>This chapter uses no results of other chapters. The standing notation is as follows. The letter \(k\) is a field, and \(H\) is a Hopf algebra over \(k\) with coproduct \(\Delta\), counit \(\varepsilon\) and antipode \(S\). Sweedler notation writes \(\Delta(x)=\sum x_{(1)}\otimes x_{(2)}\). The dual is \(H^{*}=\operatorname{Hom}_k(H,k)\). The left integrals \(\int^{l}_{H}\) and right integrals \(\int^{r}_{H}\) are elements of \(H\), so one speaks of integrals in \(H\). The coinvariants of the coaction on \(H^{*}\) are forms on \(H\).</p>
+</div></div><section class="sec" id="art-jk-1-1"><h3 class="mj"><span class="no">1.1</span> Statements of the theorems</h3><div class="mj"><div class="glue"><p>The four theorems are placed first so that the aim of the chapter is visible before any of the constructions. Two notions in them may be new to the reader, integrals and Frobenius traces, and both are defined in <a href="#art-jk-1-5">Section 1.5</a>. The proofs here are short because they rest on <a href="#art-jk-1-2">Section 1.2</a>, which treats the same four properties in the same order. No later section depends on this one.</p></div></div><section class="sub mj"><h4>The Larson–Sweedler theorems</h4><p class="pre">This section states the Larson–Sweedler theorem on integrals for a finite-dimensional Hopf algebra over a field. It states that the integrals form a line, that the algebra is Frobenius, that the antipode is bijective, and Maschke's criterion for semisimplicity.</p><div class="item theorem"><div class="env theorem" id="Be13c4519"><span class="env-head">Theorem JK 1.1.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Write \(\varepsilon\) for the counit of \(H\).</p>
+<p>The following two statements hold.</p>
+<ol>
+<li>The left integrals \(\int^{l}_{H}\) have dimension one over \(k\). There is a non-zero \(\Lambda\in \int^{l}_{H}\) such that every \(\Lambda'\in \int^{l}_{H}\) equals \(c\Lambda\) for some \(c\in k\).</li>
+<li>The right integrals \(\int^{r}_{H}\) have dimension one over \(k\). There is a non-zero \(\Lambda\in \int^{r}_{H}\) such that every \(\Lambda'\in \int^{r}_{H}\) equals \(c\Lambda\) for some \(c\in k\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 144.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.finrank_leftIntegrals_eq_one</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Statements.lean:22–35</span></summary><pre><code>/-- The left integrals of a finite-dimensional Hopf algebra over a field form a line: there is a
+non-zero one, and every other is a scalar multiple of it. So do the right integrals.
+
+Catalogue: qt-thm-w-uniqueness-of-left-integrals-in-a-finite-dimensi
+
+First proved or stated (we believe): Larson, Sweedler (1969), An associative orthogonal bilinear form for Hopf algebras.
+See more: egno-tensor-categories p.144 -/
+theorem finrank_leftIntegrals_eq_one :
+    (Module.finrank k (Bialgebra.counitAlgHom k H).leftIntegrals = 1 ∧
+      ∃ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, Λ ≠ 0 ∧
+        ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, ∃ c : k, Λ' = c • Λ) ∧
+    (Module.finrank k (Bialgebra.counitAlgHom k H).rightIntegrals = 1 ∧
+      ∃ Λ ∈ (Bialgebra.counitAlgHom k H).rightIntegrals, Λ ≠ 0 ∧
+        ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).rightIntegrals, ∃ c : k, Λ' = c • Λ) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B7430d869">Theorem JK 1.5</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B1a92cd11"><span class="env-head">Theorem JK 1.2.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Write \(H^{*}\) for the linear dual of \(H\).</p>
+<p>The following two statements hold.</p>
+<ol>
+<li>There is a \(k\)-linear bijection \(e\colon H\to H^{*}\) with \(e(ax)(y)=e(x)(ya)\) for all \(a,x,y\in H\). It is linear for left multiplication on \(H\) and the action \((a\cdot f)(y)=f(ya)\) on \(H^{*}\).</li>
+<li>There is a \(k\)-linear form \(\theta\colon H\to k\) that is a Frobenius trace, as defined in <a href="#B9bcd2032">Definition JK 1.25</a>.</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 144.</p><p class="firstp"><b>Remark.</b> As best we can tell, this goes back to Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>, where the Frobenius property is recorded as a consequence of their main theorem that was pointed out by the referee; here it is spelled out as a module isomorphism with the dual and as a Frobenius trace.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.exists_linearEquiv_dual_and_isFrobeniusTrace</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Statements.lean:37–47</span></summary><pre><code>/-- A finite-dimensional Hopf algebra `H` over a field is a Frobenius algebra: there is a
+bijection from `H` onto its linear dual that is linear for left multiplication on `H` and the
+action `(a • f) x = f (x * a)` on the dual, and some linear form on `H` is a Frobenius trace.
+
+Catalogue: qt-thm-w-finite-dimensional-hopf-algebras-are-frobenius
+
+First proved or stated (we believe): Larson, Sweedler (1969), An associative orthogonal bilinear form for Hopf algebras.
+See more: egno-tensor-categories p.144 -/
+theorem exists_linearEquiv_dual_and_isFrobeniusTrace :
+    (∃ e : H ≃ₗ[k] Module.Dual k H, ∀ a x y : H, e (a * x) y = e x (y * a)) ∧
+      ∃ θ : H →ₗ[k] k, θ.IsFrobeniusTrace :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B6a6dc5f3">Theorem JK 1.6</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="Ba4188668"><span class="env-head">Theorem JK 1.3.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Let \(S\) be the antipode of \(H\).</p><p>Then \(S\colon H\to H\) is a bijection.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 113.</p><p class="firstp"><b>Remark.</b> As best we can tell, the bijectivity of the antipode of a finite-dimensional Hopf algebra was first proved by Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.antipode_bijective_of_finiteDimensional</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Statements.lean:49–56</span></summary><pre><code>/-- The antipode of a finite-dimensional bialgebra over a field that has one is bijective.
+
+Catalogue: qt-thm-w-invertibility-of-the-antipode-in-finite-dimensio
+
+First proved or stated (we believe): Larson–Sweedler (1969), An associative orthogonal bilinear form for Hopf algebras.
+See more: egno-tensor-categories p.113 -/
+theorem antipode_bijective_of_finiteDimensional :
+    Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#Bd714596b">Theorem JK 1.7</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="Be38209f8"><span class="env-head">Theorem JK 1.4.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Let \(\varepsilon\) be the counit of \(H\). Let \(\int^{l}_{H}\) be the left integrals of \(H\) for \(\varepsilon\), as in <a href="#Bbaedbcf9">Definition JK 1.26</a>.</p>
+<p>The following five statements hold.</p>
+<ol>
+<li>The ring \(H\) is semisimple if and only if \(\varepsilon(\Lambda)\neq 0\) for some \(\Lambda\in \int^{l}_{H}\).</li>
+<li>The ring \(H\) is semisimple if and only if \(\varepsilon(\Lambda)\neq 0\) for every non-zero \(\Lambda\in \int^{l}_{H}\).</li>
+<li>The ring \(H\) is semisimple if and only if \(\Lambda\Lambda\neq 0\) for every non-zero \(\Lambda\in \int^{l}_{H}\).</li>
+<li>The ring \(H\) is semisimple if and only if the following holds. For every non-zero \(\Lambda\in \int^{l}_{H}\) there is a non-zero \(c\in k\) such that \(c\Lambda\) is idempotent.</li>
+<li>For all \(\Lambda,\Lambda'\in \int^{l}_{H}\) with \(\Lambda\neq 0\), there is \(c\in k\) with \(\Lambda'=c\Lambda\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 145.</p><p class="firstp"><b>Remark.</b> As best we can tell, the criterion that \(H\) is semisimple exactly when the counit does not vanish on the left integrals was first proved by Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>; the statement here adds direct reformulations through squares and idempotents, and the uniqueness of integrals up to scalars.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.isSemisimpleRing_iff_counit_leftIntegral_ne_zero</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Statements.lean:58–80</span></summary><pre><code>/-- Maschke's theorem for Hopf algebras: a finite-dimensional Hopf algebra over a field is
+semisimple exactly when its counit is non-zero on some left integral, equivalently on every
+non-zero left integral, these being proportional to one another; equivalently, when the square of
+a non-zero left integral is not zero; equivalently, when it can be normalised to an idempotent.
+
+Catalogue: qt-thm-w-maschke-theorem-for-finite-dimensional-hopf-alge
+
+First proved or stated (we believe): Larson–Sweedler (1969), An associative orthogonal bilinear form for Hopf algebras.
+See more: egno-tensor-categories p.145 -/
+theorem isSemisimpleRing_iff_counit_leftIntegral_ne_zero :
+    (IsSemisimpleRing H ↔
+        ∃ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, Coalgebra.counit (R := k) Λ ≠ 0) ∧
+      (IsSemisimpleRing H ↔
+        ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+          Λ ≠ 0 → Coalgebra.counit (R := k) Λ ≠ 0) ∧
+      (IsSemisimpleRing H ↔
+        ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, Λ ≠ 0 → Λ * Λ ≠ 0) ∧
+      (IsSemisimpleRing H ↔
+        ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+          Λ ≠ 0 → ∃ c : k, c ≠ 0 ∧ IsIdempotentElem (c • Λ)) ∧
+      ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+        ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+          Λ ≠ 0 → ∃ c : k, Λ' = c • Λ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#Bdf969ac4">Theorem JK 1.8</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section></section><section class="sec" id="art-jk-1-2"><h3 class="mj"><span class="no">1.2</span> Derivation of the four theorems</h3><div class="mj"><div class="glue"><p>The main results of the book are proved here by bringing together the separate lines of argument developed later in the chapter. The first three theorems come from the study of the dual in <a href="#art-jk-1-3">Section 1.3</a>. The fourth, <a href="#Bdf969ac4">Theorem JK 1.8</a>, combines the two implications prepared in <a href="#art-jk-1-4">Section 1.4</a> with the existence and uniqueness of left integrals from <a href="#art-jk-1-3">Section 1.3</a>. The terms are those of <a href="#art-jk-1-5">Section 1.5</a>. The statements that open the chapter, in <a href="#art-jk-1-1">Section 1.1</a>, rest on these four theorems.</p></div></div><section class="sub mj"><h4>Proofs of the Larson–Sweedler theorems</h4><p class="pre">This section gives the four main results on integrals of a finite-dimensional Hopf algebra over a field. They say that the integrals form a line, that the algebra is Frobenius, that the antipode is bijective, and that semisimplicity is detected by the counit on a left integral.</p><div class="item theorem"><div class="env theorem" id="B7430d869"><span class="env-head">Theorem JK 1.5.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Write \(\varepsilon\) for the counit of \(H\).</p>
+<p>The following two statements hold.</p>
+<ol>
+<li>The left integrals \(\int^{l}_{H}\) have dimension one over \(k\). There is a non-zero \(\Lambda\in \int^{l}_{H}\) such that every \(\Lambda'\in \int^{l}_{H}\) equals \(c\Lambda\) for some \(c\in k\).</li>
+<li>The right integrals \(\int^{r}_{H}\) have dimension one over \(k\). There is a non-zero \(\Lambda\in \int^{r}_{H}\) such that every \(\Lambda'\in \int^{r}_{H}\) equals \(c\Lambda\) for some \(c\in k\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 144.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.finrank_leftIntegrals_eq_one_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:22–50</span></summary><pre><code>/-- Proof of `finrank_leftIntegrals_eq_one`.
+
+Route: the published proof cites Corollary 6.4.5, that `H` is a Frobenius algebra, which is here
+`Hopf.dualAct_apply_bijective`: a left integral goes under that bijection to a multiple of the
+counit, so `Hopf.exists_leftIntegral_ne_zero` gives a non-zero one and `Hopf.leftIntegral_eq_smul`
+makes all others multiples of it; the antipode carries this to the right integrals
+(`Hopf.exists_rightIntegral_ne_zero`, `Hopf.rightIntegral_eq_smul`). -/
+theorem finrank_leftIntegrals_eq_one_proved :
+    (Module.finrank k (Bialgebra.counitAlgHom k H).leftIntegrals = 1 ∧
+      ∃ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, Λ ≠ 0 ∧
+        ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, ∃ c : k, Λ' = c • Λ) ∧
+    (Module.finrank k (Bialgebra.counitAlgHom k H).rightIntegrals = 1 ∧
+      ∃ Λ ∈ (Bialgebra.counitAlgHom k H).rightIntegrals, Λ ≠ 0 ∧
+        ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).rightIntegrals, ∃ c : k, Λ' = c • Λ) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We first isolate a criterion for a subspace to be a line. Let \(I\) be a subspace of \(H\) and let \(\Lambda\in I\) be non-zero.</p>
+<p>Suppose that every \(\Lambda'\in I\) equals \(c\Lambda\) for some \(c\in k\). Then \(I\) has dimension one over \(k\).</p>
+<p>To see this, we show that \(I\) is the span of \(\Lambda\). The span of \(\Lambda\) lies in \(I\), because \(\Lambda\in I\) and \(I\) is a subspace.</p>
+<p>Conversely, take \(x\in I\) and write \(x=c\Lambda\). Then \(x\) lies in the span of \(\Lambda\).</p>
+<p>So \(I\) is the span of a single non-zero vector. Mathlib's <code>finrank_span_singleton</code> says that such a span has dimension one.</p>
+<p>Next we produce generators. By <code class="lo">Hopf.exists_leftIntegral_ne_zero</code>, there is a non-zero \(\Lambda\in\int^{l}_{H}\).</p>
+<p>By <code class="lo">Hopf.exists_rightIntegral_ne_zero</code>, there is a non-zero \(\Gamma\in\int^{r}_{H}\).</p>
+<p>By <a href="#Bc4626261">Proposition JK 1.19</a>, every \(\Lambda'\in\int^{l}_{H}\) is a scalar multiple of \(\Lambda\). This is the proportionality statement for left integrals.</p>
+<p>By <code class="lo">Hopf.rightIntegral_eq_smul</code>, every \(\Lambda'\in\int^{r}_{H}\) is a scalar multiple of \(\Gamma\). This is the same statement for right integrals.</p>
+<p>Apply the criterion to \(\int^{l}_{H}\) with the generator \(\Lambda\). It shows that the left integrals have dimension one.</p>
+<p>Apply the criterion to \(\int^{r}_{H}\) with the generator \(\Gamma\). It shows that the right integrals have dimension one.</p>
+<p>Together with the non-zero generators and the proportionality statements, this gives both parts of the theorem.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:22–50</span></summary><pre><code> by
+  have key : ∀ (I : Submodule k H) (Λ : H), Λ ∈ I → Λ ≠ 0 →
+      (∀ Λ' ∈ I, ∃ c : k, Λ' = c • Λ) → Module.finrank k I = 1 := by
+    intro I Λ hΛ h0 hmul
+    have hspan : I = Submodule.span k {Λ} := by
+      refine le_antisymm (fun x hx =&gt; ?_) (Submodule.span_le.2 (Set.singleton_subset_iff.2 hΛ))
+      obtain ⟨c, rfl⟩ := hmul x hx
+      exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self Λ)
+    rw [hspan, finrank_span_singleton h0]
+  obtain ⟨Λ, h0, hΛ⟩ := Hopf.exists_leftIntegral_ne_zero (k := k) (H := H)
+  obtain ⟨Γ, g0, hΓ⟩ := Hopf.exists_rightIntegral_ne_zero (k := k) (H := H)
+  have hl : ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, ∃ c : k, Λ' = c • Λ :=
+    fun _ h =&gt; Hopf.leftIntegral_eq_smul h0 hΛ h
+  have hr : ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).rightIntegrals, ∃ c : k, Λ' = c • Γ :=
+    fun _ h =&gt; Hopf.rightIntegral_eq_smul g0 hΓ h
+  exact ⟨⟨key _ Λ hΛ h0 hl, Λ, hΛ, h0, hl⟩, key _ Γ hΓ g0 hr, Γ, hΓ, g0, hr⟩</code></pre></details><p class="used">Used in <a href="#Be13c4519">Theorem JK 1.1</a>.</p></div><div class="item theorem"><div class="env theorem" id="B6a6dc5f3"><span class="env-head">Theorem JK 1.6.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Write \(H^{*}\) for the linear dual of \(H\).</p>
+<p>The following two statements hold.</p>
+<ol>
+<li>There is a \(k\)-linear bijection \(e\colon H\to H^{*}\) with \(e(ax)(y)=e(x)(ya)\) for all \(a,x,y\in H\). It is linear for left multiplication on \(H\) and the action \((a\cdot f)(y)=f(ya)\) on \(H^{*}\).</li>
+<li>There is a \(k\)-linear form \(\theta\colon H\to k\) that is a Frobenius trace, as defined in <a href="#B9bcd2032">Definition JK 1.25</a>.</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 144.</p><p class="firstp"><b>Remark.</b> As best we can tell, this goes back to Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>, where the Frobenius property is recorded as a consequence of their main theorem that was pointed out by the referee; here it is spelled out as a module isomorphism with the dual and as a Frobenius trace.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.exists_linearEquiv_dual_and_isFrobeniusTrace_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:52–67</span></summary><pre><code>/-- Proof of `exists_linearEquiv_dual_and_isFrobeniusTrace`.
+
+Route: a departure from the published proof, which cites Proposition 6.1.3 and the invertibility of
+the distinguished object of a finite tensor category; here the fundamental theorem of Hopf modules
+(`Hopf.coinvEquiv`), applied to the dual of `H`, gives a right integral `φ` on `H` such that
+`x ↦ φ (· * x)` is a bijection (`Hopf.exists_rightIntegralOn_ne_zero`,
+`Hopf.mulRight_apply_bijective`). -/
+theorem exists_linearEquiv_dual_and_isFrobeniusTrace_proved :
+    (∃ e : H ≃ₗ[k] Module.Dual k H, ∀ a x y : H, e (a * x) y = e x (y * a)) ∧
+      ∃ θ : H →ₗ[k] k, θ.IsFrobeniusTrace :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <a href="#Bed2c4893">Proposition JK 1.14</a>, there is a non-zero form \(\varphi\in H^{*}\) with \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\).</p>
+<p>By <code class="lo">Hopf.mulRight_apply_bijective</code>, the map \(H\to H^{*}\) sending \(x\) to the form \(y\mapsto\varphi(yx)\) is a bijection.</p>
+<p>This map is \(k\)-linear, so it is a linear equivalence. We take it as \(e\), so that \(e(x)(y)=\varphi(yx)\).</p>
+<p>We check the compatibility with the action. For \(a,x,y\in H\) we have \(e(ax)(y)=\varphi(y(ax))\).</p>
+<p>By associativity, \(\varphi(y(ax))=\varphi((ya)x)\). This equals \(e(x)(ya)\), which proves the first part.</p>
+<p>For the second part we show that \(\varphi\) is a Frobenius trace. Let \(I\) be a left ideal of \(H\) with \(\varphi(a)=0\) for all \(a\in I\).</p>
+<p>We must show that \(I\) is the zero ideal. So let \(a\in I\).</p>
+<p>For every \(y\in H\), the product \(ya\) lies in \(I\), because \(I\) is a left ideal. Hence \(\varphi(ya)=0\).</p>
+<p>This says that \(e(a)(y)=0\) for all \(y\). So \(e(a)=0\).</p>
+<p>The map \(e\) is injective, so \(a=0\). Hence \(I=0\), and \(\varphi\) is a Frobenius trace.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:52–67</span></summary><pre><code> by
+  obtain ⟨φ, h0, hφ⟩ := Hopf.exists_rightIntegralOn_ne_zero (k := k) (H := H)
+  have hbij := Hopf.mulRight_apply_bijective h0 hφ
+  refine ⟨⟨LinearEquiv.ofBijective ((LinearMap.mul k H).compr₂ φ).flip hbij,
+    fun a x y =&gt; by simp [mul_assoc]⟩, φ, fun I hI =&gt; (Submodule.eq_bot_iff I).2 fun a ha =&gt; ?_⟩
+  refine hbij.1 (LinearMap.ext fun y =&gt; ?_)
+  simpa using hI (y * a) (I.mul_mem_left y ha)</code></pre></details><p class="used">Used in <a href="#B1a92cd11">Theorem JK 1.2</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bd714596b"><span class="env-head">Theorem JK 1.7.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Let \(S\) be the antipode of \(H\).</p><p>Then \(S\colon H\to H\) is a bijection.</p></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 113.</p><p class="firstp"><b>Remark.</b> As best we can tell, the bijectivity of the antipode of a finite-dimensional Hopf algebra was first proved by Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.antipode_bijective_of_finiteDimensional_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:69–76</span></summary><pre><code>/-- Proof of `antipode_bijective_of_finiteDimensional`.
+
+Route: a departure from the published proof, which stabilises the images of the powers of the
+antipode; here `Hopf.antipode_bijective` reads injectivity off the bijection `h ↦ φ (S h * ·)`
+of `H` with its dual, for a non-zero right integral `φ` on `H`. -/
+theorem antipode_bijective_of_finiteDimensional_proved :
+    Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>This is the statement of <code class="lo">Hopf.antipode_bijective</code>. That result says that the antipode of a finite-dimensional Hopf algebra over a field is bijective.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:69–76</span></summary><pre><code>  Hopf.antipode_bijective k H</code></pre></details><p class="used">Used in <a href="#Ba4188668">Theorem JK 1.3</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bdf969ac4"><span class="env-head">Theorem JK 1.8.</span> <p>Let \(k\) be a field in universe \(u\). Let \(H\) be a finite-dimensional \(k\)-vector space in universe \(v\) that is a ring and a Hopf algebra over \(k\). Let \(\varepsilon\) be the counit of \(H\). Let \(\int^{l}_{H}\) be the left integrals of \(H\) for \(\varepsilon\), as in <a href="#Bbaedbcf9">Definition JK 1.26</a>.</p>
+<p>The following five statements hold.</p>
+<ol>
+<li>The ring \(H\) is semisimple if and only if \(\varepsilon(\Lambda)\neq 0\) for some \(\Lambda\in \int^{l}_{H}\).</li>
+<li>The ring \(H\) is semisimple if and only if \(\varepsilon(\Lambda)\neq 0\) for every non-zero \(\Lambda\in \int^{l}_{H}\).</li>
+<li>The ring \(H\) is semisimple if and only if \(\Lambda\Lambda\neq 0\) for every non-zero \(\Lambda\in \int^{l}_{H}\).</li>
+<li>The ring \(H\) is semisimple if and only if the following holds. For every non-zero \(\Lambda\in \int^{l}_{H}\) there is a non-zero \(c\in k\) such that \(c\Lambda\) is idempotent.</li>
+<li>For all \(\Lambda,\Lambda'\in \int^{l}_{H}\) with \(\Lambda\neq 0\), there is \(c\in k\) with \(\Lambda'=c\Lambda\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 145.</p><p class="firstp"><b>Remark.</b> As best we can tell, the criterion that \(H\) is semisimple exactly when the counit does not vanish on the left integrals was first proved by Larson and Sweedler (1969) in <em>An associative orthogonal bilinear form for Hopf algebras</em>; the statement here adds direct reformulations through squares and idempotents, and the uniqueness of integrals up to scalars.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.isSemisimpleRing_iff_counit_leftIntegral_ne_zero_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:78–125</span></summary><pre><code>/-- Proof of `isSemisimpleRing_iff_counit_leftIntegral_ne_zero`.
+
+Route: a departure from the published proof, which cites Corollary 4.2.13, on semisimplicity of a
+category with projective unit; here a left integral of non-zero counit gives a separability
+tensor (`Hopf.isSemisimpleRing_of_integral_of_counit_ne_zero`), and a semisimple `H` has one of
+counit `1` (`Hopf.exists_left_integral_of_isSemisimpleRing`); proportionality is
+`Hopf.leftIntegral_eq_smul`, and the square and the idempotent come from
+`Λ * Λ = ε Λ • Λ`, as in the source. -/
+theorem isSemisimpleRing_iff_counit_leftIntegral_ne_zero_proved :
+    (IsSemisimpleRing H ↔
+        ∃ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, Coalgebra.counit (R := k) Λ ≠ 0) ∧
+      (IsSemisimpleRing H ↔
+        ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+          Λ ≠ 0 → Coalgebra.counit (R := k) Λ ≠ 0) ∧
+      (IsSemisimpleRing H ↔
+        ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals, Λ ≠ 0 → Λ * Λ ≠ 0) ∧
+      (IsSemisimpleRing H ↔
+        ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+          Λ ≠ 0 → ∃ c : k, c ≠ 0 ∧ IsIdempotentElem (c • Λ)) ∧
+      ∀ Λ ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+        ∀ Λ' ∈ (Bialgebra.counitAlgHom k H).leftIntegrals,
+          Λ ≠ 0 → ∃ c : k, Λ' = c • Λ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(I\) for the left integrals \(\int^{l}_{H}\). Every element \(\Lambda\in I\) satisfies \(\Lambda\Lambda=\varepsilon(\Lambda)\Lambda\), by taking \(x=\Lambda\) in the defining identity.</p>
+<p>We first prove the existence criterion, the first statement. Suppose that \(H\) is semisimple. The counit \(\varepsilon\colon H\to k\) is an algebra map.</p>
+<p>By <a href="#Bb423857e">Proposition JK 1.24</a>, there is \(\Lambda\in I\) with \(\varepsilon(\Lambda)=1\). Then \(\varepsilon(\Lambda)\neq 0\).</p>
+<p>Conversely, suppose that \(\varepsilon(\Lambda)\neq 0\) for some \(\Lambda\in I\). Then \(H\) is semisimple by <a href="#B8c8ab9db">Proposition JK 1.23</a>.</p>
+<p>Next we record the proportionality statement, the fifth one. It is exactly <a href="#Bc4626261">Proposition JK 1.19</a>, applied to \(\Lambda\neq 0\) and any \(\Lambda'\in I\).</p>
+<p>Now we prove the second statement. Suppose that \(H\) is semisimple, and let \(\Lambda\in I\) be non-zero with \(\varepsilon(\Lambda)=0\).</p>
+<p>By the first statement there is \(\Lambda_1\in I\) with \(\varepsilon(\Lambda_1)\neq 0\).</p>
+<p>By the proportionality statement, \(\Lambda_1=c\Lambda\) for some \(c\in k\). Then \(\varepsilon(\Lambda_1)=c\,\varepsilon(\Lambda)=0\).</p>
+<p>This contradicts \(\varepsilon(\Lambda_1)\neq 0\). So \(\varepsilon(\Lambda)\neq 0\) for every non-zero \(\Lambda\in I\).</p>
+<p>Conversely, suppose that \(\varepsilon(\Lambda)\neq 0\) for every non-zero \(\Lambda\in I\). By <code class="lo">Hopf.exists_leftIntegral_ne_zero</code>, there is a non-zero \(\Lambda\in I\).</p>
+<p>By hypothesis \(\varepsilon(\Lambda)\neq 0\). So \(H\) is semisimple by the first statement.</p>
+<p>The third statement follows from the second. Take a non-zero \(\Lambda\in I\). Since \(\Lambda\Lambda=\varepsilon(\Lambda)\Lambda\) and \(\Lambda\neq 0\), we have \(\Lambda\Lambda\neq 0\) exactly when \(\varepsilon(\Lambda)\neq 0\).</p>
+<p>Hence the condition \(\Lambda\Lambda\neq 0\) for all non-zero \(\Lambda\in I\) is equivalent to the condition of the second statement.</p>
+<p>For the fourth statement we again compare with the second. Take a non-zero \(\Lambda\in I\) and suppose that \(\varepsilon(\Lambda)\neq 0\).</p>
+<p>Put \(c=\varepsilon(\Lambda)^{-1}\), which is non-zero. Then \((c\Lambda)(c\Lambda)=c^{2}\varepsilon(\Lambda)\Lambda\).</p>
+<p>Since \(c\,\varepsilon(\Lambda)=1\), this equals \(c\Lambda\). So \(c\Lambda\) is idempotent.</p>
+<p>Conversely, suppose that \(c\neq 0\) and \(c\Lambda\) is idempotent, and suppose for contradiction that \(\varepsilon(\Lambda)=0\).</p>
+<p>Then \((c\Lambda)(c\Lambda)=c^{2}\varepsilon(\Lambda)\Lambda=0\). Idempotence gives \(c\Lambda=0\).</p>
+<p>This is impossible, because \(c\neq 0\) and \(\Lambda\neq 0\). So \(\varepsilon(\Lambda)\neq 0\).</p>
+<p>Thus the idempotent condition for all non-zero \(\Lambda\in I\) is equivalent to the condition of the second statement. This gives the fourth statement and completes the proof.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/LarsonSweedler/Proofs.lean:78–125</span></summary><pre><code> by
+  set I := (Bialgebra.counitAlgHom k H).leftIntegrals
+  have hex : IsSemisimpleRing H ↔ ∃ Λ ∈ I, Coalgebra.counit (R := k) Λ ≠ 0 := by
+    refine ⟨fun _ =&gt; ?_, fun ⟨Λ, hΛ, h⟩ =&gt;
+      Hopf.isSemisimpleRing_of_integral_of_counit_ne_zero hΛ h⟩
+    obtain ⟨Λ, hΛ, h1⟩ :=
+      Hopf.exists_left_integral_of_isSemisimpleRing (Bialgebra.counitAlgHom k H)
+    exact ⟨Λ, hΛ, ne_of_eq_of_ne h1 one_ne_zero⟩
+  have hmul : ∀ Λ ∈ I, ∀ Λ' ∈ I, Λ ≠ 0 → ∃ c : k, Λ' = c • Λ :=
+    fun _ hΛ _ hΛ' h0 =&gt; Hopf.leftIntegral_eq_smul h0 hΛ hΛ'
+  have hall : IsSemisimpleRing H ↔ ∀ Λ ∈ I, Λ ≠ 0 → Coalgebra.counit (R := k) Λ ≠ 0 := by
+    refine ⟨fun hs Λ hΛ h0 hε =&gt; ?_, fun h =&gt; ?_⟩
+    · obtain ⟨Λ₁, hΛ₁, h1⟩ := hex.1 hs
+      obtain ⟨c, rfl⟩ := hmul Λ hΛ Λ₁ hΛ₁ h0
+      exact h1 (by rw [map_smul, hε, smul_zero])
+    · obtain ⟨Λ, h0, hΛ⟩ := Hopf.exists_leftIntegral_ne_zero (k := k) (H := H)
+      exact hex.2 ⟨Λ, hΛ, h Λ hΛ h0⟩
+  have hsq : ∀ Λ ∈ I, Λ * Λ = Coalgebra.counit (R := k) Λ • Λ := fun Λ hΛ =&gt; hΛ Λ
+  refine ⟨hex, hall, hall.trans (forall₂_congr fun Λ hΛ =&gt; imp_congr_right fun h0 =&gt; ?_),
+    hall.trans (forall₂_congr fun Λ hΛ =&gt; imp_congr_right fun h0 =&gt; ?_), hmul⟩
+  · rw [hsq Λ hΛ, smul_ne_zero_iff, and_iff_left h0]
+  · refine ⟨fun h =&gt; ⟨(Coalgebra.counit (R := k) Λ)⁻¹, inv_ne_zero h, ?_⟩, ?_⟩
+    · rw [IsIdempotentElem, smul_mul_smul_comm, hsq Λ hΛ, smul_smul, mul_assoc,
+        inv_mul_cancel₀ h, mul_one]
+    · rintro ⟨c, hc, he⟩ hε
+      rw [IsIdempotentElem, smul_mul_smul_comm, hsq Λ hΛ, hε, zero_smul, smul_zero] at he
+      exact smul_ne_zero hc h0 he.symm</code></pre></details><p class="used">Used in <a href="#Be38209f8">Theorem JK 1.4</a>.</p></div></section></section><section class="sec" id="art-jk-1-3"><h3 class="mj"><span class="no">1.3</span> The dual as a Hopf module and its integrals</h3><div class="mj"><div class="glue"><p>This section carries the argument for the first three theorems of <a href="#art-jk-1-2">Section 1.2</a>, and it gives the existence and uniqueness of left integrals that the fourth also uses. It draws on no other section. The first subsection supplies the notion of coinvariants, which the second applies to the dual of the Hopf algebra. There the constructions come first, then the dimension count <a href="#B048db049">Theorem JK 1.13</a>, and then its consequences. Two kinds of integral must be kept apart: the coinvariants are linear forms on the Hopf algebra, while the left integrals obtained at the end are elements of it.</p></div></div><section class="sub mj"><h4>The fundamental theorem of Hopf modules</h4><p class="pre">This section defines the coinvariants of a left coaction of a Hopf algebra on a module. Coinvariants are the elements fixed by the coaction.</p><div class="item definition"><div class="env definition" id="B18797561"><aside class="flag"><b>Hypotheses.</b> The Hopf algebra structure of \(H\) is not used in the definition. It only supplies the module structure on the tensor product \(H\otimes_k M\).</aside><span class="env-head">Definition JK 1.9.</span> <p>Let \(k\) be a commutative semiring and let \(H\) be a semiring that is a Hopf algebra over \(k\). Let \(M\) be a \(k\)-module. Let \(\rho\colon M\to H\otimes_k M\) be a \(k\)-linear map.</p>
+<p>The <em>coinvariants</em> of \(\rho\) form the \(k\)-submodule \(M^{\mathrm{co}\,H}\) of \(M\). It consists of all \(m\in M\) with \(\rho(m)=1\otimes m\).</p>
+<p>Formally it is the locus on which the maps \(\rho\) and \(m\mapsto 1\otimes m\) agree.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.coinvariants</code> <span class="loc">Canon/Lemmas/Hopf/HopfModule.lean:162–164</span></summary><pre><code>/-- The coinvariants of a coaction `ρ` of `H` on `M`: the `m` with `ρ m = 1 ⊗ m`. -/
+def coinvariants (ρ : M →ₗ[k] H ⊗[k] M) : Submodule k M :=
+  LinearMap.eqLocus ρ (TensorProduct.mk k H M 1)</code></pre></details><p class="used">Used in <a href="#B048db049">Theorem JK 1.13</a>, <a href="#Bed2c4893">Proposition JK 1.14</a>.</p></div></section><section class="sub mj"><h4>The Larson–Sweedler theorem</h4><p class="pre">This section sets up the action and the coaction of a Hopf algebra on its linear dual. It shows that right integrals on a finite-dimensional Hopf algebra over a field form a line. It derives the Frobenius property, injectivity of the antipode and uniqueness of left integrals.</p><div class="item definition"><div class="env definition" id="Ba4e2a657"><span class="env-head">Definition JK 1.10.</span> <p>Let \(k\) be a commutative ring and let \(H\) be a ring that is a Hopf algebra over \(k\). Let \(S\) be the antipode of \(H\) and let \(H^{*}\) be the linear dual.</p>
+<p>The <em>action</em> of \(H\) on \(H^{*}\) is the \(k\)-algebra map \(H\to\operatorname{End}_k(H^{*})\) given by \((h\cdot f)(x)=f(S(h)\,x)\) for \(h,x\in H\) and \(f\in H^{*}\).</p>
+<p>The definition verifies that the unit goes to the identity and that products go to composites. The second check uses that \(S\) reverses products.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.dualAct</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:62–72</span></summary><pre><code>/-- The action of a Hopf algebra `H` on its linear dual: `(h • f) x = f (S h * x)`. -/
+def dualAct : H →ₐ[k] Module.End k (Module.Dual k H) :=
+  AlgHom.ofLinearMap
+    (Module.Dual.transpose (R := k) ∘ₗ LinearMap.mul k H ∘ₗ antipode k)
+    (by
+      ext f x
+      simp [Module.Dual.transpose_apply])
+    (by
+      intro x y
+      ext f z
+      simp [Module.Dual.transpose_apply, antipode_mul_antidistrib, mul_assoc])</code></pre></details><p class="used">Used in <a href="#B1401c404">Lemma JK 1.15</a>, <a href="#Bbb9c4d85">Lemma JK 1.16</a>.</p></div><div class="item definition"><div class="env definition" id="Bcea2c05b"><span class="env-head">Definition JK 1.11.</span> <p>Let \(k\) be a commutative ring and let \(H\) be a ring that is a Hopf algebra over \(k\). Let \(S\) be the antipode of \(H\) and let \(H^{*}\) be the linear dual.</p>
+<p>The <em>slice</em> is the \(k\)-linear map \(H^{*}\to\operatorname{End}_k(H)\) that sends a form \(f\) to the endomorphism \(x\mapsto\sum f(x_{(1)})\,x_{(2)}\) of \(H\). Here \(\Delta(x)=\sum x_{(1)}\otimes x_{(2)}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.dualSlice</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:80–84</span></summary><pre><code>/-- The linear map sending a linear form `f` on `H` to the endomorphism `x ↦ ∑ f x₁ • x₂` of
+`H`. -/
+def dualSlice : Module.Dual k H →ₗ[k] Module.End k H :=
+  LinearMap.lcomp k H comul ∘ₗ
+    LinearMap.compRight k (TensorProduct.lid k H).toLinearMap ∘ₗ LinearMap.rTensorHom H</code></pre></details><p class="used">Used in <a href="#B688343e7">Definition JK 1.12</a>.</p></div><div class="item definition"><div class="env definition" id="B688343e7"><span class="env-head">Definition JK 1.12.</span> <p>Let \(k\) be a commutative ring and let \(H\) be a ring that is a Hopf algebra over \(k\). Let \(S\) be the antipode of \(H\) and let \(H^{*}\) be the linear dual. Assume that \(H\) is finitely generated and projective as a \(k\)-module.</p>
+<p>The <em>coaction</em> of \(H\) on \(H^{*}\) is the \(k\)-linear map \(H^{*}\to H\otimes_k H^{*}\) written \(f\mapsto\sum f_{(-1)}\otimes f_{(0)}\).</p>
+<p>It is the composite of the slice from <a href="#Bcea2c05b">Definition JK 1.11</a> with the inverse of the identification of \(H\otimes_k H^{*}\) with \(\operatorname{End}_k(H)\). That identification sends \(h\otimes g\) to \(x\mapsto g(x)\,h\).</p>
+<p>So the element attached to \(f\) is the one with \(\sum f_{(0)}(x)\,f_{(-1)}=\sum f(x_{(1)})\,x_{(2)}\) for all \(x\in H\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.dualCoact</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:110–116</span></summary><pre><code>/-- The coaction of a finitely generated projective Hopf algebra `H` on its linear dual: the
+element `∑ f₋₁ ⊗ f₀` of `H ⊗ H*` attached to `f` is the one with `∑ f₀ x • f₋₁ = ∑ f x₁ • x₂`
+for all `x`. -/
+noncomputable def dualCoact [Module.Finite k H] [Module.Projective k H] :
+    Module.Dual k H →ₗ[k] H ⊗[k] Module.Dual k H :=
+  ((TensorProduct.comm k H (Module.Dual k H)).trans
+    (dualTensorHomEquiv k H H)).symm.toLinearMap ∘ₗ dualSlice k H</code></pre></details><p class="used">Used in <a href="#B048db049">Theorem JK 1.13</a>, <a href="#Bed2c4893">Proposition JK 1.14</a>.</p></div><div class="item theorem"><div class="env theorem" id="B048db049"><aside class="flag"><b>Statement.</b> The dimension statement concerns the coinvariants of the dual coaction. These are linear forms on \(H\), and they are not right integrals lying in \(H\).</aside><span class="env-head">Theorem JK 1.13.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\).</p>
+<p>Let \(\rho\) be the coaction of \(H\) on \(H^{*}\) from <a href="#B688343e7">Definition JK 1.12</a>. Then the coinvariants of \(\rho\), as defined in <a href="#B18797561">Definition JK 1.9</a>, have dimension one over \(k\).</p>
+<p>These coinvariants are the right integrals on \(H\), which are linear forms on \(H\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An associative orthogonal bilinear form for Hopf algebras</em> (1969), as the theorem that the integrals of a finite-dimensional Hopf algebra form a line; here it is phrased for linear forms on \(H\), as coinvariants of a coaction on the dual.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.finrank_coinvariants_dualCoact</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:319–331</span></summary><pre><code>variable (k H) in
+/-- **Larson–Sweedler**: the right integrals on a finite-dimensional Hopf algebra over a field
+form a space of dimension one. -/
+theorem finrank_coinvariants_dualCoact :
+    Module.finrank k (coinvariants (dualCoact k H)) = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(C\) for the coinvariants of \(\rho\), and let \(d\) be the dimension of \(H\). Since \(k\) is a field, \(C\) is a free \(k\)-module.</p>
+<p>By <code class="lo">Hopf.dualCoinvEquiv</code>, there is a linear equivalence \(H\otimes_k C\to H^{*}\), given by \(h\otimes\psi\mapsto\psi(S(h)\,\cdot)\).</p>
+<p>Linear equivalences preserve dimension. So \(\dim(H\otimes_k C)=\dim H^{*}\).</p>
+<p>The dimension of a tensor product is the product of the dimensions. Mathlib's <code>Subspace.dual_finrank_eq</code> says that \(\dim H^{*}=\dim H\).</p>
+<p>Hence \(d\cdot\dim C=d\).</p>
+<p>Next we show that \(d>0\). By <code class="lo">Hopf.one_ne_zero_of_hopfAlgebra</code>, the element \(1\) of \(H\) is non-zero.</p>
+<p>So \(H\) has a non-zero vector, and \(d>0\).</p>
+<p>Cancelling the positive number \(d\) from \(d\cdot\dim C=d\cdot 1\) gives \(\dim C=1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:319–331</span></summary><pre><code> by
+  have : Module.Free k (coinvariants (dualCoact k H)) :=
+    Module.Free.of_divisionRing k (coinvariants (dualCoact k H))
+  have h1 := LinearEquiv.finrank_eq (dualCoinvEquiv k H)
+  rw [Module.finrank_tensorProduct, Subspace.dual_finrank_eq] at h1
+  have h2 : 0 &lt; Module.finrank k H := by
+    have : Nontrivial H := ⟨⟨1, 0, one_ne_zero_of_hopfAlgebra k H⟩⟩
+    exact Module.finrank_pos
+  exact Nat.eq_of_mul_eq_mul_left h2 (by rw [h1, mul_one])</code></pre></details><p class="used">Used in <a href="#Bed2c4893">Proposition JK 1.14</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bed2c4893"><span class="env-head">Proposition JK 1.14.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\).</p>
+<p>Then there is a non-zero \(\varphi\in H^{*}\) with \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\). The sum is the Sweedler expansion \(\Delta(x)=\sum x_{(1)}\otimes x_{(2)}\). The form \(\varphi\) is applied to the left leg.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An associative orthogonal bilinear form for Hopf algebras</em> (1969); the statement here is only the existence half of their theorem on integrals, written for a linear form on \(H\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_rightIntegralOn_ne_zero</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:333–342</span></summary><pre><code>/-- A finite-dimensional Hopf algebra over a field has a nonzero right integral on it: a linear
+form `φ ≠ 0` with `∑ φ x₁ • x₂ = φ x • 1` for all `x`. -/
+theorem exists_rightIntegralOn_ne_zero :
+    ∃ φ : Module.Dual k H, φ ≠ 0 ∧
+      ∀ x : H, TensorProduct.lid k H (φ.rTensor H (comul x)) = φ x • (1 : H) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <a href="#B048db049">Theorem JK 1.13</a>, the coinvariants of the coaction of \(H\) on \(H^{*}\) form a line. Here the coaction is that of <a href="#B688343e7">Definition JK 1.12</a> and the coinvariants are those of <a href="#B18797561">Definition JK 1.9</a>.</p>
+<p>Mathlib's <code>finrank_eq_one_iff'</code> says that a space of dimension one has a non-zero vector that spans it.</p>
+<p>Let \(\varphi\) be such a vector. It is a non-zero element of \(H^{*}\).</p>
+<p>By <code class="lo">Hopf.mem_coinvariants_dualCoact</code>, a form is a coinvariant of the coaction exactly when \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\).</p>
+<p>Since \(\varphi\) is a coinvariant, it satisfies this identity, as required.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:333–342</span></summary><pre><code> by
+  have : Module.Free k (coinvariants (dualCoact k H)) :=
+    Module.Free.of_divisionRing k (coinvariants (dualCoact k H))
+  obtain ⟨v, hv, -⟩ := (finrank_eq_one_iff' (K := k)
+    (V := coinvariants (dualCoact k H))).mp (finrank_coinvariants_dualCoact k H)
+  exact ⟨v, fun h =&gt; hv (Subtype.ext h), mem_coinvariants_dualCoact.mp v.2⟩</code></pre></details><p class="used">Used in <a href="#B6a6dc5f3">Theorem JK 1.6</a>, <a href="#Bc697e1a9">Lemma JK 1.17</a>, <a href="#Bc4626261">Proposition JK 1.19</a>.</p></div><div class="item lemma"><div class="env lemma" id="B1401c404"><span class="env-head">Lemma JK 1.15.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\). Let \(S\) be the antipode of \(H\). Let \(\varphi\in H^{*}\) be non-zero. Suppose \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\).</p>
+<p>Then the map \(H\to H^{*}\) given by \(h\mapsto h\cdot\varphi\) is injective. Here \(h\cdot\varphi\) is the action of <a href="#Ba4e2a657">Definition JK 1.10</a>, so \((h\cdot\varphi)(x)=\varphi(S(h)\,x)\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is due to Larson and Sweedler, in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), as part of their structure theorem for the dual of a finite-dimensional Hopf algebra; the statement here gives only injectivity, for one non-zero integral.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.dualAct_apply_injective</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:357–372</span></summary><pre><code>/-- For a nonzero right integral `φ` on a finite-dimensional Hopf algebra `H` over a field, the
+map `h ↦ φ (S h * ·)` from `H` to its dual is injective. -/
+theorem dualAct_apply_injective {φ : Module.Dual k H} (hφ0 : φ ≠ 0)
+    (hφ : ∀ x : H, TensorProduct.lid k H (φ.rTensor H (comul x)) = φ x • (1 : H)) :
+    Function.Injective fun h : H =&gt; dualAct k H h φ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(C\) for the coinvariants of the coaction of \(H\) on \(H^{*}\). By <code class="lo">Hopf.mem_coinvariants_dualCoact</code>, the identity assumed for \(\varphi\) says that \(\varphi\in C\).</p>
+<p>Let \(\varphi'\) be \(\varphi\), viewed as an element of \(C\). It is non-zero because \(\varphi\) is non-zero.</p>
+<p>Since \(k\) is a field, \(C\) is free. Mathlib's <code>Module.Projective.exists_dual_ne_zero</code> gives a linear form \(g\colon C\to k\) with \(g(\varphi')\neq 0\).</p>
+<p>Now let \(a,b\in H\) with \(a\cdot\varphi=b\cdot\varphi\). We must show that \(a=b\).</p>
+<p>By <code class="lo">Hopf.dualCoinvEquiv</code>, the equivalence \(H\otimes_k C\to H^{*}\) sends \(h\otimes\psi\) to \(h\cdot\psi\). So it sends \(a\otimes\varphi'\) to \(a\cdot\varphi\), and \(b\otimes\varphi'\) to \(b\cdot\varphi\).</p>
+<p>These two images agree. Since the map is injective, \(a\otimes\varphi'=b\otimes\varphi'\) in \(H\otimes_k C\).</p>
+<p>Apply \(\mathrm{id}_H\otimes g\) and then the identification of \(H\otimes_k k\) with \(H\). The tensor \(a\otimes\varphi'\) goes to \(g(\varphi')\,a\).</p>
+<p>Likewise \(b\otimes\varphi'\) goes to \(g(\varphi')\,b\). So \(g(\varphi')\,a=g(\varphi')\,b\).</p>
+<p>Multiplication by the non-zero scalar \(g(\varphi')\) is injective on \(H\). Mathlib's <code>smul_right_injective</code> records this. Hence \(a=b\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:357–372</span></summary><pre><code> by
+  set φ' : coinvariants (dualCoact k H) := ⟨φ, mem_coinvariants_dualCoact.mpr hφ⟩
+  have hφ' : φ' ≠ 0 := fun h =&gt; hφ0 (congrArg Subtype.val h)
+  have : Module.Free k (coinvariants (dualCoact k H)) :=
+    Module.Free.of_divisionRing k (coinvariants (dualCoact k H))
+  obtain ⟨g, hg⟩ := Module.Projective.exists_dual_ne_zero k hφ'
+  intro a b hab
+  have h1 : dualCoinvEquiv k H (a ⊗ₜ[k] φ') = dualCoinvEquiv k H (b ⊗ₜ[k] φ') := hab
+  have h2 := congrArg (fun t =&gt; TensorProduct.rid k H (g.lTensor H t))
+    ((dualCoinvEquiv k H).injective h1)
+  simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul] at h2
+  exact smul_right_injective H hg h2</code></pre></details><p class="used">Used in <a href="#Bbb9c4d85">Lemma JK 1.16</a>, <a href="#Bc697e1a9">Lemma JK 1.17</a>.</p></div><div class="item lemma"><div class="env lemma" id="Bbb9c4d85"><span class="env-head">Lemma JK 1.16.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\). Let \(S\) be the antipode of \(H\). Let \(\varphi\in H^{*}\) be non-zero. Suppose \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\).</p>
+<p>Then the map \(H\to H^{*}\) given by \(h\mapsto h\cdot\varphi\) is a bijection. Here \(h\cdot\varphi\) is the action of <a href="#Ba4e2a657">Definition JK 1.10</a>, so \((h\cdot\varphi)(x)=\varphi(S(h)\,x)\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), as a consequence of their structure theorem for the dual as a Hopf module; the statement here is put in terms of one non-zero integral.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.dualAct_apply_bijective</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:374–382</span></summary><pre><code>/-- For a nonzero right integral `φ` on a finite-dimensional Hopf algebra `H` over a field, the
+map `h ↦ φ (S h * ·)` is a bijection from `H` to its dual. -/
+theorem dualAct_apply_bijective {φ : Module.Dual k H} (hφ0 : φ ≠ 0)
+    (hφ : ∀ x : H, TensorProduct.lid k H (φ.rTensor H (comul x)) = φ x • (1 : H)) :
+    Function.Bijective fun h : H =&gt; dualAct k H h φ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The map \(h\mapsto h\cdot\varphi\) is \(k\)-linear from \(H\) to \(H^{*}\). By <a href="#B1401c404">Lemma JK 1.15</a>, it is injective.</p>
+<p>The spaces \(H\) and \(H^{*}\) have the same finite dimension, by Mathlib's <code>Subspace.dual_finrank_eq</code>.</p>
+<p>Mathlib's <code>LinearMap.injective_iff_surjective_of_finrank_eq_finrank</code> says that an injective linear map between spaces of equal finite dimension is surjective.</p>
+<p>So the map is also surjective, and therefore bijective.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:374–382</span></summary><pre><code> by
+  have h1 : Function.Injective ((dualAct k H).toLinearMap.flip φ) :=
+    dualAct_apply_injective hφ0 hφ
+  exact ⟨h1, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    Subspace.dual_finrank_eq.symm).mp h1⟩</code></pre></details><p class="used">Used in <a href="#B9bc112e1">Proposition JK 1.18</a>, <a href="#B86e3e5a8">Proposition JK 1.20</a>.</p></div><div class="item lemma"><div class="env lemma" id="Bc697e1a9"><span class="env-head">Lemma JK 1.17.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\). Then the antipode \(S\colon H\to H\) is injective.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), where the antipode of a finite-dimensional Hopf algebra is shown to be bijective; the statement here gives only injectivity.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.antipode_injective</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:386–393</span></summary><pre><code>variable (k H) in
+/-- The antipode of a finite-dimensional Hopf algebra over a field is injective. -/
+theorem antipode_injective : Function.Injective (antipode k : H → H) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <a href="#Bed2c4893">Proposition JK 1.14</a>, there is a non-zero \(\varphi\in H^{*}\) with \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\).</p>
+<p>Let \(a,b\in H\) with \(S(a)=S(b)\). We must show that \(a=b\).</p>
+<p>For every \(x\in H\), we have \((a\cdot\varphi)(x)=\varphi(S(a)\,x)\). Since \(S(a)=S(b)\), this equals \(\varphi(S(b)\,x)=(b\cdot\varphi)(x)\).</p>
+<p>So \(a\cdot\varphi=b\cdot\varphi\) as forms.</p>
+<p>By <a href="#B1401c404">Lemma JK 1.15</a>, the map \(h\mapsto h\cdot\varphi\) is injective. Hence \(a=b\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:386–393</span></summary><pre><code> by
+  obtain ⟨φ, hφ0, hφ⟩ := exists_rightIntegralOn_ne_zero (k := k) (H := H)
+  intro a b hab
+  apply dualAct_apply_injective hφ0 hφ
+  ext x
+  simp [hab]</code></pre></details></div><div class="item proposition"><div class="env proposition" id="B9bc112e1"><span class="env-head">Proposition JK 1.18.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\). Let \(S\) be the antipode and \(\varepsilon\) the counit of \(H\). Let \(\varphi\in H^{*}\) be non-zero. Suppose \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\).</p>
+<p>Then there is \(\Lambda\in H\) with \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in H\) and \(\varphi(S(\Lambda))=1\). Moreover every \(\Lambda'\in H\) with \(x\Lambda'=\varepsilon(x)\Lambda'\) for all \(x\) equals \(\varphi(S(\Lambda'))\,\Lambda\).</p>
+<p>Thus \(\Lambda\) is a left integral in \(H\), and the other left integrals are multiples of it.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the existence of a non-zero left integral and its uniqueness up to scalars were first proved by Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969); the statement here also normalises the integral by means of a given integral on \(H\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_leftIntegral_of_rightIntegralOn</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:486–508</span></summary><pre><code>/-- For a nonzero right integral `φ` on a finite-dimensional Hopf algebra `H` over a field there
+is a left integral `Λ` in `H` with `φ (S Λ) = 1`, and every left integral `Λ'` in `H` is the
+multiple `φ (S Λ') • Λ` of it. -/
+theorem exists_leftIntegral_of_rightIntegralOn {φ : Module.Dual k H} (hφ0 : φ ≠ 0)
+    (hφ : ∀ x : H, TensorProduct.lid k H (φ.rTensor H (comul x)) = φ x • (1 : H)) :
+    ∃ Λ : H, (∀ x : H, x * Λ = counit (R := k) x • Λ) ∧ φ (antipode k Λ) = 1 ∧
+      ∀ Λ' : H, (∀ x : H, x * Λ' = counit (R := k) x • Λ') → Λ' = φ (antipode k Λ') • Λ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <a href="#Bbb9c4d85">Lemma JK 1.16</a>, the map \(h\mapsto h\cdot\varphi\) is a bijection from \(H\) to \(H^{*}\). The counit \(\varepsilon\) is an element of \(H^{*}\).</p>
+<p>So there is \(\Lambda\in H\) with \(\Lambda\cdot\varphi=\varepsilon\). This means that \(\varphi(S(\Lambda)\,y)=\varepsilon(y)\) for all \(y\in H\). We call this identity (1).</p>
+<p>We show that \(\Lambda\) is a left integral. Let \(x\in H\). By injectivity of \(h\mapsto h\cdot\varphi\), it suffices to show that \((x\Lambda)\cdot\varphi=(\varepsilon(x)\Lambda)\cdot\varphi\).</p>
+<p>Evaluate the left side at \(y\in H\). It is \(\varphi(S(x\Lambda)\,y)\).</p>
+<p>The antipode reverses products, so \(S(x\Lambda)=S(\Lambda)S(x)\). By associativity and (1), the value is \(\varepsilon(S(x)\,y)\).</p>
+<p>The counit is multiplicative, and \(\varepsilon(S(x))=\varepsilon(x)\). So the value is \(\varepsilon(x)\,\varepsilon(y)\).</p>
+<p>The right side at \(y\) is \(\varepsilon(x)\,\varphi(S(\Lambda)\,y)\). By (1), this is also \(\varepsilon(x)\,\varepsilon(y)\).</p>
+<p>Hence \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\).</p>
+<p>Next we show that \(\varphi(S(\Lambda))=1\). Take \(y=1\) in (1). Then \(\varphi(S(\Lambda))=\varepsilon(1)=1\).</p>
+<p>Finally let \(\Lambda'\) satisfy \(x\Lambda'=\varepsilon(x)\Lambda'\) for all \(x\). We show that \(\Lambda'=\varphi(S(\Lambda'))\,\Lambda\), again by injectivity of \(h\mapsto h\cdot\varphi\).</p>
+<p>By <code class="lo">Hopf.rightIntegral_antipode</code>, the element \(S(\Lambda')\) is a right integral: \(S(\Lambda')\,y=\varepsilon(y)\,S(\Lambda')\) for all \(y\).</p>
+<p>So \((\Lambda'\cdot\varphi)(y)=\varphi(S(\Lambda')\,y)=\varepsilon(y)\,\varphi(S(\Lambda'))\).</p>
+<p>On the other side, \((\varphi(S(\Lambda'))\Lambda)\cdot\varphi\) takes the value \(\varphi(S(\Lambda'))\,\varphi(S(\Lambda)\,y)\) at \(y\). By (1) this is \(\varphi(S(\Lambda'))\,\varepsilon(y)\).</p>
+<p>The two values agree because \(k\) is commutative. This proves the claim.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:486–508</span></summary><pre><code> by
+  have hbij := dualAct_apply_bijective hφ0 hφ
+  obtain ⟨Λ, hΛ⟩ := hbij.2 counit
+  have hΛ' : ∀ y : H, φ (antipode k Λ * y) = counit (R := k) y := fun y =&gt;
+    LinearMap.congr_fun hΛ y
+  refine ⟨Λ, ?_, ?_, ?_⟩
+  · intro x
+    apply hbij.1
+    ext y
+    simp only [dualAct_apply, map_smul, LinearMap.smul_apply, antipode_mul_antidistrib,
+      mul_assoc, hΛ', Bialgebra.counit_mul, counit_antipode, smul_eq_mul]
+  · simpa using hΛ' 1
+  · intro Λ₁ hΛ₁
+    apply hbij.1
+    ext y
+    simp only [dualAct_apply, map_smul, LinearMap.smul_apply, hΛ', rightIntegral_antipode hΛ₁,
+      smul_eq_mul, mul_comm]</code></pre></details><p class="used">Used in <a href="#Bc4626261">Proposition JK 1.19</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bc4626261"><span class="env-head">Proposition JK 1.19.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\). Let \(\varepsilon\) be the counit of \(H\). Let \(\Lambda,\Lambda'\in H\) with \(\Lambda\neq 0\). Suppose \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in H\). Suppose \(x\Lambda'=\varepsilon(x)\Lambda'\) for all \(x\in H\).</p>
+<p>Then there is \(c\in k\) with \(\Lambda'=c\Lambda\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), as the uniqueness part of their theorem that the left integrals in a finite-dimensional Hopf algebra form a one-dimensional space.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.leftIntegral_eq_smul</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:520–539</span></summary><pre><code>/-- In a finite-dimensional Hopf algebra over a field, every left integral is a scalar multiple
+of a given nonzero one. -/
+theorem leftIntegral_eq_smul {Λ Λ' : H} (hΛ0 : Λ ≠ 0)
+    (hΛ : ∀ x : H, x * Λ = counit (R := k) x • Λ)
+    (hΛ' : ∀ x : H, x * Λ' = counit (R := k) x • Λ') : ∃ c : k, Λ' = c • Λ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <a href="#Bed2c4893">Proposition JK 1.14</a>, there is a non-zero \(\varphi\in H^{*}\) with \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\).</p>
+<p>Apply <a href="#B9bc112e1">Proposition JK 1.18</a> to \(\varphi\). It gives a left integral \(\Lambda_0\) such that every left integral \(\Lambda''\) equals \(\varphi(S(\Lambda''))\,\Lambda_0\).</p>
+<p>In particular \(\Lambda=\varphi(S(\Lambda))\,\Lambda_0\) and \(\Lambda'=\varphi(S(\Lambda'))\,\Lambda_0\).</p>
+<p>The scalar \(\varphi(S(\Lambda))\) is non-zero. If it were zero, then \(\Lambda=0\cdot\Lambda_0=0\), contrary to \(\Lambda\neq 0\).</p>
+<p>So \(\Lambda_0=\varphi(S(\Lambda))^{-1}\,\Lambda\).</p>
+<p>Substituting, we find \(\Lambda'=\varphi(S(\Lambda'))\,\varphi(S(\Lambda))^{-1}\,\Lambda\).</p>
+<p>Thus \(\Lambda'=c\Lambda\) with \(c=\varphi(S(\Lambda'))\,\varphi(S(\Lambda))^{-1}\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:520–539</span></summary><pre><code> by
+  obtain ⟨φ, hφ0, hφ⟩ := exists_rightIntegralOn_ne_zero (k := k) (H := H)
+  obtain ⟨Λ₀, -, -, huniq⟩ := exists_leftIntegral_of_rightIntegralOn hφ0 hφ
+  have h1 := huniq Λ hΛ
+  have h2 := huniq Λ' hΛ'
+  have hc : φ (antipode k Λ) ≠ 0 := by
+    intro h
+    rw [h, zero_smul] at h1
+    exact hΛ0 h1
+  have h3 : Λ₀ = (φ (antipode k Λ))⁻¹ • Λ := by
+    rw [eq_inv_smul_iff₀ hc]
+    exact h1.symm
+  refine ⟨φ (antipode k Λ') * (φ (antipode k Λ))⁻¹, ?_⟩
+  calc Λ' = φ (antipode k Λ') • Λ₀ := h2
+    _ = φ (antipode k Λ') • (φ (antipode k Λ))⁻¹ • Λ := by rw [← h3]
+    _ = (φ (antipode k Λ') * (φ (antipode k Λ))⁻¹) • Λ := by rw [smul_smul]</code></pre></details><p class="used">Used in <a href="#B7430d869">Theorem JK 1.5</a>, <a href="#Bdf969ac4">Theorem JK 1.8</a>.</p></div><div class="item proposition"><div class="env proposition" id="B86e3e5a8"><span class="env-head">Proposition JK 1.20.</span> <p>Let \(k\) be a field, let \(H\) be a ring and a Hopf algebra over \(k\), and let \(H\) be finite-dimensional over \(k\). Let \(H^{*}\) be the linear dual of \(H\). Let \(\varphi\in H^{*}\) be non-zero. Suppose \(\sum\varphi(x_{(1)})\,x_{(2)}=\varphi(x)\,1\) for all \(x\in H\).</p>
+<p>Then the map \(H\to H^{*}\) given by \(h\mapsto\varphi(h\,\cdot)\) is a bijection.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), where a non-zero integral gives a non-degenerate associative bilinear form; the statement here expresses that non-degeneracy as a bijection from \(H\) to its dual.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.mulLeft_apply_bijective</code> <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:590–601</span></summary><pre><code>/-- For a nonzero right integral `φ` on a finite-dimensional Hopf algebra `H` over a field, the
+map `h ↦ φ (h * ·)` is a bijection from `H` to its dual: `H` is a Frobenius algebra. -/
+theorem mulLeft_apply_bijective {φ : Module.Dual k H} (hφ0 : φ ≠ 0)
+    (hφ : ∀ x : H, TensorProduct.lid k H (φ.rTensor H (comul x)) = φ x • (1 : H)) :
+    Function.Bijective ((LinearMap.mul k H).compr₂ φ) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>First we compare two maps. Let \(\alpha\colon H\to H^{*}\) be \(h\mapsto h\cdot\varphi\), and let \(\beta\colon H\to H^{*}\) be \(h\mapsto\varphi(h\,\cdot)\).</p>
+<p>For \(h,x\in H\), we have \(\alpha(h)(x)=\varphi(S(h)\,x)=\beta(S(h))(x)\). Hence \(\alpha=\beta\circ S\).</p>
+<p>By <a href="#Bbb9c4d85">Lemma JK 1.16</a>, the map \(\alpha\) is a bijection.</p>
+<p>By <code class="lo">Hopf.antipode_bijective</code>, the antipode \(S\) is a bijection.</p>
+<p>If a composite \(\beta\circ S\) is bijective and \(S\) is bijective, then \(\beta\) is bijective. Mathlib's <code>Function.Bijective.of_comp_iff</code> records this.</p>
+<p>So \(h\mapsto\varphi(h\,\cdot)\) is a bijection from \(H\) to \(H^{*}\). This is the Frobenius property.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/LarsonSweedler.lean:590–601</span></summary><pre><code> by
+  have h1 : (fun h : H =&gt; dualAct k H h φ) = (LinearMap.mul k H).compr₂ φ ∘ antipode k := by
+    funext h
+    ext x
+    simp
+  have h2 := dualAct_apply_bijective hφ0 hφ
+  rw [h1] at h2
+  exact (Function.Bijective.of_comp_iff _ (antipode_bijective k H)).mp h2</code></pre></details></div></section></section><section class="sec" id="art-jk-1-4"><h3 class="mj"><span class="no">1.4</span> Maschke's theorem for Hopf algebras</h3><div class="mj"><div class="glue"><p>The two implications behind the semisimplicity criterion in <a href="#art-jk-1-2">Section 1.2</a> are proved separately here. The first three items lead from a left integral to semisimplicity; this direction uses the averaging argument for modules, which is given in <a href="#art-jk-1-6">Section 1.6</a>. The last item, <a href="#Bb423857e">Proposition JK 1.24</a>, is the converse, and it needs only an algebra with a character. The study of the dual in <a href="#art-jk-1-3">Section 1.3</a> is not needed for either direction.</p></div></div><section class="sub mj"><h4>Maschke's theorem for Hopf algebras, and integrals from traces</h4><p class="pre">This section proves the two directions of Maschke's theorem for Hopf algebras. A left integral of counit one gives a separability tensor, and a separability tensor gives semisimplicity. Conversely a semisimple augmented algebra has a left integral of counit one.</p><div class="item lemma"><div class="env lemma" id="B60d3b2e1"><span class="env-head">Lemma JK 1.21.</span> <p>Let \(k\) be a commutative ring and let \(H\) be a ring that is a Hopf algebra over \(k\). Let \(S\) be the antipode and \(\varepsilon\) the counit of \(H\). Let \(\Lambda\in H\) be a left integral, so \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in H\). Let \(h\in H\).</p>
+<p>Put \(u=\sum\Lambda_{(1)}\otimes S(\Lambda_{(2)})\) in \(H\otimes_k H\). Then \((h\otimes 1)\,u=u\,(1\otimes h)\) in the algebra \(H\otimes_k H\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.tmul_one_mul_lTensor_antipode_comul</code> <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:107–138</span></summary><pre><code>/-- For a left integral `Λ` in a Hopf algebra, the tensor `u = ∑ Λ₁ ⊗ S Λ₂` satisfies
+`(h ⊗ 1) * u = u * (1 ⊗ h)` for every `h`. -/
+theorem tmul_one_mul_lTensor_antipode_comul {Λ : H}
+    (hΛ : ∀ x : H, x * Λ = counit (R := k) x • Λ) (h : H) :
+    (h ⊗ₜ[k] (1 : H)) * (antipode k).lTensor H (comul Λ) =
+      (antipode k).lTensor H (comul Λ) * ((1 : H) ⊗ₜ[k] h) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(u=\sum\Lambda_{(1)}\otimes S(\Lambda_{(2)})\). Write \(c\colon H\to H\otimes_k H\) for the algebra map \(x\mapsto 1\otimes x\).</p>
+<p>Let \(a\colon H\to H\otimes_k H\) be the linear map \(x\mapsto(x\otimes 1)\,u\), and let \(e\colon H\to H\otimes_k H\) be \(x\mapsto\varepsilon(x)\,u\).</p>
+<p>We work in the convolution product of linear maps \(H\to H\otimes_k H\). There \(f*g\) sends \(x\) to \(\sum f(x_{(1)})\,g(x_{(2)})\).</p>
+<p>By <code class="lo">Hopf.toConv_comp_antipode_mul</code>, the map \(c\circ S\) is a left inverse of \(c\). That is, \((c\circ S)*c=1\), where \(1\) is the unit \(x\mapsto\varepsilon(x)\,1\).</p>
+<p>We claim that \(a*(c\circ S)=e\). Fix \(x\in H\) and write \(\Delta(x)=\sum x_{(1)}\otimes x_{(2)}\).</p>
+<p>Since \(x\Lambda=\varepsilon(x)\Lambda\), applying \(\mathrm{id}\otimes S\) to \(\Delta(x\Lambda)\) gives \(\varepsilon(x)\,u\).</p>
+<p>The coproduct is multiplicative, so \(\Delta(x\Lambda)=\Delta(x)\,\Delta(\Lambda)\).</p>
+<p>The antipode reverses products. So \((\mathrm{id}\otimes S)(\Delta(x)\Delta(\Lambda))\) equals \(\sum(x_{(1)}\otimes 1)\,u\,(1\otimes S(x_{(2)}))\).</p>
+<p>This sum is \(\sum a(x_{(1)})\,(c\circ S)(x_{(2)})\), which is \((a*(c\circ S))(x)\). So \(a*(c\circ S)=e\).</p>
+<p>Now we solve for \(a\). Multiplying \(a*(c\circ S)=e\) on the right by \(c\) and using \((c\circ S)*c=1\) gives \(a=a*((c\circ S)*c)=e*c\).</p>
+<p>Evaluate both sides at \(h\). The left side is \((h\otimes 1)\,u\).</p>
+<p>The right side is \(\sum e(h_{(1)})\,c(h_{(2)})=\sum\varepsilon(h_{(1)})\,u\,(1\otimes h_{(2)})\).</p>
+<p>Since \(\sum\varepsilon(h_{(1)})\,h_{(2)}=h\), this equals \(u\,(1\otimes h)\). Hence \((h\otimes 1)\,u=u\,(1\otimes h)\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:107–138</span></summary><pre><code> by
+  set u : H ⊗[k] H := (antipode k).lTensor H (comul Λ) with hu
+  let a : H →ₗ[k] H ⊗[k] H := LinearMap.mulRight k u ∘ₗ
+    (Algebra.TensorProduct.includeLeft : H →ₐ[k] H ⊗[k] H).toLinearMap
+  let c : H →ₐ[k] H ⊗[k] H := Algebra.TensorProduct.includeRight
+  let e : H →ₗ[k] H ⊗[k] H := LinearMap.toSpanSingleton k _ u ∘ₗ counit
+  have hbc : toConv (c.toLinearMap ∘ₗ antipode k) * toConv c.toLinearMap = 1 :=
+    toConv_comp_antipode_mul c
+  have hab : toConv a * toConv (c.toLinearMap ∘ₗ antipode k) = toConv e := by
+    ext x
+    rw [(ℛ k x).convMul_apply]
+    have h1 := lTensor_antipode_tmul_mul (k := k) (H := H)
+    have h2 : (antipode k).lTensor H (comul (R := k) (x * Λ)) = counit (R := k) x • u := by
+      rw [hΛ x, map_smul, map_smul]
+    rw [Bialgebra.comul_mul, ← (ℛ k x).eq, Finset.sum_mul, map_sum] at h2
+    simp only [h1] at h2
+    simpa [a, c, e] using h2
+  have hac : toConv a = toConv e * toConv c.toLinearMap := by
+    rw [← hab, mul_assoc, hbc, mul_one]
+  have h3 := congrArg (fun f =&gt; f.ofConv h) hac
+  rw [(ℛ k h).convMul_apply] at h3
+  have h4 : ∀ i ∈ (ℛ k h).index, e ((ℛ k h).left i) * c.toLinearMap ((ℛ k h).right i) =
+      u * ((1 : H) ⊗ₜ[k] (counit (R := k) ((ℛ k h).left i) • (ℛ k h).right i)) := by
+    intro i _
+    simp [e, c]
+  rw [Finset.sum_congr rfl h4, ← Finset.mul_sum, ← tmul_sum, sum_counit_smul] at h3
+  simpa [a] using h3</code></pre></details><p class="used">Used in <a href="#Be8b7df75">Proposition JK 1.22</a>.</p></div><div class="item proposition"><div class="env proposition" id="Be8b7df75"><span class="env-head">Proposition JK 1.22.</span> <p>Let \(k\) be a commutative ring and let \(H\) be a ring that is a Hopf algebra over \(k\). Let \(S\) be the antipode and \(\varepsilon\) the counit of \(H\). Let \(\Lambda\in H\) satisfy \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in H\). Suppose \(\varepsilon(\Lambda)=1\).</p>
+<p>Then there is \(u\in H\otimes_k H\) with \((w\otimes 1)\,u=u\,(1\otimes w)\) for all \(w\in H\). Moreover the product of the two tensor factors of \(u\) is \(1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_central_tensor_of_integral</code> <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:145–152</span></summary><pre><code>/-- A Hopf algebra with a left integral of counit `1` is a separable algebra: the tensor
+`u = ∑ Λ₁ ⊗ S Λ₂` satisfies `(w ⊗ 1) * u = u * (1 ⊗ w)` for all `w` and multiplies to `1`. -/
+theorem exists_central_tensor_of_integral {Λ : H}
+    (hΛ : ∀ x : H, x * Λ = counit (R := k) x • Λ) (h1 : counit (R := k) Λ = 1) :
+    ∃ u : H ⊗[k] H, (∀ w : H, (w ⊗ₜ[k] (1 : H)) * u = u * ((1 : H) ⊗ₜ[k] w)) ∧
+      LinearMap.mul' k H u = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Put \(u=\sum\Lambda_{(1)}\otimes S(\Lambda_{(2)})\). By <a href="#B60d3b2e1">Lemma JK 1.21</a>, applied to \(\Lambda\) and \(h=w\), we have \((w\otimes 1)\,u=u\,(1\otimes w)\) for all \(w\in H\).</p>
+<p>It remains to compute the product of the two tensor factors of \(u\).</p>
+<p>By <code class="lo">Hopf.mul'_lTensor_antipode_comul</code>, the product \(\sum\Lambda_{(1)}\,S(\Lambda_{(2)})\) equals \(\varepsilon(\Lambda)\,1\).</p>
+<p>Since \(\varepsilon(\Lambda)=1\), the product is \(1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:145–152</span></summary><pre><code>  ⟨_, tmul_one_mul_lTensor_antipode_comul hΛ, by
+    rw [mul'_lTensor_antipode_comul, h1, one_smul]⟩</code></pre></details></div><div class="item proposition"><div class="env proposition" id="B8c8ab9db"><span class="env-head">Proposition JK 1.23.</span> <p>Let \(k\) be a field and let \(H\) be a ring that is a Hopf algebra over \(k\). Let \(\varepsilon\) be the counit of \(H\). Let \(\Lambda\in H\) satisfy \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in H\). Suppose \(\varepsilon(\Lambda)\neq 0\).</p>
+<p>Then \(H\) is a semisimple ring.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), as one direction of their Maschke theorem for finite-dimensional Hopf algebras; the statement here does not assume finite dimension separately.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.isSemisimpleRing_of_integral_of_counit_ne_zero</code> <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:238–245</span></summary><pre><code>/-- A Hopf algebra over a field with a left integral of non-zero counit is a semisimple
+ring. -/
+theorem isSemisimpleRing_of_integral_of_counit_ne_zero {Λ : H}
+    (hΛ : ∀ x : H, x * Λ = counit (R := k) x • Λ) (h0 : counit (R := k) Λ ≠ 0) :
+    IsSemisimpleRing H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Put \(\Lambda'=\varepsilon(\Lambda)^{-1}\Lambda\). The scalar \(\varepsilon(\Lambda)\) is non-zero, so this is defined.</p>
+<p>We check that \(\Lambda'\) is a left integral. For \(x\in H\), we have \(x\Lambda'=\varepsilon(\Lambda)^{-1}\,x\Lambda=\varepsilon(\Lambda)^{-1}\,\varepsilon(x)\Lambda=\varepsilon(x)\Lambda'\).</p>
+<p>Its counit is \(\varepsilon(\Lambda')=\varepsilon(\Lambda)^{-1}\,\varepsilon(\Lambda)=1\).</p>
+<p>By <code class="lo">Hopf.isSemisimpleRing_of_integral</code>, a Hopf algebra over a field with a left integral of counit \(1\) is a semisimple ring. Applying it to \(\Lambda'\) shows that \(H\) is semisimple.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:238–245</span></summary><pre><code> by
+  refine isSemisimpleRing_of_integral (k := k) (Λ := (counit (R := k) Λ)⁻¹ • Λ) (fun x =&gt; ?_) ?_
+  · rw [mul_smul_comm, hΛ x, smul_comm]
+  · rw [map_smul, smul_eq_mul, inv_mul_cancel₀ h0]</code></pre></details><p class="used">Used in <a href="#Bdf969ac4">Theorem JK 1.8</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bb423857e"><span class="env-head">Proposition JK 1.24.</span> <p>Let \(k\) be a commutative ring and let \(A\) be a ring that is a \(k\)-algebra. Suppose \(A\) is a semisimple ring. Let \(\varepsilon\colon A\to k\) be a \(k\)-algebra map.</p>
+<p>Then there is \(\Lambda\in A\) with \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in A\) and \(\varepsilon(\Lambda)=1\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this goes back to Larson and Sweedler in <em>An Associative Orthogonal Bilinear Form for Hopf Algebras</em> (1969), as one direction of their Maschke theorem for finite-dimensional Hopf algebras; the statement here needs only a semisimple algebra with an algebra map to the base ring.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_left_integral_of_isSemisimpleRing</code> <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:253–274</span></summary><pre><code>/-- A semisimple ring `A` with an algebra homomorphism `ε : A → k` has a left integral of
+counit `1`: an element `Λ` with `x * Λ = ε x • Λ` for all `x` and `ε Λ = 1`. It spans a
+complement of the kernel of `ε` among the left ideals. -/
+theorem exists_left_integral_of_isSemisimpleRing [IsSemisimpleRing A] (ε : A →ₐ[k] k) :
+    ∃ Λ : A, (∀ x : A, x * Λ = ε x • Λ) ∧ ε Λ = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The kernel of \(\varepsilon\) is a left ideal of \(A\). Since \(A\) is semisimple, this ideal has a complementary left ideal \(I\).</p>
+<p>So \(\ker\varepsilon\oplus I=A\). In particular \(\ker\varepsilon\cap I=0\).</p>
+<p>The element \(1\) lies in \(\ker\varepsilon+I\). Write \(1=n+\Lambda\) with \(n\in\ker\varepsilon\) and \(\Lambda\in I\).</p>
+<p>Apply \(\varepsilon\). Since \(\varepsilon(n)=0\) and \(\varepsilon(1)=1\), we obtain \(\varepsilon(\Lambda)=1\).</p>
+<p>Now let \(x\in A\) and consider \(z=x\Lambda-\varepsilon(x)\Lambda\). We show that \(z\) lies in \(\ker\varepsilon\cap I\).</p>
+<p>First, \(\varepsilon(z)=\varepsilon(x)\,\varepsilon(\Lambda)-\varepsilon(x)\,\varepsilon(\Lambda)=0\), because \(\varepsilon\) is multiplicative and \(\varepsilon(\Lambda)=1\).</p>
+<p>Second, \(x\Lambda\in I\), because \(I\) is a left ideal and \(\Lambda\in I\).</p>
+<p>Also \(\varepsilon(x)\Lambda\) is the product of the image of \(\varepsilon(x)\) in \(A\) with \(\Lambda\). So it lies in \(I\) as well.</p>
+<p>Hence \(z\in I\). Since \(\ker\varepsilon\cap I=0\), we get \(z=0\).</p>
+<p>That is, \(x\Lambda=\varepsilon(x)\Lambda\) for all \(x\in A\). Together with \(\varepsilon(\Lambda)=1\), this is the claim.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/Maschke.lean:253–274</span></summary><pre><code> by
+  obtain ⟨I, hI⟩ := exists_isCompl (RingHom.ker (ε : A →+* k) : Ideal A)
+  obtain ⟨n, hn, Λ, hΛ, h1⟩ := Submodule.mem_sup.1
+    (hI.sup_eq_top ▸ Submodule.mem_top : (1 : A) ∈ RingHom.ker (ε : A →+* k) ⊔ I)
+  have hn0 : ε n = 0 := hn
+  have hε : ε Λ = 1 := by
+    have := congrArg ε h1
+    rwa [map_add, hn0, zero_add, map_one] at this
+  refine ⟨Λ, fun x =&gt; ?_, hε⟩
+  have hmem : x * Λ - ε x • Λ ∈ (RingHom.ker (ε : A →+* k) ⊓ I : Ideal A) := by
+    refine ⟨?_, ?_⟩
+    · change ε (x * Λ - ε x • Λ) = 0
+      rw [map_sub, map_mul, map_smul, hε, smul_eq_mul, sub_self]
+    · refine I.sub_mem (I.mul_mem_left x hΛ) ?_
+      rw [← algebraMap_smul A (ε x) Λ]
+      exact I.smul_mem _ hΛ
+  rw [hI.inf_eq_bot] at hmem
+  exact sub_eq_zero.1 hmem</code></pre></details><p class="used">Used in <a href="#Bdf969ac4">Theorem JK 1.8</a>.</p></div></section></section><section class="sec" id="art-jk-1-5"><h3 class="mj"><span class="no">1.5</span> Integrals and Frobenius traces</h3><div class="mj"><div class="glue"><p>The vocabulary of the main results is fixed here, and the section can be read before all the others. Its two subsections are complementary: the first concerns linear forms on an algebra, the second concerns elements of the algebra. Both <a href="#art-jk-1-1">Section 1.1</a> and <a href="#art-jk-1-2">Section 1.2</a> use these definitions. Whether non-zero integrals exist is a separate question, which is taken up for finite-dimensional Hopf algebras in <a href="#art-jk-1-3">Section 1.3</a>.</p></div></div><section class="sub mj"><h4>Frobenius algebras by a trace functional</h4><p class="pre">This section defines when a linear form on a finite-dimensional algebra over a field is a Frobenius trace. A Frobenius trace makes the algebra a Frobenius algebra.</p><div class="item definition"><div class="env definition" id="B9bcd2032"><span class="env-head">Definition JK 1.25.</span> <p>Let \(K\) be a field and let \(A\) be a ring that is a finite-dimensional \(K\)-algebra. Let \(\theta\colon A\to K\) be a \(K\)-linear form.</p>
+<p>Then \(\theta\) is a <em>Frobenius trace</em> when the following holds. Every left ideal \(I\) of \(A\) with \(\theta(a)=0\) for all \(a\in I\) is the zero ideal.</p>
+<p>Equivalently, the zero ideal is the only left ideal of \(A\) contained in \(\ker\theta\). Then \((A,\theta)\) is a Frobenius algebra.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-juhasz-tqft-via-surgery">Juhász (2018)</a>, p. 30; <a class="lit" href="#lit-kock-frobenius-algebras-2d-tqft-notes">Kock</a>, p. 22; <a class="lit" href="#lit-carqueville-runkel-introductory-lectures-tqft">Carqueville and Runkel (2018)</a>, p. 29.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>LinearMap.IsFrobeniusTrace</code> <span class="loc">Canon/RingTheory/Frobenius/Trace.lean:16–25</span></summary><pre><code>/-- The linear functional `θ` on a finite-dimensional algebra `A` over a field `K` is a Frobenius
+trace, so that `(A, θ)` is a Frobenius algebra over `K`, when the zero ideal is the only left
+ideal of `A` on which `θ` vanishes.
+
+See more: juhasz-tqft-via-surgery p.30
+See more: kock-frobenius-algebras-2d-tqft-notes p.22
+See more: carqueville-runkel-introductory-lectures-tqft p.29 -/
+def LinearMap.IsFrobeniusTrace {K A : Type*} [Field K] [Ring A] [Algebra K A]
+    [FiniteDimensional K A] (θ : A →ₗ[K] K) : Prop :=
+  ∀ I : Ideal A, (∀ a ∈ I, θ a = 0) → I = ⊥</code></pre></details><p class="used">Used in <a href="#B1a92cd11">Theorem JK 1.2</a>, <a href="#B6a6dc5f3">Theorem JK 1.6</a>.</p></div></section><section class="sub mj"><h4>Basic</h4><p class="pre">This section defines the left and right integrals of an algebra with a character. For a Hopf algebra the character is the counit. The integrals are elements of the algebra, not linear forms on it.</p><div class="item definition"><div class="env definition" id="Bbaedbcf9"><span class="env-head">Definition JK 1.26.</span> <p>Let \(R\) be a commutative ring and let \(A\) be a ring that is an \(R\)-algebra. Let \(R\) lie in universe \(u\) and \(A\) in universe \(v\). Let \(\varepsilon\colon A\to R\) be an \(R\)-algebra map.</p>
+<p>The <em>left integrals</em> of \(A\) for \(\varepsilon\) form the \(R\)-submodule \(\int^{l}_{A}\) of \(A\). It consists of all \(I\in A\) with \(xI=\varepsilon(x)I\) for every \(x\in A\).</p>
+<p>This submodule may be zero. No non-zero left integral is claimed to exist. The definition verifies that the set is closed under addition, contains zero and is closed under scalar multiplication.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, §6.5, Definition 6.5.1.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>AlgHom.leftIntegrals</code> <span class="loc">Canon/RingTheory/HopfAlgebra/Integral/Basic.lean:11–23</span></summary><pre><code>/-- The left integrals in the algebra `A` with counit (character) `ε`: the `I ∈ A` with
+`x * I = ε x • I` for every `x ∈ A`. For a Hopf algebra `ε` is `Bialgebra.counitAlgHom`.
+EGNO's base is a field; here it is any commutative ring `R`.
+Not claimed: that a nonzero left integral exists or is unique up to a scalar (EGNO
+Proposition 6.5.3, for finite-dimensional quasi-Hopf algebras); the submodule can be `⊥`.
+These are elements of `A`, not functionals on `A` (integrals in the dual).
+See more: egno-tensor-categories, §6.5, Definition 6.5.1.
+Catalogue: qt-def-integral-in-a-hopf-algebra. -/
+def leftIntegrals : Submodule R A where
+  carrier := {I : A | ∀ x : A, x * I = ε x • I}
+  add_mem' {I J} hI hJ x := by rw [mul_add, hI x, hJ x, smul_add]
+  zero_mem' x := by simp only [mul_zero, smul_zero]
+  smul_mem' c I hI x := by rw [mul_smul_comm, hI x, smul_comm]</code></pre></details><p class="used">Used in <a href="#Be38209f8">Theorem JK 1.4</a>, <a href="#Bdf969ac4">Theorem JK 1.8</a>.</p></div><div class="item definition"><div class="env definition" id="B81497573"><span class="env-head">Definition JK 1.27.</span> <p>Let \(R\) be a commutative ring and let \(A\) be a ring that is an \(R\)-algebra. Let \(R\) lie in universe \(u\) and \(A\) in universe \(v\). Let \(\varepsilon\colon A\to R\) be an \(R\)-algebra map.</p>
+<p>The <em>right integrals</em> of \(A\) for \(\varepsilon\) form the \(R\)-submodule \(\int^{r}_{A}\) of \(A\). It consists of all \(I\in A\) with \(Ix=\varepsilon(x)I\) for every \(x\in A\).</p>
+<p>This submodule may be zero. The definition verifies that the set is closed under addition, contains zero and is closed under scalar multiplication.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, §6.5, Definition 6.5.1.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>AlgHom.rightIntegrals</code> <span class="loc">Canon/RingTheory/HopfAlgebra/Integral/Basic.lean:25–39</span></summary><pre><code>/-- The right integrals in the algebra `A` with counit (character) `ε`: the `I ∈ A` with
+`I * x = ε x • I` for every `x ∈ A`.
+EGNO's base is a field; here it is any commutative ring `R`. These are elements of `A`, not
+functionals on `A`.
+Not claimed: that a nonzero right integral exists or is unique up to a scalar (EGNO
+Proposition 6.5.3), nor any relation to the left integrals; that an antiautomorphism of `A`
+preserving `ε` exchanges the two (EGNO's unnumbered note directly after Definition 6.5.1) is a
+statement, not part of this definition.
+See more: egno-tensor-categories, §6.5, Definition 6.5.1.
+Catalogue: qt-def-integral-in-a-hopf-algebra. -/
+def rightIntegrals : Submodule R A where
+  carrier := {I : A | ∀ x : A, I * x = ε x • I}
+  add_mem' {I J} hI hJ x := by rw [add_mul, hI x, hJ x, smul_add]
+  zero_mem' x := by simp only [zero_mul, smul_zero]
+  smul_mem' c I hI x := by rw [smul_mul_assoc, hI x, smul_comm]</code></pre></details></div></section></section><section class="sec" id="art-jk-1-6"><h3 class="mj"><span class="no">1.6</span> Elements of the tensor square</h3><div class="mj"><div class="glue"><p>The module-theoretic part of the Maschke argument is isolated here, for algebras that need not be Hopf algebras. The two lemmas are to be read in order, since the averaging in <a href="#Bf6fa5a4b">Lemma JK 1.28</a> is what proves <a href="#Bb41a4402">Lemma JK 1.29</a>. The section draws on no other. For a Hopf algebra, the tensor it requires is built from a left integral in <a href="#art-jk-1-4">Section 1.4</a>, and in this way the lemmas enter the proof of the semisimplicity criterion.</p></div></div><section class="sub mj"><h4>Elements of the tensor square of an algebra</h4><p class="pre">This section shows that a tensor with a separability property makes every module over an algebra semisimple. It first averages a linear retraction into a linear retraction over the algebra. It then applies this over a field.</p><div class="item lemma"><div class="env lemma" id="Bf6fa5a4b"><span class="env-head">Lemma JK 1.28.</span> <p>Let \(k\) be a commutative ring and let \(A\) be a ring that is a \(k\)-algebra. Let \(M\) be an additive commutative group that is a \(k\)-module and an \(A\)-module. Assume that the two actions are compatible, so \((c\cdot a)\cdot m=c\cdot(a\cdot m)\) for \(a\in A\), \(c\in k\) and \(m\in M\), where \(c\cdot a\) is the scalar action of \(k\) on the algebra \(A\).</p>
+<p>Let \(u\in A\otimes_k A\). Suppose \((w\otimes 1)\,u=u\,(1\otimes w)\) for all \(w\in A\). Suppose also that the product of the two tensor factors of \(u\) is \(1\).</p>
+<p>Let \(N\) be an \(A\)-submodule of \(M\) and let \(p\colon M\to M\) be \(k\)-linear. Suppose \(p(m)\in N\) for all \(m\in M\). Suppose \(p(n)=n\) for all \(n\in N\).</p>
+<p>Then there is an \(A\)-linear map \(f\colon M\to N\) with \(f(n)=n\) for all \(n\in N\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Frobenius.exists_linear_retraction</code> <span class="loc">Canon/Lemmas/Frobenius/TensorSquare.lean:733–748</span></summary><pre><code>/-- Averaging a `k`-linear retraction: let `u = ∑ xᵢ ⊗ yᵢ` satisfy `(w ⊗ 1) * u = u * (1 ⊗ w)`
+for all `w` and `∑ xᵢ yᵢ = 1`.  If an `A`-submodule `N` of `M` is the image of a `k`-linear
+projection `p`, then `m ↦ ∑ xᵢ • p (yᵢ • m)` is an `A`-linear retraction of `M` onto `N`. -/
+theorem exists_linear_retraction {u : A ⊗[k] A}
+    (hu : ∀ w : A, (w ⊗ₜ[k] (1 : A)) * u = u * ((1 : A) ⊗ₜ[k] w))
+    (h1 : LinearMap.mul' k A u = 1) (N : Submodule A M) (p : Module.End k M)
+    (hpN : ∀ m, p m ∈ N) (hp : ∀ n ∈ N, p n = n) :
+    ∃ f : M →ₗ[A] N, ∀ n : N, f n = n :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(g\colon M\to M\) be the map \(m\mapsto\sum x_i\cdot p(y_i\cdot m)\), where \(u=\sum x_i\otimes y_i\). This is the averaging of \(p\) over \(u\).</p>
+<p>The map \(g\) is additive, because \(p\) and the actions are additive.</p>
+<p>We show that \(g\) is \(A\)-linear. Let \(a\in A\) and \(m\in M\).</p>
+<p>By <code class="lo">Frobenius.averaged_mul_one_tmul</code>, the averaging of \(u\,(1\otimes a)\) at \(m\) equals the averaging of \(u\) at \(a\cdot m\). So \(g(a\cdot m)\) is the averaging of \(u\,(1\otimes a)\) at \(m\).</p>
+<p>By hypothesis, \(u\,(1\otimes a)=(a\otimes 1)\,u\). So \(g(a\cdot m)\) is the averaging of \((a\otimes 1)\,u\) at \(m\).</p>
+<p>By <code class="lo">Frobenius.averaged_tmul_one_mul</code>, the averaging of \((a\otimes 1)\,u\) at \(m\) equals \(a\cdot g(m)\). Hence \(g(a\cdot m)=a\cdot g(m)\).</p>
+<p>Next we show that \(g\) takes values in \(N\). By <code class="lo">Frobenius.averaged_mem</code>, if \(p\) takes values in \(N\), so does the averaging of \(p\) over any tensor. So \(g(m)\in N\).</p>
+<p>Therefore \(g\) restricts to an \(A\)-linear map \(f\colon M\to N\).</p>
+<p>Finally let \(n\in N\). By <code class="lo">Frobenius.averaged_apply_of_mem</code>, since \(p\) fixes \(N\), the averaging of \(p\) over \(u\) acts on \(n\) as multiplication by \(\sum x_iy_i\).</p>
+<p>Since \(\sum x_iy_i=1\), we get \(g(n)=1\cdot n=n\). So \(f(n)=n\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Frobenius/TensorSquare.lean:733–748</span></summary><pre><code> by
+  let g : M →ₗ[A] M :=
+    { toFun := averaged p u
+      map_add' := fun m m' =&gt; map_add _ m m'
+      map_smul' := fun a m =&gt; by
+        rw [RingHom.id_apply, ← averaged_mul_one_tmul, ← hu a, averaged_tmul_one_mul] }
+  refine ⟨g.codRestrict N (averaged_mem p N hpN u), fun n =&gt; Subtype.ext ?_⟩
+  change averaged p u n = n
+  rw [averaged_apply_of_mem p N hp u n.2, h1, one_smul]</code></pre></details></div><div class="item lemma"><div class="env lemma" id="Bb41a4402"><aside class="flag"><b>Hypotheses.</b> The \(A\)-module \(M\) is arbitrary, with no finiteness hypothesis. The \(k\)-module structure on \(M\) enters only through the compatibility hypothesis.</aside><span class="env-head">Lemma JK 1.29.</span> <p>Let \(k\) be a field and let \(A\) be a ring that is a \(k\)-algebra. Let \(M\) be an additive commutative group that is a \(k\)-module and an \(A\)-module. Assume that the two actions are compatible, so \((c\cdot a)\cdot m=c\cdot(a\cdot m)\) for \(a\in A\), \(c\in k\) and \(m\in M\).</p>
+<p>Let \(u\in A\otimes_k A\). Suppose \((w\otimes 1)\,u=u\,(1\otimes w)\) for all \(w\in A\). Suppose also that the product of the two tensor factors of \(u\) is \(1\).</p>
+<p>Then \(M\) is a semisimple \(A\)-module.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this goes back to Hochschild (1945), who showed that a finite-dimensional algebra over a field whose first cohomology groups all vanish is separable, and hence semisimple. The statement here assumes a separability element \(u\) instead of vanishing cohomology, does not assume that \(A\) is finite-dimensional, and concludes that every \(A\)-module is semisimple.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Frobenius.isSemisimpleModule_of_central</code> <span class="loc">Canon/Lemmas/Frobenius/TensorSquare.lean:766–779</span></summary><pre><code>/-- Over a field `k`, if some `u = ∑ xᵢ ⊗ yᵢ` of `A ⊗[k] A` satisfies
+`(w ⊗ 1) * u = u * (1 ⊗ w)` for all `w` and `∑ xᵢ yᵢ = 1`, then every `A`-module is
+semisimple. -/
+theorem isSemisimpleModule_of_central {u : A ⊗[k] A}
+    (hu : ∀ w : A, (w ⊗ₜ[k] (1 : A)) * u = u * ((1 : A) ⊗ₜ[k] w))
+    (h1 : LinearMap.mul' k A u = 1) : IsSemisimpleModule A M :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>A module is semisimple when every submodule has a complement. So let \(N\) be an \(A\)-submodule of \(M\).</p>
+<p>Since \(k\) is a field, the \(k\)-subspace \(N\) of \(M\) has a \(k\)-complement \(Q\). Mathlib's <code>Submodule.exists_isCompl</code> says that every subspace has one.</p>
+<p>Let \(p\colon M\to M\) be the \(k\)-linear projection onto \(N\) along \(Q\).</p>
+<p>Then \(p(m)\in N\) for all \(m\in M\), because the projection lands in \(N\).</p>
+<p>Also \(p(n)=n\) for \(n\in N\). Mathlib's <code>Submodule.projectionOnto_apply_of_mem_left</code> says that the projection fixes the first summand.</p>
+<p>We now apply <code class="lo">Frobenius.exists_isCompl_of_central</code> to \(u\), \(N\) and \(p\). It needs the separability identity, the product identity, and these two properties of \(p\).</p>
+<p>It gives an \(A\)-submodule complementary to \(N\). So every \(A\)-submodule of \(M\) has a complement, and \(M\) is a semisimple \(A\)-module.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Frobenius/TensorSquare.lean:766–779</span></summary><pre><code> by
+  refine (isSemisimpleModule_iff A M).2 ⟨fun N =&gt; ?_⟩
+  obtain ⟨Q, hQ⟩ := Submodule.exists_isCompl (N.restrictScalars k)
+  refine exists_isCompl_of_central hu h1 N ((N.restrictScalars k).projection Q hQ)
+    (fun m =&gt; ?_) (fun n hn =&gt; ?_)
+  · rw [← Submodule.coe_projectionOnto_apply]
+    exact ((N.restrictScalars k).projectionOnto Q hQ m).2
+  · rw [← Submodule.coe_projectionOnto_apply,
+      Submodule.projectionOnto_apply_of_mem_left hQ (x := n) hn]</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["HopfAlgebra.finrank_leftIntegrals_eq_one", "Be13c4519", "Theorem 1.1"], ["HopfAlgebra.exists_linearEquiv_dual_and_isFrobeniusTrace", "B1a92cd11", "Theorem 1.2"], ["HopfAlgebra.antipode_bijective_of_finiteDimensional", "Ba4188668", "Theorem 1.3"], ["HopfAlgebra.isSemisimpleRing_iff_counit_leftIntegral_ne_zero", "Be38209f8", "Theorem 1.4"], ["HopfAlgebra.finrank_leftIntegrals_eq_one_proved", "B7430d869", "Theorem 1.5"], ["HopfAlgebra.exists_linearEquiv_dual_and_isFrobeniusTrace_proved", "B6a6dc5f3", "Theorem 1.6"], ["HopfAlgebra.antipode_bijective_of_finiteDimensional_proved", "Bd714596b", "Theorem 1.7"], ["HopfAlgebra.isSemisimpleRing_iff_counit_leftIntegral_ne_zero_proved", "Bdf969ac4", "Theorem 1.8"], ["Hopf.coinvariants", "B18797561", "Definition 1.9"], ["Hopf.dualAct", "Ba4e2a657", "Definition 1.10"], ["Hopf.dualSlice", "Bcea2c05b", "Definition 1.11"], ["Hopf.dualCoact", "B688343e7", "Definition 1.12"], ["Hopf.finrank_coinvariants_dualCoact", "B048db049", "Theorem 1.13"], ["Hopf.exists_rightIntegralOn_ne_zero", "Bed2c4893", "Proposition 1.14"], ["Hopf.dualAct_apply_injective", "B1401c404", "Lemma 1.15"], ["Hopf.dualAct_apply_bijective", "Bbb9c4d85", "Lemma 1.16"], ["Hopf.antipode_injective", "Bc697e1a9", "Lemma 1.17"], ["Hopf.exists_leftIntegral_of_rightIntegralOn", "B9bc112e1", "Proposition 1.18"], ["Hopf.leftIntegral_eq_smul", "Bc4626261", "Proposition 1.19"], ["Hopf.mulLeft_apply_bijective", "B86e3e5a8", "Proposition 1.20"], ["Hopf.tmul_one_mul_lTensor_antipode_comul", "B60d3b2e1", "Lemma 1.21"], ["Hopf.exists_central_tensor_of_integral", "Be8b7df75", "Proposition 1.22"], ["Hopf.isSemisimpleRing_of_integral_of_counit_ne_zero", "B8c8ab9db", "Proposition 1.23"], ["Hopf.exists_left_integral_of_isSemisimpleRing", "Bb423857e", "Proposition 1.24"], ["LinearMap.IsFrobeniusTrace", "B9bcd2032", "Definition 1.25"], ["AlgHom.leftIntegrals", "Bbaedbcf9", "Definition 1.26"], ["AlgHom.rightIntegrals", "B81497573", "Definition 1.27"], ["Frobenius.exists_linear_retraction", "Bf6fa5a4b", "Lemma 1.28"], ["Frobenius.isSemisimpleModule_of_central", "Bb41a4402", "Lemma 1.29"]]</script></div></section></section></section><section id="refs"><h2>References</h2><p>11 of the 29 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-carqueville-runkel-introductory-lectures-tqft">Carqueville, Runkel (2018), Introductory lectures on topological quantum field theory. <a href="https://arxiv.org/abs/1705.05734">https://arxiv.org/abs/1705.05734</a></li><li id="lit-egno-tensor-categories">Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories. <a href="https://math.mit.edu/~etingof/egnobookfinal.pdf">https://math.mit.edu/~etingof/egnobookfinal.pdf</a></li><li id="lit-juhasz-tqft-via-surgery">Juhász (2018), Defining and classifying TQFTs via surgery. <a href="https://arxiv.org/abs/1408.0668">https://arxiv.org/abs/1408.0668</a></li><li id="lit-kock-frobenius-algebras-2d-tqft-notes">Kock, Frobenius algebras and 2D topological quantum field theories (short version). <a href="https://mat.uab.cat/~kock/TQFT/FS.pdf">https://mat.uab.cat/~kock/TQFT/FS.pdf</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>action <a href="#Ba4e2a657">JK 1.10</a></li><li>coaction <a href="#B688343e7">JK 1.12</a></li><li>coinvariants <a href="#B18797561">JK 1.9</a></li><li>Frobenius trace <a href="#B9bcd2032">JK 1.25</a></li><li>left integrals <a href="#Bbaedbcf9">JK 1.26</a></li><li>right integrals <a href="#B81497573">JK 1.27</a></li><li>slice <a href="#Bcea2c05b">JK 1.11</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

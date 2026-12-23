@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherNotions.SurfaceGluing.CutAlongCircles</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherNotions.SurfaceGluing.CutAlongCircles</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherNotions/SurfaceGluing/CutAlongCircles.lean">Lean file</a></p><section id="FurtherNotions.SurfaceGluing.CutAlongCircles"><h2>decorated surface cut along circles, with cobordism back</h2><p class="lean">definition <code>FurtherNotions.SurfaceGluing.CutAlongCircles</code></p><p>The decorated surface <code>Γ</code> is <code>E</code> <b>cut along circles</b>, with a cobordism back to <code>E</code>, both quotients of their pieces (<code>FurtherNotions.SurfaceGluing.CutAlongCircles.isQuotientMap_cutPieces</code>). The maps <code>f i</code> embed the annulus <code>|z| &lt; ε</code> of the round sphere disjointly in <code>E</code>. The images of the equator are removed; an upper hemisphere with the point <code>(U i, +)</code> at its pole closes the hole where <code>z &lt; 0</code>, a lower one with <code>(U i, -)</code> where <code>z &gt; 0</code>. The cobordism is the cylinder over <code>Γ</code>, with vertical ribbons and the hemispheres on top identified by <code>z ↦ -z</code>. The Lagrangian subspace is pulled back through it (<code>FurtherNotions.SurfaceGluing.CutAlongCircles.exists_homologous_iff</code>). Along finitely many disjoint circles with collars that avoid the marked points there is such a surface (<code>FurtherNotions.SurfaceGluing.CutAlongCircles.exists_iff</code>), and only one up to diffeomorphism (<code>FurtherNotions.SurfaceGluing.CutAlongCircles.exists_diffeomorph</code>), which extends to a unique homeomorphism of the cobordisms over the cylinders (<code>FurtherNotions.SurfaceGluing.CutAlongCircles.existsUnique_homeomorph</code>).</p><dl><dt>See more</dt><dd><a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.12; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.11; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.13</dd><dt>Convention</dt><dd>any number of disjoint circles off the marks (source: one); smooth collars, <code>0 &lt; ε &lt; 1</code>; outward normals reverse 2-orientations, arcs and signs: <code>(U, +)</code> is <code>positive = false</code>; arcs are band normals up to scale; weight <code>0</code>; any smooth structure at the rims; quotients by the maps of their pieces. In full: any number of disjoint circles off the marked points; smooth collars; outward normals, so 2-orientations, arcs and signs are the source's reversed: <code>(U, +)</code> is <code>positive = false</code>, as in <code>Double</code>; arcs become band normals, here <code>(0, 1, 0)</code>, up to scale; weight <code>0</code>; any smooth structure at the rims, the source's quotient being topological; <code>0 &lt; ε &lt; 1</code>; the source's case is one circle; the quotients are given by the maps of their pieces.</dd></dl><details><summary>Lean code <span class="count">78 lines</span></summary><pre><code>structure CutAlongCircles (E : DecoratedSurface C) {ι : Type} (f : ι → S2 → E.surface.carrier)
+    (ε : ℝ) (U : ι → C) (Γ : DecoratedSurface C) where
+  /-- The map of what is left of `E`. -/
+  rest : E.surface.carrier → Γ.surface.carrier
+  /-- The maps of the upper and lower hemispheres, continued over the annulus. -/
+  cap : ι → Bool → S2 → Γ.surface.carrier
+  /-- The cobordism back to `E`. -/
+  cobordism : DecoratedCobordism Γ E
+  /-- The map of the cylinder over `Γ` onto it. -/
+  proj : Icc (0 : ℝ) 1 × Γ.surface.carrier → cobordism.toBordismB.carrier
+  /-- The width of the annuli is admissible. -/
+  width : 0 &lt; ε ∧ ε &lt; 1
+  /-- The weight is `0`. -/
+  weight : cobordism.weight = 0
+  /-- On the annuli the maps `f i` are smooth and preserve orientation. -/
+  collar_oriented : ∀ i u, |height u| &lt; ε →
+    IsOrientedAt (M := ClosedOrientedManifold.sphere 2) (N := E.surface) (f i) u
+  /-- The annuli are embedded disjointly. -/
+  collar_injective : ∀ i j u v, |height u| &lt; ε → |height v| &lt; ε → f i u = f j v → i = j ∧ u = v
+  /-- The circles avoid the marked points. -/
+  marks_notMem : ∀ m ∈ E.marks, m.pt ∉ equators f
+  /-- The rest is smooth and keeps its orientation. -/
+  rest_oriented : ∀ x ∉ equators f, IsOrientedAt (M := E.surface) (N := Γ.surface) rest x
+  /-- The rest is embedded. -/
+  rest_injOn : InjOn rest (equators f)ᶜ
+  /-- The caps are smooth and keep their orientation. -/
+  cap_oriented : ∀ i b, ∀ u ∈ polarCap ε b,
+    IsOrientedAt (M := ClosedOrientedManifold.sphere 2) (N := Γ.surface) (cap i b) u
+  /-- The caps are embedded disjointly. -/
+  cap_injective : ∀ i j b c, ∀ u ∈ polarCap ε b, ∀ v ∈ polarCap ε c,
+    cap i b u = cap j c v → i = j ∧ b = c ∧ u = v
+  /-- A cap meets the rest exactly in its half of the annulus, through `f`. -/
+  overlap : ∀ x ∉ equators f, ∀ i b, ∀ u ∈ polarCap ε b,
+    rest x = cap i b u ↔ side b * height u &lt; 0 ∧ x = f i u
+  /-- The pieces cover the surface. -/
+  cover : ∀ y, (∃ x ∉ equators f, rest x = y) ∨ ∃ i b, ∃ u ∈ polarCap ε b, cap i b u = y
+  /-- The marked points of `E` are kept. -/
+  marks_old : ∀ m ∈ E.marks,
+    HasMark Γ (rest m.pt) m.positive (mfderiv (𝓡 2) (𝓡 2) rest m.pt m.vec) m.colour
+  /-- The upper and lower poles carry the points `(U i, +)` and `(U i, -)`. -/
+  marks_new : ∀ i b, HasMark Γ (cap i b (ofSpace (pole b))) (!b)
+    (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡 2) (cap i b ∘ ofSpace) (pole b) ((0 : ℝ), (1 : ℝ), (0 : ℝ))) (U i)
+  /-- There is no other marked point. -/
+  marks_only : ∀ m ∈ Γ.marks, (∃ m' ∈ E.marks, m.pt = rest m'.pt) ∨
+    ∃ i b, m.pt = cap i b (ofSpace (pole b))
+  /-- It is continuous. -/
+  proj_continuous : Continuous proj
+  /-- It is onto. -/
+  proj_surjective : Function.Surjective proj
+  /-- It identifies just the mirror images on top in the two hemispheres of each circle. -/
+  proj_eq_iff : ∀ a b, proj a = proj b ↔ a = b ∨ ((a.1 : ℝ) = 1 ∧ (b.1 : ℝ) = 1 ∧
+    ∃ i u, 0 ≤ height u ∧ ((a.2 = cap i true u ∧ b.2 = cap i false (mirror u)) ∨
+      (b.2 = cap i true u ∧ a.2 = cap i false (mirror u))))
+  /-- Off the rims on top it is smooth and preserves the product orientation. -/
+  proj_oriented : ∀ a, ((a.1 : ℝ) = 1 → ∀ i b u, height u = 0 → a.2 ≠ cap i b u) →
+    ContMDiffAt ((𝓡∂ 1).prod (𝓡 2)) (𝓡∂ (2 + 1)) ∞ proj a ∧
+      ((Orientation.icc 0 1).prod Γ.surface.orientation).PreservesAt
+        cobordism.toBordismB.orientation proj a
+  /-- The two sides of an identified disc fit smoothly. -/
+  proj_across : ∀ i u, 0 &lt; height u → ContMDiffAt (𝓘(ℝ).prod (𝓡 2)) (𝓡∂ (2 + 1)) ∞
+    (fun a : ℝ × S2 =&gt; proj (projIcc (0 : ℝ) 1 zero_le_one (1 - |a.1|),
+      if a.1 &lt; 0 then cap i false (mirror a.2) else cap i true a.2)) (0, u)
+  /-- The incoming collar is that of the cylinder. -/
+  proj_bottom : ∀ p, proj (cylinderInCollar _ p) = cobordism.toBordismB.inCollar p
+  /-- What is left of the top is `E`. -/
+  proj_top : ∀ x ∉ equators f,
+    proj (⟨1, right_mem_Icc.2 zero_le_one⟩, rest x) = cobordism.toBordismB.outEnd x
+  /-- Near the marked points of `E` the outgoing collar is that of the cylinder. -/
+  proj_collar : ∀ m ∈ E.marks, ∀ᶠ p in 𝓝 (halfLineMk 0, m.pt),
+    proj (cylinderOutCollar _ (p.1, rest p.2)) = cobordism.toBordismB.outCollar p
+  /-- The ribbons are vertical, and cross the identified discs at their centres. -/
+  ribbons : {z ∈ cobordism.graph.figure.1 |
+      ∀ i, z.1 ≠ proj (⟨1, right_mem_Icc.2 zero_le_one⟩, cap i true (ofSpace (pole true)))} =
+    (verticalFigure Γ fun t x =&gt; proj (projIcc (0 : ℝ) 1 zero_le_one t, x)).1
+  /-- There are no coupons. -/
+  coupons : cobordism.graph.figure.2 = ∅
+  /-- The Lagrangian subspace is pulled back through the cobordism. -/
+  lagrangian : Γ.lagrangian = cobordism.toBordismB.pullLagrangian E.lagrangian</code></pre></details><details><summary>In English</summary><p>Let C be a right rigid monoidal category. Let E and Γ be decorated surfaces over C, let ι be a type, and let ε be a real number. For each i in ι, let f i be a map from the round sphere to the surface of E, and let U i be an object of C. A term of <code>CutAlongCircles E f ε U Γ</code> exhibits Γ as E cut along the images of the equator under the maps f i, together with a cobordism from Γ back to E. Below, height means the z-coordinate on the round sphere, and the circles are the images of the equator under the maps f i.</p><p>The data are as follows. There is a map <code>rest</code> from the surface of E to the surface of Γ. For each i there are an upper and a lower map <code>cap</code> from the round sphere to the surface of Γ. There is a decorated cobordism from Γ to E. There is a map <code>proj</code> from the product of [0, 1] with the surface of Γ to the underlying space of the cobordism.</p><p>Conditions on the circles: The number ε satisfies 0 &lt; ε &lt; 1. Each f i is smooth with invertible differential and preserves orientation at every point with |height| &lt; ε. On these open annuli the maps f i are jointly injective, so each is injective and different indices have disjoint images. No marked point of E lies on a circle.</p><p>Conditions on the pieces of Γ: Off the circles, <code>rest</code> is injective, and it is smooth with invertible differential and preserves orientation. The upper caps are considered on the region height &gt; -ε, and the lower caps on the region height &lt; ε. On these regions each cap is smooth with invertible differential and preserves orientation, and all the caps are jointly injective. For x off the circles and u in the region of a cap with index i, <code>rest</code> x equals the cap's value at u exactly when x = f i u and u has negative height for an upper cap, or positive height for a lower cap. The images of <code>rest</code> off the circles and of the caps on their regions cover the surface of Γ.</p><p>Conditions on the marked points: For each marked point of E, Γ has a marked point at its image under <code>rest</code>, with the same sign and colour. Its framing vector is a positive multiple of the image of the old one under the differential of <code>rest</code>. For each i, Γ has a marked point of colour U i at the image of the north pole under the upper cap, with <code>positive</code> false, and one at the image of the south pole under the lower cap, with <code>positive</code> true. The framing vector at each of these is a positive multiple of the image of (0, 1, 0) under the differential of the cap at the pole. Every marked point of Γ lies at one of the positions just described.</p><p>Conditions on <code>proj</code>: The map is continuous and surjective. Two distinct points have the same image exactly when both are at level 1 and, for some i and some u with height at least 0, one lies over the upper cap's value at u and the other over the lower cap's value at the mirror image of u under z ↦ -z. At every point other than those at level 1 over the image of the equator under a cap, <code>proj</code> is smooth and preserves orientation, where the source has the product orientation. The two sides of an identified disc fit together smoothly in the following sense. For each i, consider the map sending a real number s and a sphere point v to the value of <code>proj</code> at level 1 - |s|, clamped to [0, 1], over the lower cap's value at the mirror image of v if s &lt; 0, and over the upper cap's value at v otherwise. This map is smooth at (0, u) for every u of positive height.</p><p>Conditions at the ends: Composing the incoming collar of the cylinder with <code>proj</code> gives the incoming collar of the cobordism. For x off the circles, <code>proj</code> sends the point at level 1 over <code>rest</code> x to the image of x under the outgoing end map of the cobordism. Near each marked point of E at collar parameter 0, the outgoing collar of the cobordism is obtained by applying <code>rest</code> to the surface coordinate, then the outgoing collar of the cylinder, then <code>proj</code>.</p><p>Conditions on the remaining decorations: The cobordism has weight 0 and no coupons. Take the ribbon part of its graph and remove the elements whose underlying point is the image under <code>proj</code> of a point at level 1 over the north pole of an upper cap. What remains equals the ribbon part of the vertical figure of Γ formed through <code>proj</code>, with the level clamped to [0, 1]. The Lagrangian subspace of Γ is the pullback of that of E through the cobordism.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

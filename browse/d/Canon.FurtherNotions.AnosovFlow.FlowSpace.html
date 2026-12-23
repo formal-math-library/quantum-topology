@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherNotions.AnosovFlow.FlowSpace</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherNotions.AnosovFlow.FlowSpace</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherNotions/AnosovFlow/FlowSpace.lean">Lean file</a></p><section id="FurtherNotions.FlowSpace"><h2>flow space of a group with a finite generating set</h2><p class="lean">definition <code>FurtherNotions.FlowSpace</code></p><p>A <b>flow space</b> of the group <code>G</code> with the word metric of its finite generating set <code>S</code>: a proper hyperbolic metric space with a proper and cocompact action of <code>G</code> by isometries and with a flow that commutes with it, whose space of orbits is the space of ordered pairs of distinct points of the Gromov boundary.  Each orbit is a quasi-geodesic line, and the two points are its ends.  An isometric involution that commutes with <code>G</code> reverses the flow.</p><dl><dt>See more</dt><dd>Guichard–Wienhard, Anosov representations: domains of discontinuity and applications (2012), Section 2; Guichard, Wienhard, Anosov representations: domains of discontinuity and applications, arXiv:1108.0733, Theorem 2.9 (after Gromov, 1987); Mineyev, Flows and joins of metric spaces, arXiv:math/0503274; Kapovich, Benakli, Boundaries of hyperbolic groups, arXiv:math/0202286; Mineyev, Flows and joins of metric spaces (2005), Theorem 60</dd><dt>Convention</dt><dd>the first point of a pair is the end for positive times.</dd></dl><details><summary>Lean code <span class="count">38 lines</span></summary><pre><code>structure FlowSpace {G : Type u} [Group G] (S : Set G) where
+  finite : S.Finite
+  closure_eq_top : Subgroup.closure S = ⊤
+  /-- The points of the flow space. -/
+  Point : Type v
+  [metricSpace : MetricSpace Point]
+  [properSpace : ProperSpace Point]
+  /-- The metric is hyperbolic: it satisfies Gromov's four-point condition. -/
+  exists_fourPoint : ∃ δ, ∀ w x y z : Point,
+    dist w y + dist x z ≤ max (dist w x + dist y z) (dist w z + dist x y) + δ
+  [mulAction : MulAction G Point]
+  [isIsometricSMul : IsIsometricSMul G Point]
+  [properlyDiscontinuousSMul : ProperlyDiscontinuousSMul G Point]
+  [compactSpace : CompactSpace (MulAction.orbitRel.Quotient G Point)]
+  /-- The orbits of `G` are quasi-isometric to `G` with the word metric. -/
+  exists_dist_smul_le : ∀ u : Point, ∃ L C : ℝ, ∀ g : G,
+    dist u (g • u) ≤ L * wordLength S g + C ∧ wordLength S g ≤ L * dist u (g • u) + C
+  /-- The flow. -/
+  flow : Flow ℝ Point
+  flow_smul : ∀ t (g : G) u, flow t (g • u) = g • flow t u
+  /-- The involution that reverses the flow. -/
+  reverse : Point ≃ᵢ Point
+  reverse_reverse : ∀ u, reverse (reverse u) = u
+  reverse_smul : ∀ (g : G) u, reverse (g • u) = g • reverse u
+  reverse_flow : ∀ t u, reverse (flow t u) = flow (-t) (reverse u)
+  /-- The two ends of the orbit of a point, first that for positive times. -/
+  ends : Point → {x : GromovBoundary S × GromovBoundary S // x.1 ≠ x.2}
+  isQuotientMap_ends : IsQuotientMap ends
+  ends_eq_ends_iff : ∀ u v, ends u = ends v ↔ ∃ t, flow t u = v
+  ends_smul : ∀ (g : G) u, (ends (g • u)).1 = g • (ends u).1
+  isQuasiIsometricEmbedding_flow : ∀ u, IsQuasiIsometricEmbedding fun t =&gt; flow t u
+  /-- For positive times the orbit of `u` stays at a bounded distance from the translates of `u` by
+  the members of a ray to its first end. -/
+  exists_dist_le_of_nonneg : ∀ u (r : GeodesicRay S), Quot.mk _ r = (ends u).1.1 →
+    ∃ D, ∀ t, 0 ≤ t → ∃ n, dist (flow t u) (r.1 n • u) ≤ D
+  /-- For negative times it stays at a bounded distance from those along a ray to its second end. -/
+  exists_dist_le_of_nonpos : ∀ u (r : GeodesicRay S), Quot.mk _ r = (ends u).1.2 →
+    ∃ D, ∀ t, t ≤ 0 → ∃ n, dist (flow t u) (r.1 n • u) ≤ D</code></pre></details><details><summary>In English</summary><p>Let <code>G</code> be a group and let <code>S</code> be a subset of <code>G</code>. A flow space for <code>S</code> consists of the following data and conditions. The set <code>S</code> is finite and generates <code>G</code> as a group. There is a proper metric space <code>Point</code>. Its metric satisfies Gromov's four-point condition: there is a real number δ such that, for all points w, x, y, z, d(w, y) + d(x, z) is at most the maximum of d(w, x) + d(y, z) and d(w, z) + d(x, y), plus δ. The group <code>G</code> acts on <code>Point</code> by isometries. The action is properly discontinuous: for any two compact subsets K and L, only finitely many g in <code>G</code> have gK meeting L. The quotient of <code>Point</code> by <code>G</code> is compact. For every point u there are real numbers L and C such that, for every g in <code>G</code>, d(u, gu) is at most L times the word length of g with respect to <code>S</code>, plus C, and this word length is at most L d(u, gu) + C. There is a continuous flow <code>flow</code> of the real numbers on <code>Point</code>, and it commutes with the action of <code>G</code>. There is an isometric bijection <code>reverse</code> from <code>Point</code> to itself that is its own inverse and commutes with the action of <code>G</code>. It reverses the flow: applying <code>reverse</code> after flowing for time t is the same as flowing for time -t after applying <code>reverse</code>. There is a map <code>ends</code> from <code>Point</code> to the space of ordered pairs of distinct points of the Gromov boundary of <code>G</code> with respect to <code>S</code>. This map is a topological quotient map, so in particular it is surjective. Two points have the same image under <code>ends</code> exactly when the flow carries one to the other at some real time. The map <code>ends</code> is equivariant for the action of <code>G</code> on pairs of boundary points. For every point u, the map sending a real time t to the image of u under the flow at time t is a quasi-isometric embedding. The last two conditions relate the flow to the two boundary points. For every point u and every geodesic ray r in <code>G</code> that represents the first point of <code>ends u</code>, there is a constant D such that, for every t ≥ 0, the image of u under the flow at time t is within distance D of r(n)u for some index n. For every point u and every geodesic ray r that represents the second point of <code>ends u</code>, there is a constant D such that the same holds for every t ≤ 0. In both conditions D may depend on u and r, and n may also depend on t.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

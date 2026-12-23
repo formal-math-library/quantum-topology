@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Geometry.Manifold.RiemannSurface.RegularForms</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Geometry.Manifold.RiemannSurface.RegularForms</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Geometry/Manifold/RiemannSurface/RegularForms.lean">Lean file</a></p><section id="RiemannSurface.regularOneForms"><h2>space of regular differentials of a nodal curve</h2><p class="lean">definition <code>RiemannSurface.regularOneForms</code></p><p>The <b>regular differentials</b> of the nodal curve that arises from the Riemann surface <code>X</code> when each pair <code>node k</code> of points is glued to a node: the sections <code>H⁰(C, ω<sub>C</sub>)</code> of its dualizing sheaf. They are the differentials of <code>X</code> that are holomorphic off the points over the nodes and have simple poles at most there, with opposite residues at the two points over each node.</p><dl><dt>See more</dt><dd><a href="../s/faber-pandharipande-hodge-integrals-gromov.html">Faber, Pandharipande (1998)</a> p.1</dd><dt>Convention</dt><dd><code>f<sub>e</sub></code> is the coefficient in the chart <code>e</code> of the atlas, as in <code>RiemannSurface.holomorphicOneForms</code>, set to <code>0</code> off the chart and at the points over the nodes. <code>X</code> need not be compact or connected; any family of pairs is allowed, the source's being finite, of points that are all distinct. In full: a differential is given by its coefficients <code>f<sub>e</sub></code> in the charts <code>e</code> of the atlas, as in <code>RiemannSurface.holomorphicOneForms</code>; they are set to <code>0</code> off the chart and at the points over the nodes.</dd></dl><details><summary>Lean code <span class="count">35 lines</span></summary><pre><code>def regularOneForms [RiemannSurface X] (node : κ → X × X) :
+    Submodule ℂ (atlas ℂ X → ℂ → ℂ) where
+  carrier := {ω | (∀ e e' : atlas ℂ X,
+      DifferentiableOn ℂ (ω e) (e.1.target ∩ e.1.symm ⁻¹' (branches node)ᶜ) ∧
+      EqOn (ω e) 0 (e.1.target ∩ e.1.symm ⁻¹' (branches node)ᶜ)ᶜ ∧
+      ∀ z ∈ (e'.1.symm.trans e.1).source,
+        ω e' z = ω e ((e'.1.symm.trans e.1) z) * deriv (e'.1.symm.trans e.1) z) ∧
+    ∀ k, ∃ r, HasSimpleResidue ω (node k).1 r ∧ HasSimpleResidue ω (node k).2 (-r)}
+  zero_mem' := by
+    refine ⟨fun e e' =&gt; ⟨differentiableOn_const 0, fun _ _ =&gt; rfl, fun z _ =&gt; ?_⟩, fun k =&gt; ⟨0, ?_⟩⟩
+    · simp only [Pi.zero_apply, zero_mul]
+    · simp only [HasSimpleResidue, Pi.zero_apply, mul_zero, neg_zero, tendsto_const_nhds_iff,
+        and_self]
+  add_mem' {a b} ha hb := by
+    refine ⟨fun e e' =&gt; ⟨(ha.1 e e').1.add (hb.1 e e').1, fun z hz =&gt; ?_, fun z hz =&gt; ?_⟩,
+      fun k =&gt; ?_⟩
+    · simp only [Pi.add_apply, (ha.1 e e').2.1 hz, (hb.1 e e').2.1 hz, Pi.zero_apply, add_zero]
+    · simp only [Pi.add_apply, (ha.1 e e').2.2 z hz, (hb.1 e e').2.2 z hz]
+      ring
+    · obtain ⟨⟨r, h₁, h₂⟩, ⟨s, h₃, h₄⟩⟩ := And.intro (ha.2 k) (hb.2 k)
+      refine ⟨r + s, (h₁.add h₃).congr fun z =&gt; ?_, ?_⟩
+      · simp only [Pi.add_apply, mul_add]
+      · rw [neg_add]
+        exact (h₂.add h₄).congr fun z =&gt; by simp only [Pi.add_apply, mul_add]
+  smul_mem' c a ha := by
+    refine ⟨fun e e' =&gt; ⟨(ha.1 e e').1.const_smul c, fun z hz =&gt; ?_, fun z hz =&gt; ?_⟩, fun k =&gt; ?_⟩
+    · simp only [Pi.smul_apply, (ha.1 e e').2.1 hz, Pi.zero_apply, smul_zero]
+    · simp only [Pi.smul_apply, smul_eq_mul, (ha.1 e e').2.2 z hz]
+      ring
+    · obtain ⟨r, h₁, h₂⟩ := ha.2 k
+      refine ⟨c * r, (h₁.const_mul c).congr fun z =&gt; ?_, ?_⟩
+      · simp only [Pi.smul_apply, smul_eq_mul, mul_left_comm]
+      · rw [← mul_neg]
+        exact (h₂.const_mul c).congr fun z =&gt; by
+          simp only [Pi.smul_apply, smul_eq_mul, mul_left_comm]</code></pre></details><details><summary>In English</summary><p>Let <code>X</code> be a Riemann surface, and let <code>node</code> be a family of pairs of points of <code>X</code>, indexed by an arbitrary type <code>κ</code>. No finiteness or distinctness is assumed of the family or its points. Call a point of <code>X</code> a branch point if it is the first or second member of some pair. This defines a complex linear subspace of the space of all families <code>ω</code> that assign to each chart <code>e</code> in the atlas of <code>X</code> a function <code>ω e</code> from the complex numbers to the complex numbers. A family <code>ω</code> belongs to the subspace exactly when the following four conditions hold. First, for every chart <code>e</code>, the function <code>ω e</code> is complex differentiable on the set of points in the target of <code>e</code> that do not correspond to branch points. Here differentiability is taken within that set. Second, <code>ω e</code> is zero at every complex number outside that set. Third, for all charts <code>e</code> and <code>e&#x27;</code>, let T be the transition map that applies the inverse of <code>e&#x27;</code> and then <code>e</code>. At every z in the domain of T, the value <code>ω e&#x27;</code>(z) equals <code>ω e</code>(T(z)) times the derivative of T at z. Fourth, for every index k there is a complex number r such that <code>ω</code> has simple residue r at the first point of <code>node k</code> and simple residue -r at the second point. Having simple residue s at a point x means the following, where c is the preferred chart at x. The product (z - c(x)) times <code>ω c</code>(z) tends to s as z tends to c(x) through values different from c(x).</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

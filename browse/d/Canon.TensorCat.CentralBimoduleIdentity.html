@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.CentralBimoduleIdentity</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.CentralBimoduleIdentity</h1><p class="quiet">1 declaration. <a href="../../library/Canon/TensorCat/CentralBimoduleIdentity.lean">Lean file</a></p><section id="TensorCat.CentralBimodule.identity"><h2>The identity (regular) central bimodule of a braided linear monoidal category</h2><p class="lean">definition <code>TensorCat.CentralBimodule.identity</code></p><p>The identity monoidal <code>B</code>–<code>B</code>-bimodule: the category <code>B</code> with the functor <code>(a, b) ↦ (a, c<sub>-,a</sub>⁻¹) ⊗ (b, c<sub>b,-</sub>)</code> from <code>B × B</code> to its Drinfeld centre, braided for the reversed braiding on the first factor. It is right exact in each variable as the tensor product of <code>B</code> is.</p><dl><dt>See more</dt><dd><a href="../s/kong-zheng-center-functor-fully.html">Kong, Zheng (2015)</a> p.28</dd></dl><details><summary>Lean code <span class="count">49 lines</span></summary><pre><code>def identity : CentralBimodule.{w, v, u} k B B where
+  carrier := B
+  functor := (DrinfeldCenter.ofReverseBraided B.carrier).prod
+    (DrinfeldCenter.ofBraided B.carrier) ⋙ tensor (DrinfeldCenter B)
+  preservesFiniteColimits_left b := by
+    have : PreservesFiniteColimits ((Prod.sectL B.carrier b ⋙
+        (DrinfeldCenter.ofReverseBraided B.carrier).prod (DrinfeldCenter.ofBraided B.carrier) ⋙
+          tensor (DrinfeldCenter B.carrier)) ⋙ DrinfeldCenter.forget B.carrier) :=
+      preservesFiniteColimits_of_natIso (F := tensorRight b)
+        (NatIso.ofComponents (fun _ =&gt; Iso.refl _) fun f =&gt; by
+          change f ▷ b ≫ 𝟙 _ = 𝟙 _ ≫ (f ⊗ₘ 𝟙 b)
+          simp)
+    exact DrinfeldCenter.preservesFiniteColimits_of_comp_forget _
+  preservesFiniteColimits_right a := by
+    have : PreservesFiniteColimits ((Prod.sectR a B.carrier ⋙
+        (DrinfeldCenter.ofReverseBraided B.carrier).prod (DrinfeldCenter.ofBraided B.carrier) ⋙
+          tensor (DrinfeldCenter B.carrier)) ⋙ DrinfeldCenter.forget B.carrier) :=
+      preservesFiniteColimits_of_natIso (F := tensorLeft a)
+        (NatIso.ofComponents (fun _ =&gt; Iso.refl _) fun f =&gt; by
+          change a ◁ f ≫ 𝟙 _ = 𝟙 _ ≫ (𝟙 a ⊗ₘ f)
+          simp)
+    exact DrinfeldCenter.preservesFiniteColimits_of_comp_forget _
+  additive_left b :=
+    { map_add := fun {_ _ f g} =&gt; by
+        change (DrinfeldCenter.ofReverseBraided B.carrier).map (f + g) ⊗ₘ
+          (DrinfeldCenter.ofBraided B.carrier).map (𝟙 b) = _
+        rw [Functor.map_add, MonoidalPreadditive.add_tensor]
+        rfl }
+  linear_left b :=
+    { map_smul := fun f r =&gt; by
+        change (DrinfeldCenter.ofReverseBraided B.carrier).map (r • f) ⊗ₘ
+          (DrinfeldCenter.ofBraided B.carrier).map (𝟙 b) = _
+        rw [Functor.map_smul, MonoidalCategory.tensorHom_def, MonoidalLinear.smul_whiskerRight,
+          Linear.smul_comp, ← MonoidalCategory.tensorHom_def]
+        rfl }
+  additive_right a :=
+    { map_add := fun {_ _ f g} =&gt; by
+        change (DrinfeldCenter.ofReverseBraided B.carrier).map (𝟙 a) ⊗ₘ
+          (DrinfeldCenter.ofBraided B.carrier).map (f + g) = _
+        rw [Functor.map_add, MonoidalPreadditive.tensor_add]
+        rfl }
+  linear_right a :=
+    { map_smul := fun f r =&gt; by
+        change (DrinfeldCenter.ofReverseBraided B.carrier).map (𝟙 a) ⊗ₘ
+          (DrinfeldCenter.ofBraided B.carrier).map (r • f) = _
+        rw [Functor.map_smul, MonoidalCategory.tensorHom_def, MonoidalLinear.whiskerLeft_smul,
+          Linear.comp_smul, ← MonoidalCategory.tensorHom_def]
+        rfl }
+  isProdBraided := isProdBraided_ofReverseBraided_prod_ofBraided B</code></pre></details><details><summary>In English</summary><p>Arguments. The first argument is a type k with a <code>Field</code> structure; it is implicit. The second is B, a <code>LinearMonoidalCat</code> over k. Its carrier C comes with several structures, each taken from the corresponding field of B by the helper instances: a category structure (hom-types in universe v, objects in universe u), a <code>Preadditive</code> structure, a k-<code>Linear</code> structure and a <code>MonoidalCategory</code> structure. B also records <code>MonoidalPreadditive</code> and <code>MonoidalLinear</code> compatibilities. The third argument, an instance argument, is a <code>BraidedCategory</code> structure on C with braiding β. The fourth, also an instance argument, is a hypothesis: for every object X of C, the functor "tensor with X on the left", Y ↦ X ⊗ Y, preserves finite colimits.</p><p>Result. The value is an element of <a href="../d/Canon.TensorCat.CentralBimodule.html#TensorCat.CentralBimodule"><code>TensorCat.CentralBimodule</code></a> k C C, in which C appears in both slots. Both slots use the same category, preadditive, linear and monoidal structures of B, and both use the same given braiding β. The reversed braiding is not used for either slot; the reversal occurs only inside the functor below.</p><p>The <code>DrinfeldCenter</code> of C carries a category structure, a monoidal structure and a braided structure. The helper instances take all three from a bundle whose underlying type is Mathlib's monoidal centre <code>Center</code> C, with Mathlib's instances on it.</p><p>The fields are as follows.</p><ul><li class="n">(1) carrier: B itself.</li></ul><ul><li class="n">(2) functor: a functor F from C × C to <code>DrinfeldCenter</code> C. It is the product of <code>DrinfeldCenter.ofReverseBraided</code> C (on the first factor) and <code>DrinfeldCenter.ofBraided</code> C (on the second factor), followed by the tensor-product functor of <code>DrinfeldCenter</code> C. On objects, F(a, b) = ofReverseBraided(a) ⊗ ofBraided(b). On a pair of morphisms (f, g), F gives ofReverseBraided(f) ⊗ ofBraided(g), the tensor product of morphisms in the centre. The helper bundle behind the monoidal instance of ofReverseBraided shows how that functor acts. It sends an object Y to Y with the half-braiding whose component at each U is the inverse of β<sub>U,Y</sub>, an isomorphism Y ⊗ U → U ⊗ Y. It sends a morphism f to f.</li></ul><ul><li class="n">(3) monoidal: a monoidal-functor structure on F, found by instance search. It is built from three pieces: - the monoidal structure on ofReverseBraided, namely Mathlib's monoidal structure on the functor from a braided category into its centre, computed with the reversed braiding of C;</li><li>the monoidal structure on ofBraided, namely the same construction computed with β; - the monoidal structure that the tensor functor of the braided category <code>DrinfeldCenter</code> C carries, combined with the product and composite of monoidal functors.</li></ul><ul><li class="n">(4) For every object b, the functor a ↦ F(a, b), i.e. F composed with the inclusion a ↦ (a, b), preserves finite colimits. The proof compares this functor, after forgetting to C, with "tensor with b on the right".</li></ul><ul><li class="n">(5) For every object a, the functor b ↦ F(a, b) preserves finite colimits. The proof compares it, after forgetting, with "tensor with a on the left", which is where the fourth argument is used.</li></ul><ul><li class="n">(6) For every b, the functor a ↦ F(a, b) is additive. For every b, it is k-linear, i.e. it respects scalar multiplication by elements of k on morphisms.</li></ul><ul><li class="n">(7) For every a, the functor b ↦ F(a, b) is additive and k-linear.</li></ul><ul><li class="n">(8) F satisfies the predicate <a href="../d/Canon.TensorCat.ProdBraided.html#TensorCat.IsProdBraided"><code>TensorCat.IsProdBraided</code></a>. This predicate is not unfolded here.</li></ul><p>Not required. The definition makes no assumption of finiteness, rigidity, abelianness, semisimplicity or a simple unit. It does not assume the braiding is symmetric. No separate hypothesis is made that right tensoring preserves finite colimits; only left tensoring is assumed. The declaration asserts no property of this bimodule, for example that it is a unit for composition of bimodules; it only constructs it.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>This construction views a braided category as a bimodule over itself. It is correct, but it is stated for the library's loose notion of linear monoidal category, which a compiled category with no zero object satisfies. So the result certifies less than the source, where the category is a braided fusion category and the bimodule is finite.</p></li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.SymmetricCentre.html#FurtherTheorems.SymmetricCentre.SymmetricMonoidalFunctor">Axioms for a symmetric monoidal "centre" assignment on finite tensor categories and bimodules</a> <code>FurtherTheorems.SymmetricCentre.SymmetricMonoidalFunctor</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

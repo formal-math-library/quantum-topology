@@ -1,0 +1,6 @@
+import Canon.FiniteTypeFoundations.QTangleIntegral.ChordMap
+import Canon.FiniteTypeFoundations.QTangleIntegral.Diagram
+import Canon.FiniteTypeFoundations.QTangleIntegral.Zigzag
+import Canon.FiniteTypeFoundations.QTangleIntegral.Integral
+import Canon.FiniteTypeFoundations.QTangleIntegral.TangleT
+import Canon.FiniteTypeFoundations.QTangleIntegral.Presents

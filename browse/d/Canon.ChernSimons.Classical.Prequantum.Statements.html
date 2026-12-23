@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.ChernSimons.Classical.Prequantum.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.ChernSimons.Classical.Prequantum.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/ChernSimons/Classical/Prequantum/Statements.lean">Lean file</a></p><section id="ChernSimons.chernSimons_prequantumLineBundle"><h2>descent of chern–simons lines to a prequantum line bundle</h2><p class="lean">statement <code>ChernSimons.chernSimons_prequantumLineBundle</code></p><p>Let <code>λ</code> be a class in the fourth integral cohomology of the classifying space <code>BG</code>, the base of a universal bundle <code>ξ : EG → BG</code>. Universal data of the level <code>λ</code> exist, the invariant form whose Chern–Weil class is the real image of <code>λ</code> is unique, and for any such data the Chern–Simons lines of the connections on a bundle over a closed oriented surface form a smooth Hermitian line bundle with a lifted gauge action and an invariant unitary connection, given by the actions of cylinders, of curvature <code>2πi w</code> for the closed form <code>w(a, b) = 2 ∫ ⟨a ∧ b⟩</code>, so that <code>i/2π</code> times the curvature is <code>-w</code>, the form of (3.18); over the flat connections with smallest stabiliser acting trivially the bundle and the connection descend to a prequantum line bundle on the manifold of classes, whose tangent spaces are the first cohomologies <code>H¹(Σ; ad A)</code>.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-chernsimons-lines-descend-to-the-prequantum-line</dd><dt>First proved or stated (we believe)</dt><dd>Ramadas, Singer, Weitsman (1989), Some comments on Chern–Simons gauge theory (SU(2), irreducible flat connections); Freed (1995), Classical Chern–Simons theory, Part 1 (connected simply connected groups); Gomi (2001), The formulation of the Chern–Simons action for general compact Lie groups using Deligne cohomology (general compact groups, over the mapping space).</dd></dl><details><summary>Lean code <span class="count">57 lines</span></summary><pre><code>theorem chernSimons_prequantumLineBundle (hξ : IsUniversalPrincipalBundle G ξ)
+    (lam : AlgebraicTopology.singularCohomologyB ℤ BG ℤ 4) :
+    Nonempty (UniversalData I G ξ lam) ∧
+    -- the form of the level is unique
+    (∃! pol : LieGroup.InvariantQuadraticForm I G, IsFormOfLevel I G ξ lam pol) ∧
+    ∀ (D : UniversalData I G ξ lam) (P : SurfaceBundle I G),
+    let L := fun A : P.Connection =&gt; D.line (P.field A).surface.orientation (P.field A).connection
+    let U : ∀ A, Set (L A) := fun A =&gt; {u : L A | IsUnitVector D u}
+    ∃ w : P.Variation →ₗ[ℝ] P.Variation →ₗ[ℝ] ℝ,
+    -- the two-form
+    (IsAtiyahBottForm P D.form (-w) ∧ P.IsClosedTwoForm (fun _ =&gt; w) ∧
+      (IsNondegenerateForm D.form → w.SeparatingLeft)) ∧
+    -- the smooth Hermitian line bundle
+    P.IsSmoothHermitianLineBundle (fun A =&gt; L A) U (fun _ _ _ _ γ σ =&gt; IsSmoothSection D P γ σ) ∧
+    -- the connection, the lifted action of the gauge group and the curvature `2πi w`
+    IsUnitaryConnection P (fun A =&gt; L A) U (fun _ _ _ _ γ σ =&gt; IsSmoothSection D P γ σ)
+      (IsTransport D P) ∧
+    IsInvariantLift P (fun A =&gt; L A) U (fun _ _ _ _ γ σ =&gt; IsSmoothSection D P γ σ)
+      (IsTransport D P) (fun φ _ _ Ψ =&gt; IsGaugeLift D P φ Ψ) ∧
+    HasCurvatureForm P (fun A =&gt; L A) U (fun _ _ _ _ γ σ =&gt; IsSmoothSection D P γ σ)
+      (IsTransport D P) (fun _ =&gt; -w) ∧
+    -- stabilisers
+    ((∀ A : P.Connection, A.1 ∈ P.bundle.flatConnections I P.IQ P.isSmooth →
+        ∃ χ : P.Gauge → Circle,
+          (∀ φ, P.IsPullback φ A A →
+            IsGaugeLift D P φ (A' := A) (A := A) ((χ φ : ℂ) • LinearMap.id)) ∧
+          (∀ φ ψ θ : P.Gauge, P.IsPullback φ A A → P.IsPullback ψ A A →
+            (∀ q, θ.toDiffeomorph q = φ.toDiffeomorph (ψ.toDiffeomorph q)) →
+              χ θ = χ φ * χ ψ) ∧
+          ∀ φ, P.IsStabiliserHomotopic A φ → χ φ = 1) ∧
+      (∀ φ : P.Gauge, P.IsLocallyConstantCentral φ → ∀ A, P.IsPullback φ A A) ∧
+      (SimplyConnectedSpace G → ∀ A : P.Connection,
+        A.1 ∈ P.bundle.flatConnections I P.IQ P.isSmooth →
+        (∀ φ, P.IsPullback φ A A ↔ P.IsLocallyConstantCentral φ) →
+          ∀ φ, P.IsPullback φ A A → ActsTrivially D P φ A) ∧
+      ∀ (φ : P.Gauge) A' A, P.IsPullback φ A' A → A ∈ flatStar D P → A' ∈ flatStar D P) ∧
+    -- the moduli space
+    ∃ (n : ℕ) (_ : TopologicalSpace (StarModuli D P)) (_ : T2Space (StarModuli D P))
+      (_ : SecondCountableTopology (StarModuli D P))
+      (_ : ChartedSpace (EuclideanSpace ℝ (Fin n)) (StarModuli D P))
+      (_ : IsManifold (𝓡 n) ∞ (StarModuli D P))
+      (dπ : ∀ A : flatStar D P, P.Variation →ₗ[ℝ] TangentSpace (𝓡 n) (StarModuli.mk D P A))
+      (wbar : (m : StarModuli D P) → TangentSpace (𝓡 n) m [⋀^Fin 2]→L[ℝ] ℝ)
+      (B : Manifold.HermitianLineConnection (𝓡 n) (StarModuli D P))
+      (Φ : ∀ A : flatStar D P, L A.1 ≃ₗ[ℂ] B.Line (StarModuli.mk D P A)),
+      -- its tangent spaces, and (b) the line bundle with connection descends
+      IsPrequantumQuotient D P dπ B Φ (-wbar) ∧
+      -- (a) the two-form descends
+      (Manifold.IsSmoothForm (𝓡 n) wbar ∧ Manifold.extDeriv (𝓡 n) wbar = 0 ∧
+        (∀ (A : flatStar D P) (a b : P.Variation),
+          a.1 ∈ P.bundle.flatTangentSpace I P.IQ P.isSmooth A.1.1 →
+          b.1 ∈ P.bundle.flatTangentSpace I P.IQ P.isSmooth A.1.1 →
+            wbar (StarModuli.mk D P A) ![dπ A a, dπ A b] = w a b) ∧
+        (IsNondegenerateForm D.form → ∀ m v, (∀ u, wbar m ![v, u] = 0) → v = 0)) ∧
+      -- (c) the curvature is `2πi wbar`
+      B.HasCurvature (-wbar) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let G be a compact, Hausdorff, second countable smooth Lie group modelled, through a model with corners I, on a finite-dimensional real normed space. Let G act on a topological space EG, and let ξ : EG → BG be a universal principal G-bundle in the sense of <a href="../d/Canon.Topology.UniversalPrincipalBundle.html#IsUniversalPrincipalBundle"><code>IsUniversalPrincipalBundle</code></a>. Let lam be a class in the degree-four integral singular cohomology of BG. Then the following hold.</p><p>First, <code>UniversalData I G ξ lam</code> is nonempty. Second, there is exactly one invariant quadratic form pol on G satisfying <code>IsFormOfLevel I G ξ lam pol</code>.</p><p>Third, let D be any such universal data and let P be any <code>SurfaceBundle I G</code>. For each connection A of P, let L(A) be the line that D assigns to the surface orientation and connection of the field <code>P.field A</code>. Let U(A) be the set of vectors of L(A) satisfying <code>IsUnitVector D</code>. Then there is a real bilinear form w on the variations of P, not depending on the connection, with all of the following properties.</p><p>The two-form: -w satisfies <code>IsAtiyahBottForm</code> for P and the form of D. The constant two-form w is closed in the sense of <code>P.IsClosedTwoForm</code>. If the form of D is nondegenerate in the sense of <code>IsNondegenerateForm</code>, then any variation a with w(a, b) = 0 for all b is zero.</p><p>The line bundle: the lines L(A), with unit vectors U(A) and smooth sections given by <code>IsSmoothSection D P</code>, satisfy <code>P.IsSmoothHermitianLineBundle</code>. With these data, <code>IsTransport D P</code> satisfies <code>IsUnitaryConnection</code>. The lifts of gauge transformations given by <code>IsGaugeLift D P</code>, together with this transport, satisfy <code>IsInvariantLift</code>. The transport also satisfies <code>HasCurvatureForm</code> with the constant form -w.</p><p>Stabilisers: here a gauge transformation φ is said to fix A when <code>P.IsPullback φ A A</code> holds.</p><ul><li class="n">(1) For every flat connection A there is a function χ from the gauge transformations of P to the unit circle with three properties. If φ fixes A, then multiplication by χ(φ) on L(A) is a gauge lift of φ in the sense of <code>IsGaugeLift</code>. If φ and ψ fix A and θ acts as ψ followed by φ, then χ(θ) = χ(φ)χ(ψ). If <code>P.IsStabiliserHomotopic A φ</code> holds, then χ(φ) = 1.</li><li class="n">(2) Every gauge transformation satisfying <code>P.IsLocallyConstantCentral</code> fixes every connection.</li><li class="n">(3) Suppose G is simply connected and A is a flat connection such that the gauge transformations fixing A are exactly those satisfying <code>P.IsLocallyConstantCentral</code>. Then every φ fixing A satisfies <code>ActsTrivially D P φ A</code>.</li><li class="n">(4) If <code>P.IsPullback φ A&#x27; A</code> holds and A lies in <code>flatStar D P</code>, then A' lies in <code>flatStar D P</code>.</li></ul><p>The moduli space: there are a natural number n and a Hausdorff, second countable topology on <code>StarModuli D P</code>, with charts in n-dimensional Euclidean space making it a smooth manifold. There are also the following data. For each A in <code>flatStar D P</code> there is a real linear map dπ<sub>A</sub> from the variations of P to the tangent space at the class of A. There is a field wbar of continuous alternating real two-forms on the tangent spaces of <code>StarModuli D P</code>. There is a <a href="../d/Canon.Geometry.Manifold.HermitianLineConnection.html#Manifold.HermitianLineConnection"><code>Manifold.HermitianLineConnection</code></a> B on <code>StarModuli D P</code>. For each A in <code>flatStar D P</code> there is a complex linear isomorphism Φ<sub>A</sub> from L(A) to the line of B at the class of A. These data satisfy the following.</p><ul><li class="n">(a) <code>IsPrequantumQuotient D P dπ B Φ (-wbar)</code> holds.</li><li class="n">(b) The form wbar is smooth and its exterior derivative is zero.</li><li class="n">(c) For every A in <code>flatStar D P</code> and all variations a and b in the flat tangent space at A, the value of wbar at the class of A on dπ<sub>A</sub>(a) and dπ<sub>A</sub>(b) is w(a, b).</li><li class="n">(d) If the form of D is nondegenerate in the sense of <code>IsNondegenerateForm</code>, then at every point m any tangent vector v with wbar(v, u) = 0 for all u is zero.</li><li class="n">(e) B satisfies <code>HasCurvature</code> with the form -wbar.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/freed-classical-chern-simons.html">Chern–Simons lines and gluing of the exponentiated classical action</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Collage</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Collage</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CategoryTheory/Collage.lean">Lean file</a></p><section id="CategoryTheory.Collage.category"><h2>The collage category of a profunctor</h2><p class="lean">definition <code>CategoryTheory.Collage.category</code></p><p>The collage as a category: no morphism goes from the second category to the first, and composition is the action of <code>P</code> on both sides.</p><dl><dt>See more</dt><dd><a href="../s/lurie-htt.html">Lurie (2009)</a> p.115</dd><dt>Convention</dt><dd>the category over the arrow category that the source gives for a correspondence of two categories.</dd></dl><details><summary>Lean code <span class="count">45 lines</span></summary><pre><code>instance category : Category.{v} (Collage P) where
+  Hom
+    | .left a, .left a' =&gt; a ⟶ a'
+    | .left a, .right b =&gt; (P.obj (op a)).obj b
+    | .right _, .left _ =&gt; PEmpty
+    | .right b, .right b' =&gt; b ⟶ b'
+  id
+    | .left a =&gt; 𝟙 a
+    | .right b =&gt; 𝟙 b
+  comp {x y z} f g :=
+    match x, y, z, f, g with
+    | .left _, .left _, .left _, f, g =&gt; (f : _ ⟶ _) ≫ g
+    | .left _, .left _, .right c, f, g =&gt; ((P.map (f : _ ⟶ _).op).app c) g
+    | .left a, .right _, .right _, f, g =&gt; (P.obj (op a)).map g f
+    | .right _, .right _, .right _, f, g =&gt; (f : _ ⟶ _) ≫ g
+    | .right _, .left _, _, f, _ =&gt; PEmpty.elim f
+    | _, .right _, .left _, _, g =&gt; PEmpty.elim g
+  id_comp {x y} f := by
+    rcases x with a | b &lt;;&gt; rcases y with a' | b'
+    · exact Category.id_comp _
+    · change (P.map (𝟙 a).op).app b' f = f
+      rw [show (𝟙 a).op = 𝟙 (op a) from rfl, P.map_id]
+      rfl
+    · exact PEmpty.elim f
+    · exact Category.id_comp _
+  comp_id {x y} f := by
+    rcases x with a | b &lt;;&gt; rcases y with a' | b'
+    · exact Category.comp_id _
+    · change (P.obj (op a)).map (𝟙 b') f = f
+      rw [(P.obj (op a)).map_id]
+      rfl
+    · exact PEmpty.elim f
+    · exact Category.comp_id _
+  assoc {w x y z} f g h := by
+    rcases w with a | b &lt;;&gt; rcases x with a' | b' &lt;;&gt; rcases y with a'' | b'' &lt;;&gt;
+      rcases z with a''' | b''' &lt;;&gt;
+      first
+        | exact PEmpty.elim f
+        | exact PEmpty.elim g
+        | exact PEmpty.elim h
+        | exact Category.assoc _ _ _
+        | skip
+    · exact map_comp_app f g b''' h
+    · exact (ConcreteCategory.congr_hom ((P.map (Quiver.Hom.op (f : a ⟶ a'))).naturality h) g).symm
+    · exact (obj_map_comp a g h f).symm</code></pre></details><details><summary>In English</summary><p>This is an instance, with the same implicit arguments as above: M with its category (homs in universe v), N with its category (homs in universe v), and P : M<sup>op</sup> → (N → <code>Type v</code>). It gives <code>Collage</code> P the structure of a category whose hom-sets lie in universe v. Hom-sets. Let a, a' be objects of M and b, b' be objects of N.</p><ul><li>Hom(left a, left a') is the set of morphisms a → a' in M.</li><li>Hom(left a, right b) is the set P(a)(b), the value at b of the functor P(a).</li><li>Hom(right b, left a) is the empty type. There are no morphisms from an N-object to an M-object.</li><li>Hom(right b, right b') is the set of morphisms b → b' in N.</li></ul><p>Identities. The identity of left a is the identity of a in M. The identity of right b is the identity of b in N. Composition is written in diagrammatic order: for f : x → y and g : y → z, the composite f ≫ g goes from x to z.</p><ul><li>left a → left a' → left a'': the composite of f and g in M.</li><li>left a → left a' → right c: here f : a → a' in M and g ∈ P(a')(c). P applied to the opposite morphism f<sup>op</sup> is a natural transformation P(a') ⇒ P(a). The composite is its component at c applied to g, an element of P(a)(c). Elements are thus pulled back along M-morphisms. In the category of types the concrete-hom coercion is plain function application.</li><li>left a → right b → right b': here f ∈ P(a)(b) and g : b → b' in N. The composite is P(a)(g)(f) ∈ P(a)(b'). Elements are pushed forward along N-morphisms.</li><li>right b → right b' → right b'': the composite of f and g in N.</li><li>Any composable pair passing through an empty hom-set (right → left as the first or second arrow) is eliminated vacuously.</li></ul><p>The laws (left and right identity, associativity) are proved. They follow from the category laws of M and N, the identity and composition laws of P and of each P(a), and naturality of each P(f<sup>op</sup>). What is not required. P must take values in <code>Type v</code>, the same universe as the hom-sets of both M and N. Morphisms go only from M-objects to N-objects, never backwards. P is contravariant in M and covariant in N; this is one of the two possible conventions for a profunctor. No compatibility or smallness conditions are imposed beyond functoriality of P.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

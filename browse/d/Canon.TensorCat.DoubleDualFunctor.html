@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.DoubleDualFunctor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.DoubleDualFunctor</h1><p class="quiet">6 declarations. <a href="../../library/Canon/TensorCat/DoubleDualFunctor.lean">Lean file</a></p><section id="TensorCat.ModuleEnd.evaluationAction"><h2>evaluation action of the dual category on a module category</h2><p class="lean">definition <code>TensorCat.ModuleEnd.evaluationAction</code></p><p>The dual category acts on the module category by evaluation: <code>F ⊙ₗ m</code> is <code>F m</code>, a morphism of module endofunctors acts by its components, a module endofunctor acts on morphisms as the functor that it is, and the associativity and unit constraints are identities.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.173</dd></dl><details><summary>Lean code <span class="count">32 lines</span></summary><pre><code>instance evaluationAction : MonoidalLeftAction (ModuleEnd k C M) M where
+  actionObj F m := F.toFunctor.obj m
+  actionHomLeft ν m := (natTrans ν).app m
+  actionHomRight F _ _ g := F.toFunctor.map g
+  actionAssocIso F G m := Iso.refl (F.toFunctor.obj (G.toFunctor.obj m))
+  actionUnitIso m := Iso.refl m
+  actionHomRight_id F m := F.toFunctor.map_id m
+  id_actionHomLeft F m := rfl
+  actionHom_comp := by
+    intro c c' c'' d d' d'' f₁ f₂ g₁ g₂
+    simp
+  actionAssocIso_hom_naturality := by
+    intro c₁ c₂ c₃ c₄ d₁ d₂ f g h
+    simp [MonoidalCategory.tensorHom_def]
+  actionUnitIso_hom_naturality := by
+    intro d d' f
+    simp
+  whiskerLeft_actionHomLeft := by
+    intro c c' c'' f d
+    simp
+  whiskerRight_actionHomLeft := by
+    intro c c' c'' f d
+    simp
+  associator_actionHom := by
+    intro c₁ c₂ c₃ d
+    simp
+  leftUnitor_actionHom := by
+    intro c d
+    simp
+  rightUnitor_actionHom := by
+    intro c d
+    simp</code></pre></details><details><summary>In English</summary><p>Let k be a semiring, let C be a monoidal category, and let M be a preadditive k-linear category with a left action of C. This defines a left action of the monoidal category <code>ModuleEnd k C M</code> of module endofunctors of M on the category M. A module endofunctor F acts on an object m by sending it to F(m), and it acts on a morphism g of M by sending it to F(g). A morphism ν of module endofunctors acts at m by the component at m of its underlying natural transformation. The associativity isomorphism for F, G and m is the identity of F(G(m)), and the unit isomorphism for m is the identity of m.</p></details></section><section id="TensorCat.ModuleEnd.evaluation_actionLinear"><h2>bilinearity of the evaluation action</h2><p class="lean">definition <code>TensorCat.ModuleEnd.evaluation_actionLinear</code></p><p>For a bilinear action of <code>C</code>, evaluation is a bilinear action of the dual category.</p><pre><code>instance evaluation_actionLinear : ActionLinear k (ModuleEnd k C M) M where
+  add_actionHomLeft f g m := by simp
+  actionHomRight_add F {_ _} f g := by simp
+  smul_actionHomLeft r {_ _} f m := by simp
+  actionHomRight_smul r F {_ _} f := by simp</code></pre><details><summary>In English</summary><p>Let k be a ring, let C be a preadditive k-linear category with a monoidal structure, and let M be a preadditive k-linear category. Suppose C acts on M on the left and this action is bilinear over k, in the sense of <code>ActionLinear</code>. Then the evaluation action of <code>ModuleEnd k C M</code> on M is also bilinear over k. That is, the action on morphisms respects addition and scalar multiplication both for morphisms of module endofunctors and for morphisms of M.</p></details></section><section id="TensorCat.doubleDualTensorCat"><h2>double dual tensor category of C with respect to M</h2><p class="lean">definition <code>TensorCat.doubleDualTensorCat</code></p><p>The double dual <code>(C*<sub>M</sub>)*<sub>M</sub></code>: the dual tensor category of <code>C*<sub>M</sub></code> relative to <code>M</code>, on which <code>C*<sub>M</sub></code> acts by evaluation. Its objects are the right exact <code>k</code>-linear endofunctors of <code>M</code> with isomorphisms that commute them past every module endofunctor, its tensor product is composition.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.173</dd><dt>Convention</dt><dd><code>C</code> is any linear monoidal category and <code>M</code> any linear category with a bilinear action, where the source takes an exact module category over a multitensor category.</dd></dl><pre><code>def doubleDualTensorCat : LinearMonoidalCat k :=
+  dualTensorCat k (ModuleEnd k C M) M</code></pre><details><summary>In English</summary><p>Let k be a field and let C be a preadditive k-linear category with a monoidal structure. Let M be a preadditive k-linear category with a left action of C that is bilinear over k, in the sense of <code>ActionLinear</code>. The double dual of C with respect to M is the k-linear monoidal category <code>dualTensorCat k (ModuleEnd k C M) M</code>. It is the dual tensor category of <code>ModuleEnd k C M</code> with respect to M, where <code>ModuleEnd k C M</code> acts on M by evaluation. Its objects are the k-linear endofunctors of M that preserve finite colimits, equipped with a module functor structure over <code>ModuleEnd k C M</code>. Its morphisms are the natural transformations compatible with these module structures, and its tensor product is composition.</p></details></section><section id="TensorCat.actionLeftDualLinear"><h2>dual-category module structure on the functor of acting by X</h2><p class="lean">definition <code>TensorCat.actionLeftDualLinear</code></p><p>The functor <code>X ⊙ₗ -</code> commutes with every module endofunctor <code>F</code> of <code>M</code> by the module structure of <code>F</code>, so it is a module functor over the dual category.</p><pre><code>@[instance_reducible]
+def actionLeftDualLinear (X : C) : (actionLeft M X).LeftLinear (ModuleEnd k C M) where
+  μₗ F m := δₗ F.toFunctor X m
+  δₗ F m := μₗ F.toFunctor X m
+  μₗ_naturality_left ν m := (ModuleEnd.δₗ_natTrans ν X m).symm
+  μₗ_naturality_right F _ _ g := δₗ_naturality_right F.toFunctor X g
+  μₗ_associativity F G m := by
+    change δₗ (ModuleEnd.comp F G).toFunctor X m ≫ X ⊴ₗ 𝟙 _ = 𝟙 _ ≫ _
+    simp [ModuleEnd.δₗ_comp]
+    exact (Category.id_comp _).symm
+  μₗ_unitality m := by
+    change 𝟙 _ = δₗ (ModuleEnd.one : ModuleEnd k C M).toFunctor X m ≫ X ⊴ₗ 𝟙 _
+    simp [ModuleEnd.δₗ_one]
+  δₗ_naturality_left ν m := ModuleEnd.natTrans_μₗ ν X m
+  δₗ_naturality_right F _ _ g := μₗ_naturality_right F.toFunctor X g
+  δₗ_associativity F G m := by
+    change μₗ (ModuleEnd.comp F G).toFunctor X m ≫ 𝟙 _ = X ⊴ₗ 𝟙 _ ≫ _
+    simp [ModuleEnd.μₗ_comp]
+    exact (Category.id_comp _).symm
+  δₗ_unitality_inv m := by
+    change 𝟙 _ = X ⊴ₗ 𝟙 _ ≫ μₗ (ModuleEnd.one : ModuleEnd k C M).toFunctor X m
+    simp [ModuleEnd.μₗ_one]
+  μₗ_comp_δₗ F m := δₗ_comp_μₗ F.toFunctor X m
+  δₗ_comp_μₗ F m := μₗ_comp_δₗ F.toFunctor X m</code></pre><details><summary>In English</summary><p>Let k be a field, and let C be a preadditive k-linear monoidal category that is a multitensor category over k. Let M be a preadditive k-linear category with a left action of C that is bilinear over k. For each object X of C, this defines a module functor structure over <code>ModuleEnd k C M</code> on the endofunctor of M sending m to X ⊙ₗ m. Here <code>ModuleEnd k C M</code> acts on M by evaluation. For a module endofunctor F and an object m of M, the structure map from F(X ⊙ₗ m) to X ⊙ₗ F(m) is the map <code>δₗ</code> of the C-module structure of F. Its inverse, from X ⊙ₗ F(m) to F(X ⊙ₗ m), is the map <code>μₗ</code> of that structure.</p></details></section><section id="TensorCat.doubleDualObj"><h2>action by an object as a module endofunctor over the dual</h2><p class="lean">definition <code>TensorCat.doubleDualObj</code></p><p>The functor <code>X ⊙ₗ -</code> as a module endofunctor of <code>M</code> over the dual category.</p><pre><code>def doubleDualObj (X : C) : ModuleEnd k (ModuleEnd k C M) M where
+  toFunctor := actionLeft M X
+  additive := ⟨fun {_ _} {f g} =&gt; ActionLinear.actionHomRight_add (k := k) X f g⟩
+  linear := ⟨fun {_ _} f r =&gt; ActionLinear.actionHomRight_smul r X f⟩
+  preservesFiniteColimits := by
+    obtain ⟨_⟩ := IsMultitensor.rigid (k := k) (C := C)
+    exact preservesFiniteColimits_actionLeft M X
+  leftLinear := actionLeftDualLinear k C M X</code></pre><details><summary>In English</summary><p>Let k be a field and let C be a k-linear monoidal category that is multitensor over k, in the sense of <code>IsMultitensor</code>. Let M be a preadditive k-linear category with a left action of C that is bilinear over k, in the sense of <code>ActionLinear</code>. Let <code>ModuleEnd k C M</code> act on M by evaluation, so that F acts on m to give F(m). For an object X of C, this defines a module endofunctor of M over <code>ModuleEnd k C M</code>. Its underlying functor sends m to <code>X ⊙ₗ m</code>. This functor is additive and k-linear, and it preserves finite colimits. Its module structure is <code>actionLeftDualLinear</code>. For each F in <code>ModuleEnd k C M</code> and each m in M, the structure isomorphism from F(<code>X ⊙ₗ m</code>) to <code>X ⊙ₗ F(m)</code> is the inverse of the module structure map of F from <code>X ⊙ₗ F(m)</code> to F(<code>X ⊙ₗ m</code>).</p></details></section><section id="TensorCat.doubleDualFunctor"><h2>canonical functor to the double dual category</h2><p class="lean">definition <code>TensorCat.doubleDualFunctor</code></p><p>The canonical functor <code>can : C ⥤ (C*<sub>M</sub>)*<sub>M</sub></code> to the double dual: an object <code>X</code> goes to the endofunctor <code>X ⊙ₗ -</code> of <code>M</code>, with the module structure <code>F (X ⊙ₗ m) ≅ X ⊙ₗ F m</code> given for each <code>F</code> in <code>C*<sub>M</sub></code> by the module structure of <code>F</code>; a morphism <code>f</code> goes to the natural transformation with components <code>f ⊵ₗ m</code>.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.173</dd><dt>Convention</dt><dd><code>C</code> is any multitensor category and <code>M</code> any linear category with a bilinear action, where the source takes a faithful exact module category, which makes it an equivalence; the monoidal structure of the source's tensor functor is the instance <a href="../d/Canon.TensorCat.DoubleDualFunctor.Monoidal.html#TensorCat.doubleDualFunctorMonoidal"><code>doubleDualFunctorMonoidal</code></a> on this functor.</dd></dl><pre><code>def doubleDualFunctor : C ⥤ doubleDualTensorCat k C M where
+  obj X := doubleDualObj k C M X
+  map {X Y} f := ⟨(curriedAction C M).map f, fun F m =&gt; by
+    change μₗ F.toFunctor X m ≫ F.toFunctor.map (f ⊵ₗ m) =
+      f ⊵ₗ F.toFunctor.obj m ≫ μₗ F.toFunctor Y m
+    exact (μₗ_naturality_left F.toFunctor f m).symm⟩
+  map_id X := ModuleEnd.hom_ext fun m =&gt; id_actionHomLeft X m
+  map_comp f g := ModuleEnd.hom_ext fun m =&gt; comp_actionHomLeft f g m</code></pre><details><summary>In English</summary><p>Let k be a field, and let C be a preadditive k-linear monoidal category that is a multitensor category over k. Let M be a preadditive k-linear category with a left action of C that is bilinear over k. This defines a functor from C to <code>doubleDualTensorCat k C M</code>, the dual category of <code>ModuleEnd k C M</code> with respect to its evaluation action on M. An object X of C is sent to <code>doubleDualObj k C M X</code>. This is the endofunctor of M sending m to X ⊙ₗ m, with the module structure over <code>ModuleEnd k C M</code> given by <code>actionLeftDualLinear</code>. A morphism f from X to Y is sent to the morphism of module endofunctors whose component at m is f ⊵ₗ m, from X ⊙ₗ m to Y ⊙ₗ m.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

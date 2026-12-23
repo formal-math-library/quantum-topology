@@ -1,0 +1,741 @@
+import Canon.BorderedFloer.AInfinityModule
+import Canon.BorderedFloer.AInfinityModule.Witnesses.BarEquivalence
+import Canon.BorderedFloer.AInfinityModule.Witnesses.DualNumbers
+import Canon.BorderedFloer.AInfinityModule.Witnesses.Examples
+import Canon.BorderedFloer.AInfinityModule.Witnesses.SolidTorus
+import Canon.BorderedFloer.AInfinityModule.Witnesses.SourceModule
+import Canon.Lemmas.BorderedFloer.BoxTensor.TypeA
+import Canon.Lemmas.Supplements.Witnesses.AInfinityEnvelope
+import Mathlib.Data.Matrix.Basis
+
+/-!
+# Tests for A∞ modules
+-/
+
+namespace BorderedFloer.AInfinityModuleTest
+
+open BorderedFloer GroundedAlgebraTest Supplements MulOpposite FurtherNotions
+open _root_.BorderedFloer.TorusAlgebra (r₁ r₂ r₁₂)
+
+/-- The solid torus is not bounded: it has nonzero operations with arbitrarily many inputs. -/
+theorem solidTorus_not_bounded : ¬ solidTorus.IsBounded := by
+  rintro ⟨n, hn⟩
+  obtain ⟨x⟩ : Nonempty solidTorus.Gen := ⟨()⟩
+  have hQ (m : ℕ) :
+      chordWord (List.replicate m (TorusAlgebra.ρ {1, 2}) ++ [TorusAlgebra.ρ {1}]) = 1 := by
+    induction m with
+    | zero => decide
+    | succ m ih =>
+      simp [List.replicate_succ, chordWord, ih]
+      decide
+  have h := DFunLike.congr_fun (congrFun (hn (TorusAlgebra.ρ {2} ::
+    (List.replicate n (TorusAlgebra.ρ {1, 2}) ++ [TorusAlgebra.ρ {1}])) (by simp; omega)) x) x
+  rw [solidTorus_op, solidWord, hQ] at h
+  simp at h
+  exact absurd h (by decide)
+
+/-- A module with zero differential need not be bounded: all numbers of inputs above some bound
+count. -/
+theorem exists_not_bounded : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A (ZMod 2)) (M : AInfinityModule D), M.op [] = 0 ∧ ¬ M.IsBounded :=
+  ⟨TorusAlgebra, _, _, torusDGA, solidTorus, funext fun _ => Finsupp.single_zero _,
+    solidTorus_not_bounded⟩
+
+/-- The third operation eats the second chord and then the first, in this order. -/
+theorem solidTorus_order (x : solidTorus.Gen) :
+    solidTorus.op [TorusAlgebra.ρ {2}, TorusAlgebra.ρ {1}] x x = 1 ∧
+      solidTorus.op [TorusAlgebra.ρ {1}, TorusAlgebra.ρ {2}] x x = 0 := by
+  rw [solidTorus_op, solidTorus_op]
+  decide
+
+
+/-! ### Modules -/
+
+/-- The source defines A∞ modules over an A∞ algebra, which has an operation `μ_j` with `j` inputs
+for every `j`, and without a chosen basis.  Where `μ_j` vanishes for `j > 2`, the A∞ algebra is a
+differential algebra, and the source's strictly unital modules over it are the modules of the
+definition, once a basis is chosen. -/
+theorem exists_of_sourceModule {I B V : Type} [Fintype I] [DecidableEq I] [AddCommGroup B]
+    [Module (I → ZMod 2) B] [Module (I → ZMod 2)ᵐᵒᵖ B] [AddCommGroup V]
+    [Module (I → ZMod 2)ᵐᵒᵖ V] {μ : List B → B} {e : B} {m : List B → V →+ V}
+    (hμ : IsSourceAlgebra (I → ZMod 2) μ) (he : IsStrictUnit μ e)
+    (hlow : ∀ as : List B, 2 < as.length → μ as = 0)
+    (hι : ∀ i, (Pi.single i 1 : I → ZMod 2) • e ≠ 0) (h : IsSourceModule (I → ZMod 2) μ m)
+    (h₁ : IsUnital e m) :
+    ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A) (D : GroundedDGA A I) (φ : B ≃+ A)
+      (M : AInfinityModule D) (ψ : V ≃+ (M.Gen →₀ ZMod 2)),
+      (∀ a b, φ (μ [a]) = D.d (φ a) ∧ φ (μ [a, b]) = φ a * φ b) ∧
+        (∀ i, φ ((Pi.single i 1 : I → ZMod 2) • e) = D.ι i) ∧
+        (∀ i v x, ψ (op (Pi.single i 1 : I → ZMod 2) • v) x = if M.idem x = i then ψ v x else 0) ∧
+          ∀ as v, ψ (m as v) = Finsupp.linearCombination (ZMod 2) (M.op (as.map φ)) (ψ v) :=
+  h.exists_dga h₁ hμ he hlow hι
+
+/-- The modules of the definition are modules in the sense of the source in turn: the differential
+algebra is an A∞ algebra with a strict unit, and the operations satisfy the source's relation, with
+the operations `μ_j` of the algebra for all `j`. -/
+theorem exists_sourceModule {A I : Type} [Ring A] [Algebra (ZMod 2) A] [Fintype I] [DecidableEq I]
+    {D : GroundedDGA A I} (M : AInfinityModule D) :
+    ∃ (_ : Module (I → ZMod 2) A) (_ : Module (I → ZMod 2)ᵐᵒᵖ A)
+      (_ : Module (I → ZMod 2)ᵐᵒᵖ (M.Gen →₀ ZMod 2)) (μ : List A → A)
+      (m : List A → (M.Gen →₀ ZMod 2) →+ (M.Gen →₀ ZMod 2)),
+      IsGround D ∧ (∀ a b, μ [a] = D.d a ∧ μ [a, b] = a * b) ∧
+        (∀ as : List A, 2 < as.length → μ as = 0) ∧
+        IsSourceAlgebra (I → ZMod 2) μ ∧ IsStrictUnit μ 1 ∧
+        (∀ (c : I → ZMod 2) (v : M.Gen →₀ ZMod 2) x, (op c • v) x = c (M.idem x) * v x) ∧
+        (∀ as v, m as v = Finsupp.linearCombination (ZMod 2) (M.op as) v) ∧
+          IsSourceModule (I → ZMod 2) μ m ∧ IsUnital 1 m := by
+  obtain ⟨_, _, hD⟩ := exists_isGround D
+  obtain ⟨_, m, h⟩ := exists_isSourceModule hD M
+  refine ⟨inferInstance, inferInstance, inferInstance, lowProducts D.d, m, hD,
+    fun _ _ => ⟨rfl, rfl⟩, fun as h => ?_, hD.isSourceAlgebra.1, hD.isSourceAlgebra.2, h⟩
+  rcases as with _ | ⟨a, _ | ⟨b, _ | ⟨c, t⟩⟩⟩ <;> first | rfl | simp at h
+
+/-- The source's modules over an A∞ algebra, whose operations may have any number of inputs, are
+modules of the definition as well, over another differential algebra.  It is generated by the
+idempotents and by an element for every word in the A∞ algebra, and the source's strictly unital
+modules are its modules without higher operations. -/
+theorem exists_envelope {I B : Type} [Fintype I] [DecidableEq I] [AddCommGroup B]
+    [Module (I → ZMod 2) B] [Module (I → ZMod 2)ᵐᵒᵖ B] {μ : List B → B} {e : B}
+    (hμ : IsSourceAlgebra (I → ZMod 2) μ) (he : IsStrictUnit μ e)
+    (hι : ∀ i, (Pi.single i 1 : I → ZMod 2) • e ≠ 0) :
+    ∃ (U : Type) (_ : Ring U) (_ : Algebra (ZMod 2) U) (D : GroundedDGA U I) (w : List B → U),
+      Algebra.adjoin (ZMod 2) (Set.range D.ι ∪ Set.range w) = ⊤ ∧
+      ∀ (V : Type) [AddCommGroup V] [Module (I → ZMod 2)ᵐᵒᵖ V] (m : List B → V →+ V),
+        IsSourceModule (I → ZMod 2) μ m ∧ IsUnital e m ↔
+          ∃ (M : AInfinityModule D) (ψ : V ≃+ (M.Gen →₀ ZMod 2)),
+            (∀ as : List U, 2 ≤ as.length → M.op as = 0) ∧
+            (∀ i v x, ψ (op (Pi.single i 1 : I → ZMod 2) • v) x =
+              if M.idem x = i then ψ v x else 0) ∧
+            (∀ v, ψ (m [] v) = Finsupp.linearCombination (ZMod 2) (M.op []) (ψ v)) ∧
+            ∀ as ≠ [], ∀ v, ψ (m as v) = Finsupp.linearCombination (ZMod 2) (M.op [w as]) (ψ v) :=
+  ⟨AInfinityEnvelope.Envelope I μ e, inferInstance, inferInstance,
+    AInfinityEnvelope.envelopeDGA hμ he hι, AInfinityEnvelope.word, AInfinityEnvelope.adjoin_eq_top,
+    fun _ _ _ _ => AInfinityEnvelope.isSourceModule_iff hμ he hι⟩
+
+/-- An A∞ algebra is an A∞ module over itself: so is a differential algebra, with its differential
+and its product. -/
+theorem exists_regular {A I : Type} [Ring A] [Algebra (ZMod 2) A] [Fintype I] [DecidableEq I]
+    (D : GroundedDGA A I) :
+    ∃ (M : AInfinityModule D) (e : A ≃+ (M.Gen →₀ ZMod 2)),
+      (∀ a, e (D.d a) = Finsupp.linearCombination (ZMod 2) (M.op []) (e a)) ∧
+        (∀ a b, e (a * b) = Finsupp.linearCombination (ZMod 2) (M.op [b]) (e a)) ∧
+          ∀ as : List A, 2 ≤ as.length → M.op as = 0 := by
+  obtain ⟨_, _, hD⟩ := exists_isGround D
+  obtain ⟨m, hm, h, h₁⟩ := hD.isSourceAlgebra.1.isSourceModule
+  obtain ⟨M, e, -, he⟩ := h.exists_module hD (h₁ 1 hD.isSourceAlgebra.2)
+  refine ⟨M, e, fun a => ?_, fun a b => ?_, fun as has => funext fun x => ?_⟩
+  · rw [← he, hm]
+    rfl
+  · rw [← he, hm]
+    rfl
+  · have h₂ := he as (e.symm (Finsupp.single x 1))
+    obtain ⟨b, c, t, rfl⟩ : ∃ b c t, as = b :: c :: t := by
+      match as, has with
+      | b :: c :: t, _ => exact ⟨b, c, t, rfl⟩
+    rw [hm, e.apply_symm_apply, Finsupp.linearCombination_single, one_smul] at h₂
+    exact h₂.symm.trans (map_zero e)
+
+/-- The source's bar resolution, spanned by the words `x ⊗ a₁ ⊗ ⋯ ⊗ aₙ`, is an A∞ module with
+infinitely many generators, and it is homotopy equivalent to the module that it resolves. -/
+theorem exists_barResolution {A I : Type} [Ring A] [Algebra (ZMod 2) A] [Fintype I] [DecidableEq I]
+    {D : GroundedDGA A I} (M : AInfinityModule D) :
+    ∃ (N : AInfinityModule D) (T : List A → M.Gen → N.Gen →₀ ZMod 2), IsBarResolution M N T ∧
+      N.IsHomotopyEquivalent M ∧ (Nonempty M.Gen → Infinite N.Gen) := by
+  obtain ⟨N, T, h⟩ := exists_isBarResolution M
+  exact ⟨N, T, h, h.isHomotopyEquivalent, fun _ => h.infinite⟩
+
+/-- The rows are bounded, and their differential is not zero. -/
+theorem rows_bounded : rows.IsBounded ∧ rows.op [] ≠ 0 := by
+  refine ⟨⟨2, fun as h => ?_⟩, fun e => ?_⟩
+  · rcases as with _ | ⟨a, _ | ⟨b, t⟩⟩ <;> first | rfl | simp at h
+  · exact absurd (DFunLike.congr_fun (congrFun e (0 : Fin 2)) (1 : Fin 2)) (by decide)
+
+/-- There are bounded modules with a differential. -/
+theorem exists_bounded : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A) (D : GroundedDGA A Unit)
+    (M : AInfinityModule D), M.IsBounded ∧ M.op [] ≠ 0 :=
+  ⟨_, _, _, matrixDGA, rows, rows_bounded⟩
+
+/-- The row vectors over the matrices, with an idempotent for each diagonal entry: the elementary
+matrices act from the right and move the generators. -/
+theorem exists_elementary :
+    ∃ (D : GroundedDGA (Matrix (Fin 2) (Fin 2) (ZMod 2)) (Fin 2)) (M : AInfinityModule D),
+      D.d = 0 ∧ (∀ i, D.ι i = Matrix.single i i 1) ∧ M.op [] = 0 ∧ Nonempty M.Gen := by
+  let D : GroundedDGA (Matrix (Fin 2) (Fin 2) (ZMod 2)) (Fin 2) :=
+    ⟨0, fun _ => rfl, fun _ _ => by simp, fun i => Matrix.single i i 1, by decide +kernel,
+      by decide +kernel, fun _ => rfl, by decide +kernel⟩
+  refine ⟨D, ofDGModule id 0 rowsOf rowsOf_add rowsOf_one rowsOf_mul (fun i => ?_) (by simp)
+    (fun a => ?_), rfl, fun _ => rfl, rfl, ⟨(0 : Fin 2)⟩⟩
+  · ext x y
+    change Matrix.single i i (1 : ZMod 2) x y = _
+    rw [rowIdem, Matrix.single_apply]
+    by_cases h : x = i
+    · simp [h, Finsupp.single_apply]
+    · simp [h, Ne.symm h]
+  · rw [zero_rowMul, rowMul_zero, add_zero]
+    exact funext fun _ => Finsupp.ext fun _ => rfl
+
+/-- The relations have solutions with generators, also where the differential of the algebra is
+not zero. -/
+theorem exists_nonzero : ∃ (D : GroundedDGA (Matrix (Fin 2) (Fin 2) (ZMod 2)) Unit)
+    (M : AInfinityModule D), Nonempty M.Gen ∧ D.d ≠ 0 :=
+  ⟨matrixDGA, rows, ⟨(0 : Fin 2)⟩, matrixDGA_d.2⟩
+
+/-- There are modules with infinitely many generators. -/
+theorem exists_infinite : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A Unit) (M : AInfinityModule D), Infinite M.Gen := by
+  obtain ⟨N, T, -, -, h⟩ := exists_barResolution rows
+  exact ⟨_, _, _, matrixDGA, N, h ⟨(0 : Fin 2)⟩⟩
+
+/-- Where one is a boundary in the algebra no module with generators has zero differential: the
+relation with one input fails for such operations. -/
+theorem differential_needed : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A] (D : GroundedDGA A Unit)
+    (M : AInfinityModule D) (a : A), D.d a = 1 → Nonempty M.Gen → M.op [] ≠ 0 := by
+  intro A _ _ D M a ha ⟨x⟩ h0
+  have e := M.relation [a]
+  rw [algebraTerms_singleton, splitSum_cons, splitSum_nil, ha, AInfinityModule.op_one_eq, h0] at e
+  simp only [zero_rowMul, rowMul_zero, zero_add] at e
+  simpa [rowOne] using congrFun e x
+
+/-- The source's remark: a differential right module in the usual sense is an A∞ module without
+higher operations. -/
+theorem exists_of_dgModule {A I V : Type} [Ring A] [Algebra (ZMod 2) A] [Fintype I] [DecidableEq I]
+    (D : GroundedDGA A I) [AddCommGroup V] [Module Aᵐᵒᵖ V] (δ : V →+ V) (hδ : ∀ v, δ (δ v) = 0)
+    (hd : ∀ a v, δ (MulOpposite.op a • v) = MulOpposite.op a • δ v + MulOpposite.op (D.d a) • v) :
+    ∃ (M : AInfinityModule D) (e : V ≃+ (M.Gen →₀ ZMod 2)),
+      (∀ v, e (δ v) = Finsupp.linearCombination (ZMod 2) (M.op []) (e v)) ∧
+        (∀ a v, e (MulOpposite.op a • v) = Finsupp.linearCombination (ZMod 2) (M.op [a]) (e v)) ∧
+          ∀ as : List A, 2 ≤ as.length → M.op as = 0 :=
+  exists_module_of_dgModule D δ hδ hd
+
+/-- When the operations with two or more inputs vanish, what is left is a differential right
+module: the first input acts first, and the differential squares to zero and obeys the Leibniz
+rule. -/
+theorem dgModule_of_short : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A] (D : GroundedDGA A Unit)
+    (M : AInfinityModule D), (∀ as : List A, 2 ≤ as.length → M.op as = 0) → ∀ a b x,
+      M.op [a * b] x = Finsupp.linearCombination (ZMod 2) (M.op [b]) (M.op [a] x) ∧
+        Finsupp.linearCombination (ZMod 2) (M.op []) (M.op [] x) = 0 ∧
+          M.op [D.d a] x = Finsupp.linearCombination (ZMod 2) (M.op [a]) (M.op [] x) +
+            Finsupp.linearCombination (ZMod 2) (M.op []) (M.op [a] x) := by
+  intro A _ _ D M h a b x
+  have e₀ := congrFun (M.relation []) x
+  have e₁ := congrFun (M.relation [a]) x
+  have e₂ := congrFun (M.relation [a, b]) x
+  rw [splitSum_nil, algebraTerms_nil, add_zero] at e₀
+  rw [algebraTerms_singleton, splitSum_cons, splitSum_nil, ← ZModModule.sub_eq_add] at e₁
+  rw [algebraTerms_cons, algebraTerms_singleton, splitSum_cons, splitSum_cons, splitSum_nil,
+    h [a, b] le_rfl, h [D.d a, b] le_rfl, h [a, D.d b] le_rfl, ← ZModModule.sub_eq_add] at e₂
+  simp only [rowMul_zero, zero_rowMul, zero_add, add_zero] at e₂
+  exact ⟨(sub_eq_zero.1 e₂).symm, e₀, (sub_eq_zero.1 e₁).symm⟩
+
+/-- The relation with two inputs: the action is associative up to a homotopy, the operation with two
+inputs. -/
+theorem op_mul {A I : Type} [Ring A] [Algebra (ZMod 2) A] [Fintype I] [DecidableEq I]
+    {D : GroundedDGA A I} (M : AInfinityModule D) (a b : A) (x : M.Gen) :
+    M.op [a * b] x + Finsupp.linearCombination (ZMod 2) (M.op [b]) (M.op [a] x) =
+      Finsupp.linearCombination (ZMod 2) (M.op []) (M.op [a, b] x) +
+        Finsupp.linearCombination (ZMod 2) (M.op [a, b]) (M.op [] x) + M.op [D.d a, b] x +
+          M.op [a, D.d b] x := by
+  have e := congrFun (M.relation [a, b]) x
+  rw [algebraTerms_cons, algebraTerms_singleton, splitSum_cons, splitSum_cons, splitSum_nil] at e
+  simp only [Pi.add_apply] at e
+  rw [← sub_eq_zero, ZModModule.sub_eq_add]
+  refine Eq.trans ?_ e
+  simp only [rowMul]
+  abel
+
+/-- Over an algebra spanned by one and an element `X`, higher operations of a strictly
+unital module show on inputs `X`. -/
+theorem op_eq_zero_of_replicate : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A]
+    (D : GroundedDGA A Unit) (M : AInfinityModule D) (X : A),
+    (∀ a : A, ∃ r s : ZMod 2, a = r • 1 + s • X) →
+    (∀ n, 2 ≤ n → M.op (List.replicate n X) = 0) → ∀ as, 2 ≤ as.length → M.op as = 0 :=
+  fun _ _ _ _ M _ hX => eq_zero_of_replicate hX M.balanced.add M.op_one_mem
+
+/-- A strictly unital module over `F₂[X]/(X²)` is determined by its operations on inputs `X`. -/
+theorem dualNumber_determined {M M' : AInfinityModule dualDGA} (e : M.Gen ≃ M'.Gen)
+    (h : ∀ n x y, M.op (List.replicate n DualNumber.eps) x y =
+      M'.op (List.replicate n DualNumber.eps) (e x) (e y)) (as : List (DualNumber (ZMod 2)))
+    (x y : M.Gen) : M.op as x y = M'.op as (e x) (e y) := by
+  let f (as : List (DualNumber (ZMod 2))) (x : M.Gen) : M.Gen →₀ ZMod 2 :=
+    M.op as x - (M'.op as (e x)).equivMapDomain e.symm
+  have hf : f as = 0 := by
+    refine eq_zero_of_replicate (X := DualNumber.eps) (fun a => ⟨a.fst, a.snd, ?_⟩) (k := 0)
+      (fun pre a b post => ?_) (fun as _ h₁ => ?_) (fun n _ => ?_) as as.length.zero_le
+    · ext <;> simp
+    · ext x y
+      simp [f, M.balanced.add, M'.balanced.add]
+      abel
+    · by_cases h₂ : 2 ≤ as.length
+      · ext x y
+        simp [f, M.op_one_mem as h₂ h₁, M'.op_one_mem as h₂ h₁]
+      · obtain ⟨a, t, rfl⟩ := List.exists_cons_of_ne_nil (List.ne_nil_of_mem h₁)
+        obtain rfl : t = [] := by simpa using h₂
+        obtain rfl := List.mem_singleton.1 h₁
+        ext x y
+        simp [f, M.op_one, M'.op_one]
+    · ext x y
+      simp [f, h]
+  simpa [f, sub_eq_zero] using DFunLike.congr_fun (congrFun hf x) y
+
+/-- All maps occur as these operations whose composites with `n` inputs in all add up to zero. -/
+theorem exists_dualNumber_module {G : Type} {m : ℕ → G → G →₀ ZMod 2}
+    (h : ∀ n x, ∑ j ∈ Finset.range (n + 1),
+      Finsupp.linearCombination (ZMod 2) (m (n - j)) (m j x) = 0) :
+    ∃ (M : AInfinityModule dualDGA) (e : M.Gen ≃ G),
+      ∀ n x y, M.op (List.replicate n DualNumber.eps) x y = m n (e x) (e y) := by
+  have hm (n) : ∑ j ∈ Finset.range (n + 1), rowMul (m j) (m (n - j)) = 0 :=
+    funext fun x => (Finset.sum_apply ..).trans (h n x)
+  exact ⟨dualModule hm, Equiv.refl G, fun n x y =>
+    DFunLike.congr_fun (congrFun (dualModule_op hm n) x) y⟩
+
+/-- The bound is the same for all generators: in this module the operations on each generator vanish
+from some number of inputs on, but not from the same on. -/
+theorem exists_not_bounded_pointwise : ∃ M : AInfinityModule dualDGA,
+    (∀ x, ∃ n, ∀ as : List (DualNumber (ZMod 2)), n ≤ as.length → M.op as x = 0) ∧
+      ¬ M.IsBounded := by
+  let c (n : ℕ) (x : ℕ × Bool) : ℕ × Bool →₀ ZMod 2 :=
+    if x = (n, false) then Finsupp.single (n, true) 1 else 0
+  have hc (n) : ∑ j ∈ Finset.range (n + 1), rowMul (c j) (c (n - j)) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => funext fun x => ?_
+    by_cases h : x = (j, false) <;> simp [rowMul, c, h]
+  refine ⟨dualModule hc, fun (x : ℕ × Bool) => ⟨x.1 + 2, fun as h => ?_⟩, fun ⟨n, hn⟩ => ?_⟩
+  · obtain ⟨a, b, t, rfl⟩ : ∃ a b t, as = a :: b :: t := by
+      match as, h with
+      | a :: b :: t, _ => exact ⟨a, b, t, rfl⟩
+    have h0 : c (a :: b :: t).length x = 0 := if_neg fun e => by
+      have := congrArg Prod.fst e
+      dsimp only at this
+      omega
+    change dualTop c _ x + 0 = 0
+    rw [add_zero, dualTop, Pi.smul_apply, h0, smul_zero]
+  · have h := congrFun ((dualModule_op hc n).symm.trans (hn _ (by simp))) (n, false)
+    simp only [c, if_true] at h
+    exact one_ne_zero (Finsupp.single_eq_zero.1 h)
+
+/-- A bounded module with a nonzero operation on two inputs: not only ordinary modules are
+bounded. -/
+theorem exists_bounded_higher : ∃ M : AInfinityModule dualDGA,
+    M.IsBounded ∧ M.op [DualNumber.eps, DualNumber.eps] ≠ 0 := by
+  let c (n : ℕ) (x : Bool) : Bool →₀ ZMod 2 :=
+    if n = 2 ∧ x = false then Finsupp.single true 1 else 0
+  have hc (n) : ∑ j ∈ Finset.range (n + 1), rowMul (c j) (c (n - j)) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => funext fun x => ?_
+    by_cases h : j = 2 ∧ x = false <;> simp [rowMul, c, h]
+  refine ⟨dualModule hc, ⟨3, fun as h => ?_⟩, fun h => ?_⟩
+  · obtain ⟨a, b, t, rfl⟩ : ∃ a b t, as = a :: b :: t := by
+      match as, h with
+      | a :: b :: t, _ => exact ⟨a, b, t, rfl⟩
+    have h0 : c (a :: b :: t).length = 0 := funext fun x => if_neg fun e => by omega
+    change dualTop c _ + 0 = 0
+    rw [add_zero, dualTop, h0, smul_zero]
+  · have h' := congrFun ((dualModule_op hc 2).symm.trans h) false
+    simp only [c, and_self, if_true] at h'
+    exact one_ne_zero (Finsupp.single_eq_zero.1 h')
+
+/-- The unit acts as the identity on a generator, so is not among the vanishing inputs. -/
+theorem exists_generator : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A Unit) (M : AInfinityModule D), Nonempty M.Gen :=
+  ⟨_, _, _, matrixDGA, rows, ⟨(0 : Fin 2)⟩⟩
+
+
+/-! ### Morphisms -/
+
+/-- The components of a family with sufficiently many inputs vanish: for a morphism, the source's
+notion of a bounded one. -/
+def IsBoundedFamily {A G H : Type*} (f : List A → G → H →₀ ZMod 2) : Prop :=
+  ∃ n, ∀ as : List A, n ≤ as.length → f as = 0
+
+section Morphism
+
+variable {A : Type*} [Ring A] [Algebra (ZMod 2) A] {I : Type*} [Fintype I] [DecidableEq I]
+  {D : GroundedDGA A I} {M M' M'' : AInfinityModule D}
+
+/-- The identity is a bounded morphism. -/
+theorem identity_isMorphism (M : AInfinityModule D) :
+    AInfinityModule.IsMorphism M M (AInfinityModule.identity M) ∧
+      IsBoundedFamily (AInfinityModule.identity M) :=
+  ⟨AInfinityModule.isMorphism_identity M, 1, fun _ h =>
+    AInfinityModule.identity_of_ne_nil M (List.length_pos_iff.1 h)⟩
+
+/-- Composites of morphisms are morphisms, and composites of bounded ones are bounded. -/
+theorem isMorphism_composite {f : List A → M.Gen → M'.Gen →₀ ZMod 2}
+    {g : List A → M'.Gen → M''.Gen →₀ ZMod 2} (hf : AInfinityModule.IsMorphism M M' f)
+    (hg : AInfinityModule.IsMorphism M' M'' g) :
+    AInfinityModule.IsMorphism M M'' (AInfinityModule.composite f g) ∧
+      (IsBoundedFamily f → IsBoundedFamily g →
+        IsBoundedFamily (AInfinityModule.composite f g)) := by
+  refine ⟨hf.composite hg, fun ⟨m, hm⟩ ⟨n, hn⟩ => ⟨m + n, fun as h => ?_⟩⟩
+  rw [AInfinityModule.composite, splitSum_eq_sum]
+  refine Finset.sum_eq_zero fun j hj => ?_
+  rw [Finset.mem_range] at hj
+  by_cases hjm : m ≤ j
+  · rw [hm _ (by simp; omega), zero_rowMul]
+  · rw [hn _ (by simp; omega), rowMul_zero]
+
+/-- A linear map is a morphism without higher components exactly if it respects the idempotents and
+commutes with all operations. -/
+theorem isMorphism_withoutInputs_iff {f : M.Gen → M'.Gen →₀ ZMod 2} :
+    AInfinityModule.IsMorphism M M' (withoutInputs f) ↔
+      (∀ x y, f x y ≠ 0 → M.idem x = M'.idem y) ∧
+        ∀ as x, Finsupp.linearCombination (ZMod 2) (M'.op as) (f x) =
+          Finsupp.linearCombination (ZMod 2) f (M.op as x) := by
+  have hf := withoutInputs_of_ne_nil (A := A) f
+  have hb := boundary_withoutInputs f
+  refine ⟨fun h => ⟨h.balanced.nil, fun as x => ?_⟩, fun h => ⟨isBalanced_of_nil D hf h.1,
+    fun as h₁ => hf as (List.ne_nil_of_mem h₁), fun as => ?_⟩⟩
+  · have e := h.boundary_eq_zero as
+    rw [hb, ← ZModModule.sub_eq_add] at e
+    exact congrFun (sub_eq_zero.1 e) x
+  · rw [hb, ← ZModModule.sub_eq_add, sub_eq_zero]
+    exact funext (h.2 as)
+
+end Morphism
+
+/-- The first conditions on a morphism: it is a chain map, and it respects the action up to a
+homotopy, its component with one input. -/
+theorem morphism_one {A I : Type} [Ring A] [Algebra (ZMod 2) A] [Fintype I] [DecidableEq I]
+    {D : GroundedDGA A I} {M M' : AInfinityModule D} {f : List A → M.Gen → M'.Gen →₀ ZMod 2}
+    (hf : AInfinityModule.IsMorphism M M' f) (a : A) (x : M.Gen) :
+    Finsupp.linearCombination (ZMod 2) (M'.op []) (f [] x) =
+        Finsupp.linearCombination (ZMod 2) (f []) (M.op [] x) ∧
+      Finsupp.linearCombination (ZMod 2) (M'.op [a]) (f [] x) +
+          Finsupp.linearCombination (ZMod 2) (f []) (M.op [a] x) =
+        Finsupp.linearCombination (ZMod 2) (M'.op []) (f [a] x) +
+          Finsupp.linearCombination (ZMod 2) (f [a]) (M.op [] x) + f [D.d a] x := by
+  have e := congrFun (hf.boundary_eq_zero []) x
+  have e' := congrFun (hf.boundary_eq_zero [a]) x
+  rw [AInfinityModule.boundary, splitSum_nil, splitSum_nil, algebraTerms_nil, add_zero] at e
+  rw [AInfinityModule.boundary, splitSum_cons, splitSum_nil, splitSum_cons, splitSum_nil,
+    algebraTerms_singleton] at e'
+  simp only [Pi.add_apply] at e e'
+  constructor
+  · rw [← sub_eq_zero, ZModModule.sub_eq_add]
+    exact e
+  · rw [← sub_eq_zero, ZModModule.sub_eq_add]
+    refine Eq.trans ?_ e'
+    simp only [rowMul]
+    abel
+
+/-- The source's map from the bar resolution to the module feeds all further inputs to the
+operations: over the solid torus it is a morphism that is not bounded. -/
+theorem exists_not_bounded_morphism : ∃ (N : AInfinityModule torusDGA)
+    (φ : List TorusAlgebra → N.Gen → solidTorus.Gen →₀ ZMod 2),
+    AInfinityModule.IsMorphism N solidTorus φ ∧ ¬ IsBoundedFamily φ := by
+  obtain ⟨N, T, h⟩ := exists_isBarResolution solidTorus
+  obtain ⟨φ, hφ, e⟩ := h.exists_augmentation
+  refine ⟨N, φ, hφ, fun ⟨n, hn⟩ => solidTorus_not_bounded ⟨n + 1, fun as has => ?_⟩⟩
+  obtain ⟨a, bs, rfl⟩ := List.exists_cons_of_length_pos (Nat.zero_lt_of_lt has)
+  have := e [] a bs
+  rw [hn bs (by simpa using has), rowMul_zero] at this
+  exact this.symm
+
+/-- Over an algebra spanned by its idempotents a morphism has no higher components. -/
+theorem morphism_over_ground : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A]
+    (D : GroundedDGA A (Fin 2)) (M M' : AInfinityModule D) (f : List A → M.Gen → M'.Gen →₀ ZMod 2),
+    (∀ a, ∃ s : Finset (Fin 2), a = ∑ i ∈ s, D.ι i) → AInfinityModule.IsMorphism M M' f →
+      ∀ as ≠ [], f as = 0 := by
+  intro A _ _ D M M' f hD hf as has
+  obtain ⟨a, t, rfl⟩ := List.exists_cons_of_ne_nil has
+  obtain ⟨s, rfl⟩ := hD a
+  let F : A →+ (M.Gen → M'.Gen →₀ ZMod 2) :=
+    AddMonoidHom.mk' (fun a => f (a :: t)) fun a b => hf.balanced.add [] a b t
+  refine (map_sum F D.ι s).trans (Finset.sum_eq_zero fun i _ => ?_)
+  have e := hf.balanced.head_eq i 1 t
+  rw [mul_one, hf.vanishesOnOne (1 :: t) (by simp), rowMul_zero] at e
+  exact e
+
+/-- Over an algebra spanned by one and an element `X`, a morphism whose components vanish on inputs
+`X` is zero. -/
+theorem morphism_eq_zero_of_replicate : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A]
+    (D : GroundedDGA A Unit) (M M' : AInfinityModule D) (f : List A → M.Gen → M'.Gen →₀ ZMod 2)
+    (X : A), (∀ a : A, ∃ r s : ZMod 2, a = r • 1 + s • X) → AInfinityModule.IsMorphism M M' f →
+      (∀ n, f (List.replicate n X) = 0) → ∀ as, f as = 0 :=
+  fun _ _ _ _ _ _ _ _ hX hf h as => eq_zero_of_replicate hX hf.balanced.add
+    (fun as _ => hf.vanishesOnOne as) (fun n _ => h n) as as.length.zero_le
+
+/-- A chain map need not be a morphism: it has to respect the action of the algebra. -/
+theorem exists_chainMap_not_morphism : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A Unit) (M M' : AInfinityModule D) (f : List A → M.Gen → M'.Gen →₀ ZMod 2),
+    (∀ as ≠ [], f as = 0) ∧ (∀ x, Finsupp.linearCombination (ZMod 2) (M'.op []) (f [] x) =
+      Finsupp.linearCombination (ZMod 2) (f []) (M.op [] x)) ∧
+        ¬ AInfinityModule.IsMorphism M M' f := by
+  refine ⟨_, _, _, matrixDGA, rows, rows, withoutInputs (rows.op []), withoutInputs_of_ne_nil _,
+    fun _ => rfl, fun h => ?_⟩
+  have e : rowMul (rowsOf corner) (rowsOf !![0, 0; 1, 0]) =
+      rowMul (rowsOf !![0, 0; 1, 0]) (rowsOf corner) :=
+    funext ((isMorphism_withoutInputs_iff.1 h).2 [!![0, 0; 1, 0]])
+  rw [← rowsOf_mul, ← rowsOf_mul] at e
+  exact absurd (DFunLike.congr_fun (congrFun e 0) 0) (by decide +kernel)
+
+
+/-- The identity is a morphism of a module with generators. -/
+theorem exists_identity_morphism : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A Unit) (M : AInfinityModule D),
+    Nonempty M.Gen ∧ AInfinityModule.IsMorphism M M (AInfinityModule.identity M) := by
+  obtain ⟨A, _, _, D, M, h⟩ := exists_generator
+  exact ⟨A, _, _, D, M, h, (identity_isMorphism M).1⟩
+
+/-- The identity is a unit in front of a composite. -/
+theorem composite_identity_left : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A]
+    (D : GroundedDGA A Unit) (M M' : AInfinityModule D) (f : List A → M.Gen → M'.Gen →₀ ZMod 2),
+      AInfinityModule.composite M.identity f = f :=
+  fun _ _ _ _ _ _ f => funext (AInfinityModule.identity_composite f)
+
+/-! ### Homotopies -/
+
+/-- The source's construction: a family that comes from a homotopy is a morphism. -/
+theorem null_homotopic_isMorphism : ∀ (A : Type) [Ring A] [Algebra (ZMod 2) A]
+    (D : GroundedDGA A Unit) (M M' : AInfinityModule D) (f : List A → M.Gen → M'.Gen →₀ ZMod 2),
+    AInfinityModule.IsHomotopic M M' f (fun _ => 0) → AInfinityModule.IsMorphism M M' f := by
+  intro A _ _ D M M' f h
+  have hz : AInfinityModule.IsMorphism M M' fun _ => 0 :=
+    ⟨isBalanced_zero D _ _, fun _ _ => rfl, fun as => AInfinityModule.boundary_zero as⟩
+  exact isMorphism_of_isHomotopic hz h
+
+section Homotopy
+
+variable {A : Type*} [Ring A] [Algebra (ZMod 2) A] {I : Type*} [Fintype I] [DecidableEq I]
+  {D : GroundedDGA A I} {M M' M'' N : AInfinityModule D}
+
+/-- A family homotopic to a morphism is a morphism. -/
+theorem isMorphism_of_homotopic {f g : List A → M.Gen → M'.Gen →₀ ZMod 2}
+    (hg : AInfinityModule.IsMorphism M M' g) (h : AInfinityModule.IsHomotopic M M' f g) :
+    AInfinityModule.IsMorphism M M' f :=
+  isMorphism_of_isHomotopic hg h
+
+/-- Composition is associative and the identity is a unit for it on both sides. -/
+theorem composite_category (f : List A → M.Gen → M'.Gen →₀ ZMod 2)
+    (g : List A → M'.Gen → M''.Gen →₀ ZMod 2) (k : List A → M''.Gen → N.Gen →₀ ZMod 2) :
+    AInfinityModule.composite (AInfinityModule.composite f g) k =
+        AInfinityModule.composite f (AInfinityModule.composite g k) ∧
+      AInfinityModule.composite M.identity f = f ∧ AInfinityModule.composite f M'.identity = f :=
+  ⟨funext (splitSum_assoc f g k), funext (AInfinityModule.identity_composite f),
+    funext (AInfinityModule.composite_identity f)⟩
+
+/-- A single input of a composite goes to the first family or to the second. -/
+theorem composite_one_input (f : List A → M.Gen → M'.Gen →₀ ZMod 2)
+    (g : List A → M'.Gen → M''.Gen →₀ ZMod 2) (a : A) (x : M.Gen) :
+    AInfinityModule.composite f g [a] x =
+      Finsupp.linearCombination (ZMod 2) (g [a]) (f [] x) +
+        Finsupp.linearCombination (ZMod 2) (g []) (f [a] x) := by
+  rw [AInfinityModule.composite, splitSum_cons, splitSum_nil]
+  rfl
+
+/-- Homotopy is an equivalence relation, respected by composition with morphisms. -/
+theorem isHomotopic_congr {f f' : List A → M.Gen → M'.Gen →₀ ZMod 2}
+    {g g' : List A → M'.Gen → M''.Gen →₀ ZMod 2} (hf : AInfinityModule.IsMorphism M M' f)
+    (hg' : AInfinityModule.IsMorphism M' M'' g') (h : AInfinityModule.IsHomotopic M M' f f')
+    (h' : AInfinityModule.IsHomotopic M' M'' g g') :
+    AInfinityModule.IsHomotopic M M'' (AInfinityModule.composite f' g')
+      (AInfinityModule.composite f g) :=
+  ((h.composite_right hg').symm).trans (h'.composite_left hf).symm
+
+/-- Homotopy equivalence is an equivalence relation. -/
+theorem isHomotopyEquivalent_equivalence :
+    Equivalence (AInfinityModule.IsHomotopyEquivalent (D := D)) :=
+  ⟨.refl, .symm, .trans⟩
+
+end Homotopy
+
+/-- The identity of the solid torus is not homotopic to zero. -/
+theorem identity_not_homotopic :
+    ¬ AInfinityModule.IsHomotopic solidTorus solidTorus (AInfinityModule.identity solidTorus)
+      fun _ => 0 := by
+  rintro ⟨h, -, -, e⟩
+  obtain ⟨x⟩ : Nonempty solidTorus.Gen := ⟨()⟩
+  have h₀ : solidTorus.op [] = 0 := funext fun _ => Finsupp.single_zero _
+  have e' := DFunLike.congr_fun (congrFun (e []) x) x
+  rw [AInfinityModule.boundary, splitSum_nil, splitSum_nil, algebraTerms_nil, h₀, zero_rowMul,
+    rowMul_zero, AInfinityModule.identity_nil] at e'
+  simp [rowOne] at e'
+
+/-- A homotopy is asked between all components, not only between the first ones as chain maps: over
+`F₂[X]/(X²)` the field has the morphism to itself whose only component takes one input and
+multiplies by its coefficient of `X`, and it is not homotopic to zero. -/
+theorem exists_not_null_homotopic : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A Unit) (M : AInfinityModule D) (f : List A → M.Gen → M.Gen →₀ ZMod 2),
+    AInfinityModule.IsMorphism M M f ∧ f [] = 0 ∧
+      ¬ AInfinityModule.IsHomotopic M M f fun _ => 0 := by
+  let c (n : ℕ) (x : Unit) : Unit →₀ ZMod 2 := if n = 1 then Finsupp.single x 1 else 0
+  let z : ℕ → Unit → Unit →₀ ZMod 2 := 0
+  have hz (n) : ∑ j ∈ Finset.range (n + 1), rowMul (z j) (z (n - j)) = 0 :=
+    Finset.sum_eq_zero fun _ _ => rowMul_zero _
+  have ho (as) : (dualModule hz).op as = dualUnit as :=
+    (congrArg (· + dualUnit as) (smul_zero _)).trans (zero_add _)
+  have hb (as) : splitSum (dualTop c) dualUnit as + splitSum dualUnit (dualTop c) as +
+      algebraTerms dualDGA (dualTop c) as = 0 := by
+    rw [algebraTerms_dualTop, add_comm (splitSum dualUnit _ as)]
+    exact AInfinityModule.matrix_add_self _
+  refine ⟨_, _, _, dualDGA, dualModule hz, dualTop c, ⟨isBalanced_dualTop c,
+    vanishesOnOne_dualTop c, fun as => ?_⟩, ?_, fun ⟨h, hh, _, e⟩ => ?_⟩
+  · rw [AInfinityModule.boundary, funext ho]
+    exact hb as
+  · exact (one_smul _ _).trans rfl
+  · have h₀ : (dualModule hz).op [] = 0 := dualModule_op hz 0
+    have h₁ : (dualModule hz).op [DualNumber.eps] = 0 := dualModule_op hz 1
+    have h₂ : h [dualDGA.d DualNumber.eps] = 0 := map_zero_input hh.add [] []
+    have e' := e [DualNumber.eps]
+    rw [AInfinityModule.boundary, splitSum_cons, splitSum_cons, splitSum_nil, splitSum_nil,
+      algebraTerms_singleton, h₀, h₁, h₂, rowMul_zero, rowMul_zero, zero_rowMul, zero_rowMul] at e'
+    have hc : dualTop c [DualNumber.eps] () () = 1 := by simp [dualTop, c]
+    exact one_ne_zero (hc.symm.trans (DFunLike.congr_fun (congrFun (sub_eq_zero.1 e') ()) ()))
+
+/-- The solid torus is not homotopy equivalent to nothing. -/
+theorem solidTorus_not_trivial :
+    ¬ AInfinityModule.IsHomotopyEquivalent solidTorus nothing := by
+  rintro ⟨f, g, _, _, h, _⟩
+  have e : AInfinityModule.composite f g = fun _ => 0 := funext fun as => by
+    rw [AInfinityModule.composite, splitSum_eq_sum]
+    exact Finset.sum_eq_zero fun j _ => by
+      rw [show f (as.take j) = 0 from funext fun _ => Finsupp.ext (·.elim), zero_rowMul]
+  rw [e] at h
+  exact identity_not_homotopic h.symm
+
+/-- Nothing is not equivalent to a module with homology, although it is a retract of it. -/
+theorem exists_not_equivalent_empty : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A (ZMod 2)) (M M' : AInfinityModule D),
+    IsEmpty M.Gen ∧ ¬ AInfinityModule.IsHomotopyEquivalent M M' :=
+  ⟨TorusAlgebra, inferInstance, inferInstance, torusDGA, nothing, solidTorus,
+    inferInstanceAs (IsEmpty Empty), fun h => solidTorus_not_trivial h.symm⟩
+
+/-- A module without differential but with a higher operation can be homotopy equivalent to one
+without higher operations: the equivalence has to use the higher components of morphisms. -/
+theorem exists_equivalent_short : ∃ (A : Type) (_ : Ring A) (_ : Algebra (ZMod 2) A)
+    (D : GroundedDGA A (ZMod 2)) (M N : AInfinityModule D) (a b : A), M.op [] = 0 ∧
+      M.op [a, b] ≠ 0 ∧ (∀ as : List A, 2 ≤ as.length → N.op as = 0) ∧
+        AInfinityModule.IsHomotopyEquivalent M N := by
+  obtain ⟨N, T, h, e, -⟩ := exists_barResolution solidTorus
+  refine ⟨TorusAlgebra, inferInstance, inferInstance, torusDGA, solidTorus, N, TorusAlgebra.ρ {2},
+    TorusAlgebra.ρ {1}, funext fun _ => Finsupp.single_zero _, fun h₀ => ?_, h.higher, e.symm⟩
+  have h₁ := (solidTorus_order ()).1
+  rw [h₀] at h₁
+  exact zero_ne_one h₁
+
+/-- The acyclic module is homotopy equivalent to nothing, without being isomorphic to it. -/
+theorem acyclic_equivalent : AInfinityModule.IsHomotopyEquivalent acyclic nothing := by
+  have hz (M M' : AInfinityModule torusDGA) : AInfinityModule.IsMorphism M M' 0 :=
+    ⟨isBalanced_zero _ _ _, fun _ _ => rfl, fun as => AInfinityModule.boundary_zero as⟩
+  obtain ⟨s, hs⟩ := exists_contraction
+  have h₀ := withoutInputs_of_ne_nil (A := TorusAlgebra) s
+  refine ⟨0, 0, hz _ _, hz _ _, ⟨withoutInputs s, isBalanced_of_nil _ h₀ fun _ _ _ => rfl,
+    fun as h => h₀ as (List.ne_nil_of_mem h), fun as => ?_⟩, ⟨0, (hz _ _).balanced,
+      (hz _ _).vanishesOnOne, fun _ => funext fun x => x.elim⟩⟩
+  rw [AInfinityModule.composite, splitSum_zero_left, hs, ZModModule.sub_eq_add, zero_add]
+
+/-! ### Box tensor products -/
+
+/-- The source's reason for these relations: the box tensor product with a type D structure, whose
+differential feeds the structure maps to the operations of the module, is a chain complex where one
+of the two is bounded. -/
+theorem box_squares_zero {A : Type*} [Ring A] [Algebra (ZMod 2) A] {I : Type*} [Fintype I]
+    [DecidableEq I] {D : GroundedDGA A I} (M : AInfinityModule D) (N : TypeDStructure D)
+    (h : M.IsBounded ∨ N.IsBounded) : boxDifferential M N ∘ₗ boxDifferential M N = 0 :=
+  boxDifferential_comp_self h
+
+/-- The box tensor product with a bounded type D structure depends on the module up to homotopy
+equivalence only. -/
+theorem box_invariant {A : Type*} [Ring A] [Algebra (ZMod 2) A] {I : Type*} [Fintype I]
+    [DecidableEq I] {D : GroundedDGA A I} {M M' : AInfinityModule D} {N : TypeDStructure D}
+    (hN : N.IsBounded) (h : M.IsHomotopyEquivalent M') :
+    IsChainHomotopyEquivalent (boxDifferential M N) (boxDifferential M' N) :=
+  isChainHomotopyEquivalent_boxDifferential_left hN h
+
+/-! ### Balanced families -/
+
+/-- A balanced family gives linear and bilinear maps, as the maps out of tensor products do. -/
+theorem balanced_multilinear : ∀ (A I G G' : Type) [Ring A] [Algebra (ZMod 2) A] [Fintype I]
+    [DecidableEq I] (D : GroundedDGA A I) (p : G → I) (q : G' → I) (f : List A → G → G' →₀ ZMod 2),
+    IsBalanced D p q f →
+      ∀ x y, ∃ (φ : A →ₗ[ZMod 2] ZMod 2) (ψ : A →ₗ[ZMod 2] A →ₗ[ZMod 2] ZMod 2),
+        ∀ a b, f [a] x y = φ a ∧ f [a, b] x y = ψ a b := by
+  intro A I G G' _ _ _ _ D p q f h x y
+  have h₁ (a b) : f [a + b] x y = f [a] x y + f [b] x y :=
+    DFunLike.congr_fun (congrFun (h.add [] a b []) x) y
+  have h₂ (a b c) : f [a, b + c] x y = f [a, b] x y + f [a, c] x y :=
+    DFunLike.congr_fun (congrFun (h.add [a] b c []) x) y
+  have h₃ (a b c) : f [a + b, c] x y = f [a, c] x y + f [b, c] x y :=
+    DFunLike.congr_fun (congrFun (h.add [] a b [c]) x) y
+  let ψ : A →+ A →ₗ[ZMod 2] ZMod 2 :=
+    AddMonoidHom.mk' (fun a => (AddMonoidHom.mk' (fun b => f [a, b] x y) (h₂ a)).toZModLinearMap 2)
+      fun a b => LinearMap.ext fun c => h₃ a b c
+  exact ⟨(AddMonoidHom.mk' (fun a => f [a] x y) h₁).toZModLinearMap 2, ψ.toZModLinearMap 2,
+    fun a b => ⟨rfl, rfl⟩⟩
+
+/-- Neighbouring inputs in different idempotents give nothing. -/
+theorem balanced_noncomposable : ∀ (A I G G' : Type) [Ring A] [Algebra (ZMod 2) A] [Fintype I]
+    [DecidableEq I] (D : GroundedDGA A I) (p : G → I) (q : G' → I) (f : List A → G → G' →₀ ZMod 2),
+    IsBalanced D p q f → ∀ pre a b post i j, i ≠ j →
+      f (pre ++ a * D.ι i :: D.ι j * b :: post) = 0 := by
+  intro A I G G' _ _ _ _ D p q f h pre a b post i j hij
+  rw [h.middle, ← mul_assoc, D.ι_mul_ι, if_neg hij, zero_mul]
+  simpa using map_zero_input h.add (pre ++ [a]) post
+
+/-- A balanced family only sees the part of its inputs between the idempotent of the generator, on
+the left of the first, and that of the value, on the right of the last. -/
+theorem balanced_corner : ∀ (A I G G' : Type) [Ring A] [Algebra (ZMod 2) A] [Fintype I]
+    [DecidableEq I] (D : GroundedDGA A I) (p : G → I) (q : G' → I) (f : List A → G → G' →₀ ZMod 2),
+    IsBalanced D p q f → ∀ a as b x y, f [a] x y = f [D.ι (p x) * a * D.ι (q y)] x y ∧
+      f (a :: as ++ [b]) x y = f (D.ι (p x) * a :: as ++ [b * D.ι (q y)]) x y := by
+  intro A I G G' _ _ _ _ D p q f h a as b x y
+  have e := h.tail [] (D.ι (p x) * a) (q y) x y
+  rw [List.nil_append, List.nil_append, if_pos rfl, h.head (p x) a [] x y, if_pos rfl] at e
+  refine ⟨e.symm, ?_⟩
+  rw [h.tail, if_pos rfl, List.cons_append, List.cons_append, h.head, if_pos rfl]
+
+/-- A family with different idempotents for the generator and for the value: it is balanced in that
+order and not in the other. -/
+theorem exists_two_sided : ∃ (D : GroundedDGA TorusAlgebra (ZMod 2))
+    (f : List TorusAlgebra → Unit → Unit →₀ ZMod 2),
+    IsBalanced D (fun _ => 0) (fun _ => 1) f ∧ ¬ IsBalanced D (fun _ => 1) (fun _ => 0) f := by
+  have hf (as : List TorusAlgebra) (x y : Unit) :
+      withOneInput (fun a x => Finsupp.single x (r₁ a)) as x y =
+        if h : as.length = 1 then r₁ (as[0]'(by omega)) else 0 := by
+    rcases as with _ | ⟨a, _ | ⟨b, t⟩⟩ <;> simp [withOneInput]
+  refine ⟨torusDGA, withOneInput fun a x => Finsupp.single x (r₁ a), ?_, fun h => ?_⟩
+  · refine ⟨fun pre a b post => ?_, fun pre a i b post => ?_, fun i a post x y => ?_,
+      fun pre a i x y => ?_, fun x y h => ?_⟩
+    · ext x
+      rw [Pi.add_apply, Finsupp.add_apply, hf, hf, hf]
+      rcases pre with _ | ⟨p, pre⟩ <;> rcases post with _ | ⟨q, post⟩ <;>
+        simp [TorusAlgebra.add_def]
+    · ext x
+      rw [hf, hf]
+      rcases pre with _ | ⟨p, pre⟩ <;> simp
+    · rw [hf, hf]
+      rcases post with _ | ⟨q, post⟩
+      · obtain rfl | rfl := zmodTwo i <;>
+          simp [TorusAlgebra.mul_def, TorusAlgebra.ι, torusDGA]
+      · simp
+    · rw [hf, hf]
+      rcases pre with _ | ⟨p, pre⟩
+      · obtain rfl | rfl := zmodTwo i <;>
+          simp [TorusAlgebra.mul_def, TorusAlgebra.ι, torusDGA]
+      · simp
+    · simp [withOneInput] at h
+  · have e := h.head 1 (TorusAlgebra.ρ {1}) [] () ()
+    rw [hf, hf] at e
+    revert e
+    change (r₁ (TorusAlgebra.ι 1 * TorusAlgebra.ρ {1})) =
+      (if (1 : ZMod 2) = 1 then r₁ (TorusAlgebra.ρ {1}) else 0) → False
+    decide
+
+/-- Without inputs a balanced family keeps the idempotents: read with two labellings, the identity
+on the generators is balanced exactly if these agree. -/
+theorem balanced_labels : ∀ (A I G : Type) [Ring A] [Algebra (ZMod 2) A] [Fintype I]
+    [DecidableEq I] (D : GroundedDGA A I) (p q : G → I),
+    IsBalanced D p q (fun as x => if as.length = 0 then Finsupp.single x 1 else 0) ↔ p = q := by
+  intro A I G _ _ _ _ D p q
+  refine ⟨fun h => funext fun x => h.nil x x (by simp), fun h => isBalanced_of_nil D
+    (fun as h => funext fun x => if_neg fun e => h (List.length_eq_zero_iff.1 e)) fun x y hxy => ?_⟩
+  rw [List.length_nil, if_pos rfl] at hxy
+  rw [h, Finsupp.single_apply_ne_zero.1 hxy |>.1]
+
+/-- An operation that is not additive is not balanced. -/
+theorem not_balanced : ¬ IsBalanced torusDGA (fun _ : Unit => 0) (fun _ : Unit => 0)
+    (fun _ x => Finsupp.single x 1) := by
+  intro h
+  have e := DFunLike.congr_fun (congrFun (h.add [] 1 1 []) ()) ()
+  simp [CharTwo.add_self_eq_zero] at e
+
+
+end BorderedFloer.AInfinityModuleTest

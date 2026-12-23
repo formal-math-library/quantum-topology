@@ -1,0 +1,5 @@
+import Canon.AlgebraicGeometry.Prestack.QuasiCoherent.Functoriality
+
+namespace RT.Witnesses.AlgebraicGeometry.Prestack.QuasiCoherent.Functoriality
+
+end RT.Witnesses.AlgebraicGeometry.Prestack.QuasiCoherent.Functoriality

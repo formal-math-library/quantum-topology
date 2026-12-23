@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DerivedGeometry.QCoh.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DerivedGeometry.QCoh.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DerivedGeometry/QCoh/Statements.lean">Lean file</a></p><section id="DerivedGeometry.qcoh_is_limit_over_points"><h2>quasi-coherent sheaves as the limit of modules over points</h2><p class="lean">statement <code>DerivedGeometry.qcoh_is_limit_over_points</code></p><p>Quasi-coherent sheaves are the limit of modules over points.  Let <code>k</code> be a field of characteristic zero, the dg algebras being a model of the animated algebras; the module family transports along this model to one over animated algebras.  For a prestack <code>Y</code>: <code>QCoh Y</code> is the limit of the module categories over the points, for any diagram that classifies the module family pulled back to the points, with evaluations as projections; it agrees with the coCartesian sections over the left fibration of <code>Y</code> of the module family over animated algebras; it is stable, has the colimits small in the lower universe, detected by the evaluations, and is symmetric monoidal, pointwise and with a tensor product preserving these colimits in each variable.  Pullback is symmetric monoidal and preserves them.  For <code>Spec A</code> evaluation at a dg point over its identity point, that is, over a point initial among all, is a symmetric monoidal equivalence with the modules, and such dg points exist.  The functor <code>QCoh</code> carries colimits of prestacks to limits of infinity-categories.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-gl-quasi-coherent-sheaves-are-the-limit</dd><dt>First proved or stated (we believe)</dt><dd>Lurie (2004), Derived Algebraic Geometry (PhD thesis); Lurie (2011), Derived Algebraic Geometry VIII: Quasi-Coherent Sheaves and Tannaka Duality Theorems.</dd></dl><details><summary>Lean code <span class="count">57 lines</span></summary><pre><code>theorem qcoh_is_limit_over_points (k : Type u) [Field k] [CharZero k] :
+    IsEquivalence (toAnimated k) ∧
+    (∃ (X : SSet.{u + 1}) (q : X ⟶ (animatedAlgebras k : SSet.{u + 1}) ⊗ NFin.{u + 1})
+        (j : moduleFamily k ⟶ X), IsCoCartesianFamily q ∧ IsEquivalence j ∧
+          j ≫ q = moduleFamilyProj k ≫ toAnimated k ▷ NFin.{u + 1}) ∧
+    (∀ Y : Prestack k,
+      (∃ (p : SSet.uliftFunctor.{u + 2, u + 1}.obj (Prestack.dgPoints Y : SSet.{u + 1}) ⟶
+          CatInfty.{u + 1}) (e : catElements p ⟶ Prestack.modulesOverPoints Y),
+        IsClassifyingEquivalence p (Prestack.modulesOverPoints.proj Y) e) ∧
+      (∀ (p : SSet.uliftFunctor.{u + 2, u + 1}.obj (Prestack.dgPoints Y : SSet.{u + 1}) ⟶
+          CatInfty.{u + 1}) (e : catElements p ⟶ Prestack.modulesOverPoints Y),
+        IsClassifyingEquivalence p (Prestack.modulesOverPoints.proj Y) e →
+          Nonempty (DiagramLimit p) ∧
+          ∀ c : DiagramLimit p,
+            ∃ θ : (CatInfty.obj c.apex).obj ⟶ (Prestack.QCoh Y : SSet.{u + 1}),
+              IsEquivalence θ ∧ ∀ y : (Prestack.dgPoints Y : SSet.{u + 1}) _⦋0⦌,
+                AreNaturallyEquivalentOver (moduleFamilyProj k)
+                  (θ ≫ (Prestack.QCoh Y).ι ≫ Prestack.evaluation Y y ≫ (Mod _).ι)
+                  ((CatInfty.functor (c.leg ⟨y⟩)).hom ≫ catElements.inclusion p y ≫ e ≫
+                    Prestack.modulesOverPoints.module Y)) ∧
+      (∀ (X : SSet.{u + 1}) (q : X ⟶ (animatedAlgebras k : SSet.{u + 1}) ⊗ NFin.{u + 1})
+        (j : moduleFamily k ⟶ X), IsCoCartesianFamily q → IsEquivalence j →
+          j ≫ q = moduleFamilyProj k ≫ toAnimated k ▷ NFin.{u + 1} →
+        ∃ Φ : (Prestack.QCohTensor Y : SSet.{u + 1}) ⟶
+            (coCartesianSections q (Y.proj ▷ NFin.{u + 1}) : SSet.{u + 1}),
+          IsEquivalence Φ ∧
+          IsSymMonFunctor (Prestack.qcohProj Y)
+            (coCartesianSectionsProj q (Y.proj ▷ NFin.{u + 1})) Φ ∧
+          ∀ y : (Prestack.dgPoints Y : SSet.{u + 1}) _⦋0⦌,
+            AreNaturallyEquivalentOver q (Prestack.evaluation Y y ≫ (Mod _).ι ≫ j)
+              (Φ ≫ coCartesianSectionsEval q (Y.proj ▷ NFin.{u + 1}) y.1.1)) ∧
+      IsStableCategory (Prestack.QCoh Y : SSet.{u + 1}) ∧
+      HasSmallColimits.{u} (Prestack.QCoh Y : SSet.{u + 1}) ∧
+      (∀ (K : SSet.{u + 1}) (_ : ∀ n, Small.{u} (K.obj n))
+        (d : K ⊗ Δ[1] ⟶ (Prestack.QCoh Y : SSet.{u + 1}))
+        (x : (Prestack.QCoh Y : SSet.{u + 1}) _⦋0⦌), ι₁ ≫ d = const x →
+          (InfinityCat.IsColimitCocone d x ↔
+            ∀ y : (Prestack.dgPoints Y : SSet.{u + 1}) _⦋0⦌,
+              InfinityCat.IsColimitCocone (d ≫ Prestack.underlyingEvaluation Y y)
+                ((Prestack.underlyingEvaluation Y y).app _ x))) ∧
+      IsSymmetricMonoidal (Prestack.qcohProj Y) ∧
+      (∀ y : (Prestack.dgPoints Y : SSet.{u + 1}) _⦋0⦌,
+        IsSymMonFunctor (Prestack.qcohProj Y) (modProj _) (Prestack.evaluation Y y)) ∧
+      ∀ K : SSet.{u + 1}, (∀ m, Small.{u} (K.obj m)) →
+        IsCompatibleWithColimitsOfShape K (𝟙 NFin.{u + 1}) (Prestack.qcohProj Y)) ∧
+    (∀ (X Y : Prestack k) (f : X ⟶ Y),
+      IsSymMonFunctor (Prestack.qcohProj Y) (Prestack.qcohProj X) (Prestack.pullback f) ∧
+        PreservesSmallColimits.{u} (Prestack.underlyingPullback f)) ∧
+    (∀ A : (animatedAlgebras k : SSet.{u + 1}) _⦋0⦌,
+      (∃ y : (Prestack.dgPoints (Prestack.Spec A) : SSet.{u + 1}) _⦋0⦌,
+        IsStronglyInitial y.1.1) ∧
+      ∀ y : (Prestack.dgPoints (Prestack.Spec A) : SSet.{u + 1}) _⦋0⦌, IsStronglyInitial y.1.1 →
+        IsSymMonFunctor (Prestack.qcohProj (Prestack.Spec A)) (modProj _)
+            (Prestack.evaluation (Prestack.Spec A) y) ∧
+          IsEquivalence (Prestack.evaluation (Prestack.Spec A) y)) ∧
+    ∃ h : ∀ Y : Prestack k, Quasicategory (Prestack.QCoh Y : SSet.{u + 1}),
+      InfinityCat.PreservesSmallLimits.{u + 1} (qcohFunctor h) := sorry</code></pre></details><details><summary>In English</summary><p>Let <code>k</code> be a field of characteristic zero in universe u. Then all of the following hold.</p><ul><li class="n">(1) The map <code>toAnimated k</code> is an equivalence.</li></ul><ul><li class="n">(2) There are a simplicial set X, a coCartesian family q from X to the product of <code>animatedAlgebras k</code> and <code>NFin</code>, and an equivalence j from <code>moduleFamily k</code> to X, such that j followed by q equals <code>moduleFamilyProj k</code> followed by the product of <code>toAnimated k</code> with the identity of <code>NFin</code>.</li></ul><ul><li class="n">(3) For every prestack Y over <code>k</code>, the following hold.</li><li class="n">(a) There are a diagram p from the universe lift of <code>Prestack.dgPoints Y</code> to <code>CatInfty</code> and a map e from <code>catElements p</code> to <code>Prestack.modulesOverPoints Y</code> such that e is a classifying equivalence for p and <code>Prestack.modulesOverPoints.proj Y</code>.</li><li class="n">(b) For every such p and e, the diagram p has a limit. Moreover, for every limit c of p there is an equivalence θ from the infinity-category given by the apex of c to <code>Prestack.QCoh Y</code> that is compatible with evaluation at every vertex y of <code>Prestack.dgPoints Y</code>. Compatible means that two maps into <code>moduleFamily k</code> are naturally equivalent over <code>moduleFamilyProj k</code>. The first is θ, followed by the inclusion of <code>Prestack.QCoh Y</code>, evaluation at y, and the inclusion of the modules at y. The second is the leg of c at y, followed by the inclusion of the fibre at y into <code>catElements p</code>, then e, then <code>Prestack.modulesOverPoints.module Y</code>.</li><li class="n">(c) For every X, q and j with the properties in (2), there is an equivalence Φ from <code>Prestack.QCohTensor Y</code> to the coCartesian sections of q along the product of <code>Y.proj</code> with the identity of <code>NFin</code>. This Φ is a symmetric monoidal functor for the projections <code>Prestack.qcohProj Y</code> and <code>coCartesianSectionsProj</code>. For every vertex y of <code>Prestack.dgPoints Y</code>, evaluation at y followed by the inclusion of the modules and j is naturally equivalent over q to Φ followed by evaluation of coCartesian sections at the underlying point <code>y.1.1</code>.</li><li class="n">(d) <code>Prestack.QCoh Y</code> is a stable category and has all u-small colimits.</li><li class="n">(e) Let K be a simplicial set whose sets of simplices are all u-small, let d be a map from the product of K and the 1-simplex to <code>Prestack.QCoh Y</code>, and let x be a vertex of <code>Prestack.QCoh Y</code> such that d restricted along <code>ι₁</code> is constant at x. Then d is a colimit cocone with vertex x if and only if, for every vertex y of <code>Prestack.dgPoints Y</code>, its composite with <code>Prestack.underlyingEvaluation Y y</code> is a colimit cocone with vertex the image of x.</li><li class="n">(f) <code>Prestack.qcohProj Y</code> is symmetric monoidal, and evaluation at every vertex y of <code>Prestack.dgPoints Y</code> is a symmetric monoidal functor to the modules at y.</li><li class="n">(g) For every simplicial set K whose sets of simplices are all u-small, <code>Prestack.qcohProj Y</code> is compatible with colimits of shape K, relative to the identity of <code>NFin</code>, in the sense of <code>IsCompatibleWithColimitsOfShape</code>.</li></ul><ul><li class="n">(4) For every morphism f from X to Y of prestacks over <code>k</code>, <code>Prestack.pullback f</code> is a symmetric monoidal functor from the quasi-coherent sheaves on Y to those on X, and <code>Prestack.underlyingPullback f</code> preserves u-small colimits.</li></ul><ul><li class="n">(5) For every vertex A of <code>animatedAlgebras k</code>, there is a vertex y of <code>Prestack.dgPoints (Prestack.Spec A)</code> whose underlying point <code>y.1.1</code> is strongly initial. For every such y, evaluation at y is a symmetric monoidal functor to the modules at y and is an equivalence.</li></ul><ul><li class="n">(6) For every prestack Y over <code>k</code>, <code>Prestack.QCoh Y</code> is a quasicategory, and with a family h of witnesses to this, the functor <code>qcohFunctor h</code> preserves (u+1)-small limits.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

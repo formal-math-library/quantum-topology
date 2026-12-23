@@ -1,0 +1,12 @@
+import Canon.AlgebraicGeometry.Spectral.CotangentComplex
+import Canon.AlgebraicGeometry.Spectral.Cospectrum
+import Canon.AlgebraicTopology.Quasicategory.Basic
+import Canon.AlgebraicTopology.Quasicategory.CommMon
+import Canon.AlgebraicTopology.Quasicategory.GeometricRealization
+import Canon.CategoryTheory.InfinityTwo.Basic
+import Canon.InfinityCat.FullyFaithful
+import Canon.InfinityCat.UnitTransformation
+import Mathlib.AlgebraicTopology.Quasicategory.Basic
+import Mathlib.Data.ENat.Defs
+import Canon.AlgebraicGeometry.Spectral.PDivisibleGroup.UniversalDeformation
+import Canon.AlgebraicTopology.Spectrum.EInfinityRing.Adic

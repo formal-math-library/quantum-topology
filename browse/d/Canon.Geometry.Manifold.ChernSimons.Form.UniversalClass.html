@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Geometry.Manifold.ChernSimons.Form.UniversalClass</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Geometry.Manifold.ChernSimons.Form.UniversalClass</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Geometry/Manifold/ChernSimons/Form/UniversalClass.lean">Lean file</a></p><section id="ChernSimons.UniversalClass"><h2>universal principal bundle with connection and integral characteristic class</h2><p class="lean">definition <code>ChernSimons.UniversalClass</code></p><p>A smooth universal principal <code>G</code>-bundle <code>EG → BG</code> with a connection <code>Θ_univ</code> and a class <code>λ ∈ H²ᵏ⁺²(BG; ℤ)</code> whose real image is represented by the Chern–Weil form <code>ω(Θ_univ)</code> of a symmetric invariant form of degree <code>k + 1</code> on the Lie algebra of <code>G</code>.</p><dl><dt>See more</dt><dd><a href="../s/freed-remarks-chern-simons.html">Freed (2009)</a> p.30</dd><dt>Convention</dt><dd><code>EG</code> and <code>BG</code> may be modelled on any normed spaces; universal is meant for bundles over closed manifolds of dimension <code>2k + 1</code>, with smooth maps and homotopies, so that finite-dimensional approximations of <code>BG</code> are allowed; cochains are on chains of smooth simplices; the group may have any number of components.</dd></dl><details><summary>Lean code <span class="count">53 lines</span></summary><pre><code>structure UniversalClass where
+  /-- The model space of the base. -/
+  EB : Type
+  /-- The chart space of the base. -/
+  HB : Type
+  [normedAddCommGroupEB : NormedAddCommGroup EB]
+  [normedSpaceEB : NormedSpace ℝ EB]
+  [topologicalSpaceHB : TopologicalSpace HB]
+  /-- The model of the base. -/
+  IB : ModelWithCorners ℝ EB HB
+  /-- The base `BG`. -/
+  B : Type
+  [topologicalSpaceB : TopologicalSpace B]
+  [chartedSpaceB : ChartedSpace HB B]
+  [isManifoldB : IsManifold IB ∞ B]
+  /-- The universal bundle. -/
+  bundle : PrincipalBundle.{0} G B
+  /-- The model space of the total space. -/
+  EP : Type
+  /-- The chart space of the total space. -/
+  HP : Type
+  [normedAddCommGroupEP : NormedAddCommGroup EP]
+  [normedSpaceEP : NormedSpace ℝ EP]
+  [topologicalSpaceHP : TopologicalSpace HP]
+  /-- The model of the total space. -/
+  IP : ModelWithCorners ℝ EP HP
+  [chartedSpaceE : ChartedSpace HP bundle.E]
+  [isManifoldE : IsManifold IP ∞ bundle.E]
+  /-- The bundle is smooth. -/
+  isSmooth : bundle.IsSmooth IB I IP
+  /-- Every smooth bundle over a closed manifold of dimension `2k + 1` has a smooth map to the
+  universal bundle, and two such maps are homotopic through such maps. -/
+  isUniversal : ∀ {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin (2 * k + 1))) X] [IsManifold (𝓡 (2 * k + 1)) ∞ X]
+    {EQ HQ : Type} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
+    (IQ : ModelWithCorners ℝ EQ HQ) (Q : PrincipalBundle.{0} G X) [ChartedSpace HQ Q.E]
+    [IsManifold IQ ∞ Q.E], Q.IsSmooth (𝓡 (2 * k + 1)) I IQ →
+      (Q.smoothMaps IQ IP bundle).Nonempty ∧
+      ∀ F₀ ∈ Q.smoothMaps IQ IP bundle, ∀ F₁ ∈ Q.smoothMaps IQ IP bundle,
+        ∃ K : ℝ × Q.E → bundle.E, ContMDiff (𝓘(ℝ, ℝ).prod IQ) IP ∞ K ∧
+          (∀ (g : G) t q, K (t, op g • q) = op g • K (t, q)) ∧
+          (∀ q, K (0, q) = F₀ q) ∧ ∀ q, K (1, q) = F₁ q
+  /-- The connection `Θ_univ`. -/
+  connection : bundle.connections I IP isSmooth
+  /-- The Chern–Weil form `ω(Θ_univ)`, on the base. -/
+  form : (b : B) → TangentSpace IB b [⋀^Fin (2 * k + 1 + 1)]→L[ℝ] ℝ
+  /-- It pulls back to the Chern–Weil form of the connection. -/
+  pullback_form : Manifold.pullback IP IB bundle.proj form =
+    LieGroup.invariantForms.chernWeilForm I IP pol connection.1
+  /-- The integral class `λ`. -/
+  cls : Manifold.smoothCohomology IB B (2 * k + 1)
+  /-- Its real image is represented by the Chern–Weil form. -/
+  hasRealImage : Manifold.HasRealImage cls form</code></pre></details><details><summary>In English</summary><p>Let <code>G</code> be a smooth Lie group modelled on a finite-dimensional real normed space. Let <code>k</code> be a natural number, and let <code>pol</code> be a symmetric invariant form of degree k + 1 on the Lie algebra of <code>G</code>. A <a href="../d/Canon.Geometry.Manifold.ChernSimons.Form.UniversalClass.html#ChernSimons.UniversalClass"><code>ChernSimons.UniversalClass</code></a> for <code>pol</code> consists of the following data and conditions. There is a smooth manifold <code>B</code> and a smooth principal <code>G</code>-bundle <code>bundle</code> over <code>B</code> whose total space is a smooth manifold. The base and the total space are each modelled, by a model with corners, on a real normed space that may be infinite-dimensional. The bundle is universal in the following sense. Let Q be any smooth principal <code>G</code>-bundle, with total space a smooth manifold modelled on any real normed space, over any compact Hausdorff smooth manifold of dimension 2k + 1 without boundary. Then there is a smooth map from the total space of Q to the total space of <code>bundle</code> that commutes with the action of <code>G</code>. Moreover, for any two such maps F₀ and F₁ there is a smooth map K from the product of the real line and the total space of Q to the total space of <code>bundle</code>. The map K commutes with the action of <code>G</code> at each time, equals F₀ at time 0, and equals F₁ at time 1. The data also include a connection <code>connection</code> on <code>bundle</code>. They include a real-valued differential form <code>form</code> of degree 2k + 2 on <code>B</code>, given by a continuous alternating form on each tangent space. The pullback of <code>form</code> along the bundle projection is the Chern–Weil form of <code>connection</code> for <code>pol</code>. Finally, the data include an integral cohomology class <code>cls</code> of <code>B</code> of degree 2k + 2, defined with smooth singular chains. The real image of <code>cls</code> is represented by <code>form</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

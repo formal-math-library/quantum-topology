@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Honeycomb.LinkEquiv</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Honeycomb.LinkEquiv</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Honeycomb/LinkEquiv.lean">Lean file</a></p><section id="Honeycomb.linkEquiv"><h2>Explicit bijection ZMod L × ZMod (2L) ≅ ZMod L × ZMod L × {0,1}</h2><p class="lean">definition <code>Honeycomb.linkEquiv</code></p><p>The identification of the effective spins with the links of the square lattice <code>Λ′</code> with basis <code>m₁</code>, <code>m₂</code>: the effective spin <code>(a, c)</code> sits on the link <code>(a - y, y, t)</code>, where <code>y</code> and <code>t</code> are the quotient and the remainder of <code>c</code> by <code>2</code>. Spins in even rows sit on horizontal links (<code>t = 0</code>), spins in odd rows on vertical links (<code>t = 1</code>). Conversely the horizontal link from the vertex <code>(x, y)</code> to <code>(x + 1, y)</code> carries the effective spin <code>(x + y, 2 y)</code>, and the vertical link from <code>(x, y)</code> to <code>(x, y + 1)</code> carries <code>(x + y, 2 y + 1)</code>. For <code>L = 0</code> the coordinates are integers and the lattices are the infinite lattices of the source; for <code>L ≥ 1</code> they are taken with the periods <code>L m₁</code> and <code>L m₂</code>, and the quotient and the remainder are those of the representative of <code>c</code> in <code>{0, …, 2 L - 1}</code>. The vertex <code>(x, y)</code> is the centre of the hexagon whose right <code>z</code>-link is <code>(x + y, 2 y)</code>.</p><dl><dt>See more</dt><dd><a href="../s/kitaev-anyons.html">Kitaev (2006)</a> p.21</dd><dt>Convention</dt><dd>the spin <code>(a, c)</code> is <code>a m₁ + c n₂</code> in <code>Λ = ℤ n₁ + ℤ n₂</code>, <code>m₁ = n₁ - n₂</code>; <code>Λ′ = ℤ m₁ + ℤ m₂</code>, <code>m₂ = n₁ + n₂</code>; the link <code>(x, y, t)</code> of <code>Λ′</code>, horizontal if <code>t = 0</code>, vertical if <code>t = 1</code>, has midpoint <code>x m₁ + y m₂ + t n₂</code>; <code>L = 0</code>: the source's infinite lattices; <code>L ≥ 1</code>: periods <code>L m₁</code>, <code>L m₂</code>.</dd></dl><details><summary>Lean code <span class="count">53 lines</span></summary><pre><code>def linkEquiv (L : ℕ) : ZMod L × ZMod (2 * L) ≃ ZMod L × ZMod L × Fin 2 where
+  toFun z :=
+    (z.1 - (((z.2.cast : ℤ) / 2 : ℤ) : ZMod L), (((z.2.cast : ℤ) / 2 : ℤ) : ZMod L),
+      Fin.ofNat 2 ((z.2.cast : ℤ) % 2).toNat)
+  invFun e := (e.1 + e.2.1, ((2 * (e.2.1.cast : ℤ) + e.2.2.val : ℤ) : ZMod (2 * L)))
+  left_inv z := by
+    obtain ⟨a, c⟩ := z
+    have h2 : (0 : ℤ) ≤ (c.cast : ℤ) % 2 := Int.emod_nonneg _ (by decide)
+    have h3 : (c.cast : ℤ) % 2 &lt; 2 := Int.emod_lt_of_pos _ (by decide)
+    have ht : ((Fin.ofNat 2 ((c.cast : ℤ) % 2).toNat).val : ℤ) = (c.cast : ℤ) % 2 := by
+      rw [Fin.val_ofNat]
+      omega
+    ext
+    · simp
+    · simp only
+      rw [ht, ZMod.coe_intCast]
+      have key : (2 * ((c.cast : ℤ) / 2 % (L : ℤ)) + (c.cast : ℤ) % 2) ≡ (c.cast : ℤ)
+          [ZMOD ((2 * L : ℕ) : ℤ)] := by
+        have h1 : (c.cast : ℤ) / 2 % (L : ℤ) ≡ (c.cast : ℤ) / 2 [ZMOD (L : ℤ)] :=
+          Int.mod_modEq _ _
+        have h4 := (h1.mul_left' (c := 2)).add_right ((c.cast : ℤ) % 2)
+        rw [Int.mul_ediv_add_emod] at h4
+        simpa using h4
+      rw [(ZMod.intCast_eq_intCast_iff _ _ _).mpr key, ZMod.intCast_zmod_cast]
+  right_inv e := by
+    obtain ⟨x, y, t⟩ := e
+    have ht := t.isLt
+    have hy : (y.cast : ℤ) % L = y.cast := by
+      have h := ZMod.coe_intCast (n := L) (y.cast : ℤ)
+      rw [ZMod.intCast_zmod_cast] at h
+      exact h.symm
+    have hr : (((2 * (y.cast : ℤ) + t.val : ℤ) : ZMod (2 * L)).cast : ℤ) =
+        2 * (y.cast : ℤ) + t.val := by
+      rw [ZMod.coe_intCast]
+      rcases Nat.eq_zero_or_pos L with rfl | hL
+      · simp
+      · have hL' : (0 : ℤ) &lt; L := by exact_mod_cast hL
+        have h0 := Int.emod_nonneg (y.cast : ℤ) hL'.ne'
+        have h1 := Int.emod_lt_of_pos (y.cast : ℤ) hL'
+        rw [hy] at h0 h1
+        apply Int.emod_eq_of_lt
+        · omega
+        · push_cast
+          omega
+    simp only [hr]
+    have hq : (2 * (y.cast : ℤ) + (t.val : ℤ)) / 2 = y.cast := by omega
+    have hm : ((2 * (y.cast : ℤ) + (t.val : ℤ)) % 2).toNat = t.val := by omega
+    rw [hq, hm, ZMod.intCast_zmod_cast]
+    ext
+    · simp
+    · simp
+    · simp only [Fin.val_ofNat]
+      omega</code></pre></details><details><summary>In English</summary><p>Argument: a natural number L. There are no hypotheses and no instance arguments. In particular L = 0 is allowed, and then ZMod 0 is the integers ℤ. The declaration defines a bijection, given by a pair of explicit mutually inverse maps, between ZMod L × ZMod (2L) and ZMod L × ZMod L × Fin 2. Here Fin 2 is the set {0, 1}. Conventions. For an element u of ZMod n, write û for the integer Lean attaches to it.</p><ul><li>If n &gt; 0, û is the canonical representative of u in {0, …, n−1}.</li><li>If n = 0, u is already an integer and û = u.</li></ul><p>Integer division by 2 is Lean's ℤ division. For the positive divisor 2 it is the floor, ⌊m/2⌋, also for negative m. The remainder m mod 2 is always in {0, 1}. Forward map. It sends (a, c), with a in ZMod L and c in ZMod (2L), to a triple. Let r = ĉ, let q = ⌊r/2⌋ (an integer) and let b = r mod 2, which is 0 or 1.</p><ul><li>First component: a − (q reduced into ZMod L).</li><li>Second component: q reduced into ZMod L.</li><li>Third component: b, as an element of Fin 2. Lean writes this as the natural number (r mod 2) reduced mod 2, which is just b.</li></ul><p>Inverse map. It sends (x, y, t), with x, y in ZMod L and t in Fin 2 = {0, 1}, to a pair.</p><ul><li>First component: x + y in ZMod L.</li><li>Second component: the integer 2ŷ + t reduced into ZMod (2L).</li></ul><p>Laws. The construction proves that the inverse undoes the forward map on every (a, c), and that the forward map undoes the inverse on every (x, y, t). Both proofs cover every L, including L = 0. For L = 0 the statement is a bijection ℤ × ℤ ≅ ℤ × ℤ × {0, 1}, given by c ↦ (⌊c/2⌋, c mod 2) on the second factor. What is not claimed. Only a bijection of sets is constructed. The Lean states no compatibility with addition or any other structure, and the map is not additive in general. The name suggests links or edges of a honeycomb lattice, but nothing geometric is stated. The bijection is exactly the formulas above.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

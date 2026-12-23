@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant
+import Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.Sanity
+
+namespace HT.Witnesses.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant
+
+end HT.Witnesses.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant

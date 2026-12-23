@@ -1,0 +1,136 @@
+import Canon.Lemmas.InfinityCat.CoCartesianInvertible
+import Canon.Lemmas.InfinityCat.CoCartesianQuasicategoryBase
+import Canon.Lemmas.InfinityCat.EquivalentOver
+import Canon.Lemmas.InfinityCat.InitialOverInvertible
+import Canon.Lemmas.InfinityCat.LeftFibrationInvertible
+import Canon.Lemmas.InfinityCat.Limits.FinalConeUnique
+import Canon.Lemmas.InfinityCat.LeftFibrationLocality
+import Canon.Lemmas.InfinityCat.PointwiseAdjoint.LeftSection
+import Canon.Lemmas.InfinityCat.StronglyInitialInvariant
+
+/-!
+# Fibrewise initial vertices are the initial vertices of the fibres
+
+A vertex is fibrewise initial exactly when it is strongly initial in its fibre, so any two over a
+vertex are joined by an invertible edge over it, and along one initiality passes. The targets of
+two lifts of an edge with coCartesian images are joined in the same way.
+
+## Main results
+
+* `InfinityCat.IsFibrewiseInitialOver.isStronglyInitial_fibre`, with its converse.
+* `InfinityCat.IsFibrewiseInitialOver.exists_edge`, `InfinityCat.IsFibrewiseInitialOver.of_edge`.
+* `InfinityCat.exists_invertible_edge_of_lifts`: uniqueness of lifts.
+-/
+
+universe u
+
+open CategoryTheory SSet Simplicial MonoidalCategory CartesianMonoidalCategory Opposite
+
+noncomputable section
+
+namespace InfinityCat
+
+variable {Z B : SSet.{u}} {π : Z ⟶ B} {y : B _⦋0⦌}
+
+/-- A fibrewise initial vertex is strongly initial in its fibre. -/
+theorem IsFibrewiseInitialOver.isStronglyInitial_fibre (z : (fibre π y : SSet.{u}) _⦋0⦌)
+    (hz : IsFibrewiseInitialOver π (𝟙 B) z.1) : IsStronglyInitial z := by
+  intro n σ hσ
+  have hy : π.app _ z.1 = y :=
+    (ConcreteCategory.congr_hom (NatTrans.congr_app (fibre_ι_comp π y) _) z).trans
+      (const_app_zero y z)
+  obtain ⟨l, hl, hlπ⟩ := hz n (σ ≫ (fibre π y).ι) (SSet.const y)
+    (by rw [Category.assoc, fibre_ι_comp, comp_const, comp_const])
+    (congrArg Subtype.val hσ) (by rw [Category.comp_id]; exact congrArg SSet.const hy.symm)
+  exact ⟨Subcomplex.lift l (range_le_fibre _ _ _ hlπ),
+    (cancel_mono (fibre π y).ι).1 (by rw [Category.assoc, Subcomplex.lift_ι, hl])⟩
+
+/-- A strongly initial vertex of a fibre is fibrewise initial. -/
+theorem isFibrewiseInitialOver_of_fibre (z : (fibre π y : SSet.{u}) _⦋0⦌)
+    (hz : IsStronglyInitial z) : IsFibrewiseInitialOver π (𝟙 B) z.1 := by
+  intro n σ τ hσ hσ₀ hτ
+  have hy : π.app _ z.1 = y :=
+    (ConcreteCategory.congr_hom (NatTrans.congr_app (fibre_ι_comp π y) _) z).trans
+      (const_app_zero y z)
+  have hτ' : τ = SSet.const y := by
+    rw [Category.comp_id] at hτ
+    exact hτ.trans (congrArg SSet.const hy)
+  have hr : Subcomplex.range σ ≤ fibre π y :=
+    range_le_fibre _ _ _ (by rw [hσ, hτ', comp_const])
+  obtain ⟨l, hl⟩ := hz n (Subcomplex.lift σ hr) (Subtype.ext hσ₀)
+  refine ⟨l ≫ (fibre π y).ι, ?_, ?_⟩
+  · rw [← Category.assoc, hl, Subcomplex.lift_ι]
+  · rw [Category.assoc, fibre_ι_comp, comp_const, hτ']
+
+/-- A vertex over `y`, in the fibre. -/
+theorem exists_fibre_vertex {z : Z _⦋0⦌} (hz : π.app _ z = y) :
+    ∃ v : (fibre π y : SSet.{u}) _⦋0⦌, v.1 = z :=
+  ⟨⟨z, mem_fibre_of_app_eq (q := π) (s := y) (𝟙 (op ⦋0⦌ : SimplexCategoryᵒᵖ).unop)
+      (hz.trans (by rw [op_id]; exact (Functor.map_id_apply B _ y).symm))⟩,
+    rfl⟩
+
+/-- Fibrewise initiality passes along an invertible edge over a vertex. -/
+theorem IsFibrewiseInitialOver.of_edge [InnerFibration π] [Quasicategory B] {z z' : Z _⦋0⦌}
+    (hz : IsFibrewiseInitialOver π (𝟙 B) z) (e : Edge z z') (he : IsInvertibleEdge e)
+    (hπ : π.app _ e.edge = B.σ 0 y) : IsFibrewiseInitialOver π (𝟙 B) z' := by
+  have := quasicategory_fibre π y
+  obtain ⟨ε, hε, hεi⟩ := exists_invertible_fibre_edge he hπ
+  let F : SSet.{u} := fibre π y
+  have h₁ : (F.δ 1 ε).1 = z := (congrArg (Z.δ 1) hε).trans e.src_eq
+  have h₀ : (F.δ 0 ε).1 = z' := (congrArg (Z.δ 0) hε).trans e.tgt_eq
+  rw [← h₀]
+  rw [← h₁] at hz
+  obtain ⟨I⟩ := IsInvertibleEdge.nonempty_invStruct hεi
+  exact isFibrewiseInitialOver_of_fibre _ ((hz.isStronglyInitial_fibre _).of_invStruct I)
+
+/-- Two fibrewise initial vertices over a vertex are joined by an invertible edge over it. -/
+theorem IsFibrewiseInitialOver.exists_edge [InnerFibration π] [Quasicategory B] {z z' : Z _⦋0⦌}
+    (hz : IsFibrewiseInitialOver π (𝟙 B) z) (hz' : IsFibrewiseInitialOver π (𝟙 B) z')
+    (h : π.app _ z = y) (h' : π.app _ z' = y) :
+    ∃ e : Edge z z', IsInvertibleEdge e ∧ π.app _ e.edge = B.σ 0 y := by
+  have := quasicategory_fibre π y
+  obtain ⟨v, rfl⟩ := exists_fibre_vertex h
+  obtain ⟨v', rfl⟩ := exists_fibre_vertex h'
+  obtain ⟨ε, ⟨I⟩⟩ := (hz.isStronglyInitial_fibre v).exists_invStruct
+    (hz'.isStronglyInitial_fibre v')
+  refine ⟨ε.map (fibre π y).ι, isInvertibleEdge_of_invStruct (I.map (fibre π y).ι), ?_⟩
+  change π.app _ ((fibre π y).ι.app _ ε.edge) = _
+  rw [← NatTrans.comp_app_apply, fibre_ι_comp]
+  exact const_app_edge y ε.edge
+
+/-- **The targets of lifts of an edge with coCartesian images are equivalent over its target.** -/
+theorem exists_invertible_edge_of_lifts {N : SSet.{u}} {r : Z ⟶ N} {p : N ⟶ B} [Quasicategory B]
+    (hp : InnerFibration p) (hr : SSet.leftFibrations r) (d d' : Z _⦋1⦌)
+    (hs : Z.δ 1 d' = Z.δ 1 d) (he : (r ≫ p).app _ d' = (r ≫ p).app _ d)
+    (hd : IsCoCartesianEdge p (r.app _ d)) (hd' : IsCoCartesianEdge p (r.app _ d')) :
+    ∃ e : Edge (Z.δ 0 d) (Z.δ 0 d'),
+      IsInvertibleEdge e ∧ (r ≫ p).app _ e.edge = B.σ 0 (B.δ 0 ((r ≫ p).app _ d)) := by
+  have := hp
+  have : Quasicategory N := quasicategory_of_innerFibration p
+  let f := (r ≫ p).app _ d
+  obtain ⟨ρ, hρ₂, hρ₁, hρp⟩ := hd.exists_two_simplex (r.app _ d')
+    (by rw [← SSet.δ_naturality_apply, ← SSet.δ_naturality_apply, hs]) (B.σ 1 f)
+    (δ_comp_σ_succ_apply (i := (1 : Fin 2)) f)
+    ((δ_comp_σ_self_apply (i := (1 : Fin 2)) f).trans he.symm)
+  have hρ₀p : p.app _ (N.δ 0 ρ) = B.σ 0 (B.δ 0 f) := by
+    rw [SSet.δ_naturality_apply, hρp]
+    exact δ_comp_σ_of_le_apply (i := (0 : Fin 2)) (j := (0 : Fin 1)) (by decide) f
+  have hρ₀ : IsCoCartesianEdge p (N.δ 0 ρ) :=
+    IsCoCartesianEdge.second_of_triangle hp ρ (hρ₂.symm ▸ hd) (hρ₁.symm ▸ hd')
+  obtain ⟨I⟩ := hρ₀.invStruct_of_degenerate hρ₀p
+  obtain ⟨T, hT₂, hT₁, hTr⟩ := (SSet.leftFibrations.isCoCartesianEdge hr d).exists_two_simplex d'
+    hs ρ hρ₂ hρ₁
+  let e : Edge (Z.δ 0 d) (Z.δ 0 d') := Edge.mk (Z.δ 0 T)
+    (by rw [← hT₂]; exact (δ_comp_δ_apply (i := (0 : Fin 2)) (j := (1 : Fin 2)) (by decide) T).symm)
+    (by rw [← hT₁]; exact δ_comp_δ_self_apply (i := (0 : Fin 2)) T)
+  have her : r.app _ e.edge = N.δ 0 ρ := by
+    change r.app _ (Z.δ 0 T) = _
+    rw [SSet.δ_naturality_apply, hTr]
+  have := hr.innerFibration
+  have : Quasicategory Z := quasicategory_of_innerFibration r
+  refine ⟨e, (isInvertibleEdge_iff_edge e).2 (hr.isInvertibleEdge_of_map ?_), ?_⟩
+  · rw [her]
+    exact ⟨I⟩
+  · rw [NatTrans.comp_app_apply, her, hρ₀p]
+
+end InfinityCat

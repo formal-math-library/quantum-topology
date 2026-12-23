@@ -1,0 +1,215 @@
+import Canon.Lemmas.ClassicalLanglands.BeilinsonDrinfeld.BoundedPoint
+import Canon.Lemmas.ClassicalLanglands.BeilinsonDrinfeld.StableChart
+
+/-!
+# Bounded torsors in a chart under change of the base
+
+In a chart of a point, bands and twist coordinates of the lattices of trivialised torsors commute
+with change of the base, and an ideal of the base decides after which changes of the base a
+submodule with finite projective quotient is the twist coordinates of a torsor in the band.
+
+## Main results
+
+* `AlgebraicGeometry.BeilinsonDrinfeld.Chart.finite_projective_quotient_coords`
+* `AlgebraicGeometry.BeilinsonDrinfeld.Chart.inBand_lattice_ofIsPushout`
+* `AlgebraicGeometry.BeilinsonDrinfeld.Chart.coords_lattice_ofIsPushout`
+* `AlgebraicGeometry.BeilinsonDrinfeld.Chart.exists_ideal_coords`
+-/
+
+noncomputable section
+
+universe u
+
+open CategoryTheory MonoidalCategory CartesianMonoidalCategory Limits
+open BeilinsonDrinfeldGrassmannian (IsTwistSection inBand_iff twistSubmodule IsAdmissibleTwist)
+open Grassmannian (extendSubmodule)
+open HopfAlgebra (InBand IsFrameLattice divPow)
+
+namespace AlgebraicGeometry.BeilinsonDrinfeld.Chart
+
+variable {k : Type u} [Field k] {X : Over (Spec (CommRingCat.of k))} {I : Type u} [Finite I]
+  {R : Type u} [CommRing R] [Algebra k R] {𝒲 : ChartFamily X}
+  {x : (Spec (.of R)).asOver (Spec (.of k)) ⟶ power X I} (C : Chart 𝒲 x)
+  {M L : ℕ} {s : ∀ h, Fin M → 𝒲.A h} (hs : 𝒲.IsTwist L s) {m : ℕ}
+
+include hs in
+/-- The twist functions, indexed in the universe of the chart, span modulo the multiples. -/
+theorem exists_eq_sum_twist_uLift {e : ℕ} (he : e * Nat.card I ≤ L) (z : C.S) :
+    ∃ (b : ULift.{u} (Fin M) → R) (t : C.S),
+      z = ∑ c, b c • C.a (s C.h c.down) + C.eqn ^ e * t := by
+  obtain ⟨b, t, hz⟩ := C.exists_eq_sum_twist hs he z
+  exact ⟨fun c => b c.down, t, hz.trans (congrArg (· + _)
+    (Fintype.sum_equiv Equiv.ulift.symm _ _ fun c => rfl))⟩
+
+include hs in
+/-- The twist functions have a section modulo the multiples of the graphs. -/
+theorem exists_twistSection (hL : 2 * m * Nat.card I ≤ L) :
+    ∃ σ, IsTwistSection (R := R) (fun c : ULift.{u} (Fin M) => C.a (s C.h c.down))
+      (C.eqn ^ (2 * m)) σ := by
+  have := C.isBandDivisor.projective_quotient (2 * m)
+  exact BeilinsonDrinfeldGrassmannian.exists_isTwistSection (C.exists_eq_sum_twist_uLift hs hL)
+
+/-- The twist coordinates of a lattice given by a submodule of `Sⁿ`. -/
+theorem coords_map_divPow {n : ℕ} (L₀ : Submodule C.S (Fin n → C.S)) :
+    C.coords s m (L₀.map (divPow C.K C.eqn n m)) =
+      twistSubmodule R (fun c : ULift.{u} (Fin M) => C.a (s C.h c.down)) L₀ := by
+  rw [coords, Submodule.comap_map_eq_of_injective
+    (BeilinsonDrinfeldGrassmannian.divPow_injective m)]
+
+include hs in
+/-- **The twist coordinates of a lattice in the band have finite projective quotient.** -/
+theorem finite_projective_quotient_coords (hL : 2 * m * Nat.card I ≤ L) {n : ℕ}
+    {Λ : Submodule C.S (Fin n → C.K)} (h : InBand C.eqn m Λ) (hΛ : IsFrameLattice Λ) :
+    Module.Finite R ((ULift.{u} (Fin M) × Fin n → R) ⧸ C.coords s m Λ) ∧
+      Module.Projective R ((ULift.{u} (Fin M) × Fin n → R) ⧸ C.coords s m Λ) := by
+  obtain ⟨σ, hσ⟩ := C.exists_twistSection hs hL
+  obtain ⟨L₀, hL₀, rfl⟩ := inBand_iff.1 h
+  rw [coords_map_divPow]
+  exact BeilinsonDrinfeldGrassmannian.finite_projective_quotient_twistSubmodule C.isBandDivisor m
+    hσ C.K hL₀ hΛ
+
+variable [IsSeparated X.hom] {H : Type u} [CommRing H] [HopfAlgebra k H]
+  [Algebra.FinitePresentation k H] (𝔐 : HopfAlgebra.MatrixModel k H)
+
+/-- The trivialised torsors in the band with given coordinates are the admissible lattices with
+them. -/
+theorem exists_coords_eq_iff {N : Submodule R (ULift.{u} (Fin M) × Fin 𝔐.n → R)} :
+    (∃ cls : TrivialisedTorsor.Class ((Spec (.of H)).asOver (Spec (.of k)))
+        (openInclusion (offGraphs x)),
+      InBand C.eqn m (C.lattice 𝔐 cls) ∧ C.coords s m (C.lattice 𝔐 cls) = N) ↔
+    IsAdmissibleTwist k 𝔐.c C.K C.eqn m (fun c : ULift.{u} (Fin M) => C.a (s C.h c.down)) N := by
+  constructor
+  · rintro ⟨cls, hband, hcoords⟩
+    obtain ⟨L₀, hL₀, he⟩ := inBand_iff.1 hband
+    refine ⟨L₀, hL₀, ?_, he ▸ C.isFrameLattice_lattice 𝔐 cls, he ▸ C.isAdmissible_lattice 𝔐 cls⟩
+    rw [← hcoords, he, coords_map_divPow]
+  · rintro ⟨L₀, hL₀, hN, hfr, hadm⟩
+    obtain ⟨cls, hcls, -⟩ := C.existsUnique_lattice_eq 𝔐 hfr hadm
+    refine ⟨cls, hcls ▸ inBand_iff.2 ⟨L₀, hL₀, rfl⟩, ?_⟩
+    rw [hcls, coords_map_divPow]
+    exact hN
+
+section BaseChange
+
+variable {R' : Type u} [CommRing R'] [Algebra k R'] [Algebra R R'] [IsScalarTower k R R']
+  (C' : Chart 𝒲 (basePoint R' x)) [Algebra C.S C'.S] [IsScalarTower k C.S C'.S]
+  (hφ : algHomEquivSpec (IsScalarTower.toAlgHom k C.S C'.S) ≫ chartMap R (𝒲.w C.h) C.a =
+    chartMap R' (𝒲.w C'.h) C'.a ≫ X ◁ algHomEquivSpec (IsScalarTower.toAlgHom k R R'))
+  (heqn : C'.eqn = algebraMap C.S C'.S C.eqn)
+
+include hφ heqn in
+/-- The lattice in a chart over a new base is generated by the image of the lattice. -/
+theorem lattice_baseClass (cls : TrivialisedTorsor.Class
+      ((Spec (.of H)).asOver (Spec (.of k))) (openInclusion (offGraphs x)))
+    {L₀ : Submodule C.S (Fin 𝔐.n → C.S)}
+    (h : C.lattice 𝔐 cls = L₀.map (divPow C.K C.eqn 𝔐.n m)) :
+    C'.lattice 𝔐 (baseClass R' cls) =
+      (extendSubmodule C'.S L₀).map (divPow C'.K C'.eqn 𝔐.n m) := by
+  obtain ⟨Φ, hΦ⟩ := C.exists_outsideMap (C' := C') (φ := IsScalarTower.toAlgHom k C.S C'.S) rfl hφ
+  refine (C.lattice_pullbackOpen 𝔐 rfl hφ hΦ cls).trans ?_
+  rw [h]
+  have key : ∀ (g : C'.S) [IsLocalization.Away g C'.K], algebraMap C.S C'.S C.eqn = g →
+      HopfAlgebra.mapLattice C'.S Φ (L₀.map (divPow C.K C.eqn 𝔐.n m)) =
+        (extendSubmodule C'.S L₀).map (divPow C'.K g 𝔐.n m) := fun g _ hg => by
+    subst hg
+    exact BeilinsonDrinfeldGrassmannian.mapLattice_map_divPow C.K C'.S C'.K Φ hΦ m L₀
+  exact key _ heqn.symm
+
+include hφ heqn in
+/-- The band is kept in a chart over a new base. -/
+theorem inBand_lattice_baseClass (cls : TrivialisedTorsor.Class
+      ((Spec (.of H)).asOver (Spec (.of k))) (openInclusion (offGraphs x)))
+    (h : InBand C.eqn m (C.lattice 𝔐 cls)) :
+    InBand C'.eqn m (C'.lattice 𝔐 (baseClass R' cls)) := by
+  obtain ⟨L₀, hL₀, he⟩ := inBand_iff.1 h
+  refine inBand_iff.2 ⟨extendSubmodule C'.S L₀, fun v => ?_,
+    C.lattice_baseClass 𝔐 C' hφ heqn cls he⟩
+  rw [heqn, ← map_pow]
+  exact BeilinsonDrinfeldGrassmannian.smul_mem_extendSubmodule hL₀ v
+
+variable [Algebra R C'.S] [IsScalarTower R R' C'.S] [IsScalarTower R C.S C'.S]
+  [Algebra.IsPushout R R' C.S C'.S]
+
+include hs hφ heqn in
+/-- The twist coordinates commute with change of the base. -/
+theorem coords_lattice_baseClass (hL : 2 * m * Nat.card I ≤ L)
+    (ha : ∀ c, C'.a (s C'.h c) = algebraMap C.S C'.S (C.a (s C.h c)))
+    (cls : TrivialisedTorsor.Class
+      ((Spec (.of H)).asOver (Spec (.of k))) (openInclusion (offGraphs x)))
+    (h : InBand C.eqn m (C.lattice 𝔐 cls)) :
+    C'.coords s m (C'.lattice 𝔐 (baseClass R' cls)) =
+      extendSubmodule R' (C.coords s m (C.lattice 𝔐 cls)) := by
+  obtain ⟨σ, hσ⟩ := C.exists_twistSection hs hL
+  obtain ⟨L₀, hL₀, he⟩ := inBand_iff.1 h
+  rw [C.lattice_baseClass 𝔐 C' hφ heqn cls he, coords_map_divPow, he, coords_map_divPow]
+  simp only [ha]
+  exact hσ.extendSubmodule_twistSubmodule (R' := R') (S' := C'.S) hL₀
+
+end BaseChange
+
+variable (R' S' : Type u) [CommRing R'] [Algebra k R'] [Algebra R R'] [IsScalarTower k R R']
+  [CommRing S'] [Algebra k S'] [Algebra R' S'] [IsScalarTower k R' S'] [Algebra C.S S']
+  [IsScalarTower k C.S S'] [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R C.S S']
+  [Algebra.IsPushout R R' C.S S']
+
+/-- **The band is kept by change of the base.** -/
+theorem inBand_lattice_ofIsPushout (cls : TrivialisedTorsor.Class
+      ((Spec (.of H)).asOver (Spec (.of k))) (openInclusion (offGraphs x)))
+    (h : InBand C.eqn m (C.lattice 𝔐 cls)) :
+    InBand (C.ofIsPushout R' S').eqn m
+      ((C.ofIsPushout R' S').lattice 𝔐 (baseClass R' cls)) := by
+  let : Algebra C.S (C.ofIsPushout R' S').S := ‹Algebra C.S S'›
+  have : IsScalarTower k C.S (C.ofIsPushout R' S').S := ‹IsScalarTower k C.S S'›
+  exact C.inBand_lattice_baseClass 𝔐 (C.ofIsPushout R' S')
+    (C.algHomEquivSpec_comp_chartMap R' S') (C.eqn_ofIsPushout R' S') cls h
+
+include hs in
+/-- **Twist coordinates commute with change of the base.** -/
+theorem coords_lattice_ofIsPushout (hL : 2 * m * Nat.card I ≤ L) (cls : TrivialisedTorsor.Class
+      ((Spec (.of H)).asOver (Spec (.of k))) (openInclusion (offGraphs x)))
+    (h : InBand C.eqn m (C.lattice 𝔐 cls)) :
+    (C.ofIsPushout R' S').coords s m ((C.ofIsPushout R' S').lattice 𝔐 (baseClass R' cls)) =
+      extendSubmodule R' (C.coords s m (C.lattice 𝔐 cls)) := by
+  let : Algebra C.S (C.ofIsPushout R' S').S := ‹Algebra C.S S'›
+  have : IsScalarTower k C.S (C.ofIsPushout R' S').S := ‹IsScalarTower k C.S S'›
+  let : Algebra R (C.ofIsPushout R' S').S := ‹Algebra R S'›
+  have : IsScalarTower R R' (C.ofIsPushout R' S').S := ‹IsScalarTower R R' S'›
+  have : IsScalarTower R C.S (C.ofIsPushout R' S').S := ‹IsScalarTower R C.S S'›
+  have : Algebra.IsPushout R R' C.S (C.ofIsPushout R' S').S := ‹Algebra.IsPushout R R' C.S S'›
+  exact C.coords_lattice_baseClass hs 𝔐 (C.ofIsPushout R' S')
+    (C.algHomEquivSpec_comp_chartMap R' S') (C.eqn_ofIsPushout R' S') hL (fun _ => rfl) cls h
+
+include hs in
+/-- **An ideal decides when a submodule becomes the coordinates of a torsor in the band.** -/
+theorem exists_ideal_coords (hL : 2 * m * Nat.card I ≤ L)
+    (N : Submodule R (ULift.{u} (Fin M) × Fin 𝔐.n → R))
+    [Module.Projective R ((ULift.{u} (Fin M) × Fin 𝔐.n → R) ⧸ N)] :
+    ∃ 𝔞 : Ideal R, ∀ (R' S' : Type u) [CommRing R'] [Algebra k R'] [Algebra R R']
+      [IsScalarTower k R R'] [CommRing S'] [Algebra k S'] [Algebra R' S'] [IsScalarTower k R' S']
+      [Algebra C.S S'] [IsScalarTower k C.S S'] [Algebra R S'] [IsScalarTower R R' S']
+      [IsScalarTower R C.S S'] [Algebra.IsPushout R R' C.S S'],
+      (∃ cls : TrivialisedTorsor.Class ((Spec (.of H)).asOver (Spec (.of k)))
+          (openInclusion (offGraphs (basePoint R' x))),
+        InBand (C.ofIsPushout R' S').eqn m ((C.ofIsPushout R' S').lattice 𝔐 cls) ∧
+          (C.ofIsPushout R' S').coords s m ((C.ofIsPushout R' S').lattice 𝔐 cls) =
+            extendSubmodule R' N) ↔ 𝔞 ≤ RingHom.ker (algebraMap R R') := by
+  obtain ⟨𝔞, h𝔞⟩ := C.isGraphChart_coordinate.exists_ideal_isAdmissibleTwist 𝔐.isIntegral
+    𝔐.isComatrix m (κ := ULift.{u} (Fin M)) (e := fun c => C.a (s C.h c.down))
+    (C.exists_eq_sum_twist_uLift hs hL) N
+  refine ⟨𝔞, fun R' S' _ _ _ _ _ _ _ _ _ _ _ _ _ _ => ?_⟩
+  let C' := C.ofIsPushout R' S'
+  let : Algebra C.S C'.S := ‹Algebra C.S S'›
+  have : IsScalarTower k C.S C'.S := ‹IsScalarTower k C.S S'›
+  let : Algebra R C'.S := ‹Algebra R S'›
+  have : IsScalarTower R R' C'.S := ‹IsScalarTower R R' S'›
+  have : IsScalarTower R C.S C'.S := ‹IsScalarTower R C.S S'›
+  have : Algebra.IsPushout R R' C.S C'.S := ‹Algebra.IsPushout R R' C.S S'›
+  have key : ∀ (g : C'.S) [IsLocalization.Away g C'.K], algebraMap C.S C'.S C.eqn = g →
+      (IsAdmissibleTwist k 𝔐.c C'.K g m
+          (fun c : ULift.{u} (Fin M) => algebraMap C.S C'.S (C.a (s C.h c.down)))
+          (extendSubmodule R' N) ↔ 𝔞 ≤ RingHom.ker (algebraMap R R')) := fun g _ hg => by
+    subst hg
+    exact h𝔞 R' C'.S C'.K
+  exact (C'.exists_coords_eq_iff 𝔐).trans (key C'.eqn (C.eqn_ofIsPushout R' S').symm)
+
+end AlgebraicGeometry.BeilinsonDrinfeld.Chart

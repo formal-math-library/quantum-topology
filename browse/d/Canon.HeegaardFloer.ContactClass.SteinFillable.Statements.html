@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.HeegaardFloer.ContactClass.SteinFillable.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.HeegaardFloer.ContactClass.SteinFillable.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/HeegaardFloer/ContactClass/SteinFillable/Statements.lean">Lean file</a></p><section id="HeegaardFloer.contactClass_ne_zero_of_isSteinFillable"><h2>non-vanishing of the contact class of a Stein fillable structure</h2><p class="lean">statement <code>HeegaardFloer.contactClass_ne_zero_of_isSteinFillable</code></p><p><b>Non-vanishing of the contact class of a Stein fillable structure.</b>  Let <code>α</code> define a Stein fillable contact structure on the closed connected oriented three-manifold <code>Y</code>.  Some open book with connected binding and pages of genus at least two supports it, and for each such book whose binding misses the base point of <code>Y</code> the page-framed surgery on the binding exists, with the fibration of its result <code>Y₀</code> that continues the book, whose fibre is closed of the genus of the page.  For each of them let <code>k</code> be the canonical structure of that fibration.  Diagrams with a triple for the turned cobordism exist, and for generic paths and every triple the group <code>HF⁺(-Y₀, k)</code> over <code>ℤ</code> is infinite cyclic, a homogeneous class going to a generator exists and is unique up to sign, for every system of orientations of the group of <code>c₀</code> the class <code>F<sub>W</sub>(c₀)</code> modulo two in <code>ĤF(-Y)</code> exists and is not zero, some class over <code>ℤ</code> reduces to it, and every such class, <code>± F<sub>W</sub>(c₀)</code> among them, is not zero.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-non-vanishing-of-the-ozsvathszabo-contact-class</dd><dt>Convention</dt><dd>the claim is of the class over F₂ and each integral class reducing to it, the text's ±F<sub>W</sub>(c₀) among them, so it implies the text's over ℤ; objects the text takes as given are shown to exist, for all choices; Y has a base point, any off the binding; k is the class of the positive normal to the fibres.</dd><dt>First proved or stated (we believe)</dt><dd>Ozsváth–Szabó (2002), Heegaard Floer homologies and contact structures.</dd></dl><details><summary>Lean code <span class="count">67 lines</span></summary><pre><code>theorem contactClass_ne_zero_of_isSteinFillable
+    (Y : BasedThreeManifold)
+    (α : (x : Y.carrier) → TangentSpace (𝓡 3) x [⋀^Fin 1]→L[ℝ] ℝ)
+    (hα : Manifold3.IsSteinFillable Y.orientation α) :
+    (∃ (K : Knot.Link (𝓡 3) Y.carrier 1) (π : Y.carrier → ℂ) (g : ℕ),
+      Manifold3.IsSupportingOpenBook Y.orientation α K π ∧ 2 ≤ g ∧
+        Surface.IsOfType ↥({q | π q = 1} \ Set.range (K 0)) g 0 1) ∧
+    ∀ (K : Knot.Link (𝓡 3) Y.carrier 1) (π : Y.carrier → ℂ) (g : ℕ),
+      Manifold3.IsSupportingOpenBook Y.orientation α K π → 2 ≤ g →
+      Surface.IsOfType ↥({q | π q = 1} \ Set.range (K 0)) g 0 1 →
+      Y.basepoint ∉ Set.range (K 0) →
+      Nonempty (BindingSurgery Y K π) ∧
+      ∀ S : BindingSurgery Y K π,
+        Surface.IsOfType ↥{q | S.fibration q = 1} g 0 0 ∧
+        (∃ (D₀ : AnalyticDiagram (-S.result.orientation)) (D : AnalyticDiagram (-Y.orientation)),
+          letI := SymmetricProductSpace.holomorphicStructure D₀.Surface (D₀.genus + 1 - 1)
+          letI := SymmetricProductSpace.holomorphicStructure D.Surface (D.genus + 1 - 1)
+          D₀.HoldsForGenericPath fun (J₀ : ℝ →
+              ∀ x : SymmetricProductSpace D₀.Surface (D₀.genus + 1 - 1),
+                TangentSpace 𝓘(ℝ, Fin (D₀.genus + 1 - 1) → ℂ) x →L[ℝ]
+                  TangentSpace 𝓘(ℝ, Fin (D₀.genus + 1 - 1) → ℂ) x) =&gt;
+            D.HoldsForGenericPath fun (J : ℝ →
+                ∀ x : SymmetricProductSpace D.Surface (D.genus + 1 - 1),
+                  TangentSpace 𝓘(ℝ, Fin (D.genus + 1 - 1) → ℂ) x →L[ℝ]
+                    TangentSpace 𝓘(ℝ, Fin (D.genus + 1 - 1) → ℂ) x) =&gt;
+              Nonempty (TurnedTwoHandleTriple S.isTwoHandle D₀ J₀ D J)) ∧
+        ∀ (D₀ : AnalyticDiagram (-S.result.orientation)) (D : AnalyticDiagram (-Y.orientation)),
+          letI := SymmetricProductSpace.holomorphicStructure D₀.Surface (D₀.genus + 1 - 1)
+          letI := SymmetricProductSpace.holomorphicStructure D.Surface (D.genus + 1 - 1)
+          D₀.HoldsForGenericPath fun (J₀ : ℝ →
+              ∀ x : SymmetricProductSpace D₀.Surface (D₀.genus + 1 - 1),
+                TangentSpace 𝓘(ℝ, Fin (D₀.genus + 1 - 1) → ℂ) x →L[ℝ]
+                  TangentSpace 𝓘(ℝ, Fin (D₀.genus + 1 - 1) → ℂ) x) =&gt;
+            D.HoldsForGenericPath fun (J : ℝ →
+                ∀ x : SymmetricProductSpace D.Surface (D.genus + 1 - 1),
+                  TangentSpace 𝓘(ℝ, Fin (D.genus + 1 - 1) → ℂ) x →L[ℝ]
+                    TangentSpace 𝓘(ℝ, Fin (D.genus + 1 - 1) → ℂ) x) =&gt;
+              ∀ σ : TurnedTwoHandleTriple S.isTwoHandle D₀ J₀ D J,
+                (∀ or₀ : D₀.Orientations,
+                  Nonempty (D₀.integralHomology or₀ J₀ ⟨Set.Ici 0, Or.inr (Or.inl rfl)⟩
+                      (D₀.spinGenerators S.canonicalClass) ≃+ ℤ) ∧
+                  (∃ a : D₀.integralHomology or₀ J₀ ⟨{0}, Or.inl rfl⟩
+                      (D₀.spinGenerators S.canonicalClass),
+                    D₀.IsHomogeneousGenerator or₀ J₀ (D₀.spinGenerators S.canonicalClass) a) ∧
+                  ∀ a b : D₀.integralHomology or₀ J₀ ⟨{0}, Or.inl rfl⟩
+                      (D₀.spinGenerators S.canonicalClass),
+                    D₀.IsHomogeneousGenerator or₀ J₀ (D₀.spinGenerators S.canonicalClass) a →
+                    D₀.IsHomogeneousGenerator or₀ J₀ (D₀.spinGenerators S.canonicalClass) b →
+                      a = b ∨ a = -b) ∧
+                (∀ or₀ : D₀.Orientations,
+                  ∃ (or : D.Orientations)
+                    (c : D.integralHomology or J ⟨{0}, Or.inl rfl⟩
+                      (Set.univ :
+                        Set ↥(torus (Set.range ∘ D.lower) ∩ torus (Set.range ∘ D.upper))))
+                    (e : D.homology J ⟨{0}, Or.inl rfl⟩
+                      (Set.univ :
+                        Set ↥(torus (Set.range ∘ D.lower) ∩ torus (Set.range ∘ D.upper)))),
+                    IsCobordismClass α σ or₀ e ∧ AnalyticDiagram.ReducesModTwo c e) ∧
+                ∀ (or₀ : D₀.Orientations)
+                  (e : D.homology J ⟨{0}, Or.inl rfl⟩
+                    (Set.univ : Set ↥(torus (Set.range ∘ D.lower) ∩ torus (Set.range ∘ D.upper)))),
+                  IsCobordismClass α σ or₀ e → e ≠ 0 ∧
+                    ∀ (or : D.Orientations)
+                      (c : D.integralHomology or J ⟨{0}, Or.inl rfl⟩ (Set.univ :
+                        Set ↥(torus (Set.range ∘ D.lower) ∩ torus (Set.range ∘ D.upper)))),
+                      AnalyticDiagram.ReducesModTwo c e → c ≠ 0 :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let Y be a <code>BasedThreeManifold</code>, and let α assign to each point of Y a real-valued alternating 1-form on the tangent space there. Assume that α is Stein fillable for the orientation of Y, in the sense of <a href="../d/Canon.Manifold3.SteinFillable.html#Manifold3.IsSteinFillable"><code>Manifold3.IsSteinFillable</code></a>. Then the following two statements hold.</p><p>First, there are a one-component link K in Y, a map π from Y to the complex numbers and a natural number g at least 2 such that K and π form an open book supporting α for the orientation of Y, in the sense of <a href="../d/Canon.Manifold3.Contact.html#Manifold3.IsSupportingOpenBook"><code>Manifold3.IsSupportingOpenBook</code></a>. Moreover, the page, which is the set where π equals 1 with the image of K removed, has type (g, 0, 1) in the sense of <a href="../d/Canon.Surface.Basic.html#Surface.IsOfType"><code>Surface.IsOfType</code></a>.</p><p>Second, let K, π and g be any data with all these properties, and assume that the base point of Y is not on K. Then a <code>BindingSurgery</code> for Y, K and π exists. Every such surgery S has the following three properties.</p><ul><li class="n">(1) The fibre of the fibration of S over 1 has type (g, 0, 0) in the sense of <a href="../d/Canon.Surface.Basic.html#Surface.IsOfType"><code>Surface.IsOfType</code></a>.</li></ul><ul><li class="n">(2) There are an analytic diagram D₀ for the reversed orientation of the result of S and an analytic diagram D for the reversed orientation of Y such that, for a generic path J₀ for D₀ and then for a generic path J for D, there is a <code>TurnedTwoHandleTriple</code> for the two-handle of S, D₀, J₀, D and J. Here and below, a path is a family, indexed by the real numbers, of real-linear endomorphisms of the tangent spaces of the symmetric product of the diagram's surface, with as many factors as the genus of the diagram. The symmetric product carries the structure <a href="../d/Canon.Geometry.Manifold.SymmetricProduct.HolomorphicStructure.html#SymmetricProductSpace.holomorphicStructure"><code>SymmetricProductSpace.holomorphicStructure</code></a>, and generic is meant in the sense of <code>HoldsForGenericPath</code>.</li></ul><ul><li class="n">(3) For all analytic diagrams D₀ and D for these two reversed orientations, for a generic path J₀ for D₀ and then for a generic path J for D, every <code>TurnedTwoHandleTriple</code> σ for these data satisfies (a), (b) and (c) below.</li></ul><ul><li class="n">(a) Let or₀ be any orientation system for D₀, and use the generators of D₀ belonging to the canonical class of S. The integral homology with index set all elements at least 0 (the plus version) is isomorphic to the integers as an additive group. The integral homology with index set {0} (the hat version) contains a class satisfying <code>IsHomogeneousGenerator</code>, and any two such classes are equal or negatives of each other.</li></ul><ul><li class="n">(b) For every orientation system or₀ for D₀, there are an orientation system for D, a class c in the resulting integral hat homology of D on all generators, and a class e in the hat homology of D given by <code>homology</code> on all generators, such that e satisfies <code>IsCobordismClass</code> for α, σ and or₀, and c reduces modulo two to e.</li></ul><ul><li class="n">(c) For every orientation system or₀ for D₀, every class e in the hat homology of D given by <code>homology</code> on all generators that satisfies <code>IsCobordismClass</code> for α, σ and or₀ is nonzero. In addition, for every orientation system for D, every class in the resulting integral hat homology of D on all generators that reduces modulo two to such an e is nonzero.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/heegaard-floer-contact-invariant.html">The Ozsváth–Szabó contact class in Heegaard Floer homology</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

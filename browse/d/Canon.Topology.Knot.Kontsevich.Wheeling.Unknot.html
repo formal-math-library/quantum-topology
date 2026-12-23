@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.Knot.Kontsevich.Wheeling.Unknot</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.Knot.Kontsevich.Wheeling.Unknot</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Topology/Knot/Kontsevich/Wheeling/Unknot.lean">Lean file</a></p><section id="FramedTangle.zeroFramedHump"><h2>The hump knot, translated, as a framed tangle with the constant framing (0,1,0)</h2><p class="lean">definition <code>FramedTangle.zeroFramedHump</code></p><p>The zero-framed unknot <code>O</code> of CDM's Theorem 11.4.1, as a framed tangle on one circle and no arcs: the hump <code>H</code> (<a href="../d/Canon.Topology.Knot.Kontsevich.Morse.html#ParametrizedKnot.hump"><code>ParametrizedKnot.hump</code></a>, in the plane <code>y = 0</code>, two maxima and two minima of the height) translated by <code>(2, 0, 2)</code> into the box of width <code>4</code> and height <code>3</code>, with the constant frame <code>(0, 1, 0)</code> (homotopic to the blackboard framing of the hump seen from <code>y = -∞</code>). This is a chosen representative of <code>O</code>: the hump, with four critical points of the height, not the round circle with one maximum.</p><dl><dt>See more</dt><dd><a href="../s/cdm-vassiliev-book.html">Chmutov, Duzhin, Mostovoy (2012)</a> Theorem 11.4.1.</dd><dt>Catalogue</dt><dd>qt-con-zero-framed-hump-as-a-framed-knot.</dd></dl><details><summary>Lean code <span class="count">67 lines</span></summary><pre><code>def zeroFramedHump : FramedTangle 𝕎 :=
+  have hy : ∀ t, (deriv (fun t =&gt; ParametrizedKnot.hump (Circle.exp t) + !₂[2, 0, 2]) t : ℝ³) 1 =
+      0 :=
+    fun t =&gt; by
+      have hf : ContDiff ℝ ∞ (fun t =&gt; ParametrizedKnot.hump (Circle.exp t) + !₂[2, 0, 2] :
+          ℝ → ℝ³) := ParametrizedKnot.hump.contDiff'.add contDiff_const
+      have d := (PiLp.hasFDerivAt_apply 2 _ 1).comp_hasDerivAt t
+        (hf.differentiable (by simp) t).hasDerivAt
+      have hc : ((fun x : ℝ³ =&gt; x 1) ∘ fun t =&gt; ParametrizedKnot.hump (Circle.exp t) +
+          !₂[2, 0, 2]) = fun _ =&gt; (0 : ℝ) := by
+        funext s
+        simp only [comp_apply, PiLp.add_apply]
+        show (0 : ℝ) + 0 = 0
+        exact add_zero 0
+      rw [hc] at d
+      exact ((hasDerivAt_const t (0 : ℝ)).unique d).symm
+  { width := 4
+    height := 3
+    width_pos := by norm_num
+    height_pos := by norm_num
+    circ := fun _ z =&gt; ParametrizedKnot.hump z + !₂[2, 0, 2]
+    arc := fun j =&gt; j.elim0
+    circ_contDiff := fun _ =&gt; ParametrizedKnot.hump.contDiff'.add contDiff_const
+    arc_contDiff := fun j =&gt; j.elim0
+    circ_deriv_ne_zero := fun _ t =&gt; by
+      rw [deriv_add_const]
+      exact ParametrizedKnot.hump.deriv_ne_zero' t
+    arc_deriv_ne_zero := fun j =&gt; j.elim0
+    injective := by
+      rintro (⟨i, z⟩ | ⟨j, _⟩) (⟨i', z'⟩ | ⟨j', _⟩) h
+      · obtain rfl : i = i' := Subsingleton.elim (α := Fin 1) i i'
+        simp only [Sum.elim_inl, add_left_inj] at h
+        rw [ParametrizedKnot.hump.injective' h]
+      · exact j'.elim0
+      · exact j.elim0
+      · exact j.elim0
+    topX := fun k =&gt; k.elim0
+    bottomX := fun k =&gt; k.elim0
+    topX_strictMono := fun k =&gt; k.elim0
+    bottomX_strictMono := fun k =&gt; k.elim0
+    topX_mem := fun k =&gt; k.elim0
+    bottomX_mem := fun k =&gt; k.elim0
+    arc_end := fun j =&gt; j.elim0
+    circ_mem := fun _ z =&gt; by
+      have h := Circle.normSq_coe z
+      rw [Complex.normSq_apply] at h
+      show (ParametrizedKnot.hump z + !₂[2, 0, 2] : ℝ³) 0 ∈ Ioo 0 4 ∧
+        (ParametrizedKnot.hump z + !₂[2, 0, 2] : ℝ³) 1 ∈ Ioo (-1) 1 ∧
+        (ParametrizedKnot.hump z + !₂[2, 0, 2] : ℝ³) 2 ∈ Ioo 0 3
+      simp only [PiLp.add_apply]
+      show (z : ℂ).re + 2 ∈ Ioo 0 4 ∧ (0 : ℝ) + 0 ∈ Ioo (-1) 1 ∧
+        (z : ℂ).im + (z : ℂ).re * (z : ℂ).re - 1 / 2 + 2 ∈ Ioo 0 3
+      simp only [mem_Ioo]
+      refine ⟨⟨?_, ?_⟩, ⟨by norm_num, by norm_num⟩, ?_, ?_⟩ &lt;;&gt;
+        nlinarith [sq_nonneg ((z : ℂ).re + 1), sq_nonneg ((z : ℂ).re - 1),
+          sq_nonneg ((z : ℂ).im + 1), sq_nonneg ((z : ℂ).im - 1 / 2), sq_nonneg (z : ℂ).re]
+    arc_mem := fun j =&gt; j.elim0
+    circFrame := fun _ _ =&gt; !₂[0, 1, 0]
+    arcFrame := fun j =&gt; j.elim0
+    circFrame_contDiff := fun _ =&gt; contDiff_const
+    arcFrame_contDiff := fun j =&gt; j.elim0
+    circFrame_ne := fun _ t c h =&gt; by
+      have h1 := congrArg (fun v : ℝ³ =&gt; v 1) h
+      simp only [PiLp.smul_apply, hy t] at h1
+      simp at h1
+    arcFrame_ne := fun j =&gt; j.elim0
+    arcFrame_end := fun j =&gt; j.elim0 }</code></pre></details><details><summary>In English</summary><p>This is a definition with no arguments, hypotheses or instance arguments. It builds a term of type <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#FramedTangle"><code>FramedTangle</code></a> X. The skeleton X is <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.withCircles"><code>TangleSkeleton.withCircles</code></a> (<a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.twist"><code>TangleSkeleton.twist</code></a> 0) 1, that is, the skeleton <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.twist"><code>TangleSkeleton.twist</code></a> 0 with 1 circle added by <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.withCircles"><code>TangleSkeleton.withCircles</code></a>. The definition only type-checks because this skeleton has no arcs, no top endpoints and no bottom endpoints. Every field indexed by arcs, top points or bottom points is given by elimination from an empty index set. The proof of injectivity also treats the set of circle indices as Fin 1, so there is exactly one closed component. Throughout, ℝ³ is <code>EuclideanSpace</code> ℝ (Fin 3), with coordinates indexed 0, 1, 2. The notation (a, b, c) stands for the Euclidean vector with those three coordinates. Applying the <a href="../d/Canon.Topology.Knot.Isotopy.html#ParametrizedKnot"><code>ParametrizedKnot</code></a> <a href="../d/Canon.Topology.Knot.Kontsevich.Morse.html#ParametrizedKnot.hump"><code>ParametrizedKnot.hump</code></a> to a point z of the unit circle means evaluating its underlying function (its toFun field). This is the only meaning of the function-application instance. <code>Circle.exp</code> t denotes the point e<sup>it</sup> of the unit circle. Fields of the underlying <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#Tangle"><code>Tangle</code></a>, in order:</p><ul><li class="n">(1) Width and height. The width is 4 and the height is 3. Both are positive, as required.</li><li class="n">(2) The circle component. For the single circle index and each unit complex number z, the component is hump(z) + (2, 0, 2). It is the hump knot translated by 2 in the first coordinate and by 2 in the third.</li><li class="n">(3) Smoothness. The map t ↦ hump(e<sup>it</sup>) + (2,0,2) is <code>ContDiff</code> of order ∞ as a map ℝ → ℝ³. This holds because hump is smooth and a constant is added.</li><li class="n">(4) Regularity. The derivative of t ↦ hump(e<sup>it</sup>) + (2,0,2) is nonzero for every real t. Adding a constant does not change the derivative, and the corresponding field of hump supplies the rest.</li><li class="n">(5) Injectivity. The combined map from (circle indices × circle) ⊔ (arc indices × [0,1]) to ℝ³ is injective. There are no arcs, and the circle map is injective because hump is injective.</li><li class="n">(6) Endpoints. The maps topX and bottomX, their strict monotonicity, their membership in (0, width), and the arc endpoint conditions all hold vacuously, since their index sets are empty.</li><li class="n">(7) Containment. Every point hump(z) + (2,0,2) lies in the box interior <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#tangleBoxInterior"><code>tangleBoxInterior</code></a> 4 3. The proof shows this as three conditions:</li><li>the 0th coordinate lies in the open interval (0,4);</li><li>the 1st coordinate lies in (−1,1);</li><li>the 2nd coordinate lies in (0,3). The proof relies on the coordinates of hump(z) unfolding by definition to Re z, 0 and Im z + (Re z)² − 1/2. It then uses |z| = 1. Framing fields:</li><li class="n">(8) The circle frame. It is the constant vector (0, 1, 0) at every point of the circle. It is therefore smooth along t ↦ e<sup>it</sup>.</li><li class="n">(9) Non-tangency. For every real t and every real c, (0,1,0) is not equal to c times the derivative at t of t ↦ hump(e<sup>it</sup>) + (2,0,2). The proof shows that the 1st coordinate of that derivative is 0 for every t. A scalar multiple of it then also has 1st coordinate 0, whereas the frame has 1st coordinate 1.</li><li class="n">(10) Arc frames. The arc frames, their smoothness, their non-tangency and their endpoint value (0,1,0) hold vacuously, since there are no arcs. What a reader might expect but the Lean does not contain:</li><li>No framing number or self-linking number is computed or asserted. The "zero" in the name is not a proved property.</li><li>The frame is not required to be a unit vector or orthogonal to the tangent. It is only required never to be a real multiple of the tangent derivative.</li><li>The choices of width 4, height 3 and translation (2,0,2) are particular choices that fit the curve inside the box. Nothing is said about their minimality.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

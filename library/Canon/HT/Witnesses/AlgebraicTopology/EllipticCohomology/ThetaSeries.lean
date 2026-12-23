@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.EllipticCohomology.ThetaSeries
+import Canon.AlgebraicTopology.EllipticCohomology.ThetaSeries.Sanity
+
+namespace HT.Witnesses.AlgebraicTopology.EllipticCohomology.ThetaSeries
+
+end HT.Witnesses.AlgebraicTopology.EllipticCohomology.ThetaSeries

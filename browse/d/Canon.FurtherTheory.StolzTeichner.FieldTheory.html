@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherTheory.StolzTeichner.FieldTheory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherTheory.StolzTeichner.FieldTheory</h1><p class="quiet">8 declarations. <a href="../../library/Canon/FurtherTheory/StolzTeichner/FieldTheory.lean">Lean file</a></p><section id="FurtherTheory.Collar.Over.push"><h2>Pushforward of a collar over a target</h2><p class="lean">definition <code>FurtherTheory.Collar.Over.push</code></p><p>A collar with its map to <code>Y</code> composed with a smooth map <code>g : Y → X</code>.</p><pre><code>def Collar.Over.push (A : Collar.Over J Y S) (g : C^∞⟮J, Y; I, X⟯) : Collar.Over I X S :=
+  ⟨A.1, A.2.push g⟩</code></pre><details><summary>In English</summary><p>Let A be a collar over S equipped with a map to the manifold Y, and let g : Y → X be a smooth map. The pushforward of A along g is the collar over S with a map to X that has the same underlying collar as A, and whose map to X is the pushforward along g of A's map to Y.</p></details></section><section id="FurtherTheory.Twist.pullback"><h2>Pullback of a twist</h2><p class="lean">definition <code>FurtherTheory.Twist.pullback</code></p><p>The pullback of a twist along a smooth map <code>g</code>: the maps of collars and bordisms to <code>Y</code> are composed with <code>g</code>. As functors of internal categories these are the twists precomposed with the functor of bordisms that belongs to <code>g</code> (<code>FurtherTheory.Twist.nonempty_pullback_iso_iff</code>). Pullbacks compose (<code>FurtherTheory.Twist.pullback_pullback</code>), and the field theories twisted by <code>T</code> along <code>g</code> are those twisted by the pullback (<code>FurtherTheory.Twist.exists_equiv_pullback</code>).</p><dl><dt>See more</dt><dd><a href="../s/stolz-teichner-supersymmetric-field-theories.html">Stolz, Teichner (2011)</a> p.10</dd><dt>Convention</dt><dd>p.10 defines the pullback for field theories; twists are functors on the same bordisms over <code>X</code>.</dd></dl><pre><code>def Twist.pullback (T : Twist.{u} I X) (g : C^∞⟮J, Y; I, X⟯) : Twist.{u} J Y where
+  obj B := T.obj (B.push g)
+  map φ := T.map (φ.push g)
+  isPullback_map φ := T.isPullback_map (φ.push g)
+  map_id φ := T.map_id (φ.push g)
+  map_comp φ ψ χ := T.map_comp (φ.push g) (ψ.push g) (χ.push g)
+  map_flip φ := T.map_flip (φ.push g)
+  glue k := T.glue (k.push g)
+  isTensorOver_glue k r l := T.isTensorOver_glue (k.push g) (r.push g) (l.push g)
+  glue_assoc k₁₂ k k₂₃ k' := T.glue_assoc (k₁₂.push g) (k.push g) (k₂₃.push g) (k'.push g)
+  map_glue k' k φ₁ φ₂ φ := T.map_glue (k'.push g) (k.push g) (φ₁.push g) (φ₂.push g) (φ.push g)
+  one A := T.one (A.push g)
+  map_one φ := T.map_one (φ.push g)
+  one_glue k := T.one_glue (k.push g)
+  glue_one k := T.glue_one (k.push g)
+  union w := T.union (w.push g)
+  isTensor_union w := T.isTensor_union (w.push g)
+  union_comm w w' := T.union_comm (w.push g) (w'.push g)
+  union_assoc w₁₂ w w₂₃ w' := T.union_assoc (w₁₂.push g) (w.push g) (w₂₃.push g) (w'.push g)
+  map_union w' w φ ψ χ := T.map_union (w'.push g) (w.push g) (φ.push g) (ψ.push g) (χ.push g)
+  glue_union k k' l w₁ w₂ w := T.glue_union (k.push g) (k'.push g) (l.push g) (w₁.push g)
+    (w₂.push g) (w.push g)
+  isFreeOn_one A := T.isFreeOn_one (A.push g)
+  one_union w φ := T.one_union (w.push g) (φ.push g)</code></pre><details><summary>In English</summary><p>Let $T$ be a twist over $X$ and $g : Y \to X$ a smooth map. The pullback of $T$ along $g$ is the twist over $Y$ whose value on a bordism $B$ over $Y$ is $T(g_*B)$, where $g_*B$ is $B$ regarded as a bordism over $X$ via $g$. All the remaining structure (pullback maps along maps of bordisms, gluing maps, unit sections, and disjoint-union maps) is likewise that of $T$ applied to the data pushed forward along $g$, and each axiom follows from the corresponding axiom for $T$.</p></details></section><section id="FurtherTheory.FieldTheory"><h2>Twisted field theory over a manifold</h2><p class="lean">definition <code>FurtherTheory.FieldTheory</code></p><p>A field theory over the manifold <code>X</code> twisted by <code>T</code>, a twist over a manifold to which <code>X</code> is mapped by <code>g</code>, by default the point: a natural transformation from the constant twist to <code>T</code> on the super Euclidean bordisms over <code>X</code>, in families over all supermanifolds, symmetric monoidal and preserving flips, as the source unravels it.  By <code>FurtherTheory.FieldTheory.isEquivalence_fieldTheory</code> the groupoid of these data is equivalent to that of the natural transformations of internal functors.  A field theory assigns to a collar over <code>X</code> a family of vector spaces, on which sections of <code>T(B)</code>, for a bordism <code>B</code> over <code>X</code> that starts at the collar, act with values in the family of the other end.  Gluing corresponds to composition, so that the algebra of a collar acts on its family and all these actions are maps of bimodules. Disjoint unions go to tensor products.</p><dl><dt>See more</dt><dd><a href="../s/stolz-teichner-supersymmetric-field-theories.html">Stolz, Teichner (2011)</a> p.53; <a href="../s/stolz-teichner-supersymmetric-field-theories.html">Stolz, Teichner (2011)</a> p.54</dd><dt>Convention</dt><dd>the twist may live over any manifold to which <code>X</code> is mapped; in the source this map <code>g</code> is the identity of <code>X</code>. If the twist lives over the point, <code>g</code> is by default the constant map.</dd></dl><details><summary>Lean code <span class="count">75 lines</span></summary><pre><code>structure FieldTheory (T : Twist.{u} K Z) (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+    (X : Type*) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
+    [SecondCountableTopology X] (g : C^∞⟮I, X; K, Z⟯ := by exact .const ⟨⟩) where
+  /-- The family of vector spaces of a collar. -/
+  obj : ∀ {S : CSManifold.{u}}, Collar.Over I X S → ModuleSheaf S
+  /-- The pullback of sections along a map of collars. -/
+  map : ∀ {S' S : CSManifold.{u}} {f : Hom S' S} {A' : Collar.Over I X S'} {A : Collar.Over I X S},
+    Map f (refl A') (refl A) → BaseChange f (obj A) (obj A')
+  isPullback_map : ∀ {S' S : CSManifold.{u}} {f : Hom S' S} {A' : Collar.Over I X S'}
+    {A : Collar.Over I X S} (φ : Map f (refl A') (refl A)), (map φ).IsPullback
+  map_id : ∀ {S : CSManifold.{u}} {A : Collar.Over I X S} (φ : Map (.id S) (refl A) (refl A)),
+    φ.toMap = .id _ → ∀ U x, (map φ).app U x = x
+  map_comp : ∀ {S'' S' S : CSManifold.{u}} {f' : Hom S'' S'} {f : Hom S' S}
+    {A'' : Collar.Over I X S''} {A' : Collar.Over I X S'} {A : Collar.Over I X S}
+    (φ : Map f (refl A') (refl A)) (ψ : Map f' (refl A'') (refl A'))
+    (χ : Map (f.comp f') (refl A'') (refl A)), χ.toMap = φ.toMap.comp ψ.toMap → ∀ U x,
+      (map χ).app U x = (map ψ).app _ ((map φ).app U x)
+  map_flip : ∀ {S : CSManifold.{u}} {A : Collar.Over I X S} (φ : Map S.flip (refl A) (refl A)),
+    φ.toMap = (refl A).flip → ∀ U x, (map φ).app U x = (obj A).parity U x
+  /-- The action of the sections of the twist on a bordism. -/
+  act : ∀ {S : CSManifold.{u}} {A₀ A₁ : Collar.Over I X S} (B : Bordism.Over A₀ A₁),
+    Bilinear ((T.pullback g).obj B) (obj A₀) (obj A₁)
+  one_act : ∀ {S : CSManifold.{u}} (A : Collar.Over I X S) U x, (act (refl A)).app U
+    (((T.pullback g).obj (refl A)).restrict le_top ((T.pullback g).one A)) x = x
+  glue_act : ∀ {S : CSManifold.{u}} {A₀ A₁ A₂ : Collar.Over I X S} {B₁ : Bordism.Over A₀ A₁}
+    {B₂ : Bordism.Over A₁ A₂} {B : Bordism.Over A₀ A₂} (k : Gluing B₁ B₂ B) U x₂ x₁ e,
+      (act B).app U (((T.pullback g).glue k).app U x₂ x₁) e =
+        (act B₂).app U x₂ ((act B₁).app U x₁ e)
+  map_act : ∀ {S' S : CSManifold.{u}} {f : Hom S' S} {A₀' A₁' : Collar.Over I X S'}
+    {A₀ A₁ : Collar.Over I X S} {B' : Bordism.Over A₀' A₁'} {B : Bordism.Over A₀ A₁}
+    (φ : Map f B' B) (φ₀ : Map f (refl A₀') (refl A₀)) (φ₁ : Map f (refl A₁') (refl A₁)),
+    φ₀.onSource = φ.onSource → φ₁.onSource = φ.onTarget → ∀ U x e,
+      (map φ₁).app U ((act B).app U x e) =
+        (act B').app _ (((T.pullback g).map φ).app U x) ((map φ₀).app U e)
+  /-- The multiplication of sections by disjoint union. -/
+  union : ∀ {S : CSManifold.{u}} {A C D : Collar.Over I X S},
+    Union (refl A) (refl C) (refl D) → Bilinear (obj A) (obj C) (obj D)
+  isTensor_union : ∀ {S : CSManifold.{u}} {A C D : Collar.Over I X S}
+    (w : Union (refl A) (refl C) (refl D)), (union w).IsTensor
+  union_comm : ∀ {S : CSManifold.{u}} {A C D : Collar.Over I X S}
+    (w : Union (refl A) (refl C) (refl D)) (w' : Union (refl C) (refl A) (refl D)),
+    w.left = w'.right → w.right = w'.left → ∀ U x y p q, (obj A).HasDegree x p →
+    (obj C).HasDegree y q → (union w).app U x y = (-1 : ℤ) ^ (p * q) • (union w').app U y x
+  union_assoc : ∀ {S : CSManifold.{u}} {A₁ A₂ A₃ A₁₂ A₂₃ A : Collar.Over I X S}
+    (w₁₂ : Union (refl A₁) (refl A₂) (refl A₁₂)) (w : Union (refl A₁₂) (refl A₃) (refl A))
+    (w₂₃ : Union (refl A₂) (refl A₃) (refl A₂₃)) (w' : Union (refl A₁) (refl A₂₃) (refl A)),
+    w.left.comp w₁₂.left = w'.left → w.left.comp w₁₂.right = w'.right.comp w₂₃.left →
+    w.right = w'.right.comp w₂₃.right → ∀ U x y z,
+      (union w).app U ((union w₁₂).app U x y) z = (union w').app U x ((union w₂₃).app U y z)
+  map_union : ∀ {S' S : CSManifold.{u}} {f : Hom S' S} {A' C' D' : Collar.Over I X S'}
+    {A C D : Collar.Over I X S} (w' : Union (refl A') (refl C') (refl D'))
+    (w : Union (refl A) (refl C) (refl D)) (φ : Map f (refl A') (refl A))
+    (ψ : Map f (refl C') (refl C)) (χ : Map f (refl D') (refl D)),
+    χ.toMap.comp w'.left = w.left.comp φ.toMap → χ.toMap.comp w'.right = w.right.comp ψ.toMap →
+    ∀ U x y, (map χ).app U ((union w).app U x y) =
+      (union w').app _ ((map φ).app U x) ((map ψ).app U y)
+  act_union : ∀ {S : CSManifold.{u}} {A₀ A₁ C₀ C₁ D₀ D₁ : Collar.Over I X S}
+    {B : Bordism.Over A₀ A₁} {C : Bordism.Over C₀ C₁} {D : Bordism.Over D₀ D₁} (w : Union B C D)
+    (w₀ : Union (refl A₀) (refl C₀) (refl D₀)) (w₁ : Union (refl A₁) (refl C₁) (refl D₁)),
+    w₀.left.onSource = w.left.onSource → w₀.right.onSource = w.right.onSource →
+    w₁.left.onSource = w.left.onTarget → w₁.right.onSource = w.right.onTarget →
+    ∀ U x y e e' p q, ((T.pullback g).obj C).HasDegree y p → (obj A₀).HasDegree e q →
+      (act D).app U (((T.pullback g).union w).app U x y) ((union w₀).app U e e') =
+        (-1 : ℤ) ^ (p * q) • (union w₁).app U ((act B).app U x e) ((act C).app U y e')
+  /-- The unit section of a collar with empty core. -/
+  unit : ∀ {S : CSManifold.{u}} (A : Collar.Over I X S), IsEmpty A.1.core.space → (obj A).sections ⊤
+  isFreeOn_unit : ∀ {S : CSManifold.{u}} (A : Collar.Over I X S) (h : IsEmpty A.1.core.space),
+    (obj A).IsFreeOn (unit A h)
+  map_unit : ∀ {S' S : CSManifold.{u}} {f : Hom S' S} {A' : Collar.Over I X S'}
+    {A : Collar.Over I X S} (φ : Map f (refl A') (refl A)) (h' : IsEmpty A'.1.core.space)
+    (h : IsEmpty A.1.core.space), (map φ).app ⊤ (unit A h) = unit A' h'
+  unit_union : ∀ {S : CSManifold.{u}} {A C D : Collar.Over I X S}
+    (w : Union (refl A) (refl C) (refl D)) (h : IsEmpty A.1.core.space)
+    (φ : Map (.id S) (refl C) (refl D)), φ.toMap = w.right → ∀ U x,
+      (map φ).app U ((union w).app U ((obj A).restrict le_top (unit A h)) x) = x</code></pre></details><details><summary>In English</summary><p>Let $T$ be a twist over $Z$, let $X$ be a smooth manifold without boundary, Hausdorff and second countable, and let $g : X \to Z$ be a smooth map (by default a constant map). A $T$-twisted field theory $E$ over $X$, with the twist pulled back along $g$, includes the following data, natural over all cs manifolds $S$.</p><ul><li>To each collar $A$ over $X$ in an $S$-family, a sheaf of modules $E(A)$ on $S$.</li></ul><ul><li>To each map $\varphi$ from the identity bordism of $A'$ to that of $A$ covering $f : S' \to S$, a base-change map $\varphi<sup>*</sup>$ from $E(A)$ to $E(A')$ over $f$, which exhibits $E(A')$ as the pullback of $E(A)$. These maps respect identities and composition, and the flip of $A$, covering the flip of $S$, acts as the parity involution of $E(A)$.</li></ul><ul><li>To each bordism $B$ from $A<sub>0</sub>$ to $A<sub>1</sub>$, a bilinear action $(g<sup>*</sup>T)(B) \times E(A<sub>0</sub>) \to E(A<sub>1</sub>)$, $(x, e) \mapsto x \cdot e$. The unit section of $g<sup>*</sup>T$ on an identity bordism acts as the identity. If $B$ is a gluing of $B<sub>1</sub> : A<sub>0</sub> \to A<sub>1</sub>$ and $B<sub>2</sub> : A<sub>1</sub> \to A<sub>2</sub>$, then the glued section of $x<sub>2</sub>$ and $x<sub>1</sub>$ acts by $e \mapsto x<sub>2</sub> \cdot (x<sub>1</sub> \cdot e)$.</li></ul><ul><li>The action is compatible with pullback along a map of bordisms $\varphi : B' \to B$ whose restrictions to source and target are those of $\varphi<sub>0</sub>$ and $\varphi<sub>1</sub>$: $\varphi<sub>1</sub><sup>*</sup>(x \cdot e)$ equals a value of the action of $B'$.</li></ul><p>The supplied code breaks off in the middle of this last axiom, so its full right-hand side and any later fields are not translated here.</p></details></section><section id="FurtherTheory.Gluing.push"><h2>Pushforward of a gluing</h2><p class="lean">definition <code>FurtherTheory.Gluing.push</code></p><p class="quiet">Generated by Lean, or declared inside another command: see the <a href="../../library/Canon/FurtherTheory/StolzTeichner/FieldTheory.lean">Lean file</a>.</p><details><summary>In English</summary><p>Let B₁ : A₀ → A₁, B₂ : A₁ → A₂ and B : A₀ → A₂ be bordisms over Y, let k be a gluing exhibiting B as B₁ and B₂ glued along A₁, and let g : Y → X be a smooth map. The pushforward of k along g is the gluing exhibiting g_*B as g_*B₁ and g_*B₂ glued along g_*A₁. It has the same first and second maps as k and the same proof that they form a gluing, and the compatibility of these two maps with the maps to X is induced from their compatibility with the maps to Y.</p></details></section><section id="FurtherTheory.Iso"><h2>Isomorphism of twisted field theories</h2><p class="lean">definition <code>FurtherTheory.Iso</code></p><p class="quiet">Generated by Lean, or declared inside another command: see the <a href="../../library/Canon/FurtherTheory/StolzTeichner/FieldTheory.lean">Lean file</a>.</p><details><summary>In English</summary><p>Let $\Phi$ and $\Psi$ be $T$-twisted field theories over $X$ with respect to the same map $g$. An isomorphism from $\Phi$ to $\Psi$ consists of, for every cs manifold $S$ and every collar $A$ over $X$ in an $S$-family, mutually inverse homomorphisms of module sheaves $\eta<sub>A</sub> : \Phi(A) \to \Psi(A)$ and $\eta<sub>A</sub><sup>-1</sup> : \Psi(A) \to \Phi(A)$ over the identity of $S$, such that:</p><ul><li>$\eta$ commutes with pullback: $\eta<sub>A'</sub>(\varphi<sup>*</sup> x) = \varphi<sup>*</sup>(\eta<sub>A</sub>(x))$ for every map $\varphi$ from the identity bordism of $A'$ to that of $A$, covering any $f : S' \to S$;</li></ul><ul><li>$\eta$ commutes with the action of the twist: $\eta<sub>A<sub>1</sub></sub>(x \cdot e) = x \cdot \eta<sub>A<sub>0</sub></sub>(e)$ for every bordism $B$ from $A<sub>0</sub>$ to $A<sub>1</sub>$, section $x$ of the twist on $B$, and section $e$ of $\Phi(A<sub>0</sub>)$;</li></ul><ul><li>$\eta$ respects disjoint unions: whenever the identity bordism of $D$ is a disjoint union of those of $A$ and $C$, $\eta<sub>D</sub>$ sends the product of $x$ and $y$ under the union map of $\Phi$ to the product of $\eta<sub>A</sub>(x)$ and $\eta<sub>C</sub>(y)$ under that of $\Psi$;</li></ul><ul><li>$\eta$ preserves units: if the core of $A$ is empty, $\eta<sub>A</sub>$ sends the unit global section of $\Phi(A)$ to that of $\Psi(A)$.</li></ul></details></section><section id="FurtherTheory.Map.push"><h2>Pushforward of a map of bordisms</h2><p class="lean">definition <code>FurtherTheory.Map.push</code></p><p class="quiet">Generated by Lean, or declared inside another command: see the <a href="../../library/Canon/FurtherTheory/StolzTeichner/FieldTheory.lean">Lean file</a>.</p><details><summary>In English</summary><p>Let f : S' → S be a morphism, let φ : B' → B be a map over f between bordisms over Y, and let g : Y → X be a smooth map. The pushforward of φ along g is the map g_*B' → g_*B over f with the same underlying map of bordisms as φ. It is fibrewise because φ is, and its compatibility with the maps to X is induced from the compatibility of φ with the maps to Y.</p></details></section><section id="FurtherTheory.Union.push"><h2>Pushforward of a disjoint union of bordisms</h2><p class="lean">definition <code>FurtherTheory.Union.push</code></p><p class="quiet">Generated by Lean, or declared inside another command: see the <a href="../../library/Canon/FurtherTheory/StolzTeichner/FieldTheory.lean">Lean file</a>.</p><details><summary>In English</summary><p>Let $g : Y \to X$ be a smooth map, and let $B$, $C$, $D$ be bordisms over $Y$ (each between its own pair of collars). If $D$ is exhibited as the disjoint union of $B$ and $C$, then the pushforward of $D$ along $g$ is exhibited as the disjoint union of the pushforwards of $B$ and $C$. Here pushing forward makes a bordism over $Y$ into one over $X$ by means of $g$. The left and right inclusion maps are unchanged, and their compatibility with the maps to $X$ follows from their compatibility with the maps to $Y$.</p></details></section><section id="FurtherTheory.pullbackFunctor"><h2>Pullback functor on twisted field theories</h2><p class="lean">definition <code>FurtherTheory.pullbackFunctor</code></p><p class="quiet">Generated by Lean, or declared inside another command: see the <a href="../../library/Canon/FurtherTheory/StolzTeichner/FieldTheory.lean">Lean file</a>.</p><details><summary>In English</summary><p>Let $T$ be a twist over $Z$, $g : X \to Z$ a smooth map, and $h : Y \to X$ a smooth map. Pullback along $h$ is a functor from the category of $T$-twisted field theories over $X$ with respect to $g$ to the category of $T$-twisted field theories over $Y$ with respect to $g \circ h$; the morphisms in these categories are isomorphisms of field theories. It sends $\Phi$ to the theory whose value on a collar $A$ over $Y$ is $\Phi(h_*A)$, where $h_*A$ is $A$ regarded as a collar over $X$ via $h$, with pullback maps, twist action, union maps and units all obtained by applying those of $\Phi$ to the data pushed forward along $h$. It sends an isomorphism $\eta$ to the isomorphism whose component at $A$ is $\eta<sub>h_*A</sub>$, with inverse $\eta<sub>h_*A</sub><sup>-1</sup>$.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

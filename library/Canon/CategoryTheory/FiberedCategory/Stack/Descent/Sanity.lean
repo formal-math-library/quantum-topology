@@ -1,0 +1,552 @@
+/-
+Tests for stacks.
+-/
+import Canon.CategoryTheory.FiberedCategory.Stack.Descent
+import Canon.Lemmas.ComplementaryLemmas.StackDescent.Cube
+import Canon.Lemmas.ComplementaryLemmas.StackDescent.Elements
+import Canon.Lemmas.ComplementaryLemmas.StackDescent.MissingOverlap
+import Canon.Lemmas.ComplementaryLemmas.StackDescent.Special
+import Canon.Lemmas.ClassicalLanglands.BunG.Descent.Stack
+import Canon.Models.PointFamilyStack
+import Mathlib.CategoryTheory.SingleObj
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Sheaves.SheafOfFunctions
+
+/-!
+# Tests for stacks
+
+* On a base with fibre products the definition has the form of the source, with data on the members
+  of a covering family, their overlaps and their triple overlaps.
+* Among the categories fibred in groupoids it gives the stacks in groupoids, among the categories of
+  elements of presheaves of sets it gives the sheaves.
+* Principal bundles under an affine group scheme, functions on the real line and families of sets on
+  the real line are stacks.
+* In a stack over the opens of a space, objects over disjoint opens glue to an object over their
+  union.
+-/
+
+namespace CategoryTheory.Functor.StackDescentSanity
+
+universe w v v' u u'
+
+open Limits Opposite TopologicalSpace ComplementaryLemmas ComplementaryLemmas.StackDescent
+
+variable {𝒮 : Type u} [Category.{v} 𝒮] {𝒳 : Type u'} [Category.{v'} 𝒳] {p : 𝒳 ⥤ 𝒮}
+  {J : GrothendieckTopology 𝒮}
+
+section Comparison
+
+/-- A stack has descent along every covering family that has double and triple overlaps: the
+functor that forgets the apex of a cube of cartesian arrows is an equivalence. -/
+theorem isEquivalence_forget (h : p.IsStack J) {D : 𝒮} {ι : Type w} {U : ι → 𝒮}
+    (f : ∀ i, U i ⟶ D) (hf : Sieve.ofArrows U f ∈ J D) (sq : ∀ i j, ChosenPullback (f i) (f j))
+    (sq₃ : ∀ i j k, ChosenPullback₃ (sq i j) (sq j k) (sq i k)) :
+    (CartesianCube.forget : CartesianCube p sq sq₃ ⥤ DescentData p sq sq₃).IsEquivalence :=
+  haveI := h.toIsFibered
+  (isEquivalence_forget_iff rfl).2 (h.isEquivalence_restrictToSieve _ hf)
+
+/-- On a base with fibre products a fibred category is a stack exactly if for every covering family
+the functor that forgets the apex of a cube of cartesian arrows is an equivalence: this is the
+definition in the form of the source. -/
+theorem isStack_iff_families [HasPullbacks 𝒮] : p.IsStack J ↔ p.IsFibered ∧
+    ∀ (D : 𝒮) (ι : Type max u v) (U : ι → 𝒮) (f : ∀ i, U i ⟶ D), Sieve.ofArrows U f ∈ J D →
+      ∀ (sq : ∀ i j, ChosenPullback (f i) (f j))
+        (sq₃ : ∀ i j k, ChosenPullback₃ (sq i j) (sq j k) (sq i k)),
+        (CartesianCube.forget : CartesianCube p sq sq₃ ⥤ DescentData p sq sq₃).IsEquivalence := by
+  refine ⟨fun h => ⟨h.toIsFibered, fun D ι U f hf sq sq₃ => isEquivalence_forget h f hf sq sq₃⟩,
+    fun ⟨h, H⟩ => ?_⟩
+  exact { toIsFibered := h,
+          isEquivalence_restrictToSieve := fun {D} R hR =>
+            (forall_isEquivalence_restrictToSieve_iff J).2 H D R hR }
+
+/-- For a category fibred in groupoids this is the notion of a stack in groupoids. -/
+theorem isStack_iff_isStackInGroupoids [p.IsFiberedInGroupoids] :
+    p.IsStack J ↔ p.IsStackInGroupoids J :=
+  ⟨fun h => { toIsFiberedInGroupoids := inferInstance
+              isEquivalence_restriction := fun R hR =>
+                (isEquivalence_restrictToSieve_iff p R).1 (h.isEquivalence_restrictToSieve R hR) },
+    fun h => { toIsFibered := inferInstance
+               isEquivalence_restrictToSieve := fun R hR =>
+                (isEquivalence_restrictToSieve_iff p R).2 (h.isEquivalence_restriction R hR) }⟩
+
+/-- The category of elements of a presheaf of sets is a stack exactly if the presheaf is a
+sheaf. -/
+theorem isStack_elements_iff {P : 𝒮ᵒᵖ ⥤ Type w} :
+    (CategoryOfElements.π P).leftOp.IsStack J ↔ Presieve.IsSheaf J P :=
+  ⟨fun h _ R hR =>
+    isEquivalence_restrictToSieve_elements_iff.1 (h.isEquivalence_restrictToSieve R hR),
+    fun h => { toIsFibered := isFibered_elements P
+               isEquivalence_restrictToSieve := fun R hR =>
+                isEquivalence_restrictToSieve_elements_iff.2 (h R hR) }⟩
+
+/-- For the trivial topology every fibred category is a stack. -/
+theorem isStack_bot_iff : p.IsStack (⊥ : GrothendieckTopology 𝒮) ↔ p.IsFibered := by
+  refine ⟨fun h => h.toIsFibered, fun h =>
+    { toIsFibered := h, isEquivalence_restrictToSieve := fun {D} R hR => ?_ }⟩
+  obtain rfl := GrothendieckTopology.bot_covering.1 hR
+  exact isEquivalence_restrictToSieve_top p D
+
+/-- The base is a stack over itself, for every topology. -/
+theorem isStack_id (J : GrothendieckTopology 𝒮) : (𝟭 𝒮).IsStack J where
+  toIsFibered :=
+    IsFibered.of_exists_isStronglyCartesian fun _ _ f => ⟨_, f, isStronglyCartesian_id f⟩
+  isEquivalence_restrictToSieve R _ := isEquivalence_restrictToSieve_id R
+
+end Comparison
+
+section MissingOverlaps
+
+/-- The condition holds for coverings without overlaps too. The sieve generated by the two points,
+as a category over `TwoPoints`, has no object over the terminal object, though the two points cover
+it. No covering family with fibre products shows this, since such a family contains the terminal
+object. -/
+theorem not_isStack_ofArrows_pointArrow :
+    ¬ (CategoryOfElements.π (Sieve.ofArrows _ pointArrow).functor).leftOp.IsStack
+      pointTopology := by
+  rw [isStack_elements_iff]
+  intro h
+  obtain ⟨⟨g, hg⟩, -⟩ := h _ ofArrows_pointArrow_mem (fun Y g hg => ⟨g, hg⟩)
+    fun Y₁ Y₂ Z g₁ g₂ f₁ f₂ h₁ h₂ e => Subtype.ext e
+  exact not_ofArrows_pointArrow g hg
+
+end MissingOverlaps
+
+section EmptyCover
+
+/-- The empty family of arrows into `D`. -/
+def emptyFamily (D : 𝒮) : ∀ i : PEmpty.{w + 1}, (i.elim : 𝒮) ⟶ D := fun i => i.elim
+
+/-- The overlaps of the empty family. -/
+def emptySq (D : 𝒮) (i j : PEmpty.{w + 1}) : ChosenPullback (emptyFamily D i) (emptyFamily D j) :=
+  i.elim
+
+/-- The triple overlaps of the empty family. -/
+def emptySq₃ (D : 𝒮) (i j k : PEmpty.{w + 1}) :
+    ChosenPullback₃ (emptySq D i j) (emptySq D j k) (emptySq D i k) :=
+  i.elim
+
+/-- The descent datum on the empty family. -/
+def emptyDatum (p : 𝒳 ⥤ 𝒮) (D : 𝒮) : DescentData p (emptySq.{0} D) (emptySq₃ D) where
+  obj₁ i := i.elim
+  obj₂ i := i.elim
+  obj₃ i := i.elim
+  fst i := i.elim
+  snd i := i.elim
+  p₁₂ i := i.elim
+  p₁₃ i := i.elim
+  p₂₃ i := i.elim
+  isCartesian_fst i := i.elim
+  isCartesian_snd i := i.elim
+  isCartesian_p₁₂ i := i.elim
+  isCartesian_p₁₃ i := i.elim
+  isCartesian_p₂₃ i := i.elim
+  comm₁ i := i.elim
+  comm₂ i := i.elim
+  comm₃ i := i.elim
+
+/-- An object over `D` glues the descent datum on the empty family. -/
+def emptyCube {D : 𝒮} {x : 𝒳} (hx : p.obj x = D) :
+    CartesianCube p (emptySq.{0} D) (emptySq₃ D) where
+  toDescentData := emptyDatum p D
+  apex := x
+  leg i := i.elim
+  apex_over := hx
+  isCartesian_leg i := i.elim
+  comm₀ i := i.elim
+
+/-- If the empty family covers `D`, then a stack has descent along it. -/
+theorem isEquivalence_forget_empty (h : p.IsStack J) {D : 𝒮} (hD : ⊥ ∈ J D) :
+    (CartesianCube.forget : CartesianCube p (emptySq.{0} D) (emptySq₃ D) ⥤ _).IsEquivalence := by
+  refine isEquivalence_forget h _ ?_ _ _
+  convert hD
+  exact eq_bot_iff.2 fun Y g hg => ((Sieve.mem_ofArrows_iff _ _ g).1 hg).choose.elim
+
+/-- If the empty family covers `D`, then a stack has an object over `D`. -/
+theorem exists_obj_of_bot_mem (h : p.IsStack J) {D : 𝒮} (hD : ⊥ ∈ J D) : ∃ x, p.obj x = D := by
+  have := isEquivalence_forget_empty h hD
+  obtain ⟨X, -⟩ := EssSurj.mem_essImage
+    (CartesianCube.forget : CartesianCube p (emptySq.{0} D) _ ⥤ _) (emptyDatum p D)
+  exact ⟨X.apex, X.apex_over⟩
+
+/-- If the empty family covers `D`, then between two objects of a stack over `D` there is exactly
+one arrow over the identity of `D`. -/
+theorem existsUnique_hom_of_bot_mem (h : p.IsStack J) {D : 𝒮} (hD : ⊥ ∈ J D) {x y : 𝒳}
+    (hx : p.obj x = D) (hy : p.obj y = D) : ∃! φ : x ⟶ y, p.IsHomLift (𝟙 D) φ := by
+  have := isEquivalence_forget_empty h hD
+  obtain ⟨α, -⟩ := (CartesianCube.forget : CartesianCube p (emptySq.{0} D) _ ⥤ _).map_surjective
+    (X := emptyCube hx) (Y := emptyCube hy) (𝟙 (emptyDatum p D))
+  refine ⟨α.apex, α.isHomLift_apex, fun φ hφ => ?_⟩
+  have key := (CartesianCube.forget : CartesianCube p (emptySq.{0} D) _ ⥤ _).map_injective
+    (a₁ := (⟨𝟙 _, φ, hφ, fun i => i.elim⟩ : emptyCube hx ⟶ emptyCube hy))
+    (a₂ := ⟨𝟙 _, α.apex, α.isHomLift_apex, fun i => i.elim⟩) rfl
+  exact congrArg CartesianCube.Hom.apex key
+
+/-- The point, as a base. -/
+abbrev Pt : Type := Discrete PUnit.{1}
+
+/-- If the empty family covers the point, the empty category is no stack over it. -/
+theorem not_isStack_empty : ¬ (Functor.star (Discrete PEmpty.{1})).IsStack
+    (⊤ : GrothendieckTopology Pt) := fun h =>
+  (exists_obj_of_bot_mem h (D := ⟨⟨⟩⟩) GrothendieckTopology.top_covering).choose.as.elim
+
+/-- If the empty family covers the point, two objects without an arrow are no stack over it. -/
+theorem not_isStack_discreteBool : ¬ (Functor.star (Discrete Bool)).IsStack
+    (⊤ : GrothendieckTopology Pt) := fun h => by
+  obtain ⟨φ, -⟩ := existsUnique_hom_of_bot_mem h (D := ⟨⟨⟩⟩) GrothendieckTopology.top_covering
+    (x := ⟨true⟩) (y := ⟨false⟩) rfl rfl
+  exact Bool.noConfusion (Discrete.eq_of_hom φ)
+
+/-- If the empty family covers the point, an object with several arrows to itself is no stack over
+it. -/
+theorem not_isStack_singleObj : ¬ (Functor.star (SingleObj ℕ)).IsStack
+    (⊤ : GrothendieckTopology Pt) := fun h => by
+  have := existsUnique_hom_of_bot_mem h (D := ⟨⟨⟩⟩) GrothendieckTopology.top_covering
+    (x := SingleObj.star ℕ) (y := SingleObj.star ℕ) rfl rfl
+  exact Nat.zero_ne_one (this.unique (y₁ := (0 : ℕ)) (y₂ := (1 : ℕ))
+    (IsHomLift.of_fac _ _ _ rfl rfl (Subsingleton.elim _ _))
+    (IsHomLift.of_fac _ _ _ rfl rfl (Subsingleton.elim _ _)))
+
+/-- For the trivial topology an object with arrows to itself that have no inverse is a stack over
+the point. So a stack need not be fibred in groupoids. -/
+theorem isStack_singleObj : (Functor.star (SingleObj ℕ)).IsStack (⊥ : GrothendieckTopology Pt) := by
+  refine isStack_bot_iff.2 (IsFibered.of_exists_isStronglyCartesian fun a _ f => ⟨a, 𝟙 a, ?_⟩)
+  have : (Functor.star (SingleObj ℕ)).IsHomLift f (𝟙 a) :=
+    IsHomLift.of_fac _ _ _ rfl rfl (Subsingleton.elim _ _)
+  exact IsStronglyCartesian.of_isIso _ f (𝟙 a)
+
+/-- One object over `1`, in the order `0 < 1`, is not fibred over it, so it is no stack, for the
+trivial topology either. -/
+theorem not_isStack_const :
+    ¬ ((Functor.const Pt).obj (1 : Fin 2)).IsStack (⊥ : GrothendieckTopology (Fin 2)) := fun h => by
+  have := h.toIsFibered
+  obtain ⟨b, φ, hφ⟩ := IsPreFibered.exists_isCartesian ((Functor.const Pt).obj (1 : Fin 2))
+    (a := ⟨⟨⟩⟩) (S := 1) rfl (homOfLE (Fin.zero_le 1))
+  have h₀ : (1 : Fin 2) = 0 := IsHomLift.domain_eq ((Functor.const Pt).obj (1 : Fin 2))
+    (homOfLE (Fin.zero_le 1)) φ
+  exact absurd h₀ (by decide)
+
+end EmptyCover
+
+section DisjointOpens
+
+variable {X : Type} [TopologicalSpace X]
+
+/-- In the opens of `X`, a chosen pullback of `g` and `g'` with a prescribed apex `T`: `T` lies
+below both sources and above every open below both. -/
+def opensPb {R R' S : Opens X} (g : R ⟶ S) (g' : R' ⟶ S) (T : Opens X) (h₁ : T ≤ R)
+    (h₂ : T ≤ R') (h : ∀ T' : Opens X, T' ≤ R → T' ≤ R' → T' ≤ T) : ChosenPullback g g' where
+  pullback := T
+  p₁ := homOfLE h₁
+  p₂ := homOfLE h₂
+  condition := Subsingleton.elim _ _
+  isLimit := PullbackCone.IsLimit.mk _
+    (fun s => homOfLE (h _ (leOfHom s.fst) (leOfHom s.snd)))
+    (fun _ => Subsingleton.elim _ _) (fun _ => Subsingleton.elim _ _)
+    (fun _ _ _ _ => Subsingleton.elim _ _)
+
+/-- In the opens of `X`, chosen triple overlaps with a prescribed apex `T`. -/
+def opensPb₃ {R₁ R₂ R₃ S : Opens X} {g₁ : R₁ ⟶ S} {g₂ : R₂ ⟶ S} {g₃ : R₃ ⟶ S}
+    (h₁₂ : ChosenPullback g₁ g₂) (h₂₃ : ChosenPullback g₂ g₃) (h₁₃ : ChosenPullback g₁ g₃)
+    (T : Opens X) (t₁ : T ≤ h₁₂.pullback) (t₂ : T ≤ h₂₃.pullback)
+    (t : ∀ T' : Opens X, T' ≤ h₁₂.pullback → T' ≤ h₂₃.pullback → T' ≤ T) :
+    ChosenPullback₃ h₁₂ h₂₃ h₁₃ where
+  chosenPullback := opensPb _ _ T t₁ t₂ t
+  l := ⟨homOfLE (leOfHom (h₁₃.isPullback.lift (homOfLE (t₁.trans (leOfHom h₁₂.p₁)))
+      (homOfLE (t₂.trans (leOfHom h₂₃.p₂))) (Subsingleton.elim _ _))),
+    Subsingleton.elim _ _, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
+  hp₁ := Subsingleton.elim _ _
+  hp₃ := Subsingleton.elim _ _
+
+/-- The two members `V` (index `true`) and `W` (index `false`) of a cover of `V ⊔ W`. -/
+def djCover (V W : Opens X) (b : Bool) : Opens X := bif b then V else W
+
+/-- The inclusions of `V` and `W` into `V ⊔ W`. -/
+def djIncl (V W : Opens X) : ∀ b, djCover V W b ⟶ V ⊔ W
+  | true => homOfLE le_sup_left
+  | false => homOfLE le_sup_right
+
+/-- The chosen overlaps of `V` and `W`: the member itself on the diagonal, `⊥` off it. -/
+def djOv (V W : Opens X) : Bool → Bool → Opens X
+  | true, true => V
+  | false, false => W
+  | true, false => ⊥
+  | false, true => ⊥
+
+/-- The chosen triple overlaps of `V` and `W`: the member itself on the diagonal, `⊥` off it. -/
+def djOv₃ (V W : Opens X) : Bool → Bool → Bool → Opens X
+  | true, true, true => V
+  | false, false, false => W
+  | _, _, _ => ⊥
+
+/-- When `V ⊓ W = ⊥`, the chosen pullbacks with apexes `djOv`. -/
+def djSq {V W : Opens X} (hVW : V ⊓ W = ⊥) (i j : Bool) :
+    ChosenPullback (djIncl V W i) (djIncl V W j) :=
+  opensPb _ _ (djOv V W i j)
+    (by cases i <;> cases j <;> first | exact le_rfl | exact bot_le)
+    (by cases i <;> cases j <;> first | exact le_rfl | exact bot_le)
+    (by
+      cases i <;> cases j <;>
+        first
+          | exact fun _ h _ => h
+          | exact fun _ h h' => (le_inf h h').trans hVW.le
+          | exact fun _ h h' => (le_inf h' h).trans hVW.le)
+
+/-- When `V ⊓ W = ⊥`, the chosen triple overlaps with apexes `djOv₃`. -/
+def djSq₃ {V W : Opens X} (hVW : V ⊓ W = ⊥) (i j k : Bool) :
+    ChosenPullback₃ (djSq hVW i j) (djSq hVW j k) (djSq hVW i k) :=
+  opensPb₃ _ _ _ (djOv₃ V W i j k)
+    (by cases i <;> cases j <;> cases k <;> first | exact le_rfl | exact bot_le)
+    (by cases i <;> cases j <;> cases k <;> first | exact le_rfl | exact bot_le)
+    (by
+      cases i <;> cases j <;> cases k <;>
+        first | exact fun _ h _ => h | exact fun _ _ h => h)
+
+variable {p : 𝒳 ⥤ Opens X}
+
+/-- An identity is strongly cartesian over the endomorphism of its open. -/
+theorem isStronglyCartesian_id_opens {R : Opens X} (f : R ⟶ R) {c : 𝒳} (hc : p.obj c = R) :
+    p.IsStronglyCartesian f (𝟙 c) := by
+  obtain rfl : f = 𝟙 R := Subsingleton.elim _ _
+  have : p.IsHomLift (𝟙 R) (𝟙 c) := IsHomLift.id hc
+  exact IsStronglyCartesian.of_isIso p (𝟙 R) (𝟙 c)
+
+/-- An isomorphism over an identity followed by a strongly cartesian arrow over `f` is strongly
+cartesian over `f`. -/
+theorem isStronglyCartesian_iso_comp {R S : Opens X} (f : R ⟶ S) {a a' c : 𝒳} (ψ : a ⟶ a')
+    (φ : a' ⟶ c) (hψ : IsIso ψ) (hl : p.IsHomLift (𝟙 R) ψ) (hφ : p.IsStronglyCartesian f φ) :
+    p.IsStronglyCartesian f (ψ ≫ φ) := by
+  have : p.IsStronglyCartesian (𝟙 R) ψ := IsStronglyCartesian.of_isIso p (𝟙 R) ψ
+  have h : p.IsStronglyCartesian (𝟙 R ≫ f) (ψ ≫ φ) := inferInstance
+  rwa [Category.id_comp] at h
+
+variable (h : p.IsStack (Opens.grothendieckTopology X))
+
+include h
+
+/-- In a stack over the opens of `X` the objects over the empty open are initial. -/
+theorem nonempty_isInitial {z : 𝒳} (hz : p.obj z = ⊥) : Nonempty (IsInitial z) := by
+  have := h.toIsFibered
+  have key (c : 𝒳) : ∃ φ : z ⟶ c, ∀ ψ, ψ = φ := by
+    obtain ⟨z', ℓ, hℓ⟩ := IsPreFibered.exists_isCartesian' (p := p) (a := c)
+      (homOfLE bot_le : (⊥ : Opens X) ⟶ p.obj c)
+    obtain ⟨φ, -, hφ⟩ := existsUnique_hom_of_bot_mem h (fun _ hx => (Opens.mem_bot.1 hx).elim) hz
+      (IsHomLift.domain_eq p (homOfLE bot_le : (⊥ : Opens X) ⟶ p.obj c) ℓ)
+    refine ⟨φ ≫ ℓ, fun ψ => ?_⟩
+    have : p.IsHomLift (homOfLE bot_le : (⊥ : Opens X) ⟶ p.obj c) ψ :=
+      IsHomLift.of_fac _ _ _ hz rfl (Subsingleton.elim _ _)
+    rw [← IsCartesian.fac p (homOfLE bot_le : (⊥ : Opens X) ⟶ p.obj c) ℓ ψ]
+    exact congrArg (· ≫ ℓ) (hφ _ inferInstance)
+  choose φ hφ using key
+  exact ⟨IsInitial.ofUniqueHom φ hφ⟩
+
+/-- In a stack over the opens of `X` every arrow out of an object over the empty open is strongly
+cartesian. -/
+theorem isStronglyCartesian_of_bot {R S : Opens X} (f : R ⟶ S) {z c : 𝒳} (φ : z ⟶ c)
+    (hz : p.obj z = R) (hR : R = ⊥) (hc : p.obj c = S) : p.IsStronglyCartesian f φ where
+  toIsHomLift := IsHomLift.of_fac _ _ _ hz hc (Subsingleton.elim _ _)
+  universal_property' {a'} g φ' _ := by
+    obtain ⟨i⟩ := nonempty_isInitial h (le_bot_iff.1 ((leOfHom g).trans hR.le) : p.obj a' = ⊥)
+    exact ⟨i.to z, ⟨IsHomLift.of_fac _ _ _ rfl hz (Subsingleton.elim _ _), i.hom_ext _ _⟩,
+      fun _ _ => i.hom_ext _ _⟩
+
+/-- The descent datum on the cover of `V ⊔ W` by disjoint `V` and `W` with `a` over `V`, `b` over
+`W`: on the diagonal overlaps `a` and `b` with identities, off it an object `z` over `⊥` with its
+arrows `za` to `a` and `zb` to `b`. -/
+def djData {V W : Opens X} (hVW : V ⊓ W = ⊥) {a b z : 𝒳} (ha : p.obj a = V)
+    (hb : p.obj b = W) (hz : p.obj z = ⊥) (za : z ⟶ a) (zb : z ⟶ b) :
+    DescentData p (djSq hVW) (djSq₃ hVW) where
+  obj₁
+    | true => a
+    | false => b
+  obj₂
+    | true, true => a
+    | false, false => b
+    | true, false => z
+    | false, true => z
+  obj₃
+    | true, true, true => a
+    | false, false, false => b
+    | true, true, false => z
+    | true, false, true => z
+    | true, false, false => z
+    | false, true, true => z
+    | false, true, false => z
+    | false, false, true => z
+  fst
+    | true, true => 𝟙 a
+    | false, false => 𝟙 b
+    | true, false => za
+    | false, true => zb
+  snd
+    | true, true => 𝟙 a
+    | false, false => 𝟙 b
+    | true, false => zb
+    | false, true => za
+  p₁₂
+    | true, true, true => 𝟙 a
+    | false, false, false => 𝟙 b
+    | true, true, false => za
+    | true, false, true => 𝟙 z
+    | true, false, false => 𝟙 z
+    | false, true, true => 𝟙 z
+    | false, true, false => 𝟙 z
+    | false, false, true => zb
+  p₁₃
+    | true, true, true => 𝟙 a
+    | false, false, false => 𝟙 b
+    | true, true, false => 𝟙 z
+    | true, false, true => za
+    | true, false, false => 𝟙 z
+    | false, true, true => 𝟙 z
+    | false, true, false => zb
+    | false, false, true => 𝟙 z
+  p₂₃
+    | true, true, true => 𝟙 a
+    | false, false, false => 𝟙 b
+    | true, true, false => 𝟙 z
+    | true, false, true => 𝟙 z
+    | true, false, false => zb
+    | false, true, true => za
+    | false, true, false => 𝟙 z
+    | false, false, true => 𝟙 z
+  isCartesian_fst i j := by
+    cases i <;> cases j
+    · exact isStronglyCartesian_id_opens _ hb
+    · exact isStronglyCartesian_of_bot h _ _ hz rfl hb
+    · exact isStronglyCartesian_of_bot h _ _ hz rfl ha
+    · exact isStronglyCartesian_id_opens _ ha
+  isCartesian_snd i j := by
+    cases i <;> cases j
+    · exact isStronglyCartesian_id_opens _ hb
+    · exact isStronglyCartesian_of_bot h _ _ hz rfl ha
+    · exact isStronglyCartesian_of_bot h _ _ hz rfl hb
+    · exact isStronglyCartesian_id_opens _ ha
+  isCartesian_p₁₂ i j k := by
+    cases i <;> cases j <;> cases k <;>
+      first
+        | exact isStronglyCartesian_id_opens _ ha
+        | exact isStronglyCartesian_id_opens _ hb
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl ha
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl hb
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl hz
+  isCartesian_p₁₃ i j k := by
+    cases i <;> cases j <;> cases k <;>
+      first
+        | exact isStronglyCartesian_id_opens _ ha
+        | exact isStronglyCartesian_id_opens _ hb
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl ha
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl hb
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl hz
+  isCartesian_p₂₃ i j k := by
+    cases i <;> cases j <;> cases k <;>
+      first
+        | exact isStronglyCartesian_id_opens _ ha
+        | exact isStronglyCartesian_id_opens _ hb
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl ha
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl hb
+        | exact isStronglyCartesian_of_bot h _ _ hz rfl hz
+  comm₁ i j k := by
+    cases i <;> cases j <;> cases k <;>
+      first | rfl | exact (nonempty_isInitial h hz).some.hom_ext _ _
+  comm₂ i j k := by
+    cases i <;> cases j <;> cases k <;>
+      first | rfl | exact (nonempty_isInitial h hz).some.hom_ext _ _
+  comm₃ i j k := by
+    cases i <;> cases j <;> cases k <;>
+      first | rfl | exact (nonempty_isInitial h hz).some.hom_ext _ _
+
+/-- In a stack over the opens of `X` objects over two disjoint opens are the pullbacks of one object
+over their union. -/
+theorem exists_disjointGlue_of_isStack {V W : Opens X} (hVW : V ⊓ W = ⊥) {a b : 𝒳}
+    (ha : p.obj a = V) (hb : p.obj b = W) :
+    ∃ (c : 𝒳) (φ : a ⟶ c) (ψ : b ⟶ c),
+      p.IsStronglyCartesian (homOfLE le_sup_left : V ⟶ V ⊔ W) φ ∧
+        p.IsStronglyCartesian (homOfLE le_sup_right : W ⟶ V ⊔ W) ψ := by
+  have := h.toIsFibered
+  obtain ⟨z, za, hza⟩ := IsPreFibered.exists_isCartesian' (p := p) (a := a)
+    (homOfLE bot_le : (⊥ : Opens X) ⟶ p.obj a)
+  have hz : p.obj z = ⊥ := IsHomLift.domain_eq p (homOfLE bot_le : (⊥ : Opens X) ⟶ p.obj a) za
+  obtain ⟨hz'⟩ := nonempty_isInitial h hz
+  have hcov : Sieve.ofArrows _ (djIncl V W) ∈ Opens.grothendieckTopology X (V ⊔ W) :=
+    fun x hx => by
+      rcases Opens.mem_sup.1 hx with h | h
+      · exact ⟨V, djIncl V W true, Sieve.ofArrows_mk _ _ true, h⟩
+      · exact ⟨W, djIncl V W false, Sieve.ofArrows_mk _ _ false, h⟩
+  have := isEquivalence_forget h (djIncl V W) hcov (djSq hVW) (djSq₃ hVW)
+  obtain ⟨A, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage CartesianCube.forget
+    (djData h hVW ha hb hz za (hz'.to b))
+  have key : ∀ i, IsIso (DescentData.Hom.hom₁ e.inv i) := fun i =>
+    ⟨DescentData.Hom.hom₁ e.hom i,
+      congrArg (fun g => DescentData.Hom.hom₁ g i) e.inv_hom_id,
+      congrArg (fun g => DescentData.Hom.hom₁ g i) e.hom_inv_id⟩
+  exact ⟨A.apex, _, _,
+    isStronglyCartesian_iso_comp (djIncl V W true) _ _ (key true)
+      (DescentData.Hom.isHomLift₁ e.inv true) (A.isCartesian_leg true),
+    isStronglyCartesian_iso_comp (djIncl V W false) _ _ (key false)
+      (DescentData.Hom.isHomLift₁ e.inv false) (A.isCartesian_leg false)⟩
+
+end DisjointOpens
+
+section Examples
+
+open AlgebraicGeometry ClassicalLanglands in
+/-- The families of principal bundles under an affine group scheme `G` over a scheme `C` are a stack
+for the étale topology. -/
+theorem isStack_bun {B : Scheme.{w}} {C G : Over B} [GrpObj G] [IsAffineHom G.hom] :
+    (Bun.toBase : Bun C G ⥤ Over B).IsStack (Scheme.etaleTopology.over B) := by
+  have h : (Bun.toBase : Bun C G ⥤ Over B).IsStackInGroupoids _ := Bun.isStackInGroupoids
+  have := h.toIsFiberedInGroupoids
+  exact isStack_iff_isStackInGroupoids.2 h
+
+/-- Functions on the opens of the real line are a sheaf, so they are a stack. -/
+theorem isStack_presheafToType_real :
+    (CategoryOfElements.π (TopCat.presheafToType (TopCat.of ℝ) Bool)).leftOp.IsStack
+      (Opens.grothendieckTopology (TopCat.of ℝ)) :=
+  isStack_elements_iff.2 ((isSheaf_iff_isSheaf_of_type _ _).1
+    (TopCat.Presheaf.toType_isSheaf _ Bool))
+
+/-- The families of sets over the opens of the real line are a stack. An arrow over an inclusion of
+opens is a family of maps at the points of the smaller one. -/
+theorem isStack_pointFamily_real :
+    @Functor.IsStack _ _ _ PointFamilyStack.category (PointFamilyStack.proj ℝ)
+      (Opens.grothendieckTopology ℝ) :=
+  isStack_iff_families.2
+    ⟨PointFamilyStack.isFibered, fun _ _ _ _ hf _ _ => PointFamilyStack.isEquivalence_forget hf⟩
+
+/-- The open sets `x < 1` and `-1 < x` of the real line. -/
+def realCover (b : Bool) : Opens ℝ :=
+  bif b then ⟨Set.Iio 1, isOpen_Iio⟩ else ⟨Set.Ioi (-1), isOpen_Ioi⟩
+
+/-- The inclusions of the members of `realCover`. -/
+def realCoverIncl (b : Bool) : realCover b ⟶ ⊤ := homOfLE le_top
+
+/-- The overlaps of `realCover`. -/
+def realSq (i j : Bool) : ChosenPullback (realCoverIncl i) (realCoverIncl j) :=
+  PointFamilyStack.opensSq _ _
+
+/-- The triple overlaps of `realCover`. -/
+def realSq₃ (i j k : Bool) : ChosenPullback₃ (realSq i j) (realSq j k) (realSq i k) :=
+  PointFamilyStack.opensSq₃ realCoverIncl i j k
+
+/-- Two copies of the constant family of sets with two elements, over the members of `realCover`,
+which are identified on the overlap by the exchange of the two elements, glue to a family over the
+line. -/
+theorem exists_glue_swap :
+    (∃ (h₁ : (0 : ℝ) ∈ ((PointFamilyStack.swapData realSq realSq₃).obj₁ true).base)
+      (h₂ : (0 : ℝ) ∈ ((PointFamilyStack.swapData realSq realSq₃).obj₁ false).base),
+      PointFamilyStack.trans (PointFamilyStack.swapData realSq realSq₃) true false 0 h₁ h₂
+        true = false) ∧
+    ∃ A : CartesianCube (PointFamilyStack.proj ℝ) realSq realSq₃,
+      Nonempty (CartesianCube.forget.obj A ≅ PointFamilyStack.swapData realSq realSq₃) := by
+  refine ⟨⟨show (0 : ℝ) < 1 from zero_lt_one, show (-1 : ℝ) < 0 from neg_one_lt_zero,
+    PointFamilyStack.trans_swapData _ _ _ _⟩, ?_⟩
+  have := isEquivalence_forget isStack_pointFamily_real realCoverIncl (fun x _ => ?_) realSq realSq₃
+  · exact Functor.EssSurj.mem_essImage _ _
+  · by_cases hx : x < 1
+    · exact ⟨realCover true, realCoverIncl true, Sieve.ofArrows_mk _ _ true, hx⟩
+    · exact ⟨realCover false, realCoverIncl false, Sieve.ofArrows_mk _ _ false,
+        show -1 < x from (neg_one_lt_zero.trans zero_lt_one).trans_le (not_lt.1 hx)⟩
+
+end Examples
+
+end CategoryTheory.Functor.StackDescentSanity

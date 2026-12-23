@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Knot.CobordismReverse</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Knot.CobordismReverse</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Knot/CobordismReverse.lean">Lean file</a></p><section id="Knot.LinkCobordism.reverse"><h2>The reversed (time-flipped) link cobordism</h2><p class="lean">definition <code>Knot.LinkCobordism.reverse</code></p><p>The <b>reverse</b> of the link cobordism <code>S</code> from <code>L₀</code> to <code>L₁</code>, a link cobordism from <code>L₁</code> to <code>L₀</code>: the image of <code>S</code> under the reflection <code>(x, t) ↦ (x, 1 - t)</code>, with the opposite of the orientation that the reflection carries over, so that both links keep their directions.</p><dl><dt>See more</dt><dd><a href="../s/levine-zemke-khovanov-homology-ribbon.html">Levine, Zemke (2019)</a> p.2</dd><dt>Convention</dt><dd>the source calls it the mirror, seen as a cobordism the other way; the time <code>t</code> becomes <code>1 - t</code> and the orientation of the surface is the one making both ends keep the orientations of their links.</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>def reverse (S : LinkCobordism L₀ L₁) : LinkCobordism L₁ L₀ where
+  carrier := {p | (p.1, 1 - p.2) ∈ S.carrier}
+  coframe p := rescaleCoframe (-1) (S.coframe (p.1, 1 - p.2))
+  exists_chart' := by
+    intro p hp
+    obtain ⟨V, φ, hφ, q, hq, hqp⟩ := S.exists_chart' _ hp
+    refine ⟨Prod.swap ⁻¹' V, timeFlip ∘ φ ∘ Prod.swap, hφ.timeFlip, q.swap, ?_, ?_⟩
+    · show q.swap.swap ∈ V
+      rw [Prod.swap_swap]
+      exact hq
+    · show timeFlip (φ q.swap.swap) = p
+      rw [Prod.swap_swap, hqp, ← timeFlip_apply, timeFlip_timeFlip]
+  isCompact' := by
+    have h : {p : EuclideanSpace ℝ (Fin 3) × ℝ | (p.1, 1 - p.2) ∈ S.carrier} ∩
+        {p | 0 ≤ p.2 ∧ p.2 ≤ 1} = timeFlip '' (S.carrier ∩ {p | 0 ≤ p.2 ∧ p.2 ≤ 1}) := by
+      rw [image_timeFlip]
+      ext p
+      constructor
+      · rintro ⟨hp, h0, h1⟩
+        exact ⟨hp, by show (0 : ℝ) ≤ 1 - p.2; linarith, by show 1 - p.2 ≤ 1; linarith⟩
+      · rintro ⟨hp, h0, h1⟩
+        have h0' : (0 : ℝ) ≤ 1 - p.2 := h0
+        have h1' : 1 - p.2 ≤ 1 := h1
+        exact ⟨hp, by linarith, by linarith⟩
+    rw [h]
+    exact S.isCompact'.image timeFlip.continuous
+  bottom' := by
+    obtain ⟨ε, hε, h⟩ := S.top'
+    refine ⟨ε, hε, fun t ht =&gt; ⟨fun x =&gt; (h (1 - t) (by linarith)).1 x, fun i s =&gt; ?_⟩⟩
+    show rescaleCoframe (-1) (S.coframe (L₁ i s, 1 - t)) = _
+    rw [(h (1 - t) (by linarith)).2 i s, rescaleCoframe_collarCoframe (by norm_num)]
+  top' := by
+    obtain ⟨ε, hε, h⟩ := S.bottom'
+    refine ⟨ε, hε, fun t ht =&gt; ⟨fun x =&gt; (h (1 - t) (by linarith)).1 x, fun i s =&gt; ?_⟩⟩
+    show rescaleCoframe (-1) (S.coframe (L₀ i s, 1 - t)) = _
+    rw [(h (1 - t) (by linarith)).2 i s, rescaleCoframe_collarCoframe (by norm_num)]</code></pre></details><details><summary>In English</summary><p>Arguments. The implicit arguments are natural numbers n₀ and n₁. Also implicit are L₀, a <a href="../d/Canon.Knot.Basic.html#Knot.Link"><code>Knot.Link</code></a> with n₀ components, and L₁, a <a href="../d/Canon.Knot.Basic.html#Knot.Link"><code>Knot.Link</code></a> with n₁ components. For both links the model is Euclidean 3-space ℝ³ (<code>EuclideanSpace ℝ (Fin 3)</code>, with its trivial model with corners), and the ambient manifold is ℝ³ itself. The explicit argument is S, a <a href="../d/Canon.Knot.Cobordism.html#Knot.LinkCobordism"><code>Knot.LinkCobordism</code></a> from L₀ to L₁. There are no other hypotheses and no instance arguments beyond those fixed by ℝ³. Value. The result is a <a href="../d/Canon.Knot.Cobordism.html#Knot.LinkCobordism"><code>Knot.LinkCobordism</code></a> from L₁ to L₀. Write τ(x, t) = (x, 1 − t) for the time flip of ℝ³ × ℝ. The data fields are as follows.</p><ul><li class="n">(1) Carrier. This is the set of all points (x, t) in ℝ³ × ℝ with (x, 1 − t) in the carrier of S. In other words it is the preimage, equivalently the image, of S's carrier under τ. The carrier is not restricted to 0 ≤ t ≤ 1.</li><li class="n">(2) Coframe. At (x, t), take the coframe of S at (x, 1 − t). This is a pair (α, β) of continuous linear functionals on ℝ³ × ℝ. Apply the helper rescaleCoframe with a = −1. In general rescaleCoframe a (α, β) is the pair (α ∘ D<sub>a</sub>, a⁻¹ · (β ∘ D<sub>a</sub>)), where D<sub>a</sub>(v, s) = (v, a·s). For a = 0 Lean reads a⁻¹ as 0, but that case does not arise here. For a = −1 the new pair (α', β') is α'(v, s) = α(v, −s) and β'(v, s) = −β(v, −s). So the first functional is precomposed with negation of the time coordinate. The second is precomposed in the same way and then negated. Proof fields. The remaining fields are proofs that this data satisfies the laws of <a href="../d/Canon.Knot.Cobordism.html#Knot.LinkCobordism"><code>Knot.LinkCobordism</code></a> from L₁ to L₀:</li><li class="n">(a) Every point of the new carrier lies in φ(V) for some set V ⊆ ℝ × ℝ and map φ : ℝ × ℝ → ℝ³ × ℝ. Here <code>Knot.IsPositiveChart</code> must hold for the new carrier, the new coframe, V and φ.</li><li class="n">(b) The intersection of the new carrier with the slab {0 ≤ t ≤ 1} is compact.</li><li class="n">(c) Bottom collar. There is ε &gt; 0 such that for every real t &lt; ε, including negative t, two things hold. First, (x, t) lies in the new carrier exactly when x lies in <a href="../d/Canon.Knot.Basic.html#Knot.Link.carrier"><code>Knot.Link.carrier</code></a> of L₁. Second, for every component i &lt; n₁ and every real s, the new coframe at (<code>Knot.Link.toFun</code> L₁ i s, t) equals <code>Knot.collarCoframe</code> of <code>deriv</code> of that component at s. This ε is taken from S's top collar.</li><li class="n">(d) Top collar. There is ε &gt; 0 such that for every t &gt; 1 − ε, the same two conditions hold with L₀ and n₀ in place of L₁ and n₁. This ε is taken from S's bottom collar. The proofs use the fact that rescaling by −1 fixes every <code>Knot.collarCoframe</code>. For the charts, the proof composes a chart of S with the swap of the two ℝ coordinates and with τ. What is not included. No statement is made that reversing twice gives back S, or that reversal is compatible with composition. The numbers n₀ and n₁ may differ. Reversing time here also changes the coframe exactly as described in (2), that is, the second functional is negated. It is not just a pullback of S's coframe along τ.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

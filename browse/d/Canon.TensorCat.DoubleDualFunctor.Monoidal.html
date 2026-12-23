@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.DoubleDualFunctor.Monoidal</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.DoubleDualFunctor.Monoidal</h1><p class="quiet">3 declarations. <a href="../../library/Canon/TensorCat/DoubleDualFunctor/Monoidal.lean">Lean file</a></p><section id="TensorCat.doubleDualFunctorUnitIso"><h2>unit isomorphism for the canonical functor to the double dual</h2><p class="lean">definition <code>TensorCat.doubleDualFunctorUnitIso</code></p><p>The unit of the double dual is the image of the unit of <code>C</code>, by the unit constraint of the action.</p><pre><code>noncomputable def doubleDualFunctorUnitIso :
+    𝟙_ (doubleDualTensorCat k C M) ≅ (doubleDualFunctor k C M).obj (𝟙_ C) :=
+  ModuleEnd.isoMk (NatIso.ofComponents (fun m =&gt; (λₗ m).symm)
+    (fun {m m'} g =&gt; (actionUnitIso_inv_naturality g).symm)) (fun F m =&gt; by
+    change 𝟙 _ ≫ F.toFunctor.map (λₗ m).inv = (λₗ (F.toFunctor.obj m)).inv ≫ _
+    refine (Category.id_comp _).trans ?_
+    change F.toFunctor.map (λₗ m).inv =
+      (λₗ (F.toFunctor.obj m)).inv ≫ μₗ F.toFunctor (𝟙_ C) m
+    rw [Iso.eq_inv_comp, μₗ_unitality F.toFunctor m, Category.assoc, ← F.toFunctor.map_comp,
+      Iso.hom_inv_id, F.toFunctor.map_id, Category.comp_id])</code></pre><details><summary>In English</summary><p>Let k be a field, and let C be a preadditive, k-linear monoidal category that is multitensor over k in the sense of <code>IsMultitensor</code>. Let M be a preadditive, k-linear category with a left action of C that is linear over k in the sense of <code>ActionLinear</code>. This defines an isomorphism in <code>doubleDualTensorCat k C M</code> from its unit object to the image of the unit object of C under <code>doubleDualFunctor k C M</code>. Its component at an object m of M is the inverse unit constraint of the action, from m to the unit of C acting on m.</p></details></section><section id="TensorCat.doubleDualFunctorTensorIso"><h2>tensor isomorphism for the canonical functor to the double dual</h2><p class="lean">definition <code>TensorCat.doubleDualFunctorTensorIso</code></p><p>The composite of the images of <code>X</code> and <code>Y</code> is the image of <code>X ⊗ Y</code>, by the associativity constraint of the action.</p><pre><code>noncomputable def doubleDualFunctorTensorIso (X Y : C) :
+    (doubleDualFunctor k C M).obj X ⊗ (doubleDualFunctor k C M).obj Y ≅
+      (doubleDualFunctor k C M).obj (X ⊗ Y) :=
+  ModuleEnd.isoMk (NatIso.ofComponents (fun m =&gt; (αₗ X Y m).symm)
+    (fun {m m'} g =&gt; by
+      change X ⊴ₗ Y ⊴ₗ g ≫ (αₗ X Y m').inv = (αₗ X Y m).inv ≫ (X ⊗ Y) ⊴ₗ g
+      simp)) (fun F m =&gt; by
+    change (X ⊴ₗ μₗ F.toFunctor Y m ≫ μₗ F.toFunctor X (Y ⊙ₗ m)) ≫
+        F.toFunctor.map (αₗ X Y m).inv =
+      (αₗ X Y (F.toFunctor.obj m)).inv ≫ μₗ F.toFunctor (X ⊗ Y) m
+    rw [Iso.eq_inv_comp]
+    simp only [Category.assoc]
+    rw [← μₗ_associativity_assoc F.toFunctor X Y m]
+    rw [← F.toFunctor.map_comp, Iso.hom_inv_id, F.toFunctor.map_id, Category.comp_id])</code></pre><details><summary>In English</summary><p>Let k be a field, and let C be a preadditive, k-linear monoidal category that is multitensor over k in the sense of <code>IsMultitensor</code>. Let M be a preadditive, k-linear category with a left action of C that is linear over k in the sense of <code>ActionLinear</code>. For objects X and Y of C, this defines an isomorphism in <code>doubleDualTensorCat k C M</code>. It goes from the tensor product of the images of X and Y under <code>doubleDualFunctor k C M</code> to the image of the tensor product of X and Y. Its component at an object m of M is the inverse associativity constraint of the action, from X acting on (Y acting on m) to the tensor product of X and Y acting on m.</p></details></section><section id="TensorCat.doubleDualFunctorMonoidal"><h2>monoidal structure on the canonical functor to the double dual</h2><p class="lean">definition <code>TensorCat.doubleDualFunctorMonoidal</code></p><p>The monoidal structure of the canonical functor to the double dual: at the unit it is <code>λₗ⁻¹ : m ≅ 𝟙_ C ⊙ₗ m</code>, and at <code>X</code>, <code>Y</code> it is <code>αₗ⁻¹ : X ⊙ₗ Y ⊙ₗ m ≅ (X ⊗ Y) ⊙ₗ m</code>.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.173</dd></dl><pre><code>noncomputable instance doubleDualFunctorMonoidal : (doubleDualFunctor k C M).Monoidal :=
+  Functor.CoreMonoidal.toMonoidal
+    { εIso := doubleDualFunctorUnitIso k C M
+      μIso := doubleDualFunctorTensorIso k C M
+      μIso_hom_natural_left := fun {X Y} f X' =&gt; ModuleEnd.hom_ext fun m =&gt; by
+        change f ⊵ₗ (X' ⊙ₗ m) ≫ (αₗ Y X' m).inv = (αₗ X X' m).inv ≫ (f ▷ X') ⊵ₗ m
+        simp
+      μIso_hom_natural_right := fun {X Y} X' f =&gt; ModuleEnd.hom_ext fun m =&gt; by
+        change X' ⊴ₗ (f ⊵ₗ m) ≫ (αₗ X' Y m).inv = (αₗ X' X m).inv ≫ (X' ◁ f) ⊵ₗ m
+        simp
+      associativity := fun X Y Z =&gt; ModuleEnd.hom_ext fun m =&gt; by
+        change (αₗ X Y (Z ⊙ₗ m)).inv ≫ (αₗ (X ⊗ Y) Z m).inv ≫ (α_ X Y Z).hom ⊵ₗ m =
+          𝟙 _ ≫ X ⊴ₗ (αₗ Y Z m).inv ≫ (αₗ X (Y ⊗ Z) m).inv
+        rw [Category.id_comp, ← cancel_epi (αₗ X Y (Z ⊙ₗ m)).hom,
+          ← cancel_epi (αₗ (X ⊗ Y) Z m).hom, ← cancel_mono (αₗ X (Y ⊗ Z) m).hom,
+          ← cancel_mono (X ⊴ₗ (αₗ Y Z m).hom)]
+        simp [associator_actionHom]
+      left_unitality := fun X =&gt; ModuleEnd.hom_ext fun m =&gt; by
+        change 𝟙 _ = (λₗ (X ⊙ₗ m)).inv ≫ (αₗ (𝟙_ C) X m).inv ≫ (λ_ X).hom ⊵ₗ m
+        simp
+      right_unitality := fun X =&gt; ModuleEnd.hom_ext fun m =&gt; by
+        change 𝟙 _ = X ⊴ₗ (λₗ m).inv ≫ (αₗ X (𝟙_ C) m).inv ≫ (ρ_ X).hom ⊵ₗ m
+        simp }</code></pre><details><summary>In English</summary><p>Let k be a field, and let C be a preadditive, k-linear monoidal category that is multitensor over k in the sense of <code>IsMultitensor</code>. Let M be a preadditive, k-linear category with a left action of C that is linear over k in the sense of <code>ActionLinear</code>. This instance equips the functor <code>doubleDualFunctor k C M</code> from C to <code>doubleDualTensorCat k C M</code> with a strong monoidal structure. Its unit isomorphism is <code>doubleDualFunctorUnitIso k C M</code>, whose component at an object m of M is the inverse unit constraint of the action, from m to the unit of C acting on m. Its tensor isomorphism at objects X and Y of C is <code>doubleDualFunctorTensorIso k C M X Y</code>, whose component at m is the inverse associativity constraint of the action, from X acting on (Y acting on m) to the tensor product of X and Y acting on m.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

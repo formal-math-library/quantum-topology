@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DerivedGeometry.SurfaceTFT.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DerivedGeometry.SurfaceTFT.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DerivedGeometry/SurfaceTFT/Statements.lean">Lean file</a></p><section id="DerivedGeometry.Prestack.exists_surfaceFieldTheory"><h2>two-dimensional field theory of a perfect derived stack</h2><p class="lean">statement <code>DerivedGeometry.Prestack.exists_surfaceFieldTheory</code></p><p>The two-dimensional field theory of a perfect stack.  Let <code>B</code> be a derived ring and <code>X</code> a perfect stack over it.  The symmetric monoidal infinity-category of modules over <code>B</code> is classified by a commutative algebra among presentable infinity-categories.  For every such algebra <code>A</code> with classifying equivalence <code>c</code> there is a symmetric monoidal functor <code>Z</code> from the oriented surfaces to the modules over <code>A</code>, which are the stable presentable <code>B</code>-linear infinity-categories, such that:</p><ul><li>at a circle the value is, as a linear infinity-category, sheaves on the loop stack of <code>X</code> over <code>B</code>: their symmetric monoidal infinity-category is classified by an algebra <code>A&#x27;</code> under <code>A</code>, by a map <code>h</code> with pullback for underlying functor, and the value is <code>A&#x27;</code> restricted along <code>h</code>;</li><li>at a closed surface the value, as a loop at any unit of the target, is the class of an endomorphism <code>e</code> of a module that carries a unit <code>x</code> of <code>B</code>-modules to an object equivalent to the global sections of the structure sheaf of the mapping stack out of the surface: <code>e</code> is tensoring with them, under an identification of its module with <code>A</code>.</li></ul><p>The algebra map <code>h</code> of the circle is compared with the pullback as a functor of the underlying categories, not as a symmetric monoidal one.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-two-dimensional-topological-field-theory-attache</dd><dt>Convention</dt><dd>derived rings are animated algebras, stacks over B map to Spec B; perfectness is asked of X; BSO(2) is any universal oriented plane bundle; the target is the (∞,1)-category under the (∞,2)-one, all a functor from surfaces sees; stability is automatic.</dd><dt>First proved or stated (we believe)</dt><dd>Ben-Zvi, Francis, Nadler (2010), Integral transforms and Drinfeld centers in derived algebraic geometry.</dd></dl><details><summary>Lean code <span class="count">65 lines</span></summary><pre><code>theorem exists_surfaceFieldTheory {k : Type u} [CommRing k] (B : (animatedAlgebras k) _⦋0⦌)
+    {X : Prestack k} (f : X ⟶ Spec B) (hX : IsDerivedStack X.obj ∧ IsPerfectQC X)
+    {T : Type} [TopologicalSpace T] (E : T → Type)
+    [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin 2)) E)]
+    [FiberBundle (EuclideanSpace ℝ (Fin 2)) E] [VectorBundle ℝ (EuclideanSpace ℝ (Fin 2)) E]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) E]
+    (hE : HigherBord.IsOrientationBundle 2 E) :
+    (∃ (A : (InfinityCat.operadAlgebras (𝟙 NFin.{u + 2}) PrLTensor.proj.{u, u + 1} :
+          SSet.{u + 2}) _⦋0⦌)
+        (c : catElements (PrLTensor.algebraDiagram A) ⟶ (QCTensor (Spec B) : SSet.{u + 1})),
+        IsClassifyingEquivalence (PrLTensor.algebraDiagram A) (qcProj (Spec B)) c) ∧
+      ∀ (A : (InfinityCat.operadAlgebras (𝟙 NFin.{u + 2}) PrLTensor.proj.{u, u + 1} :
+          SSet.{u + 2}) _⦋0⦌)
+        (c : catElements (PrLTensor.algebraDiagram A) ⟶ (QCTensor (Spec B) : SSet.{u + 1})),
+        IsClassifyingEquivalence (PrLTensor.algebraDiagram A) (qcProj (Spec B)) c →
+        let q := commutativeModulesOver.proj PrLTensor.proj.{u, u + 1} A
+        let φ := gammaClassifyingDiagram.toUnderlying q
+        ∃ Z : (symmMonoidalFun (CobordismLurie.liftGamma.{u + 2}
+            (HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 2)) E (1 + 1) (0 + 1)))
+            (gammaClassifyingDiagram q)).Obj,
+          (∀ p : NUpleSimplicialSpace.Obj
+              ((HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 2)) E (1 + 1) (0 + 1)).obj
+                (1 : ℕ)), HigherBord.IsCircleObject p →
+            ∃ (A' : (InfinityCat.operadAlgebras (𝟙 NFin.{u + 2}) PrLTensor.proj.{u, u + 1} :
+                  SSet.{u + 2}) _⦋0⦌)
+              (c' : catElements (PrLTensor.algebraDiagram A') ⟶
+                  (QCTensor (loopStackOver f) : SSet.{u + 1}))
+              (h : SSet.Edge A A')
+              (R : (InfinityCat.underlying (commutativeModulesOver.proj
+                    PrLTensor.proj.{u, u + 1} A') : SSet.{u + 2}) ⟶
+                  InfinityCat.underlying q),
+              IsClassifyingEquivalence (PrLTensor.algebraDiagram A')
+                  (qcProj (loopStackOver f)) c' ∧
+                AreNaturallyEquivalentOver (qcProj (loopStackOver f))
+                  (PrLTensor.algebraFunctor h ≫ PrLTensor.regularComparison A' c')
+                  (PrLTensor.regularComparison A c ≫ qcPullback (loopStackOver.proj f)) ∧
+                FurtherTheory.IsScalarRestriction PrLTensor.proj.{u, u + 1} h R ∧
+                SSet.VertexIso (InfinityCat.underlying q : SSet.{u + 2})
+                  (classifyingSegalSpace.vertexOf φ
+                    ((symmMonoidalFun.evalObj (gammaClassifyingDiagram q)
+                      (ULift.up.{u + 2} (α := NUpleSimplicialSpace.Obj
+                        ((HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 2)) E (1 + 1)
+                          (0 + 1)).obj (1 : ℕ))) p)).app (op ⦋0⦌) Z))
+                  (R.app _ (regularModule PrLTensor.proj.{u, u + 1} A'))) ∧
+          ∀ p : HigherBord.PBordStrGamma.Morphism (1 + 1) (EuclideanSpace ℝ (Fin 2)) E,
+            HigherBord.PBordStrGamma.IsClosedMorphism p →
+            ∀ o : NUpleSimplicialSpace.Obj ((gammaClassifyingDiagram q).obj (0 : ℕ)),
+              ∃ (m : (InfinityCat.underlying q : SSet.{u + 2}) _⦋0⦌) (e : SSet.Edge m m),
+                classifyingSegalSpace.IsEdgeValue φ Z
+                  (ULift.up.{u + 2} (α := HigherBord.PBordStrGamma.Morphism (1 + 1)
+                    (EuclideanSpace ℝ (Fin 2)) E) p) o e ∧
+                    ∃ s : (QC (Spec B) : SSet.{u + 1}) _⦋0⦌,
+                      IsUnitAdjointValue
+                        (qcPullback (mappingStackOver.proj (SSet.uliftFunctor.{u + 1, 0}.obj
+                          (TopCat.toSSet.obj (HigherBord.PBordStrGamma.morphismSpace p))) f))
+                        (qcPullback_proj _) s ∧
+                      ∃ x y : (PrLTensor.moduleCategory A
+                          (regularModule PrLTensor.proj.{u, u + 1} A)) _⦋0⦌,
+                        IsUnitVertex (qcProj (Spec B))
+                            ((PrLTensor.regularComparison A c).app _ x) ∧
+                          PrLTensor.ActsAs A e x y ∧
+                          SSet.VertexIso (QCTensor (Spec B) : SSet.{u + 1})
+                            ((PrLTensor.regularComparison A c).app _ y) s.1 :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be a commutative ring, let B be an animated k-algebra, and let X be a prestack over k with a map f from X to Spec B. Assume that X is a derived stack and is perfect in the sense of <code>IsPerfectQC</code>. Let E be a real vector bundle of rank 2 over a topological space T, with a continuous Riemannian metric, and assume that E is an orientation bundle in the sense of <a href="../d/Canon.Bordism.Higher.CobordismCategory.html#HigherBord.IsOrientationBundle"><code>HigherBord.IsOrientationBundle</code></a>. Write QC(Y) for the symmetric monoidal infinity-category of quasi-coherent sheaves on Y.</p><p>First, there are a commutative algebra A in presentable infinity-categories and a classifying equivalence c from the symmetric monoidal infinity-category encoded by A to QC(Spec B).</p><p>Second, for every such A and c, there is a symmetric monoidal functor Z from the bordism category of surfaces with E-structure to the symmetric monoidal infinity-category of A-modules in presentable infinity-categories. This one functor Z has both of the following properties.</p><ul><li class="n">(1) Values at circles. For every circle object p of the bordism category, there are a commutative algebra A' in presentable infinity-categories, a classifying equivalence c' from the symmetric monoidal infinity-category encoded by A' to QC of the loop stack of X over Spec B, a map h of algebras from A to A', and a functor R from A'-modules to A-modules. Under the comparisons given by c and c', the functor induced by h is naturally equivalent, over the base of QC of the loop stack, to pullback along the projection from the loop stack to Spec B. The functor R is restriction of scalars along h. The value of Z at p is equivalent, as an A-module, to R applied to A' regarded as a module over itself.</li></ul><ul><li class="n">(2) Values at closed surfaces. For every closed morphism p of the bordism category and every object o at level 0 of the Gamma-diagram of the target, there are an A-module m and an endomorphism e of m such that e represents the value of Z at p relative to o, in the sense of <code>classifyingSegalSpace.IsEdgeValue</code>. There is also an object s of QC(Spec B) that is the value at the unit of the right adjoint to pullback along the projection to Spec B from the mapping stack, over Spec B, of the surface underlying p into X. Thus s is the global sections of the structure sheaf of that mapping stack, as an object over B. Finally, there are objects x and y of the infinity-category underlying A as a module over itself, such that c sends x to a unit of QC(Spec B), e carries x to y under an identification of m with A in the sense of <code>PrLTensor.ActsAs</code>, and c sends y to an object equivalent to s.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/bfn-integral-transforms.html">Ben-Zvi–Francis–Nadler theorems on integral transforms and Drinfeld centres</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

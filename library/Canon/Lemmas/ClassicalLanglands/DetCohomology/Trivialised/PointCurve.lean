@@ -1,0 +1,346 @@
+import Canon.Lemmas.ClassicalLanglands.Coherent.Quasicoherent.Scale
+import Canon.Lemmas.ClassicalLanglands.DetCohomology.Trivialised.Modules
+import Canon.Lemmas.ClassicalLanglands.DetCohomology.Sheaf.Invertible
+import Canon.ClassicalLanglands.DetCohomology.TwoTerm
+
+/-!
+# The determinant of cohomology of the structure sheaf over a point
+
+For `X = Spec k` the Čech complex of `O` has one free generator in degree zero. The values at
+this resolution trivialise `D(O)`, and a scalar automorphism of `O` acts on `D(O)` by the scalar.
+
+## Main definitions
+
+* `AlgebraicGeometry.Scheme.Modules.scaleIso`: multiplication by an invertible global function.
+* `AlgebraicGeometry.DetCohomology.PointCurve.triv`: `D(O) ≅ O` over a point.
+-/
+
+noncomputable section
+
+universe u
+
+open CategoryTheory Limits Opposite TopologicalSpace Matrix
+
+namespace AlgebraicGeometry
+
+namespace Scheme.Modules
+
+variable {Y : Scheme.{u}}
+
+/-- The automorphism of multiplication by a function with an inverse. -/
+def scaleIso (M : Y.Modules) (c c' : Γ(Y, ⊤)) (h : c * c' = 1) : M ≅ M where
+  hom := scale M c
+  inv := scale M c'
+  hom_inv_id := by rw [scale_comp_scale, h, scale_one]
+  inv_hom_id := by rw [scale_comp_scale, mul_comm, h, scale_one]
+
+theorem tensorMap_scale (M N : Y.Modules) (a b : Γ(Y, ⊤)) :
+    tensorMap (scale M a) (scale N b) = scale (tensorObj M N) (a * b) := by
+  refine tensorObj_hom_ext fun U m n => ?_
+  rw [ClassicalLanglands.CurveBridge.tensorMap_app_tmul, scale_app, scale_app, scale_app,
+    smul_tmul_left, tmul_smul_right,
+    ← mul_smul, ← map_mul]
+
+theorem dualMap_scale (M : Y.Modules) (c : Γ(Y, ⊤)) :
+    dualMap (scale M c) = scale (dual M) c := by
+  refine hom_ext _ _ fun U => ?_
+  ext (φ : functionals M U)
+  refine Subtype.ext (funext fun V => LinearMap.ext fun m => ?_)
+  show φ.1 V (resRing (le_top : V.1 ≤ ⊤) c • m) =
+    resRing V.2 (resRing (le_top : U ≤ ⊤) c) * φ.1 V m
+  rw [LinearMap.map_smul, resRing_resRing, smul_eq_mul]
+
+end Scheme.Modules
+
+namespace DetCohomology
+
+open _root_.DetCohomology
+
+variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
+  {S : Over (Spec (.of k))} {E E' E'' : (Total f S).Modules}
+
+/-- Composites of isomorphisms act by composites. -/
+theorem detCohomologyMap_comp_map (e : E ≅ E') (e' : E' ≅ E'') :
+    detCohomologyMap e ≫ detCohomologyMap e' = detCohomologyMap (e ≪≫ e') := by
+  refine Scheme.Modules.hom_ext _ _ fun U => ?_
+  ext (ω : sections E U)
+  refine Subtype.ext (funext₂ fun W a => congrArg (ω.1 W) ?_)
+  exact Resolution.ext rfl rfl HEq.rfl HEq.rfl HEq.rfl
+
+/-- The identity acts as the identity. -/
+theorem detCohomologyMap_refl_eq : detCohomologyMap (Iso.refl E) = 𝟙 (detCohomology f S E) := by
+  refine Scheme.Modules.hom_ext _ _ fun U => ?_
+  ext (ω : sections E U)
+  refine Subtype.ext (funext₂ fun W a => congrArg (ω.1 W) ?_)
+  exact Resolution.ext rfl rfl HEq.rfl HEq.rfl HEq.rfl
+
+end DetCohomology
+
+namespace DetCohomology.PointCurve
+
+open _root_.DetCohomology Scheme.Modules
+
+variable {k : Type u} [Field k] {T : Over (Spec (.of k))}
+
+variable (T) in
+/-- The structure sheaf of the product of the point with a base. -/
+abbrev pointUnit : (Total (𝟙 (Spec (.of k))) T).Modules :=
+  SheafOfModules.unit (Total (𝟙 (Spec (.of k))) T).ringCatSheaf
+
+/-- An open of the point is empty or everything. -/
+theorem point_opens (U : (Spec (CommRingCat.of k)).Opens) : U = ⊥ ∨ U = ⊤ := by
+  rcases (U : Set (Spec (CommRingCat.of k))).eq_empty_or_nonempty with h | ⟨x, hx⟩
+  · exact .inl (SetLike.coe_injective h)
+  · have : Subsingleton (Spec (CommRingCat.of k)) :=
+      inferInstanceAs (Subsingleton (PrimeSpectrum k))
+    exact .inr (top_unique fun y _ => Subsingleton.elim x y ▸ hx)
+
+/-- Sections over the product with the empty open vanish. -/
+theorem subsingleton_box_bot {U : (Spec (CommRingCat.of k)).Opens} (hU : U = ⊥)
+    (W : T.left.Opens) :
+    Subsingleton Γ(pointUnit T, box (𝟙 _) T U W) := by
+  subst hU
+  have h : box (𝟙 (Spec (.of k))) T ⊥ W = ⊥ := bot_unique fun x hx => hx.1.elim
+  rw [h]
+  exact inferInstanceAs (Subsingleton Γ(Total (𝟙 (Spec (.of k))) T, ⊥))
+
+/-- Over the whole point the functions on the base are the functions on the product. -/
+theorem bijective_appLE_top (W : T.left.Opens) :
+    Function.Bijective ((pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE W
+      (box (𝟙 _) T ⊤ W) (box_le_preimage ⊤ W)) := by
+  have h : box (𝟙 (Spec (.of k))) T ⊤ W = pullback.snd (𝟙 (Spec (.of k))) T.hom ⁻¹ᵁ W :=
+    le_antisymm (fun x hx => hx.2) fun x hx => ⟨trivial, hx⟩
+  have : IsIso ((pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE W
+      (box (𝟙 _) T ⊤ W) (box_le_preimage ⊤ W)) := by
+    rw [Scheme.Hom.appLE]
+    have : IsIso (homOfLE (box_le_preimage (f := 𝟙 (Spec (.of k))) (S := T) ⊤ W)).op := by
+      rw [show homOfLE (box_le_preimage (f := 𝟙 (Spec (.of k))) (S := T) ⊤ W) = eqToHom h from rfl]
+      infer_instance
+    infer_instance
+  exact ConcreteCategory.bijective_of_isIso _
+
+variable (T) in
+/-- The frame `O → 0` of the structure sheaf, generated by the section one. -/
+abbrev unitFrame (W : T.left.Opens) : Frame (pointUnit T) W :=
+  ⟨1, 0, 0, fun _ U => (1 : Γ(Total (𝟙 (Spec (.of k))) T, box (𝟙 _) T U.1 W)), Fin.elim0⟩
+
+/-- The structure sheaf over a point is resolved by one generator in degree zero. -/
+theorem isQuasiIso_unitFrame (W : T.left.Opens) : (unitFrame T W).IsQuasiIso := by
+  have hc : ∀ (x : Fin 1 → Γ(T.left, W)) (U : (Spec (.of k)).affineOpens),
+      combination₀ (unitFrame T W).gen₀ x U =
+        (pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE W (box (𝟙 _) T U.1 W)
+          (box_le_preimage U.1 W) (x 0) := fun x U =>
+    (Fin.sum_univ_one _).trans
+      (mul_one ((pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE W (box (𝟙 _) T U.1 W)
+        (box_le_preimage U.1 W) (x 0) : Γ(Total (𝟙 (Spec (.of k))) T, box (𝟙 _) T U.1 W)))
+  let top : (Spec (CommRingCat.of k)).affineOpens := ⟨⊤, isAffineOpen_top _⟩
+  refine ⟨fun j => j.elim0, fun i => ?_, fun x _ hx => ?_, fun c _ => ?_,
+    fun y _ _ => ⟨0, funext fun j => j.elim0⟩, fun s hs => ⟨0, 0, ?_⟩⟩
+  · funext U U'
+    refine Eq.trans (sub_eq_zero.2 ?_) (Finset.sum_empty).symm
+    exact (map_one ((Total (𝟙 (Spec (.of k))) T).presheaf.map (homOfLE _).op).hom).trans
+      (map_one ((Total (𝟙 (Spec (.of k))) T).presheaf.map (homOfLE _).op).hom).symm
+  · have h0 : (pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE W (box (𝟙 _) T ⊤ W)
+        (box_le_preimage ⊤ W) (x 0) = 0 := (hc x top).symm.trans (congrFun hx top)
+    funext i
+    rw [Fin.fin_one_eq_zero i]
+    exact (bijective_appLE_top W).1 (h0.trans (map_zero _).symm)
+  · obtain ⟨r, hr⟩ := (bijective_appLE_top W).2 (c top)
+    refine ⟨fun _ => r, funext fun j => j.elim0, funext fun U => ?_⟩
+    obtain ⟨U, hA⟩ := U
+    rcases point_opens U with rfl | rfl
+    · exact (subsingleton_box_bot rfl W).elim _ _
+    · exact (hc _ _).trans hr
+  · funext U U'
+    refine Eq.trans ?_ (show _ = _ from
+      (congrArg₂ (· + ·) (Finset.sum_empty (f := fun i : Fin 0 => _))
+        ((congrArg₂ (· - ·) (map_zero _) (map_zero _)).trans (sub_zero _))).trans (add_zero _)).symm
+    obtain ⟨U, hA⟩ := U
+    obtain ⟨U', hA'⟩ := U'
+    rcases point_opens U with rfl | rfl
+    · exact (subsingleton_box_bot (bot_inf_eq _) W).elim _ _
+    rcases point_opens U' with rfl | rfl
+    · exact (subsingleton_box_bot (inf_bot_eq _) W).elim _ _
+    have h := hs ⟨⊤, hA⟩ ⟨⊤, hA⟩ ⟨⊤, hA⟩
+    have h2 := congrArg (resSec (pointUnit T) (B := box (𝟙 _) T (⊤ ⊓ ⊤) W)
+      (box_mono (by simp) le_rfl)) h
+    simp only [map_add, resSec_resSec] at h2
+    have h3 := add_eq_left.1 h2.symm
+    change ((pointUnit T).presheaf.map (homOfLE _).op) _ = 0 at h3
+    rw [show (homOfLE _).op = 𝟙 _ from Subsingleton.elim _ _, CategoryTheory.Functor.map_id] at h3
+    exact h3
+
+/-- The resolution `O → 0` of the structure sheaf over a point. -/
+def unitResolution (V : T.left.affineOpens) : Resolution (pointUnit T) V where
+  toFrame := unitFrame T V.1
+  isQuasiIso W h := by
+    convert isQuasiIso_unitFrame (T := T) W.1
+    refine Frame.ext rfl rfl (heq_of_eq (funext fun j => j.elim0)) (heq_of_eq ?_) (heq_of_eq ?_)
+    · funext i U
+      exact map_one ((Total (𝟙 (Spec (.of k))) T).presheaf.map (homOfLE _).op).hom
+    · exact funext fun j => j.elim0
+
+/-- The unit resolution restricts to the unit resolution. -/
+theorem unitResolution_restrict {V W : T.left.affineOpens} (h : W.1 ≤ V.1) :
+    (unitResolution V).restrict h = unitResolution W :=
+  Resolution.ext rfl rfl (heq_of_eq (Matrix.ext fun i => i.elim0))
+    (heq_of_eq (funext₂ fun _ U =>
+      map_one ((Total (𝟙 (Spec (.of k))) T).presheaf.map (homOfLE _).op).hom))
+    (heq_of_eq (funext fun j => j.elim0))
+
+variable (T) in
+/-- The section with value `1` at the unit resolutions. -/
+def unitSection (U : T.left.Opens) : sections (pointUnit T) U :=
+  ⟨fun p a => transition (unitResolution p.1).res a.res,
+    fun V W hV h a => by
+      dsimp only
+      rw [resFun_transition, unitResolution_restrict],
+    fun V hV a b δ hd => by
+      dsimp only
+      rw [eq_transition_of_isTransition a.isQuasiIso_self b.isQuasiIso_self hd, mul_comm,
+        transition_mul]⟩
+
+variable (T) in
+/-- Multiples of the section with value `1` at the unit resolutions. -/
+def unitHom : structureModule T.left ⟶ detCohomology (𝟙 _) T (pointUnit T) :=
+  ⟨{ app := fun U => ModuleCat.ofHom (X := (structureModule T.left).val.obj U)
+      (Y := (detCohomology (𝟙 _) T (pointUnit T)).val.obj U)
+      { toFun := fun r : Γ(T.left, U.unop) => r • unitSection T U.unop
+        map_add' := fun r r' =>
+          add_smul (R := Γ(T.left, U.unop)) (M := sections (pointUnit T) U.unop) r r' _
+        map_smul' := fun r r' =>
+          mul_smul (α := Γ(T.left, U.unop)) (β := sections (pointUnit T) U.unop) r r' _ }
+     naturality := fun {U U'} i => ModuleCat.hom_ext <| LinearMap.ext fun (r : Γ(T.left, U.unop)) =>
+       Subtype.ext <| funext₂ fun p a => by
+        show resFun p.2 (resFun i.unop.le r) * (unitSection T U'.unop).1 p a =
+          resFun (p.2.trans i.unop.le) r *
+            (unitSection T U.unop).1 ⟨p.1, p.2.trans i.unop.le⟩ a
+        rw [resFun_resFun]
+        rfl }⟩
+
+theorem isIso_unitHom : IsIso (unitHom T) := by
+  refine isIso_of_locally_bijective _ fun x => ?_
+  obtain ⟨W, hW, hxW, -⟩ := Opens.isBasis_iff_nbhd.1 T.left.isBasis_affineOpens
+    (show x ∈ (⊤ : T.left.Opens) from trivial)
+  refine ⟨W, hxW, fun V hV => ?_⟩
+  convert! bijective_smul_generator (unitResolution (T := T) ⟨W, hW⟩) (V := V) hV using 1
+  funext r
+  let r₀ : Γ(T.left, V) := r
+  show r₀ • unitSection T V = r₀ • generator (W := ⟨W, hW⟩) (unitResolution ⟨W, hW⟩) hV
+  refine congrArg (r₀ • ·) (Subtype.ext (funext₂ fun p a => ?_))
+  show transition _ _ = transition ((unitResolution ⟨W, hW⟩).restrict _).res _
+  rw [unitResolution_restrict]
+
+variable (T) in
+/-- `D(O) ≅ O` over a point. -/
+def triv : detCohomology (𝟙 _) T (pointUnit T) ≅ structureModule T.left :=
+  haveI := isIso_unitHom (T := T)
+  (asIso (unitHom T)).symm
+
+/-- The pullback to the product with the point of a function on the base. -/
+abbrev pullFunction (c : Γ(T.left, ⊤)) : Γ(Total (𝟙 (Spec (.of k))) T, ⊤) :=
+  (pullback.snd (𝟙 (Spec (.of k))) T.hom).app ⊤ c
+
+/-- A scalar automorphism of the structure sheaf acts on its determinant by the scalar. -/
+theorem detCohomologyMap_scale (c c' : Γ(T.left, ⊤)) (h : c * c' = 1)
+    (h' : pullFunction c * pullFunction c' = 1) :
+    detCohomologyMap (scaleIso (pointUnit T) (pullFunction c) (pullFunction c') h') =
+      scale _ c := by
+  refine Scheme.Modules.hom_ext _ _ fun U => ?_
+  ext (ω : sections (pointUnit T) U)
+  refine Subtype.ext (funext₂ fun p a => ?_)
+  let e := scaleIso (pointUnit T) (pullFunction c) (pullFunction c') h'
+  let r : Γ(T.left, p.1.1) := resFun le_top c
+  let r' : Γ(T.left, p.1.1) := resFun le_top c'
+  have hr : r * r' = 1 := by rw [← map_mul, h, map_one]
+  show (mapSections e U ω).1 p a = resFun p.2 (resFun le_top c) * ω.1 p a
+  rw [resFun_resFun, sections_apply (mapSections e U ω) p.2 (unitResolution p.1) a,
+    sections_apply ω p.2 (unitResolution p.1) a, mul_left_comm r]
+  refine congrArg (_ * ·) ?_
+  show ω.1 p ((unitResolution p.1).map e.symm) = r * _
+  refine ω.2.2 p.1 p.2 _ _ r ⟨r • (1 : Matrix (Fin 1) (Fin 1) Γ(T.left, p.1.1)), 0,
+    fun i => i.elim0, ⟨Matrix.ext fun i => i.elim0, fun i => ?_, fun i => i.elim0⟩,
+    Matrix.ext fun i => i.elim0, rfl, 0, 0, Matrix.ext fun i => i.elim0, IsUnit.of_mul_eq_one r' hr, ?_⟩
+  · funext A
+    have hact : ∀ (s : Γ(T.left, p.1.1)) (m : Γ(pointUnit T, box (𝟙 _) T A.1 p.1.1)),
+        act s m = (pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE p.1.1 (box (𝟙 _) T A.1 p.1.1)
+          (box_le_preimage A.1 p.1.1) s • m := fun _ _ => rfl
+    have hc' : resRing (le_top : box (𝟙 _) T A.1 p.1.1 ≤ ⊤) (pullFunction c') =
+        (pullback.snd (𝟙 (Spec (.of k))) T.hom).appLE p.1.1 (box (𝟙 _) T A.1 p.1.1)
+          (box_le_preimage A.1 p.1.1) r' :=
+      (ConcreteCategory.congr_hom (Scheme.Hom.map_appLE
+        (pullback.snd (𝟙 (Spec (.of k))) T.hom) (box_le_preimage A.1 p.1.1)
+        (homOfLE le_top).op) c').symm
+    let m : Γ(pointUnit T, box (𝟙 _) T A.1 p.1.1) :=
+      ((unitResolution p.1).gen₀ i : Cochain₀ (pointUnit T) p.1.1) A
+    refine (Fin.sum_univ_one _).trans (Eq.trans ?_
+      ((congrArg (m + ·) (Finset.sum_empty (f := fun j : Fin 0 => _))).trans (add_zero m)).symm)
+    show act ((r • (1 : Matrix (Fin 1) (Fin 1) Γ(T.left, p.1.1))) (0 : Fin 1) i)
+      ((scale (pointUnit T) (pullFunction c')).app _
+        (((unitResolution p.1).gen₀ (0 : Fin 1) : Cochain₀ (pointUnit T) p.1.1) A)) = m
+    rw [Fin.fin_one_eq_zero i, scale_app, hc', hact, ← mul_smul, ← map_mul]
+    rw [show (r • (1 : Matrix (Fin 1) (Fin 1) Γ(T.left, p.1.1))) 0 0 = r by simp, hr, map_one,
+      one_smul]
+    exact congrArg (fun j : Fin 1 => ((unitResolution p.1).gen₀ j : Cochain₀ (pointUnit T) p.1.1) A)
+      (Subsingleton.elim _ _)
+  · simp [coneBlock, unitResolution, Resolution.map, Frame.map, finSumFinEquiv,
+      Fin.addCases]
+    exact (by simp : r = (r • (1 : Matrix (Fin 1) (Fin 1) Γ(T.left, p.1.1))) 0 0)
+
+variable (T) in
+/-- `D(O ⊗ O) ≅ O` over a point. -/
+def trivTensor : detCohomology (𝟙 _) T (tensorObj (pointUnit T) (pointUnit T)) ≅
+    structureModule T.left :=
+  detCohomologyIso (tensorUnitIso (pointUnit T)) ≪≫ triv T
+
+/-- A scalar automorphism of one factor acts on `D(O ⊗ O)` by the scalar. -/
+theorem detCohomologyMap_tensor_scale (c c' : Γ(T.left, ⊤)) (h : c * c' = 1)
+    (h' : pullFunction c * pullFunction c' = 1)
+    (e : tensorObj (pointUnit T) (pointUnit T) ≅ tensorObj (pointUnit T) (pointUnit T))
+    (he : e.hom = scale _ (pullFunction c)) : detCohomologyMap e = scale _ c := by
+  have : e = tensorUnitIso (pointUnit T) ≪≫
+      scaleIso (pointUnit T) (pullFunction c) (pullFunction c') h' ≪≫
+        (tensorUnitIso (pointUnit T)).symm := by
+    refine Iso.ext (he.trans ?_)
+    show _ = _ ≫ scale _ (pullFunction c) ≫ _
+    rw [scale_naturality]
+    exact (Iso.hom_inv_id_assoc (tensorUnitIso (pointUnit T)) _).symm
+  rw [this, ← detCohomologyMap_comp_map, ← detCohomologyMap_comp_map,
+    detCohomologyMap_scale c c' h h', scale_naturality, ← Category.assoc,
+    detCohomologyMap_comp_map, Iso.self_symm_id, detCohomologyMap_refl_eq, Category.id_comp]
+
+/-- The base point `Spec ℚ`. -/
+def rationalPoint : Over (Spec (.of ℚ)) :=
+  Over.mk (𝟙 _)
+
+/-- A rational number as a function on the rational point. -/
+def rationalFunction (q : ℚ) : Γ(rationalPoint.left, ⊤) :=
+  (Scheme.ΓSpecIso (.of ℚ)).inv q
+
+/-- A rational number acting as the identity on a trivialised module is one. -/
+theorem eq_one_of_scale_eq_id {M : rationalPoint.left.Modules}
+    (t : M ≅ structureModule rationalPoint.left) {q : ℚ}
+    (h : scale M (rationalFunction q) = 𝟙 M) : q = 1 := by
+  have e : scale (structureModule rationalPoint.left) (rationalFunction q) = 𝟙 _ := by
+    rw [← cancel_epi t.hom, ← scale_naturality, h, Category.id_comp, Category.comp_id]
+  let one : Γ(structureModule rationalPoint.left, ⊤) := (1 : Γ(rationalPoint.left, ⊤))
+  have e' : resRing (le_top : (⊤ : rationalPoint.left.Opens) ≤ ⊤) (rationalFunction q) *
+      (1 : Γ(rationalPoint.left, ⊤)) = 1 :=
+    congrArg (fun θ : structureModule rationalPoint.left ⟶ structureModule rationalPoint.left =>
+      θ.app ⊤ one) e
+  rw [mul_one, show resRing (le_top : (⊤ : rationalPoint.left.Opens) ≤ ⊤) (rationalFunction q) =
+    rationalFunction q from
+      ConcreteCategory.congr_hom (rationalPoint.left.presheaf.map_id _) _] at e'
+  refine Eq.trans ?_ ((congrArg (Scheme.ΓSpecIso (.of ℚ)).hom e').trans (map_one _))
+  exact (Iso.inv_hom_id_apply (Scheme.ΓSpecIso (.of ℚ)) q).symm
+
+theorem rationalFunction_mul (p q : ℚ) :
+    rationalFunction (p * q) = rationalFunction p * rationalFunction q :=
+  map_mul _ p q
+
+theorem rationalFunction_one : rationalFunction 1 = 1 :=
+  map_one _
+
+end DetCohomology.PointCurve
+
+end AlgebraicGeometry

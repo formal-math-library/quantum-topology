@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Export.FiniteType.FramedClosurePair.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Export.FiniteType.FramedClosurePair.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Export/FiniteType/FramedClosurePair/Statements.lean">Lean file</a></p><section id="Export.framedBraidClosure_pair"><h2>deletion of a strand component with its zero-framed meridian</h2><p class="lean">statement <code>Export.framedBraidClosure_pair</code></p><p>Let <code>β</code> be a braid on <code>n</code> strands framed by <code>φ</code>. Add a strand on the right that follows a word <code>v</code> in the loops <code>A<sub>i,n+1</sub></code> around the first <code>n</code> strands, framed by <code>k</code>, and then a strand framed <code>0</code> with the full twist <code>σ ^ (2 * e)</code> of the last two, <code>e</code> being <code>1</code> or <code>-1</code>. When <code>φ</code> is constant on the components of the closure of <code>β</code>, both framed closures exist. In the enlarged one the two added strands close to two new components, the last of which is a meridian of the other, with linking number <code>e</code> with it and <code>0</code> with the components of <code>β</code>; and this framed link is Kirby equivalent to the framed closure of <code>β</code>; equivalently, a closed oriented 3-manifold is obtained by surgery on the one exactly when on the other.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-export-closureclass-pair</dd><dt>Convention</dt><dd>strands and generators are numbered from 0, so the two added strands have the positions <code>n</code> and <code>n + 1</code>; a meridian is one up to isotopy of the whole link; a labelling not constant on the components has no closure.</dd></dl><details><summary>Lean code <span class="count">40 lines</span></summary><pre><code>theorem framedBraidClosure_pair {n : ℕ} (β : BraidGroup n) (φ : Fin n → ℤ)
+    (v : FreeGroup (Fin n)) {e : ℤ} (he : e = 1 ∨ e = -1) (k : ℤ) :
+    let pair : BraidGroup (n + 2) :=
+      strandInclusion (n + 1) (strandInclusion n β *
+          FreeGroup.lift (fun i : Fin n =&gt; PureBraidGroup.A i.castSucc (Fin.last n)) v) *
+        BraidGroup.σ (n := n + 2) ⟨n, by omega⟩ ^ (2 * e)
+    let ψ : Fin (n + 2) → ℤ := Fin.snoc (Fin.snoc φ k) 0
+    ((∀ p q, (BraidGroup.toPerm n β).SameCycle p q → φ p = φ q) →
+      (∃ (m : ℕ) (g : Fin n → Fin m)
+          (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m),
+        (IsBraidClosureThrough β g L.toLink ∧
+           ∀ p, L.framing (g p) = φ p)) ∧
+      ∃ (m' : ℕ) (g' : Fin (n + 2) → Fin m')
+          (L' : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m'),
+        (IsBraidClosureThrough pair g' L'.toLink ∧
+           ∀ p, L'.framing (g' p) = ψ p)) ∧
+    (∀ (m' : ℕ) (g' : Fin (n + 2) → Fin m')
+        (L' : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m'),
+      (IsBraidClosureThrough pair g' L'.toLink ∧
+         ∀ p, L'.framing (g' p) = ψ p) →
+      L'.toLink.IsMeridianComponent (g' (Fin.last (n + 1))) (g' (Fin.last n).castSucc) ∧
+        g' (Fin.last (n + 1)) ≠ g' (Fin.last n).castSucc ∧
+        L'.toLink.sphereLinkingNumber (g' (Fin.last (n + 1))) (g' (Fin.last n).castSucc) = e ∧
+        (∀ p : Fin n, g' p.castSucc.castSucc ≠ g' (Fin.last n).castSucc ∧
+          g' p.castSucc.castSucc ≠ g' (Fin.last (n + 1)) ∧
+          L'.toLink.sphereLinkingNumber (g' (Fin.last (n + 1))) (g' p.castSucc.castSucc) = 0) ∧
+        ∀ (m : ℕ) (g : Fin n → Fin m)
+          (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m),
+          (IsBraidClosureThrough β g L.toLink ∧
+             ∀ p, L.framing (g p) = φ p) → Kirby.Equivalent L' L) ∧
+      ∀ M : BordismB.ClosedOrientedManifold 3,
+        (∃ (m' : ℕ) (g' : Fin (n + 2) → Fin m')
+            (L' : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m'),
+          (IsBraidClosureThrough pair g' L'.toLink ∧
+             ∀ p, L'.framing (g' p) = ψ p) ∧ Kirby.IsSurgery L' M.carrier M.orientation) ↔
+          ∃ (m : ℕ) (g : Fin n → Fin m)
+            (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m),
+            (IsBraidClosureThrough β g L.toLink ∧
+               ∀ p, L.framing (g p) = φ p) ∧ Kirby.IsSurgery L M.carrier M.orientation :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let n be a natural number, let β be an element of the braid group on n strands, and let φ assign an integer to each of the n strand positions. Let v be an element of the free group on n generators, numbered from 0 to n - 1, let e be an integer equal to 1 or -1, and let k be any integer. Define a braid <code>pair</code> on n + 2 strands as follows. First include β into the braid group on n + 1 strands by <code>strandInclusion</code>, and multiply it on the right by the image of v under the homomorphism sending the i-th free generator to the pure braid generator <code>PureBraidGroup.A</code> of the positions i and n. Then include this product into the braid group on n + 2 strands by <code>strandInclusion</code>, and multiply it on the right by the generator σ with index n, counted from 0, raised to the power 2e. Define the labelling ψ of the n + 2 positions to agree with φ on the first n positions, to be k at position n, and to be 0 at position n + 1. A framed closure of a braid with a given labelling means here an integer-framed link in the unit 3-sphere in real 4-space, with some finite number of components, together with a map from strand positions to components. The link is required to be a closure of the braid through that map in the sense of <code>IsBraidClosureThrough</code>, and the framing of the component assigned to each position must equal the label of that position. Then the following three statements hold. First, if φ takes equal values at any two positions in the same cycle of the permutation of β, then a framed closure of β with labelling φ exists, and a framed closure of <code>pair</code> with labelling ψ exists. Second, every framed closure L' of <code>pair</code> with labelling ψ has the following properties. The component of position n + 1 is a meridian of the component of position n in the sense of <code>IsMeridianComponent</code>. These two components are distinct, and their linking number is e. For each of the first n positions, the component of that position is different from both of these components, and its linking number with the component of position n + 1 is 0. Moreover, L' is Kirby equivalent, in the sense of <a href="../d/Canon.Kirby.Moves.html#Kirby.Equivalent"><code>Kirby.Equivalent</code></a>, to every framed closure of β with labelling φ. Third, for every closed oriented 3-manifold M, some framed closure of <code>pair</code> with labelling ψ has M with its orientation as a surgery, in the sense of <a href="../d/Canon.Kirby.Surgery.html#Kirby.IsSurgery"><code>Kirby.IsSurgery</code></a>, if and only if some framed closure of β with labelling φ does. The second and third statements do not assume that φ is constant on the cycles of the permutation of β.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

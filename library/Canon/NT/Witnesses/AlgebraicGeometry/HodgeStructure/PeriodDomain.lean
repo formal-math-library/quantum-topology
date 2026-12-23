@@ -1,0 +1,6 @@
+import Canon.AlgebraicGeometry.HodgeStructure.PeriodDomain
+import Canon.AlgebraicGeometry.HodgeStructure.PeriodDomain.Sanity
+
+namespace NT.Witnesses.AlgebraicGeometry.HodgeStructure.PeriodDomain
+
+end NT.Witnesses.AlgebraicGeometry.HodgeStructure.PeriodDomain

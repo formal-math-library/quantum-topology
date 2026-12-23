@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Good quantum codes and the NLTS theorem: local Hamiltonians whose low-energy states need deep circuits</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Good quantum codes and the NLTS theorem: local Hamiltonians whose low-energy states need deep circuits</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="nlts-theorem-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We outline a formal proof of the NLTS theorem of Anshu, Breuckmann and Nirkhe (2022), which says that there are local Hamiltonians on arbitrarily many qubits none of whose low-energy states can be prepared by a circuit of bounded depth. There are three main theorems. The first gives a family of quantum LDPC codes with linear dimension and distance, whose code Hamiltonians are sums of commuting projections of bounded support and degree. The second gives stabilizer Hamiltonians on n qubits, for infinitely many n, such that every density matrix of energy at most a fixed multiple of n has circuit depth at least a constant times log n. The third is the NLTS statement for each fixed depth, with energy measured from the lowest level in units of the number of terms. The proof has two independent parts: a construction, from quantum Tanner codes, of sparse binary CSS codes in which approximate code words cluster, and a depth bound for low-energy states of any such code, obtained from a variance bound and an uncertainty relation. The theorems assert existence, not explicitness. We state where they are narrower than, or set up differently from, the published results.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><em>The question.</em> A local Hamiltonian on \(n\) qubits is a sum of terms each of which acts on a bounded number of qubits. One may ask how complicated its states of low energy must be. The NLTS statement (no low-energy trivial states) asks for a family of local Hamiltonians such that not only the ground states, but all states whose energy lies within a fixed fraction of the number of terms above the lowest level, are out of reach of circuits of bounded depth. This paper outlines a formal proof that such families exist, together with the codes on which it rests.</p>
+<p><em>Credit.</em> None of the three main theorems is new. To the best of our knowledge, the existence of asymptotically good quantum LDPC codes, which is the core of Theorem A, was first proved by Panteleev and Kalachev (2021). Theorems B and C are due to Anshu, Breuckmann and Nirkhe (2022), who proved the NLTS conjecture of Freedman and Hastings (2014). Their Hamiltonians come from the quantum Tanner codes of Leverrier and Zémor (2022), for which they show that approximate code words cluster. The route outlined here follows theirs, with some changes. Cayley graphs of \(\mathrm{SL}_3\) over prime fields replace Ramanujan graphs, and product-expanding local codes over a larger field replace robust binary ones. Clustering is obtained as small-set expansion, which Hopkins and Lin (2022) proved for quantum Tanner codes. In the depth bound, an uncertainty relation for two projections replaces an argument by gentle measurement, and a variance bound replaces one by polynomials.</p>
+<p><em>Good codes and their Hamiltonians.</em> Theorem A, <a class="own" href="#r-B927ec45e">Theorem LF 3.3</a>, gives a sequence of CSS codes of increasing length whose checks have bounded weight, whose dimension and distance are both at least a fixed fraction of the length, and whose code Hamiltonians are sums of commuting projections. Each projection acts on a bounded number of qubits, and each qubit meets a bounded number of projections.</p>
+<p><em>Circuit depth of low-energy states.</em> Theorem B, <a class="own" href="#r-B90b70205">Theorem LF 3.8</a>, gives stabilizer Hamiltonians \(H_n\), for infinitely many \(n\), such that every density matrix of energy at most \(\varepsilon n\) has circuit depth at least \(c\log n\). Theorem C, <a class="own" href="#r-B0df0ac1b">Theorem LF 3.9</a>, gives local Hamiltonians for which, at each fixed depth \(D\) and for all large \(n\) in an infinite set, every state preparable in depth \(D\) has energy more than \(\varepsilon m(n)\) above the lowest level, where \(m(n)\) is the number of terms.</p>
+<p><em>How the results differ from the literature's.</em> The main differences are these. <ul><li>Theorem A asserts that the codes exist, not that they are explicit. Its statement also leaves out the clustering of approximate code words, which Anshu, Breuckmann and Nirkhe (2022) use to bound circuit depth. Here that property is used in the proofs of all three theorems.</li><li>Theorem B is stated for CSS-type stabilizer Hamiltonians, where the theorem in the source speaks of commuting, frustration-free ones; those constructed there are also of CSS type. The sizes \(n\) range over an infinite set rather than over all \(n\ge1\), explicitness is not claimed, and the number of terms is only bounded above by a multiple of \(n\), where the source has the exact order \(n\). The energy condition is \(\le\varepsilon n\) in place of a strict inequality.</li><li>Theorem C is weaker than the theorem in the source. It excludes each fixed depth instead of giving a logarithmic lower bound, the sizes \(n\) range only over an infinite set, and it does not assert that the Hamiltonians are explicit, frustration-free or commuting, or that the number of terms has order \(n\). Its energy threshold is \(\varepsilon m(n)\) above the lowest level, where the source has \(\varepsilon n\). Neither Theorem B nor Theorem C bounds the number of terms that act on a qubit, as the conjecture of Freedman and Hastings (2014) does.</li></ul></p>
+<p><em>Strategy.</em> The two parts of the proof meet in one notion, that of a clustered family of CSS codes <a class="ext" href="../index.html#Bfe804657">[1, Definition LF 3.5]</a>. In a clustered code, a word of small weight that violates few checks of one type is close to a combination of checks of the other type. The first part, <a class="ext" href="../index.html#paper-lf-tanner">[2]</a>, constructs sparse codes of unbounded length with this property on both sides; its outcome is <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a>. The second part, <a class="ext" href="../index.html#paper-lf-depth">[3]</a>, takes any clustered code with at most three checks for four qubits, and shows that a state of low energy prepared in depth \(d\) forces \(n\le K\,4^d\); this is <a class="own" href="#r-Be9569758">Proposition LF 1.9</a>. The third part, <a class="ext" href="../index.html#paper-lf-nlts">[1]</a>, combines the two. Theorem A needs only the first part, while Theorems B and C need both.</p>
+<p><em>Organisation.</em> Section 2 fixes the conventions and recalls the notions used in the statements. Section 3 states the main results. Section 4 outlines the construction of the clustered codes, Section 5 outlines the proof of the depth bound, and Section 6 outlines how the three theorems follow. Section 7 is a guide to the papers that carry out the proof.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Natural numbers include \(0\). We write \(|x|\) for the Hamming weight of a vector \(x\), that is, the number of its non-zero entries. Check matrices act on column vectors, as in \(H_Xx\), and \(uH_X\) denotes the combination of the rows of \(H_X\) with coefficients \(u\). We begin with registers of qubits and the operators on them.</p>
+<div class="recall"><p>The register of qubits indexed by a finite set \(\iota\) has the Hilbert space \(\mathcal H_\iota=\mathbb C^{\{0,1\}^\iota}\), with the bit strings \(|x\rangle\) as an orthonormal basis <a class="ext" href="../index.html#B350b2adb">[3, Definition LF 1.30]</a>. For \(n\) qubits its dimension is \(2^n\), and we then speak of operators on \(n\) qubits.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 21; <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 2; <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 26.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B350b2adb">[3, Definition LF 1.30]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type.</p>
+<p>The <em>Hilbert space of the register of qubits indexed by</em> \(\iota\) is \(\mathcal H_\iota=\mathbb C^{\{0,1\}^\iota}\).</p>
+<p>A vector is the function of its coefficients on the bit strings \(x\colon\iota\to\mathbb F_2\).</p>
+<p>The inner product is the one for which the basis vectors \(|x\rangle\) are orthonormal.</p>
+<p>For \(n\) qubits, \(\iota=\operatorname{Fin}n\) and the dimension is \(2^n\).</p>
+<p>Indexing by an arbitrary finite type is a convention of the Lean, used for example for the edges of a graph.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.QubitSpace</code> <span class="loc">Canon/Quantum/QubitSpace.lean:19–30</span></summary><pre><code>/-- The Hilbert space of a register of qubits indexed by a finite type `ι`, one qubit for each
+`i : ι`: the tensor product of one copy of `ℂ²` for each `i`, written in its product basis. A bit
+string `x : ι → ZMod 2` is a basis state, and a vector is the function of its coefficients on the
+bit strings, with the inner product for which the basis states are orthonormal. For `n` qubits
+the dimension is `2 ^ n`. When the qubits sit on the edges of a graph or of a cell decomposition
+of a surface, `ι` is the set of edges and the basis states are the labellings of the edges by
+`0` and `1`.
+
+See more: rowell-wang-math-tqc p.21 ; rowell-wang-math-tqc p.2 ; rowell-wang-math-tqc p.26
+Convention: the qubits are indexed by any finite type, `n` qubits being the case `Fin n`; the factor of each qubit has its preferred basis labelled by `ZMod 2`; a vector is given by its coefficients in the basis of bit strings. -/
+abbrev QubitSpace (ι : Type*) [Fintype ι] : Type _ :=
+  EuclideanSpace ℂ (ι → ZMod 2)</code></pre></details></div>
+<div class="recall"><p>For \(c\in\mathbb F_2^\iota\), the Pauli string \(X(c)\) is the operator with \(X(c)|y\rangle=|y+c\rangle\) <a class="ext" href="../index.html#B5519b2f1">[3, Definition LF 1.19]</a>.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5519b2f1">[3, Definition LF 1.19]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type indexing a register of qubits, and let \(c\colon\iota\to\mathbb F_2\).</p>
+<p>The <em>Pauli \(X\)-string</em> \(X(c)\) is the operator on \(\mathcal H_\iota\) whose matrix in the basis of bit strings has entry \(1\) at \((x,y)\) when \(x=y+c\), and \(0\) otherwise.</p>
+<p>Thus \(X(c)|y\rangle=|y+c\rangle\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliXString</code> <span class="loc">Canon/Quantum/PauliString.lean:18–27</span></summary><pre><code>/-- The product `X(c)` of the Pauli operators `σˣ` over the qubits `i` with `c i = 1`, in a
+register of qubits indexed by `ι`: it sends the basis vector of a bit string `y` to the basis
+vector of `y + c`, flipping the bits at which `c` is `1`. Its matrix in the basis of bit strings
+has the entry `1` at `(x, y)` when `x = y + c` and `0` elsewhere.
+
+See more: standard textbooks -/
+noncomputable def pauliXString (c : ι → ZMod 2) :
+    EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ)
+    (Matrix.of fun x y : ι → ZMod 2 =&gt; if x = y + c then 1 else 0)</code></pre></details></div>
+<div class="recall"><p>The Pauli string \(Z(c)\) is the diagonal operator whose entry at \(x\) is \(1\) if \(c\cdot x=0\) in \(\mathbb F_2\), and \(-1\) otherwise <a class="ext" href="../index.html#B08db4f20">[3, Definition LF 1.20]</a>.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B08db4f20">[3, Definition LF 1.20]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type indexing a register of qubits, and let \(c\colon\iota\to\mathbb F_2\).</p>
+<p>The <em>Pauli \(Z\)-string</em> \(Z(c)\) is the diagonal operator on \(\mathcal H_\iota\) whose entry at the bit string \(x\) is \(1\) if \(c\cdot x=0\) and \(-1\) otherwise.</p>
+<p>Here \(c\cdot x\) is the dot product in \(\mathbb F_2\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliZString</code> <span class="loc">Canon/Quantum/PauliString.lean:29–38</span></summary><pre><code>/-- The product `Z(c)` of the Pauli operators `σᶻ` over the qubits `i` with `c i = 1`, in a
+register of qubits indexed by `ι`: it is diagonal in the basis of bit strings, with eigenvalue `1`
+on the bit strings `x` that have an even number of bits `1` among the qubits where `c` is `1`, and
+`-1` on the others: the sign is given by the dot product of `c` and `x` modulo 2.
+
+See more: standard textbooks -/
+noncomputable def pauliZString (c : ι → ZMod 2) :
+    EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ)
+    (Matrix.diagonal fun x : ι → ZMod 2 =&gt; if c ⬝ᵥ x = 0 then 1 else -1)</code></pre></details></div>
+<div class="recall"><p>An operator \(O\) is supported on a set \(S\) of qubits if \(O=A\otimes\mathrm{Id}\) for some matrix \(A\) on the bit strings on \(S\) <a class="ext" href="../index.html#B0e9dd491">[3, Definition LF 1.28]</a>.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0e9dd491">[3, Definition LF 1.28]</a></summary><div class="stmt exact"><p>Let \(S\) be a finite set of qubits and let \(O\) be an operator on \(\mathcal H_\iota\).</p>
+<p>Then \(O\) is <em>supported on</em> \(S\) if there is a complex matrix \(A\) indexed by the bit strings on \(S\) with \(O=A\otimes\mathrm{Id}_{\bar S}\), as in <a class="ext" href="../index.html#B420405e1">[3, Definition LF 1.27]</a>.</p>
+<p>This is a property of the pair \((S,O)\), and no matrix \(A\) is chosen.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.SupportedOn</code> <span class="loc">Canon/Quantum/LocalOperator.lean:27–32</span></summary><pre><code>/-- An operator `O` on a register of qubits indexed by `ι` is supported on the finite set `S` of
+qubits when it is of the form `A ⊗ Id` for an operator `A` on the qubits in `S`, that is, when it
+acts as the identity on all the qubits outside `S`. -/
+def SupportedOn (S : Finset ι)
+    (O : EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2)) : Prop :=
+  ∃ A : Matrix (S → ZMod 2) (S → ZMod 2) ℂ, O = localOp S A</code></pre></details></div>
+<div class="recall"><p>The support \(\operatorname{supp}(O)\) is the intersection of all sets \(S\) of sites for which \(O\) has the form \(A\otimes\mathrm{Id}\) with \(A\) acting on \(S\) <a class="ext" href="../index.html#B3b926bb5">[3, Definition LF 1.32]</a>. In this paper the sites are qubits.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3b926bb5">[3, Definition LF 1.32]</a></summary><div class="stmt exact"><p>Let \(O\) be an operator on the state space of a system with sites \(X\) and basis states \(\mathcal L_x\).</p>
+<p>The <em>support</em> \(\operatorname{supp}(O)\subseteq X\) is the set of sites \(x\) such that \(x\in S\) for every finite set \(S\) of sites with the following property.</p>
+<p>The property is that \(O=A\otimes\mathrm{Id}\) as in <a class="ext" href="../index.html#Bc547617e">[3, Definition LF 1.31]</a> for some matrix \(A\) on the configurations on \(S\).</p>
+<p>Thus the support is the intersection of all such sets \(S\), and it is a set, not a finite set.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.support</code> <span class="loc">Canon/Quantum/SiteOperator.lean:37–47</span></summary><pre><code>/-- The support of an operator `O` on a system with sites `X` and basis states `L x` at the site
+`x`: the set of the sites that belong to every set `S` of sites for which `O` is of the form
+`A ⊗ Id`, with an operator `A` on the tensor factors in `S` and the identity on the others. It is
+the smallest such set: the operator acts only on the tensor factors in its support, and it is
+of the form `A ⊗ Id` for a set `S` of sites exactly when `S` contains its support. A multiple of
+the identity has empty support.
+
+See more: rowell-wang-math-tqc p.30
+Convention: an operator is supported on a set S of sites when it is A ⊗ Id for an operator A on the tensor factors in S; its support is the smallest such set. -/
+def support (O : EuclideanSpace ℂ (∀ x, L x) →L[ℂ] EuclideanSpace ℂ (∀ x, L x)) : Set X :=
+  {x | ∀ S : Finset X, (∃ A : Matrix (∀ i : S, L i) (∀ i : S, L i) ℂ, O = localOpOn S A) → x ∈ S}</code></pre></details></div>
+<p>Next come the codes and the Hamiltonians attached to them.</p>
+<div class="recall"><p>A CSS code \((H_X,H_Z)\) on \(n\) qubits is a pair of matrices over \(\mathbb F_2\) with \(n\) columns and with \(m_X\) and \(m_Z\) rows, such that \(H_XH_Z^{\mathsf T}=0\) <a class="ext" href="../index.html#Bae0b1151">[3, Definition LF 1.21]</a>. The rows are the checks; they may be dependent, repeated or zero.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bae0b1151">[3, Definition LF 1.21]</a></summary><div class="stmt exact"><p>Let \(n\), \(m_X\) and \(m_Z\) be natural numbers.</p>
+<p>A <em>CSS code</em> on \(n\) qubits with \(m_X\) \(X\)-checks and \(m_Z\) \(Z\)-checks consists of the following data.</p>
+<p><ol>
+<li>A matrix \(H_X\) over \(\mathbb F_2\) with \(m_X\) rows and \(n\) columns.</li>
+<li>A matrix \(H_Z\) over \(\mathbb F_2\) with \(m_Z\) rows and \(n\) columns.</li>
+<li>The condition \(H_XH_Z^{\mathsf T}=0\).</li>
+</ol>
+</p>
+<p>The rows may be dependent, repeated or zero.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Quantum.CSSCode</code> <span class="loc">Canon/Quantum/CSSCode.lean:23–34</span></summary><pre><code>/-- A CSS code on `n` qubits with `mX` checks of `X` type and `mZ` checks of `Z` type: two binary
+matrices with `n` columns, every row of one being orthogonal to every row of the other.
+
+See more: abn-nlts-hamiltonians-good p.4
+Convention: the code is given by its check matrices, which may have dependent, repeated or zero rows; orthogonality is `HX * HZᵀ = 0`. -/
+structure CSSCode (n mX mZ : ℕ) where
+  /-- the `X` checks, one in each row -/
+  HX : Matrix (Fin mX) (Fin n) (ZMod 2)
+  /-- the `Z` checks, one in each row -/
+  HZ : Matrix (Fin mZ) (Fin n) (ZMod 2)
+  /-- every `X` check meets every `Z` check in an even number of qubits -/
+  orthogonal : HX * HZ.transpose = 0</code></pre></details></div>
+<div class="recall"><p>The code is \(w\)-sparse if every row and every column of \(H_X\) and of \(H_Z\) has Hamming weight at most \(w\) <a class="ext" href="../index.html#Be6f6cea0">[3, Definition LF 1.24]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Be6f6cea0">[3, Definition LF 1.24]</a></summary><div class="stmt exact"><p>Let \(C=(H_X,H_Z)\) be a CSS code and let \(w\) be a natural number.</p>
+<p>Then \(C\) is <em>\(w\)-sparse</em> if the following four conditions hold.</p>
+<p><ol>
+<li>Every row of \(H_X\) has Hamming weight at most \(w\).</li>
+<li>Every row of \(H_Z\) has Hamming weight at most \(w\).</li>
+<li>Every column of \(H_X\) has Hamming weight at most \(w\).</li>
+<li>Every column of \(H_Z\) has Hamming weight at most \(w\).</li>
+</ol>
+</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Quantum.CSSCode.IsSparse</code> <span class="loc">Canon/Quantum/CSSCode.lean:58–71</span></summary><pre><code>/-- A CSS code is `w`-sparse when every row and every column of both check matrices has at most
+`w` nonzero entries.
+
+See more: abn-nlts-hamiltonians-good p.4
+Convention: sparseness is stated with an explicit bound `w`, one for rows and columns of both matrices. -/
+structure IsSparse (w : ℕ) : Prop where
+  /-- the rows of `HX` -/
+  rowX : ∀ a, hammingNorm (C.HX a) ≤ w
+  /-- the rows of `HZ` -/
+  rowZ : ∀ b, hammingNorm (C.HZ b) ≤ w
+  /-- the columns of `HX` -/
+  colX : ∀ q, hammingNorm (C.HX.col q) ≤ w
+  /-- the columns of `HZ` -/
+  colZ : ∀ q, hammingNorm (C.HZ.col q) ≤ w</code></pre></details></div>
+<div class="recall"><p>The dimension of a CSS code \(C\) is \(\dim C=n-\operatorname{rank}H_X-\operatorname{rank}H_Z\), read as \(0\) if the ranks sum to more than \(n\) <a class="ext" href="../index.html#B76a9bea3">[3, Definition LF 1.22]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B76a9bea3">[3, Definition LF 1.22]</a></summary><div class="stmt exact"><p>Let \(C=(H_X,H_Z)\) be a CSS code on \(n\) qubits.</p>
+<p>The <em>dimension</em> of \(C\) is \(\dim C=n-\operatorname{rank}H_X-\operatorname{rank}H_Z\).</p>
+<p>The subtraction is that of natural numbers, so the result is \(0\) when the ranks sum to more than \(n\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CSSCode.dimension</code> <span class="loc">Canon/Quantum/CSSCode.lean:40–44</span></summary><pre><code>/-- The dimension `k = n - rank HX - rank HZ` of a CSS code: the number of qubits that it encodes.
+
+See more: abn-nlts-hamiltonians-good p.4 -/
+noncomputable def dimension : ℕ :=
+  n - C.HX.rank - C.HZ.rank</code></pre></details></div>
+<div class="recall"><p>The distance \(d(C)\) is the least weight of a vector that lies in the kernel of \(H_Z\) but outside the row space of \(H_X\), or in the kernel of \(H_X\) but outside the row space of \(H_Z\) <a class="ext" href="../index.html#B7aaa89be">[3, Definition LF 1.23]</a>. It is \(\infty\) if there is no such vector.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7aaa89be">[3, Definition LF 1.23]</a></summary><div class="stmt exact"><p>Let \(C=(H_X,H_Z)\) be a CSS code on \(n\) qubits.</p>
+<p>The <em>distance</em> \(d(C)\in\mathbb N\cup\{\infty\}\) is the least Hamming weight of a vector \(v\in\mathbb F_2^n\) of one of two kinds.</p>
+<p>The first kind has \(H_Zv=0\) and \(v\) outside the row space of \(H_X\).</p>
+<p>The second kind has \(H_Xv=0\) and \(v\) outside the row space of \(H_Z\).</p>
+<p>If there is no such vector, then \(d(C)=\infty\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CSSCode.distance</code> <span class="loc">Canon/Quantum/CSSCode.lean:46–56</span></summary><pre><code>/-- The distance of a CSS code: the least Hamming weight of a binary vector that is in the kernel
+of `HZ` and not in the row space of `HX`, or in the kernel of `HX` and not in the row space of
+`HZ`.
+
+See more: standard textbooks
+Convention: the distance is `⊤` when there is no such vector, that is, when the dimension is `0`. -/
+noncomputable def distance : ℕ∞ :=
+  ⨅ v ∈ {v : Fin n → ZMod 2 |
+      (C.HZ.mulVec v = 0 ∧ v ∉ Submodule.span (ZMod 2) (Set.range C.HX.row)) ∨
+      (C.HX.mulVec v = 0 ∧ v ∉ Submodule.span (ZMod 2) (Set.range C.HZ.row))},
+    (hammingNorm v : ℕ∞)</code></pre></details></div>
+<div class="recall"><p>Each check \(t\) has a term \(h_t\). It is \(\tfrac12(1-X(a))\) for a row \(a\) of \(H_X\), and \(\tfrac12(1-Z(b))\) for a row \(b\) of \(H_Z\) <a class="ext" href="../index.html#Bb7fa1cc6">[3, Definition LF 1.25]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb7fa1cc6">[3, Definition LF 1.25]</a></summary><div class="stmt exact"><p>Let \(C=(H_X,H_Z)\) be a CSS code on \(n\) qubits.</p>
+<p>The <em>term</em> \(h_t\) of a check \(t\) is an operator on \(\mathcal H_{\operatorname{Fin}n}\).</p>
+<p>For a row \(a\) of \(H_X\) it is \(h_t=\tfrac12(1-X(a))\), with \(X(a)\) as in <a class="ext" href="../index.html#B5519b2f1">[3, Definition LF 1.19]</a>.</p>
+<p>For a row \(b\) of \(H_Z\) it is \(h_t=\tfrac12(1-Z(b))\), with \(Z(b)\) as in <a class="ext" href="../index.html#B08db4f20">[3, Definition LF 1.20]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CSSCode.term</code> <span class="loc">Canon/Quantum/CSSCode.lean:73–80</span></summary><pre><code>/-- The terms of the code Hamiltonian, one for each row of the two check matrices: `(1 - X(a)) / 2`
+for a row `a` of `HX` and `(1 - Z(b)) / 2` for a row `b` of `HZ`.
+
+See more: abn-nlts-hamiltonians-good p.4 -/
+noncomputable def term : Fin mX ⊕ Fin mZ →
+    EuclideanSpace ℂ (Fin n → ZMod 2) →L[ℂ] EuclideanSpace ℂ (Fin n → ZMod 2) :=
+  Sum.elim (fun a =&gt; (2⁻¹ : ℂ) • (1 - pauliXString (C.HX a)))
+    (fun b =&gt; (2⁻¹ : ℂ) • (1 - pauliZString (C.HZ b)))</code></pre></details></div>
+<div class="recall"><p>The code Hamiltonian is the sum \(H_C=\sum_th_t\) over all rows of both check matrices <a class="ext" href="../index.html#B8b33997d">[3, Definition LF 1.26]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B8b33997d">[3, Definition LF 1.26]</a></summary><div class="stmt exact"><p>Let \(C\) be a CSS code on \(n\) qubits.</p>
+<p>The <em>code Hamiltonian</em> \(H_C\) is the sum \(\sum_t h_t\) of the terms of <a class="ext" href="../index.html#Bb7fa1cc6">[3, Definition LF 1.25]</a> over all rows of both check matrices.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.CSSCode.hamiltonian</code> <span class="loc">Canon/Quantum/CSSCode.lean:82–87</span></summary><pre><code>/-- The code Hamiltonian: the sum of the terms of all the checks.
+
+See more: abn-nlts-hamiltonians-good p.4 -/
+noncomputable def hamiltonian :
+    EuclideanSpace ℂ (Fin n → ZMod 2) →L[ℂ] EuclideanSpace ℂ (Fin n → ZMod 2) :=
+  ∑ t, C.term t</code></pre></details></div>
+<div class="recall"><p>We call a CSS code on \(n\) qubits <em>\((c_1,c_2)\)-clustered</em> if every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) admits a \(u\) with \(|x+uH_Z|\le c_1|H_Xx|\), and also a \(u'\) with \(|x+u'H_X|\le c_1|H_Zx|\). The triple \((w,c_1,c_2)\) is a <em>clustered family</em> if for every natural number \(N\) there is a \(w\)-sparse, \((c_1,c_2)\)-clustered CSS code on some \(n\ge N\) qubits with \(4(m_X+m_Z)\le3n\) <a class="ext" href="../index.html#Bfe804657">[1, Definition LF 3.5]</a>.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bfe804657">[1, Definition LF 3.5]</a></summary><div class="stmt exact"><p>Let \(w\) be a natural number and let \(c_1\) and \(c_2\) be real numbers.</p>
+<p>Then \((w,c_1,c_2)\) is a <em>clustered family</em> if the following holds for every natural number \(N\).</p>
+<p>There are \(n\ge N\), natural numbers \(m_X\) and \(m_Z\), and a CSS code \(C=(H_X,H_Z)\) on \(n\) qubits with \(m_X\) \(X\)-checks and \(m_Z\) \(Z\)-checks, as in <a class="ext" href="../index.html#Bae0b1151">[3, Definition LF 1.21]</a>.</p>
+<p>The code satisfies the following conditions.</p>
+<p><ol>
+<li>\(C\) is \(w\)-sparse, as in <a class="ext" href="../index.html#Be6f6cea0">[3, Definition LF 1.24]</a>.</li>
+<li>\(4(m_X+m_Z)\le3n\).</li>
+<li>For every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) there is \(u\) with \(|x+uH_Z|\le c_1|H_Xx|\).</li>
+<li>For every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) there is \(u\) with \(|x+uH_X|\le c_1|H_Zx|\).</li>
+</ol>
+</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.NLTS.ClusteredFamily</code> <span class="loc">Canon/Lemmas/Quantum/NLTS/Depth/FromFamily.lean:142–149</span></summary><pre><code>/-- The shape of a clustered good family of codes. -/
+def ClusteredFamily (w : ℕ) (c₁ c₂ : ℝ) : Prop :=
+  ∀ N : ℕ, ∃ n, N ≤ n ∧ ∃ (mX mZ : ℕ) (C : CSSCode n mX mZ), C.IsSparse w ∧
+    4 * (mX + mZ) ≤ 3 * n ∧
+    (∀ x : Fin n → ZMod 2, (hammingNorm x : ℝ) ≤ c₂ * n →
+      ∃ u, (hammingNorm (x + Matrix.vecMul u C.HZ) : ℝ) ≤ c₁ * hammingNorm (C.HX.mulVec x)) ∧
+    (∀ x : Fin n → ZMod 2, (hammingNorm x : ℝ) ≤ c₂ * n →
+      ∃ u, (hammingNorm (x + Matrix.vecMul u C.HX) : ℝ) ≤ c₁ * hammingNorm (C.HZ.mulVec x))</code></pre></details></div>
+<p>Two classes of Hamiltonians occur in the theorems.</p>
+<div class="recall"><p>A \(k\)-local Hamiltonian with \(m\) terms is a sum \(H=\sum_{j=1}^mh_j\) of Hermitian operators with \(0\le h_j\le1\), each supported on a set of at most \(k\) qubits <a class="ext" href="../index.html#Bcd1c6b4e">[1, Definition LF 3.1]</a>. No condition is placed on the positions of the qubits.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bcd1c6b4e">[1, Definition LF 3.1]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type indexing a register of qubits, let \(k\) and \(m\) be natural numbers, and let \(H\) be an operator on \(\mathcal H_\iota\).</p>
+<p>Then \(H\) is a <em>\(k\)-local Hamiltonian with \(m\) terms</em> if there are operators \(h_1,\dots,h_m\) on \(\mathcal H_\iota\) satisfying the following conditions.</p>
+<p><ol>
+<li>Each \(h_j\) is positive, that is, Hermitian with \(0\le h_j\).</li>
+<li>Each \(1-h_j\) is positive, so that \(h_j\le 1\).</li>
+<li>For each \(j\) there is a set \(S_j\) of at most \(k\) qubits such that \(h_j\) is supported on \(S_j\), in the sense of <a class="ext" href="../index.html#B0e9dd491">[3, Definition LF 1.28]</a>.</li>
+<li>\(H=\sum_{j=1}^m h_j\).</li>
+</ol>
+</p>
+<p>For \(m=0\) the sum is empty and \(H=0\). No condition is placed on the positions of the qubits.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsQubitLocalHamiltonian</code> <span class="loc">Canon/Quantum/StabilizerHamiltonian.lean:24–35</span></summary><pre><code>/-- The operator `H` is a `k`-local Hamiltonian with `m` terms: it is a sum of `m` Hermitian
+operators `h` with `0 ≤ h ≤ 1`, each acting as the identity outside some set of at most `k` qubits.
+For `m = 0` it is the zero operator, the empty sum.
+
+See more: abn-nlts-hamiltonians-good p.3
+Convention: the particles are qubits, the terms are normalised to `0 ≤ h ≤ 1`, and locality asks nothing of the positions of the qubits. -/
+def IsQubitLocalHamiltonian (k m : ℕ)
+    (H : EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2)) : Prop :=
+  ∃ h : Fin m → EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2),
+    (∀ j, (h j).IsPositive ∧ (1 - h j).IsPositive ∧
+      ∃ S : Finset ι, S.card ≤ k ∧ SupportedOn S (h j)) ∧
+    H = ∑ j, h j</code></pre></details></div>
+<div class="recall"><p>A stabilizer Hamiltonian of locality \(k\) with \(m\) terms is a sum \(H=\sum_{j=1}^m\tfrac12(1-g_j)\), where each \(g_j\) is \(X(c)\) or \(Z(c)\) for some \(c\) of weight at most \(k\), the \(g_j\) commute, and some non-zero vector is fixed by all of them <a class="ext" href="../index.html#Bf0058807">[1, Definition LF 3.2]</a>. Checks may be repeated or trivial.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bf0058807">[1, Definition LF 3.2]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type indexing a register of qubits, let \(k\) and \(m\) be natural numbers, and let \(H\) be an operator on \(\mathcal H_\iota\).</p>
+<p>Then \(H\) is a <em>stabilizer Hamiltonian of locality \(k\) with \(m\) terms</em> if there are operators \(g_1,\dots,g_m\) on \(\mathcal H_\iota\) satisfying the following conditions.</p>
+<p><ol>
+<li>For each \(j\) there is \(c\colon\iota\to\mathbb F_2\) of Hamming weight at most \(k\) such that \(g_j=X(c)\) or \(g_j=Z(c)\), as in <a class="ext" href="../index.html#B5519b2f1">[3, Definition LF 1.19]</a> and <a class="ext" href="../index.html#B08db4f20">[3, Definition LF 1.20]</a>.</li>
+<li>Any two of the operators \(g_i\) and \(g_j\) commute.</li>
+<li>There is a non-zero vector \(\psi\) with \(g_j\psi=\psi\) for every \(j\).</li>
+<li>\(H=\sum_{j=1}^m\tfrac12(1-g_j)\).</li>
+</ol>
+</p>
+<p>A check may be repeated, and a check may be trivial, that is, have \(c=0\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsStabilizerHamiltonian</code> <span class="loc">Canon/Quantum/StabilizerHamiltonian.lean:37–50</span></summary><pre><code>/-- The operator `H` is a stabilizer Hamiltonian of locality `k` with `m` terms: it is the sum of
+the `(1 - g) / 2` over `m` checks `g`, each a product of `σˣ` or a product of `σᶻ` over at most
+`k` qubits, which commute pairwise and have a common nonzero fixed vector, the zero-energy ground
+state.
+
+See more: abn-nlts-hamiltonians-good p.4
+Convention: only checks of `X` or `Z` type with sign `+1`, as in the Hamiltonian of a CSS code; a check may be repeated or trivial. -/
+def IsStabilizerHamiltonian (k m : ℕ)
+    (H : EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2)) : Prop :=
+  ∃ g : Fin m → EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2),
+    (∀ j, ∃ c : ι → ZMod 2, hammingNorm c ≤ k ∧ (g j = pauliXString c ∨ g j = pauliZString c)) ∧
+    (∀ i j, Commute (g i) (g j)) ∧
+    (∃ ψ : EuclideanSpace ℂ (ι → ZMod 2), ψ ≠ 0 ∧ ∀ j, g j ψ = ψ) ∧
+    H = ∑ j, (2⁻¹ : ℂ) • (1 - g j)</code></pre></details></div>
+<p>It remains to recall states, energy and circuit depth.</p>
+<div class="recall"><p>A density matrix is a positive semidefinite complex matrix of trace \(1\) <a class="ext" href="../index.html#B8bafd799">[3, Definition LF 1.14]</a>. On \(n\) qubits its rows and columns are indexed by bit strings.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B8bafd799">[3, Definition LF 1.14]</a></summary><div class="stmt exact"><p>Let \(\kappa\) be a finite type, and let \(\rho\) be a complex matrix indexed by \(\kappa\).</p>
+<p>Then \(\rho\) is a <em>density matrix</em> if the following two conditions hold.</p>
+<p><ol>
+<li>The matrix \(\rho\) is positive semidefinite.</li>
+<li>The trace of \(\rho\) is \(1\).</li>
+</ol>
+</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Quantum.IsDensityMatrix</code> <span class="loc">Canon/Quantum/DensityMatrix.lean:23–31</span></summary><pre><code>/-- A density matrix on a system with the finite set `κ` of basis states: a positive semidefinite
+complex matrix with trace `1`.
+
+See more: standard textbooks -/
+structure IsDensityMatrix {κ : Type*} [Fintype κ] (ρ : Matrix κ κ ℂ) : Prop where
+  /-- the matrix is positive semidefinite, in particular Hermitian -/
+  posSemidef : ρ.PosSemidef
+  /-- the probabilities sum to one -/
+  trace_eq_one : ρ.trace = 1</code></pre></details></div>
+<div class="recall"><p>The energy \(\operatorname{energy}(H,\rho)\) is the real part of the trace of \(H\rho\) <a class="ext" href="../index.html#B4a329fde">[3, Definition LF 1.15]</a>. When \(H\) and \(\rho\) are Hermitian this is the whole trace; when one of them is not, taking the real part is a convention.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4a329fde">[3, Definition LF 1.15]</a></summary><div class="stmt exact"><p>Let \(\kappa\) be a finite type with decidable equality, let \(H\) be an operator on \(\mathbb C^\kappa\), and let \(\rho\) be a complex matrix indexed by \(\kappa\).</p>
+<p>The <em>energy</em> of \(\rho\) for \(H\) is the real part of the trace of the product of the matrix of \(H\) in the basis of configurations and \(\rho\).</p>
+<p>This is the whole trace when \(H\) and \(\rho\) are both Hermitian.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.energy</code> <span class="loc">Canon/Quantum/DensityMatrix.lean:33–40</span></summary><pre><code>/-- The energy `Tr (H ρ)` of the state `ρ` for the Hamiltonian `H`, the operator being read as its
+matrix in the basis of configurations.
+
+See more: abn-nlts-hamiltonians-good p.3
+Convention: the value is the real part of the trace, which is the whole trace when `H` and `ρ` are Hermitian, the domain of the notion. -/
+noncomputable def energy [DecidableEq κ] (H : EuclideanSpace ℂ κ →L[ℂ] EuclideanSpace ℂ κ)
+    (ρ : Matrix κ κ ℂ) : ℝ :=
+  ((Matrix.toEuclideanCLM (𝕜 := ℂ)).symm H * ρ).trace.re</code></pre></details></div>
+<div class="recall"><p>For a self-adjoint operator \(H\), the energy levels are its eigenvalues in increasing order, repeated according to multiplicity, and \(\lambda_1(H)\) is the lowest <a class="ext" href="../index.html#B7808dd9a">[3, Definition LF 1.16]</a>. For an operator that is not self-adjoint all levels are set to \(0\); this case does not arise in the theorems below.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-hastings-short-proof-stability">Bravyi and Hastings (2011)</a>, p. 10.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7808dd9a">[3, Definition LF 1.16]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with \(n\) elements, and let \(H\) be an operator on \(\mathbb C^\iota\).</p>
+<p>The <em>energy levels</em> of \(H\) are a function giving a real number \(\lambda_{j+1}(H)\) for each index \(j\in\{0,\dots,n-1\}\).</p>
+<p>If \(H\) is self-adjoint, the level with index \(j\) is the \((j+1)\)-th smallest eigenvalue of \(H\), with each eigenvalue repeated as often as the dimension of its eigenspace.</p>
+<p>If \(H\) is not self-adjoint, every level is \(0\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.energyLevel</code> <span class="loc">Canon/Quantum/EnergyLevel.lean:19–30</span></summary><pre><code>open Classical in
+/-- The energy levels of a Hermitian operator `H` on `ℂ^ι`, for a finite set `ι` with `n` elements:
+the `n` eigenvalues of `H` listed in increasing order, each as often as the dimension of its
+eigenspace. The index `0` is the lowest level, so the level with index `j` is the one usually
+written `λ_{j+1}`.
+
+See more: bravyi-hastings-short-proof-stability p.10
+Convention: multiplicities are counted, so level `i` is the (i+1)-th smallest eigenvalue in this sense and equal levels may be adjacent; the list of the distinct eigenvalues is the set of the values of the levels; levels are indexed from 0; for an operator that is not Hermitian every level is 0. -/
+noncomputable def energyLevel (H : EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι) :
+    Fin (Fintype.card ι) → ℝ :=
+  if h : IsSelfAdjoint H then fun i =&gt; h.isSymmetric.eigenvalues finrank_euclideanSpace i.rev
+  else 0</code></pre></details></div>
+<div class="recall"><p>A matrix \(\rho\) on the bit strings of a register is preparable in depth \(d\) if it is the reduced state on that register of \(U|0\cdots0\rangle\), where \(U\) is a circuit of depth \(d\) on the register together with some number of ancilla qubits <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>. The ancillas start in \(|0\rangle\) and are traced out, and their number is not bounded. Circuits are those of <a class="ext" href="../index.html#Bd5a88ce5">[3, Definition LF 1.11]</a>, with gates on one or two qubits.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type indexing a register of qubits, let \(d\) be a natural number and let \(\rho\) be a complex matrix indexed by the bit strings on \(\iota\).</p>
+<p>Then \(\rho\) is <em>preparable in depth \(d\)</em> if there are a number \(a\) of ancilla qubits and a unitary \(U\) on \(\mathcal H_{\iota\sqcup\operatorname{Fin}a}\) with the following properties.</p>
+<p>The operator \(U\) is a circuit of depth \(d\) as in <a class="ext" href="../index.html#Bd5a88ce5">[3, Definition LF 1.11]</a>.</p>
+<p>The matrix \(\rho\) is the reduced state, in the sense of <a class="ext" href="../index.html#B2f82b0be">[3, Definition LF 1.18]</a>, of the vector \(U|0\cdots0\rangle\) on the qubits \(\iota\).</p>
+<p>Here a bit string \(x\) on \(\iota\) is read as the configuration that gives each qubit \(i\in\iota\) the bit \(x_i\).</p>
+<p>The ancillas start in \(|0\rangle\) and are traced out, and \(a\) is not bounded.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsPreparableInDepth</code> <span class="loc">Canon/Quantum/CircuitDepth.lean:44–57</span></summary><pre><code>/-- The matrix `ρ` on the qubits `ι` can be prepared in depth `d`: for some number `a` of ancillas
+and some circuit `U` of two-qubit gates of depth `d` on the qubits `ι` and the ancillas, it is the
+reduced density matrix of the state `U |0…0⟩` on the qubits `ι`, the ancillas being traced out. A
+bit string `x` on `ι` is read as the configuration that gives the qubit `i` the bit `x i`.
+
+See more: standard textbooks
+Convention: any number of ancillas, each starting in `|0⟩`. -/
+def IsPreparableInDepth (d : ℕ) (ρ : Matrix (ι → ZMod 2) (ι → ZMod 2) ℂ) : Prop :=
+  ∃ (a : ℕ) (U : unitary (QubitSpace (ι ⊕ Fin a) →L[ℂ] QubitSpace (ι ⊕ Fin a))),
+    IsTwoQubitCircuit d U ∧
+      ρ = (reducedState (L := fun _ =&gt; ZMod 2) (Finset.univ.map Function.Embedding.inl)
+          ((U : QubitSpace (ι ⊕ Fin a) →L[ℂ] QubitSpace (ι ⊕ Fin a))
+            (EuclideanSpace.single 0 1))).submatrix
+        (fun x q =&gt; Sum.elim x 0 q.1) (fun x q =&gt; Sum.elim x 0 q.1)</code></pre></details></div>
+<div class="recall"><p>The circuit depth \(\operatorname{depth}(\rho)\) is the least \(d\) such that \(\rho\) is preparable in depth \(d\), and \(\infty\) if there is none <a class="ext" href="../index.html#B4e49cafa">[3, Definition LF 1.13]</a>. A lower bound on the depth is understood to hold when the depth is infinite.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann and Nirkhe (2022)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4e49cafa">[3, Definition LF 1.13]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type indexing a register of qubits, and let \(\rho\) be a complex matrix indexed by the bit strings on \(\iota\).</p>
+<p>The <em>circuit depth</em> \(\operatorname{depth}(\rho)\in\mathbb N\cup\{\infty\}\) is the least natural number \(d\) such that \(\rho\) is preparable in depth \(d\), as in <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>.</p>
+<p>If there is no such \(d\), then \(\operatorname{depth}(\rho)=\infty\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.circuitDepth</code> <span class="loc">Canon/Quantum/CircuitDepth.lean:59–64</span></summary><pre><code>/-- The circuit depth of a state: the least `d` such that it can be prepared in depth `d`.
+
+See more: abn-nlts-hamiltonians-good p.3
+Convention: circuit complexity is the least depth of a circuit of one- and two-qubit gates with ancillas; the depth is `⊤` for a matrix that no circuit prepares. -/
+noncomputable def circuitDepth (ρ : Matrix (ι → ZMod 2) (ι → ZMod 2) ℂ) : ℕ∞ :=
+  ⨅ (d : ℕ) (_ : IsPreparableInDepth d ρ), (d : ℕ∞)</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p><em>Good codes.</em> The first theorem concerns the codes and the shape of their Hamiltonians. It says nothing about circuits.</p>
+<div class="res theorem" id="r-B927ec45e"><p class="rhead"><b>Theorem A <span class="alt">(Theorem LF 3.3)</span>.</b></p><div class="stmt"><p>There are a natural number \(w\ge1\), real numbers \(r>0\) and \(\delta>0\), and a sequence of CSS codes \(C_j\) on \(n_j\) qubits, with \(m_X(j)\) \(X\)-checks and \(m_Z(j)\) \(Z\)-checks, such that \(n_j\) is strictly increasing and tends to infinity and the following hold for every \(j\).<ul><li>The code \(C_j\) is \(w\)-sparse.</li><li>\(\dim C_j\ge r\,n_j\).</li><li>The distance \(d(C_j)\) is finite and at least \(\delta n_j\).</li><li>The code Hamiltonian is the sum \(H_{C_j}=\sum_th_t\) of the terms of \(C_j\). The terms are self-adjoint and idempotent, and any two of them commute.</li><li>The support of each term has at most \(w\) elements, and each qubit lies in the support of at most \(2w\) terms.</li><li>\(m_X(j)+m_Z(j)\le2w\,n_j\).</li></ul></p></div></div><p class="note">The existence of good quantum LDPC codes is credited to Panteleev and Kalachev (2021). The theorem asserts only that the codes exist, not that they are explicit. It leaves out the clustering of approximate code words, which Anshu, Breuckmann and Nirkhe use to bound circuit depth and which is treated in Section 4. The same statement is also numbered <a class="ext" href="../index.html#Bfffb0708">[1, Theorem LF 3.10]</a>, with the same proof.</p><p class="srcl"><span class="lead">See more.</span> A. Anshu, N. P. Breuckmann, C. Nirkhe, "NLTS Hamiltonians from good quantum codes", STOC 2023, main theorem (construction part); it uses good qLDPC codes of Panteleev–Kalachev and Leverrier–Zémor.</p><p class="firstp"><b>Remark.</b> As best we can tell, the existence of quantum LDPC codes with linear dimension and linear distance was first proved by Panteleev and Kalachev (2021, published 2022). The statement here also records standard properties of the associated code Hamiltonians, such as commuting projection terms of bounded support.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>There are a natural number \(w\ge1\) and real numbers \(r>0\) and \(\delta>0\) with the following property.</p>
+<p>There are functions \(n,m_X,m_Z\colon\mathbb N\to\mathbb N\) and, for each \(j\), a CSS code \(C_j\) on \(n_j\) qubits with \(m_X(j)\) \(X\)-checks and \(m_Z(j)\) \(Z\)-checks, as in <a class="ext" href="../index.html#Bae0b1151">[3, Definition LF 1.21]</a>.</p>
+<p>The function \(n\) is strictly increasing and tends to infinity.</p>
+<p>For every \(j\) the following nine conditions hold.</p>
+<p><ol>
+<li>The code \(C_j\) is \(w\)-sparse, as in <a class="ext" href="../index.html#Be6f6cea0">[3, Definition LF 1.24]</a>.</li>
+<li>\(r\,n_j\le\dim C_j\), as in <a class="ext" href="../index.html#B76a9bea3">[3, Definition LF 1.22]</a>.</li>
+<li>There is a natural number \(d\) with \(d(C_j)=d\) and \(\delta n_j\le d\), as in <a class="ext" href="../index.html#B7aaa89be">[3, Definition LF 1.23]</a>.</li>
+<li>The code Hamiltonian \(H_{C_j}\) of <a class="ext" href="../index.html#B8b33997d">[3, Definition LF 1.26]</a> equals the sum \(\sum_t h_t\) of the terms of \(C_j\).</li>
+<li>Each term \(h_t\) is a star projection, that is, self-adjoint and idempotent.</li>
+<li>The support of each term, in the sense of <a class="ext" href="../index.html#B3b926bb5">[3, Definition LF 1.32]</a>, has at most \(w\) elements.</li>
+<li>Any two terms commute.</li>
+<li>For each qubit \(q\in\operatorname{Fin}n_j\), the number of terms whose support contains \(q\) is at most \(2w\).</li>
+<li>\(m_X(j)+m_Z(j)\le 2w\,n_j\).</li>
+</ol>
+</p></div><p class="src"><a href="../index.html#B927ec45e">Open Theorem LF 3.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.exists_good_css_ldpc_hamiltonians_proved</code> <span class="loc">Canon/Quantum/NLTS/Proofs/GoodCode.lean:88–175</span></summary><pre><code>/-- Good quantum LDPC codes exist and their code Hamiltonians are sums of commuting local
+projections with bounded degree.
+
+Route: the source takes the codes of Panteleev–Kalachev and Leverrier–Zémor; here
+`Quantum.NLTS.exists_clustered_css` gives quantum Tanner codes. Two departures: the expanders are
+Cayley graphs of `SL₃(ℤ/p)` (`NLTS.Expander.exists_mixing_families`) instead of Ramanujan graphs,
+and the product-expanding local codes (`Quantum.NLTS.exists_productExpanding_codes`) are codes over
+a larger field of characteristic two, so the codes are expanded in trace-dual bases
+(`Quantum.NLTS.exists_binary_expansion`). Rate, distance and locality follow. -/
+theorem exists_good_css_ldpc_hamiltonians_proved :
+    ∃ w : ℕ, 1 ≤ w ∧ ∃ ρ δ : ℝ, 0 &lt; ρ ∧ 0 &lt; δ ∧
+      ∃ (n mX mZ : ℕ → ℕ) (C : ∀ j, CSSCode (n j) (mX j) (mZ j)),
+        StrictMono n ∧ Filter.Tendsto n Filter.atTop Filter.atTop ∧ ∀ j,
+          (C j).IsSparse w ∧ ρ * n j ≤ (C j).dimension ∧
+          (∃ d : ℕ, (C j).distance = d ∧ δ * n j ≤ d) ∧
+          (C j).hamiltonian = ∑ t, (C j).term t ∧
+          (∀ t, IsStarProjection ((C j).term t)) ∧
+          (∀ t, (support ((C j).term t)).ncard ≤ w) ∧
+          (∀ s t, Commute ((C j).term s) ((C j).term t)) ∧
+          (∀ q : Fin (n j), {t | q ∈ support ((C j).term t)}.ncard ≤ 2 * w) ∧
+          mX j + mZ j ≤ 2 * w * n j :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The codes are those of <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a>, constructed in <a class="ext" href="../index.html#paper-lf-tanner">[2]</a>, along a subsequence on which the length increases strictly. The bound of three checks for four qubits gives dimension at least \(n/4\). Clustering, applied to a word that violates no check of one type, gives the linear distance. That the terms <a class="ext" href="../index.html#Bb7fa1cc6">[3, Definition LF 1.25]</a> are commuting projections, each supported where its check is non-zero, is used as a separate step; sparsity then gives the bounds on the supports. Section 6 outlines these steps. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a>, there are \(w\ge1\) and \(c_1,c_2&gt;0\), and for every \(N\) natural numbers \(n,m_X,m_Z\) and matrices \(H_X,H_Z\) with the listed properties. We choose such data for every \(N\), and call them \(n(N)\), \(m_X(N)\), \(m_Z(N)\), \(H_X(N)\) and \(H_Z(N)\).</p>
+<p>We pass to a subsequence. Put \(s(0)=1\) and \(s(j+1)=n(s(j))+1\). Then \(n(s(j+1))\ge s(j+1)=n(s(j))+1\), because \(n(N)\ge N\). So \(j\mapsto n(s(j))\) is strictly increasing, and therefore it tends to infinity.</p>
+<p>We take the constants \(w\), \(r=1/4\) and \(\delta=c_2\). For each \(j\) we take \(n_j=n(s(j))\), \(m_X(j)=m_X(s(j))\) and \(m_Z(j)=m_Z(s(j))\). The code \(C_j\) is the CSS code with matrices \(H_X(s(j))\) and \(H_Z(s(j))\), which is orthogonal as in <a class="ext" href="../index.html#Bae0b1151">[3, Definition LF 1.21]</a>.</p>
+<p>Fix \(j\) and write \(C=C_j\), \(n=n_j\) and \(s=s(j)\). Then \(n\ge s\ge1\), so \(n&gt;0\).</p>
+<p>The code \(C\) is \(w\)-sparse, as in <a class="ext" href="../index.html#Be6f6cea0">[3, Definition LF 1.24]</a>. Indeed, its rows and columns have weight at most \(w\) by the properties chosen above.</p>
+<p>Next we bound the dimension. The rank of \(H_X\) is at most \(m_X\), and the rank of \(H_Z\) is at most \(m_Z\). The dimension is \(n-\operatorname{rank}H_X-\operatorname{rank}H_Z\), as in <a class="ext" href="../index.html#B76a9bea3">[3, Definition LF 1.22]</a>. Since \(4(m_X+m_Z)\le3n\), it is at least \(n-(m_X+m_Z)\ge n/4\). So \(n\le4\dim C\), and hence \(r\,n\le\dim C\).</p>
+<p>We now turn to the distance, as in <a class="ext" href="../index.html#B7aaa89be">[3, Definition LF 1.23]</a>. Let \(V\) be the finite set of vectors \(v\in\mathbb F_2^n\) of the two kinds. The first kind has \(H_Zv=0\) and \(v\) outside the row space of \(H_X\). The second kind has \(H_Xv=0\) and \(v\) outside the row space of \(H_Z\).</p>
+<p>We show that \(V\) is not empty. Suppose it were. Then the kernel of \(H_X\) would lie in the row space of \(H_Z\). Its dimension is \(n-\operatorname{rank}H_X\), by the rank-nullity theorem. The dimension of the row space of \(H_Z\) is \(\operatorname{rank}H_Z\).</p>
+<p>So \(n\le\operatorname{rank}H_X+\operatorname{rank}H_Z\). Then \(\dim C=0\), which contradicts \(n\le4\dim C\) with \(n&gt;0\).</p>
+<p>Let \(v\) be a vector of \(V\) of least Hamming weight, and put \(d=|v|\). The distance of \(C\) is the least weight over \(V\), so it equals \(d\).</p>
+<p>It remains to show \(\delta n\le d\). Suppose instead that \(d\le c_2n\). Then \(|v|\le c_2n\), so the clustering hypotheses apply to \(v\).</p>
+<p>We claim that if \(Hv=0\) for \((H,H')\) one of the clustering pairs, then \(v\) lies in the row space of \(H'\). Indeed, clustering gives \(u\) with \(|v+uH'|\le c_1|Hv|=0\). So \(v=-uH'\) lies in the row space of \(H'\).</p>
+<p>If \(v\) is of the first kind, the claim for the pair \((H_Z,H_X)\) puts \(v\) in the row space of \(H_X\). This contradicts the choice of \(v\). If \(v\) is of the second kind, the claim for \((H_X,H_Z)\) gives the same contradiction. So \(c_2n&lt;d\), and hence \(\delta n\le d\).</p>
+<p>The Hamiltonian of \(C\) is the sum of its terms, by definition, as in <a class="ext" href="../index.html#B8b33997d">[3, Definition LF 1.26]</a>.</p>
+<p>Each term is a star projection, that is, self-adjoint and idempotent, by <a class="ref leanonly">Quantum.CSSCode.isStarProjection_term</a>. Any two terms commute, by <a class="ref leanonly">Quantum.CSSCode.commute_term</a>.</p>
+<p>Next we bound the support of a term \(h_t\). By <a class="ref leanonly">Quantum.CSSCode.support_term_subset</a>, the support of \(h_t\), as in <a class="ext" href="../index.html#B3b926bb5">[3, Definition LF 1.32]</a>, lies in the set of qubits where the row of the check \(t\) is non-zero. That set has as many elements as the row has non-zero entries. This is at most \(w\), by the row bound.</p>
+<p>Now let \(q\) be a qubit. Any term whose support contains \(q\) comes from a row of \(H_X\) or \(H_Z\) with a non-zero entry at \(q\). The column of \(H_X\) at \(q\) has at most \(w\) non-zero entries, and so has the column of \(H_Z\). So at most \(2w\) terms have \(q\) in their support.</p>
+<p>Finally \(m_X+m_Z\le n\), because \(4(m_X+m_Z)\le3n\). Since \(w\ge1\) and \(n&gt;0\), we get \(n\le2wn\). Hence \(m_X+m_Z\le2wn\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/NLTS/Proofs/GoodCode.lean:88–175</span></summary><pre><code> by
+  classical
+  obtain ⟨w, c₁, c₂, hw, -, hc₂, h⟩ := NLTS.exists_clustered_css
+  choose n mX mZ HX HZ hn horth hrX hrZ hcX hcZ hcount hclX hclZ using h
+  let s : ℕ → ℕ := fun j =&gt; Nat.rec 1 (fun _ k =&gt; n k + 1) j
+  have hmono : StrictMono fun j =&gt; n (s j) :=
+    strictMono_nat_of_lt_succ fun j =&gt; Nat.lt_of_succ_le (hn (s (j + 1)))
+  refine ⟨w, hw, 1 / 4, c₂, by norm_num, hc₂, fun j =&gt; n (s j), fun j =&gt; mX (s j),
+    fun j =&gt; mZ (s j), fun j =&gt; ⟨HX (s j), HZ (s j), horth (s j)⟩, hmono, hmono.tendsto_atTop,
+    fun j =&gt; ?_⟩
+  set C : CSSCode (n (s j)) (mX (s j)) (mZ (s j)) := ⟨HX (s j), HZ (s j), horth (s j)⟩
+  have hpos : 0 &lt; n (s j) := by
+    refine lt_of_lt_of_le ?_ (hn (s j))
+    cases j &lt;;&gt; simp [s]
+  have hX := C.HX.rank_le_height
+  have hZ := C.HZ.rank_le_height
+  have hk : n (s j) ≤ 4 * C.dimension := by
+    have := hcount (s j)
+    simp only [CSSCode.dimension]
+    omega
+  refine ⟨⟨hrX _, hrZ _, hcX _, hcZ _⟩, ?_, ?_, rfl, C.isStarProjection_term, fun t =&gt; ?_,
+    C.commute_term, fun q =&gt; ?_, ?_⟩
+  · have : (n (s j) : ℝ) ≤ 4 * (C.dimension : ℝ) := by exact_mod_cast hk
+    linarith
+  · let V : Finset (Fin (n (s j)) → ZMod 2) :=
+      {v | (C.HZ.mulVec v = 0 ∧ v ∉ Submodule.span (ZMod 2) (Set.range C.HX.row)) ∨
+        (C.HX.mulVec v = 0 ∧ v ∉ Submodule.span (ZMod 2) (Set.range C.HZ.row))}
+    have hne : V.Nonempty := by
+      by_contra hV
+      rw [not_nonempty_iff_eq_empty, eq_empty_iff_forall_notMem] at hV
+      have hle : LinearMap.ker C.HX.mulVecLin ≤ Submodule.span (ZMod 2) (Set.range C.HZ.row) :=
+        fun v hv =&gt; by_contra fun hv' =&gt; hV v (mem_filter.2 ⟨mem_univ _, .inr ⟨hv, hv'⟩⟩)
+      have h1 := Submodule.finrank_mono hle
+      rw [← Matrix.rank_eq_finrank_span_row] at h1
+      have h2 := LinearMap.finrank_range_add_finrank_ker C.HX.mulVecLin
+      rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h2
+      have h3 : C.HX.rank = Module.finrank (ZMod 2) (LinearMap.range C.HX.mulVecLin) := rfl
+      simp only [CSSCode.dimension] at hk
+      omega
+    obtain ⟨v, hv, hmin⟩ := V.exists_min_image (fun v =&gt; hammingNorm v) hne
+    refine ⟨hammingNorm v, le_antisymm (iInf₂_le v (mem_filter.1 hv).2)
+      (le_iInf₂ fun u hu =&gt; by exact_mod_cast hmin u (mem_filter.2 ⟨mem_univ _, hu⟩)), ?_⟩
+    refine le_of_lt (not_le.1 fun hle =&gt; ?_)
+    have key : ∀ {a b : ℕ} (H : Matrix (Fin a) (Fin (n (s j))) (ZMod 2))
+        (H' : Matrix (Fin b) (Fin (n (s j))) (ZMod 2)), NLTS.IsClustering H H' c₁ c₂ →
+        H *ᵥ v = 0 → v ∈ Submodule.span (ZMod 2) (Set.range H'.row) := fun H H' hcl h0 =&gt; by
+      obtain ⟨u, hu⟩ := hcl v (by rwa [Fintype.card_fin])
+      rw [h0, hammingNorm_zero, Nat.cast_zero, mul_zero, ← Nat.cast_zero, Nat.cast_le,
+        Nat.le_zero, hammingNorm_eq_zero, add_eq_zero_iff_eq_neg] at hu
+      rw [hu, ← range_vecMulLinear]
+      exact Submodule.neg_mem _ ⟨u, rfl⟩
+    rcases (mem_filter.1 hv).2 with ⟨h0, hnot⟩ | ⟨h0, hnot⟩
+    · exact hnot (key _ _ (hclZ _) h0)
+    · exact hnot (key _ _ (hclX _) h0)
+  · refine (Set.ncard_le_ncard (C.support_term_subset t)).trans ?_
+    obtain a | b := t
+    · exact le_trans (le_of_eq (by simp [hammingNorm, Set.ncard_eq_toFinset_card']; rfl)) (hrX _ a)
+    · exact le_trans (le_of_eq (by simp [hammingNorm, Set.ncard_eq_toFinset_card']; rfl)) (hrZ _ b)
+  · refine (Set.ncard_le_ncard (t := ↑(({a | C.HX a q ≠ 0} : Finset _).disjSum
+      ({b | C.HZ b q ≠ 0} : Finset _))) fun t ht =&gt; ?_).trans ?_
+    · have := C.support_term_subset t ht
+      obtain a | b := t &lt;;&gt; simpa using this
+    · rw [Set.ncard_coe_finset, card_disjSum, two_mul]
+      exact add_le_add (hcX _ q) (hcZ _ q)
+  · change mX (s j) + mZ (s j) ≤ 2 * w * n (s j)
+    have := hcount (s j)
+    have : n (s j) ≤ 2 * w * n (s j) := Nat.le_mul_of_pos_left _ (by omega)
+    omega</code></pre></details>
+<p><em>Depth of low-energy states.</em> The second theorem is the quantitative one. The energy of a state is compared with the number of qubits, and the depth bound is logarithmic.</p>
+<div class="res theorem" id="r-B90b70205"><p class="rhead"><b>Theorem B <span class="alt">(Theorem LF 3.8)</span>.</b></p><div class="stmt"><p>There are a natural number \(k\ge1\), real numbers \(\varepsilon>0\), \(c>0\) and \(C\), an infinite set \(\mathcal N\) of positive natural numbers and, for every \(n\in\mathcal N\), a stabilizer Hamiltonian \(H_n\) on \(n\) qubits of locality \(k\) with \(m(n)\le C\,n\) terms, such that the following holds. If \(n\in\mathcal N\) with \(n\ge2\), and \(\rho\) is a density matrix on \(n\) qubits with \(\operatorname{energy}(H_n,\rho)\le\varepsilon n\), then \[\operatorname{depth}(\rho)\ge c\log n.\]</p></div></div><p class="note">The theorem is due to Anshu, Breuckmann and Nirkhe (2022). Their theorem speaks of commuting, frustration-free local Hamiltonians; the CSS type stated here is also that of the Hamiltonians they construct. The sizes range over an infinite set only, explicitness is not claimed, and the number of terms is bounded above but not below by a multiple of \(n\). The energy condition is not strict. The exact statement also takes \(m(n)\) and \(H_n\) to be defined for all natural numbers \(n\), with no condition outside \(\mathcal N\). The same statement is also numbered <a class="ext" href="../index.html#B29ad0946">[1, Theorem LF 3.11]</a>, with the same proof.</p><p class="srcl"><span class="lead">See more.</span> Anshu, Breuckmann, Nirkhe (2022), NLTS Hamiltonians from good quantum codes, pdf p. 3.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Anshu, Breuckmann and Nirkhe (2022, published 2023), for an explicit family. The statement here asserts only existence, for infinitely many sizes.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>There are a natural number \(k\ge1\) and real numbers \(\varepsilon>0\) and \(c>0\).</p>
+<p>There are also a set \(N\) of natural numbers, a function \(m\colon\mathbb N\to\mathbb N\), and for each natural number \(n\) an operator \(H_n\) on \(\mathcal H_{\operatorname{Fin}n}\).</p>
+<p>The following three conditions hold.</p>
+<p><ol>
+<li>The set \(N\) is infinite, and every \(n\in N\) is positive.</li>
+<li>For every \(n\in N\), \(H_n\) is a stabilizer Hamiltonian of locality \(k\) with \(m(n)\) terms, as in <a class="ext" href="../index.html#Bf0058807">[1, Definition LF 3.2]</a>.</li>
+<li>There is a real number \(C\) with \(m(n)\le C\,n\) for every \(n\in N\).</li>
+</ol>
+</p>
+<p>Moreover, let \(n\in N\) with \(n\ge2\), and let \(\rho\) be a density matrix on the bit strings on \(\operatorname{Fin}n\), as in <a class="ext" href="../index.html#B8bafd799">[3, Definition LF 1.14]</a>.</p>
+<p>Suppose that the energy of \(\rho\) for \(H_n\), as in <a class="ext" href="../index.html#B4a329fde">[3, Definition LF 1.15]</a>, is at most \(\varepsilon n\).</p>
+<p>Then \(c\log n\le d\) for every natural number \(d\) with \(\operatorname{depth}(\rho)\le d\), where the depth is as in <a class="ext" href="../index.html#B4e49cafa">[3, Definition LF 1.13]</a>.</p></div><p class="src"><a href="../index.html#B90b70205">Open Theorem LF 3.8 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.exists_stabilizer_hamiltonians_depth_log_proved</code> <span class="loc">Canon/Quantum/NLTS/Proofs/Depth.lean:25–52</span></summary><pre><code>/-- Proof of `exists_stabilizer_hamiltonians_depth_log`.
+
+Route: that of Anshu, Breuckmann and Nirkhe. The clustering of quantum Tanner codes, which they take
+from Leverrier and Zémor, is `NLTS.exists_clustered_css`, by small-set expansion; there the
+Ramanujan graphs are replaced by Cayley graphs of SL(3, p), whose mixing of small sets
+(`NLTS.exists_smallSetMixing_pair`) stands for the spectral bound and the expander mixing lemma, and
+the robust local codes by product-expanding ones (`NLTS.exists_productExpanding_codes`). Fact 3 and
+the gentle measurement lemma in it are replaced by the bound `NLTS.outMass_add_le` for two
+projections; the choice of a split into far clusters is `NLTS.cluster_dichotomy`, and that the
+outcomes split so in one of the two bases is part of `NLTS.exists_width_bound`. Fact 4 is replaced
+by the variance bound `NLTS.wellSpread_dist_le` for Lipschitz functions of the outcome, so no
+polynomial of the parent Hamiltonian is needed. -/
+theorem exists_stabilizer_hamiltonians_depth_log_proved :
+    ∃ k : ℕ, 1 ≤ k ∧ ∃ ε c : ℝ, 0 &lt; ε ∧ 0 &lt; c ∧
+      ∃ (N : Set ℕ) (m : ℕ → ℕ)
+        (H : ∀ n : ℕ, EuclideanSpace ℂ (Fin n → ZMod 2) →L[ℂ] EuclideanSpace ℂ (Fin n → ZMod 2)),
+        N.Infinite ∧ (∀ n ∈ N, 0 &lt; n) ∧
+        (∀ n ∈ N, IsStabilizerHamiltonian k (m n) (H n)) ∧
+        (∃ C : ℝ, ∀ n ∈ N, (m n : ℝ) ≤ C * n) ∧
+        ∀ n ∈ N, 2 ≤ n → ∀ ρ : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ,
+          IsDensityMatrix ρ → energy (H n) ρ ≤ ε * n →
+            ∀ d : ℕ, circuitDepth ρ ≤ d → c * Real.log n ≤ d :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A clustered family exists; this is the outcome of <a class="ext" href="../index.html#paper-lf-tanner">[2]</a>, in the form <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a>. Then <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> turns a clustered family into stabilizer Hamiltonians with the stated depth bound. The depth bound for a single clustered code is <a class="own" href="#r-Be9569758">Proposition LF 1.9</a>, from <a class="ext" href="../index.html#paper-lf-depth">[3]</a>. In this construction \(m(n)\le n\), so one may take \(C=1\). <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">Quantum.NLTS.exists_clusteredFamily</a>, there are \(w\), \(c_1&gt;0\) and \(c_2&gt;0\) such that \((w,c_1,c_2)\) is a clustered family. Apply <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> to it. It gives \(\varepsilon&gt;0\), \(c&gt;0\), a set \(N\), a function \(m\) and operators \(H_n\) with the properties of that result.</p>
+<p>We take \(k=\max(w,1)\), which is at least \(1\), and the same \(\varepsilon\), \(c\), \(N\), \(m\) and \(H\). The set \(N\) is infinite and consists of positive numbers. For \(n\in N\), the operator \(H_n\) is a stabilizer Hamiltonian of locality \(k\) with \(m(n)\) terms, as in <a class="ext" href="../index.html#Bf0058807">[1, Definition LF 3.2]</a>.</p>
+<p>We take the constant \(C=1\). Indeed \(m(n)\le n=1\cdot n\) for \(n\in N\).</p>
+<p>For the last statement, let \(n\in N\) with \(n\ge2\), and let \(\rho\) be a density matrix with energy at most \(\varepsilon n\). Let \(d\) be a natural number with \(\operatorname{depth}(\rho)\le d\). The depth bound of <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> gives \(c\log n\le d\). It does not use that \(\rho\) is a density matrix or that \(n\ge2\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/NLTS/Proofs/Depth.lean:25–52</span></summary><pre><code> by
+  obtain ⟨w, c₁, c₂, h₁, h₂, hfam⟩ := NLTS.exists_clusteredFamily
+  obtain ⟨ε, c, hε, hc, N, m, H, hinf, hpos, hstab, hm, hdepth⟩ :=
+    NLTS.depth_log_of_family h₁ h₂ hfam
+  exact ⟨max w 1, le_max_right _ _, ε, c, hε, hc, N, m, H, hinf, hpos, hstab,
+    ⟨1, fun n hn ↦ by rw [one_mul]; exact_mod_cast hm n hn⟩,
+    fun n hn _ ρ _ hE d hd ↦ hdepth n hn ρ hE d hd⟩</code></pre></details>
+<p><em>The NLTS statement.</em> The third theorem is phrased for local Hamiltonians in general. The energy is measured from the lowest level and compared with the number of terms.</p>
+<div class="res theorem" id="r-B0df0ac1b"><p class="rhead"><b>Theorem C <span class="alt">(Theorem LF 3.9)</span>.</b></p><div class="stmt"><p>There are a natural number \(k\ge1\), a real number \(\varepsilon>0\), an infinite set \(\mathcal N\) of positive natural numbers and, for every \(n\in\mathcal N\), a \(k\)-local Hamiltonian \(H_n\) on \(n\) qubits with \(m(n)\ge1\) terms, such that the following holds. For every natural number \(D\ge1\) there is \(n_0\) such that, for every \(n\in\mathcal N\) with \(n\ge n_0\) and every \(\rho\) on \(n\) qubits that is preparable in depth \(D\), \[\lambda_1(H_n)+\varepsilon\,m(n)&lt;\operatorname{energy}(H_n,\rho).\]</p></div></div><p class="note">This is a weaker version, in contrapositive form, of the theorem of Anshu, Breuckmann and Nirkhe (2022). It excludes each fixed depth, even with ancillas, where the source has a logarithmic lower bound. It does not assert that the Hamiltonians are explicit, frustration-free or commuting. Of the number of terms it asserts only \(m(n)\ge1\), so the statement by itself does not give an energy gap linear in \(n\). It fixes conventions that are implicit in the source: the systems are qubits, and the terms satisfy \(0\le h_j\le1\). It replaces the threshold \(\varepsilon n\) of the source by \(\lambda_1(H_n)+\varepsilon m(n)\). Unlike the conjecture of Freedman and Hastings (2014), it does not bound the number of terms that act on a qubit. The exact statement also takes \(m(n)\) and \(H_n\) to be defined for all natural numbers \(n\), with no condition outside \(\mathcal N\). The same statement is also numbered <a class="ext" href="../index.html#Be6ac6da7">[1, Theorem LF 3.12]</a>, with the same proof.</p><p class="srcl"><span class="lead">See more.</span> Anshu, Breuckmann, Nirkhe (2022), NLTS Hamiltonians from good quantum codes, pdf p. 3.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Anshu, Breuckmann and Nirkhe (2022, published 2023). Their theorem settles the NLTS conjecture of Freedman and Hastings. The statement here is weaker than that conjecture: it does not bound the number of terms that act on a qubit, and it measures energy in units of the number of terms, not of qubits.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>There are a natural number \(k\ge1\) and a real number \(\varepsilon>0\).</p>
+<p>There are also a set \(N\) of natural numbers, a function \(m\colon\mathbb N\to\mathbb N\), and for each natural number \(n\) an operator \(H_n\) on \(\mathcal H_{\operatorname{Fin}n}\).</p>
+<p>The set \(N\) is infinite, and every \(n\in N\) is positive.</p>
+<p>For every \(n\in N\) we have \(m(n)\ge1\), and \(H_n\) is a \(k\)-local Hamiltonian with \(m(n)\) terms, as in <a class="ext" href="../index.html#Bcd1c6b4e">[1, Definition LF 3.1]</a>.</p>
+<p>Moreover, for every natural number \(D\ge1\) there is a natural number \(n_0\) with the following property.</p>
+<p>Let \(n\in N\) with \(n\ge n_0\), and let \(\rho\) be a matrix on the bit strings on \(\operatorname{Fin}n\) that is preparable in depth \(D\), as in <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>.</p>
+<p>Then \(\lambda_1(H_n)+\varepsilon\,m(n)&lt;\operatorname{energy}(H_n,\rho)\).</p>
+<p>Here \(\lambda_1(H_n)\) is the lowest energy level, the level of index \(0\) in <a class="ext" href="../index.html#B7808dd9a">[3, Definition LF 1.16]</a>, and the energy is as in <a class="ext" href="../index.html#B4a329fde">[3, Definition LF 1.15]</a>.</p></div><p class="src"><a href="../index.html#B0df0ac1b">Open Theorem LF 3.9 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.nlts_conjecture_proved</code> <span class="loc">Canon/Quantum/NLTS/Proofs/Depth.lean:68–99</span></summary><pre><code>/-- Proof of `nlts_conjecture`.
+
+Route: that of Anshu, Breuckmann and Nirkhe, as for
+`exists_stabilizer_hamiltonians_depth_log_proved`. The clustering of quantum Tanner codes, due to
+Leverrier and Zémor, is `NLTS.exists_clustered_css`. In it Cayley graphs of SL(3, p) whose small
+sets mix (`NLTS.exists_smallSetMixing_pair`) stand for the Ramanujan graphs with their spectral
+bound and the expander mixing lemma, and product-expanding local codes
+(`NLTS.exists_productExpanding_codes`) for the robust ones. The uncertainty of the two bases is
+`NLTS.outMass_add_le`, without the gentle measurement lemma, and the split into far clusters
+`NLTS.cluster_dichotomy`. The depth of a circuit with spread outcomes is bounded by their variance
+(`NLTS.wellSpread_dist_le`, with the light cones of `NLTS.hasCone_circuit`), so neither the
+Chebyshev polynomials nor a bound on the number of ancillas is needed. The Hamiltonians
+(`NLTS.nlts_of_family`) have one zero term more, which makes the number of terms positive, and
+their least eigenvalue `0` is the lowest energy level (`energyLevel_zero_eq_of_isLeast`). -/
+theorem nlts_conjecture_proved :
+    ∃ k : ℕ, 1 ≤ k ∧ ∃ ε : ℝ, 0 &lt; ε ∧
+      ∃ (N : Set ℕ) (m : ℕ → ℕ)
+        (H : ∀ n : ℕ, EuclideanSpace ℂ (Fin n → ZMod 2) →L[ℂ] EuclideanSpace ℂ (Fin n → ZMod 2)),
+        N.Infinite ∧ (∀ n ∈ N, 0 &lt; n) ∧
+        (∀ n ∈ N, 1 ≤ m n ∧ IsQubitLocalHamiltonian k (m n) (H n)) ∧
+        ∀ D : ℕ, 1 ≤ D → ∃ n₀ : ℕ, ∀ n ∈ N, n₀ ≤ n →
+          ∀ ρ : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ, IsPreparableInDepth D ρ →
+            energyLevel (H n) ⟨0, Fintype.card_pos⟩ + ε * m n &lt; energy (H n) ρ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>As for Theorem B, one starts from the existence of a clustered family, which is the outcome of <a class="ext" href="../index.html#paper-lf-tanner">[2]</a> in the form <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a>. Then <a class="ext" href="../index.html#B96565699">[1, Proposition LF 3.7]</a>, which rests on <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a>, gives local Hamiltonians for which the least real eigenvalue plus \(\varepsilon m(n)\) lies strictly below the energy of every state preparable in depth \(D\), once \(n\) is large. A local Hamiltonian is self-adjoint, so its least real eigenvalue is the level \(\lambda_1(H_n)\) of <a class="ext" href="../index.html#B7808dd9a">[3, Definition LF 1.16]</a>. The depth bound for a single clustered code is <a class="own" href="#r-Be9569758">Proposition LF 1.9</a>, from <a class="ext" href="../index.html#paper-lf-depth">[3]</a>. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ref leanonly">Quantum.NLTS.exists_clusteredFamily</a>, there are \(w\), \(c_1&gt;0\) and \(c_2&gt;0\) such that \((w,c_1,c_2)\) is a clustered family. Apply <a class="ext" href="../index.html#B96565699">[1, Proposition LF 3.7]</a> to it. It gives \(\varepsilon&gt;0\), an infinite set \(N\) of positive numbers, a function \(m\) and operators \(H_n\).</p>
+<p>For \(n\in N\) we have \(m(n)\ge1\), and \(H_n\) is a \(\max(w,1)\)-local Hamiltonian with \(m(n)\) terms, as in <a class="ext" href="../index.html#Bcd1c6b4e">[1, Definition LF 3.1]</a>. We take \(k=\max(w,1)\), which is at least \(1\).</p>
+<p>Let \(D\ge1\). The same result gives \(n_0\) such that for every \(n\in N\) with \(n\ge n_0\) and every \(\rho\) preparable in depth \(D\), there is a least real eigenvalue \(\lambda\) of \(H_n\) with \(\lambda+\varepsilon\,m(n)&lt;\operatorname{energy}(H_n,\rho)\). We keep this \(n_0\).</p>
+<p>Fix such \(n\) and \(\rho\), and the corresponding \(\lambda\). By the definition of a local Hamiltonian, \(H_n\) is a sum of terms \(h_j\), each of which is self-adjoint. So \(H_n\) is self-adjoint.</p>
+<p>For a self-adjoint operator, the lowest energy level is its least real eigenvalue, by <a class="ref leanonly">Quantum.energyLevel_zero_eq_of_isLeast</a>. Hence the level of index \(0\), written \(\lambda_1(H_n)\), equals \(\lambda\).</p>
+<p>Rewriting \(\lambda\) as \(\lambda_1(H_n)\) in the inequality above gives \(\lambda_1(H_n)+\varepsilon\,m(n)&lt;\operatorname{energy}(H_n,\rho)\). Here the lowest level is that of <a class="ext" href="../index.html#B7808dd9a">[3, Definition LF 1.16]</a>, and the energy is that of <a class="ext" href="../index.html#B4a329fde">[3, Definition LF 1.15]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/NLTS/Proofs/Depth.lean:68–99</span></summary><pre><code> by
+  obtain ⟨w, c₁, c₂, h₁, h₂, hfam⟩ := NLTS.exists_clusteredFamily
+  obtain ⟨ε, hε, N, m, H, hinf, hpos, hloc, hD⟩ := NLTS.nlts_of_family h₁ h₂ hfam
+  refine ⟨max w 1, le_max_right _ _, ε, hε, N, m, H, hinf, hpos, hloc, fun D _ ↦ ?_⟩
+  obtain ⟨n₀, h₀⟩ := hD D
+  refine ⟨n₀, fun n hn hn₀ ρ hρ ↦ ?_⟩
+  obtain ⟨lam, hlam, hlt⟩ := h₀ n hn hn₀ ρ hρ
+  obtain ⟨-, h, hh, hsum⟩ := hloc n hn
+  have hsa : IsSelfAdjoint (H n) := hsum ▸ isSelfAdjoint_sum _ fun j _ ↦ (hh j).1.isSelfAdjoint
+  rwa [energyLevel_zero_eq_of_isLeast hsa hlam]</code></pre></details>
+<p><em>Remark.</em> Informally, Theorem C may be read off from Theorem B. The terms of a stabilizer Hamiltonian are projections with a common zero vector, so its lowest level is \(0\) <a class="ext" href="../index.html#Bf0058807">[1, Definition LF 3.2]</a>. A state preparable in a fixed depth \(D\) violates the conclusion of Theorem B when \(n\) is large, so its energy exceeds \(\varepsilon n\), and \(n\) is at least a fixed multiple of the number of terms. The passage from stabilizer to local Hamiltonians is <a class="ext" href="../index.html#B1b63cfa4">[1, Lemma LF 3.4]</a>, which views a stabilizer Hamiltonian with \(m\) terms as a local Hamiltonian with \(m+1\) terms. The proof of Theorem C follows the same lines, but through <a class="ext" href="../index.html#B96565699">[1, Proposition LF 3.7]</a>, which uses <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> and not the statement of Theorem B.</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Clustered codes from quantum Tanner codes</h2>
+<p>The main results leave us with two tasks: to construct a clustered family of codes, and to bound the depth of the low-energy states of its members. This section takes up the first, which is carried out in <a class="ext" href="../index.html#paper-lf-tanner">[2]</a>. The construction works first over a finite field of characteristic two and then passes to \(\mathbb F_2\).</p>
+<p><em>Two inputs.</em> The first input is a pair of local codes. Two check matrices form a dual pair when the kernel of each is the row space of the other <a class="ext" href="../index.html#B6c41530e">[2, Definition LF 2.1]</a>. By <a class="ext" href="../index.html#B9022a2fa">[2, Proposition LF 2.3]</a> there are, for every large length \(4r\), two dual pairs \((H_A,H_A')\) and \((H_B,H_B')\) of check matrices over a finite field of characteristic two, such that \(H_A\) and \(H_B'\) have \(3r\) rows, \(H_A'\) and \(H_B\) have \(r\) rows, and the pairs \((H_A,H_B)\) and \((H_A',H_B')\) are product-expanding in the sense of <a class="ext" href="../index.html#Bf3531681">[2, Definition LF 2.2]</a>, with a constant that does not depend on \(r\). The second input is a mixing property of small sets <a class="ext" href="../index.html#B3ff2a29c">[2, Definition LF 2.4]</a>. By <a class="ext" href="../index.html#Bbd3ef5c4">[2, Proposition LF 2.5]</a> there are families of left and right multiplications with this property in arbitrarily large finite groups.</p>
+<p><em>The square complex.</em> The two inputs are combined on a square complex built from such a group. A word on the squares has four views, one for each kind of corner, and each view is an array. The key estimate <a class="ext" href="../index.html#B7f991c7d">[2, Proposition LF 2.15]</a> concerns a word of small weight whose views at two of the four kinds of corner cannot be shortened by adding arrays with columns in one local code and rows in the other. It bounds the weight by a constant times the number of vertices of the other two kinds at which the view is not a sum of an array with columns in the first code and an array with rows in the second. Informally, a small word that cannot be shortened locally has many local defects for its weight, and this is the source of clustering.</p>
+<div class="res proposition" id="r-B7f7e87f1"><p class="rhead"><b>Proposition LF 2.17.</b></p><div class="stmt"><p>There are a finite field \(F\) of characteristic \(2\), a natural number \(w\) and real numbers \(c_1,c_2>0\) such that for every natural number \(N\) there are a finite set \(Q\) with \(|Q|\ge N\) and matrices \(H_X\) and \(H_Z\) over \(F\), with columns indexed by \(Q\) and rows indexed by finite sets \(\mathsf R\) and \(\mathsf R'\), with the following properties.<ul><li>\(H_XH_Z^{\mathsf T}=0\).</li><li>All rows and all columns of \(H_X\) and \(H_Z\) have Hamming weight at most \(w\).</li><li>\(4(|\mathsf R|+|\mathsf R'|)\le3|Q|\).</li><li>Both \((H_X,H_Z)\) and \((H_Z,H_X)\) are \((c_1,c_2)\)-clustering, in the sense of <a class="ext" href="../index.html#B2ae84753">[2, Definition LF 2.16]</a>.</li></ul></p></div></div><p class="note">The statement does not require \(w\ge1\). The condition is restored in the binary version below.</p><p class="firstp"><b>Remark.</b> As best we can tell, a binary result of this kind was first proved by Hopkins and Lin (2022), as small-set expansion of the quantum Tanner codes of Leverrier and Zémor (2022); Anshu, Breuckmann and Nirkhe (2022) proved a closely related clustering property. The statement here is a variant over some finite field of characteristic two, with a fixed bound on the number of checks.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>There are a finite field \(F\) of characteristic \(2\), a natural number \(w\) and real numbers \(c_1>0\) and \(c_2>0\) with the following property.</p>
+<p>For every natural number \(N\) there are finite types \(Q\), \(\mathsf R\) and \(\mathsf R'\).</p>
+<p>There are also matrices \(H_X\) over \(F\) with rows indexed by \(\mathsf R\) and \(H_Z\) with rows indexed by \(\mathsf R'\), both with columns indexed by \(Q\).</p>
+<p>The following conditions hold.</p>
+<p><ol>
+<li>\(N\le|Q|\) and \(H_XH_Z^{\mathsf T}=0\).</li>
+<li>Every row of \(H_X\) and every row of \(H_Z\) has Hamming weight at most \(w\).</li>
+<li>Every column of \(H_X\) and every column of \(H_Z\) has Hamming weight at most \(w\).</li>
+<li>\(4(|\mathsf R|+|\mathsf R'|)\le3|Q|\).</li>
+<li>Both \((H_X,H_Z)\) and \((H_Z,H_X)\) are \((c_1,c_2)\)-clustering, as in <a class="ext" href="../index.html#B2ae84753">[2, Definition LF 2.16]</a>.</li>
+</ol>
+</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The statement does not require \(w\ge 1\).</p><p class="src"><a href="../index.html#B7f7e87f1">Open Proposition LF 2.17 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.NLTS.exists_clustered_tanner_codes</code> <span class="loc">Canon/Lemmas/Quantum/NLTS/Tanner/Family.lean:59–148</span></summary><pre><code>/-- **Clustered quantum Tanner codes.** Over some finite field of characteristic two there are
+orthogonal pairs of check matrices of unbounded length with rows and columns of bounded weight, at
+most three checks for four coordinates, and clustering of both sides. -/
+theorem exists_clustered_tanner_codes :
+    ∃ (F : Type) (_ : Field F) (_ : Fintype F) (_ : DecidableEq F) (_ : CharP F 2) (w : ℕ)
+      (c₁ c₂ : ℝ), 0 &lt; c₁ ∧ 0 &lt; c₂ ∧ ∀ N : ℕ,
+      ∃ (Q R R' : Type) (_ : Fintype Q) (_ : Fintype R) (_ : Fintype R') (HX : Matrix R Q F)
+        (HZ : Matrix R' Q F), N ≤ Fintype.card Q ∧ HX * HZᵀ = 0 ∧
+        (∀ x, hammingNorm (HX x) ≤ w) ∧ (∀ x, hammingNorm (HZ x) ≤ w) ∧
+        (∀ q, hammingNorm (HX.col q) ≤ w) ∧ (∀ q, hammingNorm (HZ.col q) ≤ w) ∧
+        4 * (Fintype.card R + Fintype.card R') ≤ 3 * Fintype.card Q ∧
+        IsClustering HX HZ c₁ c₂ ∧ IsClustering HZ HX c₁ c₂ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(\kappa\) be the expansion constant of the local codes in <a class="ext" href="../index.html#B9022a2fa">[2, Proposition LF 2.3]</a>. One fixes a mixing parameter depending only on \(\kappa\) and applies <a class="ext" href="../index.html#Bbd3ef5c4">[2, Proposition LF 2.5]</a>. This gives a number \(r\), as large as the local codes and the choice of constants require, together with groups of arbitrarily large size. The field and the four local check matrices are then chosen for this single \(r\), so that they do not change as the group grows. The check matrices of the Tanner codes are formed on the square complex of the group. The proof checks that the constants of product expansion and of small-set mixing together satisfy the inequality required of the expansion parameters. Clustering of both sides then follows from product expansion of the two pairs of local codes; this step is not set out here. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We start from the product-expanding local codes. By <a class="ext" href="../index.html#B9022a2fa">[2, Proposition LF 2.3]</a>, there are \(\kappa&gt;0\) and \(R_0\) such that for every \(r\ge R_0\) there are a finite field \(F\) of characteristic \(2\) and matrices \(H_A,H_A',H_B,H_B'\) of the stated sizes. They form dual pairs \((H_A,H_A')\) and \((H_B,H_B')\), and the pairs \((H_A,H_B)\) and \((H_A',H_B')\) are \(\kappa\)-product-expanding.</p>
+<p>Now we fix the constants. Put \(M=3+2/\kappa\), \(\theta=\min\bigl(\kappa/(24M),1\bigr)\) and \(\varepsilon=\theta\kappa/(48M)\). All three are positive.</p>
+<p>Apply <a class="ext" href="../index.html#Bbd3ef5c4">[2, Proposition LF 2.5]</a> to \(\varepsilon\) and to the natural number \(\max(\max(R_0,1),\lceil1/\theta\rceil)\). It gives a number \(r\) that is at least this maximum, together with groups of arbitrarily large size. So \(r\ge R_0\), \(r\ge1\) and \(r\ge1/\theta\).</p>
+<p>Use \(r\) to take the field \(F\) and the four matrices from the first step. Put \(D=4r\), the number of columns. Then \(D&gt;0\).</p>
+<p>We check that \(\theta D\ge1\). Since \(r\ge1/\theta\), we have \(\theta r\ge1\). Hence \(\theta D=4\theta r\ge1\). This \(\theta D\) will be the threshold \(h\).</p>
+<p>We now state the constants of the conclusion. The weight bound is \(w=16r^2\). The first clustering constant is \(c_1=2\,(3+2D/(\kappa D))\,D^2\), the constant of <a class="ref leanonly">QuantumTanner.clusteringConst</a>. The second is \(c_2=\kappa\varepsilon/(2D)\). Both are positive.</p>
+<p>Let \(N\) be a natural number. Apply <a class="ext" href="../index.html#Bbd3ef5c4">[2, Proposition LF 2.5]</a> to get a finite group \(\Gamma\) with \(|\Gamma|\ge N\) and maps \(\alpha,\beta\colon\operatorname{Fin}(4r)\to\Gamma\). The left multiplications by the \(\alpha(a)\) and the right multiplications by the \(\beta(b)\) mix small sets with constants \((\varepsilon|\Gamma|,\,D\varepsilon)\).</p>
+<p>We check the expansion parameters of <a class="ref leanonly">QuantumTanner.ExpansionParameters</a> for \(\kappa\), \(\eta=\varepsilon|\Gamma|\), \(e=D\varepsilon\) and \(h=\theta D\). Positivity of \(\kappa\), mixing on both sides, \(e\ge0\) and \(h\ge1\) are already known. It remains to show \((3+2D/(\kappa D))\,(e+2h+4De/h)\le\kappa D/4\).</p>
+<p>The left side equals \(D\,(\varepsilon M+2\theta M+4\varepsilon M/\theta)\). We bound each of the three terms by \(\kappa/12\).</p>
+<p>Since \(\theta\le\kappa/(24M)\), we get \(2\theta M\le\kappa/12\). By the definition of \(\varepsilon\), we have \(4\varepsilon M/\theta=\kappa/12\) exactly. Finally \(\varepsilon M=\theta\kappa/48\le\kappa/12\) because \(\theta\le1\).</p>
+<p>So the left side is at most \(D\cdot 3\kappa/12=\kappa D/4\), as required.</p>
+<p>We also need \(2\,c_2\,|\Gamma|D^2\le\kappa D\,(\varepsilon|\Gamma|)\). The number of squares is \(|\Gamma|D^2\). We have \(2c_2|\Gamma|D^2=\kappa\varepsilon D|\Gamma|\), so the inequality holds with equality.</p>
+<p>Now we define the codes. The set \(Q\) of squares is \(\Gamma\times\operatorname{Fin}(4r)\times\operatorname{Fin}(4r)\). Let \(H_X\) be the matrix of checks at the corners \(g\) and \(\alpha(a)g\beta(b)\), built from \(H_A\) and \(H_B\). Let \(H_Z\) be the matrix of checks at the corners \(\alpha(a)g\) and \(g\beta(b)\), built from \(H_A'\) and \(H_B'\).</p>
+<p>These are the matrices of <a class="ref leanonly">QuantumTanner.evenChecks</a> and <a class="ref leanonly">QuantumTanner.oddChecks</a>. Each stacks two matrices of the form of <a class="ref leanonly">QuantumTanner.corner</a>, with rows indexed by a vertex and a pair of local checks.</p>
+<p>First, \(|Q|=|\Gamma|D^2\ge|\Gamma|\ge N\). Second, \(H_XH_Z^{\mathsf T}=0\) by <a class="ref leanonly">QuantumTanner.evenChecks_mul_transpose_oddChecks</a>, because \(H_AH_A'^{\mathsf T}=0\) and \(H_BH_B'^{\mathsf T}=0\) in the dual pairs of <a class="ext" href="../index.html#B6c41530e">[2, Definition LF 2.1]</a>.</p>
+<p>Next come the row weights. A row of either matrix is a check placed at one vertex. By <a class="ref leanonly">Quantum.NLTS.hammingNorm_corner_row_le</a>, such a row involves at most \(D\cdot D=16r^2\) squares. So every row has weight at most \(w\).</p>
+<p>Now the column weights. A column of a stacked matrix has weight equal to the sum of the weights of the two columns that are stacked, by <a class="ref leanonly">Quantum.NLTS.hammingNorm_col_fromRows</a>. By <a class="ref leanonly">Quantum.NLTS.hammingNorm_corner_col_le</a>, each of these is at most the product of the numbers of local rows. That product is \(3r\cdot r=3r^2\) for both kinds of matrix.</p>
+<p>So every column has weight at most \(6r^2\le16r^2=w\).</p>
+<p>Next we count the checks. Each of \(H_X\) and \(H_Z\) has \(2\cdot|\Gamma|\cdot3r\cdot r=6r^2|\Gamma|\) rows. So \(4(|\mathsf R|+|\mathsf R'|)=48r^2|\Gamma|=3\cdot16r^2|\Gamma|=3|Q|\).</p>
+<p>Finally the clustering. The pair \((H_X,H_Z)\) is \((c_1,c_2)\)-clustering by <a class="ref leanonly">QuantumTanner.isClustering_even</a>. It is applied to the dual pairs, the product expansion of \((H_A,H_B)\), the expansion parameters and the inequality on \(c_2\) above. The pair \((H_Z,H_X)\) is \((c_1,c_2)\)-clustering by <a class="ref leanonly">QuantumTanner.isClustering_odd</a>, which uses the product expansion of \((H_A',H_B')\). The clustering notion is that of <a class="ext" href="../index.html#B2ae84753">[2, Definition LF 2.16]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/NLTS/Tanner/Family.lean:59–148</span></summary><pre><code> by
+  obtain ⟨κ, hκ, R₀, hcodes⟩ := exists_productExpanding_codes
+  set M : ℝ := 3 + 2 / κ with hM
+  have hM0 : 0 &lt; M := by positivity
+  set θ : ℝ := min (κ / (24 * M)) 1 with hθdef
+  have hθ : 0 &lt; θ := lt_min (by positivity) one_pos
+  set ε : ℝ := θ * κ / (48 * M) with hεdef
+  have hε : 0 &lt; ε := by positivity
+  obtain ⟨r, hr, hmix⟩ := exists_smallSetMixing_pair ε hε (max (max R₀ 1) ⌈1 / θ⌉₊)
+  simp only [max_le_iff] at hr
+  obtain ⟨⟨hrR, hr1⟩, hrθ⟩ := hr
+  obtain ⟨F, _, _, _, _, HA, HA', HB, HB', hA, hB, hexp, hexp'⟩ := hcodes r hrR
+  have : Nonempty (Fin (4 * r)) := ⟨⟨0, by omega⟩⟩
+  set D : ℝ := ((4 * r : ℕ) : ℝ) with hDdef
+  have hD : 0 &lt; D := by rw [hDdef]; exact_mod_cast (by omega : 0 &lt; 4 * r)
+  have hh : 1 ≤ θ * D := by
+    have h1 : 1 / θ ≤ (r : ℝ) := (Nat.le_ceil _).trans (Nat.cast_le.2 hrθ)
+    rw [div_le_iff₀ hθ] at h1
+    rw [hDdef, Nat.cast_mul]
+    push_cast
+    nlinarith
+  refine ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, 16 * r * r,
+    clusteringConst (Fin (4 * r)) κ, κ * ε / (2 * D), ?_, by positivity, fun N =&gt; ?_⟩
+  · rw [clusteringConst, Fintype.card_fin]
+    positivity
+  obtain ⟨G, _, _, _, hN, α, β, hα, hβ⟩ := hmix N
+  have hpar : ExpansionParameters α β κ (ε * Fintype.card G) (D * ε) (θ * D) := by
+    refine ⟨hκ, hα, hβ, by positivity, hh, ?_⟩
+    rw [Fintype.card_fin, ← hDdef]
+    have h1 : 2 * θ * M ≤ κ / 12 := by
+      have := mul_le_mul_of_nonneg_right (min_le_left (κ / (24 * M)) 1) hM0.le
+      rw [← hθdef] at this
+      have h2 : κ / (24 * M) * M = κ / 24 := by field_simp
+      linarith
+    have h2 : 4 * ε / θ * M = κ / 12 := by rw [hεdef]; field_simp; ring
+    have h3 : ε * M ≤ κ / 12 := by
+      have : ε * M = θ * κ / 48 := by rw [hεdef]; field_simp
+      rw [this]
+      nlinarith [min_le_right (κ / (24 * M)) (1 : ℝ)]
+    have e : (3 + 2 * D / (κ * D)) * (D * ε + 2 * (θ * D) + 4 * D * (D * ε) / (θ * D)) =
+        D * (ε * M + 2 * θ * M + 4 * ε / θ * M) := by
+      rw [hM]; field_simp
+    rw [e]
+    nlinarith
+  have hc₂ : 2 * (κ * ε / (2 * D) * Fintype.card (G × Fin (4 * r) × Fin (4 * r))) ≤
+      κ * Fintype.card (Fin (4 * r)) * (ε * Fintype.card G) := by
+    rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_mul,
+      ← hDdef]
+    exact le_of_eq (by field_simp)
+  have hrow : ∀ (τ : Fin (4 * r) × Fin (4 * r) → Equiv.Perm G) {σ σ' : Type} [Fintype σ]
+      [Fintype σ'] (H : Matrix σ (Fin (4 * r)) F) (K : Matrix σ' (Fin (4 * r)) F)
+      (x : G × σ × σ'), hammingNorm (corner τ H K x) ≤ 16 * r * r := fun τ _ _ _ _ H K x =&gt;
+    (hammingNorm_corner_row_le τ H K x).trans (le_of_eq (by rw [Fintype.card_fin]; ring))
+  refine ⟨G × Fin (4 * r) × Fin (4 * r), _, _, inferInstance, inferInstance, inferInstance,
+    evenChecks α β HA HB, oddChecks α β HA' HB', ?_,
+    evenChecks_mul_transpose_oddChecks α β hA.mul_transpose hB.mul_transpose, ?_, ?_, ?_, ?_, ?_,
+    isClustering_even hA hB hexp hpar hc₂, isClustering_odd hA hB hexp' hpar hc₂⟩
+  · rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin]
+    exact hN.trans (Nat.le_mul_of_pos_right _ (by positivity))
+  · rintro (x | x)
+    · exact hrow (fun _ =&gt; Equiv.refl G) HA HB x
+    · exact hrow (fun p =&gt; (Equiv.mulLeft (α p.1)⁻¹).trans (Equiv.mulRight (β p.2)⁻¹)) HA HB x
+  · rintro (x | x)
+    · exact hrow (fun p =&gt; Equiv.mulLeft (α p.1)⁻¹) HA' HB' x
+    · exact hrow (fun p =&gt; Equiv.mulRight (β p.2)⁻¹) HA' HB' x
+  · intro q
+    rw [evenChecks, hammingNorm_col_fromRows]
+    refine (add_le_add (hammingNorm_corner_col_le _ _ _ q)
+      (hammingNorm_corner_col_le _ _ _ q)).trans ?_
+    simp only [Fintype.card_fin]
+    nlinarith
+  · intro q
+    rw [oddChecks, hammingNorm_col_fromRows]
+    refine (add_le_add (hammingNorm_corner_col_le _ _ _ q)
+      (hammingNorm_corner_col_le _ _ _ q)).trans ?_
+    simp only [Fintype.card_fin]
+    nlinarith
+  · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
+    exact le_of_eq (by ring)</code></pre></details>
+<p>The order of choices matters here. The local codes exist for every large \(r\), over a field that may depend on \(r\), whereas the codes of the family must share one field and one sparsity bound. Fixing \(r\) before the group grows achieves this <a class="own" href="#r-B7f7e87f1">Proposition LF 2.17</a>. What remains is to replace the field by \(\mathbb F_2\), since the checks of a qubit code are binary.</p>
+<div class="res proposition" id="r-B6de37ddb"><p class="rhead"><b>Proposition LF 2.18.</b></p><div class="stmt"><p>There are a natural number \(w\ge1\) and real numbers \(c_1,c_2>0\) such that for every natural number \(N\) there is a \(w\)-sparse CSS code \((H_X,H_Z)\) on \(n\ge N\) qubits with \(4(m_X+m_Z)\le3n\), for which both \((H_X,H_Z)\) and \((H_Z,H_X)\) are \((c_1,c_2)\)-clustering, in the sense of <a class="ext" href="../index.html#B2ae84753">[2, Definition LF 2.16]</a>.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Hopkins and Lin (2022), as small-set expansion of the quantum Tanner codes of Leverrier and Zémor (2022); Anshu, Breuckmann and Nirkhe (2022) proved a closely related clustering property. The statement here is a variant that fixes a bound on the number of checks.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>There are a natural number \(w\ge1\) and real numbers \(c_1>0\) and \(c_2>0\) with the following property.</p>
+<p>For every natural number \(N\) there are natural numbers \(n\), \(m_X\) and \(m_Z\) and matrices \(H_X\) and \(H_Z\) over \(\mathbb F_2\) with \(m_X\) and \(m_Z\) rows and \(n\) columns.</p>
+<p>The following conditions hold.</p>
+<p><ol>
+<li>\(N\le n\) and \(H_XH_Z^{\mathsf T}=0\).</li>
+<li>Every row of \(H_X\) and every row of \(H_Z\) has Hamming weight at most \(w\).</li>
+<li>Every column of \(H_X\) and every column of \(H_Z\) has Hamming weight at most \(w\).</li>
+<li>\(4(m_X+m_Z)\le3n\).</li>
+<li>Both \((H_X,H_Z)\) and \((H_Z,H_X)\) are \((c_1,c_2)\)-clustering, as in <a class="ext" href="../index.html#B2ae84753">[2, Definition LF 2.16]</a>.</li>
+</ol>
+</p></div><p class="src"><a href="../index.html#B6de37ddb">Open Proposition LF 2.18 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.NLTS.exists_clustered_css</code> <span class="loc">Canon/Lemmas/Quantum/NLTS/GoodCode.lean:20–63</span></summary><pre><code>/-- **A clustered family of binary CSS codes.** For some `w`, `c₁`, `c₂ &gt; 0` there are orthogonal
+pairs of binary check matrices of unbounded length with rows and columns of weight at most `w`, at
+most three checks for four qubits and both sides clustering with constants `c₁`, `c₂`. -/
+theorem exists_clustered_css :
+    ∃ (w : ℕ) (c₁ c₂ : ℝ), 1 ≤ w ∧ 0 &lt; c₁ ∧ 0 &lt; c₂ ∧
+      ∀ N : ℕ, ∃ (n mX mZ : ℕ) (HX : Matrix (Fin mX) (Fin n) (ZMod 2))
+        (HZ : Matrix (Fin mZ) (Fin n) (ZMod 2)), N ≤ n ∧ HX * HZᵀ = 0 ∧
+          (∀ a, hammingNorm (HX a) ≤ w) ∧ (∀ b, hammingNorm (HZ b) ≤ w) ∧
+          (∀ q, hammingNorm (HX.col q) ≤ w) ∧ (∀ q, hammingNorm (HZ.col q) ≤ w) ∧
+          4 * (mX + mZ) ≤ 3 * n ∧ IsClustering HX HZ c₁ c₂ ∧ IsClustering HZ HX c₁ c₂ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Take the field \(F\) and the matrices of <a class="own" href="#r-B7f7e87f1">Proposition LF 2.17</a>, with constants \(w,c_1,c_2\), and let \(m\) be the dimension of \(F\) over \(\mathbb F_2\). Multiplication by an element of \(F\) is a linear map of an \(m\)-dimensional binary space. Replacing each entry by an \(m\times m\) binary matrix of this map turns the pair into binary matrices. Bases that are dual for the trace are used for the two sides, so that the binary matrices remain orthogonal. The new constants are \(mw+1\), \(mc_1\) and \(c_2/m\), and the first is at least \(1\). The step that performs this replacement for the pair and keeps the required properties is not set out here. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="own" href="#r-B7f7e87f1">Proposition LF 2.17</a>, there are a finite field \(F\) of characteristic \(2\), a natural number \(w\) and constants \(c_1,c_2&gt;0\). For every \(N\) there is a pair of orthogonal check matrices over \(F\) with the listed properties.</p>
+<p>The field \(F\) is a vector space over \(\mathbb F_2\). Let \(m\) be its dimension. Then \(m\ge1\).</p>
+<p>We take the constants \(w'=mw+1\), \(c_1'=mc_1\) and \(c_2'=c_2/m\). They satisfy \(w'\ge1\), \(c_1'&gt;0\) and \(c_2'&gt;0\).</p>
+<p>Let \(N\) be a natural number. Take the matrices \(H_X\) and \(H_Z\) over \(F\), with columns indexed by \(Q\) and rows indexed by \(\mathsf R\) and \(\mathsf R'\), for this \(N\).</p>
+<p>Multiplication by an element of \(F\) is a linear map of the \(m\)-dimensional space over \(\mathbb F_2\). Replacing each entry by the \(m\times m\) binary matrix of this map turns the pair into binary matrices. This is <a class="ref leanonly">Quantum.NLTS.exists_binary_expansion</a>. It gives binary matrices \(B_X\) and \(B_Z\) whose columns are indexed by \(Q\times\operatorname{Fin}m\) and whose rows are indexed by \(\mathsf R\times\operatorname{Fin}m\) and \(\mathsf R'\times\operatorname{Fin}m\).</p>
+<p>They satisfy \(B_XB_Z^{\mathsf T}=0\). Every row and every column of them has weight at most \(m\) times the weight of the corresponding row or column over \(F\). Moreover, \((B_X,B_Z)\) and \((B_Z,B_X)\) are \((mc_1,c_2/m)\)-clustering, since \(c_1\ge0\).</p>
+<p>The index sets are not of the form \(\operatorname{Fin}k\). We rename them by bijections with \(\operatorname{Fin}n\), \(\operatorname{Fin}m_X\) and \(\operatorname{Fin}m_Z\). Here \(n=|Q|\,m\), \(m_X=|\mathsf R|\,m\) and \(m_Z=|\mathsf R'|\,m\).</p>
+<p>Renaming the coordinates of a vector does not change its Hamming weight, by <a class="ref leanonly">Quantum.NLTS.hammingNorm_comp_equiv</a>. So row and column weights are unchanged. Clustering does not depend on the names of rows and columns either, by <a class="ref leanonly">Quantum.NLTS.IsClustering.reindex</a>.</p>
+<p>We check the conditions. First, \(n=|Q|\,m\ge|Q|\ge N\), since \(m\ge1\). Renaming preserves the product, so the renamed matrices satisfy \(H_XH_Z^{\mathsf T}=0\), as the originals \(B_X\) and \(B_Z\) do.</p>
+<p>Second, a row or a column of the renamed matrices has weight at most \(m\) times a weight that is at most \(w\). So it is at most \(mw\), which is at most \(mw+1\).</p>
+<p>Third, \(4(m_X+m_Z)=4m(|\mathsf R|+|\mathsf R'|)\le3m|Q|=3n\), by the count of checks over \(F\). Fourth, both renamed pairs are \((mc_1,c_2/m)\)-clustering, as in <a class="ext" href="../index.html#B2ae84753">[2, Definition LF 2.16]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/NLTS/GoodCode.lean:20–63</span></summary><pre><code> by
+  obtain ⟨F, _, _, _, _, w, c₁, c₂, hc₁, hc₂, h⟩ := exists_clustered_tanner_codes
+  let : Algebra (ZMod 2) F := ZMod.algebra F 2
+  obtain ⟨m, hm⟩ : ∃ m, Module.finrank (ZMod 2) F = m := ⟨_, rfl⟩
+  have hm0 : 0 &lt; m := hm ▸ Module.finrank_pos
+  refine ⟨m * w + 1, m * c₁, c₂ / m, by omega, by positivity, by positivity, fun N =&gt; ?_⟩
+  obtain ⟨Q, R, R', _, _, _, HX, HZ, hN, horth, hrX, hrZ, hcX, hcZ, hcount, hclX, hclZ⟩ := h N
+  obtain ⟨BX, BZ, horth', hrX', hrZ', hcX', hcZ', hcl⟩ := exists_binary_expansion horth hm
+  classical
+  let eQ := Fintype.equivFin (Q × Fin m)
+  let eR := Fintype.equivFin (R × Fin m)
+  let eR' := Fintype.equivFin (R' × Fin m)
+  have hrow : ∀ {κ : Type} {k : ℕ} (e : κ ≃ Fin k) (B : Matrix κ (Q × Fin m) (ZMod 2))
+      (a : Fin k), hammingNorm (Matrix.reindex e eQ B a) = hammingNorm (B (e.symm a)) :=
+    fun e B a =&gt; hammingNorm_comp_equiv eQ.symm (B (e.symm a))
+  have hcol : ∀ {κ : Type} [Fintype κ] {k : ℕ} (e : κ ≃ Fin k)
+      (B : Matrix κ (Q × Fin m) (ZMod 2)) (q : Fin (Fintype.card (Q × Fin m))),
+      hammingNorm ((Matrix.reindex e eQ B).col q) = hammingNorm (B.col (eQ.symm q)) :=
+    fun e B q =&gt; hammingNorm_comp_equiv e.symm (B.col (eQ.symm q))
+  have hw : ∀ {x y : ℕ}, x ≤ m * y → y ≤ w → x ≤ m * w + 1 := fun hx hy =&gt;
+    (hx.trans (Nat.mul_le_mul_left m hy)).trans (Nat.le_succ _)
+  refine ⟨_, _, _, Matrix.reindex eR eQ BX, Matrix.reindex eR' eQ BZ, ?_, ?_,
+    fun a =&gt; (hrow eR BX a).trans_le (hw (hrX' _) (hrX _)),
+    fun a =&gt; (hrow eR' BZ a).trans_le (hw (hrZ' _) (hrZ _)),
+    fun q =&gt; (hcol eR BX q).trans_le (hw (hcX' _) (hcX _)),
+    fun q =&gt; (hcol eR' BZ q).trans_le (hw (hcZ' _) (hcZ _)), ?_,
+    ((hcl c₁ c₂ hc₁.le).1 hclX).reindex eR eR' eQ,
+    ((hcl c₁ c₂ hc₁.le).2 hclZ).reindex eR' eR eQ⟩
+  · rw [Fintype.card_prod, Fintype.card_fin]
+    exact hN.trans (Nat.le_mul_of_pos_right _ hm0)
+  · rw [Matrix.reindex_apply, Matrix.reindex_apply, Matrix.transpose_submatrix,
+      Matrix.submatrix_mul_equiv, horth', Matrix.submatrix_zero]
+    rfl
+  · simp only [Fintype.card_prod, Fintype.card_fin]
+    nlinarith</code></pre></details>
+<p>For binary matrices, the two clustering conditions are those recalled in Section 2. In that language <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a> provides a clustered family in the sense of <a class="ext" href="../index.html#Bfe804657">[1, Definition LF 3.5]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> The depth bound for low-energy states</h2>
+<p>The previous stage supplies clustered codes but says nothing about quantum states. We now bound from below the depth of any circuit that prepares a state of low energy for such a code. This stage is carried out in <a class="ext" href="../index.html#paper-lf-depth">[3]</a>, and it applies to every clustered code with \(4(m_X+m_Z)\le3n\), whatever its origin. Sparsity is not used in the statements.</p>
+<p><em>Width instead of depth.</em> The argument first bounds the width of a circuit, measured by the size of its light cones <a class="ext" href="../index.html#Bc05bba7f">[3, Definition LF 1.2]</a>. Its main tool is a variance bound, <a class="ext" href="../index.html#B4c7a87cd">[3, Proposition LF 1.7]</a>: if two sets of outcomes on some of the qubits each receive at least a given mass from the prepared state, then they must be close in Hamming distance. Clustering pulls in the opposite direction. Informally, if two words each violate few checks, then so does their sum. By the clustering condition, the two words are then either far apart or nearly equal modulo the row space of the other check matrix. The outcomes of measuring a low-energy state thus tend to fall into well-separated groups.</p>
+<div class="res proposition" id="r-B4d0c9aa3"><p class="rhead"><b>Proposition LF 1.8.</b></p><div class="stmt"><p>Let \(c_1,c_2>0\). There are real numbers \(\varepsilon>0\) and \(C>1\) with the following property. Let \((H_X,H_Z)\) be a \((c_1,c_2)\)-clustered CSS code on \(n\) qubits with \(4(m_X+m_Z)\le3n\). Let \(v\) be an injection of the \(n\) qubits into a finite set \(\iota\), let \(K\ge1\) be a natural number, and let \(U\) be a unitary on \(\mathcal H_\iota\) with light cones of size at most \(K\), as in <a class="ext" href="../index.html#Bc05bba7f">[3, Definition LF 1.2]</a>. Write \(x_v\) for the restriction of a bit string \(x\) on \(\iota\) along \(v\), and \(\mathsf H^{\otimes v}\) for the Hadamard transform of <a class="ext" href="../index.html#Bbe3d5ace">[3, Definition LF 1.5]</a>. If \[\sum_x|H_Zx_v|\,\|(U|0\cdots0\rangle)_x\|^2\le\varepsilon n\quad\text{and}\quad\sum_x|H_Xx_v|\,\|(\mathsf H^{\otimes v}U|0\cdots0\rangle)_x\|^2\le\varepsilon n,\] then \(n\le C\,K^2\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved, in a version about circuit depth, by Anshu, Breuckmann and Nirkhe (2022, published 2023). The statement here is a variant: it bounds the size of light cones, assumes a small-set form of clustering, and fixes an upper bound on the number of checks, which forces the rate of the code to be at least one quarter.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(c_1>0\) and \(c_2>0\) be real numbers.</p>
+<p>There are real numbers \(\varepsilon>0\) and \(C>1\) with the following property.</p>
+<p>Let \(\iota\) be a finite type with decidable equality, let \(n\), \(m_X\) and \(m_Z\) be natural numbers, and let \(H_X\) and \(H_Z\) be matrices over \(\mathbb F_2\) with \(m_X\) and \(m_Z\) rows and \(n\) columns.</p>
+<p>Suppose that \(H_XH_Z^{\mathsf T}=0\) and that \(4(m_X+m_Z)\le3n\).</p>
+<p>Suppose that both of the following clustering conditions hold.</p>
+<p><ol>
+<li>For every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) there is \(u\) with \(|x+uH_Z|\le c_1|H_Xx|\).</li>
+<li>For every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) there is \(u\) with \(|x+uH_X|\le c_1|H_Zx|\).</li>
+</ol>
+</p>
+<p>Let \(v\colon\operatorname{Fin}n\hookrightarrow\iota\) be an embedding, let \(U\) be a unitary operator on \(\mathcal H_\iota\), and let \(K\) be a natural number with \(K\ge1\).</p>
+<p>Suppose that \(U\) has light cones of size at most \(K\), as in <a class="ext" href="../index.html#Bc05bba7f">[3, Definition LF 1.2]</a>.</p>
+<p>For a bit string \(x\) on \(\iota\), write \(x_v\) for the vector \(j\mapsto x(v(j))\).</p>
+<p>Suppose that \(\sum_x|H_Zx_v|\,\|(U|0\cdots0\rangle)_x\|^2\le\varepsilon n\).</p>
+<p>Suppose also that \(\sum_x|H_Xx_v|\,\|(\mathsf H^{\otimes v}U|0\cdots0\rangle)_x\|^2\le\varepsilon n\), with \(\mathsf H^{\otimes v}\) as in <a class="ext" href="../index.html#Bbe3d5ace">[3, Definition LF 1.5]</a>.</p>
+<p>Then \(n\le C\,K^2\).</p></div><p class="src"><a href="../index.html#B4d0c9aa3">Open Proposition LF 1.8 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.NLTS.exists_width_bound</code> <span class="loc">Canon/Lemmas/Quantum/NLTS/Depth/WidthBound.lean:45–178</span></summary><pre><code>/-- **Width bound.** A circuit whose output has low energy for a clustered code of rate at least a
+quarter has width at least a constant times the square root of the number of qubits. -/
+theorem exists_width_bound {c₁ c₂ : ℝ} (hc₁ : 0 &lt; c₁) (hc₂ : 0 &lt; c₂) :
+    ∃ ε C : ℝ, 0 &lt; ε ∧ 1 &lt; C ∧ ∀ {ι : Type} [Fintype ι] [DecidableEq ι] {n mX mZ : ℕ}
+      (HX : Matrix (Fin mX) (Fin n) (ZMod 2)) (HZ : Matrix (Fin mZ) (Fin n) (ZMod 2)),
+      HX * HZ.transpose = 0 → 4 * (mX + mZ) ≤ 3 * n →
+      (∀ x : Fin n → ZMod 2, (hammingNorm x : ℝ) ≤ c₂ * n →
+        ∃ u, (hammingNorm (x + Matrix.vecMul u HZ) : ℝ) ≤ c₁ * hammingNorm (HX.mulVec x)) →
+      (∀ x : Fin n → ZMod 2, (hammingNorm x : ℝ) ≤ c₂ * n →
+        ∃ u, (hammingNorm (x + Matrix.vecMul u HX) : ℝ) ≤ c₁ * hammingNorm (HZ.mulVec x)) →
+      ∀ (v : Fin n ↪ ι) (U : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) (K : ℕ),
+        1 ≤ K → HasCone U K →
+        ∑ x, (hammingNorm (HZ.mulVec fun j ↦ x (v j)) : ℝ) *
+          ‖((U : QubitSpace ι →L[ℂ] QubitSpace ι) (EuclideanSpace.single 0 1)).ofLp x‖ ^ 2 ≤
+            ε * n →
+        ∑ x, (hammingNorm (HX.mulVec fun j ↦ x (v j)) : ℝ) *
+          ‖(((hadamardOn v * U : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :
+            QubitSpace ι →L[ℂ] QubitSpace ι) (EuclideanSpace.single 0 1)).ofLp x‖ ^ 2 ≤ ε * n →
+        (n : ℝ) ≤ C * (K : ℝ) ^ 2 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The constants are explicit: with \(\delta=\min(c_2/(4c_1),1/(512c_1))\) one takes \(\varepsilon=\delta/50\) and \(C=\max(6,100/c_2^2)\). For \(n\le5\) the bound is immediate. For \(n\ge6\) one considers the outcome distributions of the two unit vectors \(U|0\cdots0\rangle\) and \(\mathsf H^{\otimes v}U|0\cdots0\rangle\). If, for one of them, two sets of outcomes each receive mass at least \(1/50\) and all distances between the two sets exceed \(c_2n\), then the variance bound <a class="ext" href="../index.html#B4c7a87cd">[3, Proposition LF 1.7]</a> gives the conclusion. A Markov bound shows that the outcomes violating at most \(\delta n\) of the relevant checks carry mass at least \(49/50\). By clustering, the outcomes then either split in this way or concentrate, and an uncertainty relation between the two bases shows that they split in at least one of them. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Put \(\delta=\min\bigl(c_2/(4c_1),\,1/(512c_1)\bigr)\). It is positive. By the definition of the minimum, \(4c_1\delta\le c_2\) and \(512c_1\delta\le1\).</p>
+<p>We take \(\varepsilon=\delta/50\) and \(C=\max(6,\,100/c_2^2)\). Then \(\varepsilon&gt;0\) and \(C&gt;1\).</p>
+<p>Now let the data of the statement be given. Write \(\psi=U|0\cdots0\rangle\) and \(\varphi=\mathsf H^{\otimes v}U|0\cdots0\rangle\), where \(\mathsf H^{\otimes v}\) is as in <a class="ext" href="../index.html#Bbe3d5ace">[3, Definition LF 1.5]</a>. Both are unit vectors, since \(U\) and \(\mathsf H^{\otimes v}U\) are unitary.</p>
+<p>Suppose first that \(n\le5\). Then \(n\le6\le C\le CK^2\), because \(K\ge1\). So assume from now on that \(n\ge6\).</p>
+<p>Our first step handles a split of the outcomes. Let \(V\) be a unitary with light cones of size at most \(K\). Let \(\mathcal A\) and \(\mathcal B\) be sets of bit strings on \(\operatorname{Fin}n\) that each receive mass at least \(1/50\) from \(V|0\cdots0\rangle\) on the qubits \(v\). Suppose that \(d(a,b)&gt;c_2n\) for all \(a\in\mathcal A\) and \(b\in\mathcal B\). We claim that then \(n\le CK^2\).</p>
+<p>Put \(u=\lceil c_2n\rceil\). The distances are whole numbers larger than \(c_2n\), so they are at least \(u\). Apply <a class="ext" href="../index.html#B4c7a87cd">[3, Proposition LF 1.7]</a> with \(\mu=1/50\). It gives \(u^2/50\le2nK^2\).</p>
+<p>Since \(u\ge c_2n\), we get \(c_2^2n^2\le100\,nK^2\). Dividing by \(n&gt;0\) gives \(c_2^2n\le100K^2\). So \(n\le(100/c_2^2)K^2\le CK^2\).</p>
+<p>Our second step is a Markov bound. Let \(H\) be a matrix with \(n\) columns and let \(\chi\) be a unit vector. Suppose that \(\sum_x|Hx_v|\,\|\chi_x\|^2\le(\delta/50)\,n\). We claim that the outcomes \(z\) with \(|Hz|\le\delta n\) carry total mass at least \(49/50\).</p>
+<p>This is the Markov bound of <a class="ref leanonly">Quantum.NLTS.outMass_compl_le</a>, with the function \(z\mapsto|Hz|\), the threshold \(\delta n\) and the bound \(E=\delta n/50\). It gives mass at least \(1-E/(\delta n)=49/50\). The mass of a set is the sum of the masses of its elements, by <a class="ref leanonly">Quantum.NLTS.outMass_eq_sum_singleton</a>.</p>
+<p>Since \(H_XH_Z^{\mathsf T}=0\), transposing gives \(H_ZH_X^{\mathsf T}=0\).</p>
+<p>Now we apply the split-or-concentrate lemma <a class="ref leanonly">Quantum.NLTS.cluster_dichotomy</a> to \(H=H_Z\) and \(S=H_X\). Its clustering hypothesis is the second clustering condition. The weight is \(z\mapsto\operatorname{outMass}(\psi,v,\{z\})\), and its mass condition is the Markov bound for \(\psi\) and the hypothesis on \(H_Z\).</p>
+<p>The lemma gives two alternatives. In the second there are two sets of outcomes, each of mass at least \(1/50\), that are farther apart than \(c_2n\). Then our first step with \(V=U\) gives \(n\le CK^2\).</p>
+<p>In the first alternative there is a set \(S\) of outcomes with mass more than \(9/10\) for \(\psi\), and with \(|S|\le2^{m_X}\cdot\text{ball}\). Here \(\text{ball}\) is the number of bit strings \(x\) on \(\operatorname{Fin}n\) with \(256\,|x|\le n\).</p>
+<p>In the same way we apply the lemma to \(H=H_X\) and \(S=H_Z\), with the first clustering condition. The weight now comes from \(\varphi\), and the mass condition comes from the Markov bound for \(\varphi\) and the hypothesis on \(H_X\).</p>
+<p>In the second alternative there are two far sets of mass at least \(1/50\) for \(\varphi\). The unitary \(\mathsf H^{\otimes v}U\) has light cones of size at most \(1\cdot K=K\), by <a class="ref leanonly">Quantum.NLTS.hasCone_hadamardOn</a> and <a class="ref leanonly">Quantum.NLTS.HasCone.mul</a>. So our first step with \(V=\mathsf H^{\otimes v}U\) gives \(n\le CK^2\).</p>
+<p>It remains to rule out the case in which both states concentrate. Then there are sets \(S\) and \(T\). The set \(S\) has mass more than \(9/10\) for \(\psi\) and \(|S|\le2^{m_X}\cdot\text{ball}\). The set \(T\) has mass more than \(9/10\) for \(\varphi\) and \(|T|\le2^{m_Z}\cdot\text{ball}\). We derive a contradiction.</p>
+<p>The uncertainty relation <a class="ref leanonly">Quantum.NLTS.outMass_add_le</a> applies to \(\psi\), \(S\) and \(T\), since \(\varphi\) is the Hadamard transform of \(\psi\). It gives \(\tfrac9{10}+\tfrac9{10}&lt;1+\sqrt q\), where \(q=|S||T|/2^n\).</p>
+<p>So \(\sqrt q&gt;4/5\), and hence \(q\ge64/100\). We now show that \(q\) is much smaller.</p>
+<p>By <a class="ref leanonly">Quantum.NLTS.card_ball_le</a>, \(\text{ball}^{32}\le2^{2n}\). Since \(4(m_X+m_Z)\le3n\), we have \(32(m_X+m_Z)\le24n\).</p>
+<p>Hence the following chain holds.</p>
+<p>\[(|S||T|)^{32}\le\bigl(2^{m_X+m_Z}\,\mathrm{ball}^{2}\bigr)^{32}=2^{32(m_X+m_Z)}\,\mathrm{ball}^{32}\,\mathrm{ball}^{32}\le2^{24n}\cdot2^{2n}\cdot2^{2n}=2^{28n}.\]</p>
+<p>Dividing by \(2^{32n}\) gives \(q^{32}\le2^{-4n}\). Since \(n\ge6\), this is at most \(2^{-24}\).</p>
+<p>On the other hand \(q\ge64/100\) gives \(q^{32}\ge(64/100)^{32}\). A direct numerical check shows that \((64/100)^{32}&gt;2^{-24}\). This is a contradiction.</p>
+<p>So in every remaining case \(n\le CK^2\), which is the claim.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/NLTS/Depth/WidthBound.lean:45–178</span></summary><pre><code> by
+  set δ := min (c₂ / (4 * c₁)) (1 / (512 * c₁)) with hδdef
+  have hδ0 : 0 &lt; δ := lt_min (by positivity) (by positivity)
+  have hδ₁ : 4 * c₁ * δ ≤ c₂ := by
+    have := min_le_left (c₂ / (4 * c₁)) (1 / (512 * c₁))
+    rw [← hδdef, le_div_iff₀ (by positivity)] at this
+    linarith
+  have hδ₂ : 512 * c₁ * δ ≤ 1 := by
+    have := min_le_right (c₂ / (4 * c₁)) (1 / (512 * c₁))
+    rw [← hδdef, le_div_iff₀ (by positivity)] at this
+    linarith
+  refine ⟨δ / 50, max 6 (100 / c₂ ^ 2), by positivity,
+    lt_max_of_lt_left (by norm_num), ?_⟩
+  intro ι _ _ n mX mZ HX HZ hcomm hrate hclX hclZ v U K hK hU hEZ hEX
+  have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
+  have trivial_case : (n : ℝ) ≤ 6 → (n : ℝ) ≤ max 6 (100 / c₂ ^ 2) * (K : ℝ) ^ 2 := fun h ↦ by
+    refine le_trans (h.trans (le_max_left _ _)) (le_mul_of_one_le_right ?_ ?_)
+    · exact le_trans (by norm_num) (le_max_left _ _)
+    · nlinarith
+  rcases le_or_gt n 5 with hn | hn
+  · exact trivial_case (by exact_mod_cast hn.trans (by norm_num))
+  -- A basis in which the weight splits gives the bound.
+  have split_case : ∀ (V : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)), HasCone V K →
+      ∀ A B : Finset (Fin n → ZMod 2),
+      (1 / 50 : ℝ) ≤ outMass ((V : QubitSpace ι →L[ℂ] QubitSpace ι)
+        (EuclideanSpace.single 0 1)) v A →
+      (1 / 50 : ℝ) ≤ outMass ((V : QubitSpace ι →L[ℂ] QubitSpace ι)
+        (EuclideanSpace.single 0 1)) v B →
+      (∀ a ∈ A, ∀ b ∈ B, c₂ * Fintype.card (Fin n) &lt; (hammingDist a b : ℝ)) →
+      (n : ℝ) ≤ max 6 (100 / c₂ ^ 2) * (K : ℝ) ^ 2 := by
+    intro V hV A B hA hB hAB
+    have h := wellSpread_dist_le V hV v (u := ⌈c₂ * n⌉₊) (by norm_num) hA hB fun a ha b hb ↦ by
+      rw [Nat.ceil_le]
+      simpa using (hAB a ha b hb).le
+    rw [Fintype.card_fin] at h
+    have hceil : (c₂ * n) ^ 2 ≤ (⌈c₂ * n⌉₊ : ℝ) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) (Nat.le_ceil _) 2
+    have hn0 : (0 : ℝ) &lt; n := by exact_mod_cast (lt_trans (by norm_num) hn)
+    have key : c₂ ^ 2 * n ≤ 100 * (K : ℝ) ^ 2 := by
+      refine le_of_mul_le_mul_right ?_ hn0
+      calc c₂ ^ 2 * n * n = (c₂ * n) ^ 2 := by ring
+        _ ≤ (⌈c₂ * n⌉₊ : ℝ) ^ 2 := hceil
+        _ ≤ 100 * (K : ℝ) ^ 2 * n := by linarith
+    calc (n : ℝ) ≤ 100 / c₂ ^ 2 * (K : ℝ) ^ 2 := by
+          rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]; linarith
+      _ ≤ _ := by gcongr; exact le_max_right _ _
+  set ψ := (U : QubitSpace ι →L[ℂ] QubitSpace ι) (EuclideanSpace.single 0 1) with hψ
+  set V := hadamardOn v * U with hV
+  set φ := (V : QubitSpace ι →L[ℂ] QubitSpace ι) (EuclideanSpace.single 0 1) with hφ
+  have hnorm : ∀ W : unitary (QubitSpace ι →L[ℂ] QubitSpace ι),
+      ‖(W : QubitSpace ι →L[ℂ] QubitSpace ι) (EuclideanSpace.single 0 1)‖ = 1 := fun W ↦ by
+    rw [norm_unitary_apply, PiLp.norm_single]; simp
+  have hn0 : (0 : ℝ) &lt; n := by exact_mod_cast (lt_trans (by norm_num) hn)
+  have markov : ∀ {r : ℕ} (H : Matrix (Fin r) (Fin n) (ZMod 2)) (χ : QubitSpace ι), ‖χ‖ = 1 →
+      ∑ x, (hammingNorm (H.mulVec fun j ↦ x (v j)) : ℝ) * ‖χ.ofLp x‖ ^ 2 ≤ δ / 50 * n →
+      (49 / 50 : ℝ) ≤ ∑ z with (hammingNorm (H.mulVec z) : ℝ) ≤ δ * Fintype.card (Fin n),
+        outMass χ v {z} := by
+    intro r H χ hχ hE
+    rw [Fintype.card_fin, ← outMass_eq_sum_singleton]
+    refine le_trans (le_of_eq ?_) (outMass_compl_le χ hχ v
+      (fun z ↦ (hammingNorm (H.mulVec z) : ℝ)) (fun z ↦ Nat.cast_nonneg _)
+      (mul_pos hδ0 hn0) hE)
+    field_simp
+    ring
+  have hZX : HZ * HX.transpose = 0 := by
+    have := congrArg Matrix.transpose hcomm
+    rwa [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_zero] at this
+  rcases cluster_dichotomy HZ HX hZX hc₁.le
+      (fun x hx ↦ hclZ x (by simpa using hx)) hδ₁ hδ₂ hδ0.le (fun z ↦ outMass ψ v {z})
+      (markov HZ ψ (hnorm U) hEZ) with ⟨S, hS, hScard⟩ | ⟨A, B, hA, hB, hAB⟩
+  swap
+  · simp only [← outMass_eq_sum_singleton] at hA hB
+    exact split_case U hU A B hA hB hAB
+  rcases cluster_dichotomy HX HZ hcomm hc₁.le
+      (fun x hx ↦ hclX x (by simpa using hx)) hδ₁ hδ₂ hδ0.le (fun z ↦ outMass φ v {z})
+      (markov HX φ (hnorm V) hEX) with ⟨T, hT, hTcard⟩ | ⟨A, B, hA, hB, hAB⟩
+  swap
+  · simp only [← outMass_eq_sum_singleton] at hA hB
+    exact split_case V (by simpa using (hasCone_hadamardOn v).mul hU) A B hA hB hAB
+  -- Both bases concentrate: impossible for six or more qubits.
+  exfalso
+  simp only [← outMass_eq_sum_singleton] at hS hT
+  have hunc := outMass_add_le v ψ (hnorm U) S T
+  have hφψ : φ = ((hadamardOn v : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :
+      QubitSpace ι →L[ℂ] QubitSpace ι) ψ := rfl
+  rw [← hφψ, Fintype.card_fin] at hunc
+  set ball := (univ.filter fun x : Fin n → ZMod 2 ↦ 256 * hammingNorm x ≤ n).card with hball
+  simp only [Fintype.card_fin] at hScard hTcard
+  have hbb : ball ^ 32 ≤ 2 ^ (2 * n) := by
+    simpa [hball] using card_ball_le (κ := Fin n)
+  have hnat : (S.card * T.card) ^ 32 ≤ 2 ^ (28 * n) := by
+    calc (S.card * T.card) ^ 32 ≤ (2 ^ (mX + mZ) * (ball * ball)) ^ 32 := by
+          refine Nat.pow_le_pow_left ((Nat.mul_le_mul hScard hTcard).trans (le_of_eq ?_)) _
+          rw [pow_add]; ring
+      _ = 2 ^ (32 * (mX + mZ)) * (ball ^ 32 * ball ^ 32) := by
+          rw [mul_pow, mul_pow, ← pow_mul, mul_comm (mX + mZ) 32]
+      _ ≤ 2 ^ (24 * n) * (2 ^ (2 * n) * 2 ^ (2 * n)) := by
+          exact Nat.mul_le_mul (Nat.pow_le_pow_right (by norm_num) (by omega))
+            (Nat.mul_le_mul hbb hbb)
+      _ = 2 ^ (28 * n) := by rw [← pow_add, ← pow_add]; congr 1; ring
+  set q : ℝ := (S.card : ℝ) * T.card / 2 ^ n with hq
+  have hq0 : 0 ≤ q := by positivity
+  have hq32 : q ^ 32 ≤ (1 / 2 : ℝ) ^ 24 := by
+    have h₁ : ((S.card : ℝ) * T.card) ^ 32 ≤ (2 : ℝ) ^ (28 * n) := by exact_mod_cast hnat
+    rw [hq, div_pow, div_le_iff₀ (by positivity), ← pow_mul, div_pow, one_pow,
+      div_mul_eq_mul_div, one_mul, le_div_iff₀ (by positivity)]
+    calc ((S.card : ℝ) * T.card) ^ 32 * 2 ^ 24 ≤ (2 : ℝ) ^ (28 * n) * 2 ^ 24 := by gcongr
+      _ ≤ 2 ^ (n * 32) := by
+          rw [← pow_add]
+          exact pow_le_pow_right₀ (by norm_num) (by omega)
+  have hbig : (64 / 100 : ℝ) ≤ q := by
+    have h := Real.le_sqrt' (x := 4 / 5) (y := q) (by norm_num) |&gt;.1 (by linarith)
+    linarith
+  have : (64 / 100 : ℝ) ^ 32 ≤ q ^ 32 := pow_le_pow_left₀ (by norm_num) hbig 32
+  have hcontra : ((1 / 2 : ℝ) ^ 24) &lt; (64 / 100 : ℝ) ^ 32 := by norm_num
+  linarith</code></pre></details>
+<p>The two hypotheses of <a class="own" href="#r-B4d0c9aa3">Proposition LF 1.8</a> say that the prepared state violates few \(Z\)-checks on average in the computational basis, and few \(X\)-checks on average after the Hadamard transform. Together they amount to low energy for the code Hamiltonian. This observation leads from width to depth, and from pure states on a large register to reduced states.</p>
+<div class="res proposition" id="r-Be9569758"><p class="rhead"><b>Proposition LF 1.9.</b></p><div class="stmt"><p>Let \(c_1,c_2>0\). There are real numbers \(\varepsilon>0\) and \(K>1\) with the following property. Let \(C\) be a \((c_1,c_2)\)-clustered CSS code on \(n\) qubits with \(4(m_X+m_Z)\le3n\), let \(d\) be a natural number, and let \(\rho\) be a matrix on the bit strings of length \(n\) that is preparable in depth \(d\). If \(\operatorname{energy}(H_C,\rho)\le\varepsilon n\), then \[n\le K\,4^d.\]</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Anshu, Breuckmann and Nirkhe (2022, published 2023), as the logarithmic depth lower bound for low-energy states of CSS codes with clustering. The statement here is a variant, with a small-set form of the clustering condition and a fixed upper bound on the number of checks, which forces the rate to be at least one quarter.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(c_1>0\) and \(c_2>0\) be real numbers.</p>
+<p>There are real numbers \(\varepsilon>0\) and \(K>1\) with the following property.</p>
+<p>Let \(n\), \(m_X\) and \(m_Z\) be natural numbers and let \(C=(H_X,H_Z)\) be a CSS code on \(n\) qubits, as in <a class="ext" href="../index.html#Bae0b1151">[3, Definition LF 1.21]</a>.</p>
+<p>Suppose that \(4(m_X+m_Z)\le3n\).</p>
+<p>Suppose that both of the following clustering conditions hold.</p>
+<p><ol>
+<li>For every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) there is \(u\) with \(|x+uH_Z|\le c_1|H_Xx|\).</li>
+<li>For every \(x\in\mathbb F_2^n\) with \(|x|\le c_2n\) there is \(u\) with \(|x+uH_X|\le c_1|H_Zx|\).</li>
+</ol>
+</p>
+<p>Let \(d\) be a natural number and let \(\rho\) be a matrix on the bit strings on \(\operatorname{Fin}n\) that is preparable in depth \(d\), as in <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>.</p>
+<p>Suppose that the energy of \(\rho\) for the Hamiltonian of \(C\) is at most \(\varepsilon n\), as in <a class="ext" href="../index.html#B4a329fde">[3, Definition LF 1.15]</a>.</p>
+<p>Then \(n\le K\,4^{d}\).</p></div><p class="src"><a href="../index.html#Be9569758">Open Proposition LF 1.9 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.NLTS.exists_depth_bound</code> <span class="loc">Canon/Lemmas/Quantum/NLTS/Depth/Energy.lean:239–264</span></summary><pre><code>/-- **Low energy for a clustered code forces depth.** -/
+theorem exists_depth_bound {c₁ c₂ : ℝ} (hc₁ : 0 &lt; c₁) (hc₂ : 0 &lt; c₂) :
+    ∃ ε K : ℝ, 0 &lt; ε ∧ 1 &lt; K ∧ ∀ {n mX mZ : ℕ} (C : CSSCode n mX mZ),
+      4 * (mX + mZ) ≤ 3 * n →
+      (∀ x : Fin n → ZMod 2, (hammingNorm x : ℝ) ≤ c₂ * n →
+        ∃ u, (hammingNorm (x + Matrix.vecMul u C.HZ) : ℝ) ≤ c₁ * hammingNorm (C.HX.mulVec x)) →
+      (∀ x : Fin n → ZMod 2, (hammingNorm x : ℝ) ≤ c₂ * n →
+        ∃ u, (hammingNorm (x + Matrix.vecMul u C.HX) : ℝ) ≤ c₁ * hammingNorm (C.HZ.mulVec x)) →
+      ∀ (d : ℕ) (ρ : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) ℂ), IsPreparableInDepth d ρ →
+        energy C.hamiltonian ρ ≤ ε * n → (n : ℝ) ≤ K * (4 : ℝ) ^ d :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Take \(\varepsilon\) and \(K\) to be the two constants of <a class="own" href="#r-B4d0c9aa3">Proposition LF 1.8</a>. By <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>, \(\rho\) is the reduced state of \(\psi=U|0\cdots0\rangle\) for a circuit \(U\) of depth \(d\) on the \(n\) qubits and some ancillas. The energy of \(\rho\) is the sum of the average numbers of violated \(Z\)-checks and of violated \(X\)-checks, the latter after the Hadamard transform; this identity is a step not set out here. Both averages are non-negative, so each is at most \(\varepsilon n\), and <a class="own" href="#r-B4d0c9aa3">Proposition LF 1.8</a> applies. With light cones of size at most \(2^d\), its conclusion takes the stated form. The estimate for the light cones is likewise not set out here. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Apply the width bound <a class="own" href="#r-B4d0c9aa3">Proposition LF 1.8</a> to \(c_1\) and \(c_2\). It gives \(\varepsilon&gt;0\) and \(C&gt;1\). We take these as \(\varepsilon\) and \(K\).</p>
+<p>Let \(n\), \(m_X\), \(m_Z\), the code \(C=(H_X,H_Z)\), the depth \(d\) and the matrix \(\rho\) be as in the statement. By <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>, there are a number \(a\) of ancilla qubits and a circuit \(U\) of depth \(d\) on the \(n\) qubits and the ancillas. The matrix \(\rho\) is the reduced state of \(\psi=U|0\cdots0\rangle\) on the \(n\) physical qubits.</p>
+<p>The vector \(\psi\) has norm \(1\), because \(U\) is unitary and \(|0\cdots0\rangle\) has norm \(1\), by <a class="ref leanonly">Quantum.NLTS.norm_unitary_apply</a>.</p>
+<p>The energy of a circuit state for a code Hamiltonian counts the violated checks in both bases, by <a class="ref leanonly">Quantum.NLTS.energy_hamiltonian_reduced</a>. It is the sum of two terms. The first is \(\sum_x|H_Zx_v|\,\|\psi_x\|^2\), where \(v\) is the inclusion of the physical qubits of <a class="ref leanonly">Quantum.NLTS.physical</a>. The second is \(\sum_x|H_Xx_v|\,\|(\mathsf H^{\otimes v}\psi)_x\|^2\).</p>
+<p>Rewrite the hypothesis on the energy in this form. It says that the sum of the two terms is at most \(\varepsilon n\).</p>
+<p>Each of the two sums is non-negative, as a sum of products of weights and squared norms. So each of them is at most \(\varepsilon n\).</p>
+<p>A circuit of depth \(d\) has light cones of size at most \(2^d\), by <a class="ref leanonly">Quantum.NLTS.hasCone_circuit</a>. We take \(K'=2^d\), which is at least \(1\).</p>
+<p>Now all hypotheses of <a class="own" href="#r-B4d0c9aa3">Proposition LF 1.8</a> hold. They are the orthogonality \(H_XH_Z^{\mathsf T}=0\) of the code, the bound \(4(m_X+m_Z)\le3n\), the two clustering conditions, the light cones of \(U\), and the two bounds on the energy terms. So the width bound gives \(n\le C\,(2^d)^2\).</p>
+<p>Finally \((2^d)^2=4^d\). Hence \(n\le K\,4^d\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/NLTS/Depth/Energy.lean:239–264</span></summary><pre><code> by
+  obtain ⟨ε, K, hε, hK, h⟩ := exists_width_bound hc₁ hc₂
+  refine ⟨ε, K, hε, hK, fun {n mX mZ} C hrate hX hZ d ρ hρ hE ↦ ?_⟩
+  obtain ⟨a, U, hU, rfl⟩ := hρ
+  set ψ := (U : QubitSpace (Fin n ⊕ Fin a) →L[ℂ] QubitSpace (Fin n ⊕ Fin a))
+    (EuclideanSpace.single 0 1) with hψ
+  have hψn : ‖ψ‖ = 1 := by rw [hψ, norm_unitary_apply, PiLp.norm_single]; simp
+  rw [energy_hamiltonian_reduced C ψ hψn] at hE
+  have pos : ∀ (r : ℕ) (H : Matrix (Fin r) (Fin n) (ZMod 2)) (χ : QubitSpace (Fin n ⊕ Fin a)),
+      0 ≤ ∑ q, (hammingNorm (H.mulVec fun j ↦ q (.inl j)) : ℝ) * ‖χ.ofLp q‖ ^ 2 :=
+    fun r H χ ↦ sum_nonneg fun q _ ↦ by positivity
+  have hb := h C.HX C.HZ C.orthogonal hrate hX hZ (physical n a) U (2 ^ d) Nat.one_le_two_pow
+    (hasCone_circuit hU) (le_trans (le_add_of_nonneg_left (pos _ C.HX _)) hE)
+    (le_trans (le_add_of_nonneg_right (pos _ C.HZ ψ)) hE)
+  rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, mul_comm d 2, pow_mul] at hb
+  norm_num at hb
+  exact hb</code></pre></details>
+<p>The number of ancillas does not enter the bound. This is why the width bound is stated for a code placed inside a larger register <a class="own" href="#r-B4d0c9aa3">Proposition LF 1.8</a>, and why the notion of depth in Theorems B and C can allow any number of ancillas <a class="ext" href="../index.html#Beb325fd8">[3, Definition LF 1.12]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> From clustered families to the main theorems</h2>
+<p>The previous stage bounds the depth for one code at a time. It remains to combine this bound with the codes of Section 4 and to put the outcome in the form of the three theorems. This is done in <a class="ext" href="../index.html#paper-lf-nlts">[1]</a>.</p>
+<p><em>Theorem A: dimension.</em> We follow the proof of <a class="own" href="#r-B927ec45e">Theorem LF 3.3</a>. Choose for every \(N\) a code as in <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a>, and pass to a subsequence along which the length \(n\) is positive and strictly increasing. The ranks of the check matrices are at most \(m_X\) and \(m_Z\), so \[\dim C\ge n-(m_X+m_Z)\ge\tfrac14n.\] Hence one may take \(r=1/4\).</p>
+<p><em>Theorem A: distance.</em> The distance is finite. Otherwise the kernel of \(H_X\) would lie in the row space of \(H_Z\), and counting dimensions would give \(\dim C=0\). Let \(v\) be a vector of least weight among those that define the distance, and suppose that \(|v|\le c_2n\). If \(H_Zv=0\), clustering gives \(u\) with \(|v+uH_X|\le c_1|H_Zv|=0\), so \(v\) lies in the row space of \(H_X\), which was excluded. The other case is symmetric. So the distance exceeds \(c_2n\), and one may take \(\delta=c_2\) <a class="own" href="#r-B927ec45e">Theorem LF 3.3</a>.</p>
+<p><em>Theorem A: the Hamiltonian.</em> That the terms are commuting projections, and that the support of a term lies in the set of qubits where its check is non-zero, are steps used in the proof of <a class="own" href="#r-B927ec45e">Theorem LF 3.3</a> and not set out here. Given them, the row bound shows that each support has at most \(w\) elements. The column bounds for the two matrices show that each qubit lies in at most \(2w\) supports. The number of checks is at most \(n\), hence at most \(2wn\).</p>
+<p><em>Theorem B.</em> The reduction is <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a>: a clustered family yields stabilizer Hamiltonians for which low energy forces logarithmic depth. It follows from <a class="own" href="#r-Be9569758">Proposition LF 1.9</a> by a short calculation, applied to codes of length \(n\ge K^2\). If \(n\ge K^2\) and \(n\le K\,4^d\), then \(\sqrt n\le4^d\), and so \(d\ge\log n/(2\log4)\). The depth bound of <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> does not use that \(\rho\) is a density matrix or that \(n\ge2\); these hypotheses appear in Theorem B, but its proof does not need them <a class="own" href="#r-B90b70205">Theorem LF 3.8</a>.</p>
+<p><em>Theorem C.</em> The reduction is <a class="ext" href="../index.html#B96565699">[1, Proposition LF 3.7]</a>, which gives the NLTS statement for a clustered family with the least real eigenvalue in place of the lowest energy level. It takes the Hamiltonians of <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> and adds one zero term to each, so that the number of terms is positive <a class="ext" href="../index.html#B1b63cfa4">[1, Lemma LF 3.4]</a>. To conclude, one notes that a local Hamiltonian is a sum of self-adjoint terms and is therefore self-adjoint, so that the two numbers agree. This last identification is used in the proof of <a class="own" href="#r-B0df0ac1b">Theorem LF 3.9</a> as a step that is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> A guide to the background</h2>
+<p>Three papers carry out the proof. The first two are independent of each other, and the third draws on both.</p>
+<p><a class="ext" href="../index.html#paper-lf-tanner">[2]</a> constructs sparse binary CSS codes of unbounded length, with at most three checks for four qubits and with clustering of approximate code words on both sides. It uses product-expanding local codes and small-set mixing on a square complex. It supplies the whole of Section 4, and through <a class="own" href="#r-B6de37ddb">Proposition LF 2.18</a> the codes used for all three theorems.</p>
+<p><a class="ext" href="../index.html#paper-lf-depth">[3]</a> proves that a state of low energy for a clustered code needs a circuit with wide light cones, and hence logarithmic depth. It supplies Section 5, with <a class="own" href="#r-Be9569758">Proposition LF 1.9</a> as its outcome. It also contains the definitions of registers, operators, codes, energy and depth recalled in Section 2.</p>
+<p><a class="ext" href="../index.html#paper-lf-nlts">[1]</a> defines local and stabilizer Hamiltonians and clustered families, and proves the three main theorems from the two inputs above. It supplies Section 6. The reductions to look up there are <a class="ext" href="../index.html#Be82280fc">[1, Proposition LF 3.6]</a> for Theorem B and <a class="ext" href="../index.html#B96565699">[1, Proposition LF 3.7]</a> for Theorem C.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Good quantum codes, clustering and the NLTS theorem</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-lf-nlts"><em>The NLTS theorem for good quantum codes</em></a></li><li value="2"><a href="../index.html#paper-lf-tanner"><em>Clustered binary CSS codes from quantum Tanner codes</em></a></li><li value="3"><a href="../index.html#paper-lf-depth"><em>Qubit registers and logarithmic depth of low-energy states of clustered codes</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-abn-nlts-hamiltonians-good">Anshu, Breuckmann, Nirkhe (2022), NLTS Hamiltonians from good quantum codes. <a href="https://arxiv.org/abs/2206.13228">https://arxiv.org/abs/2206.13228</a></li><li id="lit-bravyi-hastings-short-proof-stability">Bravyi, Hastings (2011), A short proof of stability of topological order under local perturbations. <a href="https://arxiv.org/abs/1001.4363">https://arxiv.org/abs/1001.4363</a></li><li id="lit-rowell-wang-math-tqc">Rowell, Wang (2018), Mathematics of topological quantum computing. <a href="https://arxiv.org/abs/1705.06206">https://arxiv.org/abs/1705.06206</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Panteleev, Kalachev (2021), Asymptotically good quantum and locally testable classical LDPC codes</li><li>Anshu, Breuckmann, Nirkhe (2022), NLTS Hamiltonians from good quantum codes</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

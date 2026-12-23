@@ -1,0 +1,120 @@
+import Canon.Lemmas.InfinityCat.ColimitHomotopyCategory
+
+/-!
+# Pointwise tests for invertible 2-cells of quasicategories
+
+A 2-cell of the homotopy 2-category of quasicategories is invertible as soon as its restriction
+along every point of the source is.  Hence a jointly conservative family of functors detects
+invertible 2-cells, and a 2-cell between functors that preserve colimits is invertible as soon as
+it is invertible on objects from which the source is generated under colimits.
+
+These are the tests by which base-change maps and projection formula maps are shown invertible:
+locally on the target for the first, on generators for the second.
+-/
+
+universe w u
+
+open CategoryTheory SSet Simplicial MonoidalCategory CartesianMonoidalCategory
+
+noncomputable section
+
+namespace InfinityCat.TwoCells
+
+/-- The hom-categories of the bicategory of quasicategories. -/
+local instance homCategoryQCatPointwise (a b : SSet.QCat.{u}) : Category (a ⟶ b) :=
+  Bicategory.homCategory a b
+
+/-- The point, as a quasicategory. -/
+def pointQCat : SSet.QCat.{u} :=
+  ⟨Δ[0], ⟨fun _ _ _ _ _ => ⟨stdSimplex.isTerminalObj₀.from _,
+    stdSimplex.isTerminalObj₀.hom_ext _ _⟩⟩⟩
+
+variable {C D : SSet.QCat.{u}}
+
+/-- The functor from the point at a vertex. -/
+def pointMap (x : C.obj _⦋0⦌) : pointQCat ⟶ C := ObjectProperty.homMk (SSet.const x)
+
+/-- The component at `x` of the 2-cell of a homotopy is invertible exactly when the restriction
+of the 2-cell to the point `x` is. -/
+theorem isIso_pointMap_whiskerLeft_iff {f g : C ⟶ D} (h : C.obj ⊗ Δ[1] ⟶ D.obj)
+    (h₀ : ι₀ ≫ h = f.hom) (h₁ : ι₁ ≫ h = g.hom) (x : C.obj _⦋0⦌) :
+    IsIso (Bicategory.whiskerLeft (pointMap x) (twoCell h h₀ h₁)) ↔ IsInvertibleEdge
+      (Edge.mk' (SSet.yonedaEquiv (lift (SSet.const x) (𝟙 Δ[1]) ≫ h))) := by
+  have h₀' : ι₀ ≫ ((pointMap x).hom ▷ Δ[1]) ≫ h = (pointMap x ≫ f).hom := by
+    rw [ι₀_comp_assoc, h₀]
+    rfl
+  have h₁' : ι₁ ≫ ((pointMap x).hom ▷ Δ[1]) ≫ h = (pointMap x ≫ g).hom := by
+    rw [ι₁_comp_assoc, h₁]
+    rfl
+  rw [whiskerLeft_twoCell h h₀ h₁ (pointMap x) h₀' h₁']
+  have key : ∀ k : pointQCat.{u}.obj _⦋0⦌,
+      SSet.yonedaEquiv (lift (SSet.const k) (𝟙 Δ[1]) ≫ ((pointMap x).hom ▷ Δ[1]) ≫ h) =
+        SSet.yonedaEquiv (lift (SSet.const x) (𝟙 Δ[1]) ≫ h) := fun k => by
+    rw [lift_whiskerRight_assoc]
+    rfl
+  constructor
+  · intro hi
+    exact isInvertibleEdge_of_edge_eq (f := Edge.mk' _) (f' := Edge.mk' _) (key _)
+      (@isInvertibleTransformation_of_isIso_twoCell _ _ _ _ _ h₀' h₁' hi
+        (stdSimplex.obj₀Equiv.symm 0))
+  · intro hi
+    exact isIso_twoCell _ _ _ fun k =>
+      isInvertibleEdge_of_edge_eq (f := Edge.mk' _) (f' := Edge.mk' _) (key k).symm hi
+
+/-- A 2-cell of quasicategories is invertible as soon as its restriction to every point is. -/
+theorem isIso_of_forall_pointMap {f g : C ⟶ D} (m : f ⟶ g)
+    (hm : ∀ x, IsIso (Bicategory.whiskerLeft (pointMap x) m)) : IsIso m := by
+  obtain ⟨h, h₀, h₁, rfl⟩ := exists_twoCell_eq m
+  exact isIso_twoCell h h₀ h₁ fun x => (isIso_pointMap_whiskerLeft_iff h h₀ h₁ x).1 (hm x)
+
+/-- A family of functors that jointly detects invertible edges jointly detects invertible
+2-cells. -/
+theorem isIso_of_forall_whiskerRight {ι : Type w} {E : ι → SSet.QCat.{u}} (u : ∀ i, D ⟶ E i)
+    (hu : ∀ ⦃x y : D.obj _⦋0⦌⦄ (e : Edge x y),
+      (∀ i, IsInvertibleEdge (e.map (u i).hom)) → IsInvertibleEdge e)
+    {f g : C ⟶ D} (m : f ⟶ g) (hm : ∀ i, IsIso (Bicategory.whiskerRight m (u i))) : IsIso m := by
+  obtain ⟨h, h₀, h₁, rfl⟩ := exists_twoCell_eq m
+  refine isIso_twoCell h h₀ h₁ fun x => hu _ fun i => ?_
+  have := hm i
+  rw [twoCell_whiskerRight h h₀ h₁ (u i) (by rw [← Category.assoc, h₀]; rfl)
+    (by rw [← Category.assoc, h₁]; rfl)] at this
+  refine isInvertibleEdge_of_edge_eq (f := Edge.mk' _) ?_
+    (@isInvertibleTransformation_of_isIso_twoCell _ _ _ _ _ _ _ this x)
+  exact (congrArg SSet.yonedaEquiv (Category.assoc _ _ _).symm).trans
+    (SSet.yonedaEquiv_comp _ _)
+
+/-- A 2-cell between functors that carry a colimit cocone to colimit cocones is invertible at
+the vertex of the colimit as soon as it is invertible at the values of the diagram. -/
+theorem isIso_pointMap_whiskerLeft_of_isColimitCocone {f g : C ⟶ D} (m : f ⟶ g) {K : SSet.{u}}
+    {c : K ⊗ Δ[1] ⟶ C.obj} {x : C.obj _⦋0⦌} (hx : ι₁ ≫ c = SSet.const x)
+    (hf : IsColimitCocone (c ≫ f.hom) (f.hom.app _ x))
+    (hg : IsColimitCocone (c ≫ g.hom) (g.hom.app _ x))
+    (hm : ∀ k, IsIso (Bicategory.whiskerLeft (pointMap ((ι₀ ≫ c).app _ k)) m)) :
+    IsIso (Bicategory.whiskerLeft (pointMap x) m) := by
+  have := C.property
+  have := D.property
+  obtain ⟨h, h₀, h₁, rfl⟩ := exists_twoCell_eq m
+  refine (isIso_pointMap_whiskerLeft_iff h h₀ h₁ x).2
+    (IsColimitCocone.isInvertibleEdge_component h hx ?_ ?_ fun k =>
+      (isIso_pointMap_whiskerLeft_iff h h₀ h₁ _).1 (hm k))
+  · rw [h₀]
+    exact hf
+  · rw [h₁]
+    exact hg
+
+/-- **Invertibility on generators.**  Let the source be generated by the vertices in `G` under
+colimits of the shapes in `W`, and let two functors preserve these colimits.  A 2-cell between
+them is invertible as soon as it is invertible at the generators. -/
+theorem isIso_of_generators {f g : C ⟶ D} (m : f ⟶ g) (W : Set SSet.{u}) (G : Set (C.obj _⦋0⦌))
+    (hgen : ∀ P : Set (C.obj _⦋0⦌), G ⊆ P →
+      (∀ K ∈ W, ∀ (c : K ⊗ Δ[1] ⟶ C.obj) (x : C.obj _⦋0⦌), IsColimitCocone c x →
+        (∀ k, (ι₀ ≫ c).app _ k ∈ P) → x ∈ P) → ∀ x, x ∈ P)
+    (hf : ∀ K ∈ W, PreservesColimitsOfShape K f.hom)
+    (hg : ∀ K ∈ W, PreservesColimitsOfShape K g.hom)
+    (hm : ∀ x ∈ G, IsIso (Bicategory.whiskerLeft (pointMap x) m)) : IsIso m :=
+  isIso_of_forall_pointMap m fun x =>
+    hgen {x | IsIso (Bicategory.whiskerLeft (pointMap x) m)} hm
+      (fun K hK c y hc hk => isIso_pointMap_whiskerLeft_of_isColimitCocone m hc.1
+        (hf K hK c y hc) (hg K hK c y hc) hk) x
+
+end InfinityCat.TwoCells

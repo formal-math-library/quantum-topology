@@ -1,0 +1,6 @@
+import Canon.AlgebraicGeometry.IndCoh.SingularSupport.Codifferential
+import Canon.AlgebraicGeometry.IndCoh.SingularSupport.Codifferential.Sanity
+
+namespace RT.Witnesses.AlgebraicGeometry.IndCoh.SingularSupport.Codifferential
+
+end RT.Witnesses.AlgebraicGeometry.IndCoh.SingularSupport.Codifferential

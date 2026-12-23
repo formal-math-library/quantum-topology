@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.TC.Oriented.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.TC.Oriented.Statements</h1><p class="quiet">2 declarations. <a href="../../library/Canon/TensorCat/TC/Oriented/Statements.lean">Lean file</a></p><section id="TensorCat.exists_homotopyFixedPoint_of_isSpherical"><h2>oriented field theories from SO(3) homotopy fixed points for spherical fusion categories</h2><p class="lean">statement <code>TensorCat.exists_homotopyFixedPoint_of_isSpherical</code></p><p><b>Conjecture of Douglas, Schommer-Pries and Snyder</b> (Conjecture 15). Let <code>k</code> be a field of characteristic zero and <code>C</code> a fusion category over <code>k</code> with a spherical structure; the endomorphisms of its unit are the scalars, the unit being absolutely simple wherever the source speaks of a spherical structure. The symmetric monoidal 3-category <code>TC</code> of finite tensor categories over <code>k</code> exists, and there is a classifying pair of the inclusion of <code>SO(3)</code> in <code>O(3)</code>: a CW complex <code>X</code> with a vector bundle of rank 3 with inner product and a weakly contractible principal <code>SO(3)</code>-bundle <code>Q</code> over <code>X</code> mapping equivariantly to its orthonormal frames. Let <code>A</code> be <code>TC</code>. Its cells have a presentation by finite tensor categories, bimodule categories, functors and transformations; for every such presentation <code>P</code>, the category <code>C</code> is regarded as the object of <code>A</code> with the label <code>C</code>. The rotation group <code>SO(3)</code> acts through its inclusion in <code>O(3)</code> on the space of 3-framed field theories with values in <code>A</code>. Then:</p><ul><li>the object of <code>C</code> is fully dualizable in <code>A</code>;</li><li>there is a homotopy fixed point of <code>SO(3)</code> in that space whose underlying framed field theory has, at the point, a value equivalent to the object of <code>C</code>;</li><li>for every such homotopy fixed point <code>h</code> and every classifying pair of the inclusion of <code>SO(3)</code>, with its space <code>X</code>, its vector bundle <code>ζ</code> and its principal bundle <code>Q</code>, there is a field theory <code>Z</code> on the bordisms with an orientation, in the form of an <code>(X, ζ)</code>-structure, with values in <code>A</code>, that is a field theory of <code>h</code>: the map of the cobordism hypothesis for oriented manifolds, the restriction along the frames of <code>Q</code>, sends <code>Z</code> into the path component of <code>h</code>; and the value of <code>Z</code> at the point framed by the image of any point of <code>Q</code> is equivalent to the object of <code>C</code>.</li></ul><dl><dt>See more</dt><dd><a href="../s/dsps-dualizable-tensor-categories.html">Douglas, Schommer-Pries, Snyder (2020)</a> p.18</dd><dt>Catalogue</dt><dd>qt-prop-spherical-fusion-categories-admit-so-3-homotopy-fixed-point</dd><dt>First proved or stated (we believe)</dt><dd>Douglas, Schommer-Pries, Snyder (2013), Dualizable tensor categories [conjecture]; Freed, Scheimbauer, Teleman (2026), Fully local Reshetikhin–Turaev theories [spherical structures and SO(3)-invariance data].</dd><dt>Convention</dt><dd><code>C</code> is an object of <code>TC</code> by any labelling of the cells of <code>TC</code> that respects identities, composites and products; spherical structures need an absolutely simple unit (p. 10): End(1) = k; K(TC) with O(3)-action: 3-framed theories; orientations: (X, ζ)-structures for SO(3)</dd></dl><details><summary>Lean code <span class="count">61 lines</span></summary><pre><code>theorem exists_homotopyFixedPoint_of_isSpherical (k : Type) [Field k] [CharZero k]
+    (C : FinTensorCat.{0, 0, 1} k) [RightRigidCategory C.carrier] [PivotalCategoryB C.carrier]
+    [IsSpherical C.carrier] [IsFusion k C.carrier] :
+    (∃ A : SegalGamma ⥤ NUpleSimplicialSpace.{0} 3, IsTC k A) ∧
+      (∃ (X Q : Type) (_ : TopologicalSpace X) (_ : T2Space X)
+          (_ : Topology.CWComplex (Set.univ : Set X)) (_ : TopologicalSpace Q)
+          (_ : MulAction (Matrix.rotationGroup 3) Q)
+          (_ : ContinuousSMul (Matrix.rotationGroup 3) Q)
+          (E : X → Type) (_ : ∀ x, NormedAddCommGroup (E x))
+          (_ : ∀ x, InnerProductSpace ℝ (E x))
+          (_ : TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 3)) E))
+          (_ : FiberBundle (EuclideanSpace ℝ (Fin 3)) E)
+          (_ : VectorBundle ℝ (EuclideanSpace ℝ (Fin 3)) E)
+          (_ : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3)) E)
+          (pr : Q → X) (φ : Q → (Bundle.orthonormalFrameBundle 3 E).TotalSpace),
+          Bundle.IsClassifyingReduction
+            (Matrix.rotationGroup.inclusion 3 :
+              Matrix.rotationGroup 3 →* Matrix.orthogonalGroup (Fin 3) ℝ) pr φ) ∧
+      ∀ A : SegalGamma ⥤ NUpleSimplicialSpace.{0} 3, IsTC k A →
+        Nonempty (TCPresentation k A) ∧ ∀ P : TCPresentation k A,
+        letI := HigherBord.PBordFrGamma.symmMonoidalFunModObj.compHom 3 A
+          (Matrix.rotationGroup.inclusion 3)
+        IsFullyDualizable A (P.obj C) ∧
+        (∃ h : (homotopyFixedPoints
+              (ContinuousMap.yonedaPresheaf extSimplexTop (Matrix.rotationGroup 3))
+              (symmMonoidalFun (HigherBord.PBordFrGamma 3 3) A).core) _⦋0⦌,
+            IsEquivalentObj (A.obj (1 : ℕ))
+              ((HigherBord.PBordFrGamma.evalPoint 3 A).app (op ⦋0⦌)
+                ((homotopyFixedPoints.forget _ _).app (op ⦋0⦌) h))
+              (P.obj C)) ∧
+          ∀ h : (homotopyFixedPoints
+              (ContinuousMap.yonedaPresheaf extSimplexTop (Matrix.rotationGroup 3))
+              (symmMonoidalFun (HigherBord.PBordFrGamma 3 3) A).core) _⦋0⦌,
+            IsEquivalentObj (A.obj (1 : ℕ))
+                ((HigherBord.PBordFrGamma.evalPoint 3 A).app (op ⦋0⦌)
+                  ((homotopyFixedPoints.forget _ _).app (op ⦋0⦌) h))
+                (P.obj C) →
+              ∀ {X Q : Type} [TopologicalSpace X] [T2Space X]
+                [Topology.CWComplex (Set.univ : Set X)] [TopologicalSpace Q]
+                [MulAction (Matrix.rotationGroup 3) Q]
+                [ContinuousSMul (Matrix.rotationGroup 3) Q]
+                (E : X → Type) [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
+                [TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 3)) E)]
+                [FiberBundle (EuclideanSpace ℝ (Fin 3)) E]
+                [VectorBundle ℝ (EuclideanSpace ℝ (Fin 3)) E]
+                [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3)) E]
+                (pr : Q → X) (φ : Q → (Bundle.orthonormalFrameBundle 3 E).TotalSpace)
+                (hφ : Bundle.IsClassifyingReduction
+                  (Matrix.rotationGroup.inclusion 3 :
+                    Matrix.rotationGroup 3 →* Matrix.orthogonalGroup (Fin 3) ℝ) pr φ),
+                  ∃ Z : (symmMonoidalFun
+                      (HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 3)) E 3 3) A).Obj,
+                    HigherBord.PBordStrGamma.IsTheoryOfFixedPoint
+                        (Matrix.rotationGroup.inclusion 3) E hφ Z h ∧
+                      ∀ q : Q,
+                        IsEquivalentObj (A.obj (1 : ℕ))
+                          ((HigherBord.PBordStrGamma.evalPoint
+                            ((Bundle.orthonormalFrameBundle 3 E).proj (φ q)) (φ q).snd A).app
+                            (op ⦋0⦌) Z)
+                          (P.obj C) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let <code>k</code> be a field of characteristic zero. Let <code>C</code> be a finite tensor category over <code>k</code> that is right rigid, pivotal, spherical and fusion (<code>IsFusion</code>). The statement is a conjunction of three claims. First, there is a functor <code>A</code> from <code>SegalGamma</code> to 3-uple simplicial spaces that satisfies <code>IsTC k A</code>, that is, <code>A</code> is a symmetric monoidal 3-category of finite tensor categories over <code>k</code>. Second, there is a classifying reduction for the inclusion of the rotation group SO(3) in O(3). Its data are as follows. There is a Hausdorff space <code>X</code> with a CW complex structure, and a real vector bundle <code>E</code> of rank 3 over <code>X</code> with a continuous inner product. There is a space <code>Q</code> with a continuous action of SO(3), a map <code>pr</code> from <code>Q</code> to <code>X</code>, and a map <code>φ</code> from <code>Q</code> to the total space of the orthonormal frame bundle of <code>E</code>. The maps <code>pr</code> and <code>φ</code> satisfy <a href="../d/Canon.Topology.ClassifyingReduction.html#Bundle.IsClassifyingReduction"><code>Bundle.IsClassifyingReduction</code></a> for the inclusion. Third, let <code>A</code> be any functor that satisfies <code>IsTC k A</code>. Then <code>A</code> has at least one presentation <code>TCPresentation k A</code>, and the following holds for every such presentation <code>P</code>. Let SO(3) act, through its inclusion in O(3), on the space of 3-framed field theories with values in <code>A</code>. (a) The object <code>P.obj C</code> is fully dualizable in <code>A</code>. (b) There is a homotopy fixed point of this action whose underlying framed field theory has a value at the point equivalent to <code>P.obj C</code>. (c) Let <code>h</code> be any homotopy fixed point with the property in (b), and take any classifying reduction with data <code>X</code>, <code>Q</code>, <code>E</code>, <code>pr</code> and <code>φ</code> as in the second claim. Then there is a symmetric monoidal field theory <code>Z</code> with values in <code>A</code>, defined on the 3-dimensional bordisms with the structure given by <code>X</code> and <code>E</code>. This <code>Z</code> is a theory of the fixed point <code>h</code> in the sense of <a href="../d/Canon.Bordism.Higher.FixedPointTheory.html#HigherBord.PBordStrGamma.IsTheoryOfFixedPoint"><code>HigherBord.PBordStrGamma.IsTheoryOfFixedPoint</code></a>. Also, for every <code>q</code> in <code>Q</code>, the value of <code>Z</code> at the point with the structure given by the base point and frame of <code>φ q</code> is equivalent to <code>P.obj C</code>.</p></details><details><summary>Serious findings of earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>missing proof of agreement</b><p>The source has one specific symmetric monoidal 3-category of finite tensor categories, built by a known construction. The library does not build it. It says 'any structure whose cells, compositions and products look like this' and states the conjecture for every such structure. Those listed properties are a theorem the source quotes about its 3-category, not its definition. Nowhere does the library prove that they pin the 3-category down, so the statement may quantify over objects that are not the source's. The probe does not settle this either way.</p></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/dsps-fusion-dualizable.html">Dualizability of finite tensor categories and 3d field theories</a></li></ul></details></section><section id="TensorCat.exists_homotopyFixedPoint_isScalar_isManifoldInvariant"><h2>state sum values of oriented field theories from spherical fusion categories</h2><p class="lean">statement <code>TensorCat.exists_homotopyFixedPoint_isScalar_isManifoldInvariant</code></p><p><b>Conjecture of Douglas, Schommer-Pries and Snyder</b>: the oriented field theory of a spherical fusion category is the state sum. Let <code>k</code> be an algebraically closed field of characteristic zero and <code>C</code> a fusion category over <code>k</code> with a spherical structure. The symmetric monoidal 3-category <code>TC</code> of finite tensor categories over <code>k</code> exists, and there is a classifying pair of the inclusion of <code>SO(3)</code> in <code>O(3)</code>: a CW complex with a vector bundle of rank 3 with inner product and a weakly contractible principal <code>SO(3)</code>-bundle over it mapping equivariantly to its orthonormal frames. Let <code>A</code> be <code>TC</code>. Its cells have a presentation by finite tensor categories, bimodule categories, functors and transformations; for every such presentation <code>P</code>, the category <code>C</code> is regarded as the object of <code>A</code> with the label <code>C</code>. Let <code>SO(3)</code> act through its inclusion in <code>O(3)</code> on the space of 3-framed field theories with values in <code>A</code>. Then the object of <code>C</code> is fully dualizable in <code>A</code>, and there is a homotopy fixed point <code>h</code> of <code>SO(3)</code> in that space with these properties:</p><ul><li>it is a fixed-point structure on <code>C</code>: its underlying framed field theory has, at the point, a value equivalent to the object of <code>C</code>;</li><li>for every classifying pair of the inclusion of <code>SO(3)</code>, with its principal bundle <code>Q</code>, there is a field theory <code>Z</code> on the bordisms with an orientation, with values in <code>A</code>, that is a field theory of <code>h</code>, the map of the cobordism hypothesis for oriented manifolds, the restriction along the frames of <code>Q</code>, sending <code>Z</code> into the path component of <code>h</code>, and whose value on every closed oriented 3-manifold is its state sum invariant: every closed 3-manifold <code>M</code> with an orientation <code>o</code> is some 3-morphism of the bordism category, the manifold <code>(M, o)</code> has exactly one state sum invariant <code>z</code> for <code>C</code>, computed with one simple object from each isomorphism class, and the value of <code>Z</code> at every 3-morphism <code>p</code> that is <code>(M, o)</code> is the scalar <code>z</code>: the closed 3-morphism <code>p</code> goes to the 3-morphism of <code>z</code> times the identity transformation of the identity functor of the category of finite-dimensional vector spaces, a 3-endomorphism of the identity 2-morphism of the identity 1-morphism of the unit object, read as a loop at the unit along the equivalences of the presentation.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-newst-046</dd><dt>Convention</dt><dd>TC is <code>IsTC</code>, and C its object by any presentation (cells, identities, composites, products), so also the source's; that these fix A is neither proved nor used; all classifying pairs of SO(3), both claimed to exist; dualizables with SO(3)-action: 3-framed theories, by value at the point; scalars: up to equivalences of P.</dd><dt>First proved or stated (we believe)</dt><dd>Douglas, Schommer-Pries, Snyder (2013), Dualizable tensor categories [fixed point part, as a conjecture]; Freed, Scheimbauer, Teleman (2026), Fully local Reshetikhin–Turaev theories [fixed point part].</dd></dl><details><summary>Lean code <span class="count">64 lines</span></summary><pre><code>theorem exists_homotopyFixedPoint_isScalar_isManifoldInvariant (k : Type) [Field k]
+    [IsAlgClosed k] [CharZero k]
+    (C : FinTensorCat.{0, 0, 1} k) [RightRigidCategory C.carrier] [PivotalCategoryB C.carrier]
+    [IsSpherical C.carrier] [IsFusion k C.carrier] :
+    (∃ A : SegalGamma ⥤ NUpleSimplicialSpace.{0} 3, IsTC k A) ∧
+      (∃ (X Q : Type) (_ : TopologicalSpace X) (_ : T2Space X)
+          (_ : Topology.CWComplex (Set.univ : Set X)) (_ : TopologicalSpace Q)
+          (_ : MulAction (Matrix.rotationGroup 3) Q)
+          (_ : ContinuousSMul (Matrix.rotationGroup 3) Q)
+          (E : X → Type) (_ : ∀ x, NormedAddCommGroup (E x))
+          (_ : ∀ x, InnerProductSpace ℝ (E x))
+          (_ : TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 3)) E))
+          (_ : FiberBundle (EuclideanSpace ℝ (Fin 3)) E)
+          (_ : VectorBundle ℝ (EuclideanSpace ℝ (Fin 3)) E)
+          (_ : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3)) E)
+          (pr : Q → X) (φ : Q → (Bundle.orthonormalFrameBundle 3 E).TotalSpace),
+          Bundle.IsClassifyingReduction
+            (Matrix.rotationGroup.inclusion 3 :
+              Matrix.rotationGroup 3 →* Matrix.orthogonalGroup (Fin 3) ℝ) pr φ) ∧
+      ∀ A : SegalGamma ⥤ NUpleSimplicialSpace.{0} 3, IsTC k A →
+        Nonempty (TCPresentation k A) ∧ ∀ P : TCPresentation k A,
+        letI := HigherBord.PBordFrGamma.symmMonoidalFunModObj.compHom 3 A
+          (Matrix.rotationGroup.inclusion 3)
+        IsFullyDualizable A (P.obj C) ∧
+        ∃ h : (homotopyFixedPoints
+            (ContinuousMap.yonedaPresheaf extSimplexTop (Matrix.rotationGroup 3))
+            (symmMonoidalFun (HigherBord.PBordFrGamma 3 3) A).core) _⦋0⦌,
+          IsEquivalentObj (A.obj (1 : ℕ))
+              ((HigherBord.PBordFrGamma.evalPoint 3 A).app (op ⦋0⦌)
+                ((homotopyFixedPoints.forget _ _).app (op ⦋0⦌) h))
+              (P.obj C) ∧
+            ∀ {X Q : Type} [TopologicalSpace X] [T2Space X]
+              [Topology.CWComplex (Set.univ : Set X)] [TopologicalSpace Q]
+              [MulAction (Matrix.rotationGroup 3) Q]
+              [ContinuousSMul (Matrix.rotationGroup 3) Q]
+              (E : X → Type) [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
+              [TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 3)) E)]
+              [FiberBundle (EuclideanSpace ℝ (Fin 3)) E]
+              [VectorBundle ℝ (EuclideanSpace ℝ (Fin 3)) E]
+              [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3)) E]
+              (pr : Q → X) (φ : Q → (Bundle.orthonormalFrameBundle 3 E).TotalSpace)
+              (hφ : Bundle.IsClassifyingReduction
+                (Matrix.rotationGroup.inclusion 3 :
+                  Matrix.rotationGroup 3 →* Matrix.orthogonalGroup (Fin 3) ℝ) pr φ),
+                ∃ Z : (symmMonoidalFun
+                    (HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 3)) E 3 3) A).Obj,
+                  HigherBord.PBordStrGamma.IsTheoryOfFixedPoint
+                      (Matrix.rotationGroup.inclusion 3) E hφ Z h ∧
+                    ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+                      [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
+                      [CompactSpace M] [BoundarylessManifold (𝓡∂ 3) M]
+                      (o : Manifold.Orientation (𝓡∂ 3) M),
+                      (∃ p : (((HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 3)) E 3 3).obj
+                          (1 : ℕ)).obj (op fun _ : Fin 3 =&gt; SimplexCategory.mk 1)) _⦋0⦌,
+                          HigherBord.PBordStrGamma.IsClosedOrientedManifold pr φ p M o) ∧
+                        ∃ z : k,
+                          (∀ z' : k,
+                              StateSum.IsManifoldInvariant k C.carrier M o z' ↔ z' = z) ∧
+                            ∀ p : (((HigherBord.PBordStrGamma (EuclideanSpace ℝ (Fin 3)) E 3
+                                3).obj (1 : ℕ)).obj
+                                  (op fun _ : Fin 3 =&gt; SimplexCategory.mk 1)) _⦋0⦌,
+                              HigherBord.PBordStrGamma.IsClosedOrientedManifold pr φ p M o →
+                                P.IsScalarValue Z p z :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be an algebraically closed field of characteristic zero. Let C be a finite tensor category over k that is a fusion category, with right duals and a spherical pivotal structure.</p><p>Classifying data for the inclusion of SO(3) in O(3) means the following. There is a Hausdorff space X with a CW structure on the whole space, and a real vector bundle E of rank 3 over X with a continuous inner product. There is a space Q with a continuous action of SO(3), a map <code>pr</code> from Q to X, and a map <code>φ</code> from Q to the orthonormal frame bundle of E. These maps satisfy <a href="../d/Canon.Topology.ClassifyingReduction.html#Bundle.IsClassifyingReduction"><code>Bundle.IsClassifyingReduction</code></a> for the inclusion.</p><p>The theorem states three things. First, there is an A satisfying <code>IsTC k A</code>, that is, a symmetric monoidal 3-category of finite tensor categories over k. Second, classifying data for the inclusion of SO(3) in O(3) exist. Third, the following holds for every A satisfying <code>IsTC k A</code>.</p><p>A has at least one presentation of type <code>TCPresentation k A</code>. For every such presentation P, the object <code>P.obj C</code> is fully dualizable in A. Let SO(3) act through its inclusion in O(3) on the space of 3-framed field theories with values in A. Then there is a homotopy fixed point h of this action with the following two properties.</p><ul><li class="n">(1) The value at the point of the underlying framed field theory of h is equivalent to <code>P.obj C</code>.</li></ul><ul><li class="n">(2) For all classifying data as above, there is a symmetric monoidal field theory Z with values in A, defined on 3-dimensional bordisms with the structure given by X and E. Z is a theory of the fixed point h in the sense of <code>IsTheoryOfFixedPoint</code>. Moreover, let M be any compact, Hausdorff, second countable smooth 3-manifold without boundary, and let o be any orientation of M. Then some 3-morphism p of the bordism category represents M with o, in the sense of <code>IsClosedOrientedManifold</code>. Also, there is a scalar z in k that is the one and only state sum invariant of M with o for C, in the sense of <a href="../d/Canon.StateSum.ManifoldInvariant.html#StateSum.IsManifoldInvariant"><code>StateSum.IsManifoldInvariant</code></a>. For every 3-morphism p that represents M with o, the value of Z at p is the scalar z, in the sense of <code>P.IsScalarValue</code>.</li></ul><p>The same h serves for all classifying data, and for each choice of classifying data the same Z serves for all M and o.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/dsps-fusion-dualizable.html">Dualizability of finite tensor categories and 3d field theories</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

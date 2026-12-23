@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.PrTensor.HComposite</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.PrTensor.HComposite</h1><p class="quiet">2 declarations. <a href="../../library/Canon/PrTensor/HComposite.lean">Lean file</a></p><section id="PrTensor.CenteredBimod.HComposite"><h2>Horizontal composite of centered bimodules, with its comparison data</h2><p class="lean">definition <code>PrTensor.CenteredBimod.HComposite</code></p><p>A presentation of <code>Q</code>, between <code>CC</code> and <code>DD</code>, as the horizontal composite along <code>A₂</code> of centered bimodule categories <code>M</code>, between <code>A₁</code>–<code>A₂</code>-central algebras <code>C₁</code> and <code>D₁</code>, and <code>N</code>, between <code>A₂</code>–<code>A₃</code>-central algebras <code>C₂</code> and <code>D₂</code>; <code>cC</code>, <code>cD</code> present <code>CC</code>, <code>DD</code> as the composites of <code>C₁</code>, <code>C₂</code> and of <code>D₁</code>, <code>D₂</code>. Every <code>M</code> and <code>N</code> have a composite: their relative Deligne–Kelly product with the induced actions and centered structure is one, and every other is equivalent to it (<code>Checks.HorizontalComposite.exists_hcomposite_equivalence_relativeProduct</code>). The presentation consists of</p><ul><li>a relative Deligne–Kelly product <code>(m, n) ↦ m ⊠ n</code> to <code>Q</code>, where <code>A₂</code> acts on <code>M</code> by <code>m ⊙ᵣ F_D₁ (𝟙 ⊠ a)</code> and on <code>N</code> by <code>F_C₂ (a ⊠ 𝟙) ⊙ₗ n</code>;</li><li>isomorphisms <code>(c₁ ⊙ₗ m) ⊠ (c₂ ⊙ₗ n) ≅ (c₁ ⊠ c₂) ⊙ₗ (m ⊠ n)</code> and <code>(m ⊙ᵣ d₁) ⊠ (n ⊙ᵣ d₂) ≅ (m ⊠ n) ⊙ᵣ (d₁ ⊠ d₂)</code>, natural and compatible with the actions and the balancings;</li><li>the centered structure of <code>Q</code> at <code>m ⊠ n</code> is the pair of those of <code>M</code> and <code>N</code>.</li></ul><dl><dt>See more</dt><dd><a href="../s/brochier-jordan-snyder-dualizability.html">Brochier, Jordan, Snyder (2021)</a> p.42</dd><dt>Convention</dt><dd>the composite <code>M ⊠<sub>A₂</sub> N</code> is taken through a presentation: a centered bimodule <code>Q</code> that is a relative Deligne–Kelly product of <code>M</code> and <code>N</code> over <code>A₂</code> with the induced actions and centered structure, the latter determined by its values on the objects <code>m ⊠ n</code>.</dd></dl><details><summary>Lean code <span class="count">138 lines</span></summary><pre><code>structure HComposite (M : CenteredBimod C₁ D₁) (N : CenteredBimod C₂ D₂)
+    (cC : CentralAlg.Composite C₁ C₂ CC) (cD : CentralAlg.Composite D₁ D₂ DD)
+    (Q : CenteredBimod CC DD) where
+  /-- The balanced functor `(m, n) ↦ m ⊠ n`. -/
+  functor : TensorCat.BalancedFunctor k A₂.carrier M.carrier N.carrier Q.carrier
+  /-- The balanced functor is universal. -/
+  isRelativeDeligneKellyProduct : IsRelativeDeligneKellyProduct k functor
+  /-- The isomorphism `(c₁ ⊙ₗ m) ⊠ (c₂ ⊙ₗ n) ≅ (c₁ ⊠ c₂) ⊙ₗ (m ⊠ n)`. -/
+  leftIso (c₁ : C₁.carrier) (c₂ : C₂.carrier) (m : M.carrier) (n : N.carrier) :
+    (functor.functor.obj (c₁ ⊙ₗ m)).obj (c₂ ⊙ₗ n) ≅
+      (cC.balanced.functor.obj c₁).obj c₂ ⊙ₗ (functor.functor.obj m).obj n
+  /-- The isomorphism `(m ⊙ᵣ d₁) ⊠ (n ⊙ᵣ d₂) ≅ (m ⊠ n) ⊙ᵣ (d₁ ⊠ d₂)`. -/
+  rightIso (m : M.carrier) (n : N.carrier) (d₁ : D₁.carrier) (d₂ : D₂.carrier) :
+    (functor.functor.obj (m ⊙ᵣ d₁)).obj (n ⊙ᵣ d₂) ≅
+      (functor.functor.obj m).obj n ⊙ᵣ (cD.balanced.functor.obj d₁).obj d₂
+  leftIso_naturality {c₁ c₁' : C₁.carrier} {c₂ c₂' : C₂.carrier} {m m' : M.carrier}
+      {n n' : N.carrier} (f₁ : c₁ ⟶ c₁') (f₂ : c₂ ⟶ c₂') (g : m ⟶ m') (h : n ⟶ n') :
+    (functor.functor.map (f₁ ⊙ₗₘ g)).app (c₂ ⊙ₗ n) ≫
+        (functor.functor.obj (c₁' ⊙ₗ m')).map (f₂ ⊙ₗₘ h) ≫ (leftIso c₁' c₂' m' n').hom =
+      (leftIso c₁ c₂ m n).hom ≫
+        (((cC.balanced.functor.map f₁).app c₂ ≫ (cC.balanced.functor.obj c₁').map f₂) ⊙ₗₘ
+          ((functor.functor.map g).app n ≫ (functor.functor.obj m').map h))
+  rightIso_naturality {m m' : M.carrier} {n n' : N.carrier} {d₁ d₁' : D₁.carrier}
+      {d₂ d₂' : D₂.carrier} (g : m ⟶ m') (h : n ⟶ n') (f₁ : d₁ ⟶ d₁') (f₂ : d₂ ⟶ d₂') :
+    (functor.functor.map (g ⊙ᵣₘ f₁)).app (n ⊙ᵣ d₂) ≫
+        (functor.functor.obj (m' ⊙ᵣ d₁')).map (h ⊙ᵣₘ f₂) ≫ (rightIso m' n' d₁' d₂').hom =
+      (rightIso m n d₁ d₂).hom ≫
+        (((functor.functor.map g).app n ≫ (functor.functor.obj m').map h) ⊙ᵣₘ
+          ((cD.balanced.functor.map f₁).app d₂ ≫ (cD.balanced.functor.obj d₁').map f₂))
+  leftIso_associativity (c₁ c₁' : C₁.carrier) (c₂ c₂' : C₂.carrier) (m : M.carrier)
+      (n : N.carrier) :
+    (functor.functor.map (αₗ c₁ c₁' m).hom).app ((c₂ ⊗ c₂') ⊙ₗ n) ≫
+        (functor.functor.obj (c₁ ⊙ₗ c₁' ⊙ₗ m)).map (αₗ c₂ c₂' n).hom ≫
+          (leftIso c₁ c₂ (c₁' ⊙ₗ m) (c₂' ⊙ₗ n)).hom ≫
+            ((cC.balanced.functor.obj c₁).obj c₂ ⊴ₗ (leftIso c₁' c₂' m n).hom) =
+      (leftIso (c₁ ⊗ c₁') (c₂ ⊗ c₂') m n).hom ≫
+        (δ (Functor.uncurry.obj cC.balanced.functor) (c₁, c₂) (c₁', c₂') ⊵ₗ
+          (functor.functor.obj m).obj n) ≫
+          (αₗ ((cC.balanced.functor.obj c₁).obj c₂) ((cC.balanced.functor.obj c₁').obj c₂')
+            ((functor.functor.obj m).obj n)).hom
+  leftIso_unitality (m : M.carrier) (n : N.carrier) :
+    (leftIso (𝟙_ C₁.carrier) (𝟙_ C₂.carrier) m n).hom ≫
+        (η (Functor.uncurry.obj cC.balanced.functor) ⊵ₗ (functor.functor.obj m).obj n) ≫
+          (λₗ ((functor.functor.obj m).obj n)).hom =
+      (functor.functor.map (λₗ m).hom).app (𝟙_ C₂.carrier ⊙ₗ n) ≫
+        (functor.functor.obj m).map (λₗ n).hom
+  rightIso_associativity (m : M.carrier) (n : N.carrier) (d₁ d₁' : D₁.carrier)
+      (d₂ d₂' : D₂.carrier) :
+    (functor.functor.map (αᵣ m d₁ d₁').hom).app (n ⊙ᵣ (d₂ ⊗ d₂')) ≫
+        (functor.functor.obj ((m ⊙ᵣ d₁) ⊙ᵣ d₁')).map (αᵣ n d₂ d₂').hom ≫
+          (rightIso (m ⊙ᵣ d₁) (n ⊙ᵣ d₂) d₁' d₂').hom ≫
+            ((rightIso m n d₁ d₂).hom ⊵ᵣ (cD.balanced.functor.obj d₁').obj d₂') =
+      (rightIso m n (d₁ ⊗ d₁') (d₂ ⊗ d₂')).hom ≫
+        ((functor.functor.obj m).obj n ⊴ᵣ
+          δ (Functor.uncurry.obj cD.balanced.functor) (d₁, d₂) (d₁', d₂')) ≫
+          (αᵣ ((functor.functor.obj m).obj n) ((cD.balanced.functor.obj d₁).obj d₂)
+            ((cD.balanced.functor.obj d₁').obj d₂')).hom
+  rightIso_unitality (m : M.carrier) (n : N.carrier) :
+    (rightIso m n (𝟙_ D₁.carrier) (𝟙_ D₂.carrier)).hom ≫
+        ((functor.functor.obj m).obj n ⊴ᵣ η (Functor.uncurry.obj cD.balanced.functor)) ≫
+          (ρᵣ ((functor.functor.obj m).obj n)).hom =
+      (functor.functor.map (ρᵣ m).hom).app (n ⊙ᵣ 𝟙_ D₂.carrier) ≫
+        (functor.functor.obj m).map (ρᵣ n).hom
+  middle (c₁ : C₁.carrier) (c₂ : C₂.carrier) (m : M.carrier) (n : N.carrier)
+      (d₁ : D₁.carrier) (d₂ : D₂.carrier) :
+    (functor.functor.map (TensorCat.BimoduleCategory.middleAssocIso c₁ m d₁).hom).app
+          ((c₂ ⊙ₗ n) ⊙ᵣ d₂) ≫
+        (functor.functor.obj (c₁ ⊙ₗ m ⊙ᵣ d₁)).map
+            (TensorCat.BimoduleCategory.middleAssocIso c₂ n d₂).hom ≫
+          (leftIso c₁ c₂ (m ⊙ᵣ d₁) (n ⊙ᵣ d₂)).hom ≫
+            ((cC.balanced.functor.obj c₁).obj c₂ ⊴ₗ (rightIso m n d₁ d₂).hom) =
+      (rightIso (c₁ ⊙ₗ m) (c₂ ⊙ₗ n) d₁ d₂).hom ≫
+        ((leftIso c₁ c₂ m n).hom ⊵ᵣ (cD.balanced.functor.obj d₁).obj d₂) ≫
+          (TensorCat.BimoduleCategory.middleAssocIso ((cC.balanced.functor.obj c₁).obj c₂)
+            ((functor.functor.obj m).obj n) ((cD.balanced.functor.obj d₁).obj d₂)).hom
+  /-- Moving `a` from `c₁` to `c₂` in the acting object is moving it from `m` to `n`, after
+  passing it across `m` by the centered structure of `M`. -/
+  leftIso_balancing (c₁ : C₁.carrier) (a : A₂.carrier) (c₂ : C₂.carrier) (m : M.carrier)
+      (n : N.carrier) :
+    (leftIso (c₁ ⊙ᵣ a) c₂ m n).hom ≫
+        ((cC.balanced.balancing c₁ a c₂).hom ⊵ₗ (functor.functor.obj m).obj n) =
+      (functor.functor.map ((αₗ c₁ (C₁.right.obj a).1 m).hom ≫
+            (c₁ ⊴ₗ (M.centering (𝟙_ A₁.carrier, a) m).hom) ≫
+              (TensorCat.BimoduleCategory.middleAssocIso c₁ m (D₁.right.obj a).1).inv)).app
+          (c₂ ⊙ₗ n) ≫
+        (functor.balancing (c₁ ⊙ₗ m) a (c₂ ⊙ₗ n)).hom ≫
+          (functor.functor.obj (c₁ ⊙ₗ m)).map (αₗ (C₂.left.obj a).1 c₂ n).inv ≫
+            (leftIso c₁ (a ⊙ₗ c₂) m n).hom
+  /-- Moving `a` from `m` to `n` commutes with the left actions, up to the half-braiding of
+  `C₂`. -/
+  balancing_leftIso (c₁ : C₁.carrier) (c₂ : C₂.carrier) (m : M.carrier) (a : A₂.carrier)
+      (n : N.carrier) :
+    (leftIso c₁ c₂ (m ⊙ᵣ a) n).hom ≫
+        ((cC.balanced.functor.obj c₁).obj c₂ ⊴ₗ (functor.balancing m a n).hom) =
+      (functor.functor.map
+            (TensorCat.BimoduleCategory.middleAssocIso c₁ m (D₁.right.obj a).1).inv).app
+          (c₂ ⊙ₗ n) ≫
+        (functor.balancing (c₁ ⊙ₗ m) a (c₂ ⊙ₗ n)).hom ≫
+          (functor.functor.obj (c₁ ⊙ₗ m)).map ((αₗ (C₂.left.obj a).1 c₂ n).inv ≫
+            (((C₂.left.obj a).2.β c₂).hom ⊵ₗ n) ≫ (αₗ c₂ (C₂.left.obj a).1 n).hom) ≫
+            (leftIso c₁ c₂ m (a ⊙ₗ n)).hom
+  /-- Moving `a` from `d₁` to `d₂` in the acting object is moving it from `m` to `n`, after
+  passing it across `n` by the centered structure of `N`. -/
+  rightIso_balancing (m : M.carrier) (n : N.carrier) (d₁ : D₁.carrier) (a : A₂.carrier)
+      (d₂ : D₂.carrier) :
+    (rightIso m n (d₁ ⊙ᵣ a) d₂).hom ≫
+        ((functor.functor.obj m).obj n ⊴ᵣ (cD.balanced.balancing d₁ a d₂).hom) =
+      (functor.functor.map (αᵣ m d₁ (D₁.right.obj a).1).hom).app (n ⊙ᵣ d₂) ≫
+        (functor.balancing (m ⊙ᵣ d₁) a (n ⊙ᵣ d₂)).hom ≫
+          (functor.functor.obj (m ⊙ᵣ d₁)).map
+              ((TensorCat.BimoduleCategory.middleAssocIso (C₂.left.obj a).1 n d₂).inv ≫
+                ((N.centering (a, 𝟙_ A₃.bop.carrier) n).hom ⊵ᵣ d₂) ≫
+                  (αᵣ n (D₂.left.obj a).1 d₂).inv) ≫
+            (rightIso m n d₁ (a ⊙ₗ d₂)).hom
+  /-- Moving `a` from `m` to `n` commutes with the right actions, up to the half-braiding of
+  `D₁`. -/
+  balancing_rightIso (m : M.carrier) (a : A₂.carrier) (n : N.carrier) (d₁ : D₁.carrier)
+      (d₂ : D₂.carrier) :
+    (rightIso (m ⊙ᵣ a) n d₁ d₂).hom ≫
+        ((functor.balancing m a n).hom ⊵ᵣ (cD.balanced.functor.obj d₁).obj d₂) =
+      (functor.functor.map ((αᵣ m (D₁.right.obj a).1 d₁).inv ≫
+            (m ⊴ᵣ ((D₁.right.obj a).2.β d₁).hom) ≫ (αᵣ m d₁ (D₁.right.obj a).1).hom)).app
+          (n ⊙ᵣ d₂) ≫
+        (functor.balancing (m ⊙ᵣ d₁) a (n ⊙ᵣ d₂)).hom ≫
+          (functor.functor.obj (m ⊙ᵣ d₁)).map
+              (TensorCat.BimoduleCategory.middleAssocIso (C₂.left.obj a).1 n d₂).inv ≫
+            (rightIso m (a ⊙ₗ n) d₁ d₂).hom
+  /-- The centered structure of `Q` on `m ⊠ n` is the pair of those of `M` and `N`. -/
+  centering_eq (p : A₁.carrier × A₃.bop.carrier) (m : M.carrier) (n : N.carrier) :
+    (Q.centering p ((functor.functor.obj m).obj n)).hom =
+      (cC.centralIso.inv.app p ⊵ₗ (functor.functor.obj m).obj n) ≫
+        (leftIso (C₁.left.obj p.1).1 (C₂.right.obj p.2).1 m n).inv ≫
+          (functor.functor.map (M.centering (p.1, 𝟙_ A₂.bop.carrier) m).hom).app
+              ((C₂.right.obj p.2).1 ⊙ₗ n) ≫
+            (functor.functor.obj (m ⊙ᵣ (D₁.left.obj p.1).1)).map
+                (N.centering (𝟙_ A₂.carrier, p.2) n).hom ≫
+              (rightIso m n (D₁.left.obj p.1).1 (D₂.right.obj p.2).1).hom ≫
+                ((functor.functor.obj m).obj n ⊴ᵣ cD.centralIso.hom.app p)</code></pre></details><details><summary>In English</summary><p>Parameters. A field k (instance argument <code>[Field k]</code>, universe u). Three objects A₁, A₂, A₃ of <a href="../d/Canon.PrTensor.Cells.html#PrTensor.BrTensCat"><code>PrTensor.BrTensCat</code></a> k. Central algebras C₁, D₁ in <a href="../d/Canon.PrTensor.Central.html#PrTensor.CentralAlg"><code>PrTensor.CentralAlg</code></a> A₁ A₂, central algebras C₂, D₂ in <a href="../d/Canon.PrTensor.Central.html#PrTensor.CentralAlg"><code>PrTensor.CentralAlg</code></a> A₂ A₃, and central algebras CC, DD in <a href="../d/Canon.PrTensor.Central.html#PrTensor.CentralAlg"><code>PrTensor.CentralAlg</code></a> A₁ A₃. Explicit arguments: - M, a <a href="../d/Canon.PrTensor.Centered.html#PrTensor.CenteredBimod"><code>PrTensor.CenteredBimod</code></a> C₁ D₁; - N, a <a href="../d/Canon.PrTensor.Centered.html#PrTensor.CenteredBimod"><code>PrTensor.CenteredBimod</code></a> C₂ D₂; - cC, a <a href="../d/Canon.PrTensor.Central.html#PrTensor.CentralAlg.Composite"><code>PrTensor.CentralAlg.Composite</code></a> C₁ C₂ CC; - cD, a <a href="../d/Canon.PrTensor.Central.html#PrTensor.CentralAlg.Composite"><code>PrTensor.CentralAlg.Composite</code></a> D₁ D₂ DD; - Q, a <a href="../d/Canon.PrTensor.Centered.html#PrTensor.CenteredBimod"><code>PrTensor.CenteredBimod</code></a> CC DD. HComposite M N cC cD Q is a type (in universe u+1) of data plus laws. It is not a proposition. Notation. Composition is written in diagrammatic order, f ; g. - c·x and x·d are the given <a href="../d/Canon.TensorCat.Bimodule.html#TensorCat.BimoduleCategory"><code>TensorCat.BimoduleCategory</code></a> actions of the carriers. C₁ and D₁ act on the carrier of M, C₂ and D₂ on that of N, CC and DD on that of Q. These actions come from the structure fields of the underlying <a href="../d/Canon.PrTensor.Bimodule.html#PrTensor.BimodCatB"><code>PrTensor.BimodCatB</code></a>, through the instance helpers. - On morphisms, f·g is the action bifunctor. c·f and f·x are the two whiskerings. - α is the left-action associator (c⊗c')·x ≅ c·(c'·x). αᵣ is the right-action associator x·(d⊗d') ≅ (x·d)·d'. - λ is the left unitor 𝟙·x ≅ x, and ρ is the right unitor x·𝟙 ≅ x. - β is the middle associator (c·x)·d ≅ c·(x·d) of the bimodule category. This is <a href="../d/Canon.TensorCat.Bimodule.html#TensorCat.BimoduleCategory"><code>TensorCat.BimoduleCategory</code></a>'s middleAssocIso. Actions of A₂ (non-standard instances, unfolded). - A₂ acts on the carrier of M on the right by m ⊙ᵣ a := m·(D₁.right a).1. - A₂ acts on the carrier of N on the left by a ⊙ₗ n := (C₂.left a).1·n. - A₂ acts on C₁ on the right by c ⊙ᵣ a := c ⊗ (C₁.right a).1, the regular right action. - A₂ acts on C₂ on the left by a ⊙ₗ c := (C₂.left a).1 ⊗ c, and likewise on D₁ and D₂. Here X.left a is X.functor applied to (a, 𝟙 of the bop of the second category). X.right b is X.functor applied to (𝟙, b). Both are objects of the Drinfeld center; ".1" is the underlying object and ".2" the half-braiding. The objects of A₂ are fed directly into D₁.right and C₁.right, whose source is the carrier of the bop of A₂. The associators and unitors of these induced actions are obtained from a monoidal functor into endofunctors. That functor is sectL or sectR, followed by the central algebra's monoidal functor, the forgetful functor from the center, and the curried action. The monoidal structure on sectL uses unit map = identity and μ(X,Y) = (id, λ<sub>𝟙</sub>). The one on sectR uses unit map = identity and μ(X,Y) = (λ<sub>𝟙</sub>, id). Shorthand for the composites. - P(c₁,c₂) is the object of CC given by the balanced functor of cC. - R(d₁,d₂) is the object of DD given by the balanced functor of cD. - δ and η are the oplax comultiplication and counit of the monoidal structure that cC (resp. cD) puts on its uncurried functor. The product C₁×C₂ has componentwise tensor product. - For morphisms g:m→m' and h:n→n', F(g,h) := (F g)<sub>n</sub> ; F(m')(h). The same convention is used for P and R. Fields.</p><ul><li class="n">1. functor: a <a href="../d/Canon.TensorCat.Balanced.html#TensorCat.BalancedFunctor"><code>TensorCat.BalancedFunctor</code></a> over A₂, from the carriers of M and N to the carrier of Q, using the A₂-actions above. Write F(m,n) for its value and bal(m,a,n): F(m⊙ᵣa, n) ≅ F(m, a⊙ₗn) for its balancing.</li><li class="n">2. <a href="../d/Canon.PrTensor.Bimodule.html#PrTensor.IsRelativeDeligneKellyProduct"><code>PrTensor.IsRelativeDeligneKellyProduct</code></a> k holds for this functor.</li><li class="n">3. leftIso(c₁,c₂,m,n): F(c₁·m, c₂·n) ≅ P(c₁,c₂)·F(m,n). The right-hand side is the CC-action on Q.</li><li class="n">4. rightIso(m,n,d₁,d₂): F(m·d₁, n·d₂) ≅ F(m,n)·R(d₁,d₂).</li><li class="n">5. leftIso naturality. For f₁:c₁→c₁', f₂:c₂→c₂', g:m→m', h:n→n': F(f₁·g, f₂·h) ; leftIso(c₁',c₂',m',n') = leftIso(c₁,c₂,m,n) ; (P(f₁,f₂)·F(g,h)).</li></ul><ul><li class="n">6. rightIso naturality, the analogous law: F(g·f₁, h·f₂) ; rightIso(m',n',d₁',d₂') = rightIso(m,n,d₁,d₂) ; (F(g,h)·R(f₁,f₂)).</li></ul><ul><li class="n">7. leftIso associativity: F(α(c₁,c₁',m), α(c₂,c₂',n)) ; leftIso(c₁,c₂,c₁'·m,c₂'·n) ; P(c₁,c₂)·leftIso(c₁',c₂',m,n) = leftIso(c₁⊗c₁', c₂⊗c₂', m,n) ; (δ<sub>(c₁,c₂),(c₁',c₂')</sub>·F(m,n)) ; α(P(c₁,c₂), P(c₁',c₂'), F(m,n)).</li></ul><ul><li class="n">8. leftIso unitality: leftIso(𝟙,𝟙,m,n) ; (η·F(m,n)) ; λ(F(m,n)) = F(λ<sub>m</sub>, λ<sub>n</sub>).</li></ul><ul><li class="n">9. rightIso associativity: F(αᵣ(m,d₁,d₁'), αᵣ(n,d₂,d₂')) ; rightIso(m·d₁, n·d₂, d₁',d₂') ; (rightIso(m,n,d₁,d₂)·R(d₁',d₂')) = rightIso(m,n,d₁⊗d₁',d₂⊗d₂') ; (F(m,n)·δ<sub>(d₁,d₂),(d₁',d₂')</sub>) ; αᵣ(F(m,n), R(d₁,d₂), R(d₁',d₂')).</li></ul><ul><li class="n">10. rightIso unitality: rightIso(m,n,𝟙,𝟙) ; (F(m,n)·η) ; ρ(F(m,n)) = F(ρ<sub>m</sub>, ρ<sub>n</sub>).</li></ul><ul><li class="n">11. middle: F(β(c₁,m,d₁), β(c₂,n,d₂)) ; leftIso(c₁,c₂,m·d₁,n·d₂) ; P(c₁,c₂)·rightIso(m,n,d₁,d₂) = rightIso(c₁·m,c₂·n,d₁,d₂) ; (leftIso(c₁,c₂,m,n)·R(d₁,d₂)) ; β(P(c₁,c₂), F(m,n), R(d₁,d₂)).</li></ul><p>In laws 12–16 write r = (C₁.right a).1, s = (D₁.right a).1, t = (C₂.left a).1 and u = (D₂.left a).1. In each law, the functor's map of a morphism is evaluated at the stated object.</p><ul><li class="n">12. leftIso balancing: leftIso(c₁⊙ᵣa, c₂, m, n) ; (balancing of cC at (c₁,a,c₂))·F(m,n) = [F of (α(c₁,r,m) ; c₁·centering<sub>M</sub>((𝟙<sub>A₁</sub>,a),m) ; β(c₁,m,s)⁻¹)] at c₂·n ; bal(c₁·m, a, c₂·n) ; F(c₁·m)(α(t,c₂,n)⁻¹) ; leftIso(c₁, a⊙ₗc₂, m, n).</li></ul><ul><li class="n">13. balancing leftIso: leftIso(c₁,c₂,m⊙ᵣa,n) ; P(c₁,c₂)·bal(m,a,n) = [F of β(c₁,m,s)⁻¹] at c₂·n ; bal(c₁·m,a,c₂·n) ; F(c₁·m)(α(t,c₂,n)⁻¹ ; (half-braiding of C₂.left a at c₂, t⊗c₂→c₂⊗t)·n ; α(c₂,t,n)) ; leftIso(c₁,c₂,m,a⊙ₗn).</li></ul><ul><li class="n">14. rightIso balancing: rightIso(m,n,d₁⊙ᵣa,d₂) ; F(m,n)·(balancing of cD at (d₁,a,d₂)) = [F of αᵣ(m,d₁,s)] at n·d₂ ; bal(m·d₁,a,n·d₂) ; F(m·d₁)(β(t,n,d₂)⁻¹ ; centering<sub>N</sub>((a,𝟙 of bop A₃),n)·d₂ ; αᵣ(n,u,d₂)⁻¹) ; rightIso(m,n,d₁,a⊙ₗd₂).</li></ul><ul><li class="n">15. balancing rightIso: rightIso(m⊙ᵣa,n,d₁,d₂) ; bal(m,a,n)·R(d₁,d₂) = [F of (αᵣ(m,s,d₁)⁻¹ ; m·(half-braiding of D₁.right a at d₁, s⊗d₁→d₁⊗s) ; αᵣ(m,d₁,s))] at n·d₂ ; bal(m·d₁,a,n·d₂) ; F(m·d₁)(β(t,n,d₂)⁻¹) ; rightIso(m,a⊙ₗn,d₁,d₂).</li></ul><ul><li class="n">16. centering_eq. For p in A₁ × bop(A₃), put l = (C₁.left p.1).1, r₂ = (C₂.right p.2).1, l' = (D₁.left p.1).1 and r₂' = (D₂.right p.2).1. Then the forward map of Q's centering at (p, F(m,n)) is (cC.centralIso⁻¹ at p)·F(m,n) ; leftIso(l,r₂,m,n)⁻¹ ; [F of centering<sub>M</sub>((p.1, 𝟙 of bop A₂),m)] at r₂·n ; F(m·l')(centering<sub>N</sub>((𝟙<sub>A₂</sub>,p.2),n)) ; rightIso(m,n,l',r₂') ; F(m,n)·(cD.centralIso at p).</li></ul><p>What is not required. - Q's bimodule structure is not required to be built from F. It is only linked to F by the chosen isomorphisms and the laws above. - centering_eq constrains Q's centering only at objects of the form F(m,n). - No uniqueness of the data is asserted. - Nothing beyond IsRelativeDeligneKellyProduct constrains F; for example, there is no separate colimit-preservation field. - The naturality laws are stated jointly in all four variables.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The library defines the horizontal composite of two centered bimodules over a middle braided category, with the 'obvious' centering of the paper's Corollary 3.15. The inputs and the output are centered bimodules in the library's sense, whose third coherence rule differs from the printed diagram by a double braiding when the braiding is not symmetric. So under the literal reading the composite is taken among different objects from the printed ones. No separating example has been compiled.</p></li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.PrTensor.HInducedDiagram.html#PrTensor.CenteredBimod.IsHInducedDiagram">A J-indexed diagram of 1-morphisms of centered bimodules that is induced on chosen horizontal composites</a> <code>PrTensor.CenteredBimod.IsHInducedDiagram</code></li><li><a href="../d/Canon.PrTensor.Presentation.html#PrTensor.BrTensPresentation.MatchesComposition">Compatibility of a presentation of a sub-4-category of braided tensor categories with composition in a 4-fold simplicial space</a> <code>PrTensor.BrTensPresentation.MatchesComposition</code></li><li><a href="../d/Canon.PrTensor.SubBrTens.html#PrTensor.SubBrTens">Sub-4-category of braided Pr-tensor categories closed under the standard operations</a> <code>PrTensor.SubBrTens</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/bjs-braided-dualizable.html">Dualizability and invertibility of braided tensor categories</a></li></ul></details></section><section id="PrTensor.CenteredBimod.IsHInducedFunctor"><h2>Morphism induced on horizontal composites</h2><p class="lean">definition <code>PrTensor.CenteredBimod.IsHInducedFunctor</code></p><p>The centered bimodule functor <code>H : Q ⟶ Q&#x27;</code> is induced by the centered bimodule functors <code>F : M ⟶ M&#x27;</code> and <code>G : N ⟶ N&#x27;</code> between composites along the middle braided tensor category, where <code>c</code> presents <code>Q</code> as the composite of <code>M</code> and <code>N</code> and <code>c&#x27;</code> presents <code>Q&#x27;</code> as the composite of <code>M&#x27;</code> and <code>N&#x27;</code>: there are isomorphisms <code>e m n : H (m ⊠ n) ≅ F m ⊠ G n</code>, natural in <code>m</code> and <code>n</code>, that</p><ul><li>take the balancing of <code>c</code> to that of <code>c&#x27;</code>, through the lineators of <code>F</code> and of <code>G</code> at the central objects <code>F_D₁ (𝟙 ⊠ a)</code> and <code>F_C₂ (a ⊠ 𝟙)</code>;</li><li>take the lineator of <code>H</code> for the left action of <code>c₁ ⊠ c₂</code> to the lineators of <code>F</code> for <code>c₁</code> and of <code>G</code> for <code>c₂</code>, through the isomorphisms <code>(c₁ ⊙ₗ m) ⊠ (c₂ ⊙ₗ n) ≅ (c₁ ⊠ c₂) ⊙ₗ (m ⊠ n)</code> of <code>c</code> and <code>c&#x27;</code>;</li><li>take the lineator of <code>H</code> for the right action of <code>d₁ ⊠ d₂</code> to the lineators of <code>F</code> for <code>d₁</code> and of <code>G</code> for <code>d₂</code>, through the isomorphisms <code>(m ⊙ᵣ d₁) ⊠ (n ⊙ᵣ d₂) ≅ (m ⊠ n) ⊙ᵣ (d₁ ⊠ d₂)</code> of <code>c</code> and <code>c&#x27;</code>.</li></ul><p>This is the horizontal composition, along an object, of 3-morphisms of the Morita theory of braided tensor categories.</p><dl><dt>See more</dt><dd><a href="../s/brochier-jordan-snyder-dualizability.html">Brochier, Jordan, Snyder (2021)</a> p.42; <a href="../s/brochier-jordan-snyder-dualizability.html">Brochier, Jordan, Snyder (2021)</a> p.43</dd></dl><details><summary>Lean code <span class="count">50 lines</span></summary><pre><code>def IsHInducedFunctor (c : HComposite M N cC cD Q) (c' : HComposite M' N' cC cD Q')
+    (F : M ⟶ M') (G : N ⟶ N') (H : Q ⟶ Q') : Prop :=
+  ∃ e : ∀ (m : M.carrier) (n : N.carrier),
+      H.toHom.toBimoduleFunctor.toFunctor.obj ((c.functor.functor.obj m).obj n) ≅
+        (c'.functor.functor.obj (F.toHom.toBimoduleFunctor.toFunctor.obj m)).obj
+          (G.toHom.toBimoduleFunctor.toFunctor.obj n),
+    (∀ {m m' : M.carrier} {n n' : N.carrier} (f : m ⟶ m') (g : n ⟶ n'),
+      H.toHom.toBimoduleFunctor.toFunctor.map
+            ((c.functor.functor.map f).app n ≫ (c.functor.functor.obj m').map g) ≫
+          (e m' n').hom =
+        (e m n).hom ≫
+          (c'.functor.functor.map (F.toHom.toBimoduleFunctor.toFunctor.map f)).app
+              (G.toHom.toBimoduleFunctor.toFunctor.obj n) ≫
+            (c'.functor.functor.obj (F.toHom.toBimoduleFunctor.toFunctor.obj m')).map
+              (G.toHom.toBimoduleFunctor.toFunctor.map g)) ∧
+    (∀ (m : M.carrier) (a : A₂.carrier) (n : N.carrier),
+      H.toHom.toBimoduleFunctor.toFunctor.map (c.functor.balancing m a n).hom ≫
+          (e m (a ⊙ₗ n)).hom ≫
+            (c'.functor.functor.obj (F.toHom.toBimoduleFunctor.toFunctor.obj m)).map
+              (δₗ G.toHom.toBimoduleFunctor.toFunctor (C₂.left.obj a).1 n) =
+        (e (m ⊙ᵣ a) n).hom ≫
+          (c'.functor.functor.map
+              (δᵣ F.toHom.toBimoduleFunctor.toFunctor m (D₁.right.obj a).1)).app
+              (G.toHom.toBimoduleFunctor.toFunctor.obj n) ≫
+            (c'.functor.balancing (F.toHom.toBimoduleFunctor.toFunctor.obj m) a
+              (G.toHom.toBimoduleFunctor.toFunctor.obj n)).hom) ∧
+    (∀ (c₁ : C₁.carrier) (c₂ : C₂.carrier) (m : M.carrier) (n : N.carrier),
+      H.toHom.toBimoduleFunctor.toFunctor.map (c.leftIso c₁ c₂ m n).hom ≫
+          δₗ H.toHom.toBimoduleFunctor.toFunctor ((cC.balanced.functor.obj c₁).obj c₂)
+              ((c.functor.functor.obj m).obj n) ≫
+            ((cC.balanced.functor.obj c₁).obj c₂ ⊴ₗ (e m n).hom) =
+        (e (c₁ ⊙ₗ m) (c₂ ⊙ₗ n)).hom ≫
+          (c'.functor.functor.map (δₗ F.toHom.toBimoduleFunctor.toFunctor c₁ m)).app
+              (G.toHom.toBimoduleFunctor.toFunctor.obj (c₂ ⊙ₗ n)) ≫
+            (c'.functor.functor.obj (c₁ ⊙ₗ F.toHom.toBimoduleFunctor.toFunctor.obj m)).map
+                (δₗ G.toHom.toBimoduleFunctor.toFunctor c₂ n) ≫
+              (c'.leftIso c₁ c₂ (F.toHom.toBimoduleFunctor.toFunctor.obj m)
+                (G.toHom.toBimoduleFunctor.toFunctor.obj n)).hom) ∧
+    ∀ (m : M.carrier) (n : N.carrier) (d₁ : D₁.carrier) (d₂ : D₂.carrier),
+      H.toHom.toBimoduleFunctor.toFunctor.map (c.rightIso m n d₁ d₂).hom ≫
+          δᵣ H.toHom.toBimoduleFunctor.toFunctor ((c.functor.functor.obj m).obj n)
+              ((cD.balanced.functor.obj d₁).obj d₂) ≫
+            ((e m n).hom ⊵ᵣ (cD.balanced.functor.obj d₁).obj d₂) =
+        (e (m ⊙ᵣ d₁) (n ⊙ᵣ d₂)).hom ≫
+          (c'.functor.functor.map (δᵣ F.toHom.toBimoduleFunctor.toFunctor m d₁)).app
+              (G.toHom.toBimoduleFunctor.toFunctor.obj (n ⊙ᵣ d₂)) ≫
+            (c'.functor.functor.obj (F.toHom.toBimoduleFunctor.toFunctor.obj m ⊙ᵣ d₁)).map
+                (δᵣ G.toHom.toBimoduleFunctor.toFunctor n d₂) ≫
+              (c'.rightIso (F.toHom.toBimoduleFunctor.toFunctor.obj m)
+                (G.toHom.toBimoduleFunctor.toFunctor.obj n) d₁ d₂).hom</code></pre></details><details><summary>In English</summary><p>Parameters. - Everything from HComposite: the field k with <code>[Field k]</code>, and A₁, A₂, A₃, C₁, D₁, C₂, D₂, CC, DD. - Centered bimodules M, M' over (C₁,D₁), N, N' over (C₂,D₂), and Q, Q' over (CC,DD). - cC and cD as <a href="../d/Canon.PrTensor.Central.html#PrTensor.CentralAlg.Composite"><code>PrTensor.CentralAlg.Composite</code></a>s, shared by both composites. Explicit arguments: - c, a HComposite M N cC cD Q, with functor F, leftIso and rightIso; - c', a HComposite M' N' cC cD Q', with functor F', leftIso' and rightIso'; - morphisms Φ: M→M', Γ: N→N' and H: Q→Q' of <a href="../d/Canon.PrTensor.Centered.html#PrTensor.CenteredBimod"><code>PrTensor.CenteredBimod</code></a> (<a href="../d/Canon.PrTensor.Centered.html#PrTensor.CenteredBimod.Hom"><code>PrTensor.CenteredBimod.Hom</code></a>). Underlying functors. Write Φ, Γ and H also for their underlying functors: the toFunctor of the <a href="../d/Canon.TensorCat.BimoduleFunctor.html#TensorCat.BimoduleFunctor"><code>TensorCat.BimoduleFunctor</code></a> inside the <a href="../d/Canon.PrTensor.Bimodule.html#PrTensor.BimodCatB.Hom"><code>PrTensor.BimodCatB.Hom</code></a>. - δₗ<sup>X</sup>(c,x): X(c·x) → c·X(x) is the oplax left-linear structure map of X, supplied by the bimodule functor's left-linear structure through the instance helper. - δᵣ<sup>X</sup>(x,d): X(x·d) → X(x)·d is the oplax right-linear structure map, supplied in the same way. Notation is as in HComposite. - ";" is diagrammatic composition. - F(f,g) := (F f)<sub>n</sub> ; F(m')(g). - P(c₁,c₂) and R(d₁,d₂) are the objects of CC and DD given by cC and cD. - bal and bal' are the balancings of F and F'. - m⊙ᵣa = m·(D₁.right a).1 and a⊙ₗn = (C₂.left a).1·n. The proposition states that there exists a family of isomorphisms e(m,n): H(F(m,n)) ≅ F'(Φ m, Γ n), indexed by objects m of M and n of N, such that all four of the following hold.</p><ul><li class="n">(1) Naturality. For f:m→m' and g:n→n': H(F(f,g)) ; e(m',n') = e(m,n) ; F'(Φ f, Γ g).</li></ul><ul><li class="n">(2) Balancing compatibility. For objects m, a in A₂, and n: H(bal(m,a,n)) ; e(m,a⊙ₗn) ; F'(Φ m)(δₗ<sup>Γ</sup>((C₂.left a).1, n)) = e(m⊙ᵣa, n) ; [F' of δᵣ<sup>Φ</sup>(m,(D₁.right a).1)] at Γ n ; bal'(Φ m, a, Γ n).</li></ul><ul><li class="n">(3) Left compatibility. For c₁ in C₁, c₂ in C₂, m and n: H(leftIso(c₁,c₂,m,n)) ; δₗ<sup>H</sup>(P(c₁,c₂), F(m,n)) ; P(c₁,c₂)·e(m,n) = e(c₁·m, c₂·n) ; [F' of δₗ<sup>Φ</sup>(c₁,m)] at Γ(c₂·n) ; F'(c₁·Φ m)(δₗ<sup>Γ</sup>(c₂,n)) ; leftIso'(c₁,c₂,Φ m,Γ n).</li></ul><ul><li class="n">(4) Right compatibility. For m, n, d₁ in D₁ and d₂ in D₂: H(rightIso(m,n,d₁,d₂)) ; δᵣ<sup>H</sup>(F(m,n), R(d₁,d₂)) ; e(m,n)·R(d₁,d₂) = e(m·d₁, n·d₂) ; [F' of δᵣ<sup>Φ</sup>(m,d₁)] at Γ(n·d₂) ; F'(Φ m·d₁)(δᵣ<sup>Γ</sup>(n,d₂)) ; rightIso'(Φ m,Γ n,d₁,d₂).</li></ul><p>What is not required. - This is only the existence of such a family e. No particular e is chosen, and e is not claimed unique. - H is not required to be determined by Φ and Γ. - There are no conditions about units, associativity, or the centering isomorphisms. - Both composites must use the same cC and cD.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The library defines when a map between two horizontal composites is induced by maps between their factors. The conditions themselves concern functors, balancings and action isomorphisms. But all the bimodules involved are centered in the library's sense, whose third coherence rule differs from the printed diagram by a double braiding when the braiding is not symmetric. So under the literal reading the notion is stated among different objects. No separating example has been compiled.</p></li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.PrTensor.Presentation.html#PrTensor.BrTensPresentation.MatchesComposition">Compatibility of a presentation of a sub-4-category of braided tensor categories with composition in a 4-fold simplicial space</a> <code>PrTensor.BrTensPresentation.MatchesComposition</code></li><li><a href="../d/Canon.PrTensor.SubBrTens.html#PrTensor.SubBrTens">Sub-4-category of braided Pr-tensor categories closed under the standard operations</a> <code>PrTensor.SubBrTens</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/bjs-braided-dualizable.html">Dualizability and invertibility of braided tensor categories</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

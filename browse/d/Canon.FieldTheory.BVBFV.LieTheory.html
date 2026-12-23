@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FieldTheory.BVBFV.LieTheory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FieldTheory.BVBFV.LieTheory</h1><p class="quiet">2 declarations. <a href="../../library/Canon/FieldTheory/BVBFV/LieTheory.lean">Lean file</a></p><section id="BVBFV.BFLikeTheory.bf"><h2>non-abelian BF theory of a finite-dimensional real Lie algebra</h2><p class="lean">definition <code>BVBFV.BFLikeTheory.bf</code></p><p><b>Non-abelian BF theory</b> of the Lie algebra <code>𝔤</code>, with <code>V = ½ ⟨B, [A, A]⟩</code>, written in a basis <code>b</code>: the sum of <code>½ f<sup>a</sup><sub>jk</sub> B<sub>a</sub> A<sup>j</sup> A<sup>k</sup></code> with <code>[b<sub>j</sub>, b<sub>k</sub>] = f<sup>a</sup><sub>jk</sub> b<sub>a</sub></code>.</p><dl><dt>See more</dt><dd><a href="../s/cmr-perturbative-quantum-gauge.html">Cattaneo, Mnev, Reshetikhin (2015)</a> p.48; <a href="../s/cmr-perturbative-quantum-gauge.html">Cattaneo, Mnev, Reshetikhin (2015)</a> p.67</dd></dl><pre><code>def bf (b : Module.Basis ι ℝ 𝔤) : BFLikeTheory n M (1 : ι → ℤ) where
+  Monomial := ι × ι × ι
+  fintypeMonomial := inferInstance
+  arity _ := 3
+  field t := ![Sum.inr t.1, Sum.inl t.2.1, Sum.inl t.2.2]
+  coeffDegree _ := 0
+  coeff t := constantForm (2⁻¹ * b.repr ⁅b t.2.1, b t.2.2⁆ t.1)
+  degree_eq t := by simp [Fin.sum_univ_three, shiftedDegree]
+  isSmooth _ := isSmoothForm_constantForm _
+  closed _ := extDeriv_constantForm _
+  masterEquation w x q v := by
+    classical
+    exact (masterCoefficient_one (Interaction.bf n M b) w x v).trans
+      (by rw [satisfiesCME_bf b w x q v, mul_zero])</code></pre><details><summary>In English</summary><p>Let n be a natural number and let M be a smooth manifold of dimension n + 1, possibly with boundary. Let 𝔤 be a real Lie algebra with a basis b (<code>Module.Basis</code>) indexed by a finite type ι. The definition gives a <a href="../d/Canon.FieldTheory.BVBFV.BFLikeTheory.html#BVBFV.BFLikeTheory"><code>BVBFV.BFLikeTheory</code></a> on M with all shifts equal to 1. For each i in ι there is a field A<sup>i</sup> of degree 1 and a field B<sub>i</sub> of degree n - 1. The interaction has one cubic monomial B<sub>a</sub> A<sup>j</sup> A<sup>k</sup>, in this order, for each triple (a, j, k) in ι × ι × ι. Its coefficient is the constant 0-form (<code>BVBFV.constantForm</code>) with value one half of the b<sub>a</sub>-coordinate of [b<sub>j</sub>, b<sub>k</sub>]. So the interaction is the sum over a, j, k of ½ f<sup>a</sup><sub>jk</sub> B<sub>a</sub> A<sup>j</sup> A<sup>k</sup>, where [b<sub>j</sub>, b<sub>k</sub>] = Σ<sub>a</sub> f<sup>a</sup><sub>jk</sub> b<sub>a</sub>. The definition includes proofs that the degrees are correct, that the coefficients are smooth and closed, and that the master equation of a BF-like theory holds. The Lie algebra need not be unimodular and needs no invariant pairing. M need not be compact or oriented.</p></details></section><section id="BVBFV.BFLikeTheory.splitChernSimons"><h2>split Chern–Simons theory on a three-dimensional manifold</h2><p class="lean">definition <code>BVBFV.BFLikeTheory.splitChernSimons</code></p><p><b>Split Chern–Simons theory</b> in dimension three, with <code>V = ⅙ (a, [a, a])</code> for <code>a = ∑ e (inl i) A<sup>i</sup> + ∑ e (inr i) B<sub>i</sub></code>: the Lie algebra <code>𝔤</code> has the invariant pairing <code>B</code>, and <code>e</code> is a basis adapted to a splitting of <code>𝔤</code> into two isotropic subspaces that are dual by <code>B</code>.</p><dl><dt>See more</dt><dd><a href="../s/cmr-perturbative-quantum-gauge.html">Cattaneo, Mnev, Reshetikhin (2015)</a> p.48</dd></dl><pre><code>def splitChernSimons [DecidableEq ι] (hB : B.lieInvariant 𝔤)
+    (he : LinearMap.BilinForm.toMatrix e B = Matrix.fromBlocks 0 1 1 0) :
+    BFLikeTheory 2 M (1 : ι → ℤ) where
+  Monomial := (ι ⊕ ι) × (ι ⊕ ι) × (ι ⊕ ι)
+  fintypeMonomial := inferInstance
+  arity _ := 3
+  field t := ![t.1, t.2.1, t.2.2]
+  coeffDegree _ := 0
+  coeff t := constantForm (6⁻¹ * B (e t.1) ⁅e t.2.1, e t.2.2⁆)
+  degree_eq t := by
+    have h : ∀ a : ι ⊕ ι, shiftedDegree 2 (1 : ι → ℤ) a = 1 := by rintro (_ | _) &lt;;&gt; rfl
+    simp [h]
+  isSmooth _ := isSmoothForm_constantForm _
+  closed _ := extDeriv_constantForm _
+  masterEquation w x q v := by
+    have he' : ∀ i j, B (e i) (e j) = Matrix.fromBlocks (0 : Matrix ι ι ℝ) 1 1 0 i j :=
+      fun i j =&gt; by rw [← he, LinearMap.BilinForm.toMatrix_apply]
+    have hsymm : ∀ x y, B x y = B y x := LinearMap.BilinForm.isSymm_def.1
+      ((LinearMap.BilinForm.isSymm_iff_basis e).2 fun i j =&gt; by
+        rw [he', he']
+        rcases i with i | i &lt;;&gt; rcases j with j | j &lt;;&gt; simp [Matrix.one_apply, eq_comm])
+    exact (masterCoefficient_one (Interaction.splitChernSimons M B e) w x v).trans
+      (by rw [satisfiesCME_splitChernSimons B e hsymm
+        (fun x y z =&gt; by rw [← lie_skew, map_neg, LinearMap.neg_apply, hB, neg_neg])
+        (fun i j =&gt; by simp [he']) (fun i j =&gt; by simp [he'])
+        (fun i j =&gt; by simp [he', Matrix.one_apply]) w x q v, mul_zero])</code></pre><details><summary>In English</summary><p>Let M be a smooth manifold of dimension 3, possibly with boundary. Let 𝔤 be a real Lie algebra with a bilinear form B and a basis e (<code>Module.Basis</code>) indexed by two copies of a finite type ι with decidable equality. Write e<sub>i</sub> for the vectors of the first copy and e'<sub>i</sub> for those of the second. Assume that B is invariant (<code>LinearMap.BilinForm.lieInvariant</code>), that is, B([x, y], z) = -B(y, [x, z]) for all x, y, z. Assume also that the matrix of B in the basis e (<code>LinearMap.BilinForm.toMatrix</code>) has zero diagonal blocks and identity off-diagonal blocks (<code>Matrix.fromBlocks</code>). Thus B(e<sub>i</sub>, e<sub>j</sub>) = B(e'<sub>i</sub>, e'<sub>j</sub>) = 0 and B(e<sub>i</sub>, e'<sub>j</sub>) = B(e'<sub>i</sub>, e<sub>j</sub>) = δ<sub>ij</sub>. The definition gives a <a href="../d/Canon.FieldTheory.BVBFV.BFLikeTheory.html#BVBFV.BFLikeTheory"><code>BVBFV.BFLikeTheory</code></a> on M with all shifts equal to 1. Its fields are A<sup>i</sup>, attached to e<sub>i</sub>, and B<sub>i</sub>, attached to e'<sub>i</sub>, all of degree 1. The interaction has one cubic monomial for each ordered triple of basis indices. For basis vectors u, v, w, the coefficient of the product of their fields, in this order, is the constant 0-form (<code>BVBFV.constantForm</code>) with value B(u, [v, w]) / 6. So the interaction is ⅙ B(a, [a, a]) for a = Σ<sub>i</sub> (A<sup>i</sup> e<sub>i</sub> + B<sub>i</sub> e'<sub>i</sub>). The definition includes proofs that the degrees are correct, that the coefficients are smooth and closed, and that the master equation of a BF-like theory holds. Symmetry and nondegeneracy of B are not separate assumptions, since they follow from its matrix. The two isotropic subspaces need not be Lie subalgebras. M need not be compact or oriented.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

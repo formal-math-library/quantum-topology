@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TopologicalTheories.SkeinFloer.LagrangianPair</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TopologicalTheories.SkeinFloer.LagrangianPair</h1><p class="quiet">4 declarations. <a href="../../library/Canon/TopologicalTheories/SkeinFloer/LagrangianPair.lean">Lean file</a></p><section id="FarTopology.SkeinFloer.PairData"><h2>pair of complex Lagrangians with volume forms in a normed space</h2><p class="lean">definition <code>FarTopology.SkeinFloer.PairData</code></p><p>A pair of complex Lagrangians with spin structures in a complex symplectic manifold inside a complex normed space: the manifold with its holomorphic closed non-degenerate two-form, two complex Lagrangian submanifolds and on each a continuous volume form, whose square roots are the spin structure.</p><dl><dt>See more</dt><dd><a href="../s/abouzaid-manolescu-sheaf-theoretic-model.html">Abouzaid, Manolescu (2020)</a> p.25; <a href="../s/abouzaid-manolescu-sheaf-theoretic-model.html">Abouzaid, Manolescu (2020)</a> p.21</dd><dt>Convention</dt><dd>the manifold is a subset of a normed space with holomorphic immersive parametrisations; forms matter on tangent vectors only; a spin structure is the square roots of a nowhere zero continuous volume form: canonical bundles are trivial, as for the framed Lagrangians <code>SL₂(ℂ)ᵍ</code>.</dd></dl><details><summary>Lean code <span class="count">33 lines</span></summary><pre><code>structure PairData (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] where
+  /-- The common degree of the two fields of top forms. -/
+  halfDim : ℕ
+  /-- The ambient subset. -/
+  ambient : Set V
+  /-- The first subset. -/
+  fst : Set V
+  /-- The second subset. -/
+  snd : Set V
+  /-- The first subset lies in the ambient one. -/
+  fst_subset : fst ⊆ ambient
+  /-- The second subset lies in the ambient one. -/
+  snd_subset : snd ⊆ ambient
+  /-- The two-form. -/
+  form : V → LinearMap.BilinForm ℂ V
+  /-- The two-form is alternating. -/
+  form_isAlt : ∀ x, (form x).IsAlt
+  /-- The field of forms on the first subset. -/
+  fstVolume : V → V [⋀^Fin halfDim]→ₗ[ℂ] ℂ
+  /-- The field of forms on the second subset. -/
+  sndVolume : V → V [⋀^Fin halfDim]→ₗ[ℂ] ℂ
+  /-- The forms on the first subset are continuous along it. -/
+  fstVolume_continuousOn :
+    ContinuousOn (fun p : V × (Fin halfDim → V) =&gt; fstVolume p.1 p.2) (fst ×ˢ Set.univ)
+  /-- The forms on the second subset are continuous along it. -/
+  sndVolume_continuousOn :
+    ContinuousOn (fun p : V × (Fin halfDim → V) =&gt; sndVolume p.1 p.2) (snd ×ˢ Set.univ)
+  /-- The ambient subset is a complex symplectic manifold. -/
+  isSymplecticAt : ∀ x ∈ ambient, IsSymplecticAt halfDim ambient form x
+  /-- The first subset is a complex Lagrangian, with a volume form. -/
+  fst_isLagrangianAt : ∀ x ∈ fst, IsLagrangianAt halfDim fst form fstVolume x
+  /-- The second subset is a complex Lagrangian, with a volume form. -/
+  snd_isLagrangianAt : ∀ x ∈ snd, IsLagrangianAt halfDim snd form sndVolume x</code></pre></details><details><summary>In English</summary><p>Let V be a complex normed space. A <code>PairData</code> in V consists of a natural number n, called <code>halfDim</code>, a subset <code>ambient</code> of V, and two subsets <code>fst</code> and <code>snd</code> of <code>ambient</code>. It also includes an alternating complex bilinear form <code>form</code> x on V for each x in V, and two fields <code>fstVolume</code> and <code>sndVolume</code> of alternating complex n-forms on V, indexed by the points of V. The value of <code>fstVolume</code> at x on n vectors is jointly continuous in x and the vectors, for x in <code>fst</code> and arbitrary vectors in V. The same holds for <code>sndVolume</code> on <code>snd</code>. A parametrisation of a set S near x means a map to V from a complex normed space that is analytic at 0, sends 0 to x and has injective derivative at 0. It must also send all points near 0 into S, and the image of each neighbourhood of 0 must contain a neighbourhood of x in S. At each point x of <code>ambient</code>, there is a parametrisation of <code>ambient</code> near x by C<sup>n</sup> x C<sup>n</sup> with the following properties. The coefficients of the pulled back two-form on constant vectors are analytic at 0. The pulled back two-form is closed at 0, meaning that the cyclic sum of derivatives of its coefficients vanishes there. It is also non-degenerate at 0. At each point x of <code>fst</code>, there is a parametrisation of <code>fst</code> near x by C<sup>n</sup> for which the pulled back two-form vanishes at 0 and <code>fstVolume</code> at x is nonzero on the images of the standard basis vectors under the derivative at 0. The same condition holds at each point of <code>snd</code>, with <code>sndVolume</code> in place of <code>fstVolume</code>.</p></details></section><section id="FarTopology.SkeinFloer.ChartFamily"><h2>holomorphic family of Lagrangian charts for a pair</h2><p class="lean">definition <code>FarTopology.SkeinFloer.ChartFamily</code></p><p>A holomorphic family of <code>L₀</code>-charts with coordinates on the first Lagrangian.  For each parameter <code>t</code> in an open subset of <code>ℂᵈ</code> the map <code>(q, p) ↦ map (t, q, p)</code> carries an open subset of <code>T*ℂⁿ</code> isomorphically onto an open subset of the symplectic manifold, the form <code>∑ dpᵢ ∧ dqᵢ</code> to its form, the zero section onto the first Lagrangian and the graph of <code>d<sub>q</sub> gen</code> onto the second. A family with <code>d = 0</code> is one chart.</p><dl><dt>See more</dt><dd><a href="../s/abouzaid-manolescu-sheaf-theoretic-model.html">Abouzaid, Manolescu (2020)</a> p.26</dd><dt>Convention</dt><dd>charts have coordinates on the first Lagrangian, come in holomorphic families and lie in a normed space; <code>T*U</code> is an open neighbourhood of the zero section containing the graph; the form is <code>dp ∧ dq</code>; <code>f</code> is normalised to vanish on the critical set; the ratio of the volume forms has no zero.</dd></dl><details><summary>Lean code <span class="count">37 lines</span></summary><pre><code>structure ChartFamily (L : PairData V) where
+  /-- The number of parameters. -/
+  paramDim : ℕ
+  /-- The domain in parameters, coordinates and momenta. -/
+  domain : Set (Coord paramDim × Coord L.halfDim × Coord L.halfDim)
+  /-- The charts, inverted. -/
+  map : Coord paramDim × Coord L.halfDim × Coord L.halfDim → V
+  /-- The generating functions. -/
+  gen : Coord paramDim × Coord L.halfDim → ℂ
+  /-- The domain is open. -/
+  isOpen_domain : IsOpen domain
+  /-- The charts are holomorphic. -/
+  analyticOn_map : AnalyticOnNhd ℂ map domain
+  /-- The generating functions are holomorphic. -/
+  analyticOn_gen : AnalyticOnNhd ℂ gen (zeroSection domain)
+  /-- The domain contains the graph of the differential. -/
+  graph_mem : ∀ z ∈ zeroSection domain, (z.1, z.2, coordGradient gen z) ∈ domain
+  /-- The charts land in the symplectic manifold. -/
+  mem_ambient : ∀ x ∈ domain, map x ∈ L.ambient
+  /-- Each chart is injective. -/
+  injective : ∀ t a b, (t, a) ∈ domain → (t, b) ∈ domain → map (t, a) = map (t, b) → a = b
+  /-- Each chart has open image in the manifold. -/
+  isOpen_image : ∀ t, ∃ O : Set V, IsOpen O ∧
+    O ∩ L.ambient = (fun a =&gt; map (t, a)) '' {a | (t, a) ∈ domain}
+  /-- Each chart is symplectic. -/
+  form_eq : ∀ x ∈ domain, ∀ a b : Coord L.halfDim × Coord L.halfDim,
+    L.form (map x) (fderiv ℂ map x (0, a)) (fderiv ℂ map x (0, b)) =
+      ∑ i, (a.2 i * b.1 i - b.2 i * a.1 i)
+  /-- The first Lagrangian is the zero section. -/
+  mem_fst_iff : ∀ t q p, (t, q, p) ∈ domain → (map (t, q, p) ∈ L.fst ↔ p = 0)
+  /-- The second Lagrangian is the graph of the differential. -/
+  mem_snd_iff : ∀ t q p, (t, q, p) ∈ domain →
+    (map (t, q, p) ∈ L.snd ↔ (t, q) ∈ zeroSection domain ∧ p = coordGradient gen (t, q))
+  /-- The generating functions vanish on their critical sets. -/
+  gen_eq_zero : ∀ z ∈ zeroSection domain, coordGradient gen z = 0 → gen z = 0
+  /-- The ratio of the volume forms has no zero. -/
+  ratio_ne_zero : ∀ z ∈ zeroSection domain, projectionRatio L map gen z ≠ 0</code></pre></details><details><summary>In English</summary><p>Let <code>L</code> be a <code>PairData</code> in a complex normed space V, and let n be <code>L.halfDim</code>. A <code>ChartFamily</code> for <code>L</code> consists of a natural number d, a subset <code>domain</code> of C<sup>d</sup> x C<sup>n</sup> x C<sup>n</sup>, a function <code>map</code> from C<sup>d</sup> x C<sup>n</sup> x C<sup>n</sup> to V, and a complex-valued function <code>gen</code> on C<sup>d</sup> x C<sup>n</sup>. Write points of the domain as (t, q, p), with parameter t, coordinates q and momenta p. Let Z be the set of (t, q) with (t, q, 0) in <code>domain</code>. Let G(t, q) be the vector of partial derivatives of <code>gen</code> in the q directions. The following conditions are required. The set <code>domain</code> is open. The function <code>map</code> is complex analytic at every point of <code>domain</code>, and <code>gen</code> is complex analytic at every point of Z. For every (t, q) in Z, the point (t, q, G(t, q)) lies in <code>domain</code>. The function <code>map</code> sends <code>domain</code> into <code>L.ambient</code>. For each fixed t, <code>map</code> is injective in (q, p) on the slice of <code>domain</code> over t. For each t, the image of that slice is the intersection of <code>L.ambient</code> with an open subset of V. At each point of <code>domain</code>, the derivative of <code>map</code> in the (q, p) directions pulls <code>L.form</code> back to the standard form, whose value on (a1, a2) and (b1, b2) is the sum over i of a2<sub>i</sub> b1<sub>i</sub> - b2<sub>i</sub> a1<sub>i</sub>. For (t, q, p) in <code>domain</code>, the point <code>map</code> (t, q, p) lies in <code>L.fst</code> exactly when p = 0. For such (t, q, p), it lies in <code>L.snd</code> exactly when (t, q) is in Z and p = G(t, q). At every point of Z where G vanishes, <code>gen</code> also vanishes. Finally, the following quotient is nonzero at every (t, q) in Z. Its numerator is <code>L.fstVolume</code> at <code>map</code> (t, q, 0), evaluated on the derivatives of <code>map</code> there in the q coordinate directions. Its denominator is <code>L.sndVolume</code> at <code>map</code> (t, q, G(t, q)), evaluated on the derivatives of <code>map</code> at (t, q, G(t, q)) in the directions (0, e<sub>j</sub>, derivative of G at (t, q) along q<sub>j</sub>).</p></details></section><section id="FarTopology.SkeinFloer.ChartFamily.Hom"><h2>map of chart families given by a change of parameters</h2><p class="lean">definition <code>FarTopology.SkeinFloer.ChartFamily.Hom</code></p><p>A map of families: a holomorphic change of parameters under which the charts and generating functions of the source are restrictions of those of the target.</p><dl><dt>See more</dt><dd><a href="../s/abouzaid-manolescu-sheaf-theoretic-model.html">Abouzaid, Manolescu (2020)</a> p.26</dd><dt>Convention</dt><dd>restriction to smaller charts and specialisation of parameters are both such maps; coordinates are not changed.</dd></dl><pre><code>structure Hom (c' c : ChartFamily L) where
+  /-- The change of parameters. -/
+  param : Coord c'.paramDim → Coord c.paramDim
+  /-- The change of parameters is holomorphic. -/
+  analyticOn_param : AnalyticOnNhd ℂ (fun x =&gt; param x.1) c'.domain
+  /-- The domain goes into the domain. -/
+  mem_domain : ∀ x ∈ c'.domain, (param x.1, x.2) ∈ c.domain
+  /-- The charts agree. -/
+  map_eq : ∀ x ∈ c'.domain, c'.map x = c.map (param x.1, x.2)
+  /-- The generating functions agree. -/
+  gen_eq : ∀ z ∈ zeroSection c'.domain, c'.gen z = c.gen (param z.1, z.2)</code></pre><details><summary>In English</summary><p>Let c' and c be two chart families for the same <code>PairData</code> <code>L</code>. A map from c' to c is a function <code>param</code> from the parameter space of c' to the parameter space of c, subject to the following conditions. The function sending (t, q, p) to <code>param</code> t is complex analytic at every point of the domain of c'. For every (t, q, p) in the domain of c', the point (<code>param</code> t, q, p) lies in the domain of c. At every such point, the value of <code>c&#x27;.map</code> at (t, q, p) equals the value of <code>c.map</code> at (<code>param</code> t, q, p). For every (t, q) with (t, q, 0) in the domain of c', the value of <code>c&#x27;.gen</code> at (t, q) equals the value of <code>c.gen</code> at (<code>param</code> t, q). The coordinates q and momenta p are left unchanged.</p></details></section><section id="FarTopology.SkeinFloer.IsPerverseSheafOfPair"><h2>property of being the perverse sheaf of a Lagrangian pair</h2><p class="lean">definition <code>FarTopology.SkeinFloer.IsPerverseSheafOfPair</code></p><p>A bounded below complex of sheaves <code>K</code> on the intersection is Bussi's perverse sheaf of the pair: charts cover the intersection, and <code>K</code> has, over the critical set of every family of charts, an isomorphism in the derived category with the twisted vanishing cycles of the family, these isomorphisms commuting with the pullbacks along all maps of families.  In particular <code>K</code> is, near each point, isomorphic to twisted vanishing cycles.</p><dl><dt>See more</dt><dd><a href="../s/abouzaid-manolescu-sheaf-theoretic-model.html">Abouzaid, Manolescu (2020)</a> p.26; <a href="../s/abouzaid-manolescu-sheaf-theoretic-model.html">Abouzaid, Manolescu (2020)</a> p.25</dd><dt>Convention</dt><dd>naturality in the chart is compatibility with restriction and holomorphic change of parameters in families of charts, with which uniqueness is proved for clean examples only; covering by charts, true for complex Lagrangians, is part of the predicate; coefficients are a field.</dd></dl><pre><code>def IsPerverseSheafOfPair (K : CochainComplex.Plus (L.intersection.Sheaf (ModuleCat.{0} k))) :
+    Prop :=
+  (∀ x : L.intersection, ∃ c : ChartFamily L, c.paramDim = 0 ∧ x ∈ range c.toIntersection) ∧
+    ∃ θ : ∀ c : ChartFamily L,
+        DerivedCategory.Q.obj (((TopCat.Sheaf.pullback (ModuleCat.{0} k)
+          c.toIntersection).mapHomologicalComplex _).obj K.obj) ≅
+          DerivedCategory.Q.obj (c.vanishingCycles k),
+      ∀ (c' c : ChartFamily L) (g : ChartFamily.Hom c' c),
+        DerivedCategory.Q.map ((g.intersectionPullbackIso k).hom.app K.obj) ≫ (θ c').hom =
+          (TopCat.Sheaf.pullback (ModuleCat.{0} k) g.critMap).mapDerivedCategoryFactors.inv.app
+              _ ≫
+            (TopCat.Sheaf.pullback (ModuleCat.{0} k) g.critMap).mapDerivedCategory.map
+              (θ c).hom ≫
+            (TopCat.Sheaf.pullback (ModuleCat.{0} k) g.critMap).mapDerivedCategoryFactors.hom.app
+              _ ≫
+            DerivedCategory.Q.map (g.vanishingCyclesPullback k)</code></pre><details><summary>In English</summary><p>Let <code>L</code> be a <code>PairData</code> in a complex normed space, let k be a field, and let K be a bounded below cochain complex of sheaves of k-modules on the intersection of <code>L.fst</code> and <code>L.snd</code>. For a chart family c, its critical set consists of the (t, q) with (t, q, 0) in the domain of c at which all partial derivatives of <code>c.gen</code> in the q directions vanish. This set maps to the intersection by sending (t, q) to the value of <code>c.map</code> at (t, q, 0). The property <code>IsPerverseSheafOfPair</code> says that two conditions hold. First, every point of the intersection is in the image of the critical set of some chart family with zero parameters. Second, one can choose, for all chart families c at once, an isomorphism θ<sub>c</sub> in the derived category of sheaves of k-modules on the critical set of c. It goes from the inverse image of K to the twisted vanishing cycles complex of c, which is formed from <code>c.gen</code>, the ratio of the volume forms and the number <code>L.halfDim</code>. These isomorphisms must be compatible with every map g of chart families from c' to c, in the following sense. Both sides of the compatibility are morphisms from the inverse image of K, taken first to the critical set of c and then along g to that of c', to the twisted vanishing cycles of c'. One is the canonical identification with the direct inverse image of K to the critical set of c', followed by θ<sub>c</sub>'. The other is the pullback of θ<sub>c</sub> along the map of critical sets, followed by the pullback morphism of twisted vanishing cycles for g. The two must be equal in the derived category.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.LanglandsStatement.LocalSystem.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.LanglandsStatement.LocalSystem.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/LanglandsStatement/LocalSystem/Statements.lean">Lean file</a></p><section id="LanglandsStatement.localSystems_geometry"><h2>geometry of the stack of local systems on a curve</h2><p class="lean">statement <code>LanglandsStatement.localSystems_geometry</code></p><p>Let <code>k</code> be an algebraically closed field of characteristic zero, <code>X</code> a smooth projective connected curve over it and <code>G = Spec H</code> a connected reductive group; in the application <code>G</code> is the Langlands dual of a pinned group, which is a torus exactly when that group is one.  A classifying stack <code>pt/G</code> exists, and for any, with <code>LS = Maps(X_dR, pt/G)</code> and <code>Nilp</code> the global nilpotent cone:</p><ul><li><code>LS</code> is a quasi-smooth Artin stack with affine diagonal, with an atlas by one affine;</li><li>its points over fields are, by an equivalence natural in the field, the <code>G</code>-bundles with connection on <code>X</code>, each bundle going to the point of <code>Maps(X_dR, pt/G)</code> that classifies it;</li><li>at such a point <code>σ</code> the tangent complex has as <code>Hⁱ</code> the de Rham cohomology in degree <code>i + 1</code> of the adjoint bundle of <code>σ</code>;</li><li>the points of the singularities of <code>LS</code> over <code>σ</code> are the horizontal sections of its coadjoint bundle, linearly and naturally in <code>σ</code> and the field, and those of <code>Nilp</code> are the nilpotent sections; at a point isomorphic to <code>σ</code> they are functionals at evaluation along the isomorphism;</li><li><code>Nilp</code> is closed, conical and compatible with smooth maps, and when <code>G</code> is a torus it is the zero section.</li></ul><dl><dt>See more</dt><dd><a href="../s/arinkin-gaitsgory-singular-support.html">Arinkin, Gaitsgory (2015)</a> p.96; <a href="../s/arinkin-gaitsgory-singular-support.html">Arinkin, Gaitsgory (2015)</a> p.103</dd><dt>Catalogue</dt><dd>qt-thm-w-gl-local-systems</dd><dt>First proved or stated (we believe)</dt><dd>Arinkin, Gaitsgory (2015), Singular support of coherent sheaves and the geometric Langlands conjecture.</dd><dt>Convention</dt><dd>G is the dual group, any connected reductive one, and the square root of the canonical bundle plays no part; a field is its constant simplicial algebra; a point of the singularities over σ is a compatible family of functionals on the smooth charts through it, and such charts exist.</dd></dl><details><summary>Lean code <span class="count">65 lines</span></summary><pre><code>theorem localSystems_geometry (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (X : Over (Spec (CommRingCat.of k))) [IsSmoothProjectiveCurve X.hom]
+    (H : Type u) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (hG : HopfAlgebra.IsReductive k H)
+    [ConnectedSpace (PrimeSpectrum H)] :
+    (∃ (BG : Prestack k) (η : classifyingPoints k H ⟶ BG.obj), IsClassifyingStack k H η) ∧
+    ∀ (BG : Prestack k) (η : classifyingPoints k H ⟶ BG.obj), IsClassifyingStack k H η →
+      let LS := localSystems X BG
+      let G := (Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of k))
+      let fields : ObjectProperty (CommAlgCat.{u} k) := fun K =&gt; IsField K
+      let bundles : ObjectProperty (LocalSystemPoint X G) := fun A =&gt;
+        IsField A.toBunPoint.algebra
+      let discrete := nerveMap (fields.ι ⋙ Functor.const SimplexCategoryᵒᵖ) ≫
+        animatedAlgebras.ofSimplicialAlgebraFunctor k
+      let N := nilpotentSupport X H η
+      let dgPts := (Prestack.dgPoints LS : SSet.{u + 1}) _⦋0⦌
+      (Prestack.IsQuasiSmoothStack LS ∧ HasAffineDiagonal LS.proj ∧
+        ∃ u : PUnit.{u + 2} → LS.points _⦋0⦌, Prestack.IsSmoothAtlas LS u) ∧
+      (∃ e : (nerve bundles.FullSubcategory : SSet.{u + 1}) ⟶ Limits.pullback LS.proj discrete,
+        IsEquivalenceOver
+            (nerveMap (fields.lift (bundles.ι ⋙ LocalSystemPoint.toAlgebra X G) fun A =&gt; A.2))
+            (Limits.pullback.snd LS.proj discrete) e ∧
+        IsClassifyingPoints η e ∧
+        let σ := fun A : bundles.FullSubcategory =&gt;
+          (e ≫ Limits.pullback.fst LS.proj discrete).app (op ⦋0⦌) (ComposableArrows.mk₀ A)
+        let coadjoint := HopfAlgebra.coadjointComodule k H
+        (∀ A : bundles.FullSubcategory,
+          Prestack.IsTangentCohomology LS (σ A) A.1.toBunPoint.algebra
+              (fun i =&gt; A.1.deRhamCohomology (HopfAlgebra.adjointComodule k H) (i + 1)) ∧
+          (∃ w : dgPts,
+            Nonempty (SSet.hoObj w.1.1 ≅ SSet.hoObj (σ A))) ∧
+          ∀ w : dgPts,
+            Nonempty (SSet.hoObj w.1.1 ≅ SSet.hoObj (σ A)) →
+              Nonempty (Prestack.SmoothChartAt LS w)) ∧
+        ∃ (ι : ∀ (A : bundles.FullSubcategory) (w : dgPts),
+              (SSet.hoObj w.1.1 ≅ SSet.hoObj (σ A)) →
+              (CommDGAlgCat.zeroHomology
+                  (algebraOf ((Prestack.dgPoints.algebra LS).app _ w)).1 ≃ₐ[k]
+                A.1.toBunPoint.algebra))
+          (Φ : ∀ (A : bundles.FullSubcategory) (w : dgPts)
+              (a : SSet.hoObj w.1.1 ≅ SSet.hoObj (σ A)),
+              A.1.horizontalSections coadjoint ≃ₗ[A.1.toBunPoint.algebra]
+                Prestack.singularityFibre LS w (ι A w a : _ →+* A.1.toBunPoint.algebra)),
+          (∀ (A : bundles.FullSubcategory) w a,
+            Prestack.dgPoints.IsEvaluationAlong a.hom (ι A w a).toAlgHom) ∧
+          (∀ (A : bundles.FullSubcategory) w a s,
+            haveI : IsDomain A.1.toBunPoint.algebra := IsField.isDomain A.2
+            Prestack.LiesInCondition LS w _ N (Φ A w a s) ↔ A.1.IsNilpotentSection s) ∧
+          ∀ (A A' : bundles.FullSubcategory) (m : A ⟶ A')
+            (w w' : dgPts)
+            (a : SSet.hoObj w.1.1 ≅ SSet.hoObj (σ A))
+            (a' : SSet.hoObj w'.1.1 ≅ SSet.hoObj (σ A'))
+            (g : SSet.Edge w w'),
+            SSet.Truncated.HomotopyCategory.homMk (g.map ((Prestack.dgPoints LS).ι ≫
+                CartesianMonoidalCategory.fst _ _)).toTruncated ≫ a'.hom =
+              a.hom ≫ SSet.Truncated.HomotopyCategory.homMk
+                ((nerve.edgeMk m).map (e ≫ Limits.pullback.fst LS.proj discrete)).toTruncated →
+            ∀ (s : A.1.horizontalSections coadjoint) (s' : A'.1.horizontalSections coadjoint),
+              LocalSystemPoint.pullbackSection m.hom coadjoint s.1 = s'.1 →
+                Prestack.IsPullbackFunctional g (m.hom.toBunHom.map.hom : _ →+* _)
+                  (Φ A w a s) (Φ A' w' a' s')) ∧
+      Prestack.IsConicalSupportCondition LS N ∧
+      ∀ (r : ℕ) (_ : H ≃ₐc[k] AddMonoidAlgebra k (Fin r → ℤ)),
+        N = Prestack.zeroSectionCondition LS :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be an algebraically closed field of characteristic zero, and let X be a smooth projective curve over k, in the sense of <code>IsSmoothProjectiveCurve</code>. Let H be a commutative Hopf algebra over k that is of finite type as an algebra, is reductive in the sense of <a href="../d/Canon.RingTheory.HopfAlgebra.Radical.html#HopfAlgebra.IsReductive"><code>HopfAlgebra.IsReductive</code></a>, and has connected prime spectrum. Write G for Spec H over Spec k. Then there exist a prestack BG over k and a map η from <code>classifyingPoints k H</code> to BG that make BG a classifying stack for H, in the sense of <code>IsClassifyingStack</code>. Moreover, for every such pair (BG, η), let LS be <code>localSystems X BG</code> and let N be <code>nilpotentSupport X H η</code>. The following statements all hold.</p><ul><li class="n">(1) LS is a quasi-smooth stack, its projection has affine diagonal, and it has a smooth atlas given by a single point of LS, that is, a family indexed by a one-element type.</li></ul><ul><li class="n">(2) Consider the category of those objects of <code>LocalSystemPoint X G</code> whose algebra is a field. There is a map e from the nerve of this category to the pullback of the projection of LS along the map sending a field over k to its constant simplicial algebra. The map e is an equivalence over the nerve of the category of fields over k, and it satisfies <code>IsClassifyingPoints η e</code>. For an object A of this category, write K<sub>A</sub> for its field and σ(A) for the point of LS that e assigns to A. The same map e has the following further properties.</li></ul><p>(2a) For every A, the tangent cohomology of LS at σ(A) over K<sub>A</sub> is given in degree i by the de Rham cohomology of A in degree i + 1 with coefficients in the adjoint comodule of H, in the sense of <code>Prestack.IsTangentCohomology</code>. There is a vertex w of <code>Prestack.dgPoints LS</code> whose underlying point of LS is isomorphic to σ(A) in the homotopy category. Every such w has a smooth chart of LS at it.</p><p>(2b) There are two families ι and Φ, indexed by an object A, a vertex w of <code>Prestack.dgPoints LS</code>, and an isomorphism a in the homotopy category from the underlying point of w to σ(A). Each ι(A, w, a) is a k-algebra isomorphism from the zeroth homology of the differential graded algebra of w to K<sub>A</sub>. Each Φ(A, w, a) is a K<sub>A</sub>-linear isomorphism from the horizontal sections of A in the coadjoint comodule of H to the singularity fibre of LS at w along ι(A, w, a). These families satisfy the next three conditions.</p><p>First, ι(A, w, a) is always evaluation along a, in the sense of <code>Prestack.dgPoints.IsEvaluationAlong</code>. Second, for every horizontal section s, the element Φ(A, w, a)(s) lies in the condition N if and only if s is a nilpotent section. Third, the maps Φ are compatible with pullback, as follows. Let m be a morphism from A to A', let (w, a) and (w', a') be data as above for A and A', and let g be an edge from w to w'. Suppose that, in the homotopy category, the image of g followed by a' equals a followed by the image of m under e. Let s and s' be horizontal sections for A and A' such that the pullback of s along m is s'. Then Φ(A, w, a)(s) and Φ(A', w', a')(s') are related by <code>Prestack.IsPullbackFunctional</code> along g and the ring map from K<sub>A</sub> to K<sub>A</sub>' underlying m.</p><ul><li class="n">(3) N is a conical support condition on LS, in the sense of <code>Prestack.IsConicalSupportCondition</code>.</li></ul><ul><li class="n">(4) For every natural number r, if H is isomorphic as a bialgebra over k to the group algebra over k of the group of r-tuples of integers, then N equals the zero section condition <code>Prestack.zeroSectionCondition LS</code>.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

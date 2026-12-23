@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.Knot.ColoredJones.MurakamiRepresentation</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.Knot.ColoredJones.MurakamiRepresentation</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Topology/Knot/ColoredJones/MurakamiRepresentation.lean">Lean file</a></p><section id="ColoredJones.jonesRepresentation"><h2>The N-dimensional representation of the restricted quantum sl2 at a root of unity (the one used for the colored Jones polynomial)</h2><p class="lean">definition <code>ColoredJones.jonesRepresentation</code></p><p>Murakami–Murakami's <code>N</code>-dimensional representation <code>E</code> of <code>U<sub>q</sub>(sl(2, ℂ))</code> at <code>s = exp(π√-1/N)</code>, <code>N ≥ 2</code>: the algebra map from <code>QuantumSl2.UqAtRoot N</code> (generators <code>k<sup>±1/2</sup>, E, F</code>) sending <code>E ↦ X = jonesRaising</code>, <code>F ↦ Y = jonesLowering</code>, <code>k<sup>1/2</sup> ↦ K = jonesCartan</code>, <code>k<sup>-1/2</sup> ↦ K⁻¹</code>. The relation <code>(s - s⁻¹)(XY - YX) = K² - K⁻²</code> uses <code>s<sup>N</sup> = -1</code>.</p><dl><dt>See more</dt><dd><a href="../s/murakami-murakami-colored-jones-volume.html">Murakami, Murakami (2001)</a> §2, unnumbered.</dd><dt>Catalogue</dt><dd>qt-con-murakami-murakami-representation-e.</dd></dl><details><summary>Lean code <span class="count">121 lines</span></summary><pre><code>def jonesRepresentation (N : ℕ) (hN : 2 ≤ N) :
+    QuantumSl2.UqAtRoot N →ₐ[ℂ] Module.End ℂ (Fin N → ℂ) :=
+  RingQuot.liftAlgHom ℂ ⟨FreeAlgebra.lift ℂ fun
+    | .E =&gt; jonesRaising N
+    | .F =&gt; jonesLowering N
+    | .kHalf =&gt; (jonesCartan N).toLinearMap
+    | .kHalfInv =&gt; (jonesCartan N).symm.toLinearMap, by
+  have hadd (a b : ℂ) : sPow N (a + b) = sPow N a * sPow N b := by
+    simp only [sPow, ← Complex.exp_add]; congr 1; ring
+  have hneg (a : ℂ) : sPow N (-a) = (sPow N a)⁻¹ := by
+    simp only [sPow, ← Complex.exp_neg]; congr 1; ring
+  have hs0 (a : ℂ) : sPow N a ≠ 0 := Complex.exp_ne_zero _
+  have hD : sPow N 1 - (sPow N 1)⁻¹ ≠ 0 := by
+    intro h
+    have h2 : sPow N 1 ^ 2 = 1 := by
+      have := congrArg (· * sPow N 1) h
+      simp only [sub_mul, inv_mul_cancel₀ (hs0 1), zero_mul, sub_eq_zero] at this
+      rw [sq, this]
+    rw [sPow, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff] at h2
+    obtain ⟨n, hn⟩ := h2
+    have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
+    have key : (1 : ℂ) = n * N := by
+      have : ((2 : ℕ) : ℂ) * (1 * Real.pi * Complex.I / N) * N =
+          n * (2 * Real.pi * Complex.I) * N := by rw [hn]
+      field_simp at this
+      linear_combination this / 2
+    have key' : (1 : ℤ) = n * N := by exact_mod_cast key
+    have := Int.eq_one_of_dvd_one (by positivity) (⟨n, by rw [key']; ring⟩ : (N : ℤ) ∣ 1)
+    omega
+  have hN' : sPow N N = -1 := by
+    rw [sPow, show (N : ℂ) * Real.pi * Complex.I / N = Real.pi * Complex.I by
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (by omega : N ≠ 0)]]
+    exact Complex.exp_pi_mul_I
+  have hb (a : ℂ) : qBracket N a * (sPow N 1 - (sPow N 1)⁻¹) = sPow N a - (sPow N a)⁻¹ := by
+    rw [qBracket, hneg, hneg, div_mul_cancel₀ _ hD]
+  have hNb : qBracket N N = 0 := by
+    rw [← mul_div_cancel_right₀ (qBracket N N) hD, hb, hN']; norm_num
+  have h0 : qBracket N 0 = 0 := by simp only [qBracket, neg_zero, sub_self, zero_div]
+  have hK (v : Fin N → ℂ) (j : Fin N) :
+      jonesCartan N v j = sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2) * v j := rfl
+  have hKi (v : Fin N → ℂ) (j : Fin N) :
+      (jonesCartan N).symm v j = (sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2))⁻¹ * v j := rfl
+  have hX (v : Fin N → ℂ) (j : Fin N) : jonesRaising N v j = if h : 0 &lt; (j : ℕ) then
+      qBracket N ((j : ℕ) : ℂ) * v ⟨(j : ℕ) - 1, by omega⟩ else 0 := by
+    unfold jonesRaising; rw [LinearMap.pi_apply]; split_ifs &lt;;&gt; rfl
+  have hY (v : Fin N → ℂ) (j : Fin N) : jonesLowering N v j = if h : (j : ℕ) + 1 &lt; N then
+      qBracket N (((j : ℕ) + 1 : ℕ) : ℂ) * v ⟨(j : ℕ) + 1, h⟩ else 0 := by
+    unfold jonesLowering; rw [LinearMap.pi_apply]; split_ifs &lt;;&gt; rfl
+  have hq : ((halfRoot N : ℂˣ) : ℂ) = sPow N 1 := rfl
+  have hXY (v : Fin N → ℂ) (j : Fin N) : jonesRaising N (jonesLowering N v) j =
+      qBracket N ((j : ℕ) : ℂ) * qBracket N ((j : ℕ) : ℂ) * v j := by
+    rw [hX]
+    split_ifs with h
+    · rw [hY, dif_pos (show (j : ℕ) - 1 + 1 &lt; N by omega)]
+      simp only [Nat.sub_add_cancel (show 1 ≤ (j : ℕ) by omega), Fin.eta]
+      ring
+    · rw [show (j : ℕ) = 0 by omega]; simp only [Nat.cast_zero, h0, zero_mul]
+  have hYX (v : Fin N → ℂ) (j : Fin N) : jonesLowering N (jonesRaising N v) j =
+      qBracket N (((j : ℕ) + 1 : ℕ) : ℂ) * qBracket N (((j : ℕ) + 1 : ℕ) : ℂ) * v j := by
+    rw [hY]
+    split_ifs with h
+    · rw [hX, dif_pos (show 0 &lt; (j : ℕ) + 1 by omega)]
+      simp only [Nat.add_sub_cancel, Fin.eta]
+      ring
+    · rw [show (j : ℕ) + 1 = N by omega, hNb]; ring
+  have key (j : Fin N) : (qBracket N ((j : ℕ) : ℂ) * qBracket N ((j : ℕ) : ℂ) -
+      qBracket N (((j : ℕ) + 1 : ℕ) : ℂ) * qBracket N (((j : ℕ) + 1 : ℕ) : ℂ)) *
+        (sPow N 1 - (sPow N 1)⁻¹) =
+      sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2) * sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2) -
+        (sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2))⁻¹ *
+          (sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2))⁻¹ := by
+    set t := sPow N (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2) with ht
+    set x := sPow N ((j : ℕ) : ℂ)
+    set s := sPow N 1
+    have hx : x ≠ 0 := hs0 _
+    have hs : s ≠ 0 := hs0 _
+    have htt : t * t = -(x * x * s) := by
+      rw [ht, ← hadd, show ((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2 + (((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2)
+        = (j : ℕ) + (j : ℕ) + 1 + -(N : ℂ) by ring, hadd, hadd, hadd, hneg, hN', inv_neg, inv_one]
+      ring
+    have htti : t⁻¹ * t⁻¹ = (-(x * x * s))⁻¹ := by rw [← mul_inv, htt]
+    have hj := hb ((j : ℕ) : ℂ)
+    have hj1 := hb (((j : ℕ) + 1 : ℕ) : ℂ)
+    rw [show sPow N (((j : ℕ) + 1 : ℕ) : ℂ) = x * s by push_cast; exact hadd _ _] at hj1
+    have hpoly : (x - x⁻¹) * (x - x⁻¹) - (x * s - (x * s)⁻¹) * (x * s - (x * s)⁻¹) =
+        (s - s⁻¹) * (-(x * x * s) - (-(x * x * s))⁻¹) := by
+      field_simp; ring
+    apply mul_right_cancel₀ hD
+    linear_combination (qBracket N ((j : ℕ) : ℂ) * (s - s⁻¹) + (x - x⁻¹)) * hj -
+      (qBracket N (((j : ℕ) + 1 : ℕ) : ℂ) * (s - s⁻¹) + (x * s - (x * s)⁻¹)) * hj1 + hpoly -
+      (s - s⁻¹) * htt + (s - s⁻¹) * htti
+  intro x y r
+  cases r &lt;;&gt; simp only [map_mul, map_one, map_sub, map_smul, map_pow, FreeAlgebra.lift_ι_apply]
+  · exact LinearMap.ext fun v =&gt; by
+      simp only [Module.End.mul_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+        Module.End.one_apply]
+  · exact LinearMap.ext fun v =&gt; by
+      simp only [Module.End.mul_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+        Module.End.one_apply]
+  · refine LinearMap.ext fun v =&gt; funext fun j =&gt; ?_
+    simp only [Module.End.mul_apply, LinearMap.smul_apply, LinearEquiv.coe_coe, Pi.smul_apply,
+      smul_eq_mul, hX, hK, Units.val_inv_eq_inv_val, hq]
+    split_ifs with h
+    · rw [show (((j : ℕ) - 1 : ℕ) : ℂ) - ((N : ℂ) - 1) / 2 =
+          ((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2 + -1 by
+        rw [Nat.cast_sub (by omega)]; push_cast; ring, hadd, hneg]
+      ring
+    · simp only [mul_zero]
+  · refine LinearMap.ext fun v =&gt; funext fun j =&gt; ?_
+    simp only [Module.End.mul_apply, LinearMap.smul_apply, LinearEquiv.coe_coe, Pi.smul_apply,
+      smul_eq_mul, hY, hK, hq]
+    split_ifs with h
+    · rw [show (((j : ℕ) + 1 : ℕ) : ℂ) - ((N : ℂ) - 1) / 2 =
+          ((j : ℕ) : ℂ) - ((N : ℂ) - 1) / 2 + 1 by push_cast; ring, hadd]
+      ring
+    · simp only [mul_zero]
+  · refine LinearMap.ext fun v =&gt; funext fun j =&gt; ?_
+    simp only [LinearMap.smul_apply, LinearMap.sub_apply, Module.End.mul_apply, sq,
+      LinearEquiv.coe_coe, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, hXY, hYX, hK, hKi,
+      Units.val_inv_eq_inv_val, hq]
+    linear_combination v j * key j⟩</code></pre></details><details><summary>In English</summary><p>Arguments: a natural number N and a hypothesis that 2 ≤ N. There are no other arguments and no instance arguments. Value: a homomorphism of ℂ-algebras from <a href="../d/Canon.Topology.Knot.ColoredJones.RootOfUnity.html#QuantumSl2.UqAtRoot"><code>QuantumSl2.UqAtRoot</code></a> N to the algebra of ℂ-linear endomorphisms of ℂ<sup>N</sup>. Here ℂ<sup>N</sup> means the complex functions on the index set {0, 1, …, N−1}, with pointwise operations, and the endomorphisms are multiplied by composition. How it is built: the definition applies the universal property of a ring quotient to an algebra homomorphism out of the free ℂ-algebra on the type <code>QuantumSl2.HalfLetter</code>. For this to typecheck, <a href="../d/Canon.Topology.Knot.ColoredJones.RootOfUnity.html#QuantumSl2.UqAtRoot"><code>QuantumSl2.UqAtRoot</code></a> N must unfold to the quotient of that free algebra by some relation. <code>QuantumSl2.HalfLetter</code> is by definition <a href="../d/Canon.RepresentationTheory.QuantumGroup.Forms.UqAt.html#QuantumGroup.Gen"><code>QuantumGroup.Gen</code></a> applied to the one-point type. So it has exactly four letters: <code>QuantumGroup.Gen.E</code>, <code>QuantumGroup.Gen.F</code>, <code>QuantumGroup.Gen.K</code> and <code>QuantumGroup.Gen.Kinv</code>, each at the unique point. The source calls the last two kHalf and kHalfInv. The letters are sent as follows.</p><ul><li class="n">(1) E is sent to the operator E<sub>N</sub>. For v in ℂ<sup>N</sup> and 0 ≤ j ≤ N−1, (E<sub>N</sub> v)<sub>j</sub> = <a href="../d/Canon.RepresentationTheory.QuantumGroup.AkutsuDeguchiOhtsukiBracket.html#AkutsuDeguchiOhtsuki.qBracket"><code>AkutsuDeguchiOhtsuki.qBracket</code></a> N (j) · v<sub>j−1</sub> when j &gt; 0, and (E<sub>N</sub> v)<sub>0</sub> = 0. Here j is the natural number cast to ℂ. So E<sub>N</sub> sends the basis vector e<sub>j−1</sub> to qBracket N (j) · e<sub>j</sub> for 1 ≤ j ≤ N−1, and sends e<sub>N−1</sub> to 0. It raises the index.</li><li class="n">(2) F is sent to the operator F<sub>N</sub>. For j + 1 &lt; N, (F<sub>N</sub> v)<sub>j</sub> = <a href="../d/Canon.RepresentationTheory.QuantumGroup.AkutsuDeguchiOhtsukiBracket.html#AkutsuDeguchiOhtsuki.qBracket"><code>AkutsuDeguchiOhtsuki.qBracket</code></a> N (j+1) · v<sub>j+1</sub>, and (F<sub>N</sub> v)<sub>N−1</sub> = 0. So F<sub>N</sub> sends e<sub>j+1</sub> to qBracket N (j+1) · e<sub>j</sub> and sends e<sub>0</sub> to 0. It lowers the index.</li><li class="n">(3) K (kHalf) is sent to a linear automorphism K<sub>N</sub>, taken as a linear map. K<sub>N</sub> is diagonal: (K<sub>N</sub> v)<sub>i</sub> = <a href="../d/Canon.RepresentationTheory.QuantumGroup.AkutsuDeguchiOhtsukiBracket.html#AkutsuDeguchiOhtsuki.sPow"><code>AkutsuDeguchiOhtsuki.sPow</code></a> N (i − (N−1)/2) · v<sub>i</sub>, with i and N cast to ℂ and the division taken in ℂ. The proof that each diagonal factor is nonzero comes from <code>Complex.exp_ne_zero</code>.</li><li class="n">(4) Kinv (kHalfInv) is sent to the inverse linear map of K<sub>N</sub>. It is diagonal with entries (<a href="../d/Canon.RepresentationTheory.QuantumGroup.AkutsuDeguchiOhtsukiBracket.html#AkutsuDeguchiOhtsuki.sPow"><code>AkutsuDeguchiOhtsuki.sPow</code></a> N (i − (N−1)/2))⁻¹. The definition also carries a proof that every defining relation of the quotient holds for these images. The proof treats the five relations of <a href="../d/Canon.RepresentationTheory.QuantumGroup.SlTwo.RootOfUnity.html#QuantumSl2.HalfRel"><code>QuantumSl2.HalfRel</code></a>, with the parameter q identified with <a href="../d/Canon.Topology.Knot.ColoredJones.RootOfUnity.html#ColoredJones.halfRoot"><code>ColoredJones.halfRoot</code></a> N; the underlying number of halfRoot N is by definition <a href="../d/Canon.RepresentationTheory.QuantumGroup.AkutsuDeguchiOhtsukiBracket.html#AkutsuDeguchiOhtsuki.sPow"><code>AkutsuDeguchiOhtsuki.sPow</code></a> N 1. The five relations are:</li><li>K·Kinv = 1; - Kinv·K = 1; - E·K = q⁻¹·(K·E); - F·K = q·(K·F); - (q − q⁻¹)(E·F − F·E) = K² − Kinv². The proof uses the following facts about these notions: sPow N is additive-to-multiplicative, sPow N N = −1, qBracket N N = 0, qBracket N 0 = 0, and q − q⁻¹ ≠ 0, which uses N ≥ 2. The hypothesis 2 ≤ N is used only in this proof. It does not change the formulas for the images. What is not asserted: the declaration claims nothing about irreducibility, about a highest-weight vector, or about any link to knot invariants. It only fixes the images of the generators and shows that the map descends to the quotient. The reader should note two conventions. K acts by sPow N (i − (N−1)/2), with a half-integer shift, and not by an integer power of q. Both E and F carry qBracket coefficients, so E·F acts on e<sub>j</sub> by qBracket N (j)², and F·E acts on e<sub>j</sub> by qBracket N (j+1)². This is not a normalization in which one of the two operators has coefficients 1. The meanings of qBracket, sPow and halfRoot are not unfolded here.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

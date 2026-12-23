@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Soergel.Tensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Soergel.Tensor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Soergel/Tensor.lean">Lean file</a></p><section id="Soergel.BimoduleComplex.tensor"><h2>Tensor product of two bigraded bimodule complexes, balanced over the middle operators</h2><p class="lean">definition <code>Soergel.BimoduleComplex.tensor</code></p><p>The tensor product over the polynomial ring <code>R</code> of two complexes of graded bimodules: the quotient of the tensor product over <code>k</code> identifying the right action of each variable on the first factor with its left action on the second, graded by total bidegree, with differential <code>m ⊗ m&#x27; ↦ d m ⊗ m&#x27; + (-1)<sup>b</sup> m ⊗ d m&#x27;</code> for <code>m</code> of homological degree <code>b</code>.</p><dl><dt>See more</dt><dd><a href="../s/khovanov-triply-graded.html">Khovanov (2005)</a> p.5; <a href="../s/elias-hogancamp-torus-link-homology.html">Elias, Hogancamp (2016)</a> p.17; <a href="../s/hogancamp-mellit-torus-link-homology.html">Hogancamp, Mellit (2019)</a> p.8</dd><dt>Convention</dt><dd>the sign in the differential is the Koszul sign <code>(-1)<sup>b</sup></code> on the second summand, <code>b</code> the homological degree of the first factor.</dd></dl><details><summary>Lean code <span class="count">69 lines</span></summary><pre><code>def tensor (M N : BimoduleComplex k n) : BimoduleComplex k n where
+  carrier := (M.carrier ⊗[k] N.carrier) ⧸ tensorKer M N
+  xl i := (tensorKer M N).mapQ (tensorKer M N) (TensorProduct.map (M.xl i) LinearMap.id)
+    (map_mem_tensorKer M N (M.xl i) LinearMap.id (fun j =&gt; M.xl_xr_comm i j) (fun _ =&gt; rfl))
+  xr i := (tensorKer M N).mapQ (tensorKer M N) (TensorProduct.map LinearMap.id (N.xr i))
+    (map_mem_tensorKer M N LinearMap.id (N.xr i) (fun _ =&gt; rfl) (fun j =&gt; (N.xl_xr_comm j i).symm))
+  xl_comm i j := by
+    apply Submodule.linearMap_qext
+    refine TensorProduct.ext' fun m m' =&gt; ?_
+    simp [M.xl_comm_apply i j]
+  xr_comm i j := by
+    apply Submodule.linearMap_qext
+    refine TensorProduct.ext' fun m m' =&gt; ?_
+    simp [N.xr_comm_apply i j]
+  xl_xr_comm i j := by
+    apply Submodule.linearMap_qext
+    refine TensorProduct.ext' fun m m' =&gt; ?_
+    simp
+  piece := tensorPiece M N
+  isInternal := isInternal_tensorPiece M N
+  xl_mem i a b t ht := by
+    refine mapQ_mem_tensorPiece M N _ _ a b (a + 2) b ?_ t ht
+    intro p m m' hm hm'
+    rw [TensorProduct.map_tmul]
+    refine Submodule.subset_span ⟨(p.1 + 2, p.2), M.xl i m, m', M.xl_mem i _ _ m hm, ?_, rfl⟩
+    have : ((a + 2, b) : ℤ × ℤ) - (p.1 + 2, p.2) = (a - p.1, b - p.2) := by
+      ext &lt;;&gt; simp
+    rw [this]; exact hm'
+  xr_mem i a b t ht := by
+    refine mapQ_mem_tensorPiece M N _ _ a b (a + 2) b ?_ t ht
+    intro p m m' hm hm'
+    rw [TensorProduct.map_tmul]
+    refine Submodule.subset_span ⟨p, m, N.xr i m', hm, ?_, rfl⟩
+    have : ((a + 2, b) : ℤ × ℤ) - p = (a - p.1 + 2, b - p.2) := by
+      ext
+      · simp; ring
+      · simp
+    rw [this]; exact N.xr_mem i _ _ m' hm'
+  d := (tensorKer M N).mapQ (tensorKer M N) (tensorD M N) (tensorD_mem_tensorKer M N)
+  d_xl i := by
+    apply Submodule.linearMap_qext
+    refine TensorProduct.ext' fun m m' =&gt; ?_
+    have h := LinearMap.congr_fun (M.sign_comp_xl i) m
+    simp only [LinearMap.coe_comp, Function.comp_apply] at h
+    simp [tensorD, M.d_xl_apply, h]
+  d_xr i := by
+    apply Submodule.linearMap_qext
+    refine TensorProduct.ext' fun m m' =&gt; ?_
+    simp [tensorD, N.d_xr_apply]
+  d_mem a b t ht := by
+    refine mapQ_mem_tensorPiece M N _ _ a b a (b + 1) ?_ t ht
+    intro p m m' hm hm'
+    rw [tensorD, LinearMap.add_apply, TensorProduct.map_tmul, TensorProduct.map_tmul]
+    refine add_mem ?_ ?_
+    · refine Submodule.subset_span ⟨(p.1, p.2 + 1), M.d m, m', M.d_mem _ _ m hm, ?_, rfl⟩
+      have : ((a, b + 1) : ℤ × ℤ) - (p.1, p.2 + 1) = (a - p.1, b - p.2) := by
+        ext &lt;;&gt; simp
+      rw [this]; exact hm'
+    · refine Submodule.subset_span ⟨p, M.sign m, N.d m', M.sign_mem hm, ?_, rfl⟩
+      have : ((a, b + 1) : ℤ × ℤ) - p = (a - p.1, b - p.2 + 1) := by
+        ext
+        · simp
+        · simp; ring
+      rw [this]; exact N.d_mem _ _ m' hm'
+  d_comp_d := by
+    apply Submodule.linearMap_qext
+    refine LinearMap.ext fun t =&gt; ?_
+    have h : tensorD M N (tensorD M N t) = 0 := LinearMap.congr_fun (tensorD_comp_tensorD M N) t
+    simp [h]</code></pre></details><details><summary>In English</summary><p>Arguments: a commutative ring k (a type in the lowest universe, with the instance argument <code>CommRing k</code>), an implicit natural number n, and two objects M and N of <code>Soergel.BimoduleComplex k n</code>. The result is again an object of <code>Soergel.BimoduleComplex k n</code>. It is built with the constructor <code>Soergel.BimoduleComplex.mk</code>, and every field is given below. The additive group and k-module structure used on the carrier of M (and of N) is the one stored in M (and N) itself. That is all the two helper instances say. Underlying module. Let T be the tensor product over k of the carrier of M and the carrier of N. Let K be the k-submodule of T spanned by all elements xr<sub>M</sub>(i)(m) ⊗ m' − m ⊗ xl<sub>N</sub>(i)(m'), for i in Fin n (that is, i = 0, …, n−1), m in M and m' in N. Here xr<sub>M</sub>(i) is the i-th right operator of M and xl<sub>N</sub>(i) is the i-th left operator of N. The carrier of the result is the quotient module T/K. Its additive group and k-module structures are the standard quotient-module ones. Operators. For each i in Fin n: - the left operator xl(i) is the map on T/K induced by xl<sub>M</sub>(i) ⊗ id; - the right operator xr(i) is the map on T/K induced by id ⊗ xr<sub>N</sub>(i). These maps are well defined because each one maps K into K, and this is proved. So the left operators come only from M and the right operators come only from N. The right operators of M and the left operators of N enter only through the relations in K. Operator laws. The constructor requires three commutation laws, and all are proved: - xl(i)∘xl(j) = xl(j)∘xl(i) for all i, j; - xr(i)∘xr(j) = xr(j)∘xr(i) for all i, j; - xl(i)∘xr(j) = xr(j)∘xl(i) for all i, j. Bigrading. For integers a and b, piece(a,b) is the k-span in T/K of the classes of elementary tensors m ⊗ m'. Here m lies in piece<sub>M</sub>(p,q) and m' lies in piece<sub>N</sub>(a−p, b−q), for some integers p and q. In other words, bidegrees add. The following are proved: - the family piece(a,b), indexed by pairs (a,b) in ℤ×ℤ, is an internal direct sum of T/K;</p><ul><li>each xl(i) and each xr(i) maps piece(a,b) into piece(a+2,b). Differential. The differential d is the map on T/K induced by the following map on T: d<sub>M</sub> ⊗ id + sign<sub>M</sub> ⊗ d<sub>N</sub>. Here sign<sub>M</sub> is the k-linear map on M obtained as follows. Decompose an element of M along the internal direct sum of the pieces piece<sub>M</sub>(p,q). Then multiply the (p,q) component by the image in k of the integer (−1)<sup>q</sup>, and add the components back up. So the sign depends only on the second index q of the left factor. The first index contributes no sign. On a pure tensor with m in piece<sub>M</sub>(p,q) this gives d(m ⊗ m') = d<sub>M</sub>(m) ⊗ m' + (−1)<sup>q</sup> m ⊗ d<sub>N</sub>(m'). This map sends K into K, which is proved. Differential laws. The following are proved: - d∘xl(i) = xl(i)∘d and d∘xr(i) = xr(i)∘d for every i; - d maps piece(a,b) into piece(a,b+1); - d∘d = 0. What a reader might expect but the Lean does not do: - The "balancing" is only the relation xr<sub>M</sub>(i) ⊗ id = id ⊗ xl<sub>N</sub>(i) for the n given operators. There is no tensor product over a named ring such as a polynomial or invariant ring.</li><li>There is no grading shift. - Bidegrees are not organised into a total complex with an explicit direct sum over p+q. The pieces are spans of classes inside the quotient.</li><li>The Koszul sign is placed on the left factor and uses only its second (differential) index.</li><li>No boundedness or finiteness conditions are imposed on M or N. - Nothing is stated about associativity, a unit, or functoriality of this operation.</li></ul></details><details><summary>Used by <span class="count">4</span></summary><ul class="names"><li><a href="../d/Canon.Soergel.CartanRouquier.html#Soergel.cartanBottSamelson">Bott–Samelson bimodule complex of a word</a> <code>Soergel.cartanBottSamelson</code></li><li><a href="../d/Canon.Soergel.RouquierWord.html#Soergel.rouquierComplex">Rouquier complex of a braid word (a signed word in the simple transpositions)</a> <code>Soergel.rouquierComplex</code></li><li><a href="../d/Canon.Soergel.RouquierEK.html#Soergel.rouquierEK">Rouquier complex of a braid word (Elias–Khovanov style)</a> <code>Soergel.rouquierEK</code></li><li><a href="../d/Canon.Soergel.TwistedAction.html#Soergel.TwistedAction.tensor">Tensor product of twisted actions (twisted action on M ⊗ N with permutation τ∘σ)</a> <code>Soergel.TwistedAction.tensor</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/homfly-homology-qt-symmetry.html">Gorsky–Hogancamp–Mellit q–t symmetry of HOMFLY-PT homology for knots</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinnacle Wiki</title>
+<style>
+/* layout: one reading column set like a page of a mathematics book; no side column. Contents live on the main page (a book's contents page with leaders), in a pull-out contents page, and as a small list in the margin beside each article. One book serif throughout; monospace only for Lean. */
+:root{--paper:#f8f6ee;--sheet:#fffdf6;--ink:#20242c;--pencil:#626978;--rule:#c5cfe2;--blue:#1d3f95;--red:#b3262e;--mark:#ffec99;--grid:rgba(29,63,149,.10);--shade:rgba(32,36,44,.26);
+ --serif:"Old Standard TT","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1a2220;--sheet:#212b28;--ink:#ebe8dc;--pencil:#a4ad9f;--rule:#3b4b46;--blue:#a8c8f4;--red:#f3a9a1;--mark:#5d5519;--grid:rgba(235,232,220,.07);--shade:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1a2220;--sheet:#212b28;--ink:#ebe8dc;--pencil:#a4ad9f;--rule:#3b4b46;--blue:#a8c8f4;--red:#f3a9a1;--mark:#5d5519;--grid:rgba(235,232,220,.07);--shade:rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
+::selection{background:var(--mark)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.16em}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* running head */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px double var(--rule);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:8px max(16px,3vw)}
+.top button{font:400 1.02rem/1 var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2px;padding:6px 11px 5px;cursor:pointer}
+.top button:hover{border-color:var(--pencil)}
+.top .name{font:italic 400 1.3rem/1.2 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
+
+.top input{flex:1 1 220px;min-width:0;max-width:30rem;margin-left:auto;font:italic 1rem/1.3 var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--pencil);border-radius:0;padding:4px 2px}
+.top input::placeholder{color:var(--pencil);opacity:1}
+#found{position:fixed;top:58px;right:max(16px,3vw);width:min(34rem,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--sheet);border:1px solid var(--pencil);z-index:30;font:1rem/1.35 var(--serif);box-shadow:0 8px 28px var(--shade)}
+#found a{display:block;padding:7px 14px;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--rule);overflow-wrap:anywhere}
+#found a:hover,#found a:focus{background:var(--paper)}#found a span{color:var(--pencil);font:italic .85rem/1.3 var(--serif);display:block}
+/* the contents page that pulls out from the left */
+#shade{position:fixed;inset:0;background:var(--shade);z-index:40}
+nav.side{position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(24rem,92vw);overflow:auto;transform:translateX(-104%);visibility:hidden;background:var(--sheet);border-right:1px solid var(--rule);padding:1.8rem 1.8rem 3rem;font:1.02rem/1.4 var(--serif);box-shadow:0 0 30px var(--shade)}
+nav.side.open{transform:none;visibility:visible}
+nav.side a{display:block;color:var(--ink);text-decoration:none;padding:.3em 0}
+nav.side a:hover{color:var(--blue)}
+nav.side a[aria-current="page"]{font-style:italic;color:var(--blue)}
+nav.side h2{font:400 .82rem/1.3 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:1.7rem 0 .45rem;padding:0 0 .25em;border-bottom:1px solid var(--rule)}
+nav.side .shut{position:absolute;top:.5rem;right:.8rem;font:400 1.5rem/1.5rem var(--serif);color:var(--pencil);background:none;border:0;cursor:pointer;padding:.1rem .4rem}
+/* the page */
+main{padding:2.4rem max(18px,4vw) 6rem;min-width:0}
+.wiki{max-width:43rem;margin:0 auto}
+.wiki.wide{max-width:60rem}
+.crumbs{font:italic .86rem/1.4 var(--serif);color:var(--pencil);margin-bottom:.5rem}.crumbs a{color:var(--pencil)}
+h1{font:400 2.25rem/1.15 var(--serif);margin:.1em 0 .5em;text-wrap:balance}
+
+h2{font:400 1.5rem/1.25 var(--serif);margin:2em 0 .5em;padding-bottom:.18em;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font:italic 400 1.2rem/1.3 var(--serif);margin:1.5em 0 .3em;text-wrap:balance}
+h2 a,h3 a{text-decoration:none}h2 a:hover,h3 a:hover{text-decoration:underline}
+h4{font:700 1.08rem/1.3 var(--serif);margin:2.4em 0 .4em;text-wrap:balance}
+h4 .modname{font:400 11.5px/1.5 var(--mono);color:var(--pencil);display:block;overflow-wrap:anywhere;margin-top:.15em}
+.meta{font:italic .88rem/1.5 var(--serif);color:var(--pencil);margin:.2em 0 1em}
+.lead{font-size:1.1rem;line-height:1.55}
+.note{font:italic .95rem/1.5 var(--serif);color:var(--pencil);margin:1.1em 0;padding-left:1rem;border-left:2px solid var(--rule)}
+.note a{color:inherit}
+/* title page and contents */
+.title-page{margin:1.6rem 0 2.2rem;padding-bottom:1.6rem;text-align:center;border-bottom:3px double var(--rule)}
+.title-page h1{font-size:clamp(2.6rem,7vw,4rem);margin-bottom:.15em}
+
+.title-page .subtitle{font:italic 1.35rem/1.35 var(--serif);margin:.2em auto .6em;max-width:32rem;text-wrap:balance}
+.tally{font:.95rem/1.4 var(--serif);font-variant:small-caps;letter-spacing:.05em;color:var(--pencil);margin:.5em 0 0}
+ol.toc{list-style:none;padding:0;margin:.6em 0 0;counter-reset:toc}
+ol.toc>li{counter-increment:toc;display:grid;grid-template-columns:4.7rem minmax(0,1fr);padding:.5em 0}
+ol.toc>li::before{content:counter(toc,upper-roman) ".";color:var(--pencil);text-align:right;padding-right:.8rem;white-space:nowrap}
+ol.toc.arabic>li{grid-template-columns:2.7rem minmax(0,1fr)}ol.toc.arabic>li::before{content:counter(toc) "."}
+.toc .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;min-width:0}
+.toc .row a{text-decoration:none;font-size:1.12rem}.toc .row a:hover{text-decoration:underline}
+.toc .dots{flex:1 1 1.5rem;min-width:1.5rem;border-bottom:2px dotted var(--rule);transform:translateY(-.28em)}
+.toc .n{font:italic .9rem/1 var(--serif);color:var(--pencil);white-space:nowrap}
+.toc .sub{grid-column:2;font:italic .9rem/1.45 var(--serif);color:var(--pencil);margin-top:.15em}
+ul.plain{list-style:none;padding:0;margin:.4em 0}ul.plain>li{padding:.5em 0;border-bottom:1px dotted var(--rule)}
+ul.plain .sub{display:block;font:italic .9rem/1.45 var(--serif);color:var(--pencil)}
+ol.arts{margin:.2em 0 .9em;padding-left:1.7em;font-size:.97rem}ol.arts li{margin:.14em 0}ol.arts li::marker{color:var(--pencil);font-size:.9em}
+ol.arts .meta{font:italic .85rem/1 var(--serif);margin-left:.3em}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font:.9rem/1.4 var(--serif);font-variant-numeric:tabular-nums lining-nums;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+td,th{padding:.4em .8em;text-align:left;vertical-align:top}
+td{border-bottom:1px dotted var(--rule)}tr:last-child td{border-bottom:0}
+th{font-weight:400;font-style:italic;border-bottom:1px solid var(--ink)}
+tr:last-child:not(:first-child) th{border-bottom:0;border-top:1px solid var(--ink);font-style:normal;font-weight:700}
+td.r,th.r{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font:italic .85rem/1.2 var(--serif);color:var(--pencil);vertical-align:baseline;white-space:nowrap;margin-left:.3em}
+.pill.done{color:var(--blue)}.pill.done::before{content:"\2713\00a0"}
+.letters{display:flex;flex-wrap:wrap;gap:2px 4px;font:1.05rem/1 var(--serif);margin:1em 0}
+.letters a{padding:.5em .55em;text-decoration:none;color:var(--ink);border:1px solid transparent;border-radius:2px}
+.letters a small{font:.72rem/1 var(--serif);color:var(--pencil)}
+.letters a:hover{color:var(--blue)}.letters a[aria-current="page"]{border-color:var(--ink)}
+.cols{columns:2 18rem;column-gap:2.4rem;font-size:.97rem}.cols div{break-inside:avoid;padding:.12em 0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:1rem/1.35 var(--serif);margin:3em 0 0;border-top:3px double var(--rule);padding-top:.9em}
+.pager a{max-width:46%;text-decoration:none}.pager span{color:var(--pencil);display:block;font:italic .85rem/1.3 var(--serif)}
+/* "On this page": a small list in the margin where there is one, under the title otherwise */
+.onpage{font:.9rem/1.4 var(--serif);color:var(--pencil);margin:1em 0 1.4em;padding:.1em 0 .1em 1rem;border-left:1px solid var(--rule);max-width:100%}
+.onpage b{font-weight:400;font-variant:small-caps;letter-spacing:.07em;color:var(--pencil)}.onpage ol{margin:.25em 0 0;padding-left:1.3em}.onpage li{margin:.2em 0}
+.onpage a{text-decoration:none;cursor:pointer;color:var(--ink)}.onpage a:hover{color:var(--blue)}
+@media (min-width:1340px){.onpage{position:fixed;top:5.2rem;left:calc(50% + 21.5rem + 2.4rem);width:min(15rem,calc(50vw - 21.5rem - 3.6rem));max-height:calc(100vh - 7rem);overflow:auto;margin:0}}
+.result{border-top:1px solid var(--rule);padding:.2em 0 .8em;margin:1.2em 0}
+.result h3{margin-top:.8em;font-style:normal;font-weight:700;font-size:1.1rem}.result .src{font:italic .9rem/1.5 var(--serif);color:var(--pencil)}
+.filter{font:italic 1rem var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--pencil);border-radius:0;padding:6px 2px;width:min(100%,26rem)}
+/* the mathematical text */
+p.preamble{font-size:.95rem;line-height:1.55;margin:.4em 0 1.1em;padding:0 1.4rem}
+.env{margin:1.3em 0 .4em;padding:.05em 0 .05em 1rem;border-left:2px solid var(--rule)}
+.env.theorem,.env.proposition,.env.lemma,.env.corollary{font-style:italic}
+.env.theorem{border-left:3px solid var(--red)}
+.env.definition{border-left-color:var(--blue)}
+.env .env-head{font-style:normal;font-weight:700}
+.env.proof{border-left:0;padding-left:0;font-style:normal;margin-top:.6em}
+.env.proof .env-head{font-weight:400;font-style:italic}
+.env>p:first-of-type{display:inline}.env p{margin:.55em 0}
+.env.proof>p:last-of-type{display:inline}
+.qed{float:right;color:var(--pencil);font-style:normal;margin-left:1em}
+.env em{font-style:normal}.env.definition em,.env.proof em{font-style:italic}
+.env.target{background:var(--mark);box-shadow:0 0 0 .3em var(--mark)}
+code{font:.8em/1.4 var(--mono);background:var(--grid);padding:0 .25em;border-radius:2px;font-style:normal;overflow-wrap:anywhere}
+a.ref,a.chref{text-decoration:none;font-style:normal}a.ref:hover,a.chref:hover{text-decoration:underline}
+.ref.dead{font-style:normal;color:var(--pencil)}
+.moved{font:italic .9rem/1.5 var(--serif);color:var(--pencil)}
+/* citations: the works a Lean file draws on, and the published source of a single item */
+.draws,.source{font:.9rem/1.5 var(--serif);color:var(--pencil);margin:.5em 0 .8em;padding-left:1rem;border-left:2px solid var(--rule)}
+.draws p,.source p{margin:0}.draws .lead,.source .lead{font-variant:small-caps;letter-spacing:.05em}
+.draws details,.source details{margin:.2em 0 0}.draws summary,.source summary{cursor:pointer;font-size:.86rem}
+.draws ul{margin:.3em 0 0;padding-left:1.1rem}.draws li{margin:.2em 0}
+.source blockquote{margin:.35em 0 0;padding:.5em .8em;border:1px solid var(--rule);background:var(--sheet);font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.once{font-style:italic;color:var(--red)}
+ol.bib{padding-left:1.4rem}ol.bib>li{margin:.7em 0}ol.bib .uses{font-size:.88rem;color:var(--pencil)}ol.bib li.target{background:var(--mark);box-shadow:0 0 0 .3em var(--mark)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+section.file{content-visibility:auto;contain-intrinsic-size:auto 1200px}
+/* margin notes: remarks on how the Lean states or proves an item; in the left margin on a wide page, else set small above the item */
+aside.flag{font:italic .84rem/1.42 var(--serif);color:var(--pencil);margin:.15em 0 .5em;padding:0 0 0 1.25em;position:relative;hyphens:auto;overflow-wrap:break-word}
+aside.flag::before{content:"\2691";position:absolute;left:0;top:.02em;font-style:normal;font-size:.9em;color:var(--red)}
+aside.flag code{font:.86em/1.3 var(--mono);font-style:normal;overflow-wrap:anywhere}
+aside.flag a.ref{color:inherit}
+aside.flag b{font-weight:400;font-style:normal;font-variant:small-caps;letter-spacing:.05em}
+aside.flag mjx-container{font-style:normal}
+@media (min-width:1340px){
+  section.file{margin-left:-18rem;padding-left:18rem}
+  aside.flag:not(.long){float:left;clear:left;width:14.4rem;margin:.28em 2.75rem .9em -17.15rem;padding:.15em 0 0 1.25em;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+  aside.flag:not(.long)::before{top:.18em}
+}
+@media print{aside.flag{float:none;width:auto;margin:.15em 0 .5em;border-top:0}}
+/* Lean: a line to open, the code in a plain ruled box */
+details.lean{font-style:normal;margin:.35em 0 .9em}
+details.lean>summary{cursor:pointer;list-style:none;font:500 12.5px/1.6 var(--mono);color:var(--blue);overflow-wrap:anywhere}
+details.lean>summary::-webkit-details-marker{display:none}
+details.lean>summary::before{content:"\25B8\00a0"}details.lean[open]>summary::before{content:"\25BE\00a0"}
+details.lean>summary .loc{color:var(--pencil);font-weight:400}
+details.lean>summary code{background:none;padding:0;color:inherit;font-size:1em}
+details.lean>pre{margin:.35em 0 0;padding:.9em 1em;overflow-x:auto;border:1px solid var(--rule);background:var(--sheet);font:12.5px/1.5 var(--mono)}
+details.lean>pre code{background:none;padding:0;font:inherit;overflow-wrap:normal;white-space:pre}
+details.lean.ctx>summary{color:var(--pencil)}
+@media (max-width:640px){body{font-size:17.5px}.top .name{font-size:1.15rem}p.preamble{padding:0 .6rem}}
+@media (prefers-reduced-motion:no-preference){nav.side{transition:transform .2s ease,visibility .2s}}
+#view p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}#view details p,#view pre,#view td p,#view th p,#view li p{text-align:left;hyphens:manual}
+#view .subtitle{text-align:center;hyphens:none;-webkit-hyphens:none}.srcw{font-size:.88rem;font-style:normal;color:var(--pencil);margin:.2rem 0 .6rem}.srcw .lead{font-variant:small-caps}
+</style>
+<script>
+// the wiki also works from disk: a relative path P is read from data/P.js, which calls WIKI_DATA(P, text)
+(function(){
+'use strict';
+var net=window.fetch,got=new Map(),busy=new Map();
+window.WIKI_DATA=function(p,text){got.set(p,text);};
+function load(p){
+  if(busy.has(p))return busy.get(p);
+  var job=new Promise(function(res,rej){
+    var s=document.createElement('script');
+    function end(){s.remove();busy.delete(p);}
+    s.onload=function(){end();if(!got.has(p)){rej(new Error('data/'+p+'.js gave no data for '+p));return;}var t=got.get(p);got.delete(p);res(t);};
+    s.onerror=function(){end();rej(new Error('could not load data/'+p+'.js'));};
+    s.src='data/'+p+'.js';document.head.appendChild(s);});
+  busy.set(p,job);return job;}
+function respond(p,t){
+  if(!/\.json$/.test(p))return new Response(t);
+  if(typeof DecompressionStream==='undefined')throw new Error('this browser cannot unpack '+p+' (it lacks DecompressionStream)');
+  var bin=atob(t.trim()),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')));}
+window.fetch=function(p){
+  if(typeof p!=='string'||/^([a-z][a-z0-9+.-]*:|\/)/i.test(p))return net.apply(window,arguments);
+  if(!/^[A-Za-z0-9_./-]+$/.test(p)||p.indexOf('..')>=0)return Promise.reject(new Error('not a valid data path: '+p));
+  return load(p).then(function(t){return respond(p,t);});};
+})();
+</script>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<div class="top"><button id="menu" aria-expanded="false" aria-controls="side">Contents</button><a class="name" href="#home">Pinnacle Wiki</a>
+<input id="q" type="search" placeholder="Search titles, result numbers and Lean names" autocomplete="off" aria-label="Search the wiki"></div>
+<div id="found" hidden></div>
+<div id="shade" hidden></div>
+<nav class="side" id="side" aria-label="Contents of the wiki">
+<button class="shut" id="shut" aria-label="Close the contents">×</button>
+<a href="#home" data-nav="home">Main page</a><a href="#pinnacles" data-nav="pin">Pinnacles</a><a href="#textbooks" data-nav="vol">Textbooks</a><a href="#papers" data-nav="paper">Papers</a><a href="#topics" data-nav="topics">Notions A to Z</a><a href="#lean" data-nav="lean">Lean names</a><a href="#random" data-nav="random">Random article</a>
+<h2>Textbooks</h2><div id="sidevols"></div>
+</nav>
+<main><div class="wiki" id="view"><p class="meta">Loading the wiki…</p></div></main><footer class="meta" style="max-width:60rem;margin:2rem auto;padding:1rem">The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer>
+<script>
+(function(){
+'use strict';
+var view=document.getElementById('view'),S=null,ITEMS=null,BACK=null,GLOSS=null,cache=new Map(),cur=null,ORDER=[],ARTS=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function num(n){return Number(n).toLocaleString('en-GB');}
+function fmt(s){return s.replace(/`([^`]+)`/g,'<code>$1</code>');}
+function getJSON(f){return fetch(f).then(function(r){if(!r.ok)throw new Error('could not load '+f);return r.json();});}
+function items(){return ITEMS?Promise.resolve(ITEMS):getJSON('items.json').then(function(j){ITEMS=j;return j;});}
+function back(){return BACK?Promise.resolve(BACK):getJSON('back.json').then(function(j){BACK=j;return j;});}
+function gloss(){return GLOSS?Promise.resolve(GLOSS):getJSON('glossary.json').then(function(j){GLOSS=j;return j;});}
+var bun={n:null,t:null};   // chapters of the newer textbooks are packed several to a file: S.chapters[code].f names it
+function chapterParts(code){if(cache.has(code))return Promise.resolve(cache.get(code));
+  var f=S.chapters[code]&&S.chapters[code].f;
+  function keep(t){var p=t.split('<!--SEC-->');cache.set(code,p);if(cache.size>8)cache.delete(cache.keys().next().value);return p;}
+  function cut(t){var a=t.indexOf('<!--CH:'+code+'-->');if(a<0)throw new Error('could not find chapter '+code);a=t.indexOf('-->',a)+3;var b=t.indexOf('<!--CH:',a);return keep(t.slice(a,b<0?t.length:b));}
+  if(f&&bun.n===f)return Promise.resolve().then(function(){return cut(bun.t);});
+  var pk=f&&S.packed==='gz64';   // a packed file is the base64 of the gzip of its HTML (c/<name>.txt)
+  function unpack(s){if(typeof DecompressionStream==='undefined')throw new Error('this browser cannot unpack chapter '+code+' (it lacks DecompressionStream)');
+    var bin=atob(s.trim()),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+  return fetch('c/'+(f||code)+(pk?'.txt':'.html')).then(function(r){if(!r.ok)throw new Error('could not load chapter '+code);return r.text();}).then(function(t){return pk?unpack(t):t;}).then(function(t){
+    if(f){bun={n:f,t:t};return cut(t);}return keep(t);});}
+// mathematics is typeset one block at a time, as each block nears the screen
+var mjReady=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+var queue=Promise.resolve(),io=null;
+function typeset(el){if(!el||el.dataset.mj)return queue;el.dataset.mj='1';
+  queue=queue.then(function(){return mjReady;}).then(function(){if(el.isConnected)return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+function lazy(){if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);typeset(e.target);}});},{rootMargin:'2400px 0px'});
+  view.querySelectorAll('.lazy').forEach(function(el){io.observe(el);});}
+function show(htmlText,opts){opts=opts||{};if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear();
+  view.className='wiki'+(opts.wide?' wide':'');view.innerHTML=htmlText;cur=opts.cur||null;
+  if(opts.lazy){view.querySelectorAll('.crumbs,h1,.meta,.pager,.backlinks').forEach(typeset);lazy();}else{delete view.dataset.mj;typeset(view);}
+  if(!opts.keep)window.scrollTo(0,0);}
+function crumbs(a){return '<div class="crumbs">'+a.map(function(x){return x[1]?'<a href="#'+x[1]+'">'+x[0]+'</a>':x[0];}).join(' › ')+'</div>';}
+function vol(code){return S.volumes.filter(function(v){return v.code===code;})[0];}
+function artLink(code,k){var ch=S.chapters[code];return '<a href="#art-'+code+'-'+k+'">'+esc(ch.secs[k-1].t)+'</a>';}
+function pinTitle(slug){var p=S.pinnacles.filter(function(x){return x.slug===slug;})[0];return p?p.title:slug;}
+
+function home(){var c=S.counts,h='';
+  h+='<header class="title-page"><h1>Pinnacle Wiki</h1><p class="subtitle">The mathematics beneath formalised pinnacle theorems</p>';
+  h+='<p class="tally">'+S.volumes.length+' textbooks · '+Object.keys(S.papers).length+' papers · '+num(ARTS.length)+' articles · '+num(c.items)+' numbered results · '+num(c.terms)+' defined notions · '+num(c.files)+' Lean files</p></header>';
+  h+='<p class="lead">This wiki sets out the mathematics beneath formalised pinnacle theorems, and now covers <a href="#pinnacles">hundreds of topics</a>. For each result it gives the statement and the final steps of the proof in English, the key lemmas under it and the definitions they use. Other lemmas are only named, and are in the Lean library. Some results, mostly open conjectures, are stated without proof and marked so. Articles are grouped into <a href="#papers">papers</a>, one for each major result, and papers are grouped into <a href="#textbooks">textbooks</a>. Some items carry a small flag, shown in the margin on a wide screen. The flag remarks on how the Lean states or proves the item. Such a remark concerns a convention, a hypothesis that is wider or narrower than the usual one, or a value taken in a degenerate case. In all, '+num(c.noted)+' items carry '+num(c.notes)+' such notes.</p>';
+  h+='<h2>Contents</h2><ol class="toc">';
+  S.volumes.forEach(function(v){var np=v.papers.length,na=0;v.papers.forEach(function(p){na+=S.papers[p].articles;});
+    h+='<li><span class="row"><a href="#vol-'+v.code.toLowerCase()+'">'+esc(v.title)+'</a><span class="dots"></span><span class="n">'+np+(np===1?' paper':' papers')+' · '+na+(na===1?' article':' articles')+'</span></span><span class="sub">'+esc(v.blurb)+'</span></li>';});
+  h+='</ol><h2>Pinnacles</h2><ol class="toc arabic">';
+  S.pinnacles.forEach(function(p){
+    h+='<li><span class="row"><a href="#pin-'+p.slug+'">'+esc(p.title)+'</a><span class="dots"></span><span class="n">'+p.results.length+' results</span></span><span class="sub">'+num(p.lines)+' lines of Lean under its proofs</span></li>';});
+  h+='</ol><h2>How to read it</h2><p>An <b>article</b> treats one topic and presents selected items from a few Lean files. It gives each item in English, followed by its Lean. A <b>paper</b> is a short run of chapters that ends in one major result. Smaller results are placed with the paper that uses them. A <b>textbook</b> orders the papers of one subject. Results are numbered by textbook and chapter, as in <i>Definition QG 1.3</i>, and every number is a link. The index of <a href="#topics">notions</a> leads to the place where each term is defined, and <a href="#lean">Lean names</a> finds a declaration by name.</p>';
+  h+='<p>A <a href="../browse/index.html">full list</a> gives every statement, definition, source and known fault.</p><p>Elsewhere in the wiki: <a href="#papers">the list of all papers</a>, <a href="#pinnacles">the pinnacles and their results</a>, and <a href="#random">a random article</a>.</p>';
+  show(h);}
+
+function pill(p,r){return r.stated?'<span class="pill">'+esc(r.stated)+'</span>':'';}
+function pinnacles(){var h='<h1>Pinnacles</h1><p>This page lists '+num(S.pinnacles.length)+' pinnacles and their '+num(S.pinnacles.reduce(function(a,p){return a+p.results.length;},0))+' results. This count includes conjectures and claims that Lean contradicts, and leaves out the comparison and further results that the README also counts.</p>';
+  S.pinnacles.forEach(function(p){h+='<h2><a href="#pin-'+p.slug+'">'+esc(p.title)+'</a></h2><ul class="plain">';
+    p.results.forEach(function(r){h+='<li>'+esc(r.name)+' '+pill(p,r)+'<span class="sub">'+esc(r.source)+'</span></li>';});h+='</ul>';});
+  show(h);}
+function pinnacle(slug){var p=S.pinnacles.filter(function(x){return x.slug===slug;})[0];if(!p)return missing();
+  var h=crumbs([['Pinnacles','pinnacles']])+'<h1>'+esc(p.title)+'</h1>';
+  if(p.views)h+='<p>'+(p.views==='both'?'<a href="papers/'+p.slug+'.html">Read the paper</a> · ':'')+'<a href="papers/'+p.slug+'-background.html">Background</a></p>';
+  h+='<p class="meta">'+p.results.length+' results · '+num(p.files)+' Lean files and '+num(p.lines)+' lines under the proofs</p>';
+  p.results.forEach(function(r){h+='<div class="result"><h3>'+esc(r.name)+' '+pill(p,r)+'</h3>';
+    h+='<p class="src">'+(r.first?'First proved or stated (we believe): '+esc(r.first)+'<br>':'')+'See more: '+esc(r.source)+'</p>';
+    h+=r.text.split(/\n\s*\n/).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
+    if(r.note)h+='<p class="note">'+esc(r.note)+'</p>';if(r.note2)h+='<p class="note">'+esc(r.note2)+'</p>';
+    if(r.code)h+='<details class="lean"><summary>Lean statement · <code>'+esc(r.lean)+'</code> <span class="loc">'+esc(r.sfile)+'</span></summary><pre><code>'+esc(r.code)+'</code></pre></details>';
+    if(r.stated)h+='<p>'+(r.printed?'The library has no proof of this result, and its theorem <code>'+esc(r.printed)+'</code> contradicts our formal reading of the claim; no mathematician has checked this':r.refuted?'The library has no proof of this result, and its theorem <code>'+esc(r.refuted)+'</code> contradicts our formal reading of the claim; no mathematician has checked this':'The library states this result without proof')+(r.paper?'. It appears in the paper <a href="#paper-'+r.paper+'">'+esc(S.papers[r.paper].title)+'</a>':'')+(r.item?' (<a href="#'+r.item+'">the statement in the wiki</a>)':'')+'.</p>';
+    else if(r.paper){var pp=S.papers[r.paper];h+='<p>'+(p.stage==='statements'?'Stated in the paper ':'Proved in the paper ')+'<a href="#paper-'+r.paper+'">'+esc(pp.title)+'</a>'+(r.item?' (<a href="#'+r.item+'">the statement in the wiki</a>)':'')+'. The proof draws on '+num(r.cone_files)+' Lean files.</p>';}
+    else h+='<p class="meta">The proof draws on '+num(r.cone_files)+' Lean files ('+num(r.cone_lines)+' lines).</p>';
+    h+='</div>';});
+  show(h);}
+
+function textbooks(){var h='<h1>Textbooks</h1><p>Each textbook orders the papers of one subject and ends in its main theorem. The textbooks are listed with the foundations first.</p>';
+  S.volumes.forEach(function(v){h+='<h2><a href="#vol-'+v.code.toLowerCase()+'">'+esc(v.title)+'</a> <span class="pill">'+v.code+'</span></h2><p>'+esc(v.blurb)+'</p><ol class="arts">';
+    v.papers.forEach(function(p){h+='<li><a href="#paper-'+p+'">'+esc(S.papers[p].title)+'</a></li>';});h+='</ol>';});
+  show(h);}
+function volume(code){var v=vol(code.toUpperCase());if(!v)return missing();
+  var h=crumbs([['Textbooks','textbooks']])+'<h1>'+esc(v.title)+'</h1><p class="lead">'+esc(v.blurb)+'</p>';
+  v.papers.forEach(function(pid,i){var p=S.papers[pid];h+='<h2>'+(i+1)+'. <a href="#paper-'+pid+'">'+esc(p.title)+'</a></h2>';
+    p.chapters.forEach(function(c){var ch=S.chapters[c];h+='<h3><a href="#ch-'+c+'">'+esc(ch.label)+'. '+esc(ch.title)+'</a></h3><ol class="arts">';
+      ch.secs.forEach(function(s){h+='<li>'+artLink(c,s.k)+'</li>';});h+='</ol>';});});
+  show(h);}
+
+function papers(){var h='<h1>Papers</h1><p>One paper for each major result. Smaller results are placed with the paper that uses them.</p><div class="tablewrap"><table><tr><th>Paper</th><th>Textbook</th><th class="r">Chapters</th><th class="r">Articles</th><th class="r">Results</th><th class="r">Lean lines</th></tr>';
+  S.volumes.forEach(function(v){v.papers.forEach(function(pid){var p=S.papers[pid];
+    h+='<tr><td><a href="#paper-'+pid+'">'+esc(p.title)+'</a></td><td>'+esc(v.title)+'</td><td class="r">'+p.chapters.length+'</td><td class="r">'+p.articles+'</td><td class="r">'+num(p.items)+'</td><td class="r">'+num(p.lines)+'</td></tr>';});});
+  h+='</table></div>';show(h,{wide:true});}
+function paper(pid){var p=S.papers[pid];if(!p)return missing();var v=vol(p.vol),i=v.papers.indexOf(pid);
+  var h=crumbs([['Textbooks','textbooks'],[esc(v.title),'vol-'+v.code.toLowerCase()]])+'<h1>'+esc(p.title)+'</h1>';
+  h+='<p class="meta">Paper '+(i+1)+' of '+v.papers.length+' in '+esc(v.title)+' · '+p.chapters.length+' chapters · '+p.articles+' articles · '+num(p.items)+' numbered results · '+p.files+' Lean files, '+num(p.lines)+' lines</p>';
+  h+='<div id="mainres"></div><h2>Summary</h2>';
+  p.chapters.forEach(function(c){var ch=S.chapters[c];h+='<p><a class="chref" href="#ch-'+c+'">'+esc(ch.label)+'</a>. '+fmt(esc(ch.summary))+'</p>';});
+  h+='<h2>Contents</h2>';
+  p.chapters.forEach(function(c){var ch=S.chapters[c];h+='<h3><a href="#ch-'+c+'">'+esc(ch.label)+'. '+esc(ch.title)+'</a></h3><ol class="arts">';
+    ch.secs.forEach(function(s){h+='<li>'+artLink(c,s.k)+' <span class="meta">'+s.n+' results</span></li>';});h+='</ol>';});
+  h+='<div class="pager">'+(i>0?'<a href="#paper-'+v.papers[i-1]+'"><span>Previous paper</span>'+esc(S.papers[v.papers[i-1]].title)+'</a>':'<span></span>')+(i<v.papers.length-1?'<a href="#paper-'+v.papers[i+1]+'" style="text-align:right;margin-left:auto"><span>Next paper</span>'+esc(S.papers[v.papers[i+1]].title)+'</a>':'')+'</div>';
+  show(h);
+  var ids=[];p.chapters.forEach(function(c){S.chapters[c].principal.forEach(function(x){if(ids.indexOf(x)<0)ids.push(x);});});
+  if(ids.length)items().then(function(it){var el=document.getElementById('mainres');if(!el)return;
+    el.innerHTML='<h2>Main results</h2><ul>'+ids.map(function(x){return it[x]?'<li><a class="ref" href="#'+x+'">'+esc(it[x][2])+'</a> <code>'+esc(it[x][3])+'</code></li>':'';}).join('')+'</ul>';});}
+
+function chapter(code){var ch=S.chapters[code];if(!ch)return missing();var p=S.papers[ch.paper],v=vol(ch.vol),i=ORDER.indexOf(code);
+  view.innerHTML='<p class="meta">Loading…</p>';
+  return chapterParts(code).then(function(parts){
+    var h=crumbs([['Textbooks','textbooks'],[esc(v.title),'vol-'+v.code.toLowerCase()],[esc(p.title),'paper-'+p.id]])+'<h1>'+esc(ch.label)+'. '+esc(ch.title)+'</h1>';
+    h+='<p class="meta">Chapter of the paper <a href="#paper-'+p.id+'">'+esc(p.title)+'</a> · '+ch.secs.length+' articles · '+num(ch.lines)+' lines of Lean</p>';
+    h+=parts[0]+'<h2>Articles</h2><ol class="arts">';
+    ch.secs.forEach(function(s){h+='<li>'+artLink(code,s.k)+' <span class="meta">'+s.n+' results, '+s.mods.length+' Lean files</span></li>';});h+='</ol>';
+    h+='<div class="pager">'+(i>0?'<a href="#ch-'+ORDER[i-1]+'"><span>Previous chapter</span>'+esc(S.chapters[ORDER[i-1]].label)+'. '+esc(S.chapters[ORDER[i-1]].title)+'</a>':'<span></span>')+(i<ORDER.length-1?'<a href="#ch-'+ORDER[i+1]+'" style="text-align:right;margin-left:auto"><span>Next chapter</span>'+esc(S.chapters[ORDER[i+1]].label)+'. '+esc(S.chapters[ORDER[i+1]].title)+'</a>':'')+'</div>';
+    show(h);});}
+
+function article(code,k,itemId){var ch=S.chapters[code];if(!ch||!ch.secs[k-1])return missing();
+  if(cur&&cur.code===code&&cur.k===k){if(itemId)focusItem(itemId);return Promise.resolve();}
+  var p=S.papers[ch.paper],v=vol(ch.vol),sec=ch.secs[k-1],ai=ARTS.indexOf(code+'-'+k);
+  view.innerHTML='<p class="meta">Loading…</p>';
+  return chapterParts(code).then(function(parts){
+    var h=crumbs([[esc(v.title),'vol-'+v.code.toLowerCase()],[esc(p.title),'paper-'+p.id],[esc(ch.label)+'. '+esc(ch.title),'ch-'+code]]);
+    h+=parts[k];
+    function al(j,lab,right){var a=ARTS[j].split('-'),c=a[0]+'-'+a[1],kk=+a[2];return '<a href="#art-'+ARTS[j]+'"'+(right?' style="text-align:right;margin-left:auto"':'')+'><span>'+lab+'</span>'+esc(S.chapters[c].secs[kk-1].t)+'</a>';}
+    h+='<div class="pager">'+(ai>0?al(ai-1,'Previous article'):'<span></span>')+(ai<ARTS.length-1?al(ai+1,'Next article',true):'')+'</div><div class="backlinks" id="backlinks"></div>';
+    show(h,{lazy:true,cur:{code:code,k:k},keep:!!itemId});
+    var h1=view.querySelector('h1.art-title');
+    if(h1){var m=document.createElement('p');m.className='meta';m.innerHTML='Article '+k+' of '+ch.secs.length+' in chapter <a href="#ch-'+code+'">'+esc(ch.label)+'</a> · '+sec.n+' numbered results · '+sec.mods.length+' Lean file'+(sec.mods.length>1?'s':'');h1.after(m);
+      var fs=view.querySelectorAll('section.file');
+      if(fs.length>1){var d=document.createElement('div');d.className='onpage';var o='<b>On this page</b><ol>';
+        fs.forEach(function(f,j){f.id='file-'+j;var t=f.querySelector('h4');var c=t.cloneNode(true);var mn=c.querySelector('.modname');if(mn)mn.remove();o+='<li><a data-file="'+j+'" tabindex="0">'+c.innerHTML+'</a></li>';});
+        d.innerHTML=o+'</ol>';m.after(d);typeset(d);
+        d.addEventListener('click',function(e){var a=e.target.closest('a[data-file]');if(a){var f=document.getElementById('file-'+a.dataset.file);typeset(f).then(function(){f.scrollIntoView();});}});}}
+    if(itemId)focusItem(itemId);
+    back().then(function(b){var el=document.getElementById('backlinks'),l=b[code+'-'+k];if(!el||!l||!l.length)return;
+      el.innerHTML='<h2>What links here</h2><div class="cols">'+l.slice(0,60).map(function(a){var x=a.split('-'),c=x[0]+'-'+x[1];return '<div>'+artLink(c,+x[2])+' <span class="meta">'+esc(S.chapters[c].label)+'</span></div>';}).join('')+'</div>'+(l.length>60?'<p class="meta">and '+(l.length-60)+' more articles.</p>':'');typeset(el);});});}
+function focusItem(id){var el=document.getElementById(id);if(!el)return;var f=el.closest('section.file');
+  view.querySelectorAll('.env.target').forEach(function(x){x.classList.remove('target');});el.classList.add('target');
+  el.scrollIntoView();typeset(f).then(function(){el.scrollIntoView();});}
+function item(id){view.innerHTML='<p class="meta">Loading…</p>';return items().then(function(it){var r=it[id];if(!r)return missing();return article(r[0],r[1],id);});}
+
+function topics(letter){view.innerHTML='<p class="meta">Loading…</p>';return gloss().then(function(g){
+  function key(t){var s=t.replace(/\\\(.*?\\\)/g,'').replace(/[^A-Za-z]/g,'').toLowerCase();return s?s[0]:'other';}
+  var by={};g.forEach(function(x){var k=key(x[0]);(by[k]=by[k]||[]).push(x);});
+  var ls='abcdefghijklmnopqrstuvwxyz'.split('').filter(function(l){return by[l];});if(by.other)ls.push('other');
+  letter=letter||'a';var h='<h1>Notions A to Z</h1><p>The index lists '+num(g.length)+' terms. Each is linked to the definition that introduces it.</p><div class="letters">';
+  ls.forEach(function(l){h+='<a href="#topics-'+l+'"'+(l===letter?' aria-current="page"':'')+'>'+(l==='other'?'other':l.toUpperCase())+' <small>'+by[l].length+'</small></a>';});
+  h+='</div><div class="cols">'+(by[letter]||[]).map(function(x){return '<div><a class="ref" href="#'+x[1]+'">'+esc(x[0])+'</a></div>';}).join('')+'</div>';
+  show(h,{wide:true});});}
+
+function lean(){var h='<h1>Lean names</h1><p>Type part of a Lean name to find the place where the declaration is presented.</p><input class="filter" id="leanq" type="search" placeholder="for example quasiR or SkeinColours" aria-label="Find a Lean declaration"><div id="leanres"></div>';
+  show(h,{wide:true});
+  var box=document.getElementById('leanq'),res=document.getElementById('leanres');
+  box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();if(q.length<3){res.innerHTML='';return;}
+    items().then(function(it){var out=[],n=0;for(var id in it){if(it[id][3].toLowerCase().indexOf(q)>=0){n++;if(out.length<80)out.push('<li><a class="ref" href="#'+id+'">'+esc(it[id][2])+'</a> <code>'+esc(it[id][3])+'</code></li>');}}
+      res.innerHTML=n?'<p class="meta">'+n+' declarations'+(n>80?', the first 80 shown':'')+'</p><ul>'+out.join('')+'</ul>':'<p class="meta">No declaration in the wiki has this in its name.</p>';});});}
+
+function sourceParts(){var h='<h1>Parts of the source paper</h1><p>Where an article says <i>Part N</i>, it means the part below.</p>';
+  Object.keys(S.parts).forEach(function(n){var p=S.parts[n];h+='<h3>Part '+n+'. '+esc(p.title)+'</h3><p>'+p.chapters.map(function(c){return '<a class="chref" href="#ch-'+c+'">'+esc(S.chapters[c].label)+'</a>';}).join(', ')+'</p>';});
+  show(h);}
+function missing(){show('<h1>No such page</h1><p>This address does not name a page of the wiki. Go to the <a href="#home">main page</a>.</p>');return Promise.resolve();}
+
+function route(){var h=decodeURIComponent(location.hash.slice(1))||'home',m,nav='home';
+  document.getElementById('found').hidden=true;drawer(false);
+  try{
+    if(h==='home')home();
+    else if(h==='pinnacles'){nav='pin';pinnacles();}
+    else if((m=h.match(/^pin-(.+)$/))){nav='pin';pinnacle(m[1]);}
+    else if(h==='textbooks'){nav='vol';textbooks();}
+    else if((m=h.match(/^vol-([a-z]+)$/))){nav='vol-'+m[1];volume(m[1]);}
+    else if(h==='papers'){nav='paper';papers();}
+    else if((m=h.match(/^paper-(.+)$/))){nav='paper';paper(m[1]);}
+    else if((m=h.match(/^ch-([a-z]+-\d+)$/))){nav='vol-'+m[1].split('-')[0];chapter(m[1]).catch(fail);}
+    else if((m=h.match(/^art-([a-z]+-\d+)-(\d+)$/))){nav='vol-'+m[1].split('-')[0];article(m[1],+m[2]).catch(fail);}
+    else if(/^B[0-9a-f]{6,}$/.test(h)){nav='';item(h).catch(fail);}
+    else if(h==='topics'){nav='topics';topics().catch(fail);}
+    else if((m=h.match(/^topics-([a-z]+)$/))){nav='topics';topics(m[1]).catch(fail);}
+    else if(h==='lean'){nav='lean';lean();}
+    else if(h==='source-parts'){nav='';sourceParts();}
+    else if(h==='random'){var a=ARTS[Math.floor(Math.random()*ARTS.length)];location.replace('#art-'+a);return;}
+    else missing();
+  }catch(e){fail(e);}
+  document.querySelectorAll('nav.side a').forEach(function(a){if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function fail(e){console.error(e);show('<h1>This page did not load</h1><p>'+esc(e&&e.message||e)+'. Reload the page to try again.</p>');}
+
+// search over titles at once, and over result numbers and Lean names once the list of results has loaded
+var box=document.getElementById('q'),found=document.getElementById('found'),TITLES=[];   // TITLES holds plain text; search() escapes it for display
+function search(){var q=box.value.trim().toLowerCase();if(q.length<2){found.hidden=true;return;}
+  var out=[];for(var i=0;i<TITLES.length&&out.length<25;i++){var t=TITLES[i];if(t[0].toLowerCase().indexOf(q)>=0)out.push('<a href="#'+t[1]+'">'+esc(t[0])+'<span>'+esc(t[2])+'</span></a>');}
+  if(ITEMS&&q.length>=3){var n=0;for(var id in ITEMS){var r=ITEMS[id];if(r[3].toLowerCase().indexOf(q)>=0||r[2].toLowerCase().indexOf(q)>=0){out.push('<a href="#'+id+'">'+esc(r[2])+'<span>'+esc(r[3])+'</span></a>');if(++n>=25)break;}}}
+  found.innerHTML=out.length?out.join(''):'<a>Nothing in the wiki matches.</a>';found.hidden=false;if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([found]);}
+box.addEventListener('input',search);box.addEventListener('focus',function(){items().then(search);search();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){found.hidden=true;if(side.classList.contains('open')){drawer(false);menu.focus();}}});
+document.querySelector('main').addEventListener('click',function(){found.hidden=true;});
+var menu=document.getElementById('menu'),side=document.getElementById('side'),shade=document.getElementById('shade');
+function drawer(open){if(!side)return;side.classList.toggle('open',open);shade.hidden=!open;menu.setAttribute('aria-expanded',String(open));if(open){var c=side.querySelector('a[aria-current="page"]')||side.querySelector('a');if(c)c.focus();}}
+menu.addEventListener('click',function(){drawer(!side.classList.contains('open'));});
+shade.addEventListener('click',function(){drawer(false);});
+document.getElementById('shut').addEventListener('click',function(){drawer(false);menu.focus();});
+
+getJSON('site.json').then(function(j){S=j;
+  S.volumes.forEach(function(v){TITLES.push([v.title,'vol-'+v.code.toLowerCase(),'Textbook']);
+    v.papers.forEach(function(p){TITLES.push([S.papers[p].title,'paper-'+p,'Paper · '+v.title]);S.papers[p].chapters.forEach(function(c){ORDER.push(c);});});});
+  S.pinnacles.forEach(function(p){TITLES.push([p.title,'pin-'+p.slug,'Pinnacle']);});
+  ORDER.forEach(function(c){var ch=S.chapters[c];TITLES.push([ch.label+'. '+ch.title,'ch-'+c,'Chapter']);ch.secs.forEach(function(s){ARTS.push(c+'-'+s.k);TITLES.push([s.t,'art-'+c+'-'+s.k,'Article · '+ch.label]);});});
+  S.pinnacles.forEach(function(p){p.results.forEach(function(r){TITLES.push([r.name,'pin-'+p.slug,'Result · '+p.title]);});});
+  document.getElementById('sidevols').innerHTML=S.volumes.map(function(v){return '<a href="#vol-'+v.code.toLowerCase()+'" data-nav="vol-'+v.code.toLowerCase()+'">'+esc(v.title)+'</a>';}).join('');
+  window.addEventListener('hashchange',route);route();
+}).catch(fail);
+})();
+</script>
+</body></html>

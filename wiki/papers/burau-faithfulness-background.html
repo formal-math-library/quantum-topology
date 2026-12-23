@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faithfulness of the Burau representation</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-cc-1">CC 1. Faithfulness and unfaithfulness of the reduced Burau representation</a></summary><ol><li><a href="#art-cc-1-1">1.1 The theorems and their proofs</a> <span class="n">8</span></li><li><a href="#art-cc-1-2">1.2 Faithfulness on at most three strands</a> <span class="n">9</span></li><li><a href="#art-cc-1-3">1.3 Artin's braid groups</a> <span class="n">5</span></li><li><a href="#art-cc-1-4">1.4 The reduced Burau representation in column form and row form</a> <span class="n">7</span></li><li><a href="#art-cc-1-5">1.5 Artin automorphisms and braid words acting on lists of group elements</a> <span class="n">11</span></li><li><a href="#art-cc-1-6">1.6 Bigelow's braid in the kernel</a> <span class="n">15</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>Faithfulness of the Burau representation</h1><p class="by">The background for <em>Faithfulness of the Burau representation</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="burau-faithfulness.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>The reduced Burau representation sends each braid on \(n\) strands to an invertible matrix of size \(n-1\) over the Laurent polynomials \(\mathbb Z[t,t^{-1}]\). This book asks for which \(n\) the matrix determines the braid. It has four main results, all stated in Birman and Brendle (2004).</p><ul><li><a href="#B87b8d0c4">Theorem CC 1.5</a>: the representation is faithful on at most three strands.</li><li><a href="#B013fe935">Theorem CC 1.8</a>: on five strands it is not faithful, in its row form.</li><li><a href="#B9fd3aaf4">Theorem CC 1.7</a>: it is not faithful on six or more strands, a result credited to Long and Paton.</li><li><a href="#Bd98af432">Theorem CC 1.6</a>: it is not faithful on nine or more strands, a result credited to Moody.</li></ul><p>None of the four concerns four strands.</p><p>The reader is assumed to know groups given by generators and relations, and matrices and determinants over a commutative ring. Two classical facts are proved in the library but not set out in this book: the standard presentation of \(\mathrm{SL}_2(\mathbb Z)\), in <a href="#Bec09b114">Proposition CC 1.16</a>, and Artin's action of the braid group on a free group, in <a href="#Bffe55065">Proposition CC 1.40</a>. The braid group and both forms of the representation are defined in the text.</p><p>There is a single chapter, <a href="#ch-cc-1">Chapter CC 1</a>. It holds the main results together with their background, apart from these two facts, and it relies on no other chapter. The main results are stated early, in <a href="#art-cc-1-1">Section 1.1</a>, before the numbered definitions of the objects they concern. A reader new to the subject may therefore begin with the braid group in <a href="#B825e065b">Definition CC 1.19</a> and the two forms of the representation in <a href="#Bd09d5dca">Definition CC 1.23</a> and <a href="#Be249548c">Definition CC 1.25</a>, and then return to the main results.</p><p>The proofs follow two separate lines, which can be read in either order. Faithfulness on three strands is obtained by giving \(t\) the values \(-1\) and \(-2\); the steps to look for are <a href="#Bfcec843c">Proposition CC 1.15</a>, <a href="#Bec09b114">Proposition CC 1.16</a> and <a href="#B68b9ba86">Lemma CC 1.11</a>. The failures of faithfulness come from two explicit words of Bigelow. Their two products have the same image, by <a href="#B9b9a12e0">Proposition CC 1.53</a>, but are different braids, by <a href="#B0f06c085">Proposition CC 1.54</a>.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>\(B_n\) is the braid group on \(n\) strands, defined by generators and relations. It is trivial for \(n\le 1\).</p> <span class="at">(<a href="#B825e065b">Definition CC 1.19</a>)</span></li><li><p>The standard generators of \(B_n\) are written \(\sigma_i\) and numbered from \(1\) to \(n-1\).</p> <span class="at">(<a href="#B7e11457f">Definition CC 1.21</a>)</span></li><li><p>A homomorphism out of \(B_n\) is specified by the images of the generators \(\sigma_i\). These images must satisfy far commutation and the braid relation.</p> <span class="at">(<a href="#Bbd873849">Definition CC 1.22</a>)</span></li><li><p>\(\rho_m\colon B_m\to\mathrm{GL}_{m-1}(\mathbb Z[t,t^{-1}])\) is the reduced Burau representation. The matrix of \(\sigma_i\) is the identity matrix with column \(i\) replaced: the new entries are \(-t\), \(-t\) and \(-1\) in rows \(i-1\), \(i\) and \(i+1\).</p> <span class="at">(<a href="#Bd09d5dca">Definition CC 1.23</a>)</span></li><li><p>\(\rho_m^{\mathrm{row}}\) is the reduced Burau representation in row form. The matrix of \(\sigma_i\) is the identity matrix with row \(i\) replaced: the new entries are \(t\), \(-t\) and \(1\) in columns \(i-1\), \(i\) and \(i+1\). The two forms are related through reversal of braids, in <a href="#B78a62b27">Lemma CC 1.28</a> and <a href="#B55ba29dc">Lemma CC 1.29</a>.</p> <span class="at">(<a href="#Be249548c">Definition CC 1.25</a>)</span></li><li><p>In both forms, entries that would lie outside the matrix are dropped. Both are homomorphisms for ordinary matrix multiplication, so the image of \(\beta\gamma\) is the image of \(\beta\) times the image of \(\gamma\).</p></li><li><p>A representation is <em>faithful</em> when it is injective. To show that it is not faithful, one gives a braid \(\beta\ne 1\) whose image is the identity matrix.</p></li><li><p>\(\mathrm{rev}\) is reversal of braids. It fixes each \(\sigma_i\) and reverses the order of products, so \(\mathrm{rev}(\beta\gamma)=\mathrm{rev}(\gamma)\,\mathrm{rev}(\beta)\) in \(B_n\).</p> <span class="at">(<a href="#B02116810">Definition CC 1.27</a>)</span></li><li><p>Bigelow's word \(A\) is an explicit word of 21 letters in \(\sigma_1,\dots,\sigma_4\) and their inverses, read from the first letter to the last. It is used on any number \(n\ge 5\) of strands.</p> <span class="at">(<a href="#B265f072f">Definition CC 1.50</a>)</span></li><li><p>Bigelow's word \(B\) is an explicit word of 40 letters in the same generators and their inverses, read and used in the same way. The letter \(B\) without a subscript means this word, and \(B_n\) always means the braid group.</p> <span class="at">(<a href="#B3d427efc">Definition CC 1.51</a>)</span></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-cc-1">Chapter CC 1. Faithfulness and unfaithfulness of the reduced Burau representation</a> <span class="role">main results</span><ol><li><a href="#art-cc-1-1">1.1 The theorems and their proofs</a> <span class="n">8</span></li><li><a href="#art-cc-1-2">1.2 Faithfulness on at most three strands</a> <span class="n">9</span></li><li><a href="#art-cc-1-3">1.3 Artin's braid groups</a> <span class="n">5</span></li><li><a href="#art-cc-1-4">1.4 The reduced Burau representation in column form and row form</a> <span class="n">7</span></li><li><a href="#art-cc-1-5">1.5 Artin automorphisms and braid words acting on lists of group elements</a> <span class="n">11</span></li><li><a href="#art-cc-1-6">1.6 Bigelow's braid in the kernel</a> <span class="n">15</span></li></ol></li></ol></section><section class="chap" id="ch-cc-1"><h2 class="mj"><span class="no">Chapter CC 1.</span> Faithfulness and unfaithfulness of the reduced Burau representation <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This is the only chapter of the book. It holds the four main results, all taken from the survey of Birman and Brendle (2004), and settles faithfulness for every number of strands except four. It also holds the background they need, apart from the presentation of \(\mathrm{SL}_2(\mathbb Z)\) and Artin's action on a free group, and it relies on no other chapter.</p><p>The theorems come first and the material behind them follows, so the order of the sections is not the order of dependence. A reader who wants every notion defined before it is used should begin with <a href="#art-cc-1-3">Section 1.3</a> and <a href="#art-cc-1-4">Section 1.4</a>, which introduce the braid groups and the two forms of the representation. From there two independent paths lead back to <a href="#art-cc-1-1">Section 1.1</a>. One goes through <a href="#art-cc-1-2">Section 1.2</a> and settles the case of at most three strands. The other goes through <a href="#art-cc-1-5">Section 1.5</a> and <a href="#art-cc-1-6">Section 1.6</a> and produces the non-trivial kernels.</p><p>Five items mark the way. <a href="#Bd09d5dca">Definition CC 1.23</a> fixes the representation that the chapter studies. <a href="#B87b8d0c4">Theorem CC 1.5</a> is the positive result, and <a href="#B013fe935">Theorem CC 1.8</a> is the negative result on five strands. On the way to the negative results, <a href="#B9b9a12e0">Proposition CC 1.53</a> compares the images of two braids, and <a href="#B0f06c085">Proposition CC 1.54</a> shows that the braids themselves differ.</p></div><div class="intro"><p>This chapter decides, for every number of strands except four, whether the reduced Burau representation of the braid group is faithful. The representation is faithful on at most three strands. It is not faithful on five strands in its row form, on six or more strands, or on nine or more strands. No other result of the paper uses the chapter.</p>
+<p>The braid group \(B_n\) is defined by Artin's presentation, as in <a href="#B825e065b">Definition CC 1.19</a>. The reduced Burau representation \(\rho_m\) of <a href="#Bd09d5dca">Definition CC 1.23</a> sends each generator to an explicit matrix of size \(m-1\) over \(\mathbb Z[t,t^{-1}]\). Its row form \(\rho_m^{\mathrm{row}}\) is defined in <a href="#Be249548c">Definition CC 1.25</a>. The two forms are related through reversal of braids, stated in <a href="#B78a62b27">Lemma CC 1.28</a> and <a href="#B55ba29dc">Lemma CC 1.29</a>.</p>
+<p>The first principal result is <a href="#B87b8d0c4">Theorem CC 1.5</a>. For \(1\le n\le 3\) the representation \(\rho_n\) is injective. The argument specialises the parameter \(t\) at \(-1\) and at \(-2\). At \(t=-1\) the representation on three strands agrees with a homomorphism from \(B_3\) to \(\mathrm{SL}_2(\mathbb Z)\), described in <a href="#Bfcec843c">Proposition CC 1.15</a>. By <a href="#Bec09b114">Proposition CC 1.16</a> its kernel lies in the subgroup generated by the fourth power of the half twist \(\Delta_3\). The determinant at \(t=-2\) then separates the powers of \(\Delta_3^4\), using <a href="#B68b9ba86">Lemma CC 1.11</a>.</p>
+<p>The other three principal results give non-trivial kernels. <a href="#B013fe935">Theorem CC 1.8</a> gives a braid \(\beta\ne 1\) in \(B_5\) with \(\rho_5^{\mathrm{row}}(\beta)\) the identity. <a href="#B9fd3aaf4">Theorem CC 1.7</a> gives such a braid in \(B_n\) for every \(n\ge 6\), and <a href="#Bd98af432">Theorem CC 1.6</a> does the same for every \(n\ge 9\). The kernel element comes from two explicit words of Bigelow, <a href="#B265f072f">Definition CC 1.50</a> and <a href="#B3d427efc">Definition CC 1.51</a>. Read on \(n\ge 5\) strands, the two products of these words have the same image under \(\rho_n\), as <a href="#B9b9a12e0">Proposition CC 1.53</a> states. They are different braids, as <a href="#B0f06c085">Proposition CC 1.54</a> states. The comparison of braids uses the action of words on lists of group elements, set out through <a href="#Bffe55065">Proposition CC 1.40</a>. The comparison of images uses the action of words on vectors of polynomial coefficients, related to the matrices by <a href="#Bf9f23da1">Proposition CC 1.49</a>.</p>
+<p>The standing notation is as follows. The letter \(n\) counts strands of \(B_n\) in general statements, and \(m\) counts strands for a representation. Generators \(\sigma_1,\dots,\sigma_{n-1}\) are numbered from 1, and a matrix of size \(m-1\) has places numbered from 1. The product \(\beta\gamma\) is the word for \(\beta\) followed by the word for \(\gamma\), and \(\rho_m(\beta\gamma)=\rho_m(\beta)\rho_m(\gamma)\). The variable \(t\) is the Laurent variable, and \(x\) is a parameter in a commutative ring. In Bigelow's words, \(A\) and \(B\) are braid words and never matrices.</p>
+</div></div><section class="sec" id="art-cc-1-1"><h3 class="mj"><span class="no">1.1</span> The theorems and their proofs</h3><div class="mj"><div class="glue"><p>The four main results are collected here, ahead of the material on which they rest. The first subsection sets out the statements. The second repeats them with their proofs, and its versions are the ones this book counts as main results. The case of at most three strands draws on <a href="#art-cc-1-2">Section 1.2</a>, and the non-trivial kernels come from <a href="#art-cc-1-6">Section 1.6</a>. Both forms of the representation are defined in <a href="#art-cc-1-4">Section 1.4</a>, which a new reader should consult before the statements.</p></div></div><section class="sub mj"><h4>Faithfulness of the reduced Burau representation</h4><p class="pre">This section states when the reduced Burau representation is faithful. It is injective on at most three strands. It has a non-trivial kernel on six or more strands, and its row form has one on five strands.</p><div class="item theorem"><div class="env theorem" id="B0389d8a1"><span class="env-head">Theorem CC 1.1.</span> <p><strong>Faithfulness on at most three strands.</strong> Let \(n\) be a natural number with \(1\le n\le 3\). Then the reduced Burau representation \(\rho_n\colon B_n\to\mathrm{GL}_{n-1}(\mathbb Z[t,t^{-1}])\) of <a href="#Bd09d5dca">Definition CC 1.23</a> is injective.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the case of three strands was first proved by Magnus and Peluso (1969) in <em>On a theorem of V. I. Arnol'd</em>; some accounts name Arnold as well. The statement here also includes the elementary cases of fewer strands.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.reducedBurau_injective_of_le_three</code> <span class="loc">Canon/Burau/Faithfulness/Statements.lean:20–27</span></summary><pre><code>/-- **Faithfulness on at most three strands.** For `1 ≤ n ≤ 3` the reduced Burau representation
+of the braid group on `n` strands, with values in the invertible matrices of size `n - 1` over
+the integral Laurent polynomials in `t`, is injective.
+
+Catalogue: qt-thm-w-reduced-burau-representation-is-faithful-for-at
+First proved or stated (we believe): Magnus, Peluso (1969), On a theorem of V. I. Arnol'd. -/
+theorem reducedBurau_injective_of_le_three (n : ℕ) (h₁ : 1 ≤ n) (h₂ : n ≤ 3) :
+    Function.Injective (reducedBurau n) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B87b8d0c4">Theorem CC 1.5</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="Bf794e231"><span class="env-head">Theorem CC 1.2.</span> <p><strong>Moody's theorem.</strong> Let \(n\ge 9\). Then there is a braid \(\beta\ne 1\) in \(B_n\) such that \(\rho_n(\beta)\) is the identity matrix. Here \(\rho_n\) is the representation of <a href="#Bd09d5dca">Definition CC 1.23</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the later literature credits this to Moody, whose announcement <em>The Burau representation of the braid group \(B_n\) is unfaithful for large \(n\)</em> (1991) treats ten strands and whose full paper <em>The faithfulness question for the Burau representation</em> (1993) states the result for \(n\ge 10\). The case \(n=9\) is covered by Long and Paton (1993), who proved unfaithfulness for \(n\ge 6\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_reducedBurau_eq_one_of_nine_le</code> <span class="loc">Canon/Burau/Faithfulness/Statements.lean:29–35</span></summary><pre><code>/-- **Moody's theorem.** For every `n ≥ 9` some braid on `n` strands other than `1` is sent to
+the identity matrix by the reduced Burau representation.
+
+Catalogue: qt-thm-w-moody-the-reduced-burau-representation-is-not-fa
+First proved or stated (we believe): Moody (1991), The Burau representation of the braid group B_n is unfaithful for large n; Moody (1993), The faithfulness question for the Burau representation; Long, Paton (1993), The Burau representation is not faithful for n ≥ 6. -/
+theorem exists_ne_one_reducedBurau_eq_one_of_nine_le (n : ℕ) (hn : 9 ≤ n) :
+    ∃ β : Braid.BraidGroup n, β ≠ 1 ∧ reducedBurau n β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#Bd98af432">Theorem CC 1.6</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="Bb23fe182"><span class="env-head">Theorem CC 1.3.</span> <p><strong>The theorem of Long and Paton.</strong> Let \(n\ge 6\). Then there is a braid \(\beta\ne 1\) in \(B_n\) such that \(\rho_n(\beta)\) is the identity matrix. Here \(\rho_n\) is the representation of <a href="#Bd09d5dca">Definition CC 1.23</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Long and Paton in the paper <em>The Burau representation is not faithful for n ≥ 6</em> (1993); the library states it for the reduced representation.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_reducedBurau_eq_one_of_six_le</code> <span class="loc">Canon/Burau/Faithfulness/Statements.lean:37–43</span></summary><pre><code>/-- **The theorem of Long and Paton.** For every `n ≥ 6` some braid on `n` strands other than
+`1` is sent to the identity matrix by the reduced Burau representation.
+
+Catalogue: qt-thm-w-reduced-burau-representation-is-unfaithful-for-n
+First proved or stated (we believe): Long, Paton (1993), The Burau representation is not faithful for n ≥ 6. -/
+theorem exists_ne_one_reducedBurau_eq_one_of_six_le (n : ℕ) (hn : 6 ≤ n) :
+    ∃ β : Braid.BraidGroup n, β ≠ 1 ∧ reducedBurau n β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B9fd3aaf4">Theorem CC 1.7</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="Bc5ab50b3"><span class="env-head">Theorem CC 1.4.</span> <p><strong>Bigelow's theorem.</strong> There is a braid \(\beta\ne 1\) in \(B_5\) such that \(\rho_5^{\mathrm{row}}(\beta)\) is the identity matrix. Here \(\rho_5^{\mathrm{row}}\) is the row form of <a href="#Be249548c">Definition CC 1.25</a>.</p>
+<p>On five strands the generators \(\sigma_1,\dots,\sigma_4\) go to the identity matrices of size 4 with the rows \((-t,1,0,0)\), \((t,-t,1,0)\), \((0,t,-t,1)\) and \((0,0,t,-t)\) in the places \(1,\dots,4\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bigelow in the paper <em>The Burau representation is not faithful for n = 5</em> (1999); the library states it for the reduced representation, with explicit matrices in row form.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_rowReducedBurau_five_eq_one</code> <span class="loc">Canon/Burau/Faithfulness/Statements.lean:45–53</span></summary><pre><code>/-- **Bigelow's theorem.** On five strands some braid other than `1` is sent to the identity
+matrix by the reduced Burau representation, written here in row form: `σ_1, …, σ_4` go to the
+identity matrices of size 4 with the rows `(-t, 1, 0, 0)`, `(t, -t, 1, 0)`, `(0, t, -t, 1)`,
+`(0, 0, t, -t)` in the places 1, …, 4.
+
+Catalogue: qt-thm-w-the-reduced-burau-representation-of-b-5-is-not-f
+First proved or stated (we believe): Bigelow (1999), The Burau representation is not faithful for n = 5. -/
+theorem exists_ne_one_rowReducedBurau_five_eq_one :
+    ∃ β : Braid.BraidGroup 5, β ≠ 1 ∧ rowReducedBurau 5 β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B013fe935">Theorem CC 1.8</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section><section class="sub mj"><h4>Faithfulness of the reduced Burau representation: proofs</h4><p class="pre">This section states the four results on faithfulness of the reduced Burau representation in a separate file. Each has the same statement as the corresponding result of <code>Canon.Burau.Faithfulness.Statements</code>.</p><div class="item theorem"><div class="env theorem" id="B87b8d0c4"><aside class="flag"><b>Hypotheses.</b> The hypothesis \(1\le n\) is not used. The statement is otherwise injectivity of \(\rho_n\) for \(n\le 3\).</aside><span class="env-head">Theorem CC 1.5.</span> <p>Let \(n\) be a natural number with \(1\le n\le 3\). Then the reduced Burau representation \(\rho_n\) of <a href="#Bd09d5dca">Definition CC 1.23</a> is injective on \(B_n\).</p></div><p class="srcl"><span class="lead">See more.</span> Birman, Brendle (2004), Braids: a survey, pdf p. 47.</p><p class="firstp"><b>Remark.</b> As best we can tell, the case of three strands was first proved by Magnus and Peluso (1969) in <em>On a theorem of V. I. Arnol'd</em>; some accounts name Arnold as well. The statement here also includes the elementary cases of fewer strands.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.reducedBurau_injective_of_le_three_proved</code> <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:18–27</span></summary><pre><code>/-- The reduced Burau representation is injective on one, two and three strands.
+
+Route: the survey cites the fact without proof; one strand gives the trivial group, two strands
+are detected by the determinant, and on three strands `Burau.mem_zpowers_of_toSLThree_eq_one`
+(the specialisation at minus one, inverted modulo a central subgroup by the presentation
+`ModularGroup.lift` of the modular group) is followed by `Burau.detAtNegTwo_σ`, which separates
+the powers of the full twist; assembled in `Burau.injective_reducedBurau_of_le_three`. -/
+theorem reducedBurau_injective_of_le_three_proved (n : ℕ) (_h₁ : 1 ≤ n) (h₂ : n ≤ 3) :
+    Function.Injective (reducedBurau n) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We have \(n\le 3\), and this is all that the result on at most three strands needs. So <a href="#Bbf5ca809">Theorem CC 1.17</a> gives that \(\rho_n\) is injective.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:18–27</span></summary><pre><code>  injective_reducedBurau_of_le_three h₂</code></pre></details><p class="used">Used in <a href="#B0389d8a1">Theorem CC 1.1</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bd98af432"><span class="env-head">Theorem CC 1.6.</span> <p>Let \(n\ge 9\). Then there is a braid \(\beta\ne 1\) in \(B_n\) such that \(\rho_n(\beta)\) is the identity matrix. Here \(\rho_n\) is the representation of <a href="#Bd09d5dca">Definition CC 1.23</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Birman, Brendle (2004), Braids: a survey, pdf p. 47.</p><p class="firstp"><b>Remark.</b> As best we can tell, the later literature credits this to Moody, whose announcement <em>The Burau representation of the braid group \(B_n\) is unfaithful for large \(n\)</em> (1991) treats ten strands and whose full paper <em>The faithfulness question for the Burau representation</em> (1993) states the result for \(n\ge 10\). The case \(n=9\) is covered by Long and Paton (1993), who proved unfaithfulness for \(n\ge 6\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_reducedBurau_eq_one_of_nine_le_proved</code> <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:29–39</span></summary><pre><code>/-- On nine or more strands the reduced Burau representation has a non-trivial kernel.
+
+Route: the survey cites the fact without proof. Moody's proof, by two arcs in the punctured disc
+whose algebraic crossings cancel, is not followed, and no criterion by arcs is used. The
+commutator of two explicit braids on five strands, Bigelow's, is read on `n` strands:
+`Burau.reducedBurau_bigelow_comm` computes that it lies in the kernel, and
+`Burau.bigelow_not_comm` shows by a finite Hurwitz action that it is not `1`; the two are put
+together in `Burau.exists_ne_one_reducedBurau_eq_one`. -/
+theorem exists_ne_one_reducedBurau_eq_one_of_nine_le_proved (n : ℕ) (hn : 9 ≤ n) :
+    ∃ β : Braid.BraidGroup n, β ≠ 1 ∧ reducedBurau n β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(n\ge 9\), we have \(n\ge 5\). So <a href="#B0f98070d">Theorem CC 1.55</a> gives a braid \(\beta\ne 1\) in \(B_n\) with \(\rho_n(\beta)\) equal to the identity matrix.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:29–39</span></summary><pre><code>  exists_ne_one_reducedBurau_eq_one (by omega)</code></pre></details><p class="used">Used in <a href="#Bf794e231">Theorem CC 1.2</a>.</p></div><div class="item theorem"><div class="env theorem" id="B9fd3aaf4"><span class="env-head">Theorem CC 1.7.</span> <p>Let \(n\ge 6\). Then there is a braid \(\beta\ne 1\) in \(B_n\) such that \(\rho_n(\beta)\) is the identity matrix. Here \(\rho_n\) is the representation of <a href="#Bd09d5dca">Definition CC 1.23</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Birman, Brendle (2004), Braids: a survey, pdf p. 47.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Long and Paton (1993) in <em>The Burau representation is not faithful for \(n \ge 6\)</em>; it is stated here for the reduced representation.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_reducedBurau_eq_one_of_six_le_proved</code> <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:41–49</span></summary><pre><code>/-- On six or more strands the reduced Burau representation has a non-trivial kernel.
+
+Route: the survey cites the fact without proof. The proof of Long and Paton, again by arcs in the
+punctured disc, is not followed. Bigelow's explicit element for five strands is read on `n`
+strands; `Burau.exists_ne_one_reducedBurau_eq_one` shows that it lies in the kernel and is not
+`1`, as for nine strands. -/
+theorem exists_ne_one_reducedBurau_eq_one_of_six_le_proved (n : ℕ) (hn : 6 ≤ n) :
+    ∃ β : Braid.BraidGroup n, β ≠ 1 ∧ reducedBurau n β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(n\ge 6\), we have \(n\ge 5\). So <a href="#B0f98070d">Theorem CC 1.55</a> gives a braid \(\beta\ne 1\) in \(B_n\) with \(\rho_n(\beta)\) equal to the identity matrix.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:41–49</span></summary><pre><code>  exists_ne_one_reducedBurau_eq_one (by omega)</code></pre></details><p class="used">Used in <a href="#Bb23fe182">Theorem CC 1.3</a>.</p></div><div class="item theorem"><div class="env theorem" id="B013fe935"><span class="env-head">Theorem CC 1.8.</span> <p>There is a braid \(\beta\ne 1\) in \(B_5\) such that \(\rho_5^{\mathrm{row}}(\beta)\) is the identity matrix. Here \(\rho_5^{\mathrm{row}}\) is the row form of <a href="#Be249548c">Definition CC 1.25</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Birman, Brendle (2004), Braids: a survey, pdf p. 52.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bigelow (1999) in <em>The Burau representation is not faithful for \(n = 5\)</em>; it is stated here for the row form of the reduced representation.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_rowReducedBurau_five_eq_one_proved</code> <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:51–65</span></summary><pre><code>/-- On five strands the reduced Burau representation in row form has a non-trivial kernel.
+
+Route: departs from the survey, which derives the theorem from a criterion by two arcs in the
+punctured disc, its Theorem 13, one case of which is due to Long and Paton; the criterion is not
+used here. The explicit element is Bigelow's all the same:
+`Burau.exists_ne_one_reducedBurau_eq_one` checks by computation, in the column form, that it lies
+in the kernel and is not `1`, and `Burau.rowReducedBurau_eq_one_iff_reverse` carries it to the row
+form by reversal of words. -/
+theorem exists_ne_one_rowReducedBurau_five_eq_one_proved :
+    ∃ β : Braid.BraidGroup 5, β ≠ 1 ∧ rowReducedBurau 5 β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <a href="#B0f98070d">Theorem CC 1.55</a> with \(n=5\), there is a braid \(\beta\ne 1\) in \(B_5\) with \(\rho_5(\beta)=1\).</p>
+<p>Let \(\gamma\) be the braid with reversed word, that is, \(\mathrm{rev}(\beta)\) of <a href="#B02116810">Definition CC 1.27</a> regarded as an element of \(B_5\). We show that \(\gamma\) has the required properties.</p>
+<p>First, \(\gamma\ne 1\). Reversal is its own inverse, because it fixes each generator and reverses the order of a product twice. So if \(\gamma=1\) then \(\beta=1\), which is false.</p>
+<p>Next, by <a href="#B55ba29dc">Lemma CC 1.29</a>, we have \(\rho_5^{\mathrm{row}}(\gamma)=1\) exactly when \(\rho_5(\gamma^{*})=1\). Here \(\gamma^{*}\) is the braid with the word of \(\gamma\) reversed.</p>
+<p>Reversing twice returns the braid, so \(\gamma^{*}=\beta\). Hence the condition is \(\rho_5(\beta)=1\), which holds.</p>
+<p>So \(\rho_5^{\mathrm{row}}(\gamma)\) is the identity matrix.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Burau/Faithfulness/Proofs.lean:51–65</span></summary><pre><code> by
+  obtain ⟨β, hne, h⟩ := exists_ne_one_reducedBurau_eq_one (n := 5) le_rfl
+  refine ⟨(Braid.BraidGroup.reverse 5 β).unop, fun h' =&gt; hne ?_, ?_⟩
+  · exact Braid.BraidGroup.unop_reverse_eq_one_iff.mp h'
+  · rw [rowReducedBurau_eq_one_iff_reverse, Braid.BraidGroup.unop_reverse_unop_reverse]
+    exact h</code></pre></details><p class="used">Used in <a href="#Bc5ab50b3">Theorem CC 1.4</a>.</p></div></section></section><section class="sec" id="art-cc-1-2"><h3 class="mj"><span class="no">1.2</span> Faithfulness on at most three strands</h3><div class="mj"><div class="glue"><p>This section supplies the positive half of the chapter, used in <a href="#art-cc-1-1">Section 1.1</a> for <a href="#B87b8d0c4">Theorem CC 1.5</a>. It needs the braid groups of <a href="#art-cc-1-3">Section 1.3</a> and the representation of <a href="#art-cc-1-4">Section 1.4</a>. Its single subsection gives the two specialisations different tasks. The value \(t=-1\) confines a possible kernel on three strands to powers of one braid, by <a href="#Bec09b114">Proposition CC 1.16</a>. The determinant at \(t=-2\) then tells those powers apart. The section closes with <a href="#Bbf5ca809">Theorem CC 1.17</a>.</p></div></div><section class="sub mj"><h4>The reduced Burau representation on at most three strands</h4><p class="pre">This section proves faithfulness of the reduced Burau representation on at most three strands. It defines the specialisations at \(t=-1\) and \(t=-2\), a homomorphism from \(B_3\) to \(\mathrm{SL}_2(\mathbb Z)\), and the half twist on three strands.</p><div class="item definition"><div class="env definition" id="B78237b2e"><span class="env-head">Definition CC 1.9.</span> <p>The <em>specialisation at \(t=-1\)</em> is the ring homomorphism \(\mathrm{ev}_{-1}\colon\mathbb Z[t,t^{-1}]\to\mathbb Z\). It is the identity on \(\mathbb Z\) and sends \(t\) to the unit \(-1\).</p>
+<p>So it sends both \(t\) and \(t^{-1}\) to \(-1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.atNegOne</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:27–29</span></summary><pre><code>/-- The specialisation `t = -1` of an integral Laurent polynomial. -/
+noncomputable def atNegOne : LaurentPolynomial ℤ →+* ℤ :=
+  LaurentPolynomial.eval₂ (RingHom.id ℤ) (-1)</code></pre></details><p class="used">Used in <a href="#Bfcec843c">Proposition CC 1.15</a>.</p></div><div class="item definition"><div class="env definition" id="B9503d00f"><span class="env-head">Definition CC 1.10.</span> <p>Let \(m\) be a natural number. The homomorphism <em>determinant at \(t=-2\)</em> goes from \(B_m\) to the group of units of \(\mathbb Q\). It sends \(\beta\) to \(\det\rho_m(\beta)|_{t=-2}\).</p>
+<p>Here \(\rho_m(\beta)\) is the matrix of <a href="#Bd09d5dca">Definition CC 1.23</a> and its determinant is a unit of \(\mathbb Z[t,t^{-1}]\). The specialisation is the ring homomorphism to \(\mathbb Q\) that is the inclusion on \(\mathbb Z\) and sends \(t\) to the unit \(-2\).</p>
+<p>So \(t^{-1}\) goes to \(-\tfrac12\). The homomorphism is the composite of \(\rho_m\), the determinant and this specialisation on units.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.detAtNegTwo</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:36–41</span></summary><pre><code>/-- The homomorphism to the units of `ℚ` given by the determinant of the reduced Burau matrix,
+evaluated at `t = -2`. -/
+noncomputable def detAtNegTwo (m : ℕ) : Braid.BraidGroup m →* ℚˣ :=
+  (Units.map ((LaurentPolynomial.eval₂ (Int.castRingHom ℚ) (Units.mk0 (-2) (by norm_num)) :
+      LaurentPolynomial ℤ →+* ℚ) : LaurentPolynomial ℤ →* ℚ)).comp
+    (Matrix.GeneralLinearGroup.det.comp (reducedBurau m))</code></pre></details><p class="used">Used in <a href="#B68b9ba86">Lemma CC 1.11</a>, <a href="#Bbf5ca809">Theorem CC 1.17</a>.</p></div><div class="item lemma"><div class="env lemma" id="B68b9ba86"><span class="env-head">Lemma CC 1.11.</span> <p>Let \(m\le 3\) be a natural number and let \(i\) be one of \(1,\dots,m-1\). Then the determinant at \(t=-2\) of <a href="#B9503d00f">Definition CC 1.10</a>, applied to \(\sigma_i\) in \(B_m\), is the rational number \(2\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print in this form; it serves the library's proof of faithfulness on at most three strands, and evaluates at \(t=-2\) the standard fact that each generator has determinant \(-t\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.detAtNegTwo_σ</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:53–57</span></summary><pre><code>/-- For at most three strands the determinant at `t = -2` sends every generator to `2`. -/
+theorem detAtNegTwo_σ {m : ℕ} (hm : m ≤ 3) (i : Fin (m - 1)) :
+    ((detAtNegTwo m (σ i) : ℚˣ) : ℚ) = 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <code class="lo">Burau.reducedBurau_σ_val</code>, the matrix of \(\rho_m(\sigma_i)\) is the generator matrix of <code class="lo">Burau.reducedGeneratorMatrix</code>. This matrix is the identity with column \(i\) replaced.</p>
+<p>For \(m\le 3\) there are at most two generators, and a direct computation shows that this matrix has determinant \(-t\).</p>
+<p>The specialisation of <a href="#B9503d00f">Definition CC 1.10</a> sends \(t\) to the unit \(-2\) of \(\mathbb Q\). So the determinant at \(t=-2\) is \(-(-2)=2\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:53–57</span></summary><pre><code> by
+  simp [detAtNegTwo, reducedBurau_σ_val, det_reducedGeneratorMatrix_le_three hm,
+    LaurentPolynomial.eval₂_T]</code></pre></details><p class="used">Used in <a href="#Bbf5ca809">Theorem CC 1.17</a>.</p></div><div class="item definition"><div class="env definition" id="Bccab6533"><aside class="flag"><b>Notation.</b> The definition itself only gives the images of \(\sigma_1\) and \(\sigma_2\) in terms of the standard generators of \(\mathrm{SL}_2(\mathbb Z)\).</aside><span class="env-head">Definition CC 1.12.</span> <p>The <em>homomorphism from \(B_3\) to \(\mathrm{SL}_2(\mathbb Z)\)</em> is the homomorphism determined, as in <a href="#Bbd873849">Definition CC 1.22</a>, by two elements of \(\mathrm{SL}_2(\mathbb Z)\).</p>
+<p>Let \(\mathfrak s\) and \(\mathfrak t\) be the standard generators of the modular group \(\mathrm{SL}_2(\mathbb Z)\). The homomorphism sends \(\sigma_1\) to \((\mathfrak t\mathfrak s\mathfrak t)^{-1}\) and \(\sigma_2\) to \(\mathfrak t\).</p>
+<p>The definition verifies both conditions of <a href="#Bbd873849">Definition CC 1.22</a>. Far commutation holds vacuously on three strands, and the braid relation between the two images is checked by direct computation.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.toSLThree</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:59–68</span></summary><pre><code>/-- The generators of the braid group on three strands at `t = -1`, in `SL(2, ℤ)`. -/
+def toSLThree : Braid.BraidGroup 3 →* SL(2, ℤ) :=
+  lift (n := 3) ![(ModularGroup.T * ModularGroup.S * ModularGroup.T)⁻¹, ModularGroup.T]
+    (fun i j h =&gt; absurd (show i.val + 2 ≤ j.val from h) (by
+      have := i.isLt
+      have := j.isLt
+      omega))
+    (fun i j h =&gt; by
+      fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp at h
+      decide)</code></pre></details><p class="used">Used in <a href="#Bfcec843c">Proposition CC 1.15</a>, <a href="#Bec09b114">Proposition CC 1.16</a>.</p></div><div class="item definition"><div class="env definition" id="Bb0afef7b"><span class="env-head">Definition CC 1.13.</span> <p>The <em>half twist</em> \(\Delta_3\) on three strands is the element \(\sigma_1\sigma_2\sigma_1\) of \(B_3\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.halfTwistThree</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:70–71</span></summary><pre><code>/-- The Garside element `σ 0 * σ 1 * σ 0` of the braid group on three strands. -/
+def halfTwistThree : Braid.BraidGroup 3 := σ 0 * σ 1 * σ 0</code></pre></details><p class="used">Used in <a href="#Bb8281d65">Lemma CC 1.14</a>, <a href="#Bec09b114">Proposition CC 1.16</a>, <a href="#Bbf5ca809">Theorem CC 1.17</a>.</p></div><div class="item lemma"><div class="env lemma" id="Bb8281d65"><span class="env-head">Lemma CC 1.14.</span> <p>The element \(\Delta_3^2\) of <a href="#Bb0afef7b">Definition CC 1.13</a> lies in the centre of \(B_3\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.halfTwistThree_sq_mem_center</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:84–108</span></summary><pre><code>/-- The square of the half twist is central. -/
+theorem halfTwistThree_sq_mem_center :
+    halfTwistThree ^ 2 ∈ Subgroup.center (Braid.BraidGroup 3) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(\Delta\) for \(\Delta_3=\sigma_1\sigma_2\sigma_1\). An element lies in the centre exactly when it commutes with every \(g\in B_3\). So fix \(g\).</p>
+<p>It suffices to show that \(g\) lies in the centraliser of \(\Delta^2\), which is a subgroup of \(B_3\). By <code class="lo">Braid.BraidGroup.closure_range_σ</code>, the Artin generators generate \(B_3\). So it is enough to show that \(\sigma_1\) and \(\sigma_2\) lie in this subgroup.</p>
+<p>We use two relations, which follow from the braid relation. They say that \(\sigma_1\Delta=\Delta\sigma_2\) and \(\sigma_2\Delta=\Delta\sigma_1\).</p>
+<p>First take \(\sigma_1\). We write \(\sigma_1\Delta^2=(\sigma_1\Delta)\Delta\), and the first relation turns this into \(\Delta\sigma_2\Delta\).</p>
+<p>Regroup this as \(\Delta(\sigma_2\Delta)\). The second relation turns it into \(\Delta\cdot\Delta\sigma_1=\Delta^2\sigma_1\). So \(\sigma_1\) commutes with \(\Delta^2\).</p>
+<p>Now take \(\sigma_2\). We write \(\sigma_2\Delta^2=(\sigma_2\Delta)\Delta\), and the second relation turns this into \(\Delta\sigma_1\Delta\).</p>
+<p>Regroup this as \(\Delta(\sigma_1\Delta)\). The first relation turns it into \(\Delta\cdot\Delta\sigma_2=\Delta^2\sigma_2\). So \(\sigma_2\) commutes with \(\Delta^2\).</p>
+<p>Hence the centraliser contains both generators, so it is all of \(B_3\). Therefore \(g\) commutes with \(\Delta^2\), and \(\Delta^2\) is central.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:84–108</span></summary><pre><code> by
+  rw [Subgroup.mem_center_iff]
+  intro g
+  have hg : g ∈ Subgroup.centralizer {halfTwistThree ^ 2} := by
+    have hle : Subgroup.closure (Set.range (σ : Fin (3 - 1) → Braid.BraidGroup 3)) ≤
+        Subgroup.centralizer {halfTwistThree ^ 2} := by
+      rw [Subgroup.closure_le]
+      rintro _ ⟨i, rfl⟩
+      rw [SetLike.mem_coe, Subgroup.mem_centralizer_singleton_iff]
+      obtain ⟨h0, h1⟩ := halfTwistThree_semiconj
+      fin_cases i
+      · calc σ 0 * halfTwistThree ^ 2 = σ 0 * halfTwistThree * halfTwistThree := by
+              rw [pow_two, mul_assoc]
+          _ = halfTwistThree * σ 1 * halfTwistThree := by rw [h1]
+          _ = halfTwistThree * (σ 1 * halfTwistThree) := mul_assoc _ _ _
+          _ = halfTwistThree ^ 2 * σ 0 := by rw [← h0, pow_two, mul_assoc]
+      · calc σ 1 * halfTwistThree ^ 2 = σ 1 * halfTwistThree * halfTwistThree := by
+              rw [pow_two, mul_assoc]
+          _ = halfTwistThree * σ 0 * halfTwistThree := by rw [h0]
+          _ = halfTwistThree * (σ 0 * halfTwistThree) := mul_assoc _ _ _
+          _ = halfTwistThree ^ 2 * σ 1 := by rw [← h1, pow_two, mul_assoc]
+    exact hle (by rw [closure_range_σ]; exact Subgroup.mem_top g)
+  exact Subgroup.mem_centralizer_singleton_iff.1 hg</code></pre></details><p class="used">Used in <a href="#Bec09b114">Proposition CC 1.16</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bfcec843c"><span class="env-head">Proposition CC 1.15.</span> <p>Let \(g\) be an element of \(B_3\). Apply \(\mathrm{ev}_{-1}\) of <a href="#B78237b2e">Definition CC 1.9</a> to every entry of the matrix \(\rho_3(g)\) of size 2. The result is an element of \(\mathrm{GL}_2(\mathbb Z)\).</p>
+<p>This element equals the image, under the inclusion of \(\mathrm{SL}_2(\mathbb Z)\) in \(\mathrm{GL}_2(\mathbb Z)\), of the image of \(g\) under the homomorphism of <a href="#Bccab6533">Definition CC 1.12</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.map_atNegOne_reducedBurau</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:110–124</span></summary><pre><code>/-- At `t = -1` the reduced Burau matrix on three strands is the image in `SL(2, ℤ)`. -/
+theorem map_atNegOne_reducedBurau (g : Braid.BraidGroup 3) :
+    Matrix.GeneralLinearGroup.map atNegOne (reducedBurau 3 g) =
+      Matrix.SpecialLinearGroup.toGL (toSLThree g) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Both sides are homomorphisms of \(g\) from \(B_3\) to \(\mathrm{GL}_2(\mathbb Z)\). The left side is \(\rho_3\) followed by \(\mathrm{ev}_{-1}\) of <a href="#B78237b2e">Definition CC 1.9</a>, applied to each entry. The right side is the homomorphism of <a href="#Bccab6533">Definition CC 1.12</a> followed by the inclusion.</p>
+<p>Two homomorphisms from \(B_3\) that agree on the Artin generators are equal, by <code class="lo">Braid.BraidGroup.hom_ext</code>. So it suffices to treat \(g=\sigma_i\) for \(i=1,2\).</p>
+<p>Two invertible matrices are equal when their entries are equal. So we compare each entry, in row \(k\) and column \(l\), with \(k,l\in\{1,2\}\).</p>
+<p>By <code class="lo">Burau.reducedBurau_σ_val</code>, the matrix of \(\rho_3(\sigma_i)\) is the generator matrix of <code class="lo">Burau.reducedGeneratorMatrix</code>. The homomorphism of <a href="#Bccab6533">Definition CC 1.12</a> is determined by its values on generators, by <code class="lo">Braid.BraidGroup.lift_σ</code>. So its value at \(\sigma_i\) is the stated element of \(\mathrm{SL}_2(\mathbb Z)\).</p>
+<p>Now there are eight cases, one for each choice of \(i\), \(k\) and \(l\). In each case a direct computation finishes the proof.</p>
+<p>The computation uses that \(\mathrm{ev}_{-1}\) sends \(t\) to \(-1\), the explicit matrices of \(\mathfrak s\) and \(\mathfrak t\), and the formula for the inverse of a \(2\times 2\) matrix by its adjugate.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:110–124</span></summary><pre><code> by
+  suffices h : (Matrix.GeneralLinearGroup.map atNegOne).comp (reducedBurau 3) =
+      Matrix.SpecialLinearGroup.toGL.comp toSLThree from DFunLike.congr_fun h g
+  apply hom_ext
+  intro i
+  apply Units.ext
+  ext k l
+  change atNegOne ((reducedBurau 3 (σ i)).val k l) = (toSLThree (σ i)).1 k l
+  rw [reducedBurau_σ_val, toSLThree, lift_σ]
+  fin_cases i &lt;;&gt; fin_cases k &lt;;&gt; fin_cases l &lt;;&gt;
+    simp [reducedGeneratorMatrix, atNegOne_T_one, Matrix.adjugate_fin_two,
+      ModularGroup.coe_S, ModularGroup.coe_T]</code></pre></details><p class="used">Used in <a href="#Bbf5ca809">Theorem CC 1.17</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bec09b114"><span class="env-head">Proposition CC 1.16.</span> <p>Let \(g\) be an element of \(B_3\) whose image under the homomorphism of <a href="#Bccab6533">Definition CC 1.12</a> is the identity. Then \(g\) lies in the subgroup of \(B_3\) generated by \(\Delta_3^4\), where \(\Delta_3\) is as in <a href="#Bb0afef7b">Definition CC 1.13</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a classical fact about the three-strand braid group as a central extension of the modular group; we have not settled who first stated it. A textbook account is in <em>Braid Groups</em> by Kassel and Turaev (2008).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.mem_zpowers_of_toSLThree_eq_one</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:126–168</span></summary><pre><code>/-- A braid on three strands with trivial image in `SL(2, ℤ)` is a power of the fourth power of
+the half twist. -/
+theorem mem_zpowers_of_toSLThree_eq_one {g : Braid.BraidGroup 3} (hg : toSLThree g = 1) :
+    g ∈ Subgroup.zpowers (halfTwistThree ^ 4) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(\Delta\) for \(\Delta_3\) and \(Z\) for the subgroup of \(B_3\) generated by \(\Delta^4\). We show that \(g\) lies in \(Z\).</p>
+<p>First, \(\Delta^4=(\Delta^2)^2\) is central. Indeed \(\Delta^2\) is central by <a href="#Bb8281d65">Lemma CC 1.14</a>, and a power of a central element is central.</p>
+<p>Hence \(Z\) is a normal subgroup. Let \(x\in Z\) and let \(y\in B_3\). Since \(x\) is a power of a central element, it is central, so \(yxy^{-1}=x\) lies in \(Z\).</p>
+<p>Let \(q\colon B_3\to B_3/Z\) be the quotient homomorphism. We show that \(q\) factors through the homomorphism of <a href="#Bccab6533">Definition CC 1.12</a>.</p>
+<p>For this we first prove a relation in \(B_3\), namely \((\Delta^{-1}\sigma_2)^3=\Delta^{-2}\). By the braid relation <code class="lo">Braid.BraidGroup.σ_braid</code> we have \(\sigma_2\sigma_1\sigma_2=\sigma_1\sigma_2\sigma_1=\Delta\).</p>
+<p>It follows that \(\Delta^{-1}\sigma_2=(\sigma_2\sigma_1\sigma_2)^{-1}\sigma_2=\sigma_2^{-1}\sigma_1^{-1}=(\sigma_1\sigma_2)^{-1}\).</p>
+<p>So \((\Delta^{-1}\sigma_2)^{3}\) is the inverse of \((\sigma_1\sigma_2)^3\). We expand \((\sigma_1\sigma_2)^3=(\sigma_1\sigma_2\sigma_1)(\sigma_2\sigma_1\sigma_2)\).</p>
+<p>Each bracket equals \(\Delta\), so \((\sigma_1\sigma_2)^3=\Delta^2\). Taking inverses gives \((\Delta^{-1}\sigma_2)^3=\Delta^{-2}\).</p>
+<p>Applying \(q\) gives \((q(\Delta^{-1})\,q(\sigma_2))^3=q(\Delta^{-1})^2\). Moreover \(q(\Delta^{-1})^4=1\), because \(\Delta^{-4}\) is the inverse of \(\Delta^4\) and lies in \(Z\).</p>
+<p>These are exactly the two relations of the presentation of the modular group. So the universal property <code class="lo">ModularGroup.lift</code> gives a homomorphism \(\varphi\colon\mathrm{SL}_2(\mathbb Z)\to B_3/Z\).</p>
+<p>It sends \(\mathfrak s\) to \(q(\Delta^{-1})\) and \(\mathfrak t\) to \(q(\sigma_2)\), by <code class="lo">ModularGroup.lift_S</code> and <code class="lo">ModularGroup.lift_T</code>.</p>
+<p>We claim that \(\varphi\) composed with the homomorphism of <a href="#Bccab6533">Definition CC 1.12</a> equals \(q\). By <code class="lo">Braid.BraidGroup.hom_ext</code>, it suffices to check this on \(\sigma_1\) and \(\sigma_2\).</p>
+<p>On \(\sigma_2\), the homomorphism of <a href="#Bccab6533">Definition CC 1.12</a> gives \(\mathfrak t\), and \(\varphi(\mathfrak t)=q(\sigma_2)\).</p>
+<p>On \(\sigma_1\), it gives \((\mathfrak t\mathfrak s\mathfrak t)^{-1}\). Applying \(\varphi\), we get \(q\) of \((\sigma_2\Delta^{-1}\sigma_2)^{-1}=\sigma_2^{-1}\Delta\sigma_2^{-1}\).</p>
+<p>Since \(\Delta=\sigma_2\sigma_1\sigma_2\), this element is \(\sigma_1\). So the composite agrees with \(q\) on \(\sigma_1\) as well.</p>
+<p>Now suppose that the image of \(g\) in \(\mathrm{SL}_2(\mathbb Z)\) is the identity. Then \(q(g)=\varphi(1)=1\).</p>
+<p>An element of \(B_3\) with trivial image in \(B_3/Z\) lies in \(Z\). So \(g\in Z\), as required.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:126–168</span></summary><pre><code> by
+  set Z := Subgroup.zpowers (halfTwistThree ^ 4) with hZ
+  have hc : halfTwistThree ^ 4 ∈ Subgroup.center (Braid.BraidGroup 3) := by
+    rw [show 4 = 2 * 2 from rfl, pow_mul]
+    exact pow_mem halfTwistThree_sq_mem_center 2
+  have : Z.Normal := ⟨fun x hx y =&gt; by
+    have hc' := Subgroup.mem_center_iff.1 ((Subgroup.zpowers_le.2 hc) hx) y
+    rw [hc', mul_inv_cancel_right]
+    exact hx⟩
+  let q := QuotientGroup.mk' Z
+  have hA : (halfTwistThree⁻¹ * σ 1) ^ 3 = (halfTwistThree⁻¹) ^ 2 := by
+    have h : σ 1 * σ 0 * σ 1 = halfTwistThree :=
+      (σ_braid (n := 3) (i := 0) (j := 1) rfl).symm
+    have h1 : halfTwistThree⁻¹ * σ 1 = (σ 0 * σ 1)⁻¹ := by
+      rw [← h]; group
+    rw [h1, inv_pow, inv_pow, _root_.inv_inj]
+    calc (σ 0 * σ 1) ^ 3 = σ 0 * σ 1 * σ 0 * (σ 1 * σ 0 * σ 1) := by
+          rw [pow_succ, pow_two]; group
+      _ = halfTwistThree ^ 2 := by rw [h, pow_two, halfTwistThree]
+  have h₁ : (q halfTwistThree⁻¹ * q (σ 1)) ^ 3 = q halfTwistThree⁻¹ ^ 2 := by
+    rw [← map_mul, ← map_pow, hA, map_pow]
+  have h₂ : q halfTwistThree⁻¹ ^ 4 = 1 := by
+    rw [← map_pow, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff, inv_pow]
+    exact Z.inv_mem (Subgroup.mem_zpowers _)
+  let φ := ModularGroup.lift (q halfTwistThree⁻¹) (q (σ 1)) h₁ h₂
+  have hφ : φ.comp toSLThree = q := by
+    apply hom_ext
+    intro i
+    fin_cases i
+    · have h : σ 1 * σ 0 * σ 1 = halfTwistThree :=
+        (σ_braid (n := 3) (i := 0) (j := 1) rfl).symm
+      simp only [MonoidHom.comp_apply, toSLThree, lift_σ, φ]
+      simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, map_inv, map_mul,
+        ModularGroup.lift_S, ModularGroup.lift_T]
+      rw [← map_inv, ← map_mul, ← map_mul, ← map_inv, ← h]
+      exact congrArg q (by group)
+    · simp [toSLThree, φ, ModularGroup.lift_T]
+  have h := DFunLike.congr_fun hφ g
+  rw [MonoidHom.comp_apply, hg, map_one] at h
+  exact (QuotientGroup.eq_one_iff g).1 h.symm</code></pre></details><p class="used">Used in <a href="#Bbf5ca809">Theorem CC 1.17</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bbf5ca809"><span class="env-head">Theorem CC 1.17.</span> <p>Let \(m\le 3\) be a natural number. Then the reduced Burau representation \(\rho_m\colon B_m\to\mathrm{GL}_{m-1}(\mathbb Z[t,t^{-1}])\) of <a href="#Bd09d5dca">Definition CC 1.23</a> is injective.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the case of three strands was first proved by Magnus and Peluso (1969) in <em>On a theorem of V. I. Arnol'd</em>; some accounts name Arnold as well. The statement here also includes the elementary cases of fewer strands.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.injective_reducedBurau_of_le_three</code> <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:170–216</span></summary><pre><code>/-- The reduced Burau representation is injective on at most three strands. -/
+theorem injective_reducedBurau_of_le_three {m : ℕ} (hm : m ≤ 3) :
+    Function.Injective (reducedBurau m) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>A homomorphism is injective exactly when its kernel is trivial. So let \(g\in B_m\) satisfy \(\rho_m(g)=1\). We show that \(g=1\).</p>
+<p>Applying the determinant and the specialisation of <a href="#B9503d00f">Definition CC 1.10</a>, we find that \(g\) has determinant \(1\) at \(t=-2\).</p>
+<p>We first prove an auxiliary claim. Let \(x\in B_m\) have determinant \(2^c\) at \(t=-2\), for some \(c&gt;0\). If \(g\) lies in the subgroup generated by \(x\), then \(g=1\).</p>
+<p>To see this, write \(g=x^k\) for an integer \(k\). Since the determinant at \(t=-2\) is a homomorphism, it sends \(g\) to \((2^{c})^{k}=2^{ck}\).</p>
+<p>This equals \(1=2^0\). Since the powers of \(2\) are distinct, \(ck=0\). As \(c&gt;0\), we get \(k=0\), so \(g=1\).</p>
+<p>Now \(m\le 3\), so we consider the four cases \(m=0,1,2,3\).</p>
+<p>Suppose \(m\le 1\). There are no Artin generators. By <code class="lo">Braid.BraidGroup.closure_range_σ</code>, the empty set of generators generates \(B_m\), so \(B_m\) is trivial and \(g=1\).</p>
+<p>Suppose \(m=2\). By <code class="lo">Braid.BraidGroup.closure_range_σ</code>, the group \(B_2\) is generated by \(\sigma_1\). By <a href="#B68b9ba86">Lemma CC 1.11</a>, the determinant of \(\sigma_1\) at \(t=-2\) is \(2=2^1\).</p>
+<p>So \(g\) lies in the subgroup generated by \(\sigma_1\), and the auxiliary claim with \(c=1\) gives \(g=1\).</p>
+<p>Suppose \(m=3\). We take \(x=\Delta_3^4\), with \(\Delta_3=\sigma_1\sigma_2\sigma_1\) as in <a href="#Bb0afef7b">Definition CC 1.13</a>.</p>
+<p>By <a href="#B68b9ba86">Lemma CC 1.11</a>, each of \(\sigma_1\) and \(\sigma_2\) has determinant \(2\) at \(t=-2\). So \(\Delta_3\) has determinant \(2^3\), and \(\Delta_3^4\) has determinant \(2^{12}\). We use the auxiliary claim with \(c=12\).</p>
+<p>It remains to show that \(g\) lies in the subgroup generated by \(\Delta_3^4\). By <a href="#Bec09b114">Proposition CC 1.16</a>, this holds once the image of \(g\) in \(\mathrm{SL}_2(\mathbb Z)\) is trivial.</p>
+<p>By <a href="#Bfcec843c">Proposition CC 1.15</a>, the specialisation of \(\rho_3(g)\) at \(t=-1\) is the image of \(g\) in \(\mathrm{SL}_2(\mathbb Z)\), viewed in \(\mathrm{GL}_2(\mathbb Z)\). Since \(\rho_3(g)=1\), this image is the identity of \(\mathrm{GL}_2(\mathbb Z)\).</p>
+<p>The inclusion of \(\mathrm{SL}_2(\mathbb Z)\) in \(\mathrm{GL}_2(\mathbb Z)\) is injective. So the image of \(g\) in \(\mathrm{SL}_2(\mathbb Z)\) is the identity. Hence \(g\) lies in the subgroup generated by \(\Delta_3^4\), and the auxiliary claim gives \(g=1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/FaithfulThree.lean:170–216</span></summary><pre><code> by
+  rw [injective_iff_map_eq_one]
+  intro g hg
+  have hd : detAtNegTwo m g = 1 := by simp [detAtNegTwo, hg]
+  have hpow : ∀ {x : Braid.BraidGroup m} {c : ℕ}, ((detAtNegTwo m x : ℚˣ) : ℚ) = 2 ^ c →
+      0 &lt; c → g ∈ Subgroup.zpowers x → g = 1 := by
+    intro x c hx hc hgx
+    obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hgx
+    have h : ((2 : ℚ) ^ (c : ℤ)) ^ k = (2 : ℚ) ^ (0 : ℤ) := by
+      rw [zpow_natCast, zpow_zero, ← hx, ← Units.val_zpow_eq_zpow_val, ← map_zpow, hd,
+        Units.val_one]
+    rw [← _root_.zpow_mul] at h
+    have hk := zpow_right_injective₀ (by norm_num : (0 : ℚ) &lt; 2) (by norm_num) h
+    have : k = 0 := by
+      rcases mul_eq_zero.1 hk with h' | h'
+      · omega
+      · exact h'
+    rw [this, zpow_zero]
+  rcases (by omega : m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3) with hm' | hm' | hm' | hm'
+  iterate 2
+    · have : IsEmpty (Fin (m - 1)) := ⟨fun i =&gt; by have := i.isLt; omega⟩
+      have htop : (⊤ : Subgroup (Braid.BraidGroup m)) ≤ ⊥ := by
+        rw [← closure_range_σ, Subgroup.closure_le]
+        rintro _ ⟨i, rfl⟩
+        exact isEmptyElim i
+      exact Subgroup.mem_bot.1 (htop (Subgroup.mem_top g))
+  · subst hm'
+    refine hpow (x := σ 0) (c := 1) ?_ one_pos ?_
+    · rw [pow_one]
+      exact detAtNegTwo_σ (m := 2) (by norm_num) _
+    · have htop : (⊤ : Subgroup (Braid.BraidGroup 2)) ≤ Subgroup.zpowers (σ 0) := by
+        rw [← closure_range_σ, Subgroup.closure_le]
+        rintro _ ⟨i, rfl⟩
+        rw [show i = 0 from Fin.ext (by have := i.isLt; simp)]
+        exact Subgroup.mem_zpowers _
+      exact htop (Subgroup.mem_top g)
+  · subst hm'
+    refine hpow (x := halfTwistThree ^ 4) (c := 12) ?_ (by norm_num) ?_
+    · simp only [halfTwistThree, map_pow, map_mul, Units.val_pow_eq_pow_val, Units.val_mul,
+        detAtNegTwo_σ (le_refl 3)]
+      norm_num
+    · apply mem_zpowers_of_toSLThree_eq_one
+      have h := map_atNegOne_reducedBurau g
+      rw [hg, map_one] at h
+      exact Matrix.SpecialLinearGroup.toGL_injective (by rw [map_one]; exact h.symm)</code></pre></details><p class="used">Used in <a href="#B87b8d0c4">Theorem CC 1.5</a>.</p></div></section></section><section class="sec" id="art-cc-1-3"><h3 class="mj"><span class="no">1.3</span> Artin's braid groups</h3><div class="mj"><div class="glue"><p>Everything else in the chapter rests on this section, which itself draws on no other. Its definitions are cited directly in <a href="#art-cc-1-2">Section 1.2</a>, <a href="#art-cc-1-4">Section 1.4</a>, <a href="#art-cc-1-5">Section 1.5</a> and <a href="#art-cc-1-6">Section 1.6</a>. The first subsection constructs the group and keeps words separate from the braids they represent, a distinction that matters when explicit words are compared later. The second turns to maps out of the group: <a href="#Bbd873849">Definition CC 1.22</a> produces a homomorphism once suitable elements of the target group have been chosen.</p></div></div><section class="sub mj"><h4>Artin's braid groups</h4><p class="pre">This section defines the braid group \(B_n\) by Artin's presentation. It defines the relators of the presentation, the map sending a word to a braid, and the Artin generators \(\sigma_i\). Later files about braids build on these definitions.</p><div class="item definition"><div class="env definition" id="B5e3767a6"><span class="env-head">Definition CC 1.18.</span> <p>Let \(n\) be a natural number. Let \(F_{n-1}\) be the free group on \(x_1,\dots,x_{n-1}\). The set of <em>relators of Artin's presentation</em> is a subset of \(F_{n-1}\).</p>
+<p>It is the union of two sets. The first set consists of the elements \(x_ix_j(x_jx_i)^{-1}\) for all \(i,j\) with \(j\ge i+2\).</p>
+<p>The second set consists of the elements \(x_ix_jx_i(x_jx_ix_j)^{-1}\) for all \(i,j\) with \(j=i+1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinRelators</code> <span class="loc">Canon/Braid/Basic.lean:21–29</span></summary><pre><code>/-- The relators of Artin's presentation on the letters `0, …, n - 2`. For two letters `i`, `j`
+whose indices differ by at least two it holds the commutator word `i j (j i)⁻¹`, and for two
+neighbours `i`, `j = i + 1` it holds the word `i j i (j i j)⁻¹`. -/
+def artinRelators (n : ℕ) : Set (FreeGroup (Fin (n - 1))) :=
+  {r | ∃ i j : Fin (n - 1), i.val + 2 ≤ j.val ∧
+      r = FreeGroup.of i * FreeGroup.of j * (FreeGroup.of j * FreeGroup.of i)⁻¹} ∪
+    {r | ∃ i j : Fin (n - 1), i.val + 1 = j.val ∧
+      r = FreeGroup.of i * FreeGroup.of j * FreeGroup.of i *
+        (FreeGroup.of j * FreeGroup.of i * FreeGroup.of j)⁻¹}</code></pre></details><p class="used">Used in <a href="#B825e065b">Definition CC 1.19</a>, <a href="#B6918f2e5">Definition CC 1.20</a>, <a href="#Bbd873849">Definition CC 1.22</a>.</p></div><div class="item definition"><div class="env definition" id="B825e065b"><span class="env-head">Definition CC 1.19.</span> <p>Let \(n\) be a natural number. The <em>braid group</em> \(B_n\) on \(n\) strands is the group with generators \(x_1,\dots,x_{n-1}\) whose relations are the relators of <a href="#B5e3767a6">Definition CC 1.18</a>.</p>
+<p>Equivalently, \(B_n\) is the quotient of \(F_{n-1}\) by the normal subgroup generated by these relators. For \(n\le 1\) there is no generator and \(B_n\) is trivial.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup</code> <span class="loc">Canon/Braid/Basic.lean:31–39</span></summary><pre><code>/-- The braid group `B_n` on `n` strands, by Artin's presentation: it is generated by
+`σ 0, …, σ (n - 2)`, where `σ i` and `σ j` commute as soon as `i + 2 ≤ j`, and
+`σ i * σ j * σ i = σ j * σ i * σ j` for `j = i + 1`.
+
+See more: birman-brendle-braids-survey p.4
+Convention: the generators are numbered from 0, so that `σ i` is the generator σ_{i+1} of the sources; for `n ≤ 1` there is no generator and the group is trivial. -/
+def BraidGroup (n : ℕ) : Type :=
+  PresentedGroup (artinRelators n)
+deriving Group</code></pre></details><p class="used">Used in <a href="#B6918f2e5">Definition CC 1.20</a>, <a href="#B7e11457f">Definition CC 1.21</a>, <a href="#Bbd873849">Definition CC 1.22</a>.</p></div><div class="item definition"><div class="env definition" id="B6918f2e5"><span class="env-head">Definition CC 1.20.</span> <p>Let \(n\) be a natural number. The <em>word map</em> is the quotient homomorphism from the free group \(F_{n-1}\) on \(x_1,\dots,x_{n-1}\) to \(B_n\). It sends \(x_i\) to the generator \(\sigma_i\) of \(B_n\).</p>
+<p>A word is a list of pairs of a letter and a sign, where the sign true stands for the generator and false for its inverse. The braid of a word is the image of its class in \(F_{n-1}\).</p>
+<p>So a word is taken up to free reduction only. The group \(B_n\) is that of <a href="#B825e065b">Definition CC 1.19</a> and the relators are those of <a href="#B5e3767a6">Definition CC 1.18</a>.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 60.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.mk</code> <span class="loc">Canon/Braid/Basic.lean:43–51</span></summary><pre><code>/-- The braid represented by a word in the Artin generators and their inverses, as a
+homomorphism from the free group on the letters `0, …, n - 2`. A word given by its list of
+letters `w : List (Fin (n - 1) × Bool)`, where the flag `true` marks a generator and `false`
+the inverse of one, represents the braid `mk n (FreeGroup.mk w)`.
+
+See more: birman-brendle-braids-survey p.60
+Convention: a word is taken up to free reduction, as an element of the free group on the letters `0, …, n - 2`; the letter `i` stands for the generator σ_{i+1} of the sources. -/
+def mk (n : ℕ) : FreeGroup (Fin (n - 1)) →* BraidGroup n :=
+  PresentedGroup.mk (artinRelators n)</code></pre></details><p class="used">Used in <a href="#Bffe55065">Proposition CC 1.40</a>, <a href="#B9b9a12e0">Proposition CC 1.53</a>.</p></div><div class="item definition"><div class="env definition" id="B7e11457f"><span class="env-head">Definition CC 1.21.</span> <p>Let \(n\) be a natural number and let \(i\) be one of \(1,\dots,n-1\). The <em>Artin generator</em> \(\sigma_i\) of \(B_n\) is the class of the generator \(x_i\) in the presentation of <a href="#B825e065b">Definition CC 1.19</a>.</p>
+<p>In the Lean the index runs from 0, so the Lean generator with index \(i-1\) is \(\sigma_i\). It is the braid of the one-letter word consisting of \(x_i\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.σ</code> <span class="loc">Canon/Braid/Basic.lean:53–59</span></summary><pre><code>/-- The Artin generator `σ i` of the braid group on `n` strands, for `i = 0, …, n - 2`: the
+generator of the presentation with index `i`. It is the braid of the one-letter word `i`.
+
+See more: birman-brendle-braids-survey p.4
+Convention: the generators are numbered from 0, so `σ i` is the sources' σ_{i+1}: as a picture, the elementary braid in which the strands i+1 and i+2 cross once, in a positive (right-handed) crossing, so that σ_1³ closes to the right-handed trefoil; the presentation does not tell a crossing from its inverse. -/
+def σ {n : ℕ} (i : Fin (n - 1)) : BraidGroup n :=
+  PresentedGroup.of i</code></pre></details><p class="used">Used in <a href="#B02116810">Definition CC 1.27</a>.</p></div></section><section class="sub mj"><h4>First lemmas on Artin's braid groups</h4><p class="pre">This section states the universal property of Artin's presentation as a definition. It gives the homomorphism from \(B_n\) determined by elements of a group that satisfy the braid relations.</p><div class="item definition"><div class="env definition" id="Bbd873849"><span class="env-head">Definition CC 1.22.</span> <p>Let \(n\) be a natural number and let \(G\) be a group. Let \(g_1,\dots,g_{n-1}\) be elements of \(G\).</p>
+<p>Suppose that \(g_ig_j=g_jg_i\) whenever \(j\ge i+2\). Suppose also that \(g_ig_jg_i=g_jg_ig_j\) whenever \(j=i+1\).</p>
+<p>The <em>homomorphism determined by</em> \(g_1,\dots,g_{n-1}\) is a homomorphism from \(B_n\) to \(G\). It is induced by the assignment \(x_i\mapsto g_i\) on the free group on \(x_1,\dots,x_{n-1}\).</p>
+<p>Its definition verifies that every relator of <a href="#B5e3767a6">Definition CC 1.18</a> goes to the identity. This uses the two hypotheses above and the group \(B_n\) of <a href="#B825e065b">Definition CC 1.19</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.lift</code> <span class="loc">Canon/Lemmas/Braid/Basic.lean:60–70</span></summary><pre><code>/-- The universal property of Artin's presentation: elements of a group that satisfy far
+commutation and the braid relation define a homomorphism from the braid group. -/
+def lift {G : Type*} [Group G] (f : Fin (n - 1) → G)
+    (hcomm : ∀ i j : Fin (n - 1), i.val + 2 ≤ j.val → f i * f j = f j * f i)
+    (hbraid : ∀ i j : Fin (n - 1), i.val + 1 = j.val → f i * f j * f i = f j * f i * f j) :
+    BraidGroup n →* G :=
+  PresentedGroup.toGroup (rels := artinRelators n) (f := f) (by
+    rintro r (⟨i, j, h, rfl⟩ | ⟨i, j, h, rfl⟩)
+    · simp [hcomm i j h]
+    · simp only [map_mul, map_inv, FreeGroup.lift_apply_of, mul_inv_eq_one]
+      exact hbraid i j h)</code></pre></details><p class="used">Used in <a href="#Bccab6533">Definition CC 1.12</a>, <a href="#Bd09d5dca">Definition CC 1.23</a>, <a href="#Be249548c">Definition CC 1.25</a>, <a href="#B02116810">Definition CC 1.27</a>.</p></div></section></section><section class="sec" id="art-cc-1-4"><h3 class="mj"><span class="no">1.4</span> The reduced Burau representation in column form and row form</h3><div class="mj"><div class="glue"><p>The main results concern two versions of one representation, and this section defines both over the braid groups of <a href="#art-cc-1-3">Section 1.3</a>. The column form comes first and the row form second. The third subsection allows other values of the parameter, and the last compares the two forms by means of <a href="#B02116810">Definition CC 1.27</a>. The section is cited in <a href="#art-cc-1-2">Section 1.2</a> and <a href="#art-cc-1-6">Section 1.6</a>, and most often in <a href="#art-cc-1-1">Section 1.1</a>, where the result on five strands, <a href="#B013fe935">Theorem CC 1.8</a>, is stated for the row form.</p></div></div><section class="sub mj"><h4>The Burau representations of the braid groups</h4><p class="pre">This section defines the reduced Burau representation of the braid group \(B_m\). It is a homomorphism into the invertible matrices of size \(m-1\) over the integral Laurent polynomials in \(t\).</p><div class="item definition"><div class="env definition" id="Bd09d5dca"><span class="env-head">Definition CC 1.23.</span> <p>Let \(m\) be a natural number. The <em>reduced Burau representation</em> is the homomorphism \(\rho_m\colon B_m\to\mathrm{GL}_{m-1}(\mathbb Z[t,t^{-1}])\). It is a homomorphism for ordinary matrix multiplication, so \(\rho_m(\beta\gamma)=\rho_m(\beta)\rho_m(\gamma)\).</p>
+<p>It is the homomorphism determined, as in <a href="#Bbd873849">Definition CC 1.22</a>, by the matrices of the generators. The generator \(\sigma_i\) goes to the identity matrix with its column \(i\) replaced.</p>
+<p>The new column has entries \(-t\) in the rows \(i-1\) and \(i\), and \(-1\) in the row \(i+1\). Entries that would lie outside the matrix are dropped.</p>
+<p>For a generator that is neither the first nor the last, this is the block matrix \(I\oplus N\oplus I\). Here \(N\) has rows \((1,-t,0)\), \((0,-t,0)\) and \((0,-1,1)\), and its middle entry \(-t\) lies in row \(i\) and column \(i\).</p>
+<p>For \(m\le 1\) the matrices have size 0. For \(m=2\) the matrix is \(1\times 1\) and \(\sigma_1\) goes to \((-t)\).</p>
+<p>The definition verifies that each generator matrix is invertible, that far generators have commuting matrices, and that neighbouring generators satisfy the braid relation.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 46.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.reducedBurau</code> <span class="loc">Canon/Burau/Basic.lean:116–131</span></summary><pre><code>/-- The reduced Burau representation of the braid group on `m` strands: the homomorphism to
+the invertible matrices of size `m - 1` over the integral Laurent polynomials in `t` that
+sends the generator `σ i` to the identity matrix with its column `i` replaced by the column
+with `-t` in the rows `i - 1` and `i` and `-1` in the row `i + 1`. For a generator that is
+neither the first nor the last, this is the matrix `I ⊕ N ⊕ I` for the three-by-three matrix
+`N` with rows `(1, -t, 0)`, `(0, -t, 0)`, `(0, -1, 1)`, whose middle entry `-t` sits in the
+row and column `i`.
+
+See more: birman-brendle-braids-survey p.46
+Convention: generators are numbered from 0, so `σ i` is the σ_{i+1} of the source and the middle entry `-t` of its block is in the row and column `i` (counted from 0); the matrices have size `m - 1`, and for the first and the last generator the block is cut off at the border of the matrix.
+-/
+noncomputable def reducedBurau (m : ℕ) :
+    Braid.BraidGroup m →* GL (Fin (m - 1)) (LaurentPolynomial ℤ) :=
+  Braid.BraidGroup.lift (fun i =&gt; (isUnit_reducedGeneratorMatrix m i).unit)
+    (fun i j h =&gt; Units.ext (reducedGeneratorMatrix_comm m i j h))
+    (fun i j h =&gt; Units.ext (reducedGeneratorMatrix_braid m i j h))</code></pre></details><p class="used">Used in <a href="#B0389d8a1">Theorem CC 1.1</a>, <a href="#Bf794e231">Theorem CC 1.2</a>, <a href="#Bb23fe182">Theorem CC 1.3</a>, <a href="#B87b8d0c4">Theorem CC 1.5</a>, <a href="#Bd98af432">Theorem CC 1.6</a>, <a href="#B9fd3aaf4">Theorem CC 1.7</a>, <a href="#B9503d00f">Definition CC 1.10</a>, <a href="#Bbf5ca809">Theorem CC 1.17</a> and 3 more.</p></div></section><section class="sub mj"><h4>The reduced Burau representation in row form</h4><p class="pre">This section defines the matrix of alternating signs and the row form of the reduced Burau representation. The row form is used for Bigelow's theorem on five strands.</p><div class="item definition"><div class="env definition" id="Bcaa175c5"><span class="env-head">Definition CC 1.24.</span> <p>Let \(k\) be a natural number. The <em>matrix of alternating signs</em> \(J_k\) is the diagonal matrix of size \(k\) over \(\mathbb Z[t,t^{-1}]\).</p>
+<p>Its diagonal entry at the place \(a\), counted from 0, is \((-1)^a\). So the diagonal entries are \(1,-1,1,\dots\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.alternatingSigns</code> <span class="loc">Canon/Burau/RowReduced.lean:35–37</span></summary><pre><code>/-- The diagonal matrix with the alternating entries `1, -1, 1, …`. -/
+noncomputable def alternatingSigns (k : ℕ) : Matrix (Fin k) (Fin k) (LaurentPolynomial ℤ) :=
+  Matrix.diagonal fun a =&gt; (-1) ^ a.val</code></pre></details><p class="used">Used in <a href="#B78a62b27">Lemma CC 1.28</a>.</p></div><div class="item definition"><div class="env definition" id="Be249548c"><span class="env-head">Definition CC 1.25.</span> <p>Let \(m\) be a natural number. The <em>reduced Burau representation in row form</em> is the homomorphism \(\rho_m^{\mathrm{row}}\colon B_m\to\mathrm{GL}_{m-1}(\mathbb Z[t,t^{-1}])\). It is a homomorphism for ordinary matrix multiplication.</p>
+<p>It is the homomorphism determined, as in <a href="#Bbd873849">Definition CC 1.22</a>, by the matrices of the generators. The generator \(\sigma_i\) goes to the identity matrix with its row \(i\) replaced.</p>
+<p>The new row has entries \(t\), \(-t\) and \(1\) in the columns \(i-1\), \(i\) and \(i+1\). Entries that would lie outside the matrix are dropped.</p>
+<p>On five strands, \(\rho_5^{\mathrm{row}}(\sigma_k)\) is the identity matrix of size 4 with its row \(k\) replaced. For \(k=1,\dots,4\) the new row is the \(k\)th of \((-t,1,0,0)\), \((t,-t,1,0)\), \((0,t,-t,1)\) and \((0,0,t,-t)\).</p>
+<p>The definition verifies that each generator matrix is invertible, that far generators have commuting matrices, and that neighbouring generators satisfy the braid relation.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 38.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.rowReducedBurau</code> <span class="loc">Canon/Burau/RowReduced.lean:110–126</span></summary><pre><code>/-- The reduced Burau representation of the braid group on `m` strands in row form: the
+homomorphism to the invertible matrices of size `m - 1` over the integral Laurent polynomials
+in `t` that sends the generator `σ i` to the identity matrix with its row `i` replaced by the
+row with `t`, `-t`, `1` in the columns `i - 1`, `i`, `i + 1`. On five strands the image of
+the `k`th generator is the identity matrix with its `k`th row replaced by the `k`th of the rows
+`(-t, 1, 0, 0)`, `(t, -t, 1, 0)`, `(0, t, -t, 1)`, `(0, 0, t, -t)`. It is the transpose of
+`Burau.reducedBurau`, read along the reversed word and conjugated by alternating signs, and it
+is the Burau representation restricted to an invariant submodule of rank `m - 1`.
+
+See more: cdm-vassiliev-book p.38
+Convention: sources differ in the basis; here it is t^(−l) (t e_l − e_{l+1}), the book's with x = t rescaled, so the matrices are conjugate to the book's by a diagonal of powers of t and row i is (t, −t, 1) for (1, −x, x); indices start at 0; end rows are cut off.
+-/
+noncomputable def rowReducedBurau (m : ℕ) :
+    Braid.BraidGroup m →* GL (Fin (m - 1)) (LaurentPolynomial ℤ) :=
+  Braid.BraidGroup.lift (fun i =&gt; (isUnit_rowReducedGeneratorMatrix m i).unit)
+    (fun i j h =&gt; Units.ext (rowReducedGeneratorMatrix_comm m i j h))
+    (fun i j h =&gt; Units.ext (rowReducedGeneratorMatrix_braid m i j h))</code></pre></details><p class="used">Used in <a href="#Bc5ab50b3">Theorem CC 1.4</a>, <a href="#B013fe935">Theorem CC 1.8</a>, <a href="#B78a62b27">Lemma CC 1.28</a>.</p></div></section><section class="sub mj"><h4>The reduced Burau representation</h4><p class="pre">This section defines the matrix of a generator in the reduced Burau representation for a parameter in any commutative ring. It is used to specialise the parameter \(t\).</p><div class="item definition"><div class="env definition" id="B9892139b"><span class="env-head">Definition CC 1.26.</span> <p>Let \(R\) be a commutative ring, let \(n\) be a natural number, let \(x\) be an element of \(R\), and let \(i\) be one of \(1,\dots,n\). The <em>Burau matrix</em> \(R_i(x)\) of \(\sigma_i\) with parameter \(x\) is an \(n\times n\) matrix over \(R\).</p>
+<p>Its entry in row \(k\) and column \(l\) is given by the following cases. Places are numbered from 1.</p>
+<ol>
+<li>If \(l\ne i\), the entry is \(1\) when \(k=l\) and \(0\) otherwise.</li>
+<li>If \(l=i\) and \(k=i-1\), the entry is \(-x\).</li>
+<li>If \(l=i\) and \(k=i\), the entry is \(-x\).</li>
+<li>If \(l=i\) and \(k=i+1\), the entry is \(-1\).</li>
+<li>If \(l=i\) and \(k\) is any other row, the entry is \(0\).</li>
+</ol>
+<p>So it is the identity matrix with column \(i\) replaced. Its size is the parameter \(n\) itself.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.reducedMat</code> <span class="loc">Canon/Lemmas/Burau/Reduced.lean:150–158</span></summary><pre><code>/-- The matrix of the generator `σ i` in the reduced Burau representation with parameter `x`:
+the identity matrix, except for the column `i`, which has `-x` in the rows `i - 1` and `i` and
+`-1` in the row `i + 1`. -/
+def reducedMat (x : R) (i : Fin n) : Matrix (Fin n) (Fin n) R :=
+  Matrix.of fun k l =&gt;
+    if l = i then
+      (if k.val + 1 = i.val then -x else if k = i then -x else if k.val = i.val + 1 then -1
+        else 0)
+    else if k = l then 1 else 0</code></pre></details><p class="used">Used in <a href="#Bc1f99096">Lemma CC 1.48</a>, <a href="#Bf9f23da1">Proposition CC 1.49</a>.</p></div></section><section class="sub mj"><h4>The two forms of the reduced Burau representation</h4><p class="pre">This section defines the reversal of braids. It shows that the row form of the reduced Burau representation is the transpose of the column form on the reversed braid, conjugated by alternating signs.</p><div class="item definition"><div class="env definition" id="B02116810"><span class="env-head">Definition CC 1.27.</span> <p>Let \(n\) be a natural number. <em>Reversal</em> is the homomorphism \(\mathrm{rev}\colon B_n\to B_n^{\mathrm{op}}\) into the opposite group that sends \(\sigma_i\) to \(\sigma_i\) for every \(i\).</p>
+<p>It is the homomorphism of <a href="#Bbd873849">Definition CC 1.22</a> determined by the elements \(\sigma_i\) of \(B_n^{\mathrm{op}}\), where the \(\sigma_i\) are those of <a href="#B7e11457f">Definition CC 1.21</a>. It sends a word to the word with its letters in the opposite order.</p>
+<p>The product of \(B_n^{\mathrm{op}}\) reverses the order of factors. So \(\mathrm{rev}(\beta\gamma)=\mathrm{rev}(\gamma)\,\mathrm{rev}(\beta)\) as a product in \(B_n\).</p>
+<p>The definition verifies the two conditions of <a href="#Bbd873849">Definition CC 1.22</a>. These are far commutation and the braid relation for the \(\sigma_i\) in \(B_n^{\mathrm{op}}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.reverse</code> <span class="loc">Canon/Lemmas/Burau/Transposed.lean:25–31</span></summary><pre><code>/-- Reversal of braids: the homomorphism to the opposite group that fixes every Artin
+generator, so that a word goes to the word with its letters in the opposite order. -/
+def reverse (n : ℕ) : BraidGroup n →* (BraidGroup n)ᵐᵒᵖ :=
+  lift (fun i =&gt; op (σ i))
+    (fun i j h =&gt; by rw [← op_mul, ← op_mul, σ_comm h])
+    (fun i j h =&gt; by rw [← op_mul, ← op_mul, ← op_mul, ← op_mul, ← mul_assoc, ← mul_assoc,
+      σ_braid h])</code></pre></details><p class="used">Used in <a href="#B013fe935">Theorem CC 1.8</a>, <a href="#B55ba29dc">Lemma CC 1.29</a>.</p></div><div class="item lemma"><div class="env lemma" id="B78a62b27"><span class="env-head">Lemma CC 1.28.</span> <p>Let \(m\) be a natural number and let \(\beta\) be an element of \(B_m\). Write \(\beta^{*}\) for \(\mathrm{rev}(\beta)\) regarded as an element of \(B_m\), so \(\beta^{*}\) is the braid with reversed word.</p>
+<p>Let \(J_{m-1}\) be the matrix of alternating signs of <a href="#Bcaa175c5">Definition CC 1.24</a>. Let \(N\) be the matrix of \(\rho_m(\beta^{*})\) from <a href="#Bd09d5dca">Definition CC 1.23</a>.</p>
+<p>Then the matrix of \(\rho_m^{\mathrm{row}}(\beta)\) from <a href="#Be249548c">Definition CC 1.25</a> equals \(J_{m-1}N^{\mathsf T}J_{m-1}\). All these matrices have size \(m-1\) over \(\mathbb Z[t,t^{-1}]\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print in this form; it serves to translate between the two matrix conventions for the reduced Burau representation used here.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.rowReducedBurau_val_eq_transpose_reverse</code> <span class="loc">Canon/Lemmas/Burau/Transposed.lean:60–77</span></summary><pre><code>/-- The matrix of a braid in row form is `D Nᵀ D`, with `N` the reduced Burau matrix of the
+reversed braid and `D` the matrix of alternating signs. -/
+theorem rowReducedBurau_val_eq_transpose_reverse (β : Braid.BraidGroup m) :
+    (rowReducedBurau m β).val = alternatingSigns (m - 1) *
+      (reducedBurau m (reverse m β).unop).valᵀ * alternatingSigns (m - 1) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(J\) for \(J_{m-1}\). We prove the equality for all braids \(\beta\) by induction over braids, as in <code class="lo">Burau.braid_induction</code>. It suffices to treat the trivial braid, a generator, an inverse and a product.</p>
+<p>Suppose first that \(\beta=1\). Reversal sends \(1\) to \(1\), and both representations send \(1\) to the identity matrix.</p>
+<p>The right-hand side is then \(J\cdot 1^{\mathsf T}\cdot J=J^2\). By <code class="lo">Burau.alternatingSigns_mul_self</code> this is the identity matrix, which is the left-hand side.</p>
+<p>Next suppose that \(\beta=\sigma_i\). Reversal fixes \(\sigma_i\), so \(\beta^{*}=\sigma_i\).</p>
+<p>By <code class="lo">Burau.reducedBurau_σ_val</code>, the matrix of \(\rho_m(\sigma_i)\) is the generator matrix of <code class="lo">Burau.reducedGeneratorMatrix</code>.</p>
+<p>The representation \(\rho_m^{\mathrm{row}}\) is determined by its generator matrices, as in <a href="#Be249548c">Definition CC 1.25</a> and <code class="lo">Braid.BraidGroup.lift_σ</code>. So the matrix of \(\rho_m^{\mathrm{row}}(\sigma_i)\) is the row generator matrix.</p>
+<p>By <code class="lo">Burau.rowReducedGeneratorMatrix_eq_transpose</code>, the row generator matrix equals \(J\) times the transpose of the column generator matrix, times \(J\). This is the required equality for \(\sigma_i\).</p>
+<p>Now suppose the equality holds for \(\beta\), and write \(N\) for the matrix of \(\rho_m(\beta^{*})\). Reversal and both representations respect inverses.</p>
+<p>So the matrix of \(\rho_m(\beta^{-1})^{*}\) is the inverse \(N^{-1}\). We must show that the matrix of \(\rho_m^{\mathrm{row}}(\beta^{-1})\) equals \(J(N^{-1})^{\mathsf T}J\).</p>
+<p>The matrix of \(\rho_m^{\mathrm{row}}(\beta^{-1})\) is the inverse of the matrix of \(\rho_m^{\mathrm{row}}(\beta)\). By the induction hypothesis, the latter is \(JN^{\mathsf T}J\).</p>
+<p>Hence it suffices to show that \(JN^{\mathsf T}J\) times \(J(N^{-1})^{\mathsf T}J\) is the identity. A matrix with a one-sided inverse in a group of units has that inverse.</p>
+<p>By <code class="lo">Burau.alternatingSigns_transpose_mul</code>, this product equals \(J(N^{-1}N)^{\mathsf T}J\). Since \(N^{-1}N=1\), the product is \(J\cdot 1\cdot J\).</p>
+<p>This is \(J^2\), the identity matrix, by <code class="lo">Burau.alternatingSigns_mul_self</code>. So the claim holds for \(\beta^{-1}\).</p>
+<p>Finally let \(\beta\) and \(\gamma\) satisfy the equality, with \(N_\beta\) and \(N_\gamma\) the matrices of \(\rho_m(\beta^{*})\) and \(\rho_m(\gamma^{*})\).</p>
+<p>Reversal reverses products, so \((\beta\gamma)^{*}=\gamma^{*}\beta^{*}\). Hence the matrix of \(\rho_m((\beta\gamma)^{*})\) is \(N_\gamma N_\beta\).</p>
+<p>The matrix of \(\rho_m^{\mathrm{row}}(\beta\gamma)\) is the product of the matrices for \(\beta\) and \(\gamma\). By the induction hypotheses it equals \((JN_\beta^{\mathsf T}J)(JN_\gamma^{\mathsf T}J)\).</p>
+<p>By <code class="lo">Burau.alternatingSigns_transpose_mul</code>, applied with the two matrices in the order \(N_\gamma,N_\beta\), this is \(J(N_\gamma N_\beta)^{\mathsf T}J\). That is the required form for \(\beta\gamma\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/Transposed.lean:60–77</span></summary><pre><code> by
+  induction β using braid_induction with
+  | one =&gt; simp [alternatingSigns_mul_self]
+  | σ i =&gt;
+    rw [reverse_σ, unop_op, reducedBurau_σ_val, rowReducedBurau, lift_σ, IsUnit.unit_spec,
+      rowReducedGeneratorMatrix_eq_transpose]
+  | inv β h =&gt;
+    rw [map_inv, map_inv, unop_inv, map_inv]
+    apply Units.inv_eq_of_mul_eq_one_right
+    rw [h, ← alternatingSigns_transpose_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one,
+      Matrix.transpose_one, mul_one, alternatingSigns_mul_self]
+  | mul β γ h₁ h₂ =&gt;
+    rw [map_mul, map_mul, unop_mul, map_mul, Units.val_mul, Units.val_mul,
+      alternatingSigns_transpose_mul, h₁, h₂]</code></pre></details><p class="used">Used in <a href="#B55ba29dc">Lemma CC 1.29</a>.</p></div><div class="item lemma"><div class="env lemma" id="B55ba29dc"><span class="env-head">Lemma CC 1.29.</span> <p>Let \(m\) be a natural number and let \(\beta\) be an element of \(B_m\). Let \(\beta^{*}\) be the braid with reversed word, as in <a href="#B02116810">Definition CC 1.27</a>.</p>
+<p>Then \(\rho_m^{\mathrm{row}}(\beta)\) is the identity matrix if and only if \(\rho_m(\beta^{*})\) is the identity matrix.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print in this form; it serves to carry statements about the kernel from one matrix convention for the reduced Burau representation to the other.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.rowReducedBurau_eq_one_iff_reverse</code> <span class="loc">Canon/Lemmas/Burau/Transposed.lean:79–90</span></summary><pre><code>/-- The kernel of the row form is the reversed kernel of the reduced Burau representation. -/
+theorem rowReducedBurau_eq_one_iff_reverse (β : Braid.BraidGroup m) :
+    rowReducedBurau m β = 1 ↔ reducedBurau m (reverse m β).unop = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Two elements of a group of invertible matrices are equal exactly when their underlying matrices are equal. So we compare the underlying matrices.</p>
+<p>By <a href="#B78a62b27">Lemma CC 1.28</a>, the matrix of \(\rho_m^{\mathrm{row}}(\beta)\) is \(JN^{\mathsf T}J\). Here \(J=J_{m-1}\) is the matrix of alternating signs and \(N\) is the matrix of \(\rho_m(\beta^{*})\).</p>
+<p>Suppose first that \(JN^{\mathsf T}J\) is the identity matrix. Multiply it on the left and on the right by \(J\).</p>
+<p>Since \(J^2\) is the identity by <code class="lo">Burau.alternatingSigns_mul_self</code>, the left-hand side becomes \(N^{\mathsf T}\).</p>
+<p>The right-hand side becomes \(J\cdot 1\cdot J=J^2\), which is the identity. So \(N^{\mathsf T}=1\).</p>
+<p>A matrix whose transpose is the identity matrix is itself the identity matrix. So \(N=1\), which means \(\rho_m(\beta^{*})=1\).</p>
+<p>Conversely suppose that \(N\) is the identity matrix. Then \(N^{\mathsf T}\) is the identity, and \(JN^{\mathsf T}J=J^2\).</p>
+<p>By <code class="lo">Burau.alternatingSigns_mul_self</code> this is the identity matrix, so \(\rho_m^{\mathrm{row}}(\beta)=1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/Transposed.lean:79–90</span></summary><pre><code> by
+  rw [Units.ext_iff, Units.ext_iff, rowReducedBurau_val_eq_transpose_reverse, Units.val_one]
+  constructor
+  · intro h
+    have h' := congrArg (fun A =&gt; alternatingSigns (m - 1) * A * alternatingSigns (m - 1)) h
+    simp only [Matrix.mul_assoc, alternatingSigns_mul_self, mul_one] at h'
+    rw [← Matrix.mul_assoc, alternatingSigns_mul_self, one_mul] at h'
+    exact Matrix.transpose_eq_one.mp h'
+  · intro h
+    rw [h, Matrix.transpose_one, mul_one, alternatingSigns_mul_self]</code></pre></details><p class="used">Used in <a href="#B013fe935">Theorem CC 1.8</a>.</p></div></section></section><section class="sec" id="art-cc-1-5"><h3 class="mj"><span class="no">1.5</span> Artin automorphisms and braid words acting on lists of group elements</h3><div class="mj"><div class="glue"><p>To show that two words represent different braids, one needs something that can be computed from a word and depends only on its braid. This section prepares such a test for <a href="#art-cc-1-6">Section 1.6</a>, starting from the braid groups of <a href="#art-cc-1-3">Section 1.3</a>. The subsections pass from automorphisms of a free group, to the action of single braid letters, to the action of whole words on lists. The result to retain is <a href="#Bffe55065">Proposition CC 1.40</a>. The term Artin automorphism is introduced twice, in <a href="#B6ec90311">Definition CC 1.34</a> and in <a href="#B98d52366">Definition CC 1.35</a>.</p></div></div><section class="sub mj"><h4>Artin automorphisms of a free group</h4><p class="pre">This section defines the Artin endomorphism of a free group attached to two generators and its inverse. When the two generators are distinct, it packages them as an automorphism.</p><div class="item definition"><div class="env definition" id="B2811c818"><span class="env-head">Definition CC 1.30.</span> <p>Let \(X\) be a type with decidable equality, let \(a\) and \(b\) be elements of \(X\), and let \(x_c\) denote the generator of the free group \(F(X)\) for \(c\in X\). The <em>images of the generators under the Artin endomorphism</em> attached to \(a\) and \(b\) are elements of \(F(X)\), one for each \(c\in X\).</p>
+<p>If \(c=a\) the image of \(x_c\) is \(x_ax_bx_a^{-1}\). Otherwise, if \(c=b\), the image is \(x_a\). In every other case the image is \(x_c\).</p>
+<p>If \(a=b\), the first case applies to \(c=a\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinFun</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:261–264</span></summary><pre><code>/-- The images of the generators under the Artin endomorphism attached to `a` and `b`:
+`x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a`, and the other generators are fixed. -/
+def artinFun (c : α) : FreeGroup α :=
+  if c = a then of a * of b * (of a)⁻¹ else if c = b then of a else of c</code></pre></details><p class="used">Used in <a href="#Ba1e00850">Definition CC 1.32</a>.</p></div><div class="item definition"><div class="env definition" id="B8e79aa43"><span class="env-head">Definition CC 1.31.</span> <p>Let \(X\) be a type with decidable equality and let \(a\) and \(b\) be elements of \(X\). The <em>images of the generators under the inverse Artin endomorphism</em> attached to \(a\) and \(b\) are elements of \(F(X)\), one for each \(c\in X\).</p>
+<p>If \(c=a\) the image of \(x_c\) is \(x_b\). Otherwise, if \(c=b\), the image is \(x_b^{-1}x_ax_b\). In every other case the image is \(x_c\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinInvFun</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:266–269</span></summary><pre><code>/-- The images of the generators under the inverse of the Artin endomorphism attached to `a`
+and `b`: `x_a ↦ x_b`, `x_b ↦ x_b⁻¹ x_a x_b`, and the other generators are fixed. -/
+def artinInvFun (c : α) : FreeGroup α :=
+  if c = a then of b else if c = b then (of b)⁻¹ * of a * of b else of c</code></pre></details><p class="used">Used in <a href="#Bc6af9542">Definition CC 1.33</a>.</p></div><div class="item definition"><div class="env definition" id="Ba1e00850"><span class="env-head">Definition CC 1.32.</span> <p>Let \(X\) be a type with decidable equality and let \(a\) and \(b\) be elements of \(X\). The <em>Artin endomorphism</em> \(\alpha_{a,b}\) is the endomorphism of \(F(X)\) that extends the images of <a href="#B2811c818">Definition CC 1.30</a>.</p>
+<p>So it sends \(x_a\) to \(x_ax_bx_a^{-1}\) and \(x_b\) to \(x_a\), and it fixes every other generator.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinHom</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:271–273</span></summary><pre><code>/-- The Artin endomorphism `x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a` of a free group. -/
+def artinHom : FreeGroup α →* FreeGroup α :=
+  lift (artinFun a b)</code></pre></details><p class="used">Used in <a href="#B6ec90311">Definition CC 1.34</a>.</p></div><div class="item definition"><div class="env definition" id="Bc6af9542"><span class="env-head">Definition CC 1.33.</span> <p>Let \(X\) be a type with decidable equality and let \(a\) and \(b\) be elements of \(X\). The <em>inverse Artin endomorphism</em> \(\alpha_{a,b}^{-1}\) is the endomorphism of \(F(X)\) that extends the images of <a href="#B8e79aa43">Definition CC 1.31</a>.</p>
+<p>So it sends \(x_a\) to \(x_b\) and \(x_b\) to \(x_b^{-1}x_ax_b\), and it fixes every other generator. It is inverse to \(\alpha_{a,b}\) only when \(a\ne b\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinInvHom</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:275–278</span></summary><pre><code>/-- The endomorphism `x_a ↦ x_b`, `x_b ↦ x_b⁻¹ x_a x_b` of a free group, which is inverse to the
+Artin endomorphism when `a ≠ b`. -/
+def artinInvHom : FreeGroup α →* FreeGroup α :=
+  lift (artinInvFun a b)</code></pre></details><p class="used">Used in <a href="#B6ec90311">Definition CC 1.34</a>.</p></div><div class="item definition"><div class="env definition" id="B6ec90311"><aside class="flag"><b>Hypotheses.</b> The definition needs \(a\ne b\). The underlying endomorphisms are defined for all \(a\) and \(b\) but are inverse to each other only in this case.</aside><span class="env-head">Definition CC 1.34.</span> <p>Let \(X\) be a type with decidable equality, and let \(a\) and \(b\) be elements of \(X\) with \(a\ne b\). The <em>Artin automorphism</em> is the automorphism of \(F(X)\) whose underlying endomorphism is \(\alpha_{a,b}\) of <a href="#Ba1e00850">Definition CC 1.32</a>.</p>
+<p>Its inverse is \(\alpha_{a,b}^{-1}\) of <a href="#Bc6af9542">Definition CC 1.33</a>. The definition verifies that the two composites of these endomorphisms are the identity, using \(a\ne b\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinEquiv</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:350–354</span></summary><pre><code>/-- The Artin automorphism `x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a` of a free group, for two distinct
+generators. -/
+def artinEquiv (a b : α) (hab : a ≠ b) : FreeGroup α ≃* FreeGroup α :=
+  MonoidHom.toMulEquiv (artinHom a b) (artinInvHom a b) (artinInvHom_comp_artinHom hab)
+    (artinHom_comp_artinInvHom hab)</code></pre></details><p class="used">Used in <a href="#B98d52366">Definition CC 1.35</a>.</p></div></section><section class="sub mj"><h4>Property A: braids of σ-positive words are not trivial</h4><p class="pre">This section defines Artin's action of braid letters on the free group on \(x_0,x_1,\dots\). Each letter acts by an Artin automorphism or its inverse.</p><div class="item definition"><div class="env definition" id="B98d52366"><span class="env-head">Definition CC 1.35.</span> <p>Let \(i\) be a natural number. The <em>Artin automorphism</em> \(\alpha_i\) of the free group \(F_{\mathbb N}\) on \(x_0,x_1,\dots\) is the Artin automorphism of <a href="#B6ec90311">Definition CC 1.34</a> for the generators \(x_i\) and \(x_{i+1}\).</p>
+<p>So it sends \(x_i\) to \(x_ix_{i+1}x_i^{-1}\) and \(x_{i+1}\) to \(x_i\), and it fixes every other generator. The definition verifies that \(i\ne i+1\).</p>
+<p>The automorphism \(\alpha_i\) corresponds to the braid generator \(\sigma_{i+1}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinAut</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:40–43</span></summary><pre><code>/-- The Artin automorphism of the free group on `x_0, x_1, …` attached to the index `i`: it maps
+`x_i` to `x_i x_{i+1} x_i⁻¹` and `x_{i+1}` to `x_i`, and fixes the other generators. -/
+def artinAut (i : ℕ) : MulAut (FreeGroup ℕ) :=
+  artinEquiv i (i + 1) i.succ_ne_self.symm</code></pre></details><p class="used">Used in <a href="#Bd2239f4b">Definition CC 1.36</a>.</p></div><div class="item definition"><div class="env definition" id="Bd2239f4b"><span class="env-head">Definition CC 1.36.</span> <p>Let \(l=(i,s)\) be a pair of a natural number \(i\) and a sign \(s\). The <em>automorphism of a letter</em> \(l\) is an automorphism of \(F_{\mathbb N}\).</p>
+<p>It is \(\alpha_i\) of <a href="#B98d52366">Definition CC 1.35</a> if \(s\) is true, and the inverse automorphism \(\alpha_i^{-1}\) if \(s\) is false.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinLetter</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:85–88</span></summary><pre><code>/-- The automorphism by which a letter acts in Artin's action: the Artin automorphism of its
+index for a positive letter, and the inverse for a negative letter. -/
+def artinLetter (l : ℕ × Bool) : MulAut (FreeGroup ℕ) :=
+  cond l.2 (artinAut l.1) (artinAut l.1)⁻¹</code></pre></details><p class="used">Used in <a href="#Bc7e6cc01">Theorem CC 1.39</a>, <a href="#Bffe55065">Proposition CC 1.40</a>.</p></div></section><section class="sub mj"><h4>Telling two braid words apart by their action on a list of group elements</h4><p class="pre">This section defines the Hurwitz move of a letter on a list of group elements and the action of a word on such a list. It relates Artin's action on the free group to this action, and uses it to separate braids.</p><div class="item definition"><div class="env definition" id="Babfbe3bd"><span class="env-head">Definition CC 1.37.</span> <p>Let \(G\) be a group. Let \(i\) be a natural number, let \(s\) be a sign, and let \(L\) be a list of elements of \(G\). Positions in \(L\) are counted from 0.</p>
+<p>The <em>Hurwitz move</em> of the letter \((i,s)\) on \(L\) is a list of elements of \(G\). It is defined by three cases.</p>
+<ol>
+<li>Suppose \(i=0\) and \(L\) begins with \(u,v\), followed by a list \(l\). If \(s\) is true, the result is \(uvu^{-1},u\) followed by \(l\). If \(s\) is false, the result is \(v,v^{-1}uv\) followed by \(l\).</li>
+<li>Suppose \(i\ge 1\) and \(L\) begins with \(u\), followed by a list \(l\). The result is \(u\) followed by the Hurwitz move of \((i-1,s)\) on \(l\).</li>
+<li>In every other case the result is \(L\).</li>
+</ol>
+<p>So the move changes the entries at positions \(i\) and \(i+1\). If \(L\) has fewer than \(i+2\) entries, it does nothing.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.hurwitzAt</code> <span class="loc">Canon/Lemmas/Braid/HurwitzTuple.lean:24–28</span></summary><pre><code>/-- The Hurwitz move of the letter `(i, s)` on a list of group elements. -/
+def hurwitzAt : ℕ → Bool → List G → List G
+  | 0, s, a :: b :: l =&gt; bif s then (a * b * a⁻¹) :: a :: l else b :: (b⁻¹ * a * b) :: l
+  | i + 1, s, a :: l =&gt; a :: hurwitzAt i s l
+  | _, _, l =&gt; l</code></pre></details><p class="used">Used in <a href="#Bd0f71318">Definition CC 1.38</a>, <a href="#Bc7e6cc01">Theorem CC 1.39</a>.</p></div><div class="item definition"><div class="env definition" id="Bd0f71318"><span class="env-head">Definition CC 1.38.</span> <p>Let \(G\) be a group, let \(w\) be a list of pairs of a natural number and a sign, and let \(L\) be a list of elements of \(G\).</p>
+<p>The <em>action of the word</em> \(w\) on \(L\) starts with \(L\). It applies to it the Hurwitz move of <a href="#Babfbe3bd">Definition CC 1.37</a> for each letter \((i,s)\) of \(w\), the first letter first.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.hurwitzRun</code> <span class="loc">Canon/Lemmas/Braid/HurwitzTuple.lean:30–32</span></summary><pre><code>/-- The action of a word on a list of group elements, the first letter first. -/
+def hurwitzRun (w : List (ℕ × Bool)) (L : List G) : List G :=
+  w.foldl (fun L a =&gt; hurwitzAt a.1 a.2 L) L</code></pre></details><p class="used">Used in <a href="#Bc7e6cc01">Theorem CC 1.39</a>, <a href="#Bffe55065">Proposition CC 1.40</a>, <a href="#B0f06c085">Proposition CC 1.54</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bc7e6cc01"><aside class="flag"><b>Convention.</b> The product is composition with the right-hand factor applied first. So the last letter of \(w\) acts first on \(g\).</aside><span class="env-head">Theorem CC 1.39.</span> <p>Let \(G\) be a group, let \(w\) be a list of pairs of a natural number and a sign, and let \(L\) be a list of elements of \(G\). Suppose that \(i+1\) is less than the length of \(L\) for every letter \((i,s)\) of \(w\).</p>
+<p>Let \(g\) be an element of the free group \(F_{\mathbb N}\) on \(x_0,x_1,\dots\). For a list \(M\) of elements of \(G\), let \(\varepsilon_M\colon F_{\mathbb N}\to G\) be a homomorphism. It sends \(x_k\) to the entry of \(M\) at position \(k\), counted from 0. It sends \(x_k\) to \(1\) if \(M\) has no such entry.</p>
+<p>Let \(\alpha_w\) be the product of the automorphisms of <a href="#Bd2239f4b">Definition CC 1.36</a> over the letters of \(w\), taken in the order of \(w\). The product is composition, with the right-hand factor applied first.</p>
+<p>Then \(\varepsilon_L(\alpha_w(g))=\varepsilon_{M}(g)\), where \(M\) is the action of \(w\) on \(L\) from <a href="#Bd0f71318">Definition CC 1.38</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.lift_getD_prod_artinLetter</code> <span class="loc">Canon/Lemmas/Braid/HurwitzTuple.lean:91–103</span></summary><pre><code>/-- Artin's action of a word, read on a list of group elements, is the Hurwitz action. -/
+theorem lift_getD_prod_artinLetter (w : List (ℕ × Bool)) (L : List G)
+    (hw : ∀ a ∈ w, a.1 + 1 &lt; L.length) (g : FreeGroup ℕ) :
+    FreeGroup.lift (fun k =&gt; L.getD k 1) ((w.map artinLetter).prod g) =
+      FreeGroup.lift (fun k =&gt; (hurwitzRun w L).getD k 1) g :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We argue by induction on the word \(w\), and we prove the claim for all lists \(L\) at once.</p>
+<p>Suppose first that \(w\) is empty. Then \(\alpha_w\) is the identity automorphism, because it is an empty product.</p>
+<p>The action of the empty word on \(L\) returns \(L\) itself, by <a href="#Bd0f71318">Definition CC 1.38</a>. Hence both sides equal \(\varepsilon_L(g)\), and this case holds by definition.</p>
+<p>Now suppose that \(w\) begins with a letter \(a=(i,s)\) and continues with a word \(w'\). Assume the claim for \(w'\) and for every list.</p>
+<p>The product defining \(\alpha_w\) starts with the automorphism of the letter \(a\) from <a href="#Bd2239f4b">Definition CC 1.36</a>. Hence \(\alpha_w(g)=\alpha_a(\alpha_{w'}(g))\), where \(\alpha_a\) is that automorphism.</p>
+<p>By <a href="#Bd0f71318">Definition CC 1.38</a>, the action of \(w\) on \(L\) applies the Hurwitz move of \(a\) first. So it is the action of \(w'\) on the list \(L'\) obtained from \(L\) by the move of \(a\).</p>
+<p>By hypothesis \(i+1\) is less than the length of \(L\). For such a letter, a direct computation from the definition of the Hurwitz move <a href="#Babfbe3bd">Definition CC 1.37</a> compares \(\varepsilon_L\circ\alpha_a\) with \(\varepsilon_{L'}\). It shows that \(\varepsilon_L(\alpha_a(h))=\varepsilon_{L'}(h)\) for every element \(h\) of \(F_{\mathbb N}\).</p>
+<p>We apply this with \(h=\alpha_{w'}(g)\). It gives \(\varepsilon_L(\alpha_w(g))=\varepsilon_{L'}(\alpha_{w'}(g))\).</p>
+<p>The Hurwitz move does not change the length of a list. So \(L'\) has the same length as \(L\), and every letter \((j,s')\) of \(w'\) still satisfies \(j+1&lt;\) the length of \(L'\).</p>
+<p>The induction hypothesis for \(w'\) and \(L'\) therefore gives \(\varepsilon_{L'}(\alpha_{w'}(g))=\varepsilon_M(g)\). Here \(M\) is the action of \(w'\) on \(L'\), which is the action of \(w\) on \(L\).</p>
+<p>Combining the last two equalities proves the claim for \(w\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/HurwitzTuple.lean:91–103</span></summary><pre><code> by
+  induction w generalizing L with
+  | nil =&gt; rfl
+  | cons a w ih =&gt;
+    rw [List.map_cons, List.prod_cons, MulAut.mul_apply, hurwitzRun, List.foldl_cons, ← hurwitzRun,
+      lift_getD_artinLetter a.1 a.2 L (hw a List.mem_cons_self),
+      ih _ fun b hb =&gt; by
+        rw [length_hurwitzAt]
+        exact hw b (List.mem_cons_of_mem _ hb)]</code></pre></details><p class="used">Used in <a href="#Bffe55065">Proposition CC 1.40</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bffe55065"><span class="env-head">Proposition CC 1.40.</span> <p>Let \(G\) be a group, let \(n\) be a natural number, and let \(L\) be a list of elements of \(G\). Let \(u\) and \(v\) be words whose letters are pairs of an index in \(\{1,\dots,n-1\}\) and a sign.</p>
+<p>Suppose that every letter of \(u\) has index \(j\) less than the length of \(L\). Suppose the same for every letter of \(v\).</p>
+<p>Suppose that the action of \(u\) on \(L\) differs from the action of \(v\) on \(L\). Here each index is read as the natural number one less than it, as in <a href="#Bd0f71318">Definition CC 1.38</a>.</p>
+<p>Then the braid of \(u\) in \(B_n\) differs from the braid of \(v\), where the braid of a word is as in <a href="#B6918f2e5">Definition CC 1.20</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.mk_mk_ne_of_hurwitzRun_ne</code> <span class="loc">Canon/Lemmas/Braid/HurwitzTuple.lean:107–123</span></summary><pre><code>/-- Two words that act differently on some list of group elements, all of whose letters move
+places of the list, represent different braids. -/
+theorem mk_mk_ne_of_hurwitzRun_ne {n : ℕ} (u v : List (Fin (n - 1) × Bool)) (L : List G)
+    (hu : ∀ a ∈ u, a.1.val + 1 &lt; L.length) (hv : ∀ a ∈ v, a.1.val + 1 &lt; L.length)
+    (h : hurwitzRun (u.map fun a =&gt; (a.1.val, a.2)) L ≠
+      hurwitzRun (v.map fun a =&gt; (a.1.val, a.2)) L) :
+    mk n (FreeGroup.mk u) ≠ mk n (FreeGroup.mk v) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We argue by contradiction. Suppose that the braid of \(u\) equals the braid of \(v\) in \(B_n\).</p>
+<p>Apply Artin's action of \(B_n\) on the free group <code class="lo">Braid.BraidGroup.artinAction</code> to both sides. The two braids then have the same action.</p>
+<p>By the lemma that Artin's action of the braid of a word is the product of the actions of its letters, <code class="lo">Braid.BraidGroup.artinAction_mk_mk</code>, the action of each braid is a product over its letters. So the product of the automorphisms of the letters of \(u\) equals the corresponding product for \(v\).</p>
+<p>Here the indices are read as natural numbers, one less than the index of the generator. Write \(\alpha_u\) and \(\alpha_v\) for these two products of automorphisms, as in <a href="#Bd2239f4b">Definition CC 1.36</a>.</p>
+<p>We now show that the action of \(u\) on \(L\) equals the action of \(v\) on \(L\). This contradicts the hypothesis and finishes the proof.</p>
+<p>First, the two lists have the same length, because each Hurwitz move keeps the length of a list.</p>
+<p>Next, fix a position \(k\) below this common length. Apply \(\varepsilon_L\) to the equality \(\alpha_u(x_k)=\alpha_v(x_k)\). We obtain \(\varepsilon_L(\alpha_u(x_k))=\varepsilon_L(\alpha_v(x_k))\).</p>
+<p>The hypotheses on the letters of \(u\) and \(v\) are those of <a href="#Bc7e6cc01">Theorem CC 1.39</a>. So that result applies to both words, with \(g=x_k\).</p>
+<p>It turns the equality into \(\varepsilon_{M_u}(x_k)=\varepsilon_{M_v}(x_k)\), where \(M_u\) and \(M_v\) are the actions of \(u\) and \(v\) on \(L\).</p>
+<p>Since \(k\) is below the length, \(\varepsilon_{M_u}(x_k)\) is the entry of \(M_u\) at position \(k\). The same holds for \(M_v\).</p>
+<p>So the two lists have equal entries at every position. Two lists of equal length with equal entries are equal, which gives the contradiction.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/HurwitzTuple.lean:107–123</span></summary><pre><code> by
+  intro he
+  have h1 := congrArg (artinAction n) he
+  rw [artinAction_mk_mk, artinAction_mk_mk] at h1
+  refine h (List.ext_getElem (by rw [length_hurwitzRun, length_hurwitzRun]) fun k hk hk' =&gt; ?_)
+  have h2 := congrArg (fun φ : MulAut (FreeGroup ℕ) =&gt;
+    FreeGroup.lift (fun j =&gt; L.getD j 1) (φ (FreeGroup.of k))) h1
+  rw [lift_getD_prod_artinLetter _ L (List.forall_mem_map.2 hu),
+    lift_getD_prod_artinLetter _ L (List.forall_mem_map.2 hv), FreeGroup.lift_apply_of,
+    FreeGroup.lift_apply_of] at h2
+  simpa [List.getD, hk, hk'] using h2</code></pre></details><p class="used">Used in <a href="#B0f06c085">Proposition CC 1.54</a>.</p></div></section></section><section class="sec" id="art-cc-1-6"><h3 class="mj"><span class="no">1.6</span> Bigelow's braid in the kernel</h3><div class="mj"><div class="glue"><p>The non-trivial kernels of <a href="#art-cc-1-1">Section 1.1</a> have their origin here. The first subsection prepares the calculation of images, and <a href="#Bf9f23da1">Proposition CC 1.49</a> ties it to the matrices of <a href="#art-cc-1-4">Section 1.4</a>. The second introduces Bigelow's words and makes two comparisons. The images agree by <a href="#B9b9a12e0">Proposition CC 1.53</a>, which uses the calculation just prepared. The braids differ by <a href="#B0f06c085">Proposition CC 1.54</a>, which uses the action on lists from <a href="#art-cc-1-5">Section 1.5</a>. Braids are understood throughout as in <a href="#art-cc-1-3">Section 1.3</a>.</p></div></div><section class="sub mj"><h4>Computing with reduced Burau matrices on integer coefficient lists</h4><p class="pre">This section defines a computational form of the reduced Burau action on row vectors of polynomials, given by lists of integer coefficients. It relates this action to the matrices of the generators.</p><div class="item definition"><div class="env definition" id="Bf5e12dc6"><span class="env-head">Definition CC 1.41.</span> <p>Let \(R\) be a commutative ring, let \(x\) be an element of \(R\), and let \(L=(a_0,a_1,\dots,a_{k-1})\) be a list of integers. The <em>value at \(x\)</em> of \(L\) is the element \(a_0+a_1x+\cdots+a_{k-1}x^{k-1}\) of \(R\).</p>
+<p>It is defined recursively. The empty list has value \(0\), and a list with first entry \(a\) and remaining list \(p\) has value \(a+x\) times the value of \(p\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.polyAt</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:25–28</span></summary><pre><code>/-- The value at `x` of a list of integer coefficients, lowest degree first. -/
+def polyAt (x : R) : List ℤ → R
+  | [] =&gt; 0
+  | a :: p =&gt; (a : R) + x * polyAt x p</code></pre></details><p class="used">Used in <a href="#B121d6b62">Definition CC 1.47</a>.</p></div><div class="item definition"><div class="env definition" id="B84d30339"><span class="env-head">Definition CC 1.42.</span> <p>Let \(p\) and \(q\) be lists of integers. The <em>sum</em> of \(p\) and \(q\) is a list of integers.</p>
+<p>If \(p\) is empty it is \(q\), and if \(q\) is empty it is \(p\). If \(p\) begins with \(a\) and \(q\) begins with \(b\), it begins with \(a+b\) and continues with the sum of the remaining lists.</p>
+<p>So it is the entrywise sum, and the longer list keeps its extra entries.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.polyAdd</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:30–34</span></summary><pre><code>/-- The entrywise sum of two coefficient lists. -/
+def polyAdd : List ℤ → List ℤ → List ℤ
+  | [], q =&gt; q
+  | p, [] =&gt; p
+  | a :: p, b :: q =&gt; (a + b) :: polyAdd p q</code></pre></details><p class="used">Used in <a href="#Be3f7d8b5">Definition CC 1.44</a>.</p></div><div class="item definition"><div class="env definition" id="Bae0acaf0"><span class="env-head">Definition CC 1.43.</span> <p>Let \(s\) be a sign and let \(a\) be a list of integers. The list <em>kept</em> by a letter of sign \(s\) is \(a\) if \(s\) is true.</p>
+<p>If \(s\) is false it is the list \(a\) with a zero placed in front. In terms of values, a negative letter multiplies the entry by \(x\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.redKeep</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:69–71</span></summary><pre><code>/-- What a letter does to the entries that it does not change: a negative letter multiplies
+them by `x`. -/
+def redKeep (s : Bool) (a : List ℤ) : List ℤ := bif s then a else 0 :: a</code></pre></details><p class="used">Used in <a href="#B9ec048e5">Definition CC 1.45</a>.</p></div><div class="item definition"><div class="env definition" id="Be3f7d8b5"><span class="env-head">Definition CC 1.44.</span> <p>Let \(s\) be a sign and let \(\mathit{prev}\), \(a\) and \(\mathit{next}\) be lists of integers. They stand for the entries before, at and after the place of a letter.</p>
+<p>The <em>new entry</em> is obtained from three lists. The first is \(\mathit{prev}\) with a zero placed in front.</p>
+<p>The second is \(a\) with a zero placed in front if \(s\) is true, and \(a\) itself if \(s\) is false. The third is \(\mathit{next}\).</p>
+<p>The new entry is the sum of these three lists, taken as in <a href="#B84d30339">Definition CC 1.42</a>, with every entry replaced by its negative. In terms of values it is minus the sum of \(x\) times \(\mathit{prev}\), \(a\) (times \(x\) when \(s\) is true) and \(\mathit{next}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.redNew</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:73–75</span></summary><pre><code>/-- The new entry in the place of a letter from the entries before it, in it and after it. -/
+def redNew (s : Bool) (prev a next : List ℤ) : List ℤ :=
+  (polyAdd (polyAdd (0 :: prev) (bif s then 0 :: a else a)) next).map Neg.neg</code></pre></details><p class="used">Used in <a href="#B9ec048e5">Definition CC 1.45</a>.</p></div><div class="item definition"><div class="env definition" id="B9ec048e5"><span class="env-head">Definition CC 1.45.</span> <p>Let \(s\) be a sign, let \(\mathit{prev}\) be a list of integers, let \(i\) be a natural number, and let \(L\) be a list of lists of integers. Positions in \(L\) are counted from 0.</p>
+<p>The <em>action of the letter</em> \((i,s)\) on \(L\), with the entry \(\mathit{prev}\) before it, is defined by three cases.</p>
+<ol>
+<li>Suppose \(i=0\) and \(L\) begins with \(a\), followed by a list \(l\). Let \(\mathit{next}\) be the first entry of \(l\), or the empty list if \(l\) is empty. The result begins with the new entry of <a href="#Be3f7d8b5">Definition CC 1.44</a> for \(s\), \(\mathit{prev}\), \(a\) and \(\mathit{next}\). It continues with the list \(l\), each entry replaced by its kept list from <a href="#Bae0acaf0">Definition CC 1.43</a>.</li>
+<li>Suppose \(i\ge 1\) and \(L\) begins with \(a\), followed by a list \(l\). The result begins with the kept list of \(a\) and continues with the action of \((i-1,s)\) on \(l\), with \(a\) as the entry before it.</li>
+<li>If \(L\) is empty, the result is empty.</li>
+</ol>
+<p>If \(i\) is at least the length of \(L\), every entry of \(L\) is replaced by its kept list and nothing else changes.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.redAt</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:77–81</span></summary><pre><code>/-- The action of the letter `(i, s)` on a row vector that is preceded by the entry `prev`. -/
+def redAt (s : Bool) : List ℤ → ℕ → List (List ℤ) → List (List ℤ)
+  | prev, 0, a :: l =&gt; redNew s prev a (l.headD []) :: l.map (redKeep s)
+  | _, i + 1, a :: l =&gt; redKeep s a :: redAt s a i l
+  | _, _, [] =&gt; []</code></pre></details><p class="used">Used in <a href="#B398d97dc">Definition CC 1.46</a>.</p></div><div class="item definition"><div class="env definition" id="B398d97dc"><span class="env-head">Definition CC 1.46.</span> <p>Let \(w\) be a list of pairs of a natural number and a sign, and let \(L\) be a list of lists of integers. The <em>action of the word</em> \(w\) on \(L\) starts with \(L\).</p>
+<p>It applies to it, for each letter \((i,s)\) of \(w\) with the first letter first, the action of <a href="#B9ec048e5">Definition CC 1.45</a> with the empty list as the entry before the place.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.redRun</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:83–85</span></summary><pre><code>/-- The action of a word on a row vector, the first letter first. -/
+def redRun (w : List (ℕ × Bool)) (L : List (List ℤ)) : List (List ℤ) :=
+  w.foldl (fun L a =&gt; redAt a.2 [] a.1 L) L</code></pre></details><p class="used">Used in <a href="#Bf9f23da1">Proposition CC 1.49</a>.</p></div><div class="item definition"><div class="env definition" id="B121d6b62"><span class="env-head">Definition CC 1.47.</span> <p>Let \(R\) be a commutative ring, let \(k\) be a natural number, let \(x\) be an element of \(R\), and let \(L\) be a list of lists of integers. The <em>row vector of values</em> of \(L\) is a vector in \(R^k\).</p>
+<p>Its entry at position \(j\), counted from 0, is the value at \(x\) of the list at position \(j\) of \(L\), as in <a href="#Bf5e12dc6">Definition CC 1.41</a>. If \(L\) has no such list, the entry is \(0\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.polyVec</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:134–135</span></summary><pre><code>/-- The row vector with the entries given by a list of coefficient lists, padded by zeros. -/
+def polyVec (x : R) (L : List (List ℤ)) : Fin k → R := fun j =&gt; polyAt x (L.getD j.val [])</code></pre></details><p class="used">Used in <a href="#Bf9f23da1">Proposition CC 1.49</a>.</p></div><div class="item lemma"><div class="env lemma" id="Bc1f99096"><aside class="flag"><b>Hypotheses.</b> The hypothesis is that \(v_l=0\) for all \(l\le i+1\). This is stronger than vanishing of the entries at place \(i\) and the place next to it.</aside><span class="env-head">Lemma CC 1.48.</span> <p>Let \(R\) be a commutative ring, let \(k\) be a natural number, let \(x\) be an element of \(R\), and let \(i\) be one of \(1,\dots,k\). Let \(v\) be a row vector in \(R^k\).</p>
+<p>Suppose that \(v_l=0\) for every place \(l\) with \(l\le i+1\). Then the product of \(v\) with the matrix \(R_i(x)\) of <a href="#B9892139b">Definition CC 1.26</a>, of size \(k\), equals \(v\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print; it serves the computation with reduced Burau matrices, by showing that a generator's matrix leaves certain row vectors unchanged.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.vecMul_reducedMat_of_eq_zero</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:177–193</span></summary><pre><code>/-- A row vector whose entries at and next to the place of a generator vanish is fixed by its
+reduced Burau matrix. -/
+theorem vecMul_reducedMat_of_eq_zero (x : R) (i : Fin k) (v : Fin k → R)
+    (hv : ∀ l : Fin k, l.val ≤ i.val + 1 → v l = 0) : v ᵥ* reducedMat x i = v :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We compare the vector \(vR_i(x)\) with \(v\) entry by entry. Let \(j\) be a place.</p>
+<p>The matrix \(R_i(x)\) of <a href="#B9892139b">Definition CC 1.26</a> agrees with the identity matrix outside column \(i\). So if \(j\ne i\), the entry of \(vR_i(x)\) at \(j\) is \(v_j\).</p>
+<p>Now let \(j=i\). The entry of \(vR_i(x)\) at \(i\) is the sum of the entries of \(v\) against column \(i\) of \(R_i(x)\).</p>
+<p>Column \(i\) has the entries \(-x\) at the row \(i-1\), \(-x\) at the row \(i\), and \(-1\) at the row \(i+1\). The row \(i-1\) exists only if \(i&gt;1\), and the row \(i+1\) exists only if \(i&lt;k\).</p>
+<p>So the entry equals \(-x\,v_{i-1}-x\,v_i-v_{i+1}\), where a term is omitted if its place does not exist.</p>
+<p>The places \(i-1\), \(i\) and \(i+1\) are all at most \(i+1\). By hypothesis \(v\) vanishes at each of them, so every term is zero.</p>
+<p>We check the four cases, according to whether the places \(i-1\) and \(i+1\) exist. In each case the remaining terms vanish, so the entry is \(0\).</p>
+<p>The entry of \(v\) at \(i\) is also \(0\), because \(i\le i+1\). So the entries of \(vR_i(x)\) and \(v\) agree at the place \(i\) as well.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:177–193</span></summary><pre><code> by
+  funext j
+  rw [vecMul_reducedMat]
+  by_cases hj : j = i
+  · rw [if_pos hj, hj, hv i (by omega)]
+    split_ifs with h0 h1 h1
+    · rw [hv ⟨i.val + 1, h1⟩ le_rfl]
+      ring
+    · ring
+    · rw [hv ⟨i.val + 1, h1⟩ le_rfl, hv ⟨i.val - 1, by omega⟩ (by simp only; omega)]
+      ring
+    · rw [hv ⟨i.val - 1, by omega⟩ (by simp only; omega)]
+      ring
+  · rw [if_neg hj]</code></pre></details><p class="used">Used in <a href="#B9b9a12e0">Proposition CC 1.53</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bf9f23da1"><span class="env-head">Proposition CC 1.49.</span> <p>Let \(R\) be a commutative ring, let \(n\) be a natural number, and let \(x\) be an element of \(R\). Let \(\rho\) be a homomorphism from \(B_n\) to the invertible matrices of size \(n-1\) over \(R\).</p>
+<p>Suppose that for every \(i\) in \(\{1,\dots,n-1\}\) the matrix of \(\rho(\sigma_i)\) equals \(R_i(x)\) of <a href="#B9892139b">Definition CC 1.26</a>, of size \(n-1\).</p>
+<p>Let \(w\) be a word with letters in \(\{1,\dots,n-1\}\), and let \(L\) be a list of lists of integers of length at most \(n-1\). Suppose that every letter of \(w\) has index \(i\) with \(i\) at most the length of \(L\).</p>
+<p>Let \(c\) be the number of letters of \(w\) whose sign is false. Let \(v\) be the row vector of values of \(L\) in \(R^{n-1}\), as in <a href="#B121d6b62">Definition CC 1.47</a>.</p>
+<p>Then \(x^{c}\) times the product of \(v\) with the matrix of \(\rho\) at the braid of \(w\) equals the row vector of values of the action of \(w\) on \(L\), as in <a href="#B398d97dc">Definition CC 1.46</a>. Here each index is read as a natural number one less than it.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print; it serves to justify computing reduced Burau matrices of braid words through lists of integer coefficients, with negative powers of the parameter cleared.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.pow_smul_vecMul_mk</code> <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:247–281</span></summary><pre><code>/-- **Soundness of `redRun`.** For a homomorphism sending the generators to reduced Burau
+matrices, a row vector times the image of the braid of a word, times `x` to the number of
+negative letters, is computed by `redRun`. -/
+theorem pow_smul_vecMul_mk (x : R)
+    (ρ : Braid.BraidGroup n →* (Matrix (Fin (n - 1)) (Fin (n - 1)) R)ˣ)
+    (hρ : ∀ i : Fin (n - 1), (ρ (Braid.BraidGroup.σ i)).val = reducedMat x i)
+    (w : List (Fin (n - 1) × Bool)) (L : List (List ℤ)) (hL : L.length ≤ n - 1)
+    (hw : ∀ a ∈ w, a.1.val &lt; L.length) :
+    (x ^ w.countP (fun a =&gt; !a.2)) •
+        ((polyVec x L : Fin (n - 1) → R) ᵥ* (ρ (Braid.BraidGroup.mk n (FreeGroup.mk w))).val) =
+      polyVec x (redRun (w.map fun a =&gt; (a.1.val, a.2)) L) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We argue by induction on the word \(w\), and we prove the claim for all lists \(L\) that satisfy the hypotheses.</p>
+<p>Suppose first that \(w\) is empty. The braid of the empty word is \(1\), so \(\rho\) sends it to the identity matrix.</p>
+<p>There are no negative letters, so the power of \(x\) is \(x^0=1\). The action of the empty word on \(L\) is \(L\). So both sides equal the row vector of values of \(L\).</p>
+<p>Now let the word begin with a letter \((i,s)\) and continue with a word \(w'\). Assume the claim for \(w'\) and for every list.</p>
+<p>By <a href="#B398d97dc">Definition CC 1.46</a>, the action of the word on \(L\) first applies the action of the letter \((i,s)\) with the empty list before it. Call the resulting list \(L'\). The action of the word on \(L\) is the action of \(w'\) on \(L'\).</p>
+<p>The action of a letter does not change the length of a list. So \(L'\) has length at most \(n-1\), and the letters of \(w'\) still have indices within the length of \(L'\). The induction hypothesis therefore applies to \(w'\) and \(L'\).</p>
+<p>It shows that the row vector of values of the action of \(w'\) on \(L'\) is a product.</p>
+<p>The product is \(x^{c'}\) times the row vector of values of \(L'\) times the matrix of \(\rho\) at the braid of \(w'\). Here \(c'\) counts the negative letters of \(w'\).</p>
+<p>The braid of the word is the product of the braid of its first letter and the braid of \(w'\). So the matrix of \(\rho\) at the braid of the word is the product of the two matrices.</p>
+<p>Hence the product of a row vector with that matrix is computed in two steps. We first multiply by the matrix of the first letter, and then by the matrix of \(\rho\) at the braid of \(w'\).</p>
+<p>It remains to relate the row vector of values of \(L'\) to that of \(L\). We separate the two signs.</p>
+<p>Suppose that \(s\) is true. The first letter is \(\sigma_i\), and \(c=c'\).</p>
+<p>For a positive letter, a direct computation with the definition of the action of a letter shows that the values of \(L'\) are the values of \(L\) multiplied by \(R_i(x)\). This uses that \(i\) is at most the length of \(L\), and that this length is at most \(n-1\).</p>
+<p>By hypothesis the matrix of \(\rho(\sigma_i)\) is \(R_i(x)\). So the row vector of values of \(L'\) equals the row vector of values of \(L\) times the matrix of \(\rho(\sigma_i)\).</p>
+<p>Substituting this into the induction hypothesis gives the claim for the word, since \(c=c'\).</p>
+<p>Suppose now that \(s\) is false. The first letter is \(\sigma_i^{-1}\), and \(c=c'+1\).</p>
+<p>For a negative letter, a direct computation shows that the values of \(L'\) multiplied by \(R_i(x)\) equal \(x\) times the values of \(L\).</p>
+<p>The matrices of \(\rho(\sigma_i)\) and \(\rho(\sigma_i^{-1})\) multiply to the identity, because \(\rho\) is a homomorphism. Since the matrix of \(\rho(\sigma_i)\) is \(R_i(x)\), we multiply the last equality by the matrix of \(\rho(\sigma_i^{-1})\).</p>
+<p>This gives that the row vector of values of \(L'\) equals \(x\) times the product of the row vector of values of \(L\) with the matrix of \(\rho(\sigma_i^{-1})\).</p>
+<p>Substituting this into the induction hypothesis produces \(x^{c'}\cdot x=x^{c}\) times the product of the row vector of values of \(L\) with the matrix of the braid of the word. This is the claim for the word.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/ReducedVector.lean:247–281</span></summary><pre><code> by
+  induction w generalizing L with
+  | nil =&gt;
+    have h : (FreeGroup.mk ([] : List (Fin (n - 1) × Bool))) = 1 := rfl
+    simp [redRun, h]
+  | cons a w ih =&gt;
+    obtain ⟨i, s⟩ := a
+    have hi : i.val &lt; L.length := hw (i, s) List.mem_cons_self
+    have hrun : redRun (((i, s) :: w).map fun a =&gt; (a.1.val, a.2)) L =
+        redRun (w.map fun a =&gt; (a.1.val, a.2)) (redAt s [] i.val L) := rfl
+    rw [hrun, ← ih (redAt s [] i.val L) (by rw [length_redAt]; exact hL)
+      fun b hb =&gt; by rw [length_redAt]; exact hw b (List.mem_cons_of_mem _ hb),
+      mk_mk_cons, map_mul, Units.val_mul, ← Matrix.vecMul_vecMul]
+    cases s
+    · have h2 : (ρ (Braid.BraidGroup.σ i)).val * (ρ (Braid.BraidGroup.σ i)⁻¹).val = 1 := by
+        rw [← Units.val_mul, ← map_mul, mul_inv_cancel, map_one, Units.val_one]
+      have h1 : (polyVec x (redAt false [] i.val L) : Fin (n - 1) → R) =
+          x • ((polyVec x L : Fin (n - 1) → R) ᵥ* (ρ (Braid.BraidGroup.σ i)⁻¹).val) := by
+        rw [← Matrix.smul_vecMul, ← polyVec_redAt_false x i L hi hL, ← hρ, Matrix.vecMul_vecMul,
+          h2, Matrix.vecMul_one]
+      simp only [cond_false, List.countP_cons, Bool.not_false, if_true, pow_succ, mul_smul]
+      rw [h1, Matrix.smul_vecMul]
+    · simp only [cond_true, List.countP_cons, Bool.not_true, Bool.false_eq_true, if_false,
+        add_zero]
+      rw [polyVec_redAt_true x i L hi hL, hρ]</code></pre></details><p class="used">Used in <a href="#B9b9a12e0">Proposition CC 1.53</a>.</p></div></section><section class="sub mj"><h4>An explicit non-trivial braid in the kernel of the reduced Burau representation</h4><p class="pre">This section gives two explicit braid words of Bigelow on the first four generators and reads them on any number of strands at least five. It states that the two products of these words have the same reduced Burau matrix but are different braids.</p><div class="item definition"><div class="env definition" id="B265f072f"><aside class="flag"><b>Statement.</b> The word is described as \(\psi_1^{-1}\sigma_4\psi_1\) for a conjugating element \(\psi_1\), which is not expanded. The explicit list is the definition, and its middle letters are not a single \(\sigma_4\).</aside><span class="env-head">Definition CC 1.50.</span> <p><em>Bigelow's word \(A\)</em> is a word of 21 letters in the generators \(\sigma_1,\dots,\sigma_4\) and their inverses. It is given in the Lean as an explicit list, and the list is its definition.</p>
+<p>Read from the first letter to the last, the word is the following product.</p>
+\[\sigma_2^{-1}\sigma_3^{-1}\sigma_4^{-3}\sigma_2^{-1}\sigma_1^{-2}\sigma_2^{-1}\sigma_3\sigma_4\sigma_3^{-1}\sigma_2\sigma_1^{2}\sigma_2\sigma_4^{3}\sigma_3\sigma_2\]
+<p>In the Lean, <code>Burau.bigelowA</code> is an explicit list of 21 letters, each a generator number from 0 to 3 with a flag that is false for the inverse of that generator, with \(\sigma_k\) numbered \(k-1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.bigelowA</code> <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:27–31</span></summary><pre><code>/-- Bigelow's word `A = ψ₁⁻¹ σ₄ ψ₁`, with the generators numbered from `0`. -/
+def bigelowA : List (Fin 4 × Bool) :=
+  [(1, false), (2, false), (3, false), (3, false), (3, false), (1, false), (0, false), (0, false),
+   (1, false), (2, true), (3, true), (2, false), (1, true), (0, true), (0, true), (1, true),
+   (3, true), (3, true), (3, true), (2, true), (1, true)]</code></pre></details><p class="used">Used in <a href="#B9b9a12e0">Proposition CC 1.53</a>.</p></div><div class="item definition"><div class="env definition" id="B3d427efc"><span class="env-head">Definition CC 1.51.</span> <p><em>Bigelow's word \(B\)</em> is a word of 40 letters in the generators \(\sigma_1,\dots,\sigma_4\) and their inverses. It is given in the Lean as an explicit list, and the list is its definition.</p>
+<p>Read from the first letter to the last, the word is the following product.</p>
+\[\sigma_4^{-5}\sigma_1^{-1}\sigma_2^{-2}\sigma_1^{-2}\sigma_2^{-1}\sigma_1^{2}\sigma_2^{-1}\sigma_3^{-1}\sigma_4^{2}\sigma_3\sigma_2\sigma_1^{2}\sigma_2\sigma_3\sigma_4\sigma_4^{-1}\sigma_3\sigma_2\sigma_1^{-2}\sigma_2\sigma_1^{2}\sigma_2^{2}\sigma_1\sigma_4^{5}\]
+<p>In the Lean, <code>Burau.bigelowB</code> is an explicit list of 40 letters, each a generator number from 0 to 3 with a flag that is false for the inverse of that generator. The list spells out \(\psi_2^{-1}\sigma_4\sigma_3\sigma_2\sigma_1^2\sigma_2\sigma_3\sigma_4\psi_2\) letter by letter, with \(\sigma_k\) numbered \(k-1\), and \(\psi_2 = \sigma_4^{-1}\sigma_3\sigma_2\sigma_1^{-2}\sigma_2\sigma_1^2\sigma_2^2\sigma_1\sigma_4^5\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.bigelowB</code> <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:33–39</span></summary><pre><code>/-- Bigelow's word `B = ψ₂⁻¹ σ₄ σ₃ σ₂ σ₁² σ₂ σ₃ σ₄ ψ₂`, with the generators numbered from `0`. -/
+def bigelowB : List (Fin 4 × Bool) :=
+  [(3, false), (3, false), (3, false), (3, false), (3, false), (0, false), (1, false), (1, false),
+   (0, false), (0, false), (1, false), (0, true), (0, true), (1, false), (2, false), (3, true),
+   (3, true), (2, true), (1, true), (0, true), (0, true), (1, true), (2, true), (3, true),
+   (3, false), (2, true), (1, true), (0, false), (0, false), (1, true), (0, true), (0, true),
+   (1, true), (1, true), (0, true), (3, true), (3, true), (3, true), (3, true), (3, true)]</code></pre></details><p class="used">Used in <a href="#B9b9a12e0">Proposition CC 1.53</a>.</p></div><div class="item definition"><div class="env definition" id="Bd7f32554"><span class="env-head">Definition CC 1.52.</span> <p>Let \(n\ge 5\) and let \(w\) be a word whose letters are pairs of one of the first four generators and a sign. The <em>reading</em> of \(w\) on \(n\) strands is a word in the generators of \(B_n\).</p>
+<p>Each letter keeps its index and its sign. The index is regarded as an index of \(\sigma_1,\dots,\sigma_{n-1}\), which is possible because \(4\le n-1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Burau.castWord</code> <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:43–45</span></summary><pre><code>/-- A word on the first four generators, read on `n ≥ 5` strands. -/
+def castWord (hn : 5 ≤ n) (w : List (Fin 4 × Bool)) : List (Fin (n - 1) × Bool) :=
+  w.map fun a =&gt; (Fin.castLE (by omega) a.1, a.2)</code></pre></details><p class="used">Used in <a href="#B9b9a12e0">Proposition CC 1.53</a>.</p></div><div class="item proposition"><div class="env proposition" id="B9b9a12e0"><span class="env-head">Proposition CC 1.53.</span> <p>Let \(n\ge 5\). Let \(\beta_{AB}\) be the braid of \(B_n\) whose word is the reading on \(n\) strands, as in <a href="#Bd7f32554">Definition CC 1.52</a>, of the word \(A\) of <a href="#B265f072f">Definition CC 1.50</a> followed by the word \(B\) of <a href="#B3d427efc">Definition CC 1.51</a>.</p>
+<p>Let \(\beta_{BA}\) be the braid whose word is the reading of \(B\) followed by \(A\). Braids of words are as in <a href="#B6918f2e5">Definition CC 1.20</a>.</p>
+<p>Then \(\rho_n(\beta_{AB})=\rho_n(\beta_{BA})\), where \(\rho_n\) is the reduced Burau representation of <a href="#Bd09d5dca">Definition CC 1.23</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, for five strands this was first proved by Bigelow in the paper <em>The Burau representation is not faithful for n = 5</em> (1999), which gives an explicit commutator in the kernel on five strands. The statement here instead equates the images of the two products, and allows any \(n\ge 5\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.reducedBurau_bigelow_comm</code> <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:76–158</span></summary><pre><code>/-- Bigelow's two products have the same reduced Burau matrix on `n ≥ 5` strands. -/
+theorem reducedBurau_bigelow_comm (hn : 5 ≤ n) :
+    reducedBurau n (mk n (FreeGroup.mk (castWord hn (bigelowA ++ bigelowB)))) =
+      reducedBurau n (mk n (FreeGroup.mk (castWord hn (bigelowB ++ bigelowA)))) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(\rho\) for \(\rho_n\) and \(k=n-1\). The matrix of each generator is \(R_i(t)\) of size \(k\), by <code class="lo">Burau.reducedGeneratorMatrix_eq_reducedMat</code> and the definition of \(\rho\) in <a href="#Bd09d5dca">Definition CC 1.23</a>.</p>
+<p>Two matrices are equal when their rows are equal. The row \(j\) of a matrix \(M\) is the product \(e_jM\), where \(e_j\) is the row vector with a single entry \(1\) at the place \(j\).</p>
+<p>So it suffices to prove that \(e_j\) times the matrix of \(\rho(\beta_{AB})\) equals \(e_j\) times the matrix of \(\rho(\beta_{BA})\), for every place \(j\le k\). We split according to the place \(j\).</p>
+<p>Suppose first that \(j\le 5\). We choose a number \(N\in\{4,5\}\) with \(N\le k\) and \(j\le N\).</p>
+<p>If \(n=5\) we take \(N=4\), and then \(j\le k=4\). If \(n&gt;5\) we take \(N=5\).</p>
+<p>Let \(E\) be the list of \(N\) lists of integers with the list \([1]\) at the place \(j\) and the empty list at every other place. Its values at \(t\) give the vector \(e_j\).</p>
+<p>Indeed the value of \([1]\) is \(1\), and the value of the empty list is \(0\). The entries beyond the length of \(E\) are \(0\) by definition of the row vector of values.</p>
+<p>The letters of the words \(A\) and \(B\) have indices at most \(4\), and \(N\ge 4\). So every letter of their readings on \(n\) strands has index within the length of \(E\), and \(N\le k\).</p>
+<p>Hence <a href="#Bf9f23da1">Proposition CC 1.49</a> applies to the reading of \(AB\), with \(x=t\). It shows that \(t^{c}\) times \(e_j\) times the matrix of \(\rho(\beta_{AB})\) is the row vector of values of the action of the word \(AB\) on \(E\).</p>
+<p>Here \(c\) is the number of negative letters of the reading of \(AB\). Reading a word on more strands keeps its negative letters, so \(c=c_A+c_B\), where \(c_A\) and \(c_B\) count the negative letters of \(A\) and \(B\).</p>
+<p>In the same way, \(t^{c_B+c_A}\) times \(e_j\) times the matrix of \(\rho(\beta_{BA})\) is the row vector of values of the action of \(BA\) on \(E\).</p>
+<p>Since \(c_A+c_B=c_B+c_A\), both factors are the same power of \(t\). This power is a unit of \(\mathbb Z[t,t^{-1}]\), so we may cancel it.</p>
+<p>Hence it suffices to show that the two row vectors of values are equal. Compare their entries at a place \(p\).</p>
+<p>If \(p\le N\), a finite computation shows that the lists at the place \(p\) of the two actions agree up to trailing zeros. The computation is carried out for \(N=4\) and \(N=5\) and for every \(j\le N\).</p>
+<p>Lists that agree up to trailing zeros have equal values at \(t\). So the two entries agree.</p>
+<p>If \(p&gt;N\), then \(p\) exceeds the length of \(E\). The action of a word does not change the length of a list, so both entries are values of lists beyond the end, which are \(0\).</p>
+<p>Suppose now that \(j\ge 6\). We show that \(e_j\) is fixed by the matrix of every braid given by a word on the first four generators.</p>
+<p>Let \(\sigma_i\) be one of the first four generators, so \(i\le 4\). The entries of \(e_j\) at all places up to \(i+1\le 5\) vanish, because \(j\ge 6\).</p>
+<p>By <a href="#Bc1f99096">Lemma CC 1.48</a>, it follows that \(e_j\) times \(R_i(t)\) equals \(e_j\). So \(e_j\) times the matrix of \(\rho(\sigma_i)\) is \(e_j\).</p>
+<p>The same holds for \(\sigma_i^{-1}\). Multiply the equality \(e_j\rho(\sigma_i)=e_j\) by the matrix of \(\rho(\sigma_i^{-1})\) to get \(e_j=e_j\rho(\sigma_i^{-1})\).</p>
+<p>Now let \(w\) be any word on the first four generators. We show by induction on \(w\) that \(e_j\) times the matrix of \(\rho\) at the braid of the reading of \(w\) is \(e_j\).</p>
+<p>For the empty word the braid is \(1\), so the claim is clear. For a word with first letter \((i,s)\) and rest \(w'\), the braid is the product of the braid of the first letter and that of \(w'\).</p>
+<p>We first multiply \(e_j\) by the matrix of the first letter, which returns \(e_j\). We then use the claim for \(w'\).</p>
+<p>Applying this to the readings of \(AB\) and of \(BA\), we see that \(e_j\) is fixed by both matrices. So the two products \(e_j\rho(\beta_{AB})\) and \(e_j\rho(\beta_{BA})\) are both equal to \(e_j\).</p>
+<p>In both cases the rows of the two matrices agree, so \(\rho(\beta_{AB})=\rho(\beta_{BA})\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:76–158</span></summary><pre><code> by
+  have hρ : ∀ i : Fin (n - 1), (reducedBurau n (σ i)).val = reducedMat (T 1) i := fun i =&gt; by
+    rw [reducedBurau, lift_σ, IsUnit.unit_spec, reducedGeneratorMatrix_eq_reducedMat]
+  refine Units.ext (Matrix.ext fun j l =&gt; ?_)
+  suffices h : Pi.single j 1 ᵥ* (reducedBurau n
+        (mk n (FreeGroup.mk (castWord hn (bigelowA ++ bigelowB))))).val =
+      Pi.single j 1 ᵥ* (reducedBurau n
+        (mk n (FreeGroup.mk (castWord hn (bigelowB ++ bigelowA))))).val by
+    simpa [Matrix.single_one_vecMul] using congrFun h l
+  rcases lt_or_ge j.val 5 with hj | hj
+  · obtain ⟨N, hN, hNn, hjN⟩ : ∃ N ∈ [4, 5], N ≤ n - 1 ∧ j.val &lt; N := by
+      rcases eq_or_lt_of_le hn with h5 | h5
+      · exact ⟨4, by simp, by omega, by omega⟩
+      · exact ⟨5, by simp, by omega, hj⟩
+    have hN4 : 4 ≤ N := by simp at hN; omega
+    have hlen : (unitRow N j.val).length = N := by simp [unitRow]
+    have hmem : ∀ w : List (Fin 4 × Bool), ∀ a ∈ castWord hn w,
+        a.1.val &lt; (unitRow N j.val).length := by
+      intro w a ha
+      obtain ⟨b, _, rfl⟩ := List.mem_map.1 ha
+      have := b.1.isLt
+      simp only [hlen, Fin.val_castLE]
+      omega
+    have hunit : (polyVec (T 1) (unitRow N j.val) : Fin (n - 1) → LaurentPolynomial ℤ) =
+        Pi.single j 1 := by
+      funext p
+      rcases eq_or_ne p j with rfl | hp
+      · simp [polyVec, unitRow, List.getD, hjN, polyAt]
+      · have hp' : p.val ≠ j.val := fun e =&gt; hp (Fin.ext e)
+        rcases lt_or_ge p.val N with hpN | hpN
+        · simp [polyVec, unitRow, List.getD, hpN, hp, hp', polyAt]
+        · rw [polyVec, polyAt_getD_of_length_le (T 1 : LaurentPolynomial ℤ) _
+            (le_of_eq_of_le hlen hpN), Pi.single_eq_of_ne hp]
+    have e1 := pow_smul_vecMul_mk (T 1 : LaurentPolynomial ℤ) (reducedBurau n) hρ
+      (castWord hn (bigelowA ++ bigelowB)) (unitRow N j.val) (by omega) (hmem _)
+    have e2 := pow_smul_vecMul_mk (T 1 : LaurentPolynomial ℤ) (reducedBurau n) hρ
+      (castWord hn (bigelowB ++ bigelowA)) (unitRow N j.val) (by omega) (hmem _)
+    rw [hunit, map_val_castWord, countP_castWord, List.countP_append] at e1
+    rw [hunit, map_val_castWord, countP_castWord, List.countP_append, Nat.add_comm] at e2
+    have hu : IsUnit ((T 1 : LaurentPolynomial ℤ) ^
+        (bigelowA.countP (fun a =&gt; !a.2) + bigelowB.countP (fun a =&gt; !a.2))) :=
+      (isUnit_T 1).pow _
+    refine hu.smul_left_cancel.1 ?_
+    rw [e1, e2]
+    funext p
+    rcases lt_or_ge p.val N with hpN | hpN
+    · exact polyAt_eq_of_polyEqv _ _ _ (redRun_bigelow_eqv N hN j.val hjN p.val hpN)
+    · simp only [polyVec, polyAt_getD_redRun (T 1 : LaurentPolynomial ℤ) _ _
+        (le_of_eq_of_le hlen hpN)]
+  · have key : ∀ w : List (Fin 4 × Bool),
+        (Pi.single j 1 : Fin (n - 1) → LaurentPolynomial ℤ) ᵥ*
+          (reducedBurau n (mk n (FreeGroup.mk (castWord hn w)))).val = Pi.single j 1 := by
+      intro w
+      induction w with
+      | nil =&gt;
+        have h : (FreeGroup.mk (castWord hn [])) = 1 := rfl
+        simp [h]
+      | cons a w ih =&gt;
+        have hfix : (Pi.single j 1 : Fin (n - 1) → LaurentPolynomial ℤ) ᵥ*
+            (reducedBurau n (σ (Fin.castLE (by omega) a.1))).val = Pi.single j 1 := by
+          rw [hρ]
+          refine vecMul_reducedMat_of_eq_zero _ _ _ fun l hl =&gt; Pi.single_eq_of_ne ?_ _
+          rintro rfl
+          have := a.1.isLt
+          simp only [Fin.val_castLE] at hl
+          omega
+        obtain ⟨i, s⟩ := a
+        rw [show castWord hn ((i, s) :: w) = (Fin.castLE (by omega) i, s) :: castWord hn w
+          from rfl, mk_mk_cons, map_mul, Units.val_mul, ← Matrix.vecMul_vecMul]
+        suffices h : (Pi.single j 1 : Fin (n - 1) → LaurentPolynomial ℤ) ᵥ*
+            (reducedBurau n (bif s then σ (Fin.castLE (by omega) i)
+              else (σ (Fin.castLE (by omega) i))⁻¹)).val = Pi.single j 1 by
+          rw [h, ih]
+        cases s
+        · rw [cond_false]
+          conv_lhs =&gt; rw [← hfix]
+          rw [Matrix.vecMul_vecMul, ← Units.val_mul, ← map_mul, mul_inv_cancel, map_one,
+            Units.val_one, Matrix.vecMul_one]
+        · exact hfix
+    rw [key, key]</code></pre></details><p class="used">Used in <a href="#B0f06c085">Proposition CC 1.54</a>, <a href="#B0f98070d">Theorem CC 1.55</a>.</p></div><div class="item proposition"><div class="env proposition" id="B0f06c085"><span class="env-head">Proposition CC 1.54.</span> <p>Let \(n\ge 5\). Let \(\beta_{AB}\) and \(\beta_{BA}\) be the braids of <a href="#B9b9a12e0">Proposition CC 1.53</a>. Then \(\beta_{AB}\ne\beta_{BA}\) in \(B_n\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print as a separate result; it is a step of the proof that the Burau representation is unfaithful for \(n\ge 5\), by Bigelow in the paper <em>The Burau representation is not faithful for n = 5</em> (1999), where a non-trivial kernel element comes from two braids that do not commute.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.bigelow_not_comm</code> <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:171–184</span></summary><pre><code>/-- Bigelow's two braids do not commute on any number `n ≥ 5` of strands. -/
+theorem bigelow_not_comm (hn : 5 ≤ n) :
+    mk n (FreeGroup.mk (castWord hn (bigelowA ++ bigelowB))) ≠
+      mk n (FreeGroup.mk (castWord hn (bigelowB ++ bigelowA))) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We use <a href="#Bffe55065">Proposition CC 1.40</a>, with the dihedral group of order six as the group \(G\). Take the list \(L\) of five elements that consists of the identity, then a reflection three times, then a different reflection.</p>
+<p>The words are the readings of \(AB\) and of \(BA\) on \(n\) strands. Every letter of such a word has a generator index \(j\le 4\), and \(L\) has length \(5\). So each index is below the length of \(L\), as <a href="#Bffe55065">Proposition CC 1.40</a> requires.</p>
+<p>The indices of the readings are those of \(AB\) and \(BA\), because reading a word on more strands keeps each index. So the hypothesis of <a href="#Bffe55065">Proposition CC 1.40</a> becomes a statement about the two words on the first four generators.</p>
+<p>It states that the action of \(AB\) on \(L\) differs from the action of \(BA\) on \(L\), in the sense of <a href="#Bd0f71318">Definition CC 1.38</a>. This is a finite computation in the dihedral group of order six, and it shows that the two resulting lists differ.</p>
+<p>So <a href="#Bffe55065">Proposition CC 1.40</a> gives \(\beta_{AB}\ne\beta_{BA}\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:171–184</span></summary><pre><code> by
+  have hmem : ∀ w : List (Fin 4 × Bool), ∀ a ∈ castWord hn w,
+      a.1.val + 1 &lt; bigelowTuple.length := by
+    intro w a ha
+    obtain ⟨b, _, rfl⟩ := List.mem_map.1 ha
+    have := b.1.isLt
+    simp only [bigelowTuple, List.length_cons, List.length_nil, Fin.val_castLE]
+    omega
+  refine mk_mk_ne_of_hurwitzRun_ne _ _ bigelowTuple (hmem _) (hmem _) ?_
+  rw [map_val_castWord, map_val_castWord]
+  exact hurwitzRun_bigelow_ne</code></pre></details><p class="used">Used in <a href="#B0f98070d">Theorem CC 1.55</a>.</p></div><div class="item theorem"><div class="env theorem" id="B0f98070d"><aside class="flag"><b>Statement.</b> The statement only asserts that a non-trivial braid with trivial matrix exists.</aside><span class="env-head">Theorem CC 1.55.</span> <p>Let \(n\ge 5\). Then there is a braid \(\beta\) in \(B_n\) with \(\beta\ne 1\) such that \(\rho_n(\beta)\) is the identity matrix. Here \(\rho_n\) is the reduced Burau representation of <a href="#Bd09d5dca">Definition CC 1.23</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved in full by Bigelow in the paper <em>The Burau representation is not faithful for n = 5</em> (1999). Earlier, Moody had announced (1991) and proved (1993) unfaithfulness for \(n\ge 10\), and Long and Paton (1993) had proved it for \(n\ge 6\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Burau.exists_ne_one_reducedBurau_eq_one</code> <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:186–193</span></summary><pre><code>/-- **The reduced Burau representation is not faithful on five or more strands**: the commutator
+of Bigelow's two braids is not trivial and has the identity as its matrix. -/
+theorem exists_ne_one_reducedBurau_eq_one (hn : 5 ≤ n) :
+    ∃ β : Braid.BraidGroup n, β ≠ 1 ∧ reducedBurau n β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(\beta_{AB}\) and \(\beta_{BA}\) be the braids of <a href="#B9b9a12e0">Proposition CC 1.53</a>. We take \(\beta=\beta_{AB}\beta_{BA}^{-1}\).</p>
+<p>We first show that \(\beta\ne 1\). If \(\beta=1\), then \(\beta_{AB}=\beta_{BA}\). This contradicts <a href="#B0f06c085">Proposition CC 1.54</a>.</p>
+<p>Next, \(\rho_n\) is a homomorphism, so \(\rho_n(\beta)=\rho_n(\beta_{AB})\rho_n(\beta_{BA})^{-1}\).</p>
+<p>By <a href="#B9b9a12e0">Proposition CC 1.53</a>, we have \(\rho_n(\beta_{AB})=\rho_n(\beta_{BA})\). Hence \(\rho_n(\beta)=\rho_n(\beta_{BA})\rho_n(\beta_{BA})^{-1}\), which is the identity matrix.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Burau/BigelowKernel.lean:186–193</span></summary><pre><code>  ⟨mk n (FreeGroup.mk (castWord hn (bigelowA ++ bigelowB))) *
+      (mk n (FreeGroup.mk (castWord hn (bigelowB ++ bigelowA))))⁻¹,
+    fun h =&gt; bigelow_not_comm hn (mul_inv_eq_one.1 h),
+    by rw [map_mul, map_inv, reducedBurau_bigelow_comm hn, mul_inv_cancel]⟩</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["Burau.reducedBurau_injective_of_le_three", "B0389d8a1", "Theorem 1.1"], ["Burau.exists_ne_one_reducedBurau_eq_one_of_nine_le", "Bf794e231", "Theorem 1.2"], ["Burau.exists_ne_one_reducedBurau_eq_one_of_six_le", "Bb23fe182", "Theorem 1.3"], ["Burau.exists_ne_one_rowReducedBurau_five_eq_one", "Bc5ab50b3", "Theorem 1.4"], ["Burau.reducedBurau_injective_of_le_three_proved", "B87b8d0c4", "Theorem 1.5"], ["Burau.exists_ne_one_reducedBurau_eq_one_of_nine_le_proved", "Bd98af432", "Theorem 1.6"], ["Burau.exists_ne_one_reducedBurau_eq_one_of_six_le_proved", "B9fd3aaf4", "Theorem 1.7"], ["Burau.exists_ne_one_rowReducedBurau_five_eq_one_proved", "B013fe935", "Theorem 1.8"], ["Burau.atNegOne", "B78237b2e", "Definition 1.9"], ["Burau.detAtNegTwo", "B9503d00f", "Definition 1.10"], ["Burau.detAtNegTwo_σ", "B68b9ba86", "Lemma 1.11"], ["Burau.toSLThree", "Bccab6533", "Definition 1.12"], ["Burau.halfTwistThree", "Bb0afef7b", "Definition 1.13"], ["Burau.halfTwistThree_sq_mem_center", "Bb8281d65", "Lemma 1.14"], ["Burau.map_atNegOne_reducedBurau", "Bfcec843c", "Proposition 1.15"], ["Burau.mem_zpowers_of_toSLThree_eq_one", "Bec09b114", "Proposition 1.16"], ["Burau.injective_reducedBurau_of_le_three", "Bbf5ca809", "Theorem 1.17"], ["Braid.artinRelators", "B5e3767a6", "Definition 1.18"], ["Braid.BraidGroup", "B825e065b", "Definition 1.19"], ["Braid.BraidGroup.mk", "B6918f2e5", "Definition 1.20"], ["Braid.BraidGroup.σ", "B7e11457f", "Definition 1.21"], ["Braid.BraidGroup.lift", "Bbd873849", "Definition 1.22"], ["Burau.reducedBurau", "Bd09d5dca", "Definition 1.23"], ["Burau.alternatingSigns", "Bcaa175c5", "Definition 1.24"], ["Burau.rowReducedBurau", "Be249548c", "Definition 1.25"], ["Burau.reducedMat", "B9892139b", "Definition 1.26"], ["Braid.BraidGroup.reverse", "B02116810", "Definition 1.27"], ["Burau.rowReducedBurau_val_eq_transpose_reverse", "B78a62b27", "Lemma 1.28"], ["Burau.rowReducedBurau_eq_one_iff_reverse", "B55ba29dc", "Lemma 1.29"], ["FreeGroup.artinFun", "B2811c818", "Definition 1.30"], ["FreeGroup.artinInvFun", "B8e79aa43", "Definition 1.31"], ["FreeGroup.artinHom", "Ba1e00850", "Definition 1.32"], ["FreeGroup.artinInvHom", "Bc6af9542", "Definition 1.33"], ["FreeGroup.artinEquiv", "B6ec90311", "Definition 1.34"], ["Braid.artinAut", "B98d52366", "Definition 1.35"], ["Braid.artinLetter", "Bd2239f4b", "Definition 1.36"], ["Braid.hurwitzAt", "Babfbe3bd", "Definition 1.37"], ["Braid.hurwitzRun", "Bd0f71318", "Definition 1.38"], ["Braid.lift_getD_prod_artinLetter", "Bc7e6cc01", "Theorem 1.39"], ["Braid.BraidGroup.mk_mk_ne_of_hurwitzRun_ne", "Bffe55065", "Proposition 1.40"], ["Burau.polyAt", "Bf5e12dc6", "Definition 1.41"], ["Burau.polyAdd", "B84d30339", "Definition 1.42"], ["Burau.redKeep", "Bae0acaf0", "Definition 1.43"], ["Burau.redNew", "Be3f7d8b5", "Definition 1.44"], ["Burau.redAt", "B9ec048e5", "Definition 1.45"], ["Burau.redRun", "B398d97dc", "Definition 1.46"], ["Burau.polyVec", "B121d6b62", "Definition 1.47"], ["Burau.vecMul_reducedMat_of_eq_zero", "Bc1f99096", "Lemma 1.48"], ["Burau.pow_smul_vecMul_mk", "Bf9f23da1", "Proposition 1.49"], ["Burau.bigelowA", "B265f072f", "Definition 1.50"], ["Burau.bigelowB", "B3d427efc", "Definition 1.51"], ["Burau.castWord", "Bd7f32554", "Definition 1.52"], ["Burau.reducedBurau_bigelow_comm", "B9b9a12e0", "Proposition 1.53"], ["Burau.bigelow_not_comm", "B0f06c085", "Proposition 1.54"], ["Burau.exists_ne_one_reducedBurau_eq_one", "B0f98070d", "Theorem 1.55"]]</script><p class="used">Used in <a href="#Bd98af432">Theorem CC 1.6</a>, <a href="#B9fd3aaf4">Theorem CC 1.7</a>, <a href="#B013fe935">Theorem CC 1.8</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>9 of the 55 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-birman-brendle-braids-survey">Birman, Brendle (2004), Braids: a survey. <a href="https://arxiv.org/abs/math/0409205">https://arxiv.org/abs/math/0409205</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>action of the letter <a href="#B9ec048e5">CC 1.45</a></li><li>action of the word <a href="#B398d97dc">CC 1.46</a></li><li>action of the word <a href="#Bd0f71318">CC 1.38</a></li><li>Artin automorphism <a href="#B98d52366">CC 1.35</a></li><li>Artin automorphism <a href="#B6ec90311">CC 1.34</a></li><li>Artin endomorphism <a href="#Ba1e00850">CC 1.32</a></li><li>Artin generator <a href="#B7e11457f">CC 1.21</a></li><li>automorphism of a letter <a href="#Bd2239f4b">CC 1.36</a></li><li>Bigelow's word \(A\) <a href="#B265f072f">CC 1.50</a></li><li>Bigelow's word \(B\) <a href="#B3d427efc">CC 1.51</a></li><li>braid group <a href="#B825e065b">CC 1.19</a></li><li>Burau matrix <a href="#B9892139b">CC 1.26</a></li><li>determinant at \(t=-2\) <a href="#B9503d00f">CC 1.10</a></li><li>half twist <a href="#Bb0afef7b">CC 1.13</a></li><li>homomorphism determined by <a href="#Bbd873849">CC 1.22</a></li><li>homomorphism from \(B_3\) to \(\mathrm{SL}_2(\mathbb Z)\) <a href="#Bccab6533">CC 1.12</a></li><li>Hurwitz move <a href="#Babfbe3bd">CC 1.37</a></li><li>images of the generators under the Artin endomorphism <a href="#B2811c818">CC 1.30</a></li><li>images of the generators under the inverse Artin endomorphism <a href="#B8e79aa43">CC 1.31</a></li><li>inverse Artin endomorphism <a href="#Bc6af9542">CC 1.33</a></li><li>kept <a href="#Bae0acaf0">CC 1.43</a></li><li>matrix of alternating signs <a href="#Bcaa175c5">CC 1.24</a></li><li>new entry <a href="#Be3f7d8b5">CC 1.44</a></li><li>reading <a href="#Bd7f32554">CC 1.52</a></li><li>reduced Burau representation <a href="#Bd09d5dca">CC 1.23</a></li><li>reduced Burau representation in row form <a href="#Be249548c">CC 1.25</a></li><li>relators of Artin's presentation <a href="#B5e3767a6">CC 1.18</a></li><li>Reversal <a href="#B02116810">CC 1.27</a></li><li>row vector of values <a href="#B121d6b62">CC 1.47</a></li><li>specialisation at \(t=-1\) <a href="#B78237b2e">CC 1.9</a></li><li>sum <a href="#B84d30339">CC 1.42</a></li><li>value at \(x\) <a href="#Bf5e12dc6">CC 1.41</a></li><li>word map <a href="#B6918f2e5">CC 1.20</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

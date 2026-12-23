@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Nichols–Zoeller Theorem: Freeness over Hopf Subalgebras</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-ld-1">LD 1. Freeness of modules with a semilinear coaction</a></summary><ol><li><a href="#art-ld-1-1">1.1 Generators and a freeness criterion</a> <span class="n">4</span></li><li><a href="#art-ld-1-2">1.2 Skryabin's rank argument</a> <span class="n">3</span></li><li><a href="#art-ld-1-3">1.3 A Hopf algebra over a Hopf subalgebra</a> <span class="n">4</span></li></ol></details><details><summary><a href="#ch-ld-2">LD 2. The freeness theorem for Hopf subalgebras</a></summary><ol><li><a href="#art-ld-2-1">2.1 The statements of the theorem</a> <span class="n">3</span></li><li><a href="#art-ld-2-2">2.2 Hopf subalgebras and restricted structures</a> <span class="n">2</span></li><li><a href="#art-ld-2-3">2.3 Reduction to the semilinear coaction</a> <span class="n">4</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>The Nichols–Zoeller Theorem: Freeness over Hopf Subalgebras</h1><p class="by">The background for <em>Nichols–Zoeller freeness theorem</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="nichols-zoeller-freeness.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>A finite-dimensional Hopf algebra is free as a module over each of its Hopf subalgebras. This book proves that theorem, due to Nichols and Zoeller, together with the background it needs.</p><p>There are three main results, all in <a href="#art-ld-2-3">Section 2.3</a>:</p><ul><li><a href="#B3e661449">Theorem LD 2.7</a>, freeness as a left module (Nichols and Zoeller, 1989);</li><li><a href="#B7261ec68">Theorem LD 2.8</a>, freeness as a right module (Nichols and Zoeller, 1989);</li><li><a href="#B0bc2025e">Theorem LD 2.9</a>, the counterpart of Lagrange's theorem: the dimension of a Hopf subalgebra divides the dimension of the whole algebra (Nichols and Zoeller, 1989).</li></ul><p>The reader is assumed to know algebras over a field and their modules, including simple quotients, two-sided ideals, opposite algebras and tensor products. The basic language of Hopf algebras is also assumed: comultiplication, counit, antipode and homomorphisms of bialgebras. Hopf subalgebras are defined in the text.</p><p>The two chapters are read in order. <a href="#ch-ld-1">Chapter LD 1</a> is background and relies on no other chapter. It proves a freeness criterion modelled on the method of Skryabin (2007), <a href="#Bfaa566fe">Theorem LD 1.7</a>, for a module that carries a suitable semilinear map, and it shows that a Hopf algebra meets the required conditions over a Hopf subalgebra, on either side. <a href="#ch-ld-2">Chapter LD 2</a> holds the main results. It defines the notions needed to state them and obtains freeness by applying the criterion of the background chapter.</p><p>A reader who wants to see the goal first may begin with the definitions and statements of <a href="#ch-ld-2">Chapter LD 2</a>, and turn to <a href="#ch-ld-1">Chapter LD 1</a> when the proofs call for it. The left-handed argument is the one to follow first, since the right-handed one uses the corresponding statements over the opposite algebras.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>In the main results, \(H\) is a finite-dimensional Hopf algebra over a field \(k\). Its comultiplication, counit and antipode are written \(\Delta\), \(\varepsilon\) and \(S\).</p></li><li><p>A <em>Hopf subalgebra</em> of \(H\) is a subalgebra \(K\) such that \(\Delta\) sends \(K\) into the image of \(K\otimes_k K\) in \(H\otimes_k H\), and \(S\) sends \(K\) into \(K\). This is a property of \(K\), and it includes no condition on the counit.</p> <span class="at">(<a href="#B02a22947">Definition LD 2.4</a>)</span></li><li><p>The inclusion of a subalgebra \(K\) in \(H\) is written \(\iota_K\colon K\to H\).</p> <span class="at">(<a href="#B02a22947">Definition LD 2.4</a>)</span></li><li><p>A Hopf algebra structure on a subalgebra \(K\) of \(H\) is the <em>restricted structure</em> if the inclusion of \(K\) in \(H\) is a homomorphism of bialgebras that respects the antipodes. The operations of \(K\) are then those of \(H\), restricted to \(K\).</p> <span class="at">(<a href="#B7721affa">Definition LD 2.5</a>)</span></li><li><p>For a module \(M\) over an algebra \(A\), the tensor product \(M\otimes H\) is regarded as a module over \(A\otimes H\). For this action \(H\) need only be an algebra.</p> <span class="at">(<a href="#B385dad34">Definition LD 1.5</a>)</span></li><li><p>In the freeness criterion, \(\rho_A\) denotes the algebra map that accompanies the semilinear map from \(M\) into \(M\otimes H\).</p></li><li><p>A module is <em>free</em> if it has a basis. Freeness as a left module and freeness as a right module are stated separately.</p></li><li><p>The opposite algebras of \(H\) and \(K\) are written \(H^{\mathrm{op}}\) and \(K^{\mathrm{op}}\). Right-handed statements are treated by means of them.</p></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-ld-1">Chapter LD 1. Freeness of modules with a semilinear coaction</a><ol><li><a href="#art-ld-1-1">1.1 Generators and a freeness criterion</a> <span class="n">4</span></li><li><a href="#art-ld-1-2">1.2 Skryabin's rank argument</a> <span class="n">3</span></li><li><a href="#art-ld-1-3">1.3 A Hopf algebra over a Hopf subalgebra</a> <span class="n">4</span></li></ol></li><li><a href="#ch-ld-2">Chapter LD 2. The freeness theorem for Hopf subalgebras</a> <span class="role">main results</span><ol><li><a href="#art-ld-2-1">2.1 The statements of the theorem</a> <span class="n">3</span></li><li><a href="#art-ld-2-2">2.2 Hopf subalgebras and restricted structures</a> <span class="n">2</span></li><li><a href="#art-ld-2-3">2.3 Reduction to the semilinear coaction</a> <span class="n">4</span></li></ol></li></ol></section><section class="chap" id="ch-ld-1"><h2 class="mj"><span class="no">Chapter LD 1.</span> Freeness of modules with a semilinear coaction</h2><div class="mj"><div class="glue"><p>This chapter prepares the three main results of the book: the left and right forms of the Nichols–Zoeller theorem, <a href="#B3e661449">Theorem LD 2.7</a> and <a href="#B7261ec68">Theorem LD 2.8</a>, and the divisibility statement <a href="#B0bc2025e">Theorem LD 2.9</a>. It relies on no other chapter, so it is read first. All three main results are in <a href="#ch-ld-2">Chapter LD 2</a>, which derives them from the freeness of modules with a semilinear coaction established here.</p><p>The chapter has a general part and a part about Hopf algebras. The general part consists of <a href="#art-ld-1-1">Section 1.1</a> and <a href="#art-ld-1-2">Section 1.2</a> and leads to <a href="#Bfaa566fe">Theorem LD 1.7</a>, the result to look for first. The second part, <a href="#art-ld-1-3">Section 1.3</a>, supplies the generation and injectivity hypotheses of that theorem for a Hopf algebra over a subalgebra closed under the comultiplication and the antipode. Its principal items are <a href="#Bf1f0b8a5">Lemma LD 1.8</a> and <a href="#B432a7ceb">Lemma LD 1.10</a>, which concern generation in the left-handed and right-handed cases. Each is paired with a lemma on injectivity, <a href="#B1380091f">Lemma LD 1.9</a> and <a href="#B32b6b449">Lemma LD 1.11</a> respectively. A reader who wants to see the plan before the details can read these five statements first and return to the proofs afterwards.</p></div><div class="intro"><p>This chapter proves that a module with a semilinear coaction is free when it satisfies Skryabin's conditions. The argument counts generators through simple quotients. The chapter then shows that a Hopf algebra satisfies these conditions over a Hopf subalgebra, on the left and on the right. Chapter <a href="#ch-ld-2">LD 2</a> uses this to obtain its freeness theorems.</p>
+<p>The first section gives criteria for a finite-dimensional module over a finite-dimensional algebra to be generated by a given number of elements. They compare dimensions of spaces of module maps to simple quotients. They are <a href="#B093a4848">Proposition LD 1.1</a>, <a href="#B3f34ac84">Proposition LD 1.2</a> and <a href="#B58902b99">Proposition LD 1.3</a>. The last result of the section is <a href="#Bad76dc52">Proposition LD 1.4</a>. It gives freeness of a module from an isomorphism of a nonzero power of the module with a power of the algebra, when the algebra has a character.</p>
+<p>The second section defines the action of \(A\otimes H\) on \(M\otimes H\) in <a href="#B385dad34">Definition LD 1.5</a>. Here \(H\) is only an algebra. The section proves a linear independence criterion for generators in <a href="#B8d8128f5">Proposition LD 1.6</a>. It then proves Skryabin's freeness result, <a href="#Bfaa566fe">Theorem LD 1.7</a>. The module carries a semilinear map into \(M\otimes H\) whose image generates \(M\otimes H\) over \(A\otimes H\). The algebra map \(\rho_A\) is injective modulo every proper two-sided ideal, and \(A\) has a character. Then \(M\) has a basis as a left \(A\)-module.</p>
+<p>The third section treats a subalgebra \(K\) of a Hopf algebra \(H\). The flipped comultiplication generates \(H\otimes H\) over \(K\otimes H\), by <a href="#Bf1f0b8a5">Lemma LD 1.8</a>. The right-handed version over the opposite algebras generates \(H\otimes H^{\mathrm{op}}\), by <a href="#B432a7ceb">Lemma LD 1.10</a>. The section also proves that the coactions of \(K\) and of \(K^{\mathrm{op}}\) are injective after algebra maps to a nontrivial algebra, when \(\Delta\) maps \(K\) into \(K\otimes K\) and \(S\) maps \(K\) into \(K\). These statements are <a href="#B1380091f">Lemma LD 1.9</a> and <a href="#B32b6b449">Lemma LD 1.11</a>. They supply the hypotheses of the freeness result. This chapter relies on no result of another chapter.</p>
+<p>Throughout, \(k\) is a field. The letter \(A\) is the algebra acted on, \(M\), \(N\) and \(Q\) are left \(A\)-modules, and \(P\) is an ideal of \(A\). A module is a \(k\)-vector space with compatible actions. The letter \(\rho\) is a semilinear coaction, with \(\rho_A\) for the algebra and \(\rho_M\) for a module. A character is an algebra map \(\chi\colon A\to k\). In the coaction results \(H\) is a finite-dimensional algebra. In the last section \(H\) is a Hopf algebra and \(K\subseteq H\) is a subalgebra with inclusion \(\iota_K\). Rings are not assumed commutative, and \(\otimes\) is taken over \(k\).</p></div></div><section class="sec" id="art-ld-1-1"><h3 class="mj"><span class="no">1.1</span> Generators and a freeness criterion</h3><div class="mj"><div class="glue"><p>No coaction appears yet: the four propositions of this section concern only modules over an algebra. The first three are about the number of generators a module needs. The fourth, <a href="#Bad76dc52">Proposition LD 1.4</a>, passes from a power of a module back to the module itself, and this is the step that asks for a character of the algebra. The section uses nothing earlier. Its results are applied in <a href="#art-ld-1-2">Section 1.2</a>, where the module also carries a semilinear coaction.</p></div></div><section class="sub mj"><h4>Generators of modules over finite-dimensional algebras, and a freeness criterion</h4><p class="pre">This section gives criteria for a finite-dimensional module over a finite-dimensional algebra to be generated by a given number of elements. The criteria compare dimensions of spaces of module maps to simple quotients. The last result deduces freeness of a module from freeness of one of its powers over an algebra with a character.</p><div class="item proposition"><div class="env proposition" id="B093a4848"><span class="env-head">Proposition LD 1.1.</span> <p>Let \(k\) be a field and let \(A\) be a finite-dimensional \(k\)-algebra, a ring not assumed commutative. Let \(N\) be a finite-dimensional \(k\)-vector space that is also a left \(A\)-module, with compatible actions. The types of \(k\), \(A\) and \(N\) lie in universes \(u\), \(v\) and \(w\).</p><p>Let \(n\) be a natural number. Suppose that for every maximal proper \(A\)-submodule \(U\) of \(N\), the dimension \(\dim_k\operatorname{Hom}_A(N,N/U)\) is at most \(n\cdot\dim_k(N/U)\).</p>
+<p>Then there are elements \(e_0,\dots,e_{n-1}\) of \(N\) that generate \(N\) as an \(A\)-module.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a standard criterion for the number of generators of a module over a finite-dimensional algebra, written here with dimensions of Hom spaces. It serves the rank argument in the proof of Skryabin's freeness theorem for modules over comodule algebras (2007); we do not know who first stated it.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>SimpleQuotientHom.exists_span_eq_top</code> <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:191–266</span></summary><pre><code>/-- A module `N` is generated by `n` elements if `dim Hom(N, S) ≤ n * dim S` for each of its
+simple quotients `S`. -/
+theorem exists_span_eq_top (n : ℕ)
+    (h : ∀ U : Submodule A N, IsCoatom U → finrank k (N →ₗ[A] N ⧸ U) ≤ n * finrank k (N ⧸ U)) :
+    ∃ e : Fin n → N, Submodule.span A (Set.range e) = ⊤ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(N\) is finite-dimensional over \(k\), it is finitely generated over \(A\). Call a finite set \(s\) of maximal proper submodules of \(N\) <em>admissible</em> if the quotients \(N/U\) and \(N/U'\) are non-isomorphic for distinct \(U,U'\in s\).</p>
+<p>We first show that an admissible set has at most \(\dim_k N\) elements. Each quotient \(N/c\) with \(c\in s\) is a simple module, because \(c\) is maximal.</p>
+<p>By <code class="lo">SimpleQuotientHom.pi_surjective</code>, the quotient maps together send \(N\) onto the product of the modules \(N/c\). This uses that these simple modules are pairwise non-isomorphic.</p>
+<p>Each \(N/c\) is non-zero, so it has dimension at least \(1\). Therefore \(|s|\le\sum_{c\in s}\dim_k(N/c)\).</p>
+<p>The sum equals the dimension of the product, and the product is a quotient of \(N\). So the sum is at most \(\dim_k N\).</p>
+<p>The empty set is admissible, and the cardinalities are bounded. So we may choose an admissible set \(s\) of largest possible cardinality.</p>
+<p>For each \(c\in s\), the hypothesis bounds \(\dim_k\operatorname{Hom}_A(N,N/c)\) by \(n\cdot\dim_k(N/c)\). Hence <code class="lo">SimpleQuotientHom.exists_pi_hom_generators</code> applies to the simple module \(N/c\).</p>
+<p>It gives a number \(m_c\), a surjective \(A\)-linear map \(\Phi_c\) from \(N\) onto the product of \(m_c\) copies of \(N/c\), and elements \(y_{c,0},\dots,y_{c,n-1}\) of that product.</p>
+<p>Every \(A\)-linear map \(N\to N/c\) factors through \(\Phi_c\). Moreover, an \(A\)-linear map on the product that vanishes at all the \(y_{c,i}\) is zero.</p>
+<p>Since the maps \(\Phi_c\) are surjective and the quotients are pairwise non-isomorphic, <code class="lo">SimpleQuotientHom.pi_surjective</code> shows that the maps \(\Phi_c\), taken together, are surjective onto the product over \(c\in s\).</p>
+<p>So for each \(i\) there is \(e_i\in N\) with \(\Phi_c(e_i)=y_{c,i}\) for every \(c\in s\).</p>
+<p>We claim that \(e_0,\dots,e_{n-1}\) generate \(N\). Suppose not. Then their span lies in some maximal proper submodule \(U\).</p>
+<p>We show that \(N/U\) is isomorphic to \(N/c\) for some \(c\in s\). Suppose otherwise. Then \(U\notin s\), since \(N/U\) is isomorphic to itself.</p>
+<p>Moreover, \(s\cup\{U\}\) is admissible. The new quotient is non-isomorphic to all the old ones, and the old ones are pairwise non-isomorphic.</p>
+<p>This set has one more element than \(s\), which contradicts the choice of \(s\). So there are \(c\in s\) and an isomorphism \(g\colon N/U\to N/c\).</p>
+<p>The map \(g\circ(N\to N/U)\) is \(A\)-linear, so it factors as \(q\circ\Phi_c\) for some \(A\)-linear map \(q\) on the product.</p>
+<p>Each \(e_i\) lies in \(U\), so this composite vanishes at \(e_i\). Hence \(q(y_{c,i})=q(\Phi_c(e_i))=0\) for every \(i\).</p>
+<p>Therefore \(q=0\), and so \(g\circ(N\to N/U)=0\). Since \(g\) is injective, the quotient map \(N\to N/U\) is zero.</p>
+<p>This means \(U=N\), which contradicts the properness of \(U\). So \(e_0,\dots,e_{n-1}\) generate \(N\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:191–266</span></summary><pre><code> by
+  classical
+  have : Module.Finite A N := Module.Finite.of_restrictScalars_finite k A N
+  let P : Finset (Submodule A N) → Prop := fun s =&gt;
+    (∀ U ∈ s, IsCoatom U) ∧ ∀ U ∈ s, ∀ U' ∈ s, Nonempty ((N ⧸ U) ≃ₗ[A] N ⧸ U') → U = U'
+  have hcard : ∀ s, P s → s.card ≤ finrank k N := by
+    intro s hs
+    have : ∀ c : s, IsSimpleModule A (N ⧸ c.1) := fun c =&gt;
+      isSimpleModule_iff_isCoatom.2 (hs.1 _ c.2)
+    have hsurj := pi_surjective (A := A) (N := N) (S := fun c : s =&gt; N ⧸ c.1)
+      (fun c d hcd =&gt; Subtype.ext (hs.2 _ c.2 _ d.2 hcd)) (fun _ =&gt; 1)
+      (fun c =&gt; LinearMap.pi fun _ =&gt; c.1.mkQ)
+      (fun c y =&gt; by
+        obtain ⟨x, hx⟩ := c.1.mkQ_surjective (y 0)
+        exact ⟨x, funext fun i =&gt; by simpa [Subsingleton.elim i 0] using hx⟩)
+    calc s.card = ∑ _c : s, 1 := by simp
+      _ ≤ ∑ c : s, finrank k (Fin 1 → N ⧸ c.1) :=
+          Finset.sum_le_sum fun c _ =&gt; by
+            have := IsSimpleModule.nontrivial A (N ⧸ c.1)
+            rw [finrank_pi_fintype]
+            simpa [Nat.one_le_iff_ne_zero] using (finrank_pos (R := k) (M := N ⧸ c.1)).ne'
+      _ = finrank k (∀ c : s, Fin 1 → N ⧸ c.1) := (finrank_pi_fintype k).symm
+      _ ≤ finrank k N :=
+          LinearMap.finrank_le_finrank_of_surjective
+            (f := (LinearMap.pi fun c : s =&gt; LinearMap.pi fun _ : Fin 1 =&gt; c.1.mkQ).restrictScalars k)
+            hsurj
+  obtain ⟨s, hs, hmax⟩ : ∃ s, P s ∧ ∀ s', P s' → s'.card ≤ s.card := by
+    have hne : ∃ c, ∃ s, P s ∧ s.card = c := ⟨0, ∅, ⟨by simp, by simp⟩, rfl⟩
+    obtain ⟨c, hc⟩ := hne
+    obtain ⟨s, hs, hsc⟩ := Nat.findGreatest_spec (P := fun c =&gt; ∃ s, P s ∧ s.card = c)
+      (n := finrank k N) (by obtain ⟨t, ht, rfl⟩ := hc; exact hcard t ht) hc
+    exact ⟨s, hs, fun s' hs' =&gt; hsc ▸ Nat.le_findGreatest (hcard s' hs') ⟨s', hs', rfl⟩⟩
+  have : ∀ c : s, IsSimpleModule A (N ⧸ c.1) := fun c =&gt;
+    isSimpleModule_iff_isCoatom.2 (hs.1 _ c.2)
+  choose m Φ y hΦ hfac hgen using fun c : s =&gt;
+    exists_pi_hom_generators (k := k) (A := A) (N := N) (N ⧸ c.1) n (h _ (hs.1 _ c.2))
+  have hsurj := pi_surjective (A := A) (N := N) (S := fun c : s =&gt; N ⧸ c.1)
+    (fun c d hcd =&gt; Subtype.ext (hs.2 _ c.2 _ d.2 hcd)) m Φ hΦ
+  choose e he using fun i =&gt; hsurj fun c =&gt; y c i
+  refine ⟨e, ?_⟩
+  by_contra hne
+  obtain ⟨U, hU, hle⟩ := (eq_top_or_exists_le_coatom _).resolve_left hne
+  obtain ⟨c, ⟨g⟩⟩ : ∃ c : s, Nonempty ((N ⧸ U) ≃ₗ[A] N ⧸ c.1) := by
+    by_contra hnone
+    push Not at hnone
+    have hnot : ∀ U' ∈ s, ¬ Nonempty ((N ⧸ U) ≃ₗ[A] N ⧸ U') := fun U' hU' h' =&gt;
+      (hnone ⟨U', hU'⟩).false h'.some
+    have hUs : U ∉ s := fun hmem =&gt; hnot U hmem ⟨LinearEquiv.refl A _⟩
+    have hP : P (insert U s) := by
+      refine ⟨fun V hV =&gt; ?_, fun V hV V' hV' hiso =&gt; ?_⟩
+      · rcases Finset.mem_insert.1 hV with rfl | hV
+        exacts [hU, hs.1 V hV]
+      · rcases Finset.mem_insert.1 hV with hV | hV &lt;;&gt;
+          rcases Finset.mem_insert.1 hV' with hV' | hV'
+        · rw [hV, hV']
+        · exact absurd (by rw [hV] at hiso; exact hiso) (hnot V' hV')
+        · exact absurd (by rw [hV'] at hiso; exact ⟨hiso.some.symm⟩) (hnot V hV)
+        · exact hs.2 V hV V' hV' hiso
+    have := hmax _ hP
+    rw [Finset.card_insert_of_notMem hUs] at this
+    omega
+  obtain ⟨q, hq⟩ := hfac c (g.toLinearMap.comp U.mkQ)
+  have hq0 : q = 0 := hgen c q fun i =&gt; by
+    have hei : (g.toLinearMap.comp U.mkQ) (e i) = 0 := by
+      have : U.mkQ (e i) = 0 :=
+        (Submodule.Quotient.mk_eq_zero U).2 (hle (Submodule.subset_span (Set.mem_range_self i)))
+      simp [this]
+    rw [hq, LinearMap.comp_apply] at hei
+    rwa [← congrFun (he i) c]
+  rw [hq0, LinearMap.zero_comp] at hq
+  refine hU.1 (eq_top_iff.2 fun x _ =&gt; (Submodule.Quotient.mk_eq_zero U).1 ?_)
+  exact g.injective ((LinearMap.congr_fun hq x).trans g.map_zero.symm)</code></pre></details><p class="used">Used in <a href="#B3f34ac84">Proposition LD 1.2</a>, <a href="#Bad76dc52">Proposition LD 1.4</a>.</p></div><div class="item proposition"><div class="env proposition" id="B3f34ac84"><aside class="flag"><b>Statement.</b> The statement only requires \(N/U\) to be nontrivial, not simple, and \(\operatorname{End}_k\) is the ring of \(k\)-linear endomorphisms.</aside><span class="env-head">Proposition LD 1.2.</span> <p>Let \(k\) be a field and let \(A\) be a finite-dimensional \(k\)-algebra, a ring not assumed commutative. Let \(N\) be a finite-dimensional \(k\)-vector space that is also a left \(A\)-module, with compatible actions. The types of \(k\), \(A\) and \(N\) lie in universes \(u\), \(v\) and \(w\).</p><p>Suppose \(N\) is nontrivial. For a natural number \(t\), let \(N^t\) be the product of \(t\) copies of \(N\). The copies are indexed by \(\{0,\dots,t-1\}\). The algebra \(A\) acts in each coordinate.</p>
+<p>Then there exist natural numbers \(t\) and \(n\), an \(A\)-submodule \(U\) of \(N\), elements \(e_0,\dots,e_{n-1}\) of \(N^t\), and a \(k\)-linear map \(\psi\colon N^t\to\operatorname{End}_k(N/U)^n\) with five properties.</p>
+<ol>
+<li>\(0 &lt; t\).</li>
+<li>The quotient \(N/U\) is nontrivial.</li>
+<li>The elements \(e_0,\dots,e_{n-1}\) generate \(N^t\) as an \(A\)-module.</li>
+<li>For every \(a\in A\), every \(x\in N^t\) and every \(l\in\{0,\dots,n-1\}\), the component \(\psi(ax)_l\) equals \(\lambda_a\circ\psi(x)_l\), where \(\lambda_a\) is multiplication by \(a\) on \(N/U\).</li>
+<li>For every \(j\in\{0,\dots,n-1\}\), the value \(\psi(e_j)\) has the identity in coordinate \(j\) and \(0\) in all other coordinates.</li>
+</ol></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>SimpleQuotientHom.exists_pow_span_eq_top</code> <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:301–370</span></summary><pre><code>/-- A non-zero module `N` has a power with `n` generators and a surjection semilinear over the
+action on a simple quotient `S` of `N`, onto `(End S)ⁿ`, taking the generators to the standard
+basis. -/
+theorem exists_pow_span_eq_top [Nontrivial N] :
+    ∃ (t n : ℕ) (U : Submodule A N) (e : Fin n → Fin t → N)
+      (ψ : (Fin t → N) →ₗ[k] Fin n → Module.End k (N ⧸ U)),
+      0 &lt; t ∧ Nontrivial (N ⧸ U) ∧ Submodule.span A (Set.range e) = ⊤ ∧
+      (∀ (a : A) x l, ψ (a • x) l = Algebra.lsmul k k (N ⧸ U) a * ψ x l) ∧
+      ∀ i, ψ (e i) = Pi.single i 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(N\) is finite-dimensional over \(k\), it is finitely generated over \(A\). For a maximal proper submodule \(U\), put \(r(U)=\dim_k\operatorname{Hom}_A(N,N/U)/\dim_k(N/U)\), a rational number.</p>
+<p>We first show that \(r\) attains a largest value. The numerator is at most \(\dim_k\operatorname{Hom}_k(N,N)\), because \(\operatorname{Hom}_A(N,N/U)\) embeds into \(\operatorname{Hom}_k(N,N/U)\) and \(N/U\) is a quotient of \(N\).</p>
+<p>The denominator is at most \(\dim_k N\). So \(r\) takes finitely many values.</p>
+<p>There is at least one maximal proper submodule, because \(N\) is non-zero. Hence we may choose a maximal proper submodule \(U_0\) with \(r(U)\le r(U_0)\) for all maximal proper \(U\).</p>
+<p>The quotient \(N/U_0\) is simple and non-zero. Put \(t=\dim_k(N/U_0)\) and \(n=\dim_k\operatorname{Hom}_A(N,N/U_0)\). Then \(0&lt;t\).</p>
+<p>Next, let \(T\) be a finite-dimensional \(A\)-module. The sum map identifies \(\operatorname{Hom}_A(N^t,T)\) with the product of \(t\) copies of \(\operatorname{Hom}_A(N,T)\). Here <code class="lo">SimpleQuotientHom.finiteDimensional_hom</code> gives finite dimensionality.</p>
+<p>Therefore \(\dim_k\operatorname{Hom}_A(N^t,T)=t\cdot\dim_k\operatorname{Hom}_A(N,T)\).</p>
+<p>We now apply <a href="#B093a4848">Proposition LD 1.1</a> to the module \(N^t\) and the number \(n\). Let \(U\) be a maximal proper submodule of \(N^t\). Then \(N^t/U\) is simple.</p>
+<p>Some coordinate inclusion \(N\to N^t\) has non-zero composite with the quotient map \(N^t\to N^t/U\). Otherwise the quotient map would vanish on all of \(N^t\), and \(U\) would be \(N^t\).</p>
+<p>Call this composite \(g\). It is non-zero into a simple module, so it is surjective. Hence \(N/\ker g\) is isomorphic to \(N^t/U\), and \(\ker g\) is maximal.</p>
+<p>By the choice of \(U_0\), we have \(r(\ker g)\le n/t\). Clearing denominators gives \(t\cdot\dim_k\operatorname{Hom}_A(N,N/\ker g)\le n\cdot\dim_k(N/\ker g)\).</p>
+<p>By <code class="lo">SimpleQuotientHom.finrank_hom_congr</code>, the dimension of \(\operatorname{Hom}_A(N,-)\) is unchanged when we replace \(N/\ker g\) by the isomorphic module \(N^t/U\).</p>
+<p>So \(\dim_k\operatorname{Hom}_A(N^t,N^t/U)=t\cdot\dim_k\operatorname{Hom}_A(N,N^t/U)\) is at most \(n\cdot\dim_k(N^t/U)\).</p>
+<p>This is the hypothesis of <a href="#B093a4848">Proposition LD 1.1</a>. It gives elements \(e_0,\dots,e_{n-1}\) of \(N^t\) that generate \(N^t\) as an \(A\)-module.</p>
+<p>Finally, let \(S=N/U_0\). The dimension count above gives \(\dim_k\operatorname{Hom}_A(N^t,S)=t\cdot n=n\cdot\dim_k S\).</p>
+<p>By <code class="lo">SimpleQuotientHom.exists_semilinear_of_span</code>, a generating family with this dimension count yields a \(k\)-linear map \(\psi\colon N^t\to\operatorname{End}_k(S)^n\). It is semilinear over \(A\) and sends \(e_i\) to the \(i\)-th standard basis vector.</p>
+<p>Together with \(0&lt;t\), the non-triviality of \(N/U_0\) and the generation of \(N^t\), this gives all five properties.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:301–370</span></summary><pre><code> by
+  classical
+  have : Module.Finite A N := Module.Finite.of_restrictScalars_finite k A N
+  let r : Submodule A N → ℚ := fun U =&gt; (finrank k (N →ₗ[A] N ⧸ U) : ℚ) / finrank k (N ⧸ U)
+  obtain ⟨U₀, hU₀, hmax⟩ :
+      ∃ U₀ : Submodule A N, IsCoatom U₀ ∧ ∀ U, IsCoatom U → r U ≤ r U₀ := by
+    have hfin : (r '' {U | IsCoatom U}).Finite := by
+      refine Set.Finite.subset ((Set.finite_Iic (finrank k (N →ₗ[k] N))).image2
+        (fun (p q : ℕ) =&gt; (p : ℚ) / q) (Set.finite_Iic (finrank k N))) ?_
+      rintro _ ⟨U, -, rfl⟩
+      refine Set.mem_image2_of_mem (Set.mem_Iic.2 ?_) (Set.mem_Iic.2 ?_)
+      · refine (LinearMap.finrank_le_finrank_of_injective
+          (f := LinearMap.restrictScalarsₗ k A N (N ⧸ U) k)
+          (LinearMap.restrictScalars_injective k)).trans ?_
+        rw [finrank_linearMap, finrank_linearMap]
+        exact Nat.mul_le_mul_left _ (LinearMap.finrank_le_finrank_of_surjective
+          (f := U.mkQ.restrictScalars k) U.mkQ_surjective)
+      · exact LinearMap.finrank_le_finrank_of_surjective
+          (f := U.mkQ.restrictScalars k) U.mkQ_surjective
+    have hne : (r '' {U | IsCoatom U}).Nonempty := by
+      obtain ⟨U, hU, -⟩ :=
+        (eq_top_or_exists_le_coatom (⊥ : Submodule A N)).resolve_left bot_ne_top
+      exact ⟨_, U, hU, rfl⟩
+    obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hmax⟩ := Set.exists_max_image _ id hfin hne
+    exact ⟨U₀, hU₀, fun U hU =&gt; hmax _ ⟨U, hU, rfl⟩⟩
+  have : IsSimpleModule A (N ⧸ U₀) := isSimpleModule_iff_isCoatom.2 hU₀
+  have hntv := IsSimpleModule.nontrivial A (N ⧸ U₀)
+  set t := finrank k (N ⧸ U₀) with ht
+  set n := finrank k (N →ₗ[A] N ⧸ U₀) with hn
+  have htpos : 0 &lt; t := finrank_pos
+  have hpow : ∀ (T : Type w) [AddCommGroup T] [Module k T] [Module A T] [IsScalarTower k A T]
+      [FiniteDimensional k T],
+      finrank k ((Fin t → N) →ₗ[A] T) = t * finrank k (N →ₗ[A] T) := by
+    intro T _ _ _ _ _
+    have := finiteDimensional_hom (k := k) (A := A) (N := N) T
+    rw [← (LinearMap.lsum A (fun _ : Fin t =&gt; N) k).finrank_eq, finrank_pi_fintype]
+    simp
+  obtain ⟨e, he⟩ := exists_span_eq_top (k := k) (A := A) (N := Fin t → N) n fun U hU =&gt; by
+    have : IsSimpleModule A ((Fin t → N) ⧸ U) := isSimpleModule_iff_isCoatom.2 hU
+    obtain ⟨j, hj⟩ : ∃ j, U.mkQ.comp (LinearMap.single A (fun _ : Fin t =&gt; N) j) ≠ 0 := by
+      by_contra h
+      push Not at h
+      refine hU.1 ?_
+      rw [← U.ker_mkQ, LinearMap.ker_eq_top]
+      exact LinearMap.pi_ext fun j y =&gt; LinearMap.congr_fun (h j) y
+    let g := U.mkQ.comp (LinearMap.single A (fun _ : Fin t =&gt; N) j)
+    let g' := g.quotKerEquivOfSurjective (LinearMap.surjective_of_ne_zero hj)
+    have hker : IsCoatom (LinearMap.ker g) := by
+      rw [← isSimpleModule_iff_isCoatom]
+      exact IsSimpleModule.congr g'
+    have hq : (0 : ℚ) &lt; finrank k (N ⧸ LinearMap.ker g) := by
+      have := isSimpleModule_iff_isCoatom.2 hker
+      have := IsSimpleModule.nontrivial A (N ⧸ LinearMap.ker g)
+      exact_mod_cast finrank_pos
+    have hle := hmax _ hker
+    simp only [r] at hle
+    rw [div_le_div_iff₀ hq (by exact_mod_cast htpos)] at hle
+    rw [hpow, ← finrank_hom_congr g', ← (g'.restrictScalars k).finrank_eq, mul_comm t]
+    exact_mod_cast hle
+  obtain ⟨ψ, hψ, hψe⟩ := exists_semilinear_of_span (k := k) (S := N ⧸ U₀) e he (by
+    rw [hpow, ← hn, ← ht, mul_comm])
+  exact ⟨t, n, U₀, e, ψ, htpos, hntv, he, hψ, hψe⟩</code></pre></details><p class="used">Used in <a href="#B58902b99">Proposition LD 1.3</a>.</p></div><div class="item proposition"><div class="env proposition" id="B58902b99"><aside class="flag"><b>Hypotheses.</b> The ideal \(P\) is a left ideal of \(A\), and a separate hypothesis requires it to be two-sided.</aside><span class="env-head">Proposition LD 1.3.</span> <p>Let \(k\) be a field and let \(A\) be a finite-dimensional \(k\)-algebra, a ring not assumed commutative. Let \(N\) be a finite-dimensional \(k\)-vector space that is also a left \(A\)-module, with compatible actions. The types of \(k\), \(A\) and \(N\) lie in universes \(u\), \(v\) and \(w\).</p><p>Suppose \(N\) is nontrivial. For a natural number \(t\), let \(N^t\) be the product of \(t\) copies of \(N\). The copies are indexed by \(\{0,\dots,t-1\}\). The algebra \(A\) acts in each coordinate.</p>
+<p>Then there exist natural numbers \(t\) and \(n\), elements \(g_0,\dots,g_{n-1}\) of \(N^t\), a left ideal \(P\) of \(A\), and an \(A\)-submodule \(W\) of \(N^t\) with six properties.</p>
+<ol>
+<li>\(0 &lt; t\).</li>
+<li>The elements \(g_0,\dots,g_{n-1}\) generate \(N^t\) as an \(A\)-module.</li>
+<li>The ideal \(P\) is two-sided.</li>
+<li>\(P\ne A\).</li>
+<li>Every element of \(P\) sends every element of the quotient \(N^t/W\) to \(0\).</li>
+<li>\(\dim_k(N^t/W)=n\cdot\dim_k(A/P)\), where \(P\) is regarded as a \(k\)-subspace of \(A\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print in this form; it is a step of the proof by Skryabin (2007) of his freeness theorem for modules over comodule algebras. It finds a power of the module whose number of generators is matched exactly by a quotient killed by a proper two-sided ideal.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>SimpleQuotientHom.exists_pow_quotient</code> <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:372–436</span></summary><pre><code>/-- A non-zero module `N` has a power generated by `n` elements with a quotient that is killed
+by a proper two-sided ideal `P` and has dimension `n * dim (A ⧸ P)`. -/
+theorem exists_pow_quotient [Nontrivial N] :
+    ∃ (t n : ℕ) (g : Fin n → Fin t → N) (P : Ideal A) (W : Submodule A (Fin t → N)),
+      0 &lt; t ∧ Submodule.span A (Set.range g) = ⊤ ∧ P.IsTwoSided ∧ P ≠ ⊤ ∧
+      (∀ a ∈ P, ∀ m : (Fin t → N) ⧸ W, a • m = 0) ∧
+      finrank k ((Fin t → N) ⧸ W) = n * finrank k (A ⧸ P.restrictScalars k) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We apply <a href="#B3f34ac84">Proposition LD 1.2</a> to \(N\). It gives \(t\), \(n\), a submodule \(U\) of \(N\), generators \(g_0,\dots,g_{n-1}\) of \(N^t\), and a semilinear map \(\psi\colon N^t\to\operatorname{End}_k(N/U)^n\).</p>
+<p>Let \(\pi\colon A\to\operatorname{End}_k(N/U)\) be the algebra map describing the action of \(A\) on \(N/U\). Put \(P=\ker\pi\).</p>
+<p>As the kernel of a ring homomorphism, \(P\) is a two-sided ideal. It is proper because \(\pi(1)\) is the identity and \(N/U\) is non-trivial.</p>
+<p>Let \(W\) be the set of \(x\in N^t\) with \(\psi(x)=0\). It contains \(0\) and is closed under addition because \(\psi\) is additive.</p>
+<p>It is closed under the action of \(A\). Indeed, if \(\psi(x)=0\), then each component of \(\psi(ax)\) is the product of \(\pi(a)\) with a component of \(\psi(x)\), which is \(0\). So \(W\) is an \(A\)-submodule.</p>
+<p>Let \(\Lambda\colon A^n\to\operatorname{End}_k(N/U)^n\) apply \(\pi\) in each coordinate. We claim that \(\psi(\sum_i c_ig_i)=\Lambda(c)\) for every \(c\in A^n\).</p>
+<p>Fix a coordinate \(l\). By semilinearity, the \(l\)-th component of \(\psi(c_ig_i)\) is \(\pi(c_i)\) times the \(l\)-th component of \(\psi(g_i)\).</p>
+<p>That component is the identity if \(i=l\) and \(0\) otherwise. So the sum over \(i\) leaves \(\pi(c_l)\), which is the \(l\)-th component of \(\Lambda(c)\).</p>
+<p>Consequently the image of \(\psi\) equals the image of \(\Lambda\). The elements \(g_i\) generate \(N^t\), so every \(x\) has the form \(\sum_i c_ig_i\), and \(\psi(x)=\Lambda(c)\). Conversely, \(\Lambda(c)=\psi(\sum_ic_ig_i)\).</p>
+<p>The properties \(0&lt;t\), the generation by the \(g_i\), the two-sidedness of \(P\) and \(P\ne A\) have now been shown.</p>
+<p>Next, let \(a\in P\) and \(x\in N^t\). Each component of \(\psi(ax)\) is \(\pi(a)\) times a component of \(\psi(x)\), and \(\pi(a)=0\). So \(ax\in W\), and \(a\) sends every element of \(N^t/W\) to \(0\).</p>
+<p>For the dimension, \(W\) is the kernel of \(\psi\). So \(N^t/W\) is isomorphic to the image of \(\psi\), which is the image of \(\Lambda\).</p>
+<p>The map \(\pi\) vanishes on \(P\), so it induces a \(k\)-linear map \(\pi'\colon A/P\to\operatorname{End}_k(N/U)\). This map is injective, because \(P\) is the whole kernel of \(\pi\).</p>
+<p>Let \(L\colon(A/P)^n\to\operatorname{End}_k(N/U)^n\) apply \(\pi'\) in each coordinate. Then \(L\) is injective.</p>
+<p>The image of \(L\) equals the image of \(\Lambda\), because \(A\to A/P\) is surjective. Hence \(\dim_k(N^t/W)=\dim_k(A/P)^n=n\cdot\dim_k(A/P)\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:372–436</span></summary><pre><code> by
+  classical
+  obtain ⟨t, n, U, g, ψ, ht, hU, hg, hψ, hψe⟩ := exists_pow_span_eq_top (k := k) (A := A) (N := N)
+  let π : A →ₐ[k] Module.End k (N ⧸ U) := Algebra.lsmul k k (N ⧸ U)
+  let P : Ideal A := RingHom.ker π
+  let W : Submodule A (Fin t → N) :=
+    { carrier := {x | ψ x = 0}
+      add_mem' := fun {x y} hx hy =&gt; by
+        simp only [Set.mem_ofPred_eq, map_add] at hx hy ⊢
+        rw [hx, hy, add_zero]
+      zero_mem' := map_zero ψ
+      smul_mem' := fun a x hx =&gt; funext fun l =&gt; by
+        simp only [Set.mem_ofPred_eq] at hx
+        rw [hψ, hx, Pi.zero_apply, mul_zero] }
+  let Λ : (Fin n → A) →ₗ[k] Fin n → Module.End k (N ⧸ U) :=
+    LinearMap.pi fun l =&gt; π.toLinearMap.comp (LinearMap.proj l)
+  have hcomp : ∀ c : Fin n → A, ψ (∑ i, c i • g i) = Λ c := fun c =&gt; by
+    funext l
+    rw [map_sum, Finset.sum_apply, Finset.sum_eq_single l]
+    · simp [hψ, hψe, Λ, π]
+    · intro i _ hi
+      rw [hψ, hψe, Pi.single_eq_of_ne (Ne.symm hi), mul_zero]
+    · simp
+  have hrange : LinearMap.range ψ = LinearMap.range Λ := by
+    refine le_antisymm ?_ ?_
+    · rintro _ ⟨x, rfl⟩
+      obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun A).1
+        (hg ▸ Submodule.mem_top : x ∈ Submodule.span A (Set.range g))
+      exact ⟨c, (hcomp c).symm⟩
+    · rintro _ ⟨c, rfl⟩
+      exact ⟨_, hcomp c⟩
+  refine ⟨t, n, g, P, W, ht, hg, inferInstanceAs (RingHom.ker π).IsTwoSided,
+    RingHom.ker_ne_top π, ?_, ?_⟩
+  · intro a ha m
+    obtain ⟨x, rfl⟩ := W.mkQ_surjective m
+    rw [← map_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+    refine funext fun l =&gt; ?_
+    rw [hψ]
+    exact (congrArg (· * ψ x l) (show π a = 0 from ha)).trans (zero_mul _)
+  · have h1 : finrank k ((Fin t → N) ⧸ W) = finrank k (LinearMap.range Λ) := by
+      rw [← hrange, ← ψ.quotKerEquivRange.finrank_eq,
+        ← (Submodule.Quotient.restrictScalarsEquiv k W).finrank_eq]
+      exact (Submodule.quotEquivOfEq _ _ (Submodule.ext fun x =&gt; Iff.rfl)).finrank_eq
+    let π' : (A ⧸ P.restrictScalars k) →ₗ[k] Module.End k (N ⧸ U) :=
+      (P.restrictScalars k).liftQ π.toLinearMap fun a ha =&gt; ha
+    let L : (Fin n → A ⧸ P.restrictScalars k) →ₗ[k] Fin n → Module.End k (N ⧸ U) :=
+      LinearMap.pi fun l =&gt; π'.comp (LinearMap.proj l)
+    have hπ' : Function.Injective π' := LinearMap.ker_eq_bot.1
+      (Submodule.ker_liftQ_eq_bot _ _ _ fun a ha =&gt; ha)
+    have hL : Function.Injective L := fun x y h =&gt; funext fun l =&gt; hπ' (congrFun h l)
+    have hLr : LinearMap.range L = LinearMap.range Λ := by
+      refine le_antisymm ?_ ?_
+      · rintro _ ⟨x, rfl⟩
+        choose c hc using fun l =&gt; (P.restrictScalars k).mkQ_surjective (x l)
+        exact ⟨c, funext fun l =&gt; congrArg π' (hc l)⟩
+      · rintro _ ⟨c, rfl⟩
+        exact ⟨fun l =&gt; (P.restrictScalars k).mkQ (c l), rfl⟩
+    rw [h1, ← hLr, ← (LinearEquiv.ofInjective L hL).finrank_eq, finrank_pi_fintype,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]</code></pre></details><p class="used">Used in <a href="#Bfaa566fe">Theorem LD 1.7</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bad76dc52"><span class="env-head">Proposition LD 1.4.</span> <p>Let \(k\) be a field and let \(A\) be a finite-dimensional \(k\)-algebra, a ring not assumed commutative. Let \(N\) be a finite-dimensional \(k\)-vector space that is also a left \(A\)-module, with compatible actions. The types of \(k\), \(A\) and \(N\) lie in universes \(u\), \(v\) and \(w\).</p><p>Let \(\chi\colon A\to k\) be an algebra homomorphism. Let \(t\) and \(n\) be natural numbers with \(0 &lt; t\). Let \(N^t\) be the product of \(t\) copies of \(N\) and \(A^n\) the product of \(n\) copies of \(A\), each with \(A\) acting in every coordinate.</p>
+<p>Let \(e\colon N^t\to A^n\) be an isomorphism of left \(A\)-modules. Then \(N\) has a basis as a left \(A\)-module.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a standard consequence of the Krull–Schmidt theorem, with the character used to show that \(t\) divides \(n\). It is also the case \(Q=\ker\chi\) of Lemma 2.4 of Skryabin (2007), which is proved by comparing lengths.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>SimpleQuotientHom.free_of_pow_linearEquiv</code> <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:438–490</span></summary><pre><code>/-- Over an algebra with a character, a module with a non-zero power that is free is free. -/
+theorem free_of_pow_linearEquiv (χ : A →ₐ[k] k) {t n : ℕ} (ht : 0 &lt; t)
+    (e : (Fin t → N) ≃ₗ[A] Fin n → A) : Module.Free A N :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(T\) be any finite-dimensional \(A\)-module. We first show that \(t\cdot\dim_k\operatorname{Hom}_A(N,T)=n\cdot\dim_k T\).</p>
+<p>By <code class="lo">SimpleQuotientHom.finiteDimensional_hom</code>, the spaces \(\operatorname{Hom}_A(N,T)\) and \(\operatorname{Hom}_A(A,T)\) are finite-dimensional. The sum map shows \(\dim_k\operatorname{Hom}_A(N^t,T)=t\cdot\dim_k\operatorname{Hom}_A(N,T)\).</p>
+<p>Likewise \(\dim_k\operatorname{Hom}_A(A^n,T)=n\cdot\dim_k\operatorname{Hom}_A(A,T)\), and \(\operatorname{Hom}_A(A,T)\) is identified with \(T\). So it has dimension \(n\cdot\dim_k T\).</p>
+<p>The isomorphism \(e\) identifies the two Hom spaces, by composing with \(e\) or with its inverse. Hence the two dimensions agree.</p>
+<p>Now let \(S=A/\ker\chi\). The character \(\chi\) is surjective, since \(\chi(c\cdot 1)=c\). So \(S\) is isomorphic to \(k\) as a \(k\)-space, and \(\dim_k S=1\).</p>
+<p>Put \(r=\dim_k\operatorname{Hom}_A(N,S)\). Applying the identity above to \(S\) gives \(t\cdot r=n\). Here <code class="lo">SimpleQuotientHom.finrank_hom_congr</code> transfers the dimension across the universe-lifting isomorphism.</p>
+<p>We next apply <a href="#B093a4848">Proposition LD 1.1</a> with the number \(r\). Let \(U\) be a maximal proper submodule of \(N\). The identity above for \(T=N/U\) gives \(t\cdot\dim_k\operatorname{Hom}_A(N,N/U)=n\cdot\dim_k(N/U)\).</p>
+<p>Since \(n=tr\) and \(0&lt;t\), cancelling \(t\) gives \(\dim_k\operatorname{Hom}_A(N,N/U)=r\cdot\dim_k(N/U)\), which is in particular at most that.</p>
+<p>So there are elements \(b_0,\dots,b_{r-1}\) that generate \(N\). Let \(p\colon A^r\to N\) send \((c_i)\) to \(\sum_ic_ib_i\). This map is \(A\)-linear and surjective.</p>
+<p>Next we compare dimensions. The isomorphism \(e\) gives \(t\cdot\dim_k N=n\cdot\dim_k A\). Substituting \(n=tr\) and cancelling \(t\) gives \(\dim_k N=r\cdot\dim_k A=\dim_k A^r\).</p>
+<p>Mathlib's <code>LinearMap.injective_iff_surjective_of_finrank_eq_finrank</code> says that a linear map between spaces of equal finite dimension is injective if and only if it is surjective.</p>
+<p>So \(p\) is also injective, hence an isomorphism of \(A\)-modules \(A^r\to N\). Since \(A^r\) has a basis, so does \(N\), by Mathlib's <code>Module.Free.of_equiv</code>.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/SimpleQuotientHom.lean:438–490</span></summary><pre><code> by
+  classical
+  have hpow : ∀ (T : Type (max u v w)) [AddCommGroup T] [Module k T] [Module A T]
+      [IsScalarTower k A T] [FiniteDimensional k T],
+      t * finrank k (N →ₗ[A] T) = n * finrank k T := by
+    intro T _ _ _ _ _
+    have := finiteDimensional_hom (k := k) (A := A) (N := N) T
+    have := finiteDimensional_hom (k := k) (A := A) (N := A) T
+    have h1 : finrank k ((Fin t → N) →ₗ[A] T) = t * finrank k (N →ₗ[A] T) := by
+      rw [← (LinearMap.lsum A (fun _ : Fin t =&gt; N) k).finrank_eq, finrank_pi_fintype]
+      simp
+    have h2 : finrank k ((Fin n → A) →ₗ[A] T) = n * finrank k T := by
+      rw [← (LinearMap.lsum A (fun _ : Fin n =&gt; A) k).finrank_eq, finrank_pi_fintype]
+      simp [(LinearMap.ringLmapEquivSelf A k T).finrank_eq]
+    rw [← h1, ← h2]
+    exact LinearEquiv.finrank_eq
+      { toFun := fun φ =&gt; φ.comp e.symm.toLinearMap
+        invFun := fun φ =&gt; φ.comp e.toLinearMap
+        left_inv := fun φ =&gt; by ext; simp
+        right_inv := fun φ =&gt; by ext; simp
+        map_add' := fun φ φ' =&gt; rfl
+        map_smul' := fun c φ =&gt; rfl }
+  let S := A ⧸ (RingHom.ker χ : Ideal A)
+  have hS : finrank k S = 1 := by
+    have hsurj : Function.Surjective χ := fun c =&gt; ⟨algebraMap k A c, χ.commutes c⟩
+    have h := (χ.toLinearMap.quotKerEquivOfSurjective hsurj).finrank_eq
+    rw [finrank_self] at h
+    rw [← h]
+    exact ((Submodule.Quotient.restrictScalarsEquiv k (RingHom.ker χ : Ideal A)).finrank_eq).symm
+  set r := finrank k (N →ₗ[A] S) with hr
+  have hn : n = t * r := by
+    have := hpow (ULift.{max u w} S)
+    rw [finrank_ulift, hS, mul_one, ← finrank_hom_congr ULift.moduleEquiv.symm, ← hr] at this
+    exact this.symm
+  obtain ⟨b, hb⟩ := exists_span_eq_top (k := k) (A := A) (N := N) r fun U _ =&gt; by
+    have := hpow (ULift.{max u v} (N ⧸ U))
+    rw [finrank_ulift, ← finrank_hom_congr ULift.moduleEquiv.symm, hn, mul_assoc] at this
+    exact (Nat.eq_of_mul_eq_mul_left ht this).le
+  let p := Fintype.linearCombination A b
+  have hp : Function.Surjective p :=
+    LinearMap.range_eq_top.1 (by rw [Fintype.range_linearCombination, hb])
+  have hdim : finrank k (Fin r → A) = finrank k N := by
+    have := (e.restrictScalars k).finrank_eq
+    rw [finrank_pi_fintype, finrank_pi_fintype] at this
+    simp [hn, mul_assoc] at this
+    rcases this with h | h
+    · simp [finrank_pi_fintype, h]
+    · omega
+  refine Module.Free.of_equiv (LinearEquiv.ofBijective p ⟨?_, hp⟩)
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := p.restrictScalars k) hdim).2 hp</code></pre></details><p class="used">Used in <a href="#Bfaa566fe">Theorem LD 1.7</a>.</p></div></section></section><section class="sec" id="art-ld-1-2"><h3 class="mj"><span class="no">1.2</span> Skryabin's rank argument</h3><div class="mj"><div class="glue"><p>The results of <a href="#art-ld-1-1">Section 1.1</a> are now applied to modules with additional structure. The action fixed in <a href="#B385dad34">Definition LD 1.5</a> comes first, because the generation hypothesis of the main theorem of the section is expressed through it. Next, <a href="#B8d8128f5">Proposition LD 1.6</a> gives a criterion for generators to be linearly independent, and <a href="#Bfaa566fe">Theorem LD 1.7</a> concludes that the module has a basis. <a href="#art-ld-1-3">Section 1.3</a> supplies hypotheses of this theorem for Hopf algebras, and <a href="#art-ld-2-3">Section 2.3</a>, which contains the main results of the book, also draws on the present section.</p></div></div><section class="sub mj"><h4>Freeness of modules with a semilinear coaction</h4><p class="pre">This section works with algebras \(A\) and \(H\) over a field, where \(H\) is an algebra and not a Hopf algebra. It defines the action of \(A\otimes_k H\) on \(M\otimes_k H\). It then states two results on modules with a semilinear coaction, the second being Skryabin's rank argument for freeness.</p><div class="item definition"><div class="env definition" id="B385dad34"><span class="env-head">Definition LD 1.5.</span> <p>Let \(k\) be a field. Let \(A\) and \(H\) be \(k\)-algebras, rings not assumed commutative. Let \(M\) be a left \(A\)-module that is a \(k\)-vector space with compatible actions.</p>
+<p>The <em>action of \(A\otimes_k H\) on \(M\otimes_k H\)</em> is an algebra map from \(A\otimes H\) to \(\operatorname{End}_k(M\otimes H)\). It sends \(a\otimes x\) to the map with \((a\otimes x)\cdot(m\otimes h)=am\otimes xh\).</p>
+<p>The first factor acts through the module structure of \(M\). The second factor acts by left multiplication in \(H\), on the right-hand tensor factor only. The algebra \(A\otimes H\) has the componentwise product. For \(z\in A\otimes H\) and \(w\in M\otimes H\), write \(z\cdot w\) for the action of \(z\) on \(w\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>SemilinearCoaction.tensorAct</code> <span class="loc">Canon/Lemmas/RingTheory/ComoduleFreeness.lean:29–34</span></summary><pre><code>variable (M) in
+/-- The action of `A ⊗ H` on `M ⊗ H` through the action of `A` on `M` and left multiplication
+in `H`. -/
+noncomputable def tensorAct : A ⊗[k] H →ₐ[k] Module.End k (M ⊗[k] H) :=
+  (Module.endTensorEndAlgHom (R := k) (S := k) (A := k)).comp
+    (Algebra.TensorProduct.map (Algebra.lsmul k k M) (Algebra.lmul k H))</code></pre></details><p class="used">Used in <a href="#B8d8128f5">Proposition LD 1.6</a>, <a href="#Bfaa566fe">Theorem LD 1.7</a>, <a href="#Bf1f0b8a5">Lemma LD 1.8</a>, <a href="#B432a7ceb">Lemma LD 1.10</a>.</p></div><div class="item proposition"><div class="env proposition" id="B8d8128f5"><aside class="flag"><b>Hypotheses.</b> The ideal \(P\) is only a left ideal, and \(N\) is not assumed finite-dimensional.</aside><span class="env-head">Proposition LD 1.6.</span> <p>Let \(k\) be a field. Let \(A\) and \(H\) be finite-dimensional \(k\)-algebras, rings not assumed commutative. Let \(N\) and \(Q\) be left \(A\)-modules that are \(k\)-vector spaces with compatible actions, with \(Q\) finite-dimensional over \(k\).</p>
+<p>Let \(\rho_A\colon A\to A\otimes H\) be an algebra map and \(\rho_N\colon N\to N\otimes H\) a \(k\)-linear map. Write \(z\cdot w\) for the action of \(z\in A\otimes H\) on \(w\in N\otimes H\), as in <a href="#B385dad34">Definition LD 1.5</a>.</p>
+<p>Assume \(\rho_N(am)=\rho_A(a)\cdot\rho_N(m)\) for all \(a\in A\) and \(m\in N\). Assume the \(k\)-span of all \(z\cdot\rho_N(m)\), for \(z\in A\otimes H\) and \(m\in N\), is all of \(N\otimes H\).</p>
+<p>Let \(n\) be a natural number and let \(g_0,\dots,g_{n-1}\) be elements of \(N\) that generate \(N\) as an \(A\)-module. Let \(P\) be a left ideal of \(A\). Let \(q\colon N\to Q\) be a surjective \(A\)-linear map.</p>
+<p>Assume every element of \(P\) sends every element of \(Q\) to \(0\). Assume that for every \(a\in A\), if the image of \(\rho_A(a)\) in \((A/P)\otimes H\) is \(0\), then \(a=0\). Assume \(\dim_k Q=n\cdot\dim_k(A/P)\).</p>
+<p>Then \(g_0,\dots,g_{n-1}\) are linearly independent over \(A\). Here \(A/P\) is the quotient of \(A\) by \(P\) regarded as a \(k\)-subspace.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print in this form; it corresponds to Lemma 3.3 in the proof by Skryabin (2007) of his freeness theorem for modules over comodule algebras. That proof relies on weak finiteness of a tensor product algebra; our finite-dimensional version uses a dimension count instead, and assumes only the properties of the coactions that the count needs.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>SemilinearCoaction.linearIndependent_of_finrank_eq</code> <span class="loc">Canon/Lemmas/RingTheory/ComoduleFreeness.lean:72–134</span></summary><pre><code>/-- Generators of an `A`-module with a generating semilinear coaction are linearly independent if
+a quotient killed by an ideal `P`, along which `ρA` stays injective, is as large as the number of
+generators allows. -/
+theorem linearIndependent_of_finrank_eq {Q : Type*} [AddCommGroup Q] [Module k Q] [Module A Q]
+    [IsScalarTower k A Q] [FiniteDimensional k A] [FiniteDimensional k H] [FiniteDimensional k Q]
+    (ρN : N →ₗ[k] N ⊗[k] H)
+    (hsemi : ∀ (a : A) (m : N), ρN (a • m) = tensorAct N (ρA a) (ρN m))
+    (hgen : Submodule.span k
+      (Set.range fun p : (A ⊗[k] H) × N =&gt; tensorAct N p.1 (ρN p.2)) = ⊤)
+    {n : ℕ} (g : Fin n → N) (hg : Submodule.span A (Set.range g) = ⊤)
+    (P : Ideal A) (q : N →ₗ[A] Q) (hq : Function.Surjective q)
+    (hP : ∀ a ∈ P, ∀ m : Q, a • m = 0)
+    (hinj : ∀ a, (P.restrictScalars k).mkQ.rTensor H (ρA a) = 0 → a = 0)
+    (hdim : Module.finrank k Q = n * Module.finrank k (A ⧸ P.restrictScalars k)) :
+    LinearIndependent A g :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(q_T=q\otimes\mathrm{id}_H\colon N\otimes H\to Q\otimes H\). It is surjective, by Mathlib's <code>LinearMap.rTensor_surjective</code>, which says that tensoring a surjective map with a fixed space gives a surjective map.</p>
+<p>Define a \(k\)-linear map \(\Psi\colon(A\otimes H)^n\to Q\otimes H\) by \(\Psi(c)=\sum_i c_i\cdot q_T(\rho_N(g_i))\). Here the dot is the action on \(Q\otimes H\).</p>
+<p>By <code class="lo">SemilinearCoaction.rTensor_tensorAct</code>, the map \(q_T\) commutes with the actions, so \(q_T(z\cdot w)=z\cdot q_T(w)\) for \(z\in A\otimes H\) and \(w\in N\otimes H\).</p>
+<p>Let \(\pi\colon(A\otimes H)^n\to((A/P)\otimes H)^n\) apply the quotient map in every coordinate. It is surjective, again by <code>LinearMap.rTensor_surjective</code>.</p>
+<p>We show that \(\ker\pi\subseteq\ker\Psi\). Suppose each \(c_i\) has image \(0\) in \((A/P)\otimes H\). By <code class="lo">SemilinearCoaction.tensorAct_eq_zero</code>, such an element acts as zero on \(Q\otimes H\), because \(P\) sends \(Q\) to \(0\).</p>
+<p>Hence every term of \(\Psi(c)\) is zero, and \(\Psi(c)=0\).</p>
+<p>Next we show that \(\Psi\) is surjective. Because \(q_T\) is surjective, the image of \(q_T\) is all of \(Q\otimes H\). By the spanning assumption, that image is spanned by the elements \(q_T(z\cdot\rho_N(m))\).</p>
+<p>So it suffices to show that each such element lies in the image of \(\Psi\). Write \(m=\sum_ia_ig_i\), using that the \(g_i\) generate \(N\).</p>
+<p>The semilinearity gives \(\rho_N(m)=\sum_i\rho_A(a_i)\cdot\rho_N(g_i)\). Hence \(z\cdot\rho_N(m)=\sum_i(z\rho_A(a_i))\cdot\rho_N(g_i)\), because the action is multiplicative.</p>
+<p>Applying \(q_T\) and the commutation above, we obtain \(q_T(z\cdot\rho_N(m))=\Psi(c)\) with \(c_i=z\rho_A(a_i)\). So \(\Psi\) is surjective.</p>
+<p>Now we count dimensions. We have \(\dim_k((A/P)\otimes H)^n=n\cdot\dim_k(A/P)\cdot\dim_k H\). By the assumption on \(\dim_k Q\), this equals \(\dim_k Q\cdot\dim_k H=\dim_k(Q\otimes H)\).</p>
+<p>The rank-nullity theorem applies to \(\pi\) and to \(\Psi\), which are both surjective. So \(\dim\ker\pi+\dim_k(Q\otimes H)=\dim_k(A\otimes H)^n=\dim\ker\Psi+\dim_k(Q\otimes H)\).</p>
+<p>Thus \(\ker\pi\) and \(\ker\Psi\) have the same dimension. Since \(\ker\pi\subseteq\ker\Psi\), Mathlib's <code>Submodule.eq_of_le_of_finrank_eq</code> gives \(\ker\pi=\ker\Psi\).</p>
+<p>We can now prove linear independence. Let \(a_0,\dots,a_{n-1}\in A\) satisfy \(\sum_ia_ig_i=0\). We must show that every \(a_i\) is zero.</p>
+<p>Apply \(\rho_N\) and use semilinearity. This gives \(\sum_i\rho_A(a_i)\cdot\rho_N(g_i)=0\). Applying \(q_T\) gives \(\Psi((\rho_A(a_i))_i)=0\).</p>
+<p>Hence \((\rho_A(a_i))_i\) lies in \(\ker\Psi=\ker\pi\). So the image of each \(\rho_A(a_i)\) in \((A/P)\otimes H\) is zero.</p>
+<p>By the injectivity assumption on \(\rho_A\) modulo \(P\), each \(a_i\) is zero.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/ComoduleFreeness.lean:72–134</span></summary><pre><code> by
+  classical
+  let qT : N ⊗[k] H →ₗ[k] Q ⊗[k] H := (q.restrictScalars k).rTensor H
+  have hqT : Function.Surjective qT :=
+    LinearMap.rTensor_surjective H (g := q.restrictScalars k) hq
+  let Ψ : (Fin n → A ⊗[k] H) →ₗ[k] Q ⊗[k] H :=
+    ∑ i, (LinearMap.applyₗ (qT (ρN (g i))) ∘ₗ (tensorAct Q).toLinearMap) ∘ₗ LinearMap.proj i
+  have hΨ : ∀ c, Ψ c = ∑ i, tensorAct Q (c i) (qT (ρN (g i))) := fun c =&gt; by
+    simp [Ψ, LinearMap.sum_apply]
+  have hnat : ∀ z w, qT (tensorAct N z w) = tensorAct Q z (qT w) := rTensor_tensorAct q
+  let π : (Fin n → A ⊗[k] H) →ₗ[k] (Fin n → (A ⧸ P.restrictScalars k) ⊗[k] H) :=
+    LinearMap.pi fun i =&gt; (P.restrictScalars k).mkQ.rTensor H ∘ₗ LinearMap.proj i
+  have hπ : Function.Surjective π := fun y =&gt; by
+    choose c hc using fun i =&gt;
+      LinearMap.rTensor_surjective H (Submodule.mkQ_surjective (P.restrictScalars k)) (y i)
+    exact ⟨c, funext hc⟩
+  have hle : LinearMap.ker π ≤ LinearMap.ker Ψ := by
+    intro c hc
+    rw [LinearMap.mem_ker] at hc ⊢
+    rw [hΨ]
+    refine Finset.sum_eq_zero fun i _ =&gt; ?_
+    rw [tensorAct_eq_zero P hP (c i) (congrFun hc i), LinearMap.zero_apply]
+  have hsurj : Function.Surjective Ψ := by
+    rw [← LinearMap.range_eq_top]
+    refine top_le_iff.1 ?_
+    rw [← LinearMap.range_eq_top.2 hqT, LinearMap.range_eq_map,
+      ← hgen, Submodule.map_span, Submodule.span_le]
+    rintro _ ⟨_, ⟨⟨z, w⟩, rfl⟩, rfl⟩
+    obtain ⟨a, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun A).1
+      (hg ▸ Submodule.mem_top : w ∈ Submodule.span A (Set.range g))
+    refine ⟨fun i =&gt; z * ρA (a i), ?_⟩
+    simp [hΨ, hsemi, hnat, map_mul, Module.End.mul_apply, map_sum]
+  have hfin : Module.finrank k (Fin n → (A ⧸ P.restrictScalars k) ⊗[k] H) =
+      Module.finrank k (Q ⊗[k] H) := by
+    rw [Module.finrank_pi_fintype, Module.finrank_tensorProduct, Module.finrank_tensorProduct,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, hdim, mul_assoc]
+  have heq : LinearMap.ker π = LinearMap.ker Ψ := by
+    refine Submodule.eq_of_le_of_finrank_eq hle ?_
+    have h1 := π.finrank_range_add_finrank_ker
+    have h2 := Ψ.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.2 hπ, finrank_top, hfin] at h1
+    rw [LinearMap.range_eq_top.2 hsurj, finrank_top] at h2
+    omega
+  refine Fintype.linearIndependent_iff.2 fun a ha i =&gt; hinj _ ?_
+  have hz : (fun j =&gt; ρA (a j)) ∈ LinearMap.ker Ψ := by
+    rw [LinearMap.mem_ker, hΨ]
+    simp only [← hnat, ← hsemi, ← map_sum, ha, map_zero]
+  rw [← heq, LinearMap.mem_ker] at hz
+  exact congrFun hz i</code></pre></details><p class="used">Used in <a href="#Bfaa566fe">Theorem LD 1.7</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bfaa566fe"><span class="env-head">Theorem LD 1.7.</span> <p>Let \(k\) be a field. Let \(A\) and \(H\) be finite-dimensional \(k\)-algebras, rings not assumed commutative. Let \(M\) be a finite-dimensional left \(A\)-module that is a \(k\)-vector space with compatible actions.</p>
+<p>Let \(\rho_A\colon A\to A\otimes H\) be an algebra map and \(\rho_M\colon M\to M\otimes H\) a \(k\)-linear map. Write \(z\cdot w\) for the action of \(z\in A\otimes H\) on \(w\in M\otimes H\), as in <a href="#B385dad34">Definition LD 1.5</a>.</p>
+<p>Assume \(\rho_M(am)=\rho_A(a)\cdot\rho_M(m)\) for all \(a\in A\) and \(m\in M\). Assume the \(k\)-span of all \(z\cdot\rho_M(m)\), for \(z\in A\otimes H\) and \(m\in M\), is all of \(M\otimes H\).</p>
+<p>Assume that for every two-sided ideal \(P\ne A\) of \(A\) and every \(a\in A\), if the image of \(\rho_A(a)\) in \((A/P)\otimes H\) is \(0\), then \(a=0\). Let \(\chi\colon A\to k\) be an algebra homomorphism.</p>
+<p>Then \(M\) has a basis as a left \(A\)-module. This is the freeness result for a module with a generating semilinear coaction, called Skryabin's rank argument in the Lean.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a variant of the freeness results of Skryabin (2007) for modules over comodule algebras; Nichols and Zoeller (1989) had earlier treated relative Hopf modules over a Hopf subalgebra of a finite-dimensional Hopf algebra. Our version replaces the comodule axioms and the simplicity condition by a spanning condition and an injectivity condition.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>SemilinearCoaction.free</code> <span class="loc">Canon/Lemmas/RingTheory/ComoduleFreeness.lean:182–200</span></summary><pre><code>/-- **Freeness of modules with a generating semilinear coaction** (Skryabin): if `ρA` stays
+injective modulo every proper two-sided ideal and `A` has a character, then a finite-dimensional
+module with such a coaction is free. -/
+theorem free [FiniteDimensional k A] [FiniteDimensional k H] [FiniteDimensional k M]
+    (hsemi : ∀ (a : A) (m : M), ρM (a • m) = tensorAct M (ρA a) (ρM m))
+    (hgen : Submodule.span k
+      (Set.range fun p : (A ⊗[k] H) × M =&gt; tensorAct M p.1 (ρM p.2)) = ⊤)
+    (hinj : ∀ P : Ideal A, P.IsTwoSided → P ≠ ⊤ →
+      ∀ a, (P.restrictScalars k).mkQ.rTensor H (ρA a) = 0 → a = 0)
+    (χ : A →ₐ[k] k) : Module.Free A M :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>If \(M\) has at most one element, then it has the empty basis. So we may assume that \(M\) is non-trivial.</p>
+<p>We apply <a href="#B58902b99">Proposition LD 1.3</a> to \(M\). It gives \(t\) with \(0&lt;t\), generators \(g_0,\dots,g_{n-1}\) of \(M^t\), a proper two-sided ideal \(P\) of \(A\), and a submodule \(W\) of \(M^t\).</p>
+<p>Every element of \(P\) sends \(M^t/W\) to \(0\), and \(\dim_k(M^t/W)=n\cdot\dim_k(A/P)\).</p>
+<p>On \(M^t\) we use the coordinatewise coaction <code class="lo">SemilinearCoaction.piCoaction</code>. By <code class="lo">SemilinearCoaction.piCoaction_smul</code>, it is semilinear over \(\rho_A\). By <code class="lo">SemilinearCoaction.span_piCoaction</code>, its image generates \(M^t\otimes H\) over \(A\otimes H\).</p>
+<p>We apply <a href="#B8d8128f5">Proposition LD 1.6</a> to the module \(M^t\), the quotient \(M^t/W\), and the quotient map. The injectivity hypothesis is the assumption on \(\rho_A\) applied to \(P\), which is proper and two-sided.</p>
+<p>It follows that \(g_0,\dots,g_{n-1}\) are linearly independent over \(A\). They also generate \(M^t\), so they form a basis of \(M^t\).</p>
+<p>The coordinate functions of this basis give an isomorphism of left \(A\)-modules from \(M^t\) to \(A^n\).</p>
+<p>Finally, <a href="#Bad76dc52">Proposition LD 1.4</a> applies to this isomorphism, to \(0&lt;t\) and to the character \(\chi\). It shows that \(M\) has a basis as a left \(A\)-module.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/ComoduleFreeness.lean:182–200</span></summary><pre><code> by
+  classical
+  rcases subsingleton_or_nontrivial M with hM | hM
+  · exact Module.Free.of_subsingleton A M
+  obtain ⟨t, n, g, P, W, ht, hg, hP, hPtop, hPW, hdim⟩ :=
+    SimpleQuotientHom.exists_pow_quotient (k := k) (A := A) (N := M)
+  have hli := linearIndependent_of_finrank_eq ρA (piCoaction (A := A) M (Fin t) ρM)
+    (piCoaction_smul ρA ρM hsemi) (span_piCoaction ρM hgen) g hg P W.mkQ W.mkQ_surjective hPW
+    (hinj P hP hPtop) hdim
+  exact SimpleQuotientHom.free_of_pow_linearEquiv χ ht (Module.Basis.mk hli hg.ge).equivFun</code></pre></details><p class="used">Used in <a href="#B4a492c84">Lemma LD 2.6</a>, <a href="#B7261ec68">Theorem LD 2.8</a>.</p></div></section></section><section class="sec" id="art-ld-1-3"><h3 class="mj"><span class="no">1.3</span> A Hopf algebra over a Hopf subalgebra</h3><div class="mj"><div class="glue"><p>Among the hypotheses of <a href="#Bfaa566fe">Theorem LD 1.7</a> in <a href="#art-ld-1-2">Section 1.2</a> are a generation condition on the module and an injectivity condition on the algebra. This section treats both conditions for a Hopf algebra over a subalgebra closed under the comultiplication and the antipode, and does so twice. The first pair of lemmas, <a href="#Bf1f0b8a5">Lemma LD 1.8</a> and <a href="#B1380091f">Lemma LD 1.9</a>, belongs to the left-handed case. The second pair, <a href="#B432a7ceb">Lemma LD 1.10</a> and <a href="#B32b6b449">Lemma LD 1.11</a>, passes to opposite algebras for the right-handed case. The section is used in <a href="#art-ld-2-3">Section 2.3</a>, where the freeness theorems for Hopf subalgebras are found.</p></div></div><section class="sub mj"><h4>A Hopf algebra as a comodule module over a Hopf subalgebra</h4><p class="pre">This section treats a subalgebra \(K\) of a Hopf algebra \(H\) acting on \(H\otimes_k H\) and on \(H\otimes_k H^{\mathrm{op}}\). It states that the comultiplication, flipped or composed with the opposite map, generates these spaces. It also states that the coactions of \(K\) and \(K^{\mathrm{op}}\) are injective after algebra maps.</p><div class="item lemma"><div class="env lemma" id="Bf1f0b8a5"><aside class="flag"><b>Hypotheses.</b> \(K\) is not assumed to be a Hopf subalgebra. It is any subalgebra of \(H\).</aside><span class="env-head">Lemma LD 1.8.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a Hopf algebra over \(k\), with its type in a universe \(v\), and let \(K\subseteq H\) be a subalgebra. Let \(\iota_K\colon K\to H\) be the inclusion.</p><p>Let \(\tau\colon H\otimes H\to H\otimes H\) exchange the two factors. The algebra \(K\otimes H\) acts on \(H\otimes H\) by \((x\otimes y)\cdot(m\otimes h)=xm\otimes yh\), as in <a href="#B385dad34">Definition LD 1.5</a>. Write \(z\cdot w\) for this action.</p>
+<p>Then the \(k\)-span of all \(z\cdot\tau(\Delta(h))\), for \(z\in K\otimes H\) and \(h\in H\), is all of \(H\otimes H\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a standard fact about Hopf algebras, equivalent to the surjectivity of a canonical map \(H\otimes H\to H\otimes H\) and proved with the antipode. Here it serves to deduce the freeness theorem of Nichols and Zoeller (1989) by the method of Skryabin (2007); we do not know who first stated it.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.leftCoaction_span</code> <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:144–192</span></summary><pre><code>/-- The image of the flipped comultiplication generates `H ⊗ H` over `K ⊗ H`. -/
+theorem leftCoaction_span :
+    Submodule.span k (Set.range fun p : (K ⊗[k] H) × H =&gt;
+      SemilinearCoaction.tensorAct H p.1
+        (TensorProduct.comm k H H (comul (R := k) p.2))) = ⊤ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(W\) be the \(k\)-span in question. We show that \(W=H\otimes H\), by showing that it contains every pure tensor \(m\otimes h\).</p>
+<p>Define \(L\colon H\otimes(H\otimes H)\to H\otimes H\) by \(L(a\otimes d)=(1\otimes S(a))\cdot\tau(d)\). The idea is that \(L\) undoes the action of the element \(1\otimes S(a)\) of \(K\otimes H\) on a flipped comultiplication.</p>
+<p>For \(z\in(H\otimes H)\otimes H\), we have \(L(\mathrm{assoc}(z))=\tau\big((\mu\circ(S\otimes\mathrm{id})\otimes\mathrm{id})(z)\big)\), where \(\mu\) is multiplication. We check this on pure tensors, and it extends by additivity.</p>
+<p>Our next claim is that \(L((\mathrm{id}\otimes\Delta)(\Delta(m)))=m\otimes1\) for every \(m\in H\).</p>
+<p>By coassociativity, \((\mathrm{id}\otimes\Delta)(\Delta(m))\) is the associativity image of \((\Delta\otimes\mathrm{id})(\Delta(m))\). So the previous identity rewrites \(L\) of it as \(\tau\) applied to the result of \(\mu\circ(S\otimes\mathrm{id})\circ\Delta\) in the first two factors.</p>
+<p>By the antipode axiom, \(\mu\circ(S\otimes\mathrm{id})\circ\Delta\) equals the unit times the counit. So we obtain \(\tau\) of \((\varepsilon\otimes\mathrm{id})(\Delta(m))\), with unit inserted in the first place.</p>
+<p>The counit law gives \((\varepsilon\otimes\mathrm{id})(\Delta(m))=1\otimes m\). Applying \(\tau\) gives \(m\otimes1\).</p>
+<p>Next we claim that \((1\otimes h)\cdot L((\mathrm{id}\otimes\Delta)(z))\in W\) for all \(h\in H\) and \(z\in H\otimes H\). By additivity, it suffices to take \(z=a\otimes b\).</p>
+<p>Then \(L((\mathrm{id}\otimes\Delta)(z))=(1\otimes S(a))\cdot\tau(\Delta(b))\). So the element is \((1\otimes hS(a))\cdot\tau(\Delta(b))\), by associativity of the product.</p>
+<p>The action of \(1\otimes hS(a)\in K\otimes H\) is multiplication by that element in \(H\otimes H\), by <code class="lo">HopfAlgebra.tensorAct_apply_eq_mul</code>. So this is \((1\otimes hS(a))\cdot\tau(\Delta(b))\) with a pair \((1\otimes hS(a),b)\) in the indexing set. It is one of the spanning elements of \(W\).</p>
+<p>Now let \(m,h\in H\). By the claim, \((1\otimes h)\cdot L((\mathrm{id}\otimes\Delta)(\Delta(m)))\) lies in \(W\). By the identity above, it equals \((1\otimes h)(m\otimes1)=m\otimes h\).</p>
+<p>So every pure tensor lies in \(W\), and \(W\) is closed under addition. Therefore \(W=H\otimes H\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:144–192</span></summary><pre><code> by
+  set W := Submodule.span k (Set.range fun p : (K ⊗[k] H) × H =&gt;
+      SemilinearCoaction.tensorAct H p.1
+        (TensorProduct.comm k H H (comul (R := k) p.2)))
+  -- `Ψ (a ⊗ b) = (1 ⊗ S a) * (b₂ ⊗ b₁)`
+  let L : H ⊗[k] (H ⊗[k] H) →ₗ[k] H ⊗[k] H :=
+    TensorProduct.lift (((LinearMap.mul k (H ⊗[k] H)).comp
+      ((TensorProduct.mk k H H 1).comp (antipode k))).compl₂
+        (TensorProduct.comm k H H).toLinearMap)
+  have hLassoc : ∀ z : (H ⊗[k] H) ⊗[k] H, L (TensorProduct.assoc k H H H z) =
+      TensorProduct.comm k H H ((LinearMap.mul' k H ∘ₗ (antipode k).rTensor H).rTensor H z) := by
+    intro z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul uv w =&gt;
+      induction uv using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | tmul u v =&gt; simp [L]
+      | add x y hx hy =&gt; simp only [add_tmul, map_add, hx, hy]
+  have hΨ : ∀ m : H, L ((comul (R := k)).lTensor H (comul (R := k) m)) = m ⊗ₜ[k] 1 := by
+    intro m
+    rw [← Coalgebra.coassoc_apply, hLassoc, ← LinearMap.rTensor_comp_apply,
+      show (LinearMap.mul' k H ∘ₗ (antipode k).rTensor H) ∘ₗ comul (R := k) =
+          Algebra.linearMap k H ∘ₗ counit from HopfAlgebra.mul_antipode_rTensor_comul,
+      LinearMap.rTensor_comp_apply, Coalgebra.rTensor_counit_comul]
+    simp
+  have hmem : ∀ (h : H) (z : H ⊗[k] H),
+      ((1 : H) ⊗ₜ[k] h) * L ((comul (R := k)).lTensor H z) ∈ W := by
+    intro h z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, mul_add]; exact W.add_mem hx hy
+    | tmul a b =&gt;
+      apply Submodule.subset_span
+      refine ⟨⟨(1 : K) ⊗ₜ[k] (h * antipode k a), b⟩, ?_⟩
+      simp only [tensorAct_apply_eq_mul, LinearMap.lTensor_tmul]
+      simp [L, ← mul_assoc]
+  rw [eq_top_iff]
+  intro y hy'
+  clear hy'
+  induction y using TensorProduct.induction_on with
+  | zero =&gt; simp
+  | add x y hx hy =&gt; exact W.add_mem hx hy
+  | tmul m h =&gt; simpa [hΨ] using hmem h (comul (R := k) m)</code></pre></details><p class="used">Used in <a href="#B4a492c84">Lemma LD 2.6</a>.</p></div><div class="item lemma"><div class="env lemma" id="B1380091f"><span class="env-head">Lemma LD 1.9.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a Hopf algebra over \(k\), with its type in a universe \(v\), and let \(K\subseteq H\) be a subalgebra. Let \(\iota_K\colon K\to H\) be the inclusion.</p><p>Let \(\tau\colon H\otimes H\to H\otimes H\) exchange the two factors. Let \(B\) be a nontrivial \(k\)-algebra, a ring not assumed commutative.</p><p>Assume \(\Delta(x)\) lies in the image of \(K\otimes_k K\) under \(\iota_K\otimes\iota_K\), for every \(x\in K\). Assume \(S(x)\in K\) for every \(x\in K\).</p><p>Let \(r\colon K\to K\otimes H\) be an algebra map with \((\iota_K\otimes\mathrm{id}_H)(r(x))=\tau(\Delta(x))\) for every \(x\in K\). Let \(f\colon K\to B\) be an algebra map and let \(a\in K\).</p>
+<p>Suppose \((f\otimes\mathrm{id}_H)(r(a))=0\) in \(B\otimes H\). Then \(a=0\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a form of the standard fact that a Hopf algebra has no nonzero proper ideal stable under its coaction. Here it serves to deduce the freeness theorem of Nichols and Zoeller (1989) by the method of Skryabin (2007); we know of no printed statement in exactly this form.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.leftCoaction_injective</code> <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:194–256</span></summary><pre><code>/-- An algebra map out of `K` into a nontrivial algebra stays injective after composition with
+the coaction of `K`. -/
+theorem leftCoaction_injective {B : Type*} [Ring B] [Nontrivial B] [Algebra k B]
+    (hΔ : ∀ x ∈ K, comul (R := k) x ∈ (Algebra.TensorProduct.map K.val K.val).range)
+    (hS : ∀ x ∈ K, antipode k x ∈ K) (r : K →ₐ[k] K ⊗[k] H)
+    (hr : ∀ x : K, Algebra.TensorProduct.map K.val (AlgHom.id k H) (r x) =
+      TensorProduct.comm k H H (comul (R := k) (x : H)))
+    (f : K →ₐ[k] B) (a : K) (ha : f.toLinearMap.rTensor H (r a) = 0) : a = 0 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The idea is to recover \(a\) from \((f\otimes\mathrm{id})(r(a))\) by applying a map built from the antipode, and to use the counit law.</p>
+<p>Since \(K\) is a subspace of \(H\) over the field \(k\), Mathlib's <code>LinearMap.exists_extend</code> extends \(f\) to a \(k\)-linear map \(F\colon H\to B\). Thus \(F(x)=f(x)\) for \(x\in K\).</p>
+<p>It follows that \(F(1)=1\) and \(F(xy)=F(x)F(y)\) for \(x,y\in K\), because \(f\) is an algebra map.</p>
+<p>For every \(t\in K\otimes H\), we have \((f\otimes\mathrm{id})(t)=(F\otimes\mathrm{id})((\iota_K\otimes\mathrm{id})(t))\). This holds on pure tensors, and then by additivity.</p>
+<p>Let \(P\colon H\otimes H\to B\) send \(u\otimes w\) to \(F(S(u))F(w)\). Let \(\psi\colon B\otimes H\to H\otimes B\) send \(b\otimes y\) to \(y_{(1)}\otimes F(S(y_{(2)}))b\), in Sweedler notation for \(\Delta(y)\).</p>
+<p>A check on pure tensors shows that \(\psi((F\otimes\mathrm{id})(\tau(z)))=(\mathrm{id}\otimes P)(\mathrm{assoc}((\Delta\otimes\mathrm{id})(z)))\) for every \(z\in H\otimes H\).</p>
+<p>Next, for every \(z\in K\otimes K\), we claim that \((\mathrm{id}\otimes P\Delta)\) and \((\mathrm{id}\otimes\eta\varepsilon)\) agree on the image of \(z\) in \(H\otimes H\). Here \(\eta\) is the unit map of \(B\).</p>
+<p>On a pure tensor \(x\otimes y\), this says that \(F(S(y_{(1)}))F(y_{(2)})\) sums to \(\varepsilon(y)1\). This is <code class="lo">HopfAlgebra.mul_map_antipode_comul_of_multiplicative</code>, applied to \(F\). It uses that \(\Delta(y)\) lies in the image of \(K\otimes K\), that \(S\) maps \(K\) into \(K\), that \(F(1)=1\), and that \(F\) is multiplicative on \(K\).</p>
+<p>We now show that \(a\otimes1=0\) in \(H\otimes B\). Choose \(z\in K\otimes K\) whose image in \(H\otimes H\) is \(\Delta(a)\).</p>
+<p>Apply \(\psi\) to the hypothesis \((f\otimes\mathrm{id})(r(a))=0\). By the factorisation through \(F\) and the defining property of \(r\), we get \(\psi((F\otimes\mathrm{id})(\tau(\Delta(a))))=0\).</p>
+<p>By the identity for \(\psi\), this element is \((\mathrm{id}\otimes P)(\mathrm{assoc}((\Delta\otimes\mathrm{id})(\Delta(a))))\). By coassociativity, it equals \((\mathrm{id}\otimes P\Delta)(\Delta(a))\).</p>
+<p>Replacing \(\Delta(a)\) by the image of \(z\) and using the claim, we obtain \((\mathrm{id}\otimes\eta\varepsilon)(\Delta(a))\).</p>
+<p>The counit law gives \((\mathrm{id}\otimes\varepsilon)(\Delta(a))=a\otimes1\). So \(0=a\otimes1\) in \(H\otimes B\).</p>
+<p>Finally, \(B\) is a non-trivial algebra over the field \(k\), so \(k\to B\) is injective. Mathlib's <code>Algebra.TensorProduct.includeLeft_injective</code> says that \(x\mapsto x\otimes1\) is then injective.</p>
+<p>Therefore \(a=0\) in \(H\), and so in \(K\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:194–256</span></summary><pre><code> by
+  obtain ⟨F, hF⟩ :=
+    LinearMap.exists_extend (p := Subalgebra.toSubmodule K) f.toLinearMap
+  have hF' : ∀ x : K, F (x : H) = f x := fun x =&gt; LinearMap.congr_fun hF x
+  have hF1 : F 1 = 1 := by simpa using hF' 1
+  have hFmul : ∀ x ∈ K, ∀ y ∈ K, F (x * y) = F x * F y := fun x hx y hy =&gt; by
+    rw [hF' ⟨x, hx⟩, hF' ⟨y, hy⟩, ← map_mul, ← hF' (⟨x, hx⟩ * ⟨y, hy⟩)]; rfl
+  have hfac : ∀ t : K ⊗[k] H, f.toLinearMap.rTensor H t =
+      F.rTensor H (Algebra.TensorProduct.map K.val (AlgHom.id k H) t) := fun t =&gt; by
+    induction t using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul x y =&gt; simp [hF']
+  -- `ψ (b ⊗ y) = F (S y₂) b ⊗ y₁`
+  let P : H ⊗[k] H →ₗ[k] B := LinearMap.mul' k B ∘ₗ TensorProduct.map (F ∘ₗ antipode k) F
+  let ψ : B ⊗[k] H →ₗ[k] H ⊗[k] B :=
+    (LinearMap.mul' k B ∘ₗ (F ∘ₗ antipode k).rTensor B).lTensor H ∘ₗ
+      (TensorProduct.assoc k H H B).toLinearMap ∘ₗ (comul (R := k)).rTensor B ∘ₗ
+        (TensorProduct.comm k B H).toLinearMap
+  have hψ : ∀ z : H ⊗[k] H, ψ (F.rTensor H (TensorProduct.comm k H H z)) =
+      P.lTensor H (TensorProduct.assoc k H H H ((comul (R := k)).rTensor H z)) := by
+    intro z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul u w =&gt;
+      simp only [ψ, TensorProduct.comm_tmul, LinearMap.rTensor_tmul, LinearMap.coe_comp,
+        LinearEquiv.coe_coe, Function.comp_apply]
+      generalize comul (R := k) u = d
+      induction d using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add x y hx hy =&gt; simp only [add_tmul, map_add, hx, hy]
+      | tmul p q =&gt; simp [P]
+  have hP : ∀ z : K ⊗[k] K,
+      (P ∘ₗ comul).lTensor H (Algebra.TensorProduct.map K.val K.val z) =
+        ((Algebra.linearMap k B) ∘ₗ counit).lTensor H
+          (Algebra.TensorProduct.map K.val K.val z) := by
+    intro z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul x y =&gt;
+      simp only [Algebra.TensorProduct.map_tmul, LinearMap.lTensor_tmul]
+      congr 1
+      simpa [P, Algebra.algebraMap_eq_smul_one] using
+        mul_map_antipode_comul_of_multiplicative hS F hF1 hFmul y (hΔ y y.2)
+  have h0 : (a : H) ⊗ₜ[k] (1 : B) = 0 := by
+    obtain ⟨z, hz⟩ := hΔ a a.2
+    change Algebra.TensorProduct.map K.val K.val z = comul (R := k) (a : H) at hz
+    have := congrArg ψ ha
+    rw [map_zero, hfac, hr, hψ, Coalgebra.coassoc_apply, ← LinearMap.lTensor_comp_apply, ← hz] at this
+    rw [hP z, hz,
+      LinearMap.lTensor_comp_apply, Coalgebra.lTensor_counit_comul] at this
+    simpa using this
+  exact Subtype.ext (Algebra.TensorProduct.includeLeft_injective (S := k) (A := H)
+    (algebraMap k B).injective (h0.trans (map_zero _).symm))</code></pre></details><p class="used">Used in <a href="#B32b6b449">Lemma LD 1.11</a>.</p></div><div class="item lemma"><div class="env lemma" id="B432a7ceb"><span class="env-head">Lemma LD 1.10.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a Hopf algebra over \(k\), with its type in a universe \(v\), and let \(K\subseteq H\) be a subalgebra. Let \(\iota_K\colon K\to H\) be the inclusion.</p><p>Let \(H^{\mathrm{op}}\) be the opposite algebra and \(K^{\mathrm{op}}\subseteq H^{\mathrm{op}}\) the opposite subalgebra. Let \(\theta\colon H\to H^{\mathrm{op}}\) be the \(k\)-linear bijection \(h\mapsto h^{\mathrm{op}}\).</p>
+<p>The algebra \(K^{\mathrm{op}}\otimes H^{\mathrm{op}}\) acts on \(H\otimes H^{\mathrm{op}}\) as in <a href="#B385dad34">Definition LD 1.5</a>. Here \(K^{\mathrm{op}}\) acts on \(H\) by \(x^{\mathrm{op}}\cdot h=hx\), and \(H^{\mathrm{op}}\) acts on itself by left multiplication. Write \(z\cdot w\) for this action.</p>
+<p>Then the \(k\)-span of all \(z\cdot(\mathrm{id}_H\otimes\theta)(\Delta(h))\), for \(z\in K^{\mathrm{op}}\otimes H^{\mathrm{op}}\) and \(h\in H\), is all of \(H\otimes H^{\mathrm{op}}\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is the version for right multiplication of a standard fact about Hopf algebras, the surjectivity of a canonical map \(H\otimes H\to H\otimes H\). Here it serves to deduce the freeness theorem of Nichols and Zoeller (1989) on the other side, by the method of Skryabin (2007).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.rightCoaction_span</code> <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:350–406</span></summary><pre><code>/-- The image of the comultiplication generates `H ⊗ Hᵐᵒᵖ` over `K.op ⊗ Hᵐᵒᵖ`. -/
+theorem rightCoaction_span :
+    Submodule.span k (Set.range fun p : (K.op ⊗[k] Hᵐᵒᵖ) × H =&gt;
+      SemilinearCoaction.tensorAct H p.1
+        ((opLinearEquiv k).toLinearMap.lTensor H (comul (R := k) p.2))) = ⊤ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(W\) be the span in question. We first set up the maps used to peel off the action.</p>
+<p>Define \(L\colon(H\otimes H)\otimes H\to H\otimes H\) by \(L((a\otimes b)\otimes c)=a\otimes bS(c)\). Then \(L(d\otimes b)=d\cdot(1\otimes S(b))\) for \(d\in H\otimes H\), which we check on pure tensors.</p>
+<p>We claim that \(L((\Delta\otimes\mathrm{id})(\Delta(m)))=m\otimes1\) for every \(m\in H\). By coassociativity, the argument of \(L\) becomes \((\mathrm{id}\otimes\Delta)(\Delta(m))\).</p>
+<p>The map \(L\) then applies \(\mu\circ(\mathrm{id}\otimes S)\circ\Delta\) in the last two factors. By the antipode axiom, this is the unit times the counit.</p>
+<p>So we obtain \((\mathrm{id}\otimes\varepsilon)(\Delta(m))\) with the unit inserted, which is \(m\otimes1\) by the counit law.</p>
+<p>Let \(e=\mathrm{id}_H\otimes\theta^{-1}\colon H\otimes H^{\mathrm{op}}\to H\otimes H\). It is injective, because it is a linear equivalence.</p>
+<p>Next we claim that \(L((\Delta\otimes\mathrm{id})(z))\cdot(1\otimes h)\) lies in \(e(W)\) for all \(h\in H\) and \(z\in H\otimes H\). By additivity, it suffices to take \(z=a\otimes b\).</p>
+<p>Then the element is \(\Delta(a)\cdot(1\otimes S(b))(1\otimes h)=\Delta(a)\cdot(1\otimes S(b)h)\).</p>
+<p>Consider the element \(1\otimes(S(b)h)^{\mathrm{op}}\) of \(K^{\mathrm{op}}\otimes H^{\mathrm{op}}\), and the generator \(((\mathrm{id}\otimes\theta)(\Delta(a)))\) of \(W\) that it acts on.</p>
+<p>By <code class="lo">HopfAlgebra.tensorAct_op_apply_eq_mul</code>, this action is multiplication in \(H\otimes H^{\mathrm{op}}\). The second factor \(H^{\mathrm{op}}\) multiplies on the left, which is multiplication on the right in \(H\).</p>
+<p>So after applying \(e\), the result is \(\Delta(a)\cdot(1\otimes S(b)h)\). We conclude that the element lies in \(e(W)\).</p>
+<p>Now let \(m\in H\) and \(h\in H^{\mathrm{op}}\). Apply the claim with \(\theta^{-1}(h)\) and \(z=\Delta(m)\). This gives \(w\in W\) with \(e(w)=L((\Delta\otimes\mathrm{id})(\Delta(m)))\cdot(1\otimes\theta^{-1}(h))\).</p>
+<p>By the identity for \(L\), the right side is \((m\otimes1)(1\otimes\theta^{-1}(h))=m\otimes\theta^{-1}(h)\), which is \(e(m\otimes h)\).</p>
+<p>Since \(e\) is injective, \(m\otimes h=w\in W\). So \(W\) contains all pure tensors, and \(W=H\otimes H^{\mathrm{op}}\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:350–406</span></summary><pre><code> by
+  set W := Submodule.span k (Set.range fun p : (K.op ⊗[k] Hᵐᵒᵖ) × H =&gt;
+      SemilinearCoaction.tensorAct H p.1
+        ((opLinearEquiv k).toLinearMap.lTensor H (comul (R := k) p.2)))
+  -- `L ((a ⊗ b) ⊗ c) = a ⊗ b S(c)`
+  let L : (H ⊗[k] H) ⊗[k] H →ₗ[k] H ⊗[k] H :=
+    (LinearMap.mul' k H ∘ₗ (antipode k).lTensor H).lTensor H ∘ₗ
+      (TensorProduct.assoc k H H H).toLinearMap
+  have hΨ : ∀ m : H, L ((comul (R := k)).rTensor H (comul (R := k) m)) = m ⊗ₜ[k] 1 := by
+    intro m
+    simp only [L, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      Coalgebra.coassoc_apply]
+    rw [← LinearMap.lTensor_comp_apply,
+      show (LinearMap.mul' k H ∘ₗ (antipode k).lTensor H) ∘ₗ comul (R := k) =
+          Algebra.linearMap k H ∘ₗ counit from HopfAlgebra.mul_antipode_lTensor_comul,
+      LinearMap.lTensor_comp_apply, Coalgebra.lTensor_counit_comul]
+    simp
+  have hL : ∀ (d : H ⊗[k] H) (b : H), L (d ⊗ₜ[k] b) = d * ((1 : H) ⊗ₜ[k] antipode k b) := by
+    intro d b
+    induction d using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [add_tmul, map_add, add_mul, hx, hy]
+    | tmul p q =&gt; simp [L]
+  let e : H ⊗[k] Hᵐᵒᵖ →ₗ[k] H ⊗[k] H := (opLinearEquiv k).symm.toLinearMap.lTensor H
+  have hmem : ∀ (h : H) (z : H ⊗[k] H),
+      L ((comul (R := k)).rTensor H z) * ((1 : H) ⊗ₜ[k] h) ∈ W.map e := by
+    intro h z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, add_mul]; exact (W.map e).add_mem hx hy
+    | tmul a b =&gt;
+      refine ⟨_, Submodule.subset_span ⟨⟨(1 : K.op) ⊗ₜ[k] op (antipode k b * h), a⟩, rfl⟩, ?_⟩
+      simp only [e, tensorAct_op_apply_eq_mul, LinearMap.rTensor_tmul, hL, mul_assoc]
+      congr 1
+      · generalize comul (R := k) a = d
+        induction d using TensorProduct.induction_on with
+        | zero =&gt; simp
+        | add x y hx hy =&gt; simp only [map_add, hx, hy]
+        | tmul p q =&gt; simp
+      · simp
+  have hinj : Function.Injective e :=
+    (LinearEquiv.lTensor H (opLinearEquiv k : H ≃ₗ[k] Hᵐᵒᵖ).symm).injective
+  rw [eq_top_iff]
+  intro y hy'
+  clear hy'
+  induction y using TensorProduct.induction_on with
+  | zero =&gt; simp
+  | add x y hx hy =&gt; exact W.add_mem hx hy
+  | tmul m h =&gt;
+    obtain ⟨w, hw, hwe⟩ := hmem (unop h) (comul (R := k) m)
+    have : e (m ⊗ₜ[k] h) = e w := by
+      rw [hwe, hΨ]; simp [e]
+    rwa [hinj this]</code></pre></details><p class="used">Used in <a href="#B7261ec68">Theorem LD 2.8</a>.</p></div><div class="item lemma"><div class="env lemma" id="B32b6b449"><span class="env-head">Lemma LD 1.11.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a Hopf algebra over \(k\), with its type in a universe \(v\), and let \(K\subseteq H\) be a subalgebra. Let \(\iota_K\colon K\to H\) be the inclusion.</p><p>Let \(H^{\mathrm{op}}\) be the opposite algebra and \(K^{\mathrm{op}}\subseteq H^{\mathrm{op}}\) the opposite subalgebra, with inclusion \(\iota_{K^{\mathrm{op}}}\colon K^{\mathrm{op}}\to H^{\mathrm{op}}\). Let \(\theta\colon H\to H^{\mathrm{op}}\) be the \(k\)-linear bijection \(h\mapsto h^{\mathrm{op}}\). Let \(B\) be a nontrivial \(k\)-algebra, a ring not assumed commutative.</p><p>Assume \(\Delta(x)\) lies in the image of \(K\otimes_k K\) under \(\iota_K\otimes\iota_K\), for every \(x\in K\). Assume \(S(x)\in K\) for every \(x\in K\).</p><p>Let \(r\colon K^{\mathrm{op}}\to K^{\mathrm{op}}\otimes H^{\mathrm{op}}\) be an algebra map. Assume that for every \(y\in K\), \((\iota_{K^{\mathrm{op}}}\otimes\mathrm{id})(r(y^{\mathrm{op}}))=(\theta\otimes\theta)(\Delta(y))\).</p>
+<p>Let \(f\colon K^{\mathrm{op}}\to B\) be an algebra map and let \(a\in K^{\mathrm{op}}\). Suppose \((f\otimes\mathrm{id}_{H^{\mathrm{op}}})(r(a))=0\) in \(B\otimes H^{\mathrm{op}}\). Then \(a=0\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a form, for opposite algebras, of the standard fact that a Hopf algebra has no nonzero proper ideal stable under its coaction. Here it serves to deduce the freeness theorem of Nichols and Zoeller (1989) on the other side, by the method of Skryabin (2007).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.rightCoaction_injective</code> <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:408–484</span></summary><pre><code>/-- An algebra map out of `K.op` into a nontrivial algebra stays injective after composition with
+the coaction of `K.op`. -/
+theorem rightCoaction_injective {B : Type*} [Ring B] [Nontrivial B] [Algebra k B]
+    (hΔ : ∀ x ∈ K, comul (R := k) x ∈ (Algebra.TensorProduct.map K.val K.val).range)
+    (hS : ∀ x ∈ K, antipode k x ∈ K) (r : K.op →ₐ[k] K.op ⊗[k] Hᵐᵒᵖ)
+    (hr : ∀ x : K.op, Algebra.TensorProduct.map K.op.val (AlgHom.id k Hᵐᵒᵖ) (r x) =
+      TensorProduct.map (opLinearEquiv k).toLinearMap (opLinearEquiv k).toLinearMap
+        (comul (R := k) (unop (x : Hᵐᵒᵖ))))
+    (f : K.op →ₐ[k] B) (a : K.op) (ha : f.toLinearMap.rTensor Hᵐᵒᵖ (r a) = 0) : a = 0 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>This is the mirror image of <a href="#B1380091f">Lemma LD 1.9</a>, with the opposite algebras. We write \(d=\theta^{-1}\colon H^{\mathrm{op}}\to H\).</p>
+<p>By Mathlib's <code>LinearMap.exists_extend</code>, the algebra map \(f\) on the subspace \(K^{\mathrm{op}}\) extends to a \(k\)-linear map \(F_0\colon H^{\mathrm{op}}\to B\). Put \(F=F_0\circ\theta\colon H\to B\).</p>
+<p>Then \(F(1)=1\). For \(x,y\in K\), we have \(F(xy)=F(y)F(x)\), because \(\theta(xy)=\theta(y)\theta(x)\) in \(H^{\mathrm{op}}\) and \(f\) is multiplicative.</p>
+<p>For every \(t\in K^{\mathrm{op}}\otimes H^{\mathrm{op}}\), applying \(d\) to the second factor of \((f\otimes\mathrm{id})(t)\) gives \((F\otimes\mathrm{id})((d\otimes d)(\iota\otimes\mathrm{id})(t))\). We check this on pure tensors.</p>
+<p>Also \((d\otimes d)\circ(\theta\otimes\theta)\) is the identity on \(H\otimes H\), again by a check on pure tensors.</p>
+<p>Let \(P\colon H\otimes H\to B\) send \(u\otimes w\) to \(F(S(w))F(u)\). Let \(\psi\colon B\otimes H\to B\otimes H\) send \(b\otimes y\) to \(F(S(y_{(1)}))b\otimes y_{(2)}\).</p>
+<p>A check on pure tensors gives \(\psi((F\otimes\mathrm{id})(z))=(P\otimes\mathrm{id})(\mathrm{assoc}^{-1}((\mathrm{id}\otimes\Delta)(z)))\) for \(z\in H\otimes H\).</p>
+<p>Next, for every \(z\in K\otimes K\), the maps \(P\Delta\otimes\mathrm{id}\) and \(\eta\varepsilon\otimes\mathrm{id}\) agree on the image of \(z\) in \(H\otimes H\).</p>
+<p>On a pure tensor \(x\otimes y\), this says that \(F(S(x_{(2)}))F(x_{(1)})\) sums to \(\varepsilon(x)1\). This is <code class="lo">HopfAlgebra.mul_map_antipode_comul_of_antimultiplicative</code>. It uses that \(F\) is antimultiplicative on \(K\), that \(F(1)=1\), and the hypotheses on \(\Delta\) and \(S\).</p>
+<p>We now show that \(1\otimes a^{\mathrm{unop}}=0\) in \(B\otimes H\). Here \(a^{\mathrm{unop}}\in K\) is the element of \(H\) underlying \(a\). Choose \(z\in K\otimes K\) with image \(\Delta(a^{\mathrm{unop}})\).</p>
+<p>Apply \(\psi\circ(d\otimes\mathrm{id})\) to the hypothesis \((f\otimes\mathrm{id})(r(a))=0\). The factorisation through \(F\) turns it into \(\psi((F\otimes\mathrm{id})((d\otimes d)((\iota\otimes\mathrm{id})(r(a)))))=0\).</p>
+<p>The defining property of \(r\) and the identity for \(d\otimes d\) replace the inner term by \(\Delta(a^{\mathrm{unop}})\). The identity for \(\psi\) then gives \((P\otimes\mathrm{id})(\mathrm{assoc}^{-1}((\mathrm{id}\otimes\Delta)(\Delta(a^{\mathrm{unop}}))))=0\).</p>
+<p>By coassociativity, this is \((P\Delta\otimes\mathrm{id})(\Delta(a^{\mathrm{unop}}))\). Replacing \(\Delta(a^{\mathrm{unop}})\) by the image of \(z\) and using the claim, it equals \((\eta\varepsilon\otimes\mathrm{id})(\Delta(a^{\mathrm{unop}}))\).</p>
+<p>The counit law gives \((\varepsilon\otimes\mathrm{id})(\Delta(u))=1\otimes u\). So \(1\otimes a^{\mathrm{unop}}=0\) in \(B\otimes H\).</p>
+<p>Since \(B\) is non-trivial over a field, Mathlib's <code>Algebra.TensorProduct.includeRight_injective</code> says that \(y\mapsto1\otimes y\) is injective. Hence \(a^{\mathrm{unop}}=0\), and so \(a=0\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraCoaction.lean:408–484</span></summary><pre><code> by
+  obtain ⟨F₀, hF₀⟩ :=
+    LinearMap.exists_extend (p := Subalgebra.toSubmodule K.op) f.toLinearMap
+  have hF' : ∀ x : K.op, F₀ (x : Hᵐᵒᵖ) = f x := fun x =&gt; LinearMap.congr_fun hF₀ x
+  let F : H →ₗ[k] B := F₀ ∘ₗ (opLinearEquiv k).toLinearMap
+  have hF1 : F 1 = 1 := by simpa [F] using hF' 1
+  have hFmul : ∀ x ∈ K, ∀ y ∈ K, F (x * y) = F y * F x := fun x hx y hy =&gt; by
+    change F₀ (op y * op x) = F₀ (op y) * F₀ (op x)
+    rw [hF' ⟨op x, hx⟩, hF' ⟨op y, hy⟩, ← map_mul, ← hF' (⟨op y, hy⟩ * ⟨op x, hx⟩)]; rfl
+  let d := (opLinearEquiv k : H ≃ₗ[k] Hᵐᵒᵖ).symm.toLinearMap
+  have hfac : ∀ t : K.op ⊗[k] Hᵐᵒᵖ, d.lTensor B (f.toLinearMap.rTensor Hᵐᵒᵖ t) =
+      F.rTensor H (TensorProduct.map d d
+        (Algebra.TensorProduct.map K.op.val (AlgHom.id k Hᵐᵒᵖ) t)) := fun t =&gt; by
+    induction t using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul x y =&gt; simp [F, d, hF']
+  have h3 : ∀ z : H ⊗[k] H, TensorProduct.map d d
+      (TensorProduct.map (opLinearEquiv k).toLinearMap (opLinearEquiv k).toLinearMap z) = z :=
+    fun z =&gt; by
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul p q =&gt; simp [d]
+  -- `ψ (b ⊗ y) = F (S y₁) b ⊗ y₂`
+  let P : H ⊗[k] H →ₗ[k] B := LinearMap.mul' k B ∘ₗ (TensorProduct.comm k B B).toLinearMap ∘ₗ
+    TensorProduct.map F (F ∘ₗ antipode k)
+  let ψ : B ⊗[k] H →ₗ[k] B ⊗[k] H :=
+    (LinearMap.mul' k B ∘ₗ (TensorProduct.comm k B B).toLinearMap ∘ₗ
+        (F ∘ₗ antipode k).lTensor B).rTensor H ∘ₗ
+      (TensorProduct.assoc k B H H).symm.toLinearMap ∘ₗ (comul (R := k)).lTensor B
+  have hψ : ∀ z : H ⊗[k] H, ψ (F.rTensor H z) =
+      P.rTensor H ((TensorProduct.assoc k H H H).symm ((comul (R := k)).lTensor H z)) := by
+    intro z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul u w =&gt;
+      simp only [ψ, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, LinearMap.coe_comp,
+        LinearEquiv.coe_coe, Function.comp_apply]
+      generalize comul (R := k) w = d
+      induction d using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add x y hx hy =&gt; simp only [tmul_add, map_add, hx, hy]
+      | tmul p q =&gt; simp [P]
+  have hP : ∀ z : K ⊗[k] K,
+      (P ∘ₗ comul).rTensor H (Algebra.TensorProduct.map K.val K.val z) =
+        ((Algebra.linearMap k B) ∘ₗ counit).rTensor H
+          (Algebra.TensorProduct.map K.val K.val z) := by
+    intro z
+    induction z using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp only [map_add, hx, hy]
+    | tmul x y =&gt;
+      simp only [Algebra.TensorProduct.map_tmul, LinearMap.rTensor_tmul]
+      congr 1
+      simpa [P, Algebra.algebraMap_eq_smul_one] using
+        mul_map_antipode_comul_of_antimultiplicative hS F hF1 hFmul x (hΔ x x.2)
+  have h0 : (1 : B) ⊗ₜ[k] (unop (a : Hᵐᵒᵖ)) = 0 := by
+    obtain ⟨z, hz⟩ := hΔ (unop (a : Hᵐᵒᵖ)) a.2
+    change Algebra.TensorProduct.map K.val K.val z = comul (R := k) (unop (a : Hᵐᵒᵖ)) at hz
+    have := congrArg (ψ ∘ₗ d.lTensor B) ha
+    simp only [map_zero, LinearMap.coe_comp, Function.comp_apply] at this
+    rw [hfac, hr, h3, hψ, Coalgebra.coassoc_symm_apply, ← LinearMap.rTensor_comp_apply, ← hz] at this
+    rw [hP z, hz,
+      LinearMap.rTensor_comp_apply, Coalgebra.rTensor_counit_comul] at this
+    simpa using this
+  exact Subtype.ext (unop_injective (Algebra.TensorProduct.includeRight_injective (B := H)
+    (algebraMap k B).injective (h0.trans (map_zero _).symm)))</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["HopfAlgebra.IsHopfSubalgebra.free_left", "B35e42a4b", "Theorem 1.1"], ["HopfAlgebra.IsHopfSubalgebra.free_right", "B6c9d3770", "Theorem 1.2"], ["HopfAlgebra.IsHopfSubalgebra.finrank_dvd", "B6271e57e", "Theorem 1.3"], ["HopfAlgebra.IsHopfSubalgebra", "B02a22947", "Definition 1.4"], ["HopfAlgebra.IsRestrictedStructure", "B7721affa", "Definition 1.5"], ["HopfAlgebra.IsHopfSubalgebra.module_free", "B4a492c84", "Lemma 1.6"], ["HopfAlgebra.IsHopfSubalgebra.free_left_proved", "B3e661449", "Theorem 1.7"], ["HopfAlgebra.IsHopfSubalgebra.free_right_proved", "B7261ec68", "Theorem 1.8"], ["HopfAlgebra.IsHopfSubalgebra.finrank_dvd_proved", "B0bc2025e", "Theorem 1.9"], ["SimpleQuotientHom.exists_span_eq_top", "B093a4848", "Proposition 2.1"], ["SimpleQuotientHom.exists_pow_span_eq_top", "B3f34ac84", "Proposition 2.2"], ["SimpleQuotientHom.exists_pow_quotient", "B58902b99", "Proposition 2.3"], ["SimpleQuotientHom.free_of_pow_linearEquiv", "Bad76dc52", "Proposition 2.4"], ["SemilinearCoaction.tensorAct", "B385dad34", "Definition 2.5"], ["SemilinearCoaction.linearIndependent_of_finrank_eq", "B8d8128f5", "Proposition 2.6"], ["SemilinearCoaction.free", "Bfaa566fe", "Theorem 2.7"], ["HopfAlgebra.leftCoaction_span", "Bf1f0b8a5", "Lemma 2.8"], ["HopfAlgebra.leftCoaction_injective", "B1380091f", "Lemma 2.9"], ["HopfAlgebra.rightCoaction_span", "B432a7ceb", "Lemma 2.10"], ["HopfAlgebra.rightCoaction_injective", "B32b6b449", "Lemma 2.11"]]</script></div></section></section></section><section class="chap" id="ch-ld-2"><h2 class="mj"><span class="no">Chapter LD 2.</span> The freeness theorem for Hopf subalgebras <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This chapter holds the three main results of the book, which are due to Nichols and Zoeller (1989). They are <a href="#B3e661449">Theorem LD 2.7</a> on left modules, <a href="#B7261ec68">Theorem LD 2.8</a> on right modules and <a href="#B0bc2025e">Theorem LD 2.9</a> on dimensions. No other chapter uses them, so the book ends here.</p><p>The chapter relies on <a href="#ch-ld-1">Chapter LD 1</a>, which should be read first. From there it takes the freeness criterion <a href="#Bfaa566fe">Theorem LD 1.7</a> and the facts about coactions that allow the criterion to be applied to a Hopf algebra over a Hopf subalgebra. What is added here is the language of Hopf subalgebras and the passage from the criterion to the theorems.</p><p>Two further items deserve attention. <a href="#B02a22947">Definition LD 2.4</a> fixes the hypothesis shared by all three theorems, and <a href="#B4a492c84">Lemma LD 2.6</a> is the step through which the left version is reached. The theorems are stated in <a href="#art-ld-2-1">Section 2.1</a> before the notions they need are defined, and <a href="#art-ld-2-1">Section 2.1</a> and <a href="#art-ld-2-3">Section 2.3</a> refer to each other. A reader who prefers definitions first can begin with <a href="#art-ld-2-2">Section 2.2</a>, which depends on no other section.</p></div><div class="intro"><p>This chapter proves the freeness theorem of Nichols and Zoeller. A finite-dimensional Hopf algebra is free as a left module and as a right module over each of its Hopf subalgebras. The dimension of the subalgebra divides the dimension of the algebra. The chapter first defines the notions that the statements need. Then it derives the statements from a freeness result for modules with a semilinear coaction.</p>
+<p>A Hopf subalgebra is defined in <a href="#B02a22947">Definition LD 2.4</a>. It is a subalgebra that is closed under the comultiplication and the antipode in a precise sense. It is a property of the subalgebra and carries no data. <a href="#B7721affa">Definition LD 2.5</a> says when a Hopf algebra structure on a subalgebra is the restricted structure. The inclusion must then be a map of bialgebras that respects the antipodes. This is how the chapter says that a Hopf subalgebra is itself a Hopf algebra.</p>
+<p>The principal results are <a href="#B35e42a4b">Theorem LD 2.1</a>, <a href="#B6c9d3770">Theorem LD 2.2</a> and <a href="#B6271e57e">Theorem LD 2.3</a>. The first gives a restricted Hopf algebra structure on the subalgebra and a basis of the algebra as a left module. The second gives the corresponding statement for right modules. The third is the divisibility of the dimensions. All three take the same hypothesis, that the subalgebra is a Hopf subalgebra.</p>
+<p>The left version is reduced to <a href="#B4a492c84">Lemma LD 2.6</a>, which states the freeness of the algebra as a left module over a Hopf subalgebra. That result uses the freeness criterion <a href="#Bfaa566fe">Theorem LD 1.7</a> of Chapter <a href="#ch-ld-1">LD 1</a>. It also uses the following statements about coactions. <code class="lo">HopfAlgebra.exists_leftCoaction</code>, <code class="lo">HopfAlgebra.leftCoaction_semilinear</code>, <a href="#Bf1f0b8a5">Lemma LD 1.8</a> and <code class="lo">HopfAlgebra.leftCoaction_mkQ_injective</code>. The right version uses the corresponding statements over the opposite algebras. These are <code class="lo">HopfAlgebra.exists_rightCoaction</code>, <code class="lo">HopfAlgebra.rightCoaction_semilinear</code>, <a href="#B432a7ceb">Lemma LD 1.10</a> and <code class="lo">HopfAlgebra.rightCoaction_mkQ_injective</code>. It also uses <code class="lo">HopfAlgebra.nonempty_algHom_op</code>.</p>
+<p>Throughout, \(k\) is a field and \(H\) is a finite-dimensional Hopf algebra over \(k\). The ring \(H\) is associative with \(1\) and is not assumed commutative. Its comultiplication, counit and antipode are \(\Delta\), \(\varepsilon\) and \(S\). The tensor product \(\otimes\) is taken over \(k\). A subalgebra is written \(K\subseteq H\) and has inclusion \(\iota_K\colon K\to H\). The opposite algebra is \(H^{\mathrm{op}}\). Modules are left modules, and a right \(K\)-module is a left \(K^{\mathrm{op}}\)-module. The dimension \(\dim_k\) is a natural number.</p></div></div><section class="sec" id="art-ld-2-1"><h3 class="mj"><span class="no">2.1</span> The statements of the theorem</h3><div class="mj"><div class="glue"><p>The goal of the book is set out here, ahead of the arguments that reach it. The wording depends on the two definitions of <a href="#art-ld-2-2">Section 2.2</a>, which may be consulted first. The single subsection passes from left modules in <a href="#B35e42a4b">Theorem LD 2.1</a> to right modules in <a href="#B6c9d3770">Theorem LD 2.2</a>, and then to dimensions in <a href="#B6271e57e">Theorem LD 2.3</a>. The same three statements return as main results in <a href="#art-ld-2-3">Section 2.3</a>, where the proofs are given; the two sections therefore refer to each other.</p></div></div><section class="sub mj"><h4>The Nichols–Zoeller theorem</h4><p class="pre">This section states the Nichols–Zoeller theorem for a Hopf subalgebra \(K\) of a finite-dimensional Hopf algebra \(H\). The theorem has three forms. They are freeness of \(H\) as a left \(K\)-module, freeness as a right \(K\)-module, and divisibility of the dimensions.</p><div class="item theorem"><div class="env theorem" id="B35e42a4b"><span class="env-head">Theorem LD 2.1.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then two statements hold.</p>
+<ol>
+<li>Some Hopf algebra structure on \(K\) over \(k\) is the restricted structure, in the sense of <a href="#B7721affa">Definition LD 2.5</a>.</li>
+<li>\(H\) has a basis as a left \(K\)-module, for the action \(x\cdot h=xh\).</li>
+</ol>
+<p>The rank of the basis is not stated. This is the left freeness theorem of Nichols and Zoeller.</p>
+<p>The Lean source cites the book of Etingof, Gelaki, Nikshych and Ostrik, page 141.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 141.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in <em>A Hopf algebra freeness theorem</em> (1989). The statement here also records that the Hopf subalgebra \(K\) carries the restricted Hopf algebra structure.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.free_left</code> <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Statements.lean:21–29</span></summary><pre><code>/-- **Nichols–Zoeller theorem**: each Hopf subalgebra `K` of a finite-dimensional Hopf algebra `H`
+is a Hopf algebra under the restricted structure maps, and `H` is a free left module over `K` for the
+multiplication `x • h = x * h`.
+
+Catalogue: qt-thm-w-nicholszoeller-theorem-left-freeness-over-a-hopf
+
+First proved or stated (we believe): Nichols–Zoeller (1989), A Hopf algebra freeness theorem.
+See more: egno-tensor-categories p.141 -/
+theorem IsHopfSubalgebra.free_left {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    (∃ i : HopfAlgebra k K, IsRestrictedStructure K i) ∧ Module.Free K H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B3e661449">Theorem LD 2.7</a>, whose statement is the same.</p><span class="qed">∎</span></div><p class="used">Used in <a href="#B3e661449">Theorem LD 2.7</a>.</p></div><div class="item theorem"><div class="env theorem" id="B6c9d3770"><span class="env-head">Theorem LD 2.2.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then \(H\) is free as a right \(K\)-module, for the action \(h\cdot x=hx\). The Lean proves this as freeness over \(K^{\mathrm{op}}\).</p>
+<p>The opposite algebra \(H^{\mathrm{op}}\) has the same elements as \(H\) and the product \(x^{\mathrm{op}}y^{\mathrm{op}}=(yx)^{\mathrm{op}}\). The opposite subalgebra \(K^{\mathrm{op}}\subseteq H^{\mathrm{op}}\) acts on \(H\) by \(x^{\mathrm{op}}\cdot h=hx\).</p>
+<p>So the statement says that \(H\) has a basis as a left \(K^{\mathrm{op}}\)-module for this action. This is the right version of the theorem of Nichols and Zoeller.</p>
+<p>The Lean source cites the book of Etingof, Gelaki, Nikshych and Ostrik, page 141.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 141.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in <em>A Hopf algebra freeness theorem</em> (1989). The statement here is the version for right modules, expressed as freeness over \(K^{\mathrm{op}}\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.free_right</code> <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Statements.lean:31–40</span></summary><pre><code>/-- **Nichols–Zoeller theorem**, right-hand version: a finite-dimensional Hopf algebra `H` is a
+free right module, for the multiplication `h * x`, over each Hopf subalgebra `K`. Right modules
+over `K` are written as left modules over its opposite `K.op ⊆ Hᵐᵒᵖ`, which acts on `H` by
+`op x • h = h * x`.
+
+Catalogue: qt-thm-w-nicholszoeller-theorem-right-module-version
+
+First proved or stated (we believe): Nichols–Zoeller (1989), A Hopf algebra freeness theorem.
+See more: egno-tensor-categories p.141 -/
+theorem IsHopfSubalgebra.free_right {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    Module.Free K.op H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B7261ec68">Theorem LD 2.8</a>, whose statement is the same.</p><span class="qed">∎</span></div><p class="used">Used in <a href="#B7261ec68">Theorem LD 2.8</a>.</p></div><div class="item theorem"><div class="env theorem" id="B6271e57e"><span class="env-head">Theorem LD 2.3.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then \(\dim_k K\) divides \(\dim_k H\) as natural numbers. This is the divisibility of dimensions of Nichols and Zoeller.</p>
+<p>The Lean source cites the book of Etingof, Gelaki, Nikshych and Ostrik, page 141.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 141.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in <em>A Hopf algebra freeness theorem</em> (1989), as a consequence of the freeness of a finite-dimensional Hopf algebra over its Hopf subalgebras.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.finrank_dvd</code> <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Statements.lean:42–49</span></summary><pre><code>/-- **Lagrange divisibility** of Nichols and Zoeller: the dimension of a Hopf subalgebra divides
+that of the finite-dimensional Hopf algebra.
+
+Catalogue: qt-thm-w-lagrange-divisibility-for-hopf-subalgebras-nicho
+
+First proved or stated (we believe): Nichols–Zoeller (1989), A Hopf algebra freeness theorem.
+See more: egno-tensor-categories p.141 -/
+theorem IsHopfSubalgebra.finrank_dvd {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    Module.finrank k K ∣ Module.finrank k H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B0bc2025e">Theorem LD 2.9</a>, whose statement is the same.</p><span class="qed">∎</span></div><p class="used">Used in <a href="#B0bc2025e">Theorem LD 2.9</a>.</p></div></section></section><section class="sec" id="art-ld-2-2"><h3 class="mj"><span class="no">2.2</span> Hopf subalgebras and restricted structures</h3><div class="mj"><div class="glue"><p>Both definitions needed to read the main results are collected here, and they draw on no other section. The first subsection singles out a class of subalgebras by a property. The second turns to a Hopf algebra structure carried by a subalgebra and asks whether it comes from the larger algebra. In the theorems, <a href="#B02a22947">Definition LD 2.4</a> provides the hypothesis, while <a href="#B7721affa">Definition LD 2.5</a> enters the conclusion of the left freeness statement only. Both <a href="#art-ld-2-1">Section 2.1</a> and <a href="#art-ld-2-3">Section 2.3</a> use this section.</p></div></div><section class="sub mj"><h4>Hopf subalgebras</h4><p class="pre">This section defines Hopf subalgebras of a Hopf algebra over a field. A Hopf subalgebra is a subalgebra that is closed under the comultiplication and the antipode in a precise sense. The notion is the hypothesis of the Nichols–Zoeller theorem.</p><div class="item definition"><div class="env definition" id="B02a22947"><span class="env-head">Definition LD 2.4.</span> <p>Let \(k\) be a field and let \(H\) be a Hopf algebra over \(k\). Let \(K\subseteq H\) be a subalgebra, with inclusion map \(\iota_K\colon K\to H\). Then \(K\) is a <em>Hopf subalgebra</em> of \(H\) if two conditions hold.</p>
+<ol>
+<li>For every \(x\in K\), the element \(\Delta(x)\) lies in the image of \(K\otimes_k K\) in \(H\otimes_k H\) under \(\iota_K\otimes\iota_K\).</li>
+<li>For every \(x\in K\), the element \(S(x)\) lies in \(K\).</li>
+</ol>
+<p>This is a property of the subalgebra \(K\) and carries no data. The unit and the closure under products are part of \(K\) being a subalgebra. Nothing is required of the counit.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 141; a textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean structure · <code>HopfAlgebra.IsHopfSubalgebra</code> <span class="loc">Canon/RingTheory/HopfAlgebra/HopfSubalgebra.lean:20–31</span></summary><pre><code>/-- A subalgebra `K` of a Hopf algebra `H` over a field `k` is a *Hopf subalgebra* if `Δ` maps it
+into `K ⊗ K`, regarded as a subspace of `H ⊗ H`, and the antipode maps it into itself. The unit
+and the closure under multiplication are part of being a subalgebra.
+
+See more: egno-tensor-categories p.141
+See more: standard textbooks -/
+structure IsHopfSubalgebra (K : Subalgebra k H) : Prop where
+  /-- The comultiplication maps `K` into the image of `K ⊗ K` in `H ⊗ H`. -/
+  comul_mem : ∀ x ∈ K,
+    Coalgebra.comul (R := k) x ∈ (Algebra.TensorProduct.map K.val K.val).range
+  /-- The antipode maps `K` into itself. -/
+  antipode_mem : ∀ x ∈ K, antipode k x ∈ K</code></pre></details><p class="used">Used in <a href="#B35e42a4b">Theorem LD 2.1</a>, <a href="#B6c9d3770">Theorem LD 2.2</a>, <a href="#B6271e57e">Theorem LD 2.3</a>, <a href="#B4a492c84">Lemma LD 2.6</a>, <a href="#B3e661449">Theorem LD 2.7</a>, <a href="#B7261ec68">Theorem LD 2.8</a>, <a href="#B0bc2025e">Theorem LD 2.9</a>.</p></div></section><section class="sub mj"><h4>Restricted Hopf algebra structures</h4><p class="pre">This section defines when a Hopf algebra structure on a subalgebra of a Hopf algebra is the restricted structure. The condition says that the inclusion is a map of bialgebras that respects the antipodes. It is used to say that a Hopf subalgebra is itself a Hopf algebra.</p><div class="item definition"><div class="env definition" id="B7721affa"><span class="env-head">Definition LD 2.5.</span> <p>Let \(k\) be a field and let \(H\) be a Hopf algebra over \(k\). Let \(K\subseteq H\) be a subalgebra. Let \(i\) be a Hopf algebra structure over \(k\) on the ring \(K\).</p>
+<p>Write \(S_K\) for the antipode of \(i\) and \(S\) for the antipode of \(H\). The structure \(i\) is the <em>restricted structure</em> if there is a homomorphism of bialgebras \(f\colon K\to H\) over \(k\) with two properties. Here \(f\) is an algebra map that also respects \(\Delta\) and \(\varepsilon\), for the structure \(i\) on \(K\) and that of \(H\).</p>
+<ol>
+<li>For every \(x\in K\), the element \(f(x)\) of \(H\) equals \(x\) regarded as an element of \(H\).</li>
+<li>For every \(x\in K\), the element \(S_K(x)\) of \(K\), regarded as an element of \(H\), equals \(S(x)\).</li>
+</ol>
+<p>This is a property of \(i\), and nothing is constructed. Hence the product, \(\Delta\), \(\varepsilon\) and \(S\) of \(K\) are those of \(H\), restricted to \(K\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 141; a textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>HopfAlgebra.IsRestrictedStructure</code> <span class="loc">Canon/RingTheory/HopfAlgebra/RestrictedStructure.lean:19–29</span></summary><pre><code>/-- A Hopf algebra structure `i` on a subalgebra `K` of a Hopf algebra `H` is the *restricted
+structure* when its scalars, product, comultiplication, counit and antipode are the restrictions of
+those of `H`, that is, when the inclusion of `K` is a map of bialgebras that commutes with the
+antipodes.
+
+See more: egno-tensor-categories p.141
+See more: standard textbooks -/
+def IsRestrictedStructure (K : Subalgebra k H) (i : HopfAlgebra k K) : Prop :=
+  letI := i.toAlgebra
+  letI := i
+  ∃ f : K →ₐc[k] H, ∀ x : K, f x = (x : H) ∧ ((antipode k x : K) : H) = antipode k (x : H)</code></pre></details><p class="used">Used in <a href="#B35e42a4b">Theorem LD 2.1</a>, <a href="#B3e661449">Theorem LD 2.7</a>.</p></div></section></section><section class="sec" id="art-ld-2-3"><h3 class="mj"><span class="no">2.3</span> Reduction to the semilinear coaction</h3><div class="mj"><div class="glue"><p>Here the work of <a href="#ch-ld-1">Chapter LD 1</a> is brought to bear on Hopf subalgebras, through results of <a href="#art-ld-1-2">Section 1.2</a> and <a href="#art-ld-1-3">Section 1.3</a>. The first subsection isolates freeness on the left as <a href="#B4a492c84">Lemma LD 2.6</a>. The second uses that lemma for the left version of the theorem, and treats the right version by the corresponding facts over the opposite algebras. It completes the three main results, whose statements match those of <a href="#art-ld-2-1">Section 2.1</a> and whose terms are defined in <a href="#art-ld-2-2">Section 2.2</a>.</p></div></div><section class="sub mj"><h4>Freeness over a Hopf subalgebra</h4><p class="pre">This section states that a finite-dimensional Hopf algebra is a free left module over each of its Hopf subalgebras. It is the freeness half of the left Nichols–Zoeller theorem.</p><div class="item lemma"><div class="env lemma" id="B4a492c84"><span class="env-head">Lemma LD 2.6.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then \(H\) has a basis as a left \(K\)-module, for the action \(x\cdot h=xh\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in the paper <em>A Hopf algebra freeness theorem</em> (1989). The statement here is the version for left modules.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.module_free</code> <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraFreeness.lean:23–31</span></summary><pre><code>/-- A finite-dimensional Hopf algebra is a free left module over each Hopf subalgebra. -/
+theorem IsHopfSubalgebra.module_free {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    Module.Free K H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(\Delta\) maps \(K\) into \(K\otimes K\), <code class="lo">HopfAlgebra.exists_leftCoaction</code> gives an algebra map \(r\colon K\to K\otimes H\) with \((\iota_K\otimes\mathrm{id})(r(x))=\tau(\Delta(x))\) for \(x\in K\). Here \(\tau\) exchanges the two factors of \(H\otimes H\).</p>
+<p>We apply <a href="#Bfaa566fe">Theorem LD 1.7</a> with \(K\) as the algebra acted on and \(H\) as the second algebra. The module is \(H\), with coaction \(\tau\circ\Delta\).</p>
+<p>The semilinearity of this coaction over \(r\) is <code class="lo">HopfAlgebra.leftCoaction_semilinear</code>. The generation of \(H\otimes H\) by its image is <a href="#Bf1f0b8a5">Lemma LD 1.8</a>.</p>
+<p>The injectivity of \(r\) modulo every proper two-sided ideal \(P\) is <code class="lo">HopfAlgebra.leftCoaction_mkQ_injective</code>. It uses that \(\Delta\) maps \(K\) into \(K\otimes K\) and that \(S\) maps \(K\) into \(K\), as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>For the character, we use the composite of the inclusion \(\iota_K\) with the counit \(\varepsilon\). It is an algebra map \(K\to k\).</p>
+<p>The spaces \(K\) and \(H\) are finite-dimensional, so the rank argument gives a basis of \(H\) as a left \(K\)-module.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/RingTheory/HopfSubalgebraFreeness.lean:23–31</span></summary><pre><code> by
+  obtain ⟨r, hr⟩ := exists_leftCoaction K hK.comul_mem
+  exact SemilinearCoaction.free r ((TensorProduct.comm k H H).toLinearMap ∘ₗ Coalgebra.comul)
+    (leftCoaction_semilinear K r hr) (leftCoaction_span K)
+    (fun P _ hP a ha =&gt;
+      leftCoaction_mkQ_injective K hK.comul_mem hK.antipode_mem r hr P hP a ha)
+    ((Bialgebra.counitAlgHom k H).comp K.val)</code></pre></details><p class="used">Used in <a href="#B3e661449">Theorem LD 2.7</a>.</p></div></section><section class="sub mj"><h4>Proof of the Nichols–Zoeller theorem</h4><p class="pre">This section contains the three forms of the Nichols–Zoeller theorem for a Hopf subalgebra \(K\) of a finite-dimensional Hopf algebra \(H\). They are left freeness, right freeness and divisibility of the dimensions. Each has the same statement as the corresponding result of the statements file.</p><div class="item theorem"><div class="env theorem" id="B3e661449"><span class="env-head">Theorem LD 2.7.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then two statements hold.</p>
+<ol>
+<li>Some Hopf algebra structure on \(K\) over \(k\) is the restricted structure, in the sense of <a href="#B7721affa">Definition LD 2.5</a>.</li>
+<li>\(H\) has a basis as a left \(K\)-module, for the action \(x\cdot h=xh\).</li>
+</ol>
+<p>The rank of the basis is not stated. This is the left freeness theorem of Nichols and Zoeller.</p>
+<p>The Lean source cites the book of Etingof, Gelaki, Nikshych and Ostrik, page 141.</p><p>This is the same statement as <a href="#B35e42a4b">Theorem LD 2.1</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 141.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in <em>A Hopf algebra freeness theorem</em> (1989). The statement here also records that the Hopf subalgebra \(K\) carries the restricted Hopf algebra structure.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.free_left_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Proofs.lean:22–33</span></summary><pre><code>/-- Proof of `IsHopfSubalgebra.free_left`.
+
+Route: `exists_hopfAlgebra_bialgHom` restricts the structure maps; freeness is `module_free`, by
+Skryabin's rank argument. `exists_leftCoaction`, `leftCoaction_semilinear` and
+`leftCoaction_span` make `H` a module with a generating semilinear coaction over `K`;
+`leftCoaction_mkQ_injective` is injectivity modulo proper ideals; `SemilinearCoaction.free`
+concludes with the counit as character. Departure: the book has the freeness from surjective
+functors between finite tensor categories (Corollary 6.2.5 with Theorems 6.1.16 and 6.2.1), which
+are not used. -/
+theorem IsHopfSubalgebra.free_left_proved {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    (∃ i : HopfAlgebra k K, IsRestrictedStructure K i) ∧ Module.Free K H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The statement is a conjunction, so we prove its two parts separately and pair them.</p>
+<p>For the first part, we apply <code class="lo">HopfAlgebra.IsHopfSubalgebra.exists_hopfAlgebra_bialgHom</code>. It states that a Hopf subalgebra is a Hopf algebra under the restricted structure maps.</p>
+<p>Hence some Hopf algebra structure \(i\) on \(K\) is the restricted structure, in the sense of <a href="#B7721affa">Definition LD 2.5</a>.</p>
+<p>For the second part, we apply <a href="#B4a492c84">Lemma LD 2.6</a> to the Hopf subalgebra \(K\). It gives a basis of \(H\) as a left \(K\)-module.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Proofs.lean:22–33</span></summary><pre><code>  ⟨hK.exists_hopfAlgebra_bialgHom, hK.module_free⟩</code></pre></details><p class="used">Used in <a href="#B35e42a4b">Theorem LD 2.1</a>.</p></div><div class="item theorem"><div class="env theorem" id="B7261ec68"><span class="env-head">Theorem LD 2.8.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then \(H\) is free as a right \(K\)-module, for the action \(h\cdot x=hx\). The Lean proves this as freeness over \(K^{\mathrm{op}}\).</p>
+<p>The opposite algebra \(H^{\mathrm{op}}\) has the same elements as \(H\) and the product \(x^{\mathrm{op}}y^{\mathrm{op}}=(yx)^{\mathrm{op}}\). The opposite subalgebra \(K^{\mathrm{op}}\subseteq H^{\mathrm{op}}\) acts on \(H\) by \(x^{\mathrm{op}}\cdot h=hx\).</p>
+<p>So the statement says that \(H\) has a basis as a left \(K^{\mathrm{op}}\)-module for this action. This is the right version of the theorem of Nichols and Zoeller.</p>
+<p>The Lean source cites the book of Etingof, Gelaki, Nikshych and Ostrik, page 141.</p><p>This is the same statement as <a href="#B6c9d3770">Theorem LD 2.2</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 141.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in <em>A Hopf algebra freeness theorem</em> (1989). The statement here is the version for right modules, expressed as freeness over \(K^{\mathrm{op}}\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.free_right_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Proofs.lean:35–54</span></summary><pre><code>/-- Proof of `IsHopfSubalgebra.free_right`.
+
+Route: Skryabin's rank argument (`SemilinearCoaction.free`) for `K.op` acting on `H`, with the
+counit as character. The coaction is `HopfAlgebra.exists_rightCoaction`; it is semilinear, generates
+and stays injective modulo proper ideals by `HopfAlgebra.rightCoaction_semilinear`,
+`HopfAlgebra.rightCoaction_span` and `HopfAlgebra.rightCoaction_mkQ_injective`. Departures: the book
+has the freeness from surjective functors between finite tensor categories (Corollary 6.2.5 with
+Theorems 6.1.16 and 6.2.1), which are not used; nor is the proof of Nichols and Zoeller, to whom the
+book refers for Hopf algebras, and who treat all relative Hopf modules at once. -/
+theorem IsHopfSubalgebra.free_right_proved {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    Module.Free K.op H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We prove that \(H\) has a basis over \(K^{\mathrm{op}}\subseteq H^{\mathrm{op}}\) by the rank argument for a module with a generating semilinear coaction.</p>
+<p>First, \(K^{\mathrm{op}}\) is finite-dimensional over \(k\). Its inclusion into \(H^{\mathrm{op}}\) is \(k\)-linear and injective, and \(H^{\mathrm{op}}\) is finite-dimensional.</p>
+<p>So Mathlib's <code>FiniteDimensional.of_injective</code>, which says that a space with an injective linear map into a finite-dimensional space is finite-dimensional, applies.</p>
+<p>Next, since \(\Delta\) maps \(K\) into \(K\otimes K\), <code class="lo">HopfAlgebra.exists_rightCoaction</code> gives an algebra map \(r\colon K^{\mathrm{op}}\to K^{\mathrm{op}}\otimes H^{\mathrm{op}}\). It satisfies \((\iota_{K^{\mathrm{op}}}\otimes\mathrm{id})(r(y^{\mathrm{op}}))=(\theta\otimes\theta)(\Delta(y))\) for every \(y\in K\).</p>
+<p>We now apply <a href="#Bfaa566fe">Theorem LD 1.7</a> with \(K^{\mathrm{op}}\) as the algebra and \(H^{\mathrm{op}}\) as the second algebra. The module is \(H\), and the coaction of the module is \((\mathrm{id}_H\otimes\theta)\circ\Delta\).</p>
+<p>Its hypotheses are verified as follows. First, <code class="lo">HopfAlgebra.rightCoaction_semilinear</code> shows that \(r\) and this map are semilinear.</p>
+<p>Second, <a href="#B432a7ceb">Lemma LD 1.10</a> shows that the image of the coaction of the module generates \(H\otimes H^{\mathrm{op}}\) over \(K^{\mathrm{op}}\otimes H^{\mathrm{op}}\).</p>
+<p>Third, <code class="lo">HopfAlgebra.rightCoaction_mkQ_injective</code> shows that \(r\) stays injective modulo every proper two-sided ideal \(P\) of \(K^{\mathrm{op}}\). It uses that \(\Delta\) maps \(K\) into \(K\otimes K\) and that \(S\) maps \(K\) into \(K\).</p>
+<p>Finally, <code class="lo">HopfAlgebra.nonempty_algHom_op</code> provides an algebra map \(\chi\colon K^{\mathrm{op}}\to k\), which serves as the character.</p>
+<p>The conclusion of the rank argument is that \(H\) has a basis as a left \(K^{\mathrm{op}}\)-module, as required.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Proofs.lean:35–54</span></summary><pre><code> by
+  have : FiniteDimensional k K.op :=
+    FiniteDimensional.of_injective K.op.val.toLinearMap Subtype.val_injective
+  obtain ⟨r, hr⟩ := exists_rightCoaction K hK.comul_mem
+  exact SemilinearCoaction.free r
+    ((MulOpposite.opLinearEquiv k).toLinearMap.lTensor H ∘ₗ Coalgebra.comul)
+    (rightCoaction_semilinear K r hr) (rightCoaction_span K)
+    (fun P _ hP a ha =&gt;
+      rightCoaction_mkQ_injective K hK.comul_mem hK.antipode_mem r hr P hP a ha)
+    (nonempty_algHom_op K).some</code></pre></details><p class="used">Used in <a href="#B6c9d3770">Theorem LD 2.2</a>.</p></div><div class="item theorem"><div class="env theorem" id="B0bc2025e"><span class="env-head">Theorem LD 2.9.</span> <p>Let \(k\) be a field whose type lies in a universe \(u\). Let \(H\) be a finite-dimensional Hopf algebra over \(k\), with its type in a universe \(v\). Let \(K\subseteq H\) be a Hopf subalgebra, as in <a href="#B02a22947">Definition LD 2.4</a>.</p>
+<p>Then \(\dim_k K\) divides \(\dim_k H\) as natural numbers. This is the divisibility of dimensions of Nichols and Zoeller.</p>
+<p>The Lean source cites the book of Etingof, Gelaki, Nikshych and Ostrik, page 141.</p><p>This is the same statement as <a href="#B6271e57e">Theorem LD 2.3</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 141.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Nichols and Zoeller in <em>A Hopf algebra freeness theorem</em> (1989), as a consequence of the freeness of a finite-dimensional Hopf algebra over its Hopf subalgebras.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>HopfAlgebra.IsHopfSubalgebra.finrank_dvd_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Proofs.lean:56–64</span></summary><pre><code>/-- Proof of `IsHopfSubalgebra.finrank_dvd`.
+
+Route: `finrank_dvd_finrank`, that is, freeness by Skryabin's rank argument (`module_free`, as in
+`IsHopfSubalgebra.free_left_proved`) and the tower law for dimensions, `Module.finrank_mul_finrank`.
+Departure: the book has the freeness from surjective functors between finite tensor categories
+(Corollary 6.2.5 with Theorems 6.1.16 and 6.2.1), which are not used. -/
+theorem IsHopfSubalgebra.finrank_dvd_proved {K : Subalgebra k H} (hK : IsHopfSubalgebra K) :
+    Module.finrank k K ∣ Module.finrank k H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We apply <code class="lo">HopfAlgebra.IsHopfSubalgebra.finrank_dvd_finrank</code> to the Hopf subalgebra \(K\). It states that \(\dim_k K\) divides \(\dim_k H\).</p>
+<p>Its argument combines two facts. First, \(H\) has a basis over \(K\) as in the left freeness theorem, and the basis is finite because \(H\) is finite-dimensional.</p>
+<p>Second, Mathlib's <code>Module.finrank_mul_finrank</code> gives the tower law, \(\dim_k H=\dim_K H\cdot\dim_k K\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/NicholsZoeller/Proofs.lean:56–64</span></summary><pre><code>  hK.finrank_dvd_finrank</code></pre></details><p class="used">Used in <a href="#B6271e57e">Theorem LD 2.3</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>8 of the 20 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-egno-tensor-categories">Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories. <a href="https://math.mit.edu/~etingof/egnobookfinal.pdf">https://math.mit.edu/~etingof/egnobookfinal.pdf</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>action of \(A\otimes_k H\) on \(M\otimes_k H\) <a href="#B385dad34">LD 1.5</a></li><li>Hopf subalgebra <a href="#B02a22947">LD 2.4</a></li><li>restricted structure <a href="#B7721affa">LD 2.5</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

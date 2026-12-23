@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.SteenrodAlgebra.Ext.SteenrodOperation
+import Canon.AlgebraicTopology.SteenrodAlgebra.Ext.SteenrodOperation.Sanity
+
+namespace HT.Witnesses.AlgebraicTopology.SteenrodAlgebra.Ext.SteenrodOperation
+
+end HT.Witnesses.AlgebraicTopology.SteenrodAlgebra.Ext.SteenrodOperation

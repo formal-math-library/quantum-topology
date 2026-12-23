@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Algebra.Vertex.Super.Parity</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Algebra.Vertex.Super.Parity</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Algebra/Vertex/Super/Parity.lean">Lean file</a></p><section id="LieSuperalgebra.UniversalEnvelopingAlgebra.decomposeAlgHom"><h2>Algebra map from the enveloping algebra to the direct sum of its parity pieces</h2><p class="lean">definition <code>LieSuperalgebra.UniversalEnvelopingAlgebra.decomposeAlgHom</code></p><p>The <code>ℤ/2</code>-grading of <code>U(g)</code> that comes from the tensor algebra, as the algebra map sending an element to its even and odd parts; on <code>x ∈ gᵢ</code> it is <code>ι x</code> in the summand <code>i</code>.</p><dl><dt>See more</dt><dd><a href="../s/cdm-vassiliev-book.html">Chmutov, Duzhin, Mostovoy (2012)</a> p.471</dd></dl><details><summary>Lean code <span class="count">35 lines</span></summary><pre><code>def decomposeAlgHom : g.UniversalEnvelopingAlgebra →ₐ[k] ⨁ i, grading g i :=
+  let f : L →ₗ[k] ⨁ i, grading g i :=
+    DirectSum.toModule k (ZMod 2) _ (fun i =&gt; DirectSum.lof k (ZMod 2) (fun i =&gt; grading g i) i ∘ₗ
+      LinearMap.codRestrict (grading g i) (ι g ∘ₗ (𝓛 i).subtype) fun x =&gt;
+        Submodule.subset_span ⟨1, fun _ =&gt; i, fun _ =&gt; x, fun _ =&gt; x.2,
+          by simp only [Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, Finset.sum_const,
+            Finset.card_singleton, one_smul],
+          by simp only [LinearMap.coe_comp, Submodule.coe_subtype, Function.comp_apply,
+            List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]⟩) ∘ₗ
+      (DirectSum.decomposeLinearEquiv 𝓛).toLinearMap
+  have hf : ∀ (i : ZMod 2) (x : L) (hx : x ∈ 𝓛 i), f x = DirectSum.of (fun i =&gt; grading g i) i
+      ⟨ι g x, Submodule.subset_span ⟨1, fun _ =&gt; i, fun _ =&gt; x, fun _ =&gt; hx,
+        by simp only [Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, Finset.sum_const,
+          Finset.card_singleton, one_smul],
+        by simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil,
+          mul_one]⟩⟩ :=
+    fun i x hx =&gt; by
+      simp only [f, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+        DirectSum.decomposeLinearEquiv_apply, DirectSum.decompose_of_mem 𝓛 hx]
+      rw [← DirectSum.lof_eq_of k, DirectSum.toModule_lof]
+      rfl
+  RingQuot.liftAlgHom k ⟨TensorAlgebra.lift k f, by
+    rintro _ _ ⟨i, j, x, y, hx, hy⟩
+    have hxy := RingQuot.mkAlgHom_rel k (EnvelopingRel.lie_compat (g := g) i j x y hx hy)
+    simp only [map_mul, map_add, map_smul] at hxy
+    simp only [map_mul, map_add, map_smul, TensorAlgebra.lift_ι_apply, hf i x hx, hf j y hy,
+      hf (i + j) _ (g.bracket_mem i j x y hx hy), DirectSum.of_mul_of]
+    refine DFinsupp.ext fun l =&gt; Subtype.ext ?_
+    rw [DirectSum.add_apply, DirectSum.smul_apply, Submodule.coe_add, Submodule.coe_smul,
+      DirectSum.coe_of_apply, DirectSum.coe_of_apply, DirectSum.coe_of_apply]
+    split_ifs with h1 h2 h2
+    · exact hxy
+    · exact absurd ((add_comm j i).trans h1) h2
+    · exact absurd ((add_comm i j).trans h2) h1
+    · simp only [ZeroMemClass.coe_zero, smul_zero, add_zero]⟩</code></pre></details><details><summary>In English</summary><p>Arguments: k, L, 𝓛 and the decomposition instance as above, and an explicit <a href="../d/Canon.CategoryTheory.Monoidal.Symmetric.LieObject.html#LieSuperalgebra"><code>LieSuperalgebra</code></a> g. Write U for <a href="../d/Canon.Algebra.Vertex.Super.Enveloping.html#LieSuperalgebra.UniversalEnvelopingAlgebra"><code>LieSuperalgebra.UniversalEnvelopingAlgebra</code></a> g and ι for <a href="../d/Canon.Algebra.Vertex.Super.Enveloping.html#LieSuperalgebra.UniversalEnvelopingAlgebra.%CE%B9"><code>LieSuperalgebra.UniversalEnvelopingAlgebra.ι</code></a> g. Helper (unfolded), grading g i, for i in ZMod 2: - It is the k-linear span in U of all products ι(x<sub>1</sub>)·ι(x<sub>2</sub>)·…·ι(x<sub>n</sub>), taken in that order. - Here n ≥ 0 is arbitrary. There are parities p<sub>1</sub>, …, p<sub>n</sub> in ZMod 2 with each x<sub>t</sub> in 𝓛(p<sub>t</sub>), and p<sub>1</sub> + … + p<sub>n</sub> = i in ZMod 2. - The case n = 0 gives the empty product 1, which lies in grading g 0. - Nothing asserts that these two subspaces are independent or that they span U. Target: the external direct sum over i in ZMod 2 of the subspaces grading g i, viewed as a k-algebra. Its multiplication is not componentwise. It is the graded multiplication coming from a graded-monoid instance on the family grading g: the product of an element a concentrated in degree i and an element b concentrated in degree j is a·b, computed in U, placed in degree i + j. The unit is 1 in degree 0, and the scalar action of k is componentwise. Value: decomposeAlgHom g is a k-algebra homomorphism from U to this direct sum. It is built in three steps: - First take the k-linear map f from L. For x in L, write x = x<sub>0</sub> + x<sub>1</sub> using the given decomposition, with x<sub>i</sub> in 𝓛 i. Then f(x) is the direct-sum element whose degree-i component is ι(x<sub>i</sub>). - In particular, for x in 𝓛 i, f(x) is ι(x) placed in degree i and zero in the other degree. - Next extend f to a k-algebra map on T(L) by the universal property of the tensor algebra. - Finally descend that map to U, after checking that it respects <a href="../d/Canon.Algebra.Vertex.Super.Enveloping.html#LieSuperalgebra.EnvelopingRel"><code>LieSuperalgebra.EnvelopingRel</code></a> g. Not asserted: - that this map is an isomorphism, or injective, or surjective; - that composing with the sum of the components gives the identity; - that the subspaces grading g i form an internal direct sum decomposition of U.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

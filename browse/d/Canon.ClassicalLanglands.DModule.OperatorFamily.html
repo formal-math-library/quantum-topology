@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.ClassicalLanglands.DModule.OperatorFamily</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.ClassicalLanglands.DModule.OperatorFamily</h1><p class="quiet">1 declaration. <a href="../../library/Canon/ClassicalLanglands/DModule/OperatorFamily.lean">Lean file</a></p><section id="ClassicalLanglands.OperatorSetting"><h2>A presheaf of commutative k-algebras on Y acting on a presheaf of k-modules on Y and on a presheaf of k-modules on X along f</h2><p class="lean">definition <code>ClassicalLanglands.OperatorSetting</code></p><p>The modules between which differential operators along <code>f</code> are taken: a presheaf of commutative <code>k</code>-algebras <code>A</code> on <code>Y</code>, a presheaf of <code>A</code>-modules <code>M</code> on <code>Y</code>, and a presheaf of modules <code>N</code> on <code>X</code> over the presheaf inverse image of <code>A</code>, given by the actions of the <code>A(V)</code> on the <code>N(U)</code> with <code>U ⊆ f⁻¹V</code>.</p><dl><dt>See more</dt><dd>standard notion (presheaves of modules over a presheaf of rings and over its inverse image)</dd></dl><details><summary>Lean code <span class="count">53 lines</span></summary><pre><code>structure OperatorSetting where
+  /-- The algebras on `Y`. -/
+  A : Opens Y → Type u
+  /-- They are commutative rings. -/
+  [ringA : ∀ V, CommRing (A V)]
+  /-- They are algebras over `k`. -/
+  [algebraA : ∀ V, Algebra k (A V)]
+  /-- The modules on `Y`. -/
+  M : Opens Y → Type u
+  /-- They are abelian groups. -/
+  [groupM : ∀ V, AddCommGroup (M V)]
+  /-- They are `k`-modules. -/
+  [moduleM : ∀ V, Module k (M V)]
+  /-- The modules on `X`. -/
+  N : Opens X → Type u
+  /-- They are abelian groups. -/
+  [groupN : ∀ U, AddCommGroup (N U)]
+  /-- They are `k`-modules. -/
+  [moduleN : ∀ U, Module k (N U)]
+  /-- The module structures on `Y`. -/
+  qM (V : Opens Y) : A V →ₐ[k] Module.End k (M V)
+  /-- The module structures on `X`. -/
+  qN {V : Opens Y} {U : Opens X} (h : U ≤ (Opens.map f).obj V) : A V →ₐ[k] Module.End k (N U)
+  /-- Restriction of the algebras. -/
+  resA {V V' : Opens Y} (h : V' ≤ V) : A V →ₐ[k] A V'
+  /-- Restriction on `Y`. -/
+  resM {V V' : Opens Y} (h : V' ≤ V) : M V →ₗ[k] M V'
+  /-- Restriction on `X`. -/
+  resN {U U' : Opens X} (h : U' ≤ U) : N U →ₗ[k] N U'
+  /-- Restriction on `Y` is semilinear. -/
+  resM_smul {V V' : Opens Y} (h : V' ≤ V) (a : A V) (m : M V) :
+    resM h (qM V a m) = qM V' (resA h a) (resM h m)
+  /-- The structures on `X` are compatible with restriction of the algebras. -/
+  qN_res {V V' : Opens Y} {U : Opens X} (h : U ≤ (Opens.map f).obj V') (hV : V' ≤ V) (a : A V) :
+    qN (h.trans ((Opens.map f).map (homOfLE hV)).le) a = qN h (resA hV a)
+  /-- Restriction on `X` is linear over the algebras. -/
+  resN_smul {V : Opens Y} {U U' : Opens X} (h : U ≤ (Opens.map f).obj V) (hU : U' ≤ U) (a : A V)
+    (n : N U) : resN hU (qN h a n) = qN (hU.trans h) a (resN hU n)
+  /-- Restriction of the algebras to the same open is the identity. -/
+  resA_id {V : Opens Y} (a : A V) : resA (le_refl V) a = a
+  /-- Restrictions of the algebras compose. -/
+  resA_res {V V' V'' : Opens Y} (h : V' ≤ V) (h' : V'' ≤ V') (a : A V) :
+    resA h' (resA h a) = resA (h'.trans h) a
+  /-- Restriction on `Y` to the same open is the identity. -/
+  resM_id {V : Opens Y} (m : M V) : resM (le_refl V) m = m
+  /-- Restrictions on `Y` compose. -/
+  resM_res {V V' V'' : Opens Y} (h : V' ≤ V) (h' : V'' ≤ V') (m : M V) :
+    resM h' (resM h m) = resM (h'.trans h) m
+  /-- Restriction on `X` to the same open is the identity. -/
+  resN_id {U : Opens X} (n : N U) : resN (le_refl U) n = n
+  /-- Restrictions on `X` compose. -/
+  resN_res {U U' U'' : Opens X} (h : U' ≤ U) (h' : U'' ≤ U') (n : N U) :
+    resN h' (resN h n) = resN (h'.trans h) n</code></pre></details><details><summary>In English</summary><p>Arguments. The declaration takes: (i) topological spaces X and Y, given as objects of the category of topological spaces; (ii) a continuous map f : X → Y; (iii) a type k in a universe u; (iv) a commutative ring structure on k, given as an instance argument. The result is a type in universe u+1. Its elements are structures with the fields and laws below. Notation. For an open set V of Y, write f⁻¹(V) for its preimage, which is an open set of X. In the Lean this is the object map of the functor "opens over f". "V' ⊆ V" means V' ≤ V in the order on open sets, which is inclusion. Every map that depends on an inclusion depends only on the open sets involved, since proofs of an inclusion are all equal. Data on Y (the algebras). (1) A assigns to each open set V of Y a type A(V) in universe u. (2) Each A(V) carries a commutative ring structure (field ringA). (3) Each A(V) carries a k-algebra structure (field algebraA). Data on Y (the modules). (4) M assigns to each open set V of Y a type M(V) in universe u. (5) Each M(V) carries an abelian group structure (field groupM). (6) Each M(V) carries a k-module structure (field moduleM). Data on X. (7) N assigns to each open set U of X a type N(U) in universe u. (8) Each N(U) carries an abelian group structure (field groupN). (9) Each N(U) carries a k-module structure (field moduleN). Actions. (10) qM: for each open V of Y, a k-algebra homomorphism qM<sub>V</sub> : A(V) → End<sub>k</sub>(M(V)). Here End<sub>k</sub>(M(V)) is the k-algebra of k-linear endomorphisms, with composition as multiplication and the identity as 1. So qM<sub>V</sub> is unital, multiplicative and k-linear, and it makes M(V) an A(V)-module compatible with its k-module structure. (11) qN: for each open V of Y and each open U of X with U ⊆ f⁻¹(V), a k-algebra homomorphism qN<sub>U,V</sub> : A(V) → End<sub>k</sub>(N(U)). Restriction maps. (12) resA: for opens V' ⊆ V of Y, a k-algebra homomorphism resA<sub>V,V'</sub> : A(V) → A(V'). (13) resM: for opens V' ⊆ V of Y, a k-linear map resM<sub>V,V'</sub> : M(V) → M(V'). (14) resN: for opens U' ⊆ U of X, a k-linear map resN<sub>U,U'</sub> : N(U) → N(U'). Laws. Each law holds for all opens and elements as indicated. (a) resM_smul: for V' ⊆ V, a ∈ A(V) and m ∈ M(V), resM<sub>V,V'</sub>(qM<sub>V</sub>(a)(m)) = qM<sub>V'</sub>(resA<sub>V,V'</sub>(a))(resM<sub>V,V'</sub>(m)). (b) qN_res: for V' ⊆ V in Y, U open in X with U ⊆ f⁻¹(V'), and a ∈ A(V), qN<sub>U,V</sub>(a) = qN<sub>U,V'</sub>(resA<sub>V,V'</sub>(a)). The left side uses U ⊆ f⁻¹(V') ⊆ f⁻¹(V). This is an equality of endomorphisms of N(U). (c) resN_smul: for V open in Y, U' ⊆ U in X with U ⊆ f⁻¹(V), a ∈ A(V) and n ∈ N(U), resN<sub>U,U'</sub>(qN<sub>U,V</sub>(a)(n)) = qN<sub>U',V</sub>(a)(resN<sub>U,U'</sub>(n)). The right side uses U' ⊆ U ⊆ f⁻¹(V). (d) resA_id: resA<sub>V,V</sub>(a) = a for every a ∈ A(V). (e) resA_res: for V'' ⊆ V' ⊆ V, resA<sub>V',V''</sub>(resA<sub>V,V'</sub>(a)) = resA<sub>V,V''</sub>(a). (f) resM_id: resM<sub>V,V</sub>(m) = m. (g) resM_res: for V'' ⊆ V' ⊆ V, resM<sub>V',V''</sub>(resM<sub>V,V'</sub>(m)) = resM<sub>V,V''</sub>(m). (h) resN_id: resN<sub>U,U</sub>(n) = n. (i) resN_res: for U'' ⊆ U' ⊆ U, resN<sub>U',U''</sub>(resN<sub>U,U'</sub>(n)) = resN<sub>U,U''</sub>(n). In effect, A is a presheaf of commutative k-algebras on Y and M is a presheaf of k-modules on Y on which A acts compatibly with restriction. N is a presheaf of k-modules on X. The sections of A over V act on N over every open U contained in f⁻¹(V), compatibly with restricting in V and in U. What is not required. - A, M and N need not be sheaves: there are no locality or gluing conditions. - There is no map or isomorphism relating M and N. For example, M is not required to be the pushforward of N along f. - The action qM on M and the action qN on N are not related to each other. - Nothing is assumed about X, Y or f beyond continuity, and nothing about k beyond being a commutative ring. - The actions need not be injective or faithful, and the modules need not be finitely generated. - All of A(V), M(V) and N(U) must lie in the same universe u as k.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

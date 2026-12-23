@@ -1,0 +1,3 @@
+import Canon.Topology.VectorBundle.StringStructure
+import Canon.AlgebraicTopology.Spectrum.Thom.Units
+import Canon.AlgebraicTopology.Bordism.CharacteristicSeries

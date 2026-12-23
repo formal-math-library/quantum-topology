@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicGeometry.FarguesFontaine.Construction</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicGeometry.FarguesFontaine.Construction</h1><p class="quiet">2 declarations. <a href="../../library/Canon/AlgebraicGeometry/FarguesFontaine/Construction.lean">Lean file</a></p><section id="FarguesFontaine.RamifiedWittVector.frobenius"><h2>q-power Frobenius automorphism of the completed ramified Witt vectors W<sub>O</sub>(R)</h2><p class="lean">definition <code>FarguesFontaine.RamifiedWittVector.frobenius</code></p><p>The Frobenius <code>φ</code> of <code>W<sub>O<sub>E</sub></sub>(R)</code> (<code>k₀ = 𝔽<sub>q</sub></code>, <code>R</code> perfect of characteristic <code>p</code>): the <code>π</code>-adic completion of <code>1 ⊗ W(x ↦ x<sup>q</sup>)</code> on <code>O ⊗<sub>W(k₀)</sub> W(R)</code> (<code>WittVector.frobeniusAlgHom</code>), a ring automorphism since <code>x ↦ x<sup>q</sup></code> is bijective on <code>R</code>. It fixes <code>π</code> and sends <code>[x]</code> to <code>[x<sup>q</sup>]</code>.</p><dl><dt>See more</dt><dd>Fargues–Scholze, <i>Geometrization of the local Langlands correspondence</i>, §II.1, pp. 47–48, prose, unnumbered.</dd><dt>Catalogue</dt><dd>nt-def-the-curve-y-s-over-e-locus-pi-not-equal-0.</dd></dl><details><summary>Lean code <span class="count">74 lines</span></summary><pre><code>noncomputable def RamifiedWittVector.frobenius :
+    RamifiedWittVector p k₀ O π R ≃+* RamifiedWittVector p k₀ O π R :=
+  let I : Ideal (O ⊗[WittVector p k₀] WittVector p R) :=
+    Ideal.span {π ⊗ₜ[WittVector p k₀] (1 : WittVector p R)}
+  have hle : ∀ g : O ⊗[WittVector p k₀] WittVector p R →ₐ[WittVector p k₀]
+      O ⊗[WittVector p k₀] WittVector p R, g (π ⊗ₜ 1) = π ⊗ₜ 1 →
+      ∀ n, I ^ n ≤ (I ^ n).comap g.toRingHom := fun g hg n =&gt; by
+    rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow, Ideal.map_span, Set.image_singleton]
+    exact le_of_eq (by rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hg])
+  have hcompat : ∀ (g : O ⊗[WittVector p k₀] WittVector p R →ₐ[WittVector p k₀]
+      O ⊗[WittVector p k₀] WittVector p R) (hg : g (π ⊗ₜ 1) = π ⊗ₜ 1) {m n : ℕ}
+      (hmn : m ≤ n), (Ideal.Quotient.factorPow I hmn).comp
+        ((Ideal.quotientMap (I ^ n) g.toRingHom (hle g hg n)).comp
+          (AdicCompletion.evalₐ I n).toRingHom) =
+        (Ideal.quotientMap (I ^ m) g.toRingHom (hle g hg m)).comp
+          (AdicCompletion.evalₐ I m).toRingHom := fun g hg m n hmn =&gt; RingHom.ext fun x =&gt; by
+    obtain ⟨s, rfl⟩ := AdicCompletion.mk_surjective I _ x
+    have h := AdicCompletion.Ideal.mk_eq_mk I hmn s
+    rw [Ideal.Quotient.eq] at h
+    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
+      AdicCompletion.evalₐ_mk, Ideal.quotientMap_mk]
+    change Ideal.Quotient.factor _ _ = _
+    rw [Ideal.Quotient.factor_mk, Ideal.Quotient.eq, ← map_sub]
+    exact hle g hg m h
+  let lift : ∀ g : O ⊗[WittVector p k₀] WittVector p R →ₐ[WittVector p k₀]
+      O ⊗[WittVector p k₀] WittVector p R, g (π ⊗ₜ 1) = π ⊗ₜ 1 →
+      RamifiedWittVector p k₀ O π R →+* RamifiedWittVector p k₀ O π R := fun g hg =&gt;
+    AdicCompletion.liftRingHom I
+      (fun n =&gt; (Ideal.quotientMap (I ^ n) g.toRingHom (hle g hg n)).comp
+        (AdicCompletion.evalₐ I n).toRingHom) (hcompat g hg)
+  have hcomp : ∀ (g h : O ⊗[WittVector p k₀] WittVector p R →ₐ[WittVector p k₀]
+      O ⊗[WittVector p k₀] WittVector p R) (hg : g (π ⊗ₜ 1) = π ⊗ₜ 1)
+      (hh : h (π ⊗ₜ 1) = π ⊗ₜ 1), (∀ y, g (h y) = y) →
+      (lift g hg).comp (lift h hh) = RingHom.id _ := fun g h hg hh hgh =&gt; RingHom.ext fun x =&gt;
+    AdicCompletion.ext_evalₐ fun n =&gt; by
+      obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I n x)
+      have e1 := AdicCompletion.evalₐ_liftRingHom I _ (hcompat g hg) n (lift h hh x)
+      have e2 := AdicCompletion.evalₐ_liftRingHom I _ (hcompat h hh) n x
+      simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at e1 e2
+      refine e1.trans ?_
+      rw [show AdicCompletion.evalₐ I n (lift h hh x) = Ideal.quotientMap (I ^ n) h.toRingHom
+        (hle h hh n) (AdicCompletion.evalₐ I n x) from e2, ← hy, Ideal.quotientMap_mk,
+        Ideal.quotientMap_mk]
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hgh]
+      exact hy
+  let σ : R ≃ₐ[k₀] R := AlgEquiv.ofBijective (FiniteField.frobeniusAlgHom k₀ R) (by
+    obtain ⟨n, -, hq⟩ := FiniteField.card k₀ p
+    rw [FiniteField.coe_frobeniusAlgHom, hq, ← pow_iterate]
+    exact PerfectRing.bijective_frobenius.iterate n)
+  let ψW : WittVector p R →ₐ[WittVector p k₀] WittVector p R :=
+    { WittVector.map (p := p) σ.symm.toRingHom with
+      commutes' w := by ext n; exact σ.symm.commutes (w.coeff n) }
+  have hφψ : ∀ w, WittVector.frobeniusAlgHom p (k₀ := k₀) (R := R) (ψW w) = w := fun w =&gt; by
+    ext n; exact σ.apply_symm_apply (w.coeff n)
+  have hψφ : ∀ w, ψW (WittVector.frobeniusAlgHom p (k₀ := k₀) (R := R) w) = w := fun w =&gt; by
+    ext n; exact σ.symm_apply_apply (w.coeff n)
+  have hφπ : Algebra.TensorProduct.map (AlgHom.id _ O)
+      (WittVector.frobeniusAlgHom p (k₀ := k₀) (R := R)) (π ⊗ₜ 1) = π ⊗ₜ 1 := by
+    rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, map_one]
+  have hψπ : Algebra.TensorProduct.map (AlgHom.id _ O) ψW (π ⊗ₜ 1) = π ⊗ₜ 1 := by
+    rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, map_one]
+  RingEquiv.ofRingHom (lift _ hφπ) (lift _ hψπ)
+    (hcomp _ _ hφπ hψπ fun y =&gt; by
+      induction y using TensorProduct.induction_on with
+      | zero =&gt; simp only [map_zero]
+      | tmul a w =&gt; rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul,
+          AlgHom.id_apply, AlgHom.id_apply, hφψ]
+      | add y z hy hz =&gt; rw [map_add, map_add, hy, hz])
+    (hcomp _ _ hψπ hφπ fun y =&gt; by
+      induction y using TensorProduct.induction_on with
+      | zero =&gt; simp only [map_zero]
+      | tmul a w =&gt; rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul,
+          AlgHom.id_apply, AlgHom.id_apply, hψφ]
+      | add y z hy hz =&gt; rw [map_add, map_add, hy, hz])</code></pre></details><details><summary>In English</summary><p>Arguments:</p><ul><li>a natural number p, with an instance that p is prime;</li><li>a type k₀ with a field structure and a finiteness (Fintype) instance; write q for the number of elements of k₀;</li></ul><ul><li>a commutative ring O with a W(k₀)-algebra structure, where W(k₀) is the ring of p-typical Witt vectors of k₀;</li></ul><ul><li>an element π of O;</li><li>a commutative ring R with a k₀-algebra structure;</li><li>an instance that k₀ has characteristic p;</li><li>an instance that R is a perfect ring of characteristic p, meaning the p-th power map on R is bijective.</li></ul><p>W(R) is made a W(k₀)-algebra through Mathlib's <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.GIsocrystal.html#WittVector.algebraOfAlgebra"><code>WittVector.algebraOfAlgebra</code></a>.</p><p>Value: a ring automorphism Φ of the ring <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.GIsocrystal.html#WittVector.RamifiedWittVector"><code>WittVector.RamifiedWittVector</code></a> p k₀ O π R. As the construction shows, this ring is the I-adic completion of T = O ⊗<sub>W(k₀)</sub> W(R), where I is the ideal of T generated by π ⊗ 1.</p><p>Construction. Take any W(k₀)-algebra endomorphism g of T with g(π⊗1) = π⊗1.</p><ul><li>Then g maps Iⁿ into Iⁿ for every n.</li><li>So g induces ring maps T/Iⁿ → T/Iⁿ.</li><li>Composing these with the projections of the completion to T/Iⁿ gives a compatible family.</li></ul><ul><li>By the universal property of the completion, this family defines a ring endomorphism lift(g) of the completion. Its image at level n is obtained by projecting to T/Iⁿ and then applying g mod Iⁿ.</li></ul><p>Two such g are used.</p><ul><li class="n">(a) The first is φ = id<sub>O</sub> ⊗ F. Here F is the helper <code>frobeniusAlgHom</code>: the map W(R) → W(R) obtained by applying to every Witt coordinate the k₀-algebra map R → R, x ↦ x<sup>q</sup> (Mathlib's FiniteField.frobeniusAlgHom k₀ R). It is a W(k₀)-algebra map.</li><li class="n">(b) The second is ψ = id<sub>O</sub> ⊗ W(σ⁻¹). Here σ is the k₀-algebra automorphism x ↦ x<sup>q</sup> of R. It is bijective because q is a power of p and R is perfect. W(σ⁻¹) applies σ⁻¹ to every Witt coordinate. Both φ and ψ fix π⊗1. They are mutually inverse on T.</li></ul><p>Result. The forward map is Φ = lift(φ) and the inverse map is lift(ψ). The proof checks that lift(φ)∘lift(ψ) and lift(ψ)∘lift(φ) are both the identity.</p><p>What a reader might expect but the Lean does not require:</p><ul><li>The Frobenius used is the q-power map with q = #k₀, applied coordinatewise on Witt vectors. It is not the p-power map.</li></ul><ul><li>It acts trivially on the factor O.</li><li>O is not required to be a finite totally ramified extension of W(k₀).</li><li>π is not required to be a uniformizer.</li><li>The completion is π⊗1-adic only, not p-adic.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.Construction.html#FarguesFontaine.YOverE.frobenius">Frobenius homeomorphism of the space Y (over E)</a> <code>FarguesFontaine.YOverE.frobenius</code></li><li><a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.RelativeCurve.html#FarguesFontaine.relativeCurve">The relative Fargues–Fontaine curve over E attached to a perfectoid Tate algebra, built as a valued presheafed space.</a> <code>FarguesFontaine.relativeCurve</code></li></ul></details></section><section id="FarguesFontaine.YOverE.frobenius"><h2>Frobenius homeomorphism of the space Y (over E)</h2><p class="lean">definition <code>FarguesFontaine.YOverE.frobenius</code></p><p>The Frobenius <code>φ</code> of <code>Y<sub>S</sub></code> over <code>E</code> (<code>R</code> perfect): the homeomorphism <code>|·| ↦ |φ(·)|</code> of <code>Spa W<sub>O<sub>E</sub></sub>(R) ∖ V(π[ϖ])</code>, pulling back along <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.Construction.html#FarguesFontaine.RamifiedWittVector.frobenius"><code>RamifiedWittVector.frobenius</code></a> (inverse: along <code>φ⁻¹</code>). <code>φ(π) = π</code>, <code>φ([ϖ]) = [ϖ]<sup>q</sup></code> and <code>φ⁻¹([ϖ])<sup>q</sup> = [ϖ]</code>, so both pullbacks preserve the <code>(π, [ϖ])</code>-adic continuity, <code>|[ϖ]| ≠ 0</code> and <code>|π[ϖ]| ≠ 0</code>.</p><dl><dt>See more</dt><dd>Fargues–Scholze, <i>Geometrization of the local Langlands correspondence</i>, §II.1, pp. 47–48, prose, unnumbered.</dd><dt>Catalogue</dt><dd>nt-def-the-curve-y-s-over-e-locus-pi-not-equal-0.</dd></dl><details><summary>Lean code <span class="count">126 lines</span></summary><pre><code>noncomputable def YOverE.frobenius (ϖ : R) : YOverE p k₀ O π R ϖ ≃ₜ YOverE p k₀ O π R ϖ :=
+  let A := RamifiedWittVector p k₀ O π R
+  let πA : A := algebraMap (O ⊗[WittVector p k₀] WittVector p R) A (π ⊗ₜ 1)
+  let tA := RamifiedWittVector.teichmuller p k₀ O π R
+  let J : Ideal A := Ideal.span {πA, tA ϖ}
+  let Φ := RamifiedWittVector.frobenius p k₀ O π R
+  let q := Fintype.card k₀
+  have hq : 0 &lt; q := Fintype.card_pos
+  have hΦs : ∀ s, Φ (algebraMap _ A s) = algebraMap _ A
+      (Algebra.TensorProduct.map (AlgHom.id (WittVector p k₀) O)
+        (WittVector.frobeniusAlgHom p (k₀ := k₀) (R := R)) s) := fun s =&gt; by
+    refine AdicCompletion.ext_evalₐ fun n =&gt; ?_
+    simp only [Φ, RamifiedWittVector.frobenius, RingEquiv.ofRingHom_apply]
+    erw [AdicCompletion.evalₐ_liftRingHom]
+  have hΦπ : Φ πA = πA := by
+    rw [hΦs, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, map_one]
+  have hΦt : ∀ x, Φ (tA x) = tA x ^ q := fun x =&gt; by
+    rw [← map_pow]
+    show Φ (algebraMap _ A ((1 : O) ⊗ₜ[WittVector p k₀] WittVector.teichmuller p x)) =
+      algebraMap _ A ((1 : O) ⊗ₜ[WittVector p k₀] WittVector.teichmuller p (x ^ q))
+    rw [hΦs, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
+    congr 2
+    exact WittVector.map_teichmuller p _ x
+  have hΨπ : Φ.symm πA = πA := Φ.symm_apply_eq.2 hΦπ.symm
+  have hΨt : ∃ r, Φ.symm (tA ϖ) = tA r ∧ tA r ^ q = tA ϖ := by
+    obtain ⟨n, -, hqn⟩ := FiniteField.card k₀ p
+    have hb := (PerfectRing.bijective_frobenius (R := R) (p := p)).iterate n
+    rw [pow_iterate] at hb
+    obtain ⟨r, hr⟩ := hb.2 ϖ
+    have hr' : r ^ q = ϖ := by rw [← hr]; simp [q, hqn]
+    exact ⟨r, Φ.symm_apply_eq.2 (by rw [hΦt, ← map_pow, hr']), by rw [← map_pow, hr']⟩
+  have hcontG : ∀ G : A →+* A, J.map G ≤ J.radical → ∀ v : ValuativeRel A,
+      @ValuativeRel.IsContinuous _ _ J.adicTopology v →
+        @ValuativeRel.IsContinuous _ _ J.adicTopology (v.comap G) := by
+    intro G hI v hv b
+    let _ := J.adicTopology
+    obtain ⟨k, hk⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hI
+      (Ideal.FG.map (Submodule.fg_span (Set.toFinite _)) G)
+    have hc : Continuous G := by
+      refine continuous_iff_continuousAt.2 fun a =&gt;
+        ((J.hasBasis_nhds_adic a).tendsto_iff (J.hasBasis_nhds_adic _)).2 fun n _ =&gt;
+          ⟨k * n, trivial, ?_⟩
+      rintro _ ⟨y, hy, rfl⟩
+      refine ⟨G y, Ideal.pow_right_mono hk n ?_, (map_add _ _ _).symm⟩
+      rw [← pow_mul, ← Ideal.map_pow]
+      exact Ideal.mem_map_of_mem _ hy
+    exact hc.isOpen_preimage _ (hv _)
+  have hnv : ∀ (G : A →+* A) (f : A), f ∈ (Ideal.span {G f}).radical →
+      ∀ v : ValuativeRel A, ¬ v.vle f 0 → ¬ (v.comap G).vle f 0 := by
+    intro G f h0 v hv h
+    let _ : ValuativeRel A := v
+    obtain ⟨k, hk⟩ := h0
+    obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hk
+    have h' : G f ≤ᵥ 0 := by rwa [← map_zero G]
+    refine hv (ValuativeRel.valuation_eq_zero_iff.1 ?_)
+    have h3 : ValuativeRel.valuation A f ^ k = 0 := by
+      rw [← map_pow, ← hc, map_mul, ValuativeRel.valuation_eq_zero_iff.2 h', mul_zero]
+    exact eq_zero_of_pow_eq_zero h3
+  have hJ : ∀ G : A ≃+* A, G πA = πA → G (tA ϖ) ∈ J.radical → J.map (G : A →+* A) ≤ J.radical :=
+    fun G hπ ht =&gt; by
+      refine Ideal.map_le_iff_le_comap.2 (Ideal.span_le.2 ?_)
+      rintro _ (rfl | rfl)
+      · change G πA ∈ J.radical
+        rw [hπ]
+        exact Ideal.le_radical (Ideal.subset_span (Set.mem_insert _ _))
+      · exact ht
+  have hΦJ : J.map (Φ : A →+* A) ≤ J.radical := hJ Φ hΦπ (by
+    rw [hΦt]
+    exact Ideal.le_radical (Ideal.pow_mem_of_mem _
+      (Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))) _ hq))
+  have hΨJ : J.map (Φ.symm : A →+* A) ≤ J.radical := hJ Φ.symm hΨπ (by
+    obtain ⟨r, h1, h2⟩ := hΨt
+    rw [h1]
+    exact ⟨q, by rw [h2]; exact Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))⟩)
+  have hΦ1 : tA ϖ ∈ (Ideal.span {(Φ : A →+* A) (tA ϖ)}).radical :=
+    ⟨q, Ideal.mem_span_singleton'.2 ⟨1, by rw [one_mul]; exact hΦt ϖ⟩⟩
+  have hΦ0 : πA * tA ϖ ∈ (Ideal.span {(Φ : A →+* A) (πA * tA ϖ)}).radical := by
+    have hΦf : (Φ : A →+* A) (πA * tA ϖ) = πA * tA ϖ ^ q := by
+      show Φ (πA * tA ϖ) = _
+      rw [map_mul, hΦπ, hΦt]
+    refine ⟨q, Ideal.mem_span_singleton'.2 ⟨πA ^ (q - 1), ?_⟩⟩
+    rw [hΦf, ← mul_assoc, ← pow_succ, Nat.sub_add_cancel hq, mul_pow]
+  have hΨ1 : tA ϖ ∈ (Ideal.span {(Φ.symm : A →+* A) (tA ϖ)}).radical := by
+    obtain ⟨r, h1, h2⟩ := hΨt
+    refine ⟨1, Ideal.mem_span_singleton'.2 ⟨tA r ^ (q - 1), ?_⟩⟩
+    rw [show (Φ.symm : A →+* A) (tA ϖ) = tA r from h1, pow_one, ← h2, ← pow_succ,
+      Nat.sub_add_cancel hq]
+  have hΨ0 : πA * tA ϖ ∈ (Ideal.span {(Φ.symm : A →+* A) (πA * tA ϖ)}).radical := by
+    obtain ⟨r, h1, h2⟩ := hΨt
+    have hΨf : (Φ.symm : A →+* A) (πA * tA ϖ) = πA * tA r := by
+      show Φ.symm (πA * tA ϖ) = _
+      rw [map_mul, hΨπ, h1]
+    refine ⟨1, Ideal.mem_span_singleton'.2 ⟨tA r ^ (q - 1), ?_⟩⟩
+    rw [hΨf, pow_one, ← h2, mul_comm, mul_assoc, ← pow_succ', Nat.sub_add_cancel hq]
+  have hcont : ∀ (G : A →+* A) (F : YOverE p k₀ O π R ϖ → YOverE p k₀ O π R ϖ),
+      (∀ x, (F x).1 = x.1.comap G) → Continuous F := fun G F hF =&gt;
+    continuous_generateFrom_iff.2 &lt;| by
+      rintro _ ⟨⟨a, b⟩, rfl⟩
+      refine TopologicalSpace.isOpen_generateFrom_of_mem ⟨(G a, G b), ?_⟩
+      ext x
+      show x.1.vle (G a) (G b) ∧ ¬ x.1.vle (G b) 0 ↔ (F x).1.vle a b ∧ ¬ (F x).1.vle b 0
+      rw [hF x]
+      show _ ↔ x.1.vle (G a) (G b) ∧ ¬ x.1.vle (G b) (G 0)
+      rw [map_zero]
+  { toFun x := ⟨x.1.comap (Φ : A →+* A), hcontG _ hΦJ _ x.2.1,
+      by first
+        | exact fun a =&gt; (congrArg (x.1.vle _) (map_one (Φ : A →+* A))).mpr (x.2.2.1 _)
+        | trivial,
+      by first
+        | exact hnv _ _ hΦ0 _ x.2.2.2
+        | exact hnv _ _ hΦ1 _ x.2.2.2⟩
+    invFun x := ⟨x.1.comap (Φ.symm : A →+* A), hcontG _ hΨJ _ x.2.1,
+      by first
+        | exact fun a =&gt; (congrArg (x.1.vle _) (map_one (Φ.symm : A →+* A))).mpr (x.2.2.1 _)
+        | trivial,
+      by first
+        | exact hnv _ _ hΨ0 _ x.2.2.2
+        | exact hnv _ _ hΨ1 _ x.2.2.2⟩
+    left_inv := fun x =&gt; Subtype.ext &lt;| ValuativeRel.ext &lt;| funext₂ fun a b =&gt; by
+      show x.1.vle (Φ (Φ.symm a)) (Φ (Φ.symm b)) = x.1.vle a b
+      rw [Φ.apply_symm_apply, Φ.apply_symm_apply]
+    right_inv := fun x =&gt; Subtype.ext &lt;| ValuativeRel.ext &lt;| funext₂ fun a b =&gt; by
+      show x.1.vle (Φ.symm (Φ a)) (Φ.symm (Φ b)) = x.1.vle a b
+      rw [Φ.symm_apply_apply, Φ.symm_apply_apply]
+    continuous_toFun := hcont (Φ : A →+* A) _ fun _ =&gt; rfl
+    continuous_invFun := hcont (Φ.symm : A →+* A) _ fun _ =&gt; rfl }</code></pre></details><details><summary>In English</summary><p>Arguments: all the arguments of RamifiedWittVector.frobenius, namely:</p><ul><li>a prime p;</li><li>a finite field k₀ with q elements and characteristic p;</li><li>a commutative W(k₀)-algebra O with an element π;</li><li>a commutative k₀-algebra R that is a perfect ring of characteristic p. In addition there is an element ϖ of R, with no assumption on ϖ.</li></ul><p>Notation:</p><ul><li>A is the ring <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.GIsocrystal.html#WittVector.RamifiedWittVector"><code>WittVector.RamifiedWittVector</code></a> p k₀ O π R.</li><li>πA is the image in A of π ⊗ 1 under the canonical algebra map from O ⊗<sub>W(k₀)</sub> W(R) to A.</li></ul><ul><li>[·] is the multiplicative map R → A given by <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.GIsocrystal.html#WittVector.RamifiedWittVector.teichmuller"><code>WittVector.RamifiedWittVector.teichmuller</code></a>.</li></ul><ul><li>J is the ideal of A generated by πA and [ϖ].</li><li>Φ is the ring automorphism <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.Construction.html#FarguesFontaine.RamifiedWittVector.frobenius"><code>FarguesFontaine.RamifiedWittVector.frobenius</code></a> of A.</li></ul><p>The helper YOverE is the type SpaLocus(J, πA·[ϖ]). Its points are the valuative relations v on A such that:</p><ul><li>v is <a href="../d/Canon.AlgebraicGeometry.Adic.ContinuousValuation.html#ValuativeRel.IsContinuous"><code>ValuativeRel.IsContinuous</code></a> for the J-adic topology on A;</li><li>a ≤ᵥ 1 for every a in A;</li><li>πA·[ϖ] ≤ᵥ 0 fails. Its topology is generated by the sets {v : a ≤ᵥ b and not b ≤ᵥ 0}, one for each pair (a, b) in A × A.</li></ul><p>Value: a homeomorphism from YOverE p k₀ O π R ϖ to itself.</p><ul><li>Forward map: v goes to the pulled-back relation <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.Basic.html#ValuativeRel.comap"><code>ValuativeRel.comap</code></a> Φ v. Under it, a ≤ b holds exactly when Φ(a) ≤ᵥ Φ(b).</li></ul><ul><li>Inverse map: v goes to <a href="../d/Canon.AlgebraicGeometry.FarguesFontaine.Basic.html#ValuativeRel.comap"><code>ValuativeRel.comap</code></a> Φ⁻¹ v.</li></ul><p>The proof that these land in YOverE uses the following facts.</p><ul><li>Φ(πA) = πA.</li><li>Φ([x]) = [x]<sup>q</sup>, where q = #k₀.</li><li>Hence Φ(J) and Φ⁻¹(J) lie in the radical of J. Pulling back along either map therefore preserves continuity for the J-adic topology.</li></ul><ul><li>The bound a ≤ 1 is preserved because Φ(1) = 1.</li><li>Non-vanishing of πA·[ϖ] is preserved because πA·[ϖ] lies in the radical of the principal ideal generated by its image.</li></ul><p>The two maps are mutually inverse. Each is continuous, since it sends basic open sets back to basic open sets.</p><p>What a reader might expect but the Lean does not require:</p><ul><li>The points are valuative relations, not equivalence classes of valuations in an adic spectrum Spa(A, A⁺).</li></ul><ul><li>The only integrality condition is that every element is ≤ 1.</li><li>ϖ is not assumed to be a pseudo-uniformizer.</li><li>R is not assumed perfectoid.</li><li>The Frobenius is the q-power one, not the p-power one.</li><li>The direction is pullback of relations along Φ.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,6 @@
+import Canon.CategoryTheory.Monoidal.LinearlyDistributive
+import Canon.CategoryTheory.Monoidal.LinearlyDistributive.Sanity
+
+namespace QT.Witnesses.CategoryTheory.Monoidal.LinearlyDistributive
+
+end QT.Witnesses.CategoryTheory.Monoidal.LinearlyDistributive

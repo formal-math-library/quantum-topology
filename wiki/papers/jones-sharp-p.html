@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The complexity of evaluating the Jones, Tutte and HOMFLY-PT polynomials</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>The complexity of evaluating the Jones, Tutte and HOMFLY-PT polynomials</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="jones-sharp-p-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We present complete statements of four theorems on the complexity of link and graph polynomials, and outline their formal proofs. Evaluating the Jones polynomial at a nonzero algebraic number takes polynomial time when that number is a second, third, fourth or sixth root of unity, and is #P-hard otherwise, even on alternating diagrams. Evaluating the Tutte polynomial at a point of a number field takes polynomial time on one hyperbola and at eight special points, and is #P-hard elsewhere; outside a second hyperbola the hardness persists for planar multigraphs. Computing the HOMFLY-PT polynomial is #P-hard, and its evaluations along the Jones specialisation obey a corresponding dichotomy. The theorems are due to Vertigan and to Jaeger, Vertigan and Welsh. All values are exact elements of number fields, and the codes of instances and values are explicit. The hardness proofs encode counting in the Jones polynomial of plat closures. At roots of unity they use quantum circuits and the path model of the braid group; elsewhere, networks attached to Boolean formulas, and interpolation. Checkerboard graphs carry hardness to the Tutte polynomial at most points, and specialisation carries it to the HOMFLY-PT polynomial.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><em>The question.</em> A link diagram with \(n\) crossings determines a Jones polynomial, and a fixed number can be substituted for its variable. For which numbers can the resulting value be computed in time polynomial in the size of the diagram? The same question can be asked of the Tutte polynomial of a multigraph at a fixed point of the plane, and of the HOMFLY-PT polynomial of a link diagram. We present answers in which the tractable points are listed explicitly and hardness means hardness for the counting class #P.</p>
+<p><em>History.</em> Hardness at a fixed value of \(t\), which is Theorem A and the second part of Theorem B, is due to Vertigan (1991), On the computational complexity of Tutte, Jones, Homfly and Kauffman invariants, a thesis, and was published in Vertigan (2005), The computational complexity of Tutte invariants for planar graphs. Jaeger, Vertigan and Welsh (1990), On the computational complexity of the Jones and Tutte polynomials, state it in (6.8) and refer to Vertigan for the proof. Their paper also contains the polynomial-time part of Theorem B, and it shows that computing the whole Jones polynomial of an alternating link is #P-hard. In Theorem C, the dichotomy on all graphs is due to the same paper. The hardness for planar graphs is again due to Vertigan (1991, published 2005), and Vertigan and Welsh (1992), The computational complexity of the Tutte plane: the bipartite case, extend it to bipartite planar graphs. In Theorem D, the hardness of the whole HOMFLY-PT polynomial is due to Jaeger, Vertigan and Welsh (1990); Jaeger (1988), Tutte polynomials and link polynomials, had shown that computing it is NP-hard. The clauses on evaluations correspond to the dichotomy of the Jones polynomial, so their hardness rests on Vertigan. At roots of unity we use the relation between quantum circuits and the Jones polynomial studied by Freedman, Larsen and Wang and by Aharonov, Jones and Landau. Kuperberg (2015), How hard is it to approximate the Jones polynomial?, used this relation to show that certain approximations are #P-hard. For further reading we refer to Rowell, Wang (2018), Mathematics of topological quantum computing, §1, p. 2, for hardness at roots of unity; to Ohtsuki (ed.) (2002), Problems on invariants of knots and 3-manifolds, §1.1, remark, p. 383, for the Jones dichotomy; to Ellis-Monaghan, Merino (2008), Graph polynomials and their applications I: the Tutte polynomial, Theorems 31 and 32, for the Tutte dichotomy, with the planar clause in the form due to Vertigan and Welsh (1992); and to Burton (2017), The HOMFLY-PT polynomial is fixed-parameter tractable, §1, for the HOMFLY-PT polynomial.</p>
+<p><em>The Jones polynomial.</em> Theorem A (<a class="own" href="#r-B153c3c98">Theorem HV 3.6</a>) says that evaluation at \(t=e^{2\pi i/r}\) is #P-hard for every positive integer \(r\) other than \(1,2,3,4,6\). Theorem B (<a class="own" href="#r-Bf90c61ea">Theorem HV 3.7</a>) treats every nonzero algebraic number \(\omega\) as the value of \(t\). The problem lies in FP if \(\omega^k=1\) for some \(k\in\{2,3,4,6\}\). Otherwise it is #P-hard, and it remains so when only alternating diagrams are allowed.</p>
+<p><em>The Tutte polynomial.</em> Theorem C (<a class="own" href="#r-B73f0f831">Theorem HV 3.9</a>) says that evaluation at \((a,b)\) lies in FP if \((a-1)(b-1)=1\) or \((a,b)\) is one of eight special points, and is #P-hard otherwise. If moreover \((a-1)(b-1)\ne2\), hardness already holds for planar multigraphs.</p>
+<p><em>The HOMFLY-PT polynomial.</em> Theorem D (<a class="own" href="#r-Ba918b60b">Theorem HV 3.23</a>) says that listing the monomials of the HOMFLY-PT polynomial is #P-hard. It also settles the complexity of evaluation at the points \((t^{-1},t^{1/2}-t^{-1/2})\) with \(t\neq1\), where the polynomial specialises to the Jones polynomial.</p>
+<p><em>What is particular to the present statements.</em> We claim no priority for the theorems. The proofs take another route than that of Jaeger, Vertigan and Welsh, where hardness for the Jones polynomial comes from the Tutte polynomial of planar graphs. Here hardness for the Jones polynomial is proved without the Tutte polynomial, and is then carried to the Tutte polynomial at most points. In the polynomial-time case, the values at \(t=-1\), at \(t=\pm i\) and at the primitive sixth roots of unity are found from a determinant and from Gauss sums, and not from the double branched cover or the Arf invariant. The statements are specific in four respects. Values are computed exactly, as coordinate vectors in a fixed basis of a number field, and Theorem A is stated only for a basis of powers. The codes of diagrams are fixed: Theorems A and D use the record code, the latter only on normalised diagrams with at least one component, and Theorem B uses the marked code. Theorem C makes no assertion special to planar multigraphs on the hyperbola \((a-1)(b-1)=2\). Theorem D concerns evaluations only along the Jones specialisation, so it is not a dichotomy for all points \((a_0,z_0)\).</p>
+<p><em>Strategy.</em> The hardness arguments for the Jones polynomial start from counting. At a root of unity, a function in #P is written, up to a power of two, as an acceptance probability of a quantum circuit (<a class="ext" href="../index.html#B79494fe6">[1, Proposition HV 2.3]</a>), the circuit is approximated by braids, and the Jones polynomial of a plat closure reveals the probability (<a class="own" href="#r-B68e6d573">Proposition HV 1.72</a>, <a class="own" href="#r-Bf3d7d0f4">Proposition HV 2.4</a>). Away from roots of unity, the number of satisfying assignments of a formula is a value of a polynomial that can be interpolated from Jones polynomials (<a class="own" href="#r-Bf3f2f3d5">Proposition HV 2.32</a>, <a class="ext" href="../index.html#B48eb8f5b">[1, Proposition HV 2.33]</a>). Checkerboard graphs transfer hardness to the Tutte polynomial at most points (<a class="ext" href="../index.html#Beb95891f">[2, Proposition HV 3.13]</a>); a few hyperbolas need reductions of their own. Finally, the Jones polynomial is a specialisation of the HOMFLY-PT polynomial (<a class="ext" href="../index.html#B32d15477">[2, Proposition HV 3.20]</a>).</p>
+<p><em>Organisation.</em> Section 2 fixes the conventions and Section 3 states the main results. Section 4 passes from circuits to braids, and Section 5 reduces counting to the Jones polynomial. Sections 6, 7 and 8 complete the arguments for the Jones, Tutte and HOMFLY-PT polynomials. Section 9 is a guide to the background.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>We first recall the links and graphs, then their polynomials, then the codes, and last the notions of complexity. Throughout, a number field is a subfield of \(\mathbb C\) of finite degree over \(\mathbb Q\), and a basis of it is an ordered basis over \(\mathbb Q\).</p>
+<div class="recall"><p>A <em>link diagram</em> \(D\) is a planar-diagram code. It has finitely many crossings, each with four darts \((c,0),\dots,(c,3)\) numbered counterclockwise and lying alternately on the over and under strands, a planar pairing of the darts into edges, and a number of loops, that is, components without crossings.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B9a55feb5">[3, Definition HV 1.15]</a></summary><div class="stmt exact"><p>A <em>link diagram</em> in planar-diagram form consists of the following data, which are listed in order. </p>
+<ol>
+<li>A natural number \(n\), the number of crossings. Its darts are the pairs \((c,i)\) with \(c\in\mathrm{Fin}\,n\) and \(i\in\mathbb Z/4\mathbb Z\). </li>
+<li>A map \(e\) from darts to darts, the edge map. </li>
+<li>For every dart \(d\), the equation \(e(e(d))=d\). </li>
+<li>For every dart \(d\), the inequality \(e(d)\neq d\). </li>
+<li>A map from darts to Booleans, called \(\mathrm{isOver}\). </li>
+<li>For every crossing \(c\) and every \(i\), the equation \(\mathrm{isOver}(c,i+1)=\neg\,\mathrm{isOver}(c,i)\). </li>
+<li>A natural number, the number of loops, that is, of components without crossings. </li>
+<li>A proof that \(e\) is a planar pairing <a class="ext" href="../index.html#B289888dc">[3, Definition HV 1.14]</a>. </li> </ol>
+<p>The four darts of a crossing are numbered counterclockwise, and \(\mathrm{isOver}\) tells whether a dart lies on the overcrossing strand. </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD</code> <span class="loc">Canon/Diagram/Basic.lean:84–118</span></summary><pre><code>/-- A link diagram with `numCrossings` crossings, in combinatorial terms: a labelled planar graph
+with vertices of degree four, together with a number of loops.  The pairs `(c, 0)`, `(c, 1)`,
+`(c, 2)`, `(c, 3)` are the four ends of strands at the crossing `c`, in their cyclic order,
+counterclockwise, and are called darts.  Every arc between two consecutive crossings joins two
+darts, and `edge` exchanges them.  The label `isOver` tells whether a dart lies on the
+overcrossing or on the undercrossing strand of its crossing; the labels alternate around the
+crossing, so the darts `(c, 0)` and `(c, 2)` lie on one strand through `c` and `(c, 1)` and
+`(c, 3)` on the other.  The number `loops` counts the components without crossings.  Finally
+`planar` says that the graph is drawn in the plane, or on the sphere, with these cyclic orders at
+its crossings (`Diagram.IsPlanarPairing`, Euler's formula for each connected piece).  The diagram
+may be empty (no crossings, no loops).
+
+Every link diagram in the plane has such a code (`Diagram.PD.exists_presents` in
+`Canon/Lemmas/Diagram/Presents.lean`).
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: purcell-hyperbolic-knot-theory p.15
+Convention: the planar graph is given by its code, up to isotopy of the sphere and the places of its pieces: four ends at each crossing counterclockwise, `edge` pairing the ends of each edge, Euler's formula V - E + F = 2 for each connected piece; `isOver` is true on the overcrossing ends, `loops` counts loops. -/
+structure PD where
+  /-- The number of crossings. -/
+  numCrossings : ℕ
+  /-- The arc leaving a crossing at the dart `d` ends at the dart `edge d`. -/
+  edge : Fin numCrossings × ZMod 4 → Fin numCrossings × ZMod 4
+  /-- Following an arc from its second end returns to its first end. -/
+  edge_edge : ∀ d, edge (edge d) = d := by decide
+  /-- The two ends of an arc are different darts. -/
+  edge_ne : ∀ d, edge d ≠ d := by decide
+  /-- Whether a dart lies on the overcrossing strand of its crossing. -/
+  isOver : Fin numCrossings × ZMod 4 → Bool
+  /-- Around a crossing, overcrossing and undercrossing darts alternate. -/
+  isOver_rot : ∀ c i, isOver (c, i + 1) = !isOver (c, i) := by decide
+  /-- The number of components without crossings. -/
+  loops : ℕ
+  /-- The diagram is drawn on the sphere: Euler's formula for each connected piece. -/
+  [planar : Fact (IsPlanarPairing edge)]</code></pre></details></div>
+<div class="recall"><p>An <em>orientation</em> \(o\) of \(D\) says at each dart whether the strand leaves its crossing there, consistently along edges and through crossings. It also gives each loop a direction, recorded as true or false.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 20.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba7853ac2">[3, Definition HV 1.17]</a></summary><div class="stmt exact"><p>Let \(D\) be a link diagram <a class="ext" href="../index.html#B9a55feb5">[3, Definition HV 1.15]</a>. An <em>orientation</em> of \(D\) consists of the following data. </p>
+<ol>
+<li>A map \(\mathrm{out}\) from the darts of \(D\) to Booleans. It says whether the strand leaves its crossing at the dart. </li>
+<li>For every dart \(d\), the equation \(\mathrm{out}(e(d))=\neg\,\mathrm{out}(d)\). </li>
+<li>For every dart \(d\), the equation \(\mathrm{out}(\bar d)=\neg\,\mathrm{out}(d)\), where \(\bar d\) is the opposite dart at the same crossing. </li>
+<li>A map \(\mathrm{loopDir}\) from the loops of \(D\) to Booleans. It gives the direction of each component without crossings. </li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD.Orientation</code> <span class="loc">Canon/Diagram/Basic.lean:280–295</span></summary><pre><code>/-- An orientation of a diagram: `out d` tells whether the strand leaves its crossing at the dart
+`d`.  An arc leaves one of its ends and arrives at the other, a strand arrives at a crossing on
+one side and leaves it on the opposite side, and each component without crossings carries one of
+its two directions.
+
+See more: cdm-vassiliev-book p.21
+See more: cdm-vassiliev-book p.20 -/
+structure Orientation (D : PD) where
+  /-- Whether the strand leaves the crossing at this dart. -/
+  out : D.Dart → Bool
+  /-- An arc leaves exactly one of its two ends. -/
+  out_edge : ∀ d, out (D.edge d) = !out d
+  /-- A strand leaves a crossing opposite to where it arrives. -/
+  out_opp : ∀ d, out (D.opp d) = !out d
+  /-- The direction of each component without crossings. -/
+  loopDir : Fin D.loops → Bool</code></pre></details></div>
+<div class="recall"><p>The <em>Jones polynomial</em> \(V_D\) of an oriented diagram is an integer Laurent polynomial in a variable \(T\) standing for \(t^{1/2}\). It is defined by the state sum of <a class="ext" href="../index.html#B60470a52">[2, Definition HV 3.1]</a>, with loop value \(-T-T^{-1}\). For a unit \(s\) of a number field, we write \(V_D(s)\) for the value at \(T=s\); thus \(s\) is a value of \(t^{1/2}\), not of \(t\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ohtsuki-problems-invariants">Ohtsuki (ed.) (2002)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a></summary><div class="stmt exact"><p>Let \(D\) be a link diagram and let \(o\) be an orientation of \(D\). The <em>Jones polynomial</em> \(V_D\) of \((D,o)\) is an element of the ring \(\mathbb Z[T,T^{-1}]\) of integer Laurent polynomials. </p>
+
+<p>It is the Jones state sum <a class="ext" href="../index.html#B60470a52">[2, Definition HV 3.1]</a> of \((D,o)\) at the unit \(T\) of that ring. The variable \(T\) stands for \(t^{1/2}\). </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>LinkPoly.jones</code> <span class="loc">Canon/LinkPoly/Jones.lean:37–48</span></summary><pre><code>/-- The Jones polynomial `V` of an oriented link diagram, as a Laurent polynomial with integer
+coefficients in the variable `t ^ (1 / 2)`.  For a diagram with `n` crossings, `p` positive and
+`m` negative, it is `(-1) ^ n * t ^ ((p - 2 * m) / 2)` times the sum over all states of
+`t ^ (b / 2) * (-t ^ (1 / 2) - t ^ (-1 / 2)) ^ (c - 1)`, where the state gives the `B`-smoothing
+to `b` crossings and has `c` circles.  On a diagram with at least one component this is
+`δ⁻¹ * (-A ^ 3) ^ (-w) * ⟨D⟩` with `t ^ (1 / 2) = A ^ (-2)`, `w` the writhe and `⟨D⟩` the
+Kauffman bracket; the unknot has `V = 1`.
+
+See more: ohtsuki-problems-invariants p.8
+Convention: the variable T of the Laurent polynomial stands for t ^ (1 / 2) = A ^ (-2), so V is an integer Laurent polynomial in t ^ (1 / 2); the state sum is δ⁻¹ (-A ^ 3) ^ (-w) ⟨D⟩ with the division by δ carried out in each term; the empty diagram is given V = 1. -/
+noncomputable def jones (D : PD) (o : D.Orientation) : ℤ[T;T⁻¹] :=
+  jonesAt (isUnit_T 1).unit D o</code></pre></details></div>
+<div class="recall"><p>The <em>HOMFLY-PT polynomial</em> \(P_D(a,z)\) of an oriented diagram is a Laurent polynomial in \(z\) whose coefficients are integer Laurent polynomials in \(a\). It is defined by the skein-template sum of <a class="ext" href="../index.html#Bcc1c6138">[2, Definition HV 3.18]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-burton-homfly-pt-fpt">Burton (2017)</a>, p. 4; <a class="lit" href="#lit-burton-homfly-pt-fpt">Burton (2017)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B11bae66f">[2, Definition HV 3.19]</a></summary><div class="stmt exact"><p>Let \(D\) be a link diagram and let \(o\) be an orientation of \(D\). The <em>HOMFLY-PT polynomial</em> \(P_D(a,z)\) is a Laurent polynomial in \(z\) with coefficients in the integer Laurent polynomials in \(a\). </p>
+
+<p>It is the skein-template sum <a class="ext" href="../index.html#Bcc1c6138">[2, Definition HV 3.18]</a> of \((D,o)\) with the empty list of darts. </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>LinkPoly.homflyPT</code> <span class="loc">Canon/LinkPoly/HomflyPolynomial.lean:98–111</span></summary><pre><code>/-- The HOMFLY-PT polynomial of an oriented link diagram, as a Laurent polynomial in a variable
+`z` whose coefficients are Laurent polynomials with integer coefficients in a variable `a`: the
+monomial `a ^ i * z ^ j` is `C (T i) * T j`.  It is the sum, over the leaves of the decision tree
+of Kauffman's skein-template algorithm, of the terms `(-1) ^ t₋ * z ^ t * a ^ (w - w₀) * δ ^ (c - 1)`,
+where `t` is the number of splices made on the way to the leaf, `t₋` the number of those made at
+negative crossings, `w - w₀` the change of the writhe, `c` the number of components of the
+modified diagram, and `δ = (a - a⁻¹) * z⁻¹`.  The normalisation is the one in which the unknot
+has the polynomial `1` and the skein relation reads `a * P(L₊) - a⁻¹ * P(L₋) = z * P(L₀)`.
+
+See more: burton-homfly-pt-fpt p.4
+See more: burton-homfly-pt-fpt p.5
+Convention: the arcs are numbered by their starting darts in lexicographic order; the diagram without components gets the value 1. -/
+noncomputable def homflyPT (D : PD) (o : D.Orientation) : LaurentPolynomial (LaurentPolynomial ℤ) :=
+  skeinTemplateSum D o []</code></pre></details></div>
+<div class="recall"><p>A list of pairs of elements of \(\{0,\dots,n-1\}\) defines a <em>multigraph</em> with these \(n\) vertices and one edge for each position of the list. Loops, parallel edges and isolated vertices are allowed.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc8d54fa2">[3, Definition HV 1.43]</a></summary><div class="stmt exact"><p>Let \(n\in\mathbb N\) and let \(\mathrm{es}\) be a list of pairs \((u_i,v_i)\) of elements of \(\{0,\dots,n-1\}\). The <em>multigraph of the list</em> \(\mathrm{es}\) has vertex set \(\{0,\dots,n-1\}\), and all of them are vertices. Its edges are the positions \(i\) of the list.</p>
+<p>The ends of the edge \(i\) are the two entries of the \(i\)-th pair, and their order is forgotten. So a pair with equal entries gives a loop, a pair occurring several times gives parallel edges, and a vertex occurring in no pair is isolated.</p>
+<p>The definition verifies that the link relation is symmetric, that an edge has at most two ends, that every edge has a link, and that every end is a vertex. The vertex \(i\) has label \(i+1\) in the edge-list code.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Graph.Code.toGraph</code> <span class="loc">Canon/Graph/EdgeList.lean:15–33</span></summary><pre><code>/-- The multigraph on the vertex set `Fin n` in which the ends of the edges are prescribed by
+`es`. The vertices are all `n` elements of `Fin n`, the edges are the positions of the list, and
+the ends of the edge at position `i` are the two entries of the `i`-th pair, their order being
+forgotten. So a pair with equal entries gives a loop, a pair that occurs several times gives
+parallel edges, and a vertex that occurs in no pair is isolated.
+
+See more: standard textbooks
+Convention: the element `i` of `Fin n` is the vertex with label `i + 1`, and a pair may be listed in either order; the binary word that writes a multigraph is a separate notion, `Graph.edgeListCode`, with the smaller end first. -/
+def Code.toGraph {n : ℕ} (es : List (Fin n × Fin n)) : Graph (Fin n) (Fin es.length) where
+  vertexSet := Set.univ
+  edgeSet := Set.univ
+  IsLink i x y := s(x, y) = s(es[i].1, es[i].2)
+  isLink_symm := fun i _ =&gt; ⟨fun x y h =&gt; Sym2.eq_swap.trans h⟩
+  eq_or_eq_of_isLink_of_isLink := fun i x y v w h h' =&gt; by
+    rcases Sym2.eq_iff.1 (h.trans h'.symm) with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact Or.inl h1
+    · exact Or.inr h1
+  edge_mem_iff_exists_isLink := fun i =&gt; ⟨fun _ =&gt; ⟨es[i].1, es[i].2, rfl⟩, fun _ =&gt; trivial⟩
+  left_mem_of_isLink := fun _ _ _ _ =&gt; trivial</code></pre></details></div>
+<div class="recall"><p>The <em>Tutte polynomial</em> of a finite multigraph \(G\) is \(T_G(x,y)=\sum_{A\subseteq E(G)}(x-1)^{r(E(G))-r(A)}(y-1)^{n(A)}\), where \(r\) is the rank and \(n\) the nullity.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ellis-monaghan-merino-tutte">Ellis-Monaghan and Merino (2008)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bf48b5dac">[3, Definition HV 1.46]</a></summary><div class="stmt exact"><p>Let \(\alpha,\beta\) be types and let \(G\) be a multigraph with vertex type \(\alpha\) and edge type \(\beta\). Write \(V(G)\) and \(E(G)\) for its vertex set and edge set. Loops and parallel edges are allowed.</p>
+<p>If \(V(G)\) and \(E(G)\) are both finite, the <em>Tutte polynomial</em> of \(G\) is the polynomial in \(\mathbb Z[x,y]\) given by</p>
+\[T_G(x,y)=\sum_{A\subseteq E(G)}(x-1)^{r(E(G))-r(A)}(y-1)^{n(A)}.\]
+<p>Here \(r\) is the rank of <a class="ref leanonly">Graph.rank</a> and \(n\) is the nullity of <a class="ref leanonly">Graph.nullity</a>. The exponent \(r(E(G))-r(A)\) is a difference of natural numbers. The variable \(x\) is the variable \(X_0\) and \(y\) is the variable \(X_1\) of the polynomial ring in two variables.</p>
+<p>If \(V(G)\) or \(E(G)\) is infinite, the Tutte polynomial of \(G\) is defined to be \(0\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Graph.tuttePolynomialB</code> <span class="loc">Canon/Graph/Tutte.lean:16–27</span></summary><pre><code>open Classical in
+/-- The Tutte polynomial `T(G; x, y) = ∑ (x - 1) ^ (r(E) - r(A)) * (y - 1) ^ n(A)` of a finite
+multigraph `G`, the sum running over all subsets `A` of the edge set `E` of `G`; here `r` is the
+rank and `n` the nullity of a set of edges. Loops and parallel edges are allowed.
+
+See more: ellis-monaghan-merino-tutte p.6
+Convention: the variable `x` is `X 0` and `y` is `X 1`; a graph with infinitely many vertices or edges gets the polynomial 0. -/
+noncomputable def tuttePolynomialB (G : Graph α β) : MvPolynomial (Fin 2) ℤ :=
+  if h : V(G).Finite ∧ E(G).Finite then
+    ∑ A ∈ h.2.toFinset.powerset,
+      (MvPolynomial.X 0 - 1) ^ (G.rank E(G) - G.rank A) * (MvPolynomial.X 1 - 1) ^ G.nullity A
+  else 0</code></pre></details></div>
+<div class="recall"><p>The <em>record code</em> of \((D,o)\) is a word that lists, in binary, the number of crossings, then for each crossing its four edge labels and its sign, then one \(0\) for each loop. The labels of a crossing are read counterclockwise from the edge along which the under strand enters.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-burton-homfly-pt-fpt">Burton (2017)</a>, p. 2; a textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B47c25140">[3, Definition HV 1.18]</a></summary><div class="stmt exact"><p>Let \(D\) be a link diagram with \(n\) crossings and let \(o\) be an orientation of \(D\). The <em>record code</em> of \((D,o)\) is a word of symbols. </p>
+
+<p>It is the word of the list of natural numbers that starts with \(n\). Then, for each crossing \(c=0,\dots,n-1\) in order, it lists the record of \(c\), which is described below. </p>
+
+<p>Finally it lists one \(0\) for each loop of \(D\). The word writes each entry as a binary numeral followed by a comma. </p>
+
+<p>The record of a crossing is the labels of its four edges, counterclockwise from the edge along which the under strand enters, followed by its sign, \(1\) if positive and \(0\) if negative. </p>
+
+<p>The edge at a dart is labelled by the crossing \(c\) at which it leaves, counted from \(0\). The label is \(2c+1\) if the edge leaves along the under strand and \(2c+2\) if it leaves along the over strand. </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.recordCode</code> <span class="loc">Canon/Diagram/RecordCode.lean:53–72</span></summary><pre><code>/-- The word that writes an oriented link diagram, crossing by crossing, as the input of a
+computation: the word of the planar-diagram code `(X, f)` that the diagram realises when the edge
+that leaves the crossing number `c`, counted from `0`, along the under strand is named `2 c + 1`,
+and along the over strand `2 c + 2`.  It is made of the binary numerals, each followed by a comma,
+of the number `n` of crossings; then of the record of each crossing in turn, which is made of the
+labels, among `1, …, 2 n`, of the four edges at the crossing, read counterclockwise from the edge
+along which the under strand enters, and of the sign of the crossing, `1` for a positive and `0` for
+a negative crossing; then of one `0` for each of the `f` components without crossings.  A diagram
+with `n` crossings and no other component is written with `O(n log n)` symbols.  The word determines
+the oriented diagram up to the place from which the four ends of each crossing are numbered and up
+to the directions of the components without crossings, which it does not hold: it is an injective
+code of the oriented diagrams in which every crossing is numbered from the end at which the under
+strand enters and these components carry one fixed direction.
+
+See more: burton-homfly-pt-fpt p.2
+See more: standard textbooks
+Convention: an input diagram is written as the string encoding of a PD code it realises, the one whose edge leaving crossing c (from 0) is 2c+1 under, 2c+2 over (codes at large: Khovanov.PDCode.encoding); sign 1/0 for +1/−1; binary numerals; f, of unfixed numeral, in unary, so the length bounds n + f. -/
+def recordCode (D : PD) (o : D.Orientation) : List Γ' :=
+  Complexity.natListCode (D.numCrossings ::
+    ((List.finRange D.numCrossings).flatMap (D.recordList o) ++ List.replicate D.loops 0))</code></pre></details></div>
+<p>The record code of <a class="ext" href="../index.html#B47c25140">[3, Definition HV 1.18]</a> does not record which dart of a crossing carries the number \(0\), nor the directions of the loops. We therefore use two variants. The <em>marked code</em> of \((D,o)\) is the record code followed by three rows of bits: for each crossing \(c\) in order, whether \((c,0)\) lies on the over strand; for each crossing \(c\) in order, whether the strand leaves \(c\) at \((c,0)\); and the directions of the loops. An oriented diagram is called <em>normalised</em> if every dart \((c,0)\) lies on an under strand that does not leave its crossing there, and every loop has direction true.</p>
+<div class="recall"><p>The <em>edge-list code</em> of a multigraph given by a list of unordered pairs is a bit word. It consists of self-delimiting numerals for the number of vertices, the number of edges, and the two ends of each edge, the smaller first.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B71cf24d6">[3, Definition HV 1.45]</a></summary><div class="stmt exact"><p>Let \(n\in\mathbb N\) and let \(G=(n,\mathrm{es})\), where \(\mathrm{es}\) is a list of unordered pairs of elements of \(\{0,\dots,n-1\}\). Loops and repeated pairs may occur. The element \(i\) stands for the vertex with label \(i+1\).</p>
+<p>The <em>edge-list code</em> of \(G\) is the bit word that is the concatenation of the following self-delimiting numerals, from <a class="ext" href="../index.html#Bbaf66b31">[3, Definition HV 1.44]</a>. First the numeral of \(n\), then the numeral of the number \(m\) of pairs in \(\mathrm{es}\). Then, for each pair in the order of the list, the numeral of the label of its smaller end, followed by the numeral of the label of its larger end. The digit \(1\) is true.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Graph.edgeListCode</code> <span class="loc">Canon/Graph/EdgeListCode.lean:26–36</span></summary><pre><code>/-- The edge-list code of the multigraph with the vertices `1, …, n` and the list `es` of edges,
+each an unordered pair of vertices, where loops and repeated edges may occur. It is the binary
+word made of the self-delimiting numerals of `n`, of the number `m` of edges and then, for each
+edge in the order of the list, of the label of its smaller end followed by the label of its
+larger end.
+
+See more: standard textbooks
+Convention: the element `i` of `Fin n` is the vertex with label `i + 1`; the digit 1 is `true`. -/
+def edgeListCode (G : Σ n : ℕ, List (Sym2 (Fin n))) : List Bool :=
+  selfDelimitingNat G.1 ++ selfDelimitingNat G.2.length ++
+    G.2.flatMap fun e =&gt; selfDelimitingNat ((e.inf : ℕ) + 1) ++ selfDelimitingNat ((e.sup : ℕ) + 1)</code></pre></details></div>
+<div class="recall"><p>The <em>coordinate code</em> of an element of a number field, in a given basis, is the word of the list of integers describing its rational coordinates in that basis.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B95662b78">[3, Definition HV 1.6]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number, let \(V\) be a rational vector space, let \(\beta\) be a basis of \(V\) over \(\mathbb Q\) indexed by \(\mathrm{Fin}\,n\) and let \(x\in V\). </p>
+
+<p>The <em>coordinate code</em> of \(x\) is the code of the list of integers <a class="ext" href="../index.html#Bcacbc2b8">[3, Definition HV 1.4]</a> given by the coordinate list of \(x\) in \(\beta\) <a class="ext" href="../index.html#Bb3d07ab9">[3, Definition HV 1.5]</a>. </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.coordinateCode</code> <span class="loc">Canon/Complexity/Encoding.lean:76–84</span></summary><pre><code>/-- The word that writes a vector `x` of a rational vector space in a basis `β` indexed by
+`Fin n`, for instance an element of a number field in a fixed `ℚ`-basis: for each coordinate
+in turn its numerator and its denominator, in lowest terms with positive denominator, each
+as a sign bit and a binary numeral without leading zeros, and each followed by a comma.
+
+See more: standard textbooks
+Convention: coordinates follow the order of the basis, each as numerator then denominator; an integer is a sign bit (1 for negative) then its binary numeral, most significant digit first, zero being the digit 0; a comma follows each integer -/
+noncomputable def coordinateCode (β : Module.Basis (Fin n) ℚ V) (x : V) : List Γ' :=
+  intListCode (coordinateList β x)</code></pre></details></div>
+<div class="recall"><p>The <em>monomial code</em> of a Laurent polynomial in \(z\) over the integer Laurent polynomials in \(a\) is the word of its list of monomials. The zero polynomial has the empty word.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B281d0085">[3, Definition HV 1.8]</a></summary><div class="stmt exact"><p>Let \(p\) be a Laurent polynomial in \(z\) whose coefficients are integer Laurent polynomials in \(a\). The <em>monomial code</em> of \(p\) is the code of the list of integers <a class="ext" href="../index.html#Bcacbc2b8">[3, Definition HV 1.4]</a> given by the monomial list of \(p\) <a class="ext" href="../index.html#B81d3bc03">[3, Definition HV 1.7]</a>. </p>
+
+<p>The zero polynomial has the empty word. </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.monomialCode</code> <span class="loc">Canon/Complexity/Encoding.lean:105–116</span></summary><pre><code>/-- The word that writes a Laurent polynomial in two variables with integer coefficients as
+the sorted list of its monomials, each with its coefficient in binary.  The polynomial is
+given as a Laurent polynomial in a variable `z` over the Laurent polynomials in a variable
+`a`.  Each monomial `c * a ^ i * z ^ j` with `c ≠ 0` is written as the three integers `j`, `i`,
+`c`, each as a sign bit and a binary numeral without leading zeros, and each followed by a
+comma; the monomials stand in increasing order of `j`, those with the same `j` in increasing
+order of `i`.  The zero polynomial is the empty word.
+
+See more: standard textbooks
+Convention: monomials sorted by the exponent of the outer variable, then of the inner one, each written as outer exponent, inner exponent, coefficient; an integer is a sign bit (1 for negative) then its binary numeral, most significant digit first, zero being the digit 0; a comma follows each integer -/
+noncomputable def monomialCode (p : LaurentPolynomial (LaurentPolynomial ℤ)) : List Γ' :=
+  intListCode (monomialList p)</code></pre></details></div>
+<p>In Theorem D we also use padded codes. Let \(p\) be a polynomial with natural number coefficients and let \(v(x)\) be an element of a number field attached to an instance \(x\) whose code has length \(\ell(x)\). We say that \(p\) <em>bounds</em> \(v\) in a basis if, for every \(x\), all coordinates of \(v(x)\) have numerators of absolute value below \(2^{p(\ell(x))}\) and denominators below \(2^{p(\ell(x))}\). The <em>\(p\)-padded code</em> of \(v(x)\) is then its coordinate word with all numerators and denominators padded to \(p(\ell(x))\) binary digits.</p>
+<div class="recall"><p>A function problem <em>lies in FP</em>, for given codes of instances and values, if both codes are injective and a machine computes the code of the value from the code of the instance in time polynomial in the length of the latter.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-edixhoven-couveignes-computational">Couveignes and Edixhoven (2011)</a>, p. 109.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B911447aa">[3, Definition HV 1.37]</a></summary><div class="stmt exact"><p>Let \(f\) be a map from a type \(\alpha\) to a type \(\beta\). Let \(\mathrm{enc}\) be a map from \(\alpha\) to words over \(\Gamma_0\) and let \(\mathrm{out}\) be a map from \(\beta\) to words over \(\Gamma_1\). </p>
+
+<p>The problem \(f\) <em>lies in FP</em> with codes \(\mathrm{enc}\) and \(\mathrm{out}\) when three conditions hold. </p>
+<ol>
+<li>The map \(\mathrm{enc}\) is injective. </li>
+<li>The map \(\mathrm{out}\) is injective. </li>
+<li>There are a stack machine \(M\) and a polynomial \(p\) over \(\mathbb N\) such that, for every \(a\in\alpha\), the machine \(M\) outputs \(\mathrm{out}(f(a))\) on \(\mathrm{enc}(a)\) within \(p(|\mathrm{enc}(a)|)\) steps <a class="ext" href="../index.html#B6ecf7468">[3, Definition HV 1.36]</a>. </li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.InFP</code> <span class="loc">Canon/Complexity/Basic.lean:28–39</span></summary><pre><code>/-- The function problem `f` lies in FP: the code `enc` of the instances and the code `out` of
+the values are injective, and one deterministic multi-stack Turing machine and one polynomial `p`
+are such that, on the code `enc a` of every instance `a`, the machine halts with the code
+`out (f a)` of the value after at most `p n` steps, where `n` is the length of `enc a`, the size
+of the instance. As `out` is injective, the word left on the output stack determines the answer.
+
+See more: edixhoven-couveignes-computational p.109
+Convention: instances and answers are written by injective codes, and for codes that are not injective the notion is false; the size of an instance is the length of its code; words that code no instance carry no requirement; the machine halts as in Mathlib's `Turing.haltList`. -/
+def InFP {α β Γ₀ Γ₁ : Type} (enc : α → List Γ₀) (out : β → List Γ₁) (f : α → β) : Prop :=
+  Function.Injective enc ∧ Function.Injective out ∧
+    ∃ (M : Turing.TM2ComputableAux Γ₀ Γ₁) (p : Polynomial ℕ),
+      ∀ a, OutputsWithin M (enc a) (out (f a)) (p.eval (enc a).length)</code></pre></details></div>
+<div class="recall"><p>A function \(g\) from bit words to natural numbers <em>lies in #P</em> if \(g(x)\) is the number of bit words \(y\), of length a fixed polynomial in the length of \(x\), that satisfy a relation \(R(x,y)\) decidable in polynomial time.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B54daf1c3">[3, Definition HV 1.40]</a></summary><div class="stmt exact"><p>Let \(g\) be a function from lists of Booleans to natural numbers. The function \(g\) <em>lies in #P</em> when there are a relation \(R\) and a polynomial \(q\) over \(\mathbb N\) with two properties. </p>
+<ol>
+<li>The function sending a pair \((x,y)\) of lists of Booleans to \(R(x,y)\) lies in FP <a class="ext" href="../index.html#B911447aa">[3, Definition HV 1.37]</a>. The pair is coded by Mathlib's product code of two lists, and the value \(R(x,y)\) by the one-letter word. </li>
+<li>For every \(x\), the value \(g(x)\) is the number of lists \(y\) of Booleans of length exactly \(q(|x|)\) with \(R(x,y)=\mathrm{true}\). </li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.SharpP</code> <span class="loc">Canon/Complexity/Counting.lean:15–28</span></summary><pre><code>/-- The function `g` on binary words lies in #P: there are a relation `R`, computable in time
+polynomial in the total length of its two arguments (a pair `(x, y)` is given to the machine by
+Mathlib's product code of two lists, `Computability.encodingProd`: the letters of `x` with the
+left mark, then the letters of `y` with the right mark; the answer is one letter), and a
+polynomial `q` such that `g x` is the number of words `y` of length `q x.length` with `R x y`.
+
+See more: standard textbooks
+Convention: binary alphabet; certificates have length exactly `q x.length`. -/
+def SharpP (g : List Bool → ℕ) : Prop :=
+  ∃ (R : List Bool → List Bool → Bool) (q : Polynomial ℕ),
+    InFP (Computability.encodingProd (Computability.encodingList Bool)
+        (Computability.encodingList Bool)).encode
+      (fun b : Bool =&gt; [b]) (fun xy =&gt; R xy.1 xy.2) ∧
+    ∀ x, g x = Nat.card {y : List Bool // y.length = q.eval x.length ∧ R x y = true}</code></pre></details></div>
+<div class="recall"><p>A function problem is <em>#P-hard</em> if, for every \(g\) in #P, computing the binary expansion of \(g(x)\) from \(x\) is polynomial-time Turing reducible to it, in the sense of <a class="ext" href="../index.html#B4e400105">[3, Definition HV 1.39]</a>: a polynomial-time machine may consult an oracle for the problem.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B88173bef">[3, Definition HV 1.41]</a></summary><div class="stmt exact"><p>Let \(f:\alpha\to\beta\) be a function problem with instance code \(\mathrm{enc}\) and value code \(\mathrm{out}\). The problem \(f\) is <em>#P-hard</em> when the following holds. </p>
+
+<p>For every function \(g\) in #P <a class="ext" href="../index.html#B54daf1c3">[3, Definition HV 1.40]</a>, the problem of computing the binary expansion of \(g(x)\) from \(x\) is polynomial-time Turing reducible <a class="ext" href="../index.html#B4e400105">[3, Definition HV 1.39]</a> to \(f\) with codes \(\mathrm{enc}\) and \(\mathrm{out}\). </p>
+
+<p>The binary expansion is Mathlib's \(\mathtt{encodeNat}\), with the least significant bit first and the empty word for \(0\). </p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.SharpPHard</code> <span class="loc">Canon/Complexity/Counting.lean:30–40</span></summary><pre><code>/-- The function problem `f`, with instances coded by `enc` and values written by `out`, is
+#P-hard: for every `g` in #P, the problem of computing the binary expansion of `g x` from the
+word `x` (Mathlib's `Computability.encodeNat`: least significant bit first, the empty word for
+`0`) is polynomial-time Turing reducible to the problem of computing `out (f a)` from the code
+`enc a`. The oracle is right on the codes of instances and arbitrary on every other word.
+
+See more: standard textbooks
+Convention: hardness is under polynomial-time Turing (Cook) reductions, and the values of `g` are output in binary. -/
+def SharpPHard {α β Γ Γ' : Type} (enc : α → List Γ) (out : β → List Γ') (f : α → β) : Prop :=
+  ∀ g : List Bool → ℕ, SharpP g →
+    PolyTimeTuringReducible (fun x : List Bool =&gt; x) Computability.encodeNat g enc out f</code></pre></details></div>
+<div class="recall"><p>A function \(g\) is <em>computed by questions</em> to a problem if a list of instances can be written down from \(x\) in polynomial time, the answers have polynomially bounded length, and \(g(x)\) is found in polynomial time from \(x\) and the answers. All questions are thus fixed before any answer is seen.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B698710eb">[3, Definition HV 1.42]</a></summary><div class="stmt exact"><p>Let \(\alpha,\beta\) be types and let \(g\) be a function from bit words to \(\mathbb N\). Let \(f\colon\alpha\to\beta\) be a function problem, with instances \(a\) written as words \(\mathrm{enc}(a)\) and values written as words \(\mathrm{out}(f(a))\). These words are lists over the machine alphabet \(\Gamma'\).</p>
+<p>The function \(g\) is <em>computed by questions to \(f\)</em> if there are a function \(Q\), a function \(P\) and a polynomial \(B\) over \(\mathbb N\) with four properties. Here \(Q\) sends a bit word \(x\) to a list of words, and \(P\) sends \(x\) and a list of words to a natural number.</p>
+<ol><li>The functions \(Q\) and \(P\) are computed in polynomial time, in the sense of <a class="ext" href="../index.html#Bd676822c">[1, Definition HV 2.38]</a>.</li>
+<li>Every word in \(Q(x)\) is \(\mathrm{enc}(a)\) for some instance \(a\).</li>
+<li>If \(\mathrm{enc}(a)\) is in \(Q(x)\), then the length of \(\mathrm{out}(f(a))\) is at most \(B\) evaluated at the length of \(x\).</li>
+<li>Let \(l\) be a list of instances whose list of words \(\mathrm{enc}(a)\) equals \(Q(x)\). Then \(P\) applied to \(x\) and the list of words \(\mathrm{out}(f(a))\) for \(a\) in \(l\) equals \(g(x)\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.QueryReducible</code> <span class="loc">Canon/Lemmas/JonesCounting/QueryReducible.lean:34–45</span></summary><pre><code>/-- The function `g` on words of bits is computed by questions to the function problem `f`,
+whose instances `a` are written as the words `enc a` and whose values as the words `out (f a)`:
+a list `Q x` of codes of instances is computed in polynomial time from `x`, the words of the
+values of the instances with these codes are no longer than a polynomial in the length of `x`,
+and a function `P`, computed in polynomial time, sends `x` and the list of these words to
+`g x`. -/
+def QueryReducible (g : List Bool → ℕ) (enc : α → List Γ') (out : β → List Γ') (f : α → β) :
+    Prop :=
+  ∃ (Q : List Bool → List (List Γ')) (P : List Bool × List (List Γ') → ℕ) (B : Polynomial ℕ),
+    PolyTime Q ∧ PolyTime P ∧ (∀ x, ∀ q ∈ Q x, ∃ a, enc a = q) ∧
+      (∀ x a, enc a ∈ Q x → (out (f a)).length ≤ B.eval x.length) ∧
+      ∀ x (l : List α), l.map enc = Q x → P (x, l.map fun a =&gt; out (f a)) = g x</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>Each of the four theorems below has a companion statement under its own number: <a class="ext" href="../index.html#B7382d2a6">[2, Theorem HV 3.4]</a>, <a class="ext" href="../index.html#Bb96b4e6f">[2, Theorem HV 3.5]</a>, <a class="ext" href="../index.html#B0e2e589c">[2, Theorem HV 3.8]</a> and <a class="ext" href="../index.html#B97bc7de2">[2, Theorem HV 3.22]</a>, in this order. We outline the formal proofs of the versions shown here; they belong to <a class="ext" href="../index.html#paper-hv-dichotomy">[2]</a>. We begin with the Jones polynomial.</p>
+<div class="res theorem" id="r-B153c3c98"><p class="rhead"><b>Theorem A <span class="alt">(Theorem HV 3.6)</span>.</b></p><div class="stmt"><p>Let \(r\) be a positive integer with \(r\notin\{1,2,3,4,6\}\). Let \(K=\mathbb Q(e^{\pi i/r})\), and let \(s\in K^\times\) be the element with complex value \(e^{\pi i/r}\). Let \(b=(1,s,\dots,s^{n-1})\) be a basis of \(K\) over \(\mathbb Q\). Then the problem of computing \(V_D(s)\) from an oriented link diagram \((D,o)\) is #P-hard, with instances written by the record code and values by the coordinate code in \(b\).</p></div></div><p class="srcl"><span class="lead">See more.</span> Rowell, Wang (2018), Mathematics of topological quantum computing, §1, unnumbered, p. 2.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Vertigan (1991) in the thesis <em>On the computational complexity of Tutte, Jones, Homfly and Kauffman invariants</em>. Our statement is the case of the roots of unity \(e^{2\pi i/r}\), with the encoding of diagrams and values fixed.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(r\) be a positive integer with \(r\notin\{1,2,3,4,6\}\). Let \(z=e^{\pi i/r}\) and let \(K=\mathbb Q(z)\) be the subfield of \(\mathbb C\) generated by \(z\). Let \(s\) be a unit of \(K\) whose image in \(\mathbb C\) is \(z\). </p>
+
+<p>Let \(n\) be a natural number and let \(b\) be a basis of \(K\) over \(\mathbb Q\) indexed by \(\mathrm{Fin}\,n\). Suppose \(b_i=s^i\) for every \(i\). </p>
+
+<p>Let \(f(D,o)\) be the value of the Jones polynomial \(V_D\) <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a> with \(T\) replaced by \(s\), an element of \(K\), for every link diagram \(D\) with orientation \(o\). </p>
+
+<p>Then \(f\) is #P-hard <a class="ext" href="../index.html#B88173bef">[3, Definition HV 1.41]</a>. The instance of \(f\) is the pair \((D,o)\), written as its record code <a class="ext" href="../index.html#B47c25140">[3, Definition HV 1.18]</a>. The value is written as its coordinate code in \(b\) <a class="ext" href="../index.html#B95662b78">[3, Definition HV 1.6]</a>. </p></div><p class="src"><a href="../index.html#B153c3c98">Open Theorem HV 3.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>LinkPoly.jones_evaluation_sharpP_hard_proved</code> <span class="loc">Canon/LinkPoly/JonesComplexity/Proofs.lean:36–97</span></summary><pre><code>/-- Rowell and Wang, §1: for every positive integer `r` other than `1`, `2`, `3`, `4`, `6`,
+evaluating the Jones polynomial of an oriented link diagram at `t = e ^ (2 π i / r)`, with
+`t ^ (1 / 2) = e ^ (π i / r)` and the value written in the basis of the powers of
+`e ^ (π i / r)`, is #P-hard.
+
+Route: the source gives no proof: it cites Vertigan, Jaeger, Vertigan and Welsh, and Welsh, whose
+proof reduces from the Tutte polynomial of planar graphs. The proof here does not go through the
+Tutte polynomial: it is the relation between the Jones polynomial at `e^{πi/r}` and quantum circuits
+of Freedman, Larsen and Wang and of Aharonov, Jones and Landau, used with exponential accuracy, so
+that the exact value counts. Let `g` count the certificates that a verifier accepts. First,
+`JonesCounting.exists_counting_circuit`: circuits over the five gates `JonesCounting.countGate`,
+written in polynomial time, whose first qubit shows `1` with probability exactly `g x / 2 ^ e`:
+Hadamard gates on `e` certificate wires, then the run of the verifier as controlled negations (the
+machine as a window machine, `Complexity.exists_windowMachine`; its steps as a straight-line
+program, `Complexity.WindowMachine.runOps_tableauOps`; the probability,
+`JonesCounting.measureProb_countCircuit`). Second,
+`JonesCounting.polyTimeTuringReducible_jones_of_counting_circuit`: the reduction asks one question,
+the plat closure of the braid word `P⁻¹ L P` of the circuit, where `L` is a block word of the gate
+`diag(1, -1)` whose strands come back to their positions
+(`JonesApproximation.exists_polyTime_blockWord_phaseGate_pure_exp`), oriented by
+`Braid.platOrientation`. The block words are within `2 ^ (-m)` of the gates and are found in time
+polynomial in `m` (`JonesApproximation.exists_polyTime_blockWords_exp`, by a greedy descent along
+commutators of halved levels, `UnitaryApprox.famH` and
+`UnitaryApprox.exists_halving_scheme_of_base`, on the density theorem `JonesRep.jointDense`). The
+value of the polynomial is `d ^ N (-1) ^ N ζ ^ E`, with `d = 2 cos(π/r)`, `ζ = e^{πi/(2r)}` and an
+exponent `E` read off the word, times a number within `2 ^ (-(e + 2))` of `1 - 2 g x / 2 ^ e`
+(`JonesApproximation.eval₂_jones_platClosure_exp` and
+`JonesApproximation.norm_star_wordMatrix_zigzag_sub_le`, together
+`JonesCounting.norm_eval₂_jones_platClosure_sub_le`). The record word of the plat closure is
+computed in polynomial time (`JonesApproximation.recordCode_platClosure_eq`,
+`JonesApproximation.polyTime_platRecordNumbers`); two diagrams with one record word have the same
+polynomial (`JonesCounting.jones_eq_of_recordCode_eq`); the answer has polynomial length
+(`LinkPoly.exists_polynomial_length_coordinateCode_eval₂_jones_le`) and gives `g x` by arithmetic on
+its coordinates (`JonesCounting.exists_polyTime_decode`, `JonesCounting.exists_polyFun_post`); one
+question followed by a computation is a polynomial-time Turing reduction
+(`Complexity.polyTimeTuringReducible_of_query_kept_post`). Departures: no Tutte polynomial and no
+graph; the Solovay–Kitaev theorem is not used; the questions are plat closures of braid words only.
+-/
+theorem jones_evaluation_sharpP_hard_proved (r : ℕ) (hr : 0 &lt; r)
+    (hr' : r ∉ ({1, 2, 3, 4, 6} : Finset ℕ))
+    (s : (ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯)ˣ)
+    (hs : ((s : ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯) : ℂ) =
+      Complex.exp (Real.pi * Complex.I / r))
+    {n : ℕ} (b : Module.Basis (Fin n) ℚ ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯)
+    (hb : ∀ i, b i = (s : ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯) ^ (i : ℕ)) :
+    Complexity.SharpPHard
+      (fun x : Σ D : Diagram.PD, D.Orientation =&gt; x.1.recordCode x.2)
+      (Complexity.coordinateCode b)
+      (fun x : Σ D : Diagram.PD, D.Orientation =&gt;
+        LaurentPolynomial.eval₂ (Int.castRingHom ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯) s
+          (jones x.1 x.2)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The hypothesis on \(r\) means that \(r\ge5\) and \(r\ne6\). Let \(g\) be in #P. By <a class="ext" href="../index.html#B79494fe6">[1, Proposition HV 2.3]</a> there is a circuit, written in polynomial time from \(x\), whose first qubit shows \(1\) with probability \(g(x)/2^{e(x)}\). The reduction <a class="own" href="#r-Bf3d7d0f4">Proposition HV 2.4</a> turns this circuit into a computation of \(g(x)\) with the Jones polynomial at \(t^{1/2}=e^{\pi i/r}\) as oracle. It needs a polynomial-time program that writes the record code of a plat closure from its braid word. Such a program exists because this code is the word of the numerals of a list of numbers, and the list is computed in polynomial time from half the number of strands and the letters, written in unary. See Sections 4 and 5.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(g\) be a function in #P <a class="ext" href="../index.html#B54daf1c3">[3, Definition HV 1.40]</a>. By the definition of #P-hardness <a class="ext" href="../index.html#B88173bef">[3, Definition HV 1.41]</a> we must reduce the computation of \(g\) to \(f\) by a polynomial-time Turing reduction <a class="ext" href="../index.html#B4e400105">[3, Definition HV 1.39]</a>.</p>
+<p>First we show that \(r\ge5\) and \(r\ne6\). The integer \(r\) is positive and is none of \(1,2,3,4,6\). Hence \(r\ge5\) and \(r\ne6\).</p>
+<p>Next we use the counting circuit of <a class="ext" href="../index.html#B79494fe6">[1, Proposition HV 2.3]</a>. It gives a function \(c\) that sends each word \(x\) to a list of steps over the five counting gates. It also gives functions \(Q\) and \(e\).</p>
+<p>The functions \(c\), \(Q\) and \(e\) are computed in polynomial time, with \(Q(x)\) and \(e(x)\) written in unary. For every \(x\) we have \(3\le Q(x)\), and every step of \(c(x)\) has two idle qubits to the right of its gate.</p>
+<p>Moreover \(g(x)\le2^{e(x)}\). The first qubit of the circuit \(c(x)\), applied to the zero state, shows \(1\) with probability exactly \(g(x)/2^{e(x)}\).</p>
+<p>Now we need a program that writes the record code of a plat closure. By <a class="ref leanonly">JonesApproximation.recordCode_platClosure_eq</a>, for a braid word whose strands come back to their positions, the record code of its plat closure is the word of the numerals of a list of numbers.</p>
+<p>That list is the one given by <a class="ref leanonly">JonesApproximation.platRecordNumbers</a> from the letters of the word. By <a class="ref leanonly">JonesApproximation.polyTime_platRecordNumbers</a>, it is computed in polynomial time from half the number of strands and the letters in unary.</p>
+<p>We now apply the reduction of counting circuits to the Jones polynomial at \(e^{\pi i/r}\) (<a class="own" href="#r-Bf3d7d0f4">Proposition HV 2.4</a>). Its hypotheses are \(r\ge5\), \(r\ne6\), the basis of powers of \(s\), the program for the record numbers, and the circuit data above.</p>
+<p>It gives a polynomial-time Turing reduction of the computation of \(g\) to the problem \(f\), with instances written as record codes and values written as coordinate codes in \(b\). Since \(g\) was arbitrary, \(f\) is #P-hard.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/JonesComplexity/Proofs.lean:36–97</span></summary><pre><code> by
+  intro g hg
+  have h5 : 5 ≤ r := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hr'
+    omega
+  have h6 : r ≠ 6 := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hr'
+    omega
+  obtain ⟨c, Q, e, hc, hQ, he, hspec⟩ := JonesCounting.exists_counting_circuit hg
+  exact JonesCounting.polyTimeTuringReducible_jones_of_counting_circuit h5 h6 s hs b hb
+    JonesApproximation.polyTime_platRecordNumbers
+    (fun w h =&gt; JonesApproximation.recordCode_platClosure_eq w h) hc hQ he hspec</code></pre></details>
+<div class="res theorem" id="r-Bf90c61ea"><p class="rhead"><b>Theorem B <span class="alt">(Theorem HV 3.7)</span>.</b></p><div class="stmt"><p>Let \(\omega\) be a nonzero algebraic number and let \(z\in\mathbb C\) satisfy \(z^2=\omega\). Let \(s\) be the unit of \(\mathbb Q(z)\) with complex value \(z\), and let \(b\) be a basis of \(\mathbb Q(z)\) over \(\mathbb Q\). Consider the problem of computing \(V_D(s)\) from an oriented link diagram \((D,o)\) with at least one component, with instances written by the marked code and values by the coordinate code in \(b\).</p><ul><li>If \(\omega^k=1\) for some \(k\in\{2,3,4,6\}\), then the problem lies in FP. Moreover, the length of the marked code is at most \(q(n_D+\kappa_D)\) for a polynomial \(q\) with natural number coefficients, where \(n_D\) is the number of crossings and \(\kappa_D\) the number of components of \(D\).</li><li>If \(\omega^k\neq1\) for every \(k\in\{2,3,4,6\}\), then the problem is #P-hard, and so is its restriction to alternating diagrams.</li></ul></div></div><p class="srcl"><span class="lead">See more.</span> Ohtsuki (ed.) (2002), Problems on invariants of knots and 3-manifolds, §1.1, unnumbered, remark, p. 383.</p><p class="firstp"><b>Remark.</b> As best we can tell, the hardness at each fixed point is due to Vertigan (1991 thesis, published in 2005 as <em>The computational complexity of Tutte invariants for planar graphs</em>). Jaeger, Vertigan and Welsh (1990), <em>On the computational complexity of the Jones and Tutte polynomials</em>, give the polynomial-time part; they state the hardness in (6.8) and refer to Vertigan for the proof. Our statement fixes how diagrams and values are encoded.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\omega\) and \(z\) be complex numbers. Suppose \(\omega\neq0\), that \(\omega\) is algebraic over \(\mathbb Q\), and that \(z^2=\omega\). Let \(s\) be a unit of the field \(\mathbb Q(z)\) whose image in \(\mathbb C\) is \(z\). </p>
+
+<p>Let \(n\) be a natural number and let \(b\) be a basis of \(\mathbb Q(z)\) over \(\mathbb Q\) indexed by \(\mathrm{Fin}\,n\). Let \(\mathrm{Input}\) be the type of pairs \((D,o)\) of a link diagram \(D\) and an orientation \(o\) of \(D\) such that \(D\) has a positive number of components. For \((D,o)\) in \(\mathrm{Input}\), let \(\mathrm{enc}(D,o)\) be the record code of \((D,o)\) <a class="ext" href="../index.html#B47c25140">[3, Definition HV 1.18]</a> followed by three rows of bit symbols. The rows are the bits \(\mathrm{isOver}(c,0)\) for the crossings \(c\) of \(D\) in order, then the bits \(\mathrm{out}(c,0)\) for the crossings \(c\) of \(D\) in order, then the bits of \(\mathrm{loopDir}\). </p>
+
+<p>Let \(f(D,o)\) be the value of the Jones polynomial \(V_D\) <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a> with \(T\) replaced by \(s\), an element of \(\mathbb Q(z)\). Let \(\mathrm{alt}\) be the subtype of \(\mathrm{Input}\) of pairs whose diagram is alternating. </p>
+
+<p>Then two statements hold. </p>
+<ol>
+<li>Suppose \(\omega^k=1\) for some \(k\in\{2,3,4,6\}\). Then there is a polynomial \(q\) over \(\mathbb N\) with \(|\mathrm{enc}(D,o)|\le q(n_D+\kappa_D)\) for every pair in \(\mathrm{Input}\), where \(n_D\) is the number of crossings and \(\kappa_D\) the number of components of \(D\). Moreover, the problem \(f\) lies in FP <a class="ext" href="../index.html#B911447aa">[3, Definition HV 1.37]</a> with instance code \(\mathrm{enc}\) and value code the coordinate code in \(b\) <a class="ext" href="../index.html#B95662b78">[3, Definition HV 1.6]</a>. </li>
+<li>Suppose \(\omega^k\neq1\) for every \(k\in\{2,3,4,6\}\). Then \(f\) is #P-hard <a class="ext" href="../index.html#B88173bef">[3, Definition HV 1.41]</a> with instance code \(\mathrm{enc}\) and value code the coordinate code in \(b\). Moreover, the restriction of \(f\) to \(\mathrm{alt}\), with instance code \(\mathrm{enc}\), is #P-hard with the same value code. </li> </ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The hypotheses that \(\omega\ne0\) and that \(\omega\) is algebraic over \(\mathbb Q\) are not used in the proof. They remain hypotheses of the statement.</p><p class="src"><a href="../index.html#Bf90c61ea">Open Theorem HV 3.7 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>LinkPoly.jones_evaluation_dichotomy_proved</code> <span class="loc">Canon/LinkPoly/JonesComplexity/Proofs.lean:99–213</span></summary><pre><code>/-- Ohtsuki (ed.), Problems on invariants of knots and 3-manifolds, §1.1, remark on p. 383
+(Jaeger, Vertigan and Welsh): let `ω` be a nonzero algebraic number, `z` a square root of it,
+and let values be written in a basis of `ℚ(z)`. If `ω` is a second, third, fourth or sixth root
+of unity, the value at `t = ω`, `t ^ (1 / 2) = z`, of the Jones polynomial of a nonempty
+oriented link diagram is computed in time polynomial in the number of crossings plus the number
+of components. For every other `ω` the evaluation is #P-hard, and stays so on alternating
+diagrams.
+
+Route: the source gives no proof. For the second, third, fourth and sixth roots of unity it points
+to interpretations of the values: `V(1) = (-2) ^ (#L - 1)` and `V(e^{2πi/3}) = 1` from the skein
+relation, the order of the first homology of the double branched cover at `-1`, the Arf invariant at
+`i` (its reference [290], Murakami) and the homology modulo three of that cover at `e^{πi/3}` (its
+reference [257], Lickorish and Millett). For hardness it cites Jaeger, Vertigan and Welsh [183] and
+Welsh [399], who derive it from the hardness of the Tutte polynomial of planar graphs along the
+curve `x y = 1` (Vertigan) by the theorem of Thistlethwaite on alternating links. Departures:
+neither the double cover, the Arf invariant nor the Tutte polynomial is used. Polynomial time is
+`JonesDichotomy.inFP_jones_of_pow_eq_one`: a square root `z` of such an `ω` has `z ^ 6 = 1`,
+`z ^ 2 = -1`, `z ^ 4 = -1` or `z ^ 4 - z ^ 2 + 1 = 0` (`JonesCounting.pow_six_eq_one_or_of_sq_eq`).
+If `z ^ 6 = 1`, the value is a signed power of two, by `LinkPoly.jonesAt_one`,
+`LinkPoly.jonesAt_eq_one_of_cube_root` and the parity of the exponents `LinkPoly.jonesSum_neg`
+(`JonesCounting.exists_polyTime_eval₂_jones_of_isRecordOf`). In the other cases the state sum is a
+sum over the colourings of the circles of the checkerboard state with `q = (z + z⁻¹) ^ 2 = 0, 2, 3`
+colours (`LinkPoly.pow_mul_jonesAt_eq_sum_colouring`, by the expansion of Fortuin and Kasteleyn,
+`FortuinKasteleyn.sum_prod_add_eq_sum_finset`). For `q = 0` it is the determinant of the signed
+Laplacian of the checkerboard graph with one row and column removed
+(`LinkPoly.jonesAt_of_sq_eq_neg_one`, by the matrix-tree theorem
+`MatrixTree.det_submatrix_laplacian`), computed over the integers by `Complexity.polyTime_intDet`:
+this replaces the order of the homology of the double cover. For `q = 2` it is a Gauss sum of a
+quadratic form modulo four (`LinkPoly.jonesAt_of_eighth_root`,
+`JonesCounting.sum_pow_dotProduct_eq_gaussFour`, `JonesCounting.polyTime_gaussFour`), which replaces
+the Arf invariant, and for `q = 3` a Gauss sum modulo three (`LinkPoly.jonesAt_of_twelfth_root`,
+`JonesCounting.quadGaussSum_eq_gaussThree`, `JonesCounting.polyTime_gaussThree`), which replaces the
+formula of Lickorish and Millett. The graph is read off the word of the diagram by programs on
+lists, and such a program gives a machine (`JonesCounting.inFP_eval₂_jones_of_polyTime`,
+`Complexity.inFP_of_polyTime_word`, the code being injective by `Diagram.PD.markedCode_injective`);
+the word is short by `Diagram.PD.exists_polynomial_length_markedCode_le`. Hardness is proved on
+alternating diagrams, as a reduction by a list of questions (`Complexity.QueryReducible`,
+`Complexity.sharpPHard_of_queryReducible`), and passes to all diagrams because the word of a diagram
+determines its polynomial (`Complexity.SharpPHard.of_subtype`,
+`JonesCounting.jones_eq_of_markedCode_eq`). At a root of unity it is
+`JonesCounting.queryReducible_jones_alternating_of_root`: the chain of the first theorem of this
+file (`JonesCounting.exists_counting_circuit`, block words within `2 ^ (-m)` of the gates, one plat
+closure), with the field `ℚ(z)` carried to `ℚ(e^{πi/r})`
+(`JonesCounting.exists_algEquiv_adjoin_exp_pi`, `JonesCounting.map_eval₂_jones_of_map_eq`,
+`JonesCounting.numComponentsB_platClosure_mod_two`), the coordinates decoded in any basis
+(`JonesCounting.exists_polyTime_decode_of_mem_adjoin`), and every letter of the wrong sign replaced
+by `4 r - 1` letters of the other sign, which changes neither the matrix of the word nor the
+permutation of the strands and makes the plat closure alternating
+(`JonesCounting.wordMatrix_altWord`, `JonesCounting.platPerm_altWord`,
+`Braid.isAlternating_platClosure`). At the other points it is
+`JonesDichotomy.queryReducible_jones_alternating_of_not_root`, an instance of
+`JonesDichotomy.queryReducible_jones_of_not_root`. A function in #P is the number of satisfying
+assignments of formulas in conjunctive normal form written in polynomial time
+(`JonesDichotomy.exists_cnf_of_sharpP`), and this number is, up to a known factor, an entry of a
+product of operators on bits, a bit being coded by a block of four strands
+(`JonesDichotomy.netMatrix_cnfNet`). In the path model of the Temperley–Lieb algebra at
+`δ = -z - z⁻¹` (`JonesRep.Generic.exists_algHom_tl`; all its weights are nonzero since `z` is no
+root of unity) the product is the value at a fixed point of a matrix of polynomials in four
+variables (`JonesRep.Generic.siteWordPoly_netSites_apply_codeWalk`, with the equality and the
+disjunction of two blocks `JonesRep.Generic.gadget_apply_codeWalk` and their exchange
+`JonesRep.Generic.normWordNat_swapNat_codeWalk`), and at the powers `(z ^ 4) ^ k` the matrix of
+polynomials is the matrix of a braid word made of twist regions and full twists
+(`JonesRep.Generic.normWordNat_realNat`, `JonesRep.Generic.wordMatrix_fullTwistWord`). A second
+interpolation, in one variable, makes the word alternating: a letter of the wrong sign is replaced
+by `4 j + 3` letters of the other sign (`JonesRep.Generic.normWordMatrix_altWord`,
+`JonesRep.Generic.altPoly_map_eval_inv`). With the formula for the plat closure in this model
+(`JonesRep.Generic.eval₂_jones_platClosure`, `JonesRep.Generic.map_eval₂_jones_platClosure_eq`) the
+values of the Jones polynomial of the plat closures of these words are, up to factors computed in
+polynomial time, the values of polynomials on a grid
+(`JonesRep.Generic.exists_interpolation_polynomials`, `JonesDichotomy.exists_network_polynomials`),
+and the number of assignments is their value at a point off the grid, found by Lagrange
+interpolation in the arithmetic of the number field (`Complexity.exists_polyTime_post_of_nested`).
+The words are braid words whose strands come back and whose letters have the signs of the parities
+(`JonesRep.Generic.lt_of_mem_realNat_netSites`, `JonesRep.Generic.platPerm_realNat_netSites`,
+`JonesCounting.exists_natWord_eq_altWordNat`), and they and the factors are written in polynomial
+time (`JonesDichotomy.polyTime_queryList`, `JonesDichotomy.fieldPolyTime_queryFactor`). Departures
+on this side: no graph and no tensor product of graphs; the interpolation of Jaeger, Vertigan and
+Welsh over thickened and stretched graphs becomes one over twist regions and full twists of braid
+words, and the hardness on alternating diagrams comes from the second interpolation, not from the
+identity of Thistlethwaite. -/
+theorem jones_evaluation_dichotomy_proved (ω z : ℂ) (_hω : ω ≠ 0) (_halg : IsAlgebraic ℚ ω)
+    (hz : z ^ 2 = ω) (s : (ℚ⟮z⟯)ˣ) (hs : ((s : ℚ⟮z⟯) : ℂ) = z)
+    {n : ℕ} (b : Module.Basis (Fin n) ℚ ℚ⟮z⟯) :
+    let Input : Type :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The first case is <a class="ext" href="../index.html#B5fd63b48">[2, Proposition HV 3.3]</a>, together with a bound on the length of the code. In the second case it suffices to compute every function in #P by questions about alternating diagrams. If \(\omega\) is a root of unity, one question about an alternating plat closure is enough; the circuit comes from <a class="ext" href="../index.html#B79494fe6">[1, Proposition HV 2.3]</a>. If \(\omega\) is not a root of unity, one uses the reduction <a class="ext" href="../index.html#B48eb8f5b">[1, Proposition HV 2.33]</a> for such points, with alternating words obtained by a second interpolation in one variable. Hardness passes to all diagrams because diagrams with equal codes have equal Jones polynomials. See Sections 5 and 6.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first fix notation. Write \(\mathrm{Input}\) and \(\mathrm{enc}\) as in the statement. We prove the two implications separately.</p>
+<p>Assume first that \(\omega^k=1\) for some \(k\in\{2,3,4,6\}\). We need a polynomial bound on the length of \(\mathrm{enc}(D,o)\).</p>
+<p>By <a class="ref leanonly">Diagram.PD.exists_polynomial_length_markedCode_le</a>, the record code followed by the three rows of bit symbols has length at most \(q(n_D+\kappa_D)\) for some polynomial \(q\). This holds for every diagram with orientation. In particular it holds on \(\mathrm{Input}\).</p>
+<p>The membership of \(f\) in FP <a class="ext" href="../index.html#B911447aa">[3, Definition HV 1.37]</a> is exactly <a class="ext" href="../index.html#B5fd63b48">[2, Proposition HV 3.3]</a>. Its hypotheses are \(z^2=\omega\), the root of unity condition, and the choice of \(s\) and \(b\).</p>
+<p>Assume now that \(\omega^k\ne1\) for every \(k\in\{2,3,4,6\}\). We first prove #P-hardness on alternating diagrams. By <a class="ref leanonly">Complexity.sharpPHard_of_queryReducible</a>, it suffices to show that every function \(g\) in #P is computed by questions <a class="ext" href="../index.html#B698710eb">[3, Definition HV 1.42]</a> to that problem.</p>
+<p>We split into two cases. In the first case \(\omega^m=1\) for some \(m>0\). Then \(\omega\) is a root of unity and none of \(\omega^2,\omega^3,\omega^4,\omega^6\) equals \(1\).</p>
+<p>In this case we use the reduction of counting to alternating plat closures at a root of unity. It builds the counting circuit of <a class="ext" href="../index.html#B79494fe6">[1, Proposition HV 2.3]</a>, approximates its gates by block words, and asks one question about one plat closure.</p>
+<p>Every letter of the wrong sign is replaced by \(4r-1\) letters of the other sign, so the plat closure becomes alternating (<a class="ref leanonly">Diagram.PD.IsAlternating</a>). This replacement changes neither the matrix of the word nor the permutation of the strands.</p>
+<p>In the second case \(\omega^m\ne1\) for every \(m>0\). Then we use the reduction for points that are not roots of unity. It is an instance of the questions of the reduction for non-roots, with alternating words obtained by a second interpolation in one variable.</p>
+<p>Together the two cases show that the restriction of \(f\) to alternating diagrams is #P-hard. Call this restriction \(f_{\mathrm{alt}}\).</p>
+<p>It remains to pass from alternating diagrams to all diagrams. We use <a class="ref leanonly">Complexity.SharpPHard.of_subtype</a> with the property of being alternating. Its hypothesis says that two instances with the same input word have values with the same output word.</p>
+<p>This hypothesis follows from <a class="ref leanonly">JonesCounting.jones_eq_of_markedCode_eq</a>. Two oriented diagrams whose words agree have the same Jones polynomial <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a>, hence the same value at \(s\), hence the same coordinate code <a class="ext" href="../index.html#B95662b78">[3, Definition HV 1.6]</a>.</p>
+<p>So \(f\) is #P-hard on all of \(\mathrm{Input}\), and \(f_{\mathrm{alt}}\) is #P-hard. These are the two claims of the second implication.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/JonesComplexity/Proofs.lean:99–213</span></summary><pre><code> {x : Σ D : Diagram.PD, D.Orientation // 0 &lt; x.1.numComponentsB}
+    let enc : Input → List Computability.Γ' := fun x =&gt;
+      x.1.1.recordCode x.1.2 ++
+        ((List.ofFn fun c =&gt; x.1.1.isOver ((c, 0) : Fin x.1.1.numCrossings × ZMod 4)) ++
+          (List.ofFn fun c =&gt; x.1.2.out ((c, 0) : Fin x.1.1.numCrossings × ZMod 4)) ++
+          List.ofFn x.1.2.loopDir).map Computability.Γ'.bit
+    ((∃ k ∈ ({2, 3, 4, 6} : Finset ℕ), ω ^ k = 1) →
+      (∃ q : Polynomial ℕ, ∀ x : Input,
+        (enc x).length ≤ q.eval (x.1.1.numCrossings + x.1.1.numComponentsB)) ∧
+      Complexity.InFP enc (Complexity.coordinateCode b)
+        (fun x =&gt; LaurentPolynomial.eval₂ (Int.castRingHom ℚ⟮z⟯) s (jones x.1.1 x.1.2))) ∧
+    ((¬ ∃ k ∈ ({2, 3, 4, 6} : Finset ℕ), ω ^ k = 1) →
+      Complexity.SharpPHard enc (Complexity.coordinateCode b)
+        (fun x =&gt; LaurentPolynomial.eval₂ (Int.castRingHom ℚ⟮z⟯) s (jones x.1.1 x.1.2)) ∧
+      Complexity.SharpPHard (fun x : {x : Input // x.1.1.IsAlternating} =&gt; enc x.1)
+        (Complexity.coordinateCode b)
+        (fun x =&gt; LaurentPolynomial.eval₂ (Int.castRingHom ℚ⟮z⟯) s
+          (jones x.1.1.1 x.1.1.2))) := by
+  intro Input enc
+  refine ⟨fun hk =&gt; ⟨let ⟨q, h⟩ := Diagram.PD.exists_polynomial_length_markedCode_le
+      ⟨q, fun x =&gt; h x.1.1 x.1.2⟩,
+    JonesDichotomy.inFP_jones_of_pow_eq_one hz hk s hs b⟩, fun hk =&gt; ?_⟩
+  have halt : Complexity.SharpPHard (fun x : {x : Input // x.1.1.IsAlternating} =&gt; enc x.1)
+      (Complexity.coordinateCode b)
+      (fun x =&gt; LaurentPolynomial.eval₂ (Int.castRingHom ℚ⟮z⟯) s (jones x.1.1.1 x.1.1.2)) :=
+    Complexity.sharpPHard_of_queryReducible fun g hg =&gt; by
+      by_cases hroot : ∃ m : ℕ, 0 &lt; m ∧ ω ^ m = 1
+      · exact JonesCounting.queryReducible_jones_alternating_of_root hz hroot hk s hs b hg
+      · exact JonesDichotomy.queryReducible_jones_alternating_of_not_root hz hroot s hs b hg
+  exact ⟨Complexity.SharpPHard.of_subtype (p := fun x : Input =&gt; x.1.1.IsAlternating)
+    (fun a a' h =&gt; congrArg _ (congrArg _ (JonesCounting.jones_eq_of_markedCode_eq h))) halt,
+    halt⟩</code></pre></details>
+<p><em>Remark.</em> The formal proof of <a class="own" href="#r-Bf90c61ea">Theorem HV 3.7</a> does not use the hypotheses that \(\omega\) is nonzero and algebraic. The polynomial-time case includes \(\omega=1\) and \(\omega=-1\). In Theorem A every diagram is an instance, including the empty one, whose Jones polynomial is \(1\). Compared with Theorem A, Theorem B allows any basis, requires a component, and uses the marked code in place of the record code.</p>
+<p>For the Tutte polynomial, put \(j=e^{2\pi i/3}\) and let \(S\) be the set of the eight <em>special points</em> \[(1,1),\ (-1,-1),\ (0,-1),\ (-1,0),\ (i,-i),\ (-i,i),\ (j,j^2),\ (j^2,j).\]</p>
+<div class="res theorem" id="r-B73f0f831"><p class="rhead"><b>Theorem C <span class="alt">(Theorem HV 3.9)</span>.</b></p><div class="stmt"><p>Let \(K\) be a number field with a basis \(\beta\) over \(\mathbb Q\), and let \(a,b\in K\). Consider the problem of computing \(T_G(a,b)\) from a finite multigraph \(G\) given by a list of unordered pairs, with instances written by the edge-list code and values by the coordinate code in \(\beta\).</p><ul><li>If \((a-1)(b-1)\neq1\) and \((a,b)\notin S\), then the problem is #P-hard.</li><li>If \((a-1)(b-1)=1\) or \((a,b)\in S\), then the problem lies in FP.</li><li>If \((a-1)(b-1)\notin\{1,2\}\) and \((a,b)\notin S\), then the problem is #P-hard even when restricted to planar multigraphs.</li></ul></div></div><p class="srcl"><span class="lead">See more.</span> Ellis-Monaghan, Merino (2008), Graph polynomials and their applications I: the Tutte polynomial, Theorem 31.</p><p class="firstp"><b>Remark.</b> As best we can tell, the dichotomy for all graphs was first proved by Jaeger, Vertigan and Welsh (1990) in <em>On the computational complexity of the Jones and Tutte polynomials</em>, and the hardness for planar graphs by Vertigan, announced in that paper, in the 1991 thesis and published in 2005 as <em>The computational complexity of Tutte invariants for planar graphs</em>; Vertigan and Welsh (1992) extend it to bipartite planar graphs. Our statement fixes a number field and an encoding of its elements.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>This statement is the same as that of <a class="ext" href="../index.html#B0e2e589c">[2, Theorem HV 3.8]</a>.</p><p>Let \(K\) be a subfield of \(\mathbb C\) that is a number field. Let \(m\in\mathbb N\) and let \(\beta\) be a basis of \(K\) over \(\mathbb Q\), indexed by \(\{0,\dots,m-1\}\). Let \(a,b\in K\).</p>
+<p>Let \(j=e^{2\pi i/3}\). Let \(S\) be the set of the eight special points \((1,1)\), \((-1,-1)\), \((0,-1)\), \((-1,0)\), \((i,-i)\), \((-i,i)\), \((j,j^2)\) and \((j^2,j)\) of \(\mathbb C\times\mathbb C\).</p>
+<p>An instance is a pair \(G=(n,\mathrm{es})\), where \(\mathrm{es}\) is a list of unordered pairs of elements of \(\{0,\dots,n-1\}\). Let \(\Gamma_G\) be the multigraph of the list of pairs \((\inf e,\sup e)\) for \(e\) in \(\mathrm{es}\), from <a class="ext" href="../index.html#Bc8d54fa2">[3, Definition HV 1.43]</a>. Let \(T_{\Gamma_G}(a,b)\in K\) be the value at \((a,b)\) of its Tutte polynomial, from <a class="ext" href="../index.html#Bf48b5dac">[3, Definition HV 1.46]</a>.</p>
+<p>The problem \(\Pi\) is to find, from the edge-list code of \(G\) from <a class="ext" href="../index.html#B71cf24d6">[3, Definition HV 1.45]</a>, the coordinate word of \(T_{\Gamma_G}(a,b)\) in the basis \(\beta\), in the sense of <a class="ext" href="../index.html#B95662b78">[3, Definition HV 1.6]</a>. Then the following three statements hold.</p>
+<ol><li>If \((a-1)(b-1)\ne1\) and \((a,b)\notin S\), then \(\Pi\) is \(\#\mathrm P\)-hard, in the sense of <a class="ext" href="../index.html#B88173bef">[3, Definition HV 1.41]</a>.</li>
+<li>If \((a-1)(b-1)=1\) or \((a,b)\in S\), then \(\Pi\) lies in FP (<code>Complexity.InFP</code>). That is, the word is computed in time polynomial in the length of the edge-list code, with injective codes.</li>
+<li>If \((a-1)(b-1)\notin\{1,2\}\) and \((a,b)\notin S\), then \(\Pi\) is \(\#\mathrm P\)-hard even when the instances are restricted to those for which \(\Gamma_G\) is planar.</li></ol></div><p class="src"><a href="../index.html#B73f0f831">Open Theorem HV 3.9 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Graph.tutte_evaluation_dichotomy_proved</code> <span class="loc">Canon/Graph/TutteComplexity/Proofs.lean:33–149</span></summary><pre><code>/-- Ellis-Monaghan and Merino, Theorem 31 (Jaeger, Vertigan and Welsh) and the remarks after it
+on planar graphs. Fix a number field `K` inside `ℂ`, a basis `β` of `K` over `ℚ` and two
+elements `a`, `b` of `K`; the problem is to find, from the edge-list code of a finite
+multigraph, the word that writes the value at `(a, b)` of its Tutte polynomial in the basis
+`β`. Off the hyperbola `(a - 1) * (b - 1) = 1` and away from the eight special points `(1, 1)`,
+`(-1, -1)`, `(0, -1)`, `(-1, 0)`, `(i, -i)`, `(-i, i)`, `(j, j²)`, `(j², j)`, where
+`j = exp (2 π i / 3)`, the problem is #P-hard; on that hyperbola and at the eight points it is
+solved in polynomial time; and off the two hyperbolas `(a - 1) * (b - 1) = 1` and
+`(a - 1) * (b - 1) = 2` and away from the eight points it is #P-hard on the planar multigraphs
+alone.
+
+Route: the source states the theorem as that of Jaeger, Vertigan and Welsh and gives no proof; the
+hardness for planar graphs is contained in its Theorem 32, due to Vertigan and Welsh. In the paper
+of Jaeger, Vertigan and Welsh a point is moved along its hyperbola `(x - 1) * (y - 1) = q` by
+replacing every edge by parallel edges or by a path and interpolating, and each hyperbola is entered
+at a point where the evaluation was known to be hard. The move is kept, for multigraphs whose edges
+carry classes with fixed weights: `Graph.queryReducible_tutte_of_tutteSum`, with the two
+replacements `Graph.Classed.tutteSum_thicken` and `Graph.Classed.tutteSum_stretch` and the
+interpolation `Graph.queryReducible_tutte_of_grid`.
+
+Departure: the hard problem on each hyperbola is not quoted from the literature. With
+`q = (a - 1) * (b - 1)`, every function in #P is computed by questions about the value at `(a, b)`:
+
+* on `q = 2` by `Graph.queryReducible_tutte_of_eq_two` and on `q = 0` by
+  `Graph.queryReducible_tutte_planar_of_eq_zero`, the number of satisfying assignments of a formula
+  being the value of a network (`Graph.SpinNetwork.sum_edgesProd_netEdges`,
+  `Graph.Transfer.wordOp_netWord_cnfNet`);
+* on `q ∉ {0, 1, 2, 3, 4}` by `Graph.queryReducible_tutte_of_generic`, from the hardness of the
+  Jones polynomial (`JonesDichotomy.queryReducible_jones_of_not_root`) and the checkerboard graph of
+  a diagram (`JonesCounting.IsRecordOf.taitFactor_mul_pottsConn`);
+* on `q = 4` and `q = 3` by `Graph.queryReducible_tutte_planar_of_eq_four` and
+  `Graph.queryReducible_tutte_planar_of_eq_three`, from the Jones polynomial at a point with loop
+  value `3` and two cable graphs of a diagram (`Graph.Cable.jonesAt_eq_mono_mul_pottsConn`,
+  `Graph.Cable.pow_mul_pottsConn_ofCode₂`).
+
+Off `q = 2` planar multigraphs suffice, and hardness on them gives hardness on all multigraphs
+(`Complexity.SharpPHard.of_subtype`).
+
+The clause on polynomial time is `Graph.inFP_tutte`. It computes the value on `q = 1` from the
+numbers of edges and components (`Graph.aeval_tuttePolynomial_toGraph_of_hyperbola`), at `(1, 1)` by
+the matrix-tree theorem (`MatrixTree.det_submatrix_laplacian`), at `(0, -1)` and `(-1, 0)` by
+colourings with two colours (`Graph.aeval_zero_neg_one_tuttePolynomial_toGraph`,
+`Graph.aeval_neg_one_zero_tuttePolynomial_toGraph`), and at the other points by Gauss sums modulo
+four and three (`Graph.pow_mul_aeval_tuttePolynomial_neg_one_neg_one`,
+`Graph.aeval_tuttePolynomial_toGraph_of_sq_eq_neg_one`,
+`Graph.aeval_tuttePolynomial_toGraph_of_cube_root`). -/
+theorem tutte_evaluation_dichotomy_proved {K : Subfield ℂ} [NumberField K] {m : ℕ}
+    (β : Module.Basis (Fin m) ℚ K) (a b : K) :
+    let special : Set (ℂ × ℂ) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Put \(q=(a-1)(b-1)\). The planar clause is proved first. If \(q\notin\{0,1,2,3,4\}\), it follows from <a class="ext" href="../index.html#Beb95891f">[2, Proposition HV 3.13]</a>, applied to the class of planar multigraphs. The values \(q=0\), \(3\) and \(4\) have separate planar reductions. The first clause follows from the planar one unless \(q=2\), where a reduction on all multigraphs is used. The second clause is a separate polynomial-time computation. The reductions at \(q=0,2,3,4\) and the polynomial-time computation are not set out here. See Section 7.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Write \(q=(a-1)(b-1)\) and let \(S\) be the set of the eight special points. We first prove the clause for planar multigraphs as a separate claim.</p>
+<p>Assume \(q\notin\{1,2\}\) and \((a,b)\notin S\). To show #P-hardness on planar instances we use <a class="ref leanonly">Complexity.sharpPHard_of_queryReducible_map_bit</a>. It suffices that every function \(g\) in #P is computed by questions to the problem on planar multigraphs, with instances coded in bits.</p>
+<p>We split into cases on the value of \(q\). If \(q=0\), the reduction of the planar problem on the lines \(a=1\) and \(b=1\) applies (<a class="ref leanonly">Graph.queryReducible_tutte_planar_of_eq_zero</a>).</p>
+<p>If \(q=3\), the reduction for the hyperbola with \(q=3\) applies (<a class="ref leanonly">Graph.queryReducible_tutte_planar_of_eq_three</a>). If \(q=4\), the reduction for \(q=4\) applies (<a class="ref leanonly">Graph.queryReducible_tutte_planar_of_eq_four</a>).</p>
+<p>Otherwise \(q\) is none of \(0,1,2,3,4\). We use the reduction for such points on checkerboard graphs <a class="ext" href="../index.html#Beb95891f">[2, Proposition HV 3.13]</a>. It takes a property \(P\) of multigraphs that is kept by doubling an edge and by cutting an edge with a new vertex, and that checkerboard graphs have.</p>
+<p>Our property is that of being a planar instance (<a class="ref leanonly">Graph.IsPlanarInstance</a>). Doubling an edge keeps it (<a class="ref leanonly">Graph.Classed.isPlanarInstance_double</a>), and so does cutting an edge (<a class="ref leanonly">Graph.Classed.isPlanarInstance_subdivide</a>). Checkerboard graphs of diagrams are planar, by the planarity of their rotation systems.</p>
+<p>The hypothesis on \(q\) is checked by cases. The value \(q\) is not \(0\), \(3\) or \(4\) by our case split. It is neither \(1\) nor \(2\) by the assumption. This proves the planar claim.</p>
+<p>Now we prove the three statements of the theorem. The second statement is the polynomial-time half of the dichotomy (<a class="ref leanonly">Graph.inFP_tutte</a>).</p>
+<p>For the first, assume that \(q\ne1\) and \((a,b)\notin S\). Then the hypothesis of the planar claim is that \(q\notin\{1,2\}\). We split on whether \(q=2\).</p>
+<p>If \(q=2\), all multigraphs are needed. We use <a class="ref leanonly">Complexity.SharpPHard.of_subtype</a> with the trivially true property. Its hypothesis holds because the edge-list code is injective (<a class="ref leanonly">Graph.injective_edgeListCode</a>), so equal codes mean equal multigraphs and equal values.</p>
+<p>The hardness on all multigraphs follows from the reduction for \(q=2\) (<a class="ref leanonly">Graph.queryReducible_tutte_of_eq_two</a>), with instances written in bits.</p>
+<p>If \(q\ne2\), then the planar multigraphs suffice. We use <a class="ref leanonly">Complexity.SharpPHard.of_subtype</a> with the property of planarity, and the planar claim. Again the hypothesis holds by the injectivity of the code. The planar claim applies since \(q\notin\{1,2\}\).</p>
+<p>The third statement is the planar claim itself.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Graph/TutteComplexity/Proofs.lean:33–149</span></summary><pre><code> {(1, 1), (-1, -1), (0, -1), (-1, 0),
+      (Complex.I, -Complex.I), (-Complex.I, Complex.I),
+      (Complex.exp (2 * Real.pi * Complex.I / 3), Complex.exp (2 * Real.pi * Complex.I / 3) ^ 2),
+      (Complex.exp (2 * Real.pi * Complex.I / 3) ^ 2, Complex.exp (2 * Real.pi * Complex.I / 3))}
+    (¬ ((a - 1) * (b - 1) = 1 ∨ ((a : ℂ), (b : ℂ)) ∈ special) →
+      Complexity.SharpPHard Graph.edgeListCode (Complexity.coordinateCode β)
+        fun G : Σ n : ℕ, List (Sym2 (Fin n)) =&gt;
+          MvPolynomial.aeval ![a, b]
+            (Graph.Code.toGraph (G.2.map fun e =&gt; (e.inf, e.sup))).tuttePolynomialB) ∧
+    ((a - 1) * (b - 1) = 1 ∨ ((a : ℂ), (b : ℂ)) ∈ special →
+      Complexity.InFP Graph.edgeListCode (Complexity.coordinateCode β)
+        fun G : Σ n : ℕ, List (Sym2 (Fin n)) =&gt;
+          MvPolynomial.aeval ![a, b]
+            (Graph.Code.toGraph (G.2.map fun e =&gt; (e.inf, e.sup))).tuttePolynomialB) ∧
+    ((a - 1) * (b - 1) ∉ ({1, 2} : Set K) → ((a : ℂ), (b : ℂ)) ∉ special →
+      Complexity.SharpPHard
+        (fun G : {G : Σ n : ℕ, List (Sym2 (Fin n)) //
+            (Graph.Code.toGraph (G.2.map fun e =&gt; (e.inf, e.sup))).IsPlanar} =&gt;
+          Graph.edgeListCode G.1)
+        (Complexity.coordinateCode β)
+        fun G =&gt; MvPolynomial.aeval ![a, b]
+          (Graph.Code.toGraph (G.1.2.map fun e =&gt; (e.inf, e.sup))).tuttePolynomialB) := by
+  intro special
+  -- the planar clause, by cases on `(a - 1) * (b - 1)`
+  have planar : (a - 1) * (b - 1) ∉ ({1, 2} : Set K) → ((a : ℂ), (b : ℂ)) ∉ special →
+      SharpPHard
+        (fun G : {G : Σ n : ℕ, List (Sym2 (Fin n)) //
+            (Code.toGraph (G.2.map fun e =&gt; (e.inf, e.sup))).IsPlanar} =&gt; edgeListCode G.1)
+        (coordinateCode β)
+        fun G =&gt;
+          aeval ![a, b] (Code.toGraph (G.1.2.map fun e =&gt; (e.inf, e.sup))).tuttePolynomialB := by
+    intro hq hs
+    refine sharpPHard_of_queryReducible_map_bit
+      (enc := fun G : {G : Σ n : ℕ, List (Sym2 (Fin n)) // IsPlanarInstance G} =&gt;
+        edgeListCode G.1) fun g hg =&gt; ?_
+    by_cases h0 : (a - 1) * (b - 1) = 0
+    · exact queryReducible_tutte_planar_of_eq_zero β a b h0 hs hg
+    by_cases h3 : (a - 1) * (b - 1) = 3
+    · exact queryReducible_tutte_planar_of_eq_three β a b h3 hs hg
+    by_cases h4 : (a - 1) * (b - 1) = 4
+    · exact queryReducible_tutte_planar_of_eq_four β a b h4 hs hg
+    refine queryReducible_tutte_of_generic β a b (fun h =&gt; ?_) IsPlanarInstance
+      (fun G i h =&gt; Classed.isPlanarInstance_double G i h)
+      (fun G i h =&gt; Classed.isPlanarInstance_subdivide G i h)
+      JonesCounting.isPlanarInstance_taitClassed hg
+    rcases h with h | h | h | h | h
+    · exact h0 h
+    · exact hq (Or.inl h)
+    · exact hq (Or.inr h)
+    · exact h3 h
+    · exact h4 h
+  refine ⟨fun h =&gt; ?_, fun h =&gt; inFP_tutte β a b h, planar⟩
+  have h1 : (a - 1) * (b - 1) ≠ 1 := fun h' =&gt; h (Or.inl h')
+  have hs : ((a : ℂ), (b : ℂ)) ∉ special := fun h' =&gt; h (Or.inr h')
+  by_cases h2 : (a - 1) * (b - 1) = 2
+  · -- on the hyperbola `(a - 1) * (b - 1) = 2` all multigraphs are needed
+    exact SharpPHard.of_subtype (p := fun _ : Σ n : ℕ, List (Sym2 (Fin n)) =&gt; True)
+      (fun G G' hG =&gt; by rw [injective_edgeListCode hG])
+      (sharpPHard_of_queryReducible_map_bit
+        (enc := fun G : {G : Σ n : ℕ, List (Sym2 (Fin n)) // True} =&gt; edgeListCode G.1)
+        fun g hg =&gt; queryReducible_tutte_of_eq_two β a b h2 hs hg)
+  · -- elsewhere the planar multigraphs suffice
+    refine SharpPHard.of_subtype
+      (p := fun G : Σ n : ℕ, List (Sym2 (Fin n)) =&gt;
+        (Code.toGraph (G.2.map fun e =&gt; (e.inf, e.sup))).IsPlanar)
+      (fun G G' hG =&gt; by rw [injective_edgeListCode hG]) (planar (fun h' =&gt; ?_) hs)
+    rcases h' with h' | h'
+    · exact h1 h'
+    · exact h2 h'</code></pre></details>
+<p><em>Remark.</em> The third clause excludes the values \(1\) and \(2\) of \((a-1)(b-1)\), together with the special points. At non-special points with \((a-1)(b-1)=2\), the theorem asserts hardness on all multigraphs and nothing about the restriction to planar ones.</p>
+<p>For the HOMFLY-PT polynomial, let \(W\) be the set of the eight numbers \(\pm1\), \(\pm i\), \(\pm e^{2\pi i/3}\) and \(\pm e^{4\pi i/3}\).</p>
+<div class="res theorem" id="r-Ba918b60b"><p class="rhead"><b>Theorem D <span class="alt">(Theorem HV 3.23)</span>.</b></p><div class="stmt"><p>Let \(F\) be a number field with a basis \(\beta\) over \(\mathbb Q\). Let the instances be the normalised oriented link diagrams with at least one component, written by the record code.</p><ol><li>The problem of computing the monomial code of \(P_D\) is #P-hard.</li><li>Let \(a_0,z_0\in F^\times\), and let \(t,s\in\mathbb C\) satisfy \(t\neq0\), \(s^2=t\), \(a_0=t^{-1}\) and \(z_0=s-s^{-1}\). Then there is a polynomial \(p\) with natural number coefficients that bounds the values \(P_D(a_0,z_0)\) in \(\beta\) and has the following property. If \(t\notin W\), computing the \(p\)-padded code of \(P_D(a_0,z_0)\) is #P-hard. If \(t\in W\), this code is computed in polynomial time, in the sense of FP.</li><li>Let \(s\in F^\times\) with \(s^2=1\). Then there is a polynomial \(p\) with natural number coefficients that bounds the values \(V_D(s)\) in \(\beta\), and for which the \(p\)-padded code of \(V_D(s)\) is computed in polynomial time, in the sense of FP.</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Burton (2017), The HOMFLY-PT polynomial is fixed-parameter tractable, §1.</p><p class="firstp"><b>Remark.</b> As best we can tell, the #P-hardness of computing the whole HOMFLY-PT polynomial was first proved by Jaeger, Vertigan and Welsh (1990) in <em>On the computational complexity of the Jones and Tutte polynomials</em>; Jaeger (1988) had shown NP-hardness in <em>Tutte polynomials and link polynomials</em>. The hardness of evaluation at a fixed point rests on Vertigan (1991 thesis, published in 2005 as <em>The computational complexity of Tutte invariants for planar graphs</em>). Our version fixes a number field and an encoding of oriented diagrams.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(F\) be a subfield of \(\mathbb C\) that is a number field. Let \(m\) be a natural number and let \(\beta\) be a basis of \(F\) over \(\mathbb Q\) indexed by \(\{0,\dots,m-1\}\).</p>
+<p>Let \(\mathrm{Input}\) be the set of pairs \((D,o)\) of a diagram \(D\) <a class="ext" href="../index.html#B9a55feb5">[3, Definition HV 1.15]</a> and an orientation \(o\) of \(D\) satisfying three conditions.</p>
+<ol>
+<li>The diagram \(D\) has at least one component.</li>
+<li>For every crossing \(c\), the dart \((c,0)\) lies on an under strand, and \(o\) does not have the strand leave its crossing at the dart \((c,0)\).</li>
+<li>Every component of \(D\) without crossings has direction <code>true</code>.</li>
+</ol>
+<p>Let \(\mathrm{enc}(D,o)\) be the word <code>Diagram.PD.recordCode</code> of \((D,o)\). Let \(\ell(x)\) be the length of \(\mathrm{enc}(x)\).</p>
+<p>Let \(P_D\) be the HOMFLY-PT polynomial of \((D,o)\) <a class="ext" href="../index.html#B11bae66f">[2, Definition HV 3.19]</a>, and let \(V_D\) be the Jones polynomial of \((D,o)\) <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a>.</p>
+<p>Let \(W\) be the set of the eight complex numbers \(\pm1\), \(\pm i\), \(\pm e^{2\pi i/3}\) and \(\pm e^{4\pi i/3}\). Then the following three claims hold.</p>
+<ol>
+<li>The problem sending \(x\in\mathrm{Input}\) to the list of monomials of \(P_D\), written by <a class="ext" href="../index.html#B281d0085">[3, Definition HV 1.8]</a>, is #P-hard <a class="ext" href="../index.html#B88173bef">[3, Definition HV 1.41]</a>, with instances coded by \(\mathrm{enc}\).</li>
+<li>Let \(a_0\) and \(z_0\) be units of \(F\). Let \(t\) and \(s\) be complex numbers with \(t\neq0\) and \(s^2=t\).
+Suppose \(a_0=t^{-1}\) and \(z_0=s-s^{-1}\) as complex numbers.
+Write \(v(x)\in F\) for the value of \(P_D\) at \(a=a_0\) and \(z=z_0\).
+<ol>
+<li>Suppose \(t\notin W\). Then there is a polynomial \(p\) with natural number coefficients such that two statements hold.
+For every \(x\in\mathrm{Input}\) and every \(i\in\{0,\dots,m-1\}\), the numerator of the \(i\)-th coordinate of \(v(x)\) in \(\beta\) has absolute value below \(2^{p(\ell(x))}\).
+The denominator of this coordinate is below \(2^{p(\ell(x))}\).
+The problem sending \(x\) to the word <code>Complexity.paddedCoordinateCode</code> of \(v(x)\), with all numerators and denominators padded to \(p(\ell(x))\) binary digits, is #P-hard with instances coded by \(\mathrm{enc}\).</li>
+<li>Suppose \(t\in W\). Then there is a polynomial \(p\) with natural number coefficients satisfying the same bounds on the coordinates of \(v(x)\).
+For this \(p\), the same padded word is computed in polynomial time with instances coded by \(\mathrm{enc}\), in the sense of <code>Complexity.InFP</code>.</li>
+</ol></li>
+<li>Let \(s\) be a unit of \(F\) with \(s^2=1\). Then there is a polynomial \(p\) with natural number coefficients with two properties.
+For every \(x\in\mathrm{Input}\) and every \(i\), the numerator and the denominator of the \(i\)-th coordinate in \(\beta\) of \(V_D\) at \(t^{1/2}=s\) are below \(2^{p(\ell(x))}\) in the same sense.
+The padded word of that value is computed in polynomial time with instances coded by \(\mathrm{enc}\), in the sense of <code>Complexity.InFP</code>.</li>
+</ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> Since \(z_0\) is a unit, \(z_0=s-s^{-1}\ne0\), so the second claim excludes \(t=1\). The case \(t=1\) appears only in the third claim, which concerns the Jones polynomial and not the HOMFLY-PT polynomial.</p><p class="src"><a href="../index.html#Ba918b60b">Open Theorem HV 3.23 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>LinkPoly.homflyPT_complexity_proved</code> <span class="loc">Canon/LinkPoly/HomflyComplexity/Proofs.lean:27–159</span></summary><pre><code>/-- Burton, §1: computing the HOMFLY-PT polynomial of an oriented link diagram is #P-hard, and
+so is evaluating it at a fixed point `(a₀, z₀) = (t⁻¹, t ^ (1 / 2) - t ^ (-1 / 2))` of a number
+field, unless `t` is one of the eight numbers `±1`, `±i`, `±e ^ (2 π i / 3)`,
+`±e ^ (4 π i / 3)`; at these the evaluation is computed in polynomial time, and at `t = 1` the
+value is that of the Jones polynomial at `t ^ (1 / 2) = ±1`. The inputs are the record words of
+the oriented diagrams with a component, numbered as a planar-diagram code numbers them; a value
+at a point is written in a basis of the field, every numeral padded to a width that is a
+polynomial in the length of the input.
+
+Route: the source gives no proof: it cites Jaeger, Vertigan and Welsh, and Welsh, whose proof
+reduces from the Tutte polynomial of planar graphs by Vertigan's theorem. The proof here goes
+through the Jones polynomial and does not use the Tutte polynomial. Specialisation: every code is a
+diagram on the sphere, and the HOMFLY-PT polynomial is the only invariant with its skein relation,
+so at `(a₀, z₀)` its value on a diagram with a component is the value of the Jones polynomial at
+`t ^ (1 / 2) = σ`, where `σ = (a₀⁻¹ - 1) z₀⁻¹` is a unit of the field with complex value
+`t ^ (1 / 2)` (`LinkPoly.exists_unit_eval₂_homflyPT_eq_eval₂_jones`); the eight numbers are the
+numbers with a power `2`, `3`, `4` or `6` equal to one (`LinkPoly.mem_eightValues_iff`). Widths: the
+numerators and denominators of the coordinates of a value are below `2 ^ p₀(ℓ)` for a polynomial
+`p₀` (`LinkPoly.exists_polynomial_coordinates_eval₂_jones_lt`), and the other clauses hold for every
+polynomial. Polynomial time (`LinkPoly.inFP_paddedCoordinateCode_jones_of_pow_eq_one`): the value is
+an integer combination of powers of `σ` whose coefficients are computed from the numbers of the
+record word (`JonesCounting.exists_polyTime_eval₂_jones_of_root`: the number of components at the
+sixth roots of unity, a determinant of the Tait graph by the matrix-tree theorem at `σ ^ 2 = -1`,
+Gauss sums modulo `4` and `3` of its Laplacian at `σ ^ 4 = -1` and `σ ^ 4 - σ ^ 2 + 1 = 0`), and the
+coordinates in lowest terms are written padded (`Complexity.PolyTime.map_coordinateList_sum_zsmul`,
+`Complexity.inFP_of_polyTime_word`). Hardness: every function in #P is computed in polynomial time
+from the answers to a list of questions (`Complexity.QueryReducible`) about the value of the Jones
+polynomial of alternating diagrams at any other point: at a root of unity by one question, the plat
+closure of the braid word of a quantum circuit, read with exponential accuracy
+(`JonesCounting.queryReducible_jones_alternating_of_root`), and at a point that is no root of unity
+by exact interpolation in the numbers of twists of a network of gadgets in the Temperley-Lieb path
+model that counts the satisfying assignments of a formula
+(`JonesDichotomy.queryReducible_jones_alternating_of_not_root`). Such a reduction is carried to the
+record words and the padded coordinates in the basis of the field: the questions are cut at their
+last comma and are the words of diagrams numbered as the statement asks
+(`Diagram.PD.exists_normalised_recordCode_eq`, `JonesCounting.jones_eq_of_recordCode_eq`), the
+answers are read in a basis of `ℚ(t ^ (1 / 2))` whose coordinates are among those of the basis of
+the field (`Complexity.QueryReducible.transfer`,
+`LinkPoly.sharpPHard_padded_jones_of_queryReducible`). The whole polynomial: its list of monomials
+gives its value at `(a, z) = (1 / 4, 3 / 2)`, the value of the Jones polynomial at
+`t ^ (1 / 2) = 2`, in polynomial time, the exponents being bounded by the size of the diagram
+(`LinkPoly.sharpPHard_monomialCode_homflyPT_of_jones`, `LinkPoly.monomialBounded_homflyPT`,
+`Complexity.exists_polyTime_repr_eval₂_monomialCode`).
+
+Departures: no Tutte polynomial and no graph on the side of hardness; the questions are plat
+closures of braid words only; the polynomial-time clauses compute with the Tait graph of the
+diagram. -/
+theorem homflyPT_complexity_proved {F : Subfield ℂ} [NumberField F] {m : ℕ}
+    (β : Module.Basis (Fin m) ℚ F) :
+    let Input : Type :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>For (1), hardness is carried over from the Jones polynomial at \(t^{1/2}=2\), where \(t=4\) is not a root of unity. For (2), \(P_D(a_0,z_0)\) is a value of the Jones polynomial at a square root of \(t\), and the two cases follow from the reductions behind Theorem B and from the polynomial-time evaluation at \(t\in W\). Part (3) is that evaluation at \(t=1\). For the passage between the two polynomials, see also <a class="ext" href="../index.html#B32d15477">[2, Proposition HV 3.20]</a> and <a class="ext" href="../index.html#Bfd4c916b">[2, Proposition HV 3.21]</a>. The comparisons of padded codes are not set out here. See Section 8.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Write \(\mathrm{Input}\) and \(\mathrm{enc}\) as in the statement. The proof establishes the three claims in order.</p>
+<p>For the first claim, we use the lemma that the list of monomials of the HOMFLY-PT polynomial is #P-hard whenever counting reduces by questions to the Jones polynomial at the value \(t^{1/2}=2\). The hypothesis of that lemma is checked as follows.</p>
+<p>The hypothesis of that lemma concerns a unit \(s\) of \(\mathbb Q(2)\) with complex value \(2\), a basis \(b\) of \(\mathbb Q(2)\) and a function \(g\) in #P. Take \(\omega=4\) and \(z=2\), so that \(z^2=\omega\) by a numerical check. By <a class="ref leanonly">JonesDichotomy.queryReducible_jones_alternating_of_not_root</a>, counting reduces by questions to the Jones polynomial at \(t^{1/2}=z\), on alternating diagrams, provided that \(\omega\) is no root of unity.</p>
+<p>It remains to show that \(4\) is no root of unity. Suppose that \(4^m=1\) for a natural number \(m>0\). Then \(4^m=1\) also holds in the real numbers, by casting.</p>
+<p>Since \(4>1\) and \(m\neq0\), Mathlib's <code>one_lt_pow₀</code> gives \(4^m>1\). This contradicts \(4^m=1\), so the first claim follows.</p>
+<p>For the second claim, let \(a_0,z_0\in F^\times\) and let \(t,s\in\mathbb C\) satisfy \(t\neq0\), \(s^2=t\), \(a_0=t^{-1}\) and \(z_0=s-s^{-1}\). We use the lemma that the value of \(P_D\) at \((a_0,z_0)\) is a value of the Jones polynomial.</p>
+<p>That lemma yields a unit \(\sigma\) of \(F\) whose complex value is \(s\). For every oriented diagram with at least one component, the value of \(P_D\) at \((a_0,z_0)\) equals the value of \(V_D\) at \(t^{1/2}=\sigma\).</p>
+<p>Next we bound the coordinates. There is a polynomial \(p_0\) such that, for every polynomial \(p\) with \(p_0(\ell)\le p(\ell)\) for all \(\ell\), the coordinates of \(V_D\) at \(\sigma\) in \(\beta\) have numerators and denominators below \(2^{p(\ell)}\). This is the lemma on the polynomial size of the coordinates of a Jones value, stated with <a class="ref leanonly">LinkPoly.exists_polynomial_coordinates_eval₂_jones_lt</a>.</p>
+<p>We apply it to \(p=p_0\) itself. The condition \(p_0(\ell)\le p_0(\ell)\) holds trivially.</p>
+<p>For every \(x\in\mathrm{Input}\), the equality of the values of \(P_D\) and \(V_D\) applies, since \(x\) has at least one component. So the value \(v(x)\) equals the value of \(V_D\) at \(\sigma\).</p>
+<p>We also record that \(\sigma^2=t\) in \(\mathbb C\). This follows from the complex value of \(\sigma\) being \(s\) and from \(s^2=t\).</p>
+<p>We replace \(v(x)\) by the Jones value throughout. Then both implications of the second claim carry the same bound, given by \(p_0\) and the size lemma above.</p>
+<p>Suppose first that \(t\notin W\). By the lemma that \(t\) lies in \(W\) exactly when \(t^k=1\) for some \(k\in\{2,3,4,6\}\), there is no such \(k\) with \(t^k=1\).</p>
+<p>Next, \(s\neq0\), because \(s=0\) would give \(t=s^2=0\). So \(s\) is a nonzero element of the field \(\mathbb Q(s)\), and it gives a unit of \(\mathbb Q(s)\) with complex value \(s\).</p>
+<p>We now apply the lemma that the padded Jones problem is #P-hard, stated with <a class="ref leanonly">LinkPoly.sharpPHard_padded_jones_of_queryReducible</a>. It needs, for every basis \(b\) of \(\mathbb Q(s)\) and every function \(g\) in #P, a reduction of \(g\) by questions to the Jones problem at \(t^{1/2}=s\), on alternating diagrams.</p>
+<p>We split into two cases according to whether \(t\) is a root of unity.</p>
+<p>Suppose that \(t^m=1\) for some \(m>0\). No power \(2,3,4\) or \(6\) of \(t\) equals \(1\). So <a class="ref leanonly">JonesCounting.queryReducible_jones_alternating_of_root</a> gives the reduction by one question.</p>
+<p>Suppose instead that \(t\) is no root of unity. Then <a class="ref leanonly">JonesDichotomy.queryReducible_jones_alternating_of_not_root</a> gives the reduction directly.</p>
+<p>In both cases the hypothesis of the padded lemma holds for \(p_0\), and the padded problem is #P-hard.</p>
+<p>Suppose now that \(t\in W\). By the same lemma on the eight numbers, there is \(k\in\{2,3,4,6\}\) with \(t^k=1\).</p>
+<p>Since \(t=\sigma^2\) in \(\mathbb C\), this reads \((\sigma^2)^k=1\) in \(\mathbb C\). Both sides lie in \(F\), and the inclusion of \(F\) in \(\mathbb C\) is injective. Hence \((\sigma^2)^k=1\) in \(F\).</p>
+<p>Therefore <a class="ref leanonly">LinkPoly.inFP_paddedCoordinateCode_jones_of_pow_eq_one</a> applies to \(\beta\), to \(\sigma\) and to \(p_0\). It shows that the padded word of the Jones value is computed in polynomial time.</p>
+<p>For the third claim, let \(s\in F^\times\) with \(s^2=1\). The size lemma again gives \(p_0\) with the required bounds for the coordinates of \(V_D\) at \(t^{1/2}=s\).</p>
+<p>Taking the image of \(s^2=1\) in \(F\) gives \(s^2=1\) as elements of \(F\), after simplification.</p>
+<p>With \(k=2\) we get \((s^2)^2=1\), because a power of \(1\) is \(1\). So <a class="ref leanonly">LinkPoly.inFP_paddedCoordinateCode_jones_of_pow_eq_one</a> shows that the padded word is computed in polynomial time. This completes the proof.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/HomflyComplexity/Proofs.lean:27–159</span></summary><pre><code> {x : Σ D : Diagram.PD, D.Orientation // 0 &lt; x.1.numComponentsB ∧
+      (∀ c, x.1.isOver ((c, 0) : Fin x.1.numCrossings × ZMod 4) = false ∧
+        x.2.out ((c, 0) : Fin x.1.numCrossings × ZMod 4) = false) ∧
+      ∀ i, x.2.loopDir i = true}
+    let enc : Input → List Computability.Γ' := fun x =&gt; x.1.1.recordCode x.1.2
+    Complexity.SharpPHard enc Complexity.monomialCode (fun x =&gt; homflyPT x.1.1 x.1.2) ∧
+    (∀ (a₀ z₀ : Fˣ) (t s : ℂ), t ≠ 0 → s ^ 2 = t → ((a₀ : F) : ℂ) = t⁻¹ →
+        ((z₀ : F) : ℂ) = s - s⁻¹ →
+      (t ∉ ({1, -1, Complex.I, -Complex.I, Complex.exp (2 * Real.pi * Complex.I / 3),
+          -Complex.exp (2 * Real.pi * Complex.I / 3), Complex.exp (4 * Real.pi * Complex.I / 3),
+          -Complex.exp (4 * Real.pi * Complex.I / 3)} : Set ℂ) →
+        ∃ p : Polynomial ℕ,
+          (∀ (x : Input) (i : Fin m),
+            (β.repr (LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+              (homflyPT x.1.1 x.1.2)) i).num.natAbs &lt; 2 ^ p.eval (enc x).length ∧
+            (β.repr (LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+              (homflyPT x.1.1 x.1.2)) i).den &lt; 2 ^ p.eval (enc x).length) ∧
+          Complexity.SharpPHard enc (fun u : List Computability.Γ' =&gt; u)
+            (fun x =&gt; Complexity.paddedCoordinateCode β (p.eval (enc x).length)
+              (LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+                (homflyPT x.1.1 x.1.2)))) ∧
+      (t ∈ ({1, -1, Complex.I, -Complex.I, Complex.exp (2 * Real.pi * Complex.I / 3),
+          -Complex.exp (2 * Real.pi * Complex.I / 3), Complex.exp (4 * Real.pi * Complex.I / 3),
+          -Complex.exp (4 * Real.pi * Complex.I / 3)} : Set ℂ) →
+        ∃ p : Polynomial ℕ,
+          (∀ (x : Input) (i : Fin m),
+            (β.repr (LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+              (homflyPT x.1.1 x.1.2)) i).num.natAbs &lt; 2 ^ p.eval (enc x).length ∧
+            (β.repr (LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+              (homflyPT x.1.1 x.1.2)) i).den &lt; 2 ^ p.eval (enc x).length) ∧
+          Complexity.InFP enc (fun u : List Computability.Γ' =&gt; u)
+            (fun x =&gt; Complexity.paddedCoordinateCode β (p.eval (enc x).length)
+              (LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+                (homflyPT x.1.1 x.1.2))))) ∧
+    (∀ s : Fˣ, s ^ 2 = 1 →
+      ∃ p : Polynomial ℕ,
+        (∀ (x : Input) (i : Fin m),
+          (β.repr (LaurentPolynomial.eval₂ (Int.castRingHom F) s
+            (jones x.1.1 x.1.2)) i).num.natAbs &lt; 2 ^ p.eval (enc x).length ∧
+          (β.repr (LaurentPolynomial.eval₂ (Int.castRingHom F) s (jones x.1.1 x.1.2)) i).den &lt;
+              2 ^ p.eval (enc x).length) ∧
+        Complexity.InFP enc (fun u : List Computability.Γ' =&gt; u)
+          (fun x =&gt; Complexity.paddedCoordinateCode β (p.eval (enc x).length)
+            (LaurentPolynomial.eval₂ (Int.castRingHom F) s (jones x.1.1 x.1.2)))) := by
+  intro Input enc
+  refine ⟨sharpPHard_monomialCode_homflyPT_of_jones fun s hs b g hg =&gt;
+      JonesDichotomy.queryReducible_jones_alternating_of_not_root (ω := 4) (by norm_num)
+        (fun ⟨m, hm, h⟩ =&gt; by
+          have h' : (4 : ℝ) ^ m = 1 := by exact_mod_cast h
+          exact absurd h' (ne_of_gt (one_lt_pow₀ (by norm_num) hm.ne'))) s hs b hg,
+    fun a₀ z₀ t s ht hs ha hz =&gt; ?_, fun s hs =&gt; ?_⟩
+  · obtain ⟨σ, hσ, hval⟩ := exists_unit_eval₂_homflyPT_eq_eval₂_jones a₀ z₀ t s ht hs ha hz
+    obtain ⟨p₀, hp₀⟩ := exists_polynomial_coordinates_eval₂_jones_lt β σ
+    have e : ∀ x : Input,
+        LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ (Int.castRingHom F) a₀) z₀
+          (homflyPT x.1.1 x.1.2) =
+        LaurentPolynomial.eval₂ (Int.castRingHom F) σ (jones x.1.1 x.1.2) :=
+      fun x =&gt; hval _ _ x.2.1
+    have ht' : ((σ : F) : ℂ) ^ 2 = t := by rw [hσ, hs]
+    simp only [e]
+    refine ⟨fun hnot =&gt; ⟨p₀, fun x i =&gt; hp₀ p₀ (fun _ =&gt; le_rfl) x.1.1 x.1.2 i, ?_⟩,
+      fun hmem =&gt; ⟨p₀, fun x i =&gt; hp₀ p₀ (fun _ =&gt; le_rfl) x.1.1 x.1.2 i, ?_⟩⟩
+    · have hnot' : ¬ ∃ k ∈ ({2, 3, 4, 6} : Finset ℕ), t ^ k = 1 :=
+        fun hk =&gt; hnot ((mem_eightValues_iff t).2 hk)
+      have hs0 : (⟨s, mem_adjoin_simple_self ℚ s⟩ : ℚ⟮s⟯) ≠ 0 := by
+        intro h0
+        have hs' : s = 0 := congrArg Subtype.val h0
+        exact ht (by rw [← hs, hs']; simp)
+      refine sharpPHard_padded_jones_of_queryReducible β σ hσ (Units.mk0 _ hs0) rfl
+        (fun b g hg =&gt; ?_) p₀
+      by_cases hroot : ∃ m : ℕ, 0 &lt; m ∧ t ^ m = 1
+      · exact JonesCounting.queryReducible_jones_alternating_of_root hs hroot hnot' _ rfl b hg
+      · exact JonesDichotomy.queryReducible_jones_alternating_of_not_root hs hroot _ rfl b hg
+    · obtain ⟨k, hk₁, hk₂⟩ := (mem_eightValues_iff t).1 hmem
+      rw [← ht'] at hk₂
+      exact inFP_paddedCoordinateCode_jones_of_pow_eq_one β σ
+        ⟨k, hk₁, Subtype.ext (by simpa using hk₂)⟩ p₀
+  · obtain ⟨p₀, hp₀⟩ := exists_polynomial_coordinates_eval₂_jones_lt β s
+    refine ⟨p₀, fun x i =&gt; hp₀ p₀ (fun _ =&gt; le_rfl) x.1.1 x.1.2 i, ?_⟩
+    have h1 : (s : F) ^ 2 = 1 := by
+      have := congrArg Units.val hs
+      simpa using this
+    exact inFP_paddedCoordinateCode_jones_of_pow_eq_one β s
+      ⟨2, by simp, by rw [h1, one_pow]⟩ p₀</code></pre></details>
+<p><em>Remark.</em> Since \(z_0\) is a unit, \(s-s^{-1}\neq0\), so part (2) of <a class="own" href="#r-Ba918b60b">Theorem HV 3.23</a> excludes \(t=1\). The polynomial-time case of part (2) is therefore vacuous at \(t=1\), although \(1\in W\). That value is treated only in part (3), which concerns the Jones polynomial and not the HOMFLY-PT polynomial.</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> From quantum circuits to braids</h2>
+<p>The main results leave us to find a quantity inside the Jones polynomial that can count. At roots of unity this quantity is the probability of a measurement outcome of a quantum circuit. This stage is carried out in <a class="ext" href="../index.html#paper-hv-braids">[3]</a>.</p>
+<p>A braid word on \(2n\) strands has a plat closure, which is a link diagram (<a class="ext" href="../index.html#B147a9829">[3, Definition HV 1.31]</a>). If the word induces the trivial permutation of the strands, the closure has a standard orientation (<a class="ext" href="../index.html#B7572bcef">[3, Definition HV 1.35]</a>). On the other side, the path model has as its basis the walks on a line graph (<a class="ext" href="../index.html#B0419754f">[3, Definition HV 1.59]</a>), and each braid generator acts on it by an explicit matrix (<a class="ext" href="../index.html#B5ea6fb8c">[3, Definition HV 1.63]</a>).</p>
+<div class="recall"><p>The <em>matrix of a braid word</em>, at a level \(r\) and with a given end vertex, is the image of the braid under the representation of <a class="ext" href="../index.html#B8fd83cfd">[3, Definition HV 1.64]</a>. It is the product of the matrices of the letters, with the first letter as the leftmost factor.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>JonesRep.wordMatrix</code> <span class="loc">Canon/Lemmas/JonesRep/WordMatrix.lean:19–24</span></summary><pre><code>/-- The matrix of a braid word in the sector of the walks from `1` to `ℓ` of the path model: the
+value of the homomorphism `sectorHom` on the braid of the word. It is the product of the matrices
+of the letters, the first letter giving the leftmost factor. -/
+noncomputable def wordMatrix (r n ℓ : ℕ) (w : List (Fin (n - 1) × Bool)) :
+    Matrix (Path r n ℓ) (Path r n ℓ) ℂ :=
+  (sectorHom r n ℓ (BraidGroup.mk n (FreeGroup.mk w)) : Matrix (Path r n ℓ) (Path r n ℓ) ℂ)</code></pre></details></div>
+<p>A bit string is encoded as a walk (<a class="ext" href="../index.html#B593ce2de">[3, Definition HV 1.90]</a>), so that a gate on qubits extends to a matrix on walks (<a class="ext" href="../index.html#Bf85b45bb">[3, Definition HV 1.96]</a>). For \(r\ge5\) with \(r\ne6\), and for a unitary matrix whose entries can be approximated in polynomial time, braid words computed in polynomial time approximate this extension with exponentially small error (<a class="ext" href="../index.html#B7e90ad54">[3, Theorem HV 1.97]</a>). As in the work of Kuperberg, the proof combines the density theorem of Freedman, Larsen and Wang with a statement of Solovay–Kitaev type; the latter is proved here by a different algorithm, a greedy descent along commutators. The next result assembles such approximations into a statement about a single link. We print its exact statement. Informally, if the gates of a circuit are approximated to within \(\varepsilon\), then the Jones polynomial of a suitable plat closure at \(t^{1/2}=e^{\pi i/r}\) is close to an explicit scalar times \(1-2p\), where \(p\) is the probability that the first qubit shows \(1\).</p>
+<div class="res proposition" id="r-B68e6d573"><p class="rhead"><b>Proposition HV 1.72.</b></p><div class="stmt"><p>Let \(r,Q\in\mathbb N\) with \(r\ge4\) and \(Q\ge3\). Let \(\iota\) be a type and let each \(i\in\iota\) have a gate, which is a unitary matrix \(g_i\) on \(k_i\) qubits. Suppose the following hold.</p>
+<ol><li>Let \(c\) be a list of steps \((i,u)\) with \(i\in\iota\). Every step satisfies \(u+k_i+2\le Q\).</li>
+<li>For each \(i\), let \(\mathrm{bw}_i\) be a braid word on \(4(k_i+2)\) strands. Let \(\mathrm{lw}\) be a braid word on \(4(1+2)\) strands.</li>
+<li>Let \(\varepsilon\ge0\). For each \(i\), with \(M\) the matrix of a word from <a class="ext" href="../index.html#Be2030d11">[3, Definition HV 1.65]</a> at level \(r\) with end vertex \(1\), the sum over \(a,b\in P_{4(k_i+2),r,1}\) of \(|(M(\mathrm{bw}_i)-\widehat U(g_i))_{a,b}|^2\) is at most \(\varepsilon^2\).</li>
+<li>The same bound holds for \(\mathrm{lw}\) and \(\widehat U(\mathrm{diag}(1,-1))\), with sums over \(P_{4(1+2),r,1}\). Here \(\mathrm{diag}(1,-1)\) is the phase gate of <a class="ext" href="../index.html#B27145f35">[3, Definition HV 1.73]</a> at \(z=-1\), and \(\widehat U\) is from <a class="ext" href="../index.html#Bf85b45bb">[3, Definition HV 1.96]</a>.</li>
+<li>Let \(W\) be a braid word on \(2(2Q)\) strands. Its word with numerical letters equals the query word of <a class="ext" href="../index.html#Bb71b99f5">[3, Definition HV 1.79]</a> for the numerical words of \(\mathrm{bw}_i\), the numerical word of \(\mathrm{lw}\) and the steps \(c\).</li>
+<li>The permutation of positions induced by the list of indices of \(W\) is the identity.</li></ol>
+<p>Let \(D\) be the plat closure of \(W\) with \(2Q\) in the role of \(n\), with its orientation from that hypothesis. Put \(N=2Q-1\), \(d=2\cos(\pi/r)\) and \(\zeta=e^{\pi i/(2r)}\). Let \(E\) be the phase exponent \(E_r(2Q,W)\) of <a class="ext" href="../index.html#B8021524d">[3, Definition HV 1.70]</a>, for the numerical word of \(W\).</p>
+<p>Let \(U\) be the matrix on \(Q\) qubits of the circuit with steps \(c\), the first step applied first, from <a class="ext" href="../index.html#Bf3e8f761">[3, Definition HV 1.83]</a>. Let \(p\) be the probability of <a class="ext" href="../index.html#Bcd4174c5">[3, Definition HV 1.84]</a>, for \(U\) and the all-zero bit string, that a measurement finds the first qubit in the state \(1\). Let \(T\) be the number of steps in \(c\). Then \(V_D(e^{\pi i/r})\) is within \(d^{N}(2T+1)\varepsilon\) of the following number.</p>
+\[d^{N}(-1)^{N}\zeta^{E}(1-2p)\]</div></div><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#B68e6d573">Open Proposition HV 1.72 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>JonesCounting.norm_eval₂_jones_platClosure_sub_le</code> <span class="loc">Canon/Lemmas/JonesCounting/ExactValue.lean:139–179</span></summary><pre><code>/-- **The Jones polynomial of the query of a circuit counts.** Let `r ≥ 4`, `d = 2 cos(π/r)`
+and `ζ = e^{πi/(2r)}`. On `Q ≥ 3` qubits, let the block words `bw i` of the gates and the block
+word `lw` of the gate `diag(1, -1)` be at Frobenius distance at most `ε` from the matrices
+`Uhat`, let `c` be a circuit all of whose blocks fit, and let `W` be a word on `2 (2 Q)` strands
+whose letters are those of `queryWordNat` and whose strands come back to their positions. Then
+the Jones polynomial of the oriented plat closure of `W` at `e^{πi/r}` differs from
+`d ^ N (-1) ^ N ζ ^ E (1 - 2 p)`, `N = 2 Q - 1`, by at most `d ^ N (2 T + 1) ε`, where `E` is the
+exponent of the phase of `W`, `T` the number of steps and `p` the probability that a
+measurement of the circuit applied to the basis state of `Q` zeros finds the first qubit in the
+state `1`. -/
+theorem norm_eval₂_jones_platClosure_sub_le {r Q : ℕ} (hr : 4 ≤ r) {ι : Type*}
+    (G : ι → Quantum.Gate) (hQ : 0 + (1 + 2) ≤ Q) (c : List (ι × ℕ))
+    (hfit : ∀ s ∈ c, s.2 + ((G s.1).1 + 2) ≤ Q)
+    (bw : ∀ i, List (Fin (4 * ((G i).1 + 2) - 1) × Bool))
+    (lw : List (Fin (4 * (1 + 2) - 1) × Bool)) {ε : ℝ} (hε : 0 ≤ ε)
+    (hbw : ∀ i, ∑ a, ∑ b, Complex.normSq
+      ((wordMatrix r (4 * ((G i).1 + 2)) 1 (bw i) - Uhat hr (G i).2.1) a b) ≤ ε ^ 2)
+    (hlw : ∑ a, ∑ b, Complex.normSq
+      ((wordMatrix r (4 * (1 + 2)) 1 lw - Uhat hr (phaseGate (-1))) a b) ≤ ε ^ 2)
+    (W : List (Fin (2 * (2 * Q) - 1) × Bool))
+    (hW : natWord W = queryWordNat (fun i =&gt; natWord (bw i)) (natWord lw) c)
+    (h : Braid.platPerm (W.map fun x =&gt; x.1.val) = 1) :
+    ‖eval₂ (Int.castRingHom ℂ) (Circle.toUnits (Circle.exp (Real.pi / r)))
+          (jones (Braid.platClosure (2 * Q) W) (Braid.platOrientation W h)) -
+        ((2 * Real.cos (Real.pi / r) : ℝ) : ℂ) ^ (2 * Q - 1) * (-1) ^ (2 * Q - 1) *
+          Complex.exp ((Real.pi / (2 * r) : ℝ) * Complex.I) ^
+            phaseExponent r (2 * Q) (natWord W) *
+          (1 - 2 * (Quantum.measureProb (Quantum.circuitMatrix G Q c) (fun _ =&gt; false)
+            {y | y ⟨0, by omega⟩ = true} : ℂ))‖ ≤
+      (2 * Real.cos (Real.pi / r)) ^ (2 * Q - 1) * ((2 * c.length + 1) * ε) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(T\) be the number of steps of the circuit, \(Q\) the number of qubits, \(N=2Q-1\) and \(d=2\cos(\pi/r)\). By <a class="ext" href="../index.html#B31cd25e9">[3, Proposition HV 1.71]</a>, the value of the Jones polynomial is an explicit scalar of absolute value \(d^N\) times the conjugate of one diagonal entry of the matrix of the braid word. An estimate for that entry, not set out here, shows that its conjugate differs from \(1-2p\) by at most \((2T+1)\varepsilon\). Taking out the common scalar bounds the total error by \(d^N(2T+1)\varepsilon\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(r\ge4\), we have \(r\ge3\). Put \(d=2\cos(\pi/r)\). Then \(d>0\) by <a class="ref leanonly">JonesApproximation.two_mul_cos_pos</a>.</p>
+<p>We first use the estimate for the conjugate amplitude at the zigzag walk (<a class="ref leanonly">JonesApproximation.norm_star_wordMatrix_zigzag_sub_le</a>). Its hypotheses are those of the statement, with the phase \(z=-1\).</p>
+<p>It says that the conjugate of the diagonal entry of the matrix of \(W\) at the zigzag walk differs from \((1-p)+\bar z\,p\) by at most \((2T+1)\varepsilon\). For \(z=-1\), this expression is \(1-2p\).</p>
+<p>Now we rewrite the value. By <a class="ext" href="../index.html#B31cd25e9">[3, Proposition HV 1.71]</a>, the value of \(V_D\) is \(d^{N}(-1)^{N}\zeta^{E}\) times the conjugate of that entry, with \(N=2Q-1\).</p>
+<p>We subtract the comparison term \(d^N(-1)^N\zeta^E(1-2p)\). The common factor \(d^N(-1)^N\zeta^E\) comes out of the difference. So the difference is this factor times the conjugate of the entry minus \((1-2p)\).</p>
+<p>The norm of a product is the product of the norms. The norm of \((-1)^N\) is \(1\), the norm of \(\zeta^E\) is \(1\) because \(\zeta\) has absolute value \(1\), and the norm of \(d^N\) is \(d^N\) because \(d>0\).</p>
+<p>So the norm of the difference is \(d^N\) times the norm of the difference of the entry and \(1-2p\). The latter is at most \((2T+1)\varepsilon\), by the estimate above.</p>
+<p>Multiplying by \(d^N\), which is nonnegative, gives the claimed bound \(d^N(2T+1)\varepsilon\). Here \(T\) is the number of steps of the circuit.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/JonesCounting/ExactValue.lean:139–179</span></summary><pre><code> by
+  have hr3 : 3 ≤ r := by omega
+  have hd0 : 0 &lt; 2 * Real.cos (Real.pi / r) := two_mul_cos_pos hr3
+  have hest := norm_star_wordMatrix_zigzag_sub_le hr G hQ c hfit bw lw (-1) hε hbw hlw W hW
+  rw [eval₂_jones_platClosure_platOrientation r (2 * Q) hr3 (by omega) W h, ← mul_sub,
+    norm_mul, norm_mul, norm_mul, norm_pow, norm_pow, norm_pow, norm_neg, norm_one, one_pow,
+    mul_one, Complex.norm_exp_ofReal_mul_I, one_pow, mul_one, Complex.norm_real,
+    Real.norm_of_nonneg hd0.le]
+  refine mul_le_mul_of_nonneg_left (le_of_eq_of_le (congrArg norm ?_) hest)
+    (pow_nonneg hd0.le _)
+  rw [map_neg, map_one]
+  ring</code></pre></details>
+<p>The factor \(d^N\) grows exponentially with the number of qubits. Informally, this is harmless because the approximations of <a class="ext" href="../index.html#B7e90ad54">[3, Theorem HV 1.97]</a> have exponentially small error at polynomial cost.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Counting reduces to the Jones polynomial</h2>
+<p>The previous stage left two things to do: to recover an exact count from an approximate probability, and to find a substitute for circuits at points that are not roots of unity. Both are done in <a class="ext" href="../index.html#paper-hv-counting">[1]</a>.</p>
+<p><em>Roots of unity.</em> Every function \(g\) in #P has a circuit over five fixed gates, written in polynomial time, whose first qubit shows \(1\) with probability exactly \(g(x)/2^{e(x)}\) (<a class="ext" href="../index.html#B79494fe6">[1, Proposition HV 2.3]</a>). The following reduction takes such circuits as input. Its exact statement is printed because it also specifies how circuits and plat closures are written. In short, for \(r\ge5\) with \(r\neq6\), it reduces the computation of \(g\) to the Jones polynomial at \(t^{1/2}=e^{\pi i/r}\).</p>
+<div class="res proposition" id="r-Bf3d7d0f4"><p class="rhead"><b>Proposition HV 2.4.</b></p><div class="stmt"><p>Let \(r\ge5\) with \(r\ne6\). Put \(\xi=e^{\pi i/r}\). Let \(s\) be a unit of the field \(\mathbb Q(\xi)\) whose image in \(\mathbb C\) is \(\xi\). Let \(n\in\mathbb N\) and let \(b\) be a basis of \(\mathbb Q(\xi)\) over \(\mathbb Q\), indexed by \(\{0,\dots,n-1\}\), with \(b_i=s^i\) for every \(i\).</p>
+<p>Let \(\mathrm{rn}\) send a number \(m\) and a list of pairs \((i,\beta)\) of a natural number and a Boolean to a list of natural numbers. Suppose that \(\mathrm{rn}\) is computed in polynomial time from \(m\) and the letters, where \(m\) and every index \(i\) are written in unary.</p>
+<p>Suppose the following holds for every \(m\) and every list \(w\) of letters with \(i\in\{0,\dots,2m-2\}\). Suppose also that the induced permutation of positions of \(w\) is the identity. Then the record code of the plat closure of \(w\), with its orientation, is the word of numerals of the list \(\mathrm{rn}(m,\text{numerical word of }w)\). Here the numerals are those of <a class="ext" href="../index.html#Be1064305">[3, Definition HV 1.3]</a> and the plat closure is from <a class="ext" href="../index.html#B147a9829">[3, Definition HV 1.31]</a>.</p>
+<p>Let \(g\) be a function from bit words to \(\mathbb N\). Let \(c\) send a bit word \(x\) to a list of steps \((i,p)\) with \(i\in\{0,\dots,4\}\). Let \(Q\) and \(e\) send \(x\) to natural numbers. Suppose that \(c\) is computed in polynomial time. Suppose that \(Q\) and \(e\) are computed in polynomial time in unary. Suppose that for every \(x\) four conditions hold.</p>
+<ol><li>\(3\le Q(x)\).</li>
+<li>Every step \((i,p)\) of \(c(x)\) satisfies \(p+k_i+2\le Q(x)\), with \(k_i\) the number of qubits of the counting gate \(i\) of <a class="ext" href="../index.html#Bf9d72a7f">[1, Definition HV 2.2]</a>.</li>
+<li>\(g(x)\le2^{e(x)}\).</li>
+<li>The probability of <a class="ext" href="../index.html#Bcd4174c5">[3, Definition HV 1.84]</a> that the circuit matrix of <a class="ext" href="../index.html#Bf3e8f761">[3, Definition HV 1.83]</a> for \(c(x)\) on \(Q(x)\) qubits, applied to the all-zero bit string, has the first qubit in the state \(1\) equals \(g(x)/2^{e(x)}\).</li></ol>
+<p>Then the problem of computing \(g(x)\) from the word \(x\) is polynomial-time Turing reducible, in the sense of <a class="ext" href="../index.html#B4e400105">[3, Definition HV 1.39]</a>, to the following problem. The value \(g(x)\) is written in binary. The instances are the pairs \((D,o)\) of a diagram and an orientation, written by their record word. The value is the coordinate word, in the basis \(b\) and in the sense of <a class="ext" href="../index.html#B95662b78">[3, Definition HV 1.6]</a>, of the value of the Jones polynomial \(V_D\) at \(t^{1/2}=s\) of <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a>.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, the underlying hardness result was first proved by Vertigan (1991) in the thesis <em>On the computational complexity of Tutte, Jones, Homfly and Kauffman invariants</em>; Kuperberg gave an approach through quantum circuits in <em>How hard is it to approximate the Jones polynomial?</em> (2009, published 2015). Our statement takes the counting circuits and the coding of diagrams as hypotheses.</p><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#Bf3d7d0f4">Open Proposition HV 2.4 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>JonesCounting.polyTimeTuringReducible_jones_of_counting_circuit</code> <span class="loc">Canon/Lemmas/JonesCounting/Reduction.lean:52–194</span></summary><pre><code>/-- **Counting with circuits reduces to the Jones polynomial at `e^{πi/r}`.** Let `r ≥ 5`,
+`r ≠ 6`. Let `rn` compute in polynomial time, from half the number of strands and the letters in
+unary, numbers that write the record word of the oriented plat closure of every braid word whose
+strands come back to their positions. Let the circuits `c x` over the five gates be written in
+polynomial time on `Q x ≥ 3` qubits, `Q x` and `e x` being computed in unary, every gate with
+two idle qubits to its right, and let the first qubit of `c x` applied to the zero state show
+`1` with probability `g x / 2 ^ e x`, `g x ≤ 2 ^ e x`. Then the problem of computing `g` is
+polynomial-time Turing reducible to the problem of writing, in the basis of the powers of
+`e^{πi/r}`, the value at `t ^ (1 / 2) = e^{πi/r}` of the Jones polynomial of an oriented link
+diagram given by its record word. -/
+theorem polyTimeTuringReducible_jones_of_counting_circuit {r : ℕ} (h5 : 5 ≤ r) (h6 : r ≠ 6)
+    (s : (ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯)ˣ)
+    (hs : ((s : ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯) : ℂ) =
+      Complex.exp (Real.pi * Complex.I / r))
+    {n : ℕ} (b : Module.Basis (Fin n) ℚ ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯)
+    (hb : ∀ i, b i = (s : ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯) ^ (i : ℕ))
+    {rn : ℕ → List (ℕ × Bool) → List ℕ}
+    (hrn : PolyTime fun p : List Unit × List (List Unit × Bool) =&gt;
+      rn p.1.length (p.2.map fun a =&gt; (a.1.length, a.2)))
+    (hrec : ∀ {m : ℕ} (w : List (Fin (2 * m - 1) × Bool))
+      (h : Braid.platPerm (w.map fun x =&gt; x.1.val) = 1),
+      (Braid.platClosure m w).recordCode (Braid.platOrientation w h) =
+        Complexity.natListCode (rn m (natWord w)))
+    {g : List Bool → ℕ} {c : List Bool → List (Fin 5 × ℕ)} {Q e : List Bool → ℕ}
+    (hc : PolyTime c) (hQ : PolyTime fun x =&gt; List.replicate (Q x) ())
+    (he : PolyTime fun x =&gt; List.replicate (e x) ())
+    (hspec : ∀ x, 3 ≤ Q x ∧ (∀ t ∈ c x, t.2 + ((countGate t.1).1 + 2) ≤ Q x) ∧ g x ≤ 2 ^ e x ∧
+      ∀ hQ : 0 &lt; Q x, measureProb (circuitMatrix countGate (Q x) (c x)) (fun _ =&gt; false)
+        {y | y ⟨0, hQ⟩ = true} = (g x : ℝ) / 2 ^ e x) :
+    PolyTimeTuringReducible (fun x : List Bool =&gt; x) Computability.encodeNat g
+      (fun x : Σ D : Diagram.PD, D.Orientation =&gt; x.1.recordCode x.2)
+      (Complexity.coordinateCode b)
+      (fun x : Σ D : Diagram.PD, D.Orientation =&gt;
+        LaurentPolynomial.eval₂ (Int.castRingHom ℚ⟮Complex.exp (Real.pi * Complex.I / r)⟯) s
+          (jones x.1 x.2)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By <a class="ext" href="../index.html#B7e90ad54">[3, Theorem HV 1.97]</a>, each of the five gates has braid words, computed in polynomial time, that approximate it to within \(2^{-m}\). A further braid word approximates the phase gate \(\mathrm{diag}(1,-1)\). These words are put together into one braid word, and the reduction asks for the Jones polynomial of its plat closure. By <a class="own" href="#r-B68e6d573">Proposition HV 1.72</a>, the answer is close to an explicit scalar times \(1-2g(x)/2^{e(x)}\). The length of the coordinate code of the answer is bounded by a polynomial in the size of the diagram, and a decoding function computed in polynomial time finds the count from the coordinates; these two steps are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(r\ge5\), we have \(r\ge4\). We collect the ingredients of the reduction one by one.</p>
+<p>First, the block words of the five counting gates. By <a class="ext" href="../index.html#B7e90ad54">[3, Theorem HV 1.97]</a>, applied to each gate, there is a function \(\mathrm{comp}\) computed in polynomial time. For every \(m\) and every gate \(i\), the block word \(\mathrm{comp}(i,m)\) is within \(2^{-m}\) of \(\widehat U(g_i)\).</p>
+<p>Second, a block word \(\mathrm{lw}\) of the phase gate \(\mathrm{diag}(1,-1)\), on twelve strands. It is also computed in polynomial time and its strands come back to their positions.</p>
+<p>Third, a polynomial \(B_q\) bounds the length of the coordinate code of the value at \(s\) of the Jones polynomial, in terms of the size of the diagram. Fourth, a decoding function \(\mathrm{dec}\), computed in polynomial time, finds the number from the coordinates (<a class="ref leanonly">JonesCounting.exists_polyTime_decode</a>). From it we get the final computation \(\mathrm{Post}\) (<a class="ref leanonly">JonesCounting.exists_polyFun_post</a>).</p>
+<p>Now we choose the accuracy and the query. Put \(M(x)=e(x)+|c(x)|+6\). Put \(W(x)\) for the query word \(P^{-1}LP\) of the circuit \(c(x)\), the block words \(\mathrm{comp}(i,M(x))\) and the word \(\mathrm{lw}(M(x))\) <a class="ext" href="../index.html#Bb71b99f5">[3, Definition HV 1.79]</a>.</p>
+<p>The number \(M(x)\) in unary is computed in polynomial time, as a concatenation of unary numbers. The query word in unary is computed in polynomial time by <a class="ref leanonly">JonesCounting.polyTime_unaryWord_queryWordNat</a>. Then its record numbers are computed in polynomial time by the hypothesis on \(\mathrm{rn}\).</p>
+<p>The phase exponent <a class="ext" href="../index.html#B8021524d">[3, Definition HV 1.70]</a>, the number \(2Q(x)-1\) and the number \(e(x)\) are computed in unary in polynomial time. Putting the three into one unary code (<a class="ref leanonly">JonesApproximation.unaryCodeU</a>, <a class="ref leanonly">JonesApproximation.polyTime_unaryCodeU</a>) gives the number kept from the input.</p>
+<p>The query word is a braid word whose strands come back to their positions, by <a class="ref leanonly">JonesCounting.exists_natWord_eq_queryWordNat</a>. Moreover the Jones polynomial of any diagram with the same record word as the plat closure of this word is that of the plat closure, by <a class="ref leanonly">JonesCounting.jones_eq_of_recordCode_eq</a>.</p>
+<p>We now apply the reduction with one question and a kept word (<a class="ref leanonly">Complexity.polyTimeTuringReducible_of_query_kept_post</a>). We must check three properties.</p>
+<p>First, the question is the record word of a diagram. Take the plat closure of the query braid word with its orientation. Its record code is the word of the numerals of the record numbers, by the hypothesis on \(\mathrm{rn}\).</p>
+<p>Second, the answers are short. Let \(a\) be a diagram with the record word of the question. Then its Jones polynomial is that of the plat closure, so the bound \(B_q\) applies. The number of crossings of the plat closure is the number of letters of the query word.</p>
+<p>The number of components without crossings is at most \(2Q(x)\), because it counts pairs of positions that no letter crosses (<a class="ref leanonly">JonesApproximation.loopCountNat</a>, <a class="ref leanonly">JonesApproximation.loops_platClosure_eq_loopCountNat</a>). So the size of the diagram is at most the length of the word plus \(2Q(x)\). This is bounded by a polynomial of the length of \(x\), which comes from the size of the unary word (<a class="ref leanonly">Complexity.size_prod</a>, <a class="ref leanonly">Complexity.size_replicate_unit</a>, <a class="ref leanonly">Complexity.length_le_size</a>).</p>
+<p>Third, the answer gives the number. Apply the value of the answer to the decoding. We must show that the decoded value is \(g(x)\). The decoding is correct once the complex number recovered from the coordinates is within \(d^N/2^{e(x)+2}\) of \(d^N(-1)^N\zeta^E(1-2g(x)/2^{e(x)})\).</p>
+<p>The coordinates in the basis of powers of \(s\) give the complex number of the value, by <a class="ref leanonly">JonesCounting.coe_eq_sum_repr</a>. This number is the value of the Jones polynomial at \(e^{\pi i/r}\), by <a class="ref leanonly">JonesCounting.coe_eval₂_jones</a>.</p>
+<p>Now we apply the estimate <a class="own" href="#r-B68e6d573">Proposition HV 1.72</a> with \(\varepsilon=2^{-M(x)}\). Here \(p=g(x)/2^{e(x)}\) by the hypothesis on the circuit. The error is at most \(d^N(2T+1)2^{-M(x)}\).</p>
+<p>Since \(M(x)=e(x)+T+6\), the error is at most \(d^N2^{-(e(x)+2)}\), by <a class="ref leanonly">JonesCounting.two_mul_add_one_mul_le</a>. Rearranging the complex numbers gives the required comparison.</p>
+<p>This gives a polynomial-time Turing reduction of the computation of \(g\) to the problem of writing the value of the Jones polynomial, as required.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/JonesCounting/Reduction.lean:52–194</span></summary><pre><code> by
+  have hr4 : 4 ≤ r := by omega
+  obtain ⟨comp, hcomp, hcompε⟩ :=
+    exists_polyTime_blockWords_exp h5 h6 countGate isApproxComputable_countGate
+  obtain ⟨lw, hlw, hlwε, hpure⟩ := exists_polyTime_blockWord_phaseGate_pure_exp h5 h6
+    (z := -1) (by rw [norm_neg, norm_one]) isAlgebraic_one.neg
+  obtain ⟨Bq, hBq⟩ := exists_polynomial_length_coordinateCode_eval₂_jones_le b s
+  obtain ⟨dec, hdec, hdecspec⟩ := exists_polyTime_decode (r := r) (by omega) n
+  obtain ⟨Post, hPost, hPostspec⟩ := exists_polyFun_post hdec
+  -- the accuracy, the query word and the numbers kept for the post-processing
+  obtain ⟨M, hMdef⟩ : ∃ M : List Bool → ℕ, ∀ x, M x = e x + (c x).length + 6 :=
+    ⟨_, fun _ =&gt; rfl⟩
+  obtain ⟨Wn, hWn⟩ : ∃ Wn : List Bool → List (ℕ × Bool), ∀ x, Wn x =
+      queryWordNat (fun i =&gt; natWord (comp i (M x))) (natWord (lw (M x))) (c x) :=
+    ⟨_, fun _ =&gt; rfl⟩
+  have hM : PolyTime fun x =&gt; List.replicate (M x) () :=
+    ((he.append hc.length).append (polyTime_const (List.replicate 6 ()))).congr fun x =&gt; by
+      rw [hMdef, List.replicate_append_replicate, List.replicate_append_replicate]
+  have hle : ∀ x, ∀ t ∈ c x, t.2 ≤ Q x := fun x t ht =&gt; by
+    have := (hspec x).2.1 t ht
+    omega
+  have hW : PolyTime fun x =&gt; unaryWord (Wn x) :=
+    (polyTime_unaryWord_queryWordNat comp hcomp lw hlw hc hQ hle hM).congr fun x =&gt; by
+      rw [hWn]
+  have h2Q : PolyTime fun x =&gt; List.replicate (2 * Q x) () :=
+    (hQ.append hQ).congr fun x =&gt; by rw [List.replicate_append_replicate, two_mul]
+  have hunary : ∀ W : List (ℕ × Bool), ((unaryWord W).map fun a =&gt; (a.1.length, a.2)) = W :=
+    fun W =&gt; by simp [unaryWord, Function.comp_def]
+  have hnum : PolyTime fun x =&gt; rn (2 * Q x) (Wn x) :=
+    (hrn.comp (h2Q.prodMk hW)).congr fun x =&gt; by
+      simp only [List.length_replicate, hunary]
+  have hE : PolyTime fun x =&gt; List.replicate (phaseExponent r (2 * Q x) (Wn x)) () :=
+    ((polyTime_phaseExponent r).comp (h2Q.prodMk hW)).congr fun x =&gt; by
+      simp only [List.length_replicate, hunary]
+  have hN : PolyTime fun x =&gt; List.replicate (2 * Q x - 1) () :=
+    (PolyTime.drop (polyTime_const (List.replicate 1 ())) h2Q).congr fun x =&gt; by
+      rw [List.drop_replicate]
+  have hA : PolyTime fun x =&gt; unaryCodeU [List.replicate (2 * Q x - 1) (),
+      List.replicate (phaseExponent r (2 * Q x) (Wn x)) (), List.replicate (e x) ()] :=
+    polyTime_unaryCodeU (hN.cons (hE.cons (he.cons (polyTime_const []))))
+  -- the size of the diagram of the question
+  obtain ⟨qs, hqs⟩ := (hW.prodMk h2Q).size_le
+  have hsize : ∀ x, (Wn x).length + 2 * Q x ≤
+      (qs.comp (Polynomial.C 2 * Polynomial.X)).eval x.length := fun x =&gt; by
+    have h₁ := hqs x
+    rw [size_prod] at h₁
+    dsimp only at h₁
+    rw [size_replicate_unit, size_list_bool] at h₁
+    have h₂ := length_le_size (unaryWord (Wn x))
+    have h₃ : (unaryWord (Wn x)).length = (Wn x).length := by simp [unaryWord]
+    rw [Polynomial.eval_comp, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
+    omega
+  -- the query word as a braid word whose strands come back to their positions
+  have hword : ∀ x, ∃ W : List (Fin (2 * (2 * Q x) - 1) × Bool), natWord W = Wn x ∧
+      Braid.platPerm (W.map fun y =&gt; y.1.val) = 1 := fun x =&gt; by
+    rw [hWn]
+    exact exists_natWord_eq_queryWordNat countGate (hspec x).1 (fun i =&gt; comp i (M x))
+      (lw (M x)) (c x) (hspec x).2.1 (hpure (M x))
+  have hjones : ∀ x (W : List (Fin (2 * (2 * Q x) - 1) × Bool)), natWord W = Wn x →
+      ∀ hp : Braid.platPerm (W.map fun y =&gt; y.1.val) = 1,
+      ∀ a : Σ D : Diagram.PD, D.Orientation,
+        a.1.recordCode a.2 = Complexity.natListCode (rn (2 * Q x) (Wn x)) →
+        jones a.1 a.2 =
+          jones (Braid.platClosure (2 * Q x) W) (Braid.platOrientation W hp) :=
+    fun x W hW' hp a ha =&gt; jones_eq_of_recordCode_eq (ha.trans (by rw [← hW', hrec W hp]))
+  refine polyTimeTuringReducible_of_query_kept_post
+    (Q := fun x =&gt; Complexity.natListCode (rn (2 * Q x) (Wn x)))
+    (A := fun x =&gt; unaryCodeU [List.replicate (2 * Q x - 1) (),
+      List.replicate (phaseExponent r (2 * Q x) (Wn x)) (), List.replicate (e x) ()])
+    (Post := Post) (polyFun_natListCode hnum) hA.polyFun hPost
+    (Bq.comp (qs.comp (Polynomial.C 2 * Polynomial.X))) (fun x =&gt; ?_) (fun x a ha =&gt; ?_)
+    fun x a ha =&gt; ?_
+  · -- the question is the record word of a diagram
+    obtain ⟨W, hW', hp⟩ := hword x
+    exact ⟨⟨Braid.platClosure (2 * Q x) W, Braid.platOrientation W hp⟩, by
+      rw [← hW']
+      exact hrec W hp⟩
+  · -- the answers are short
+    obtain ⟨W, hW', hp⟩ := hword x
+    rw [hjones x W hW' hp a ha]
+    refine (hBq _ _).trans (Polynomial.eval_le_eval_comp_nat Bq _ ?_)
+    have h₁ : (Braid.platClosure (2 * Q x) W).numCrossings = (Wn x).length := by
+      rw [← hW']
+      simp [natWord]
+      rfl
+    have h₂ : (Braid.platClosure (2 * Q x) W).loops ≤ 2 * Q x := by
+      rw [loops_platClosure_eq_loopCountNat]
+      unfold loopCountNat
+      exact (List.length_filter_le _ _).trans (by rw [List.length_range])
+    exact (by omega : _ ≤ (Wn x).length + 2 * Q x).trans (hsize x)
+  · -- the answer gives the number
+    obtain ⟨W, hW', hp⟩ := hword x
+    rw [hjones x W hW' hp a ha, coordinateCode, hPostspec, map_coordinateList]
+    refine congrArg Computability.encodeNat (hdecspec _ _ _ _ _ (hspec x).2.2.1 ?_)
+    rw [← coe_eq_sum_repr hs hb, coe_eval₂_jones hs]
+    have hQ3 : 0 + (1 + 2) ≤ Q x := by
+      have := (hspec x).1
+      omega
+    have hest := norm_eval₂_jones_platClosure_sub_le hr4 countGate hQ3 (c x) (hspec x).2.1
+      (fun i =&gt; comp i (M x)) (lw (M x)) (ε := 1 / 2 ^ M x) (by positivity)
+      (fun i =&gt; hcompε i (M x)) (hlwε (M x)) W (by rw [hW', hWn]) hp
+    rw [hW', (hspec x).2.2.2 (by omega)] at hest
+    refine le_of_eq_of_le (congrArg norm ?_) (hest.trans ?_)
+    · push_cast
+      ring
+    · have hd0 : 0 &lt; 2 * Real.cos (Real.pi / r) := two_mul_cos_pos (by omega)
+      refine (mul_le_mul_of_nonneg_left ?_ (pow_nonneg hd0.le _)).trans_eq (mul_one_div _ _)
+      rw [hMdef]
+      exact_mod_cast two_mul_add_one_mul_le (e x) (c x).length</code></pre></details>
+<p>A companion result gives a reduction by questions at any root of unity whose order is not \(1,2,3,4\) or \(6\), and its instances are alternating plat closures (<a class="ext" href="../index.html#B60bfd147">[1, Proposition HV 2.5]</a>). This is the form needed for Theorem B.</p>
+<p><em>Other points.</em> When \(t^{1/2}\) is not a root of unity, we count the satisfying assignments of a formula in conjunctive normal form (<a class="ext" href="../index.html#B36901d48">[1, Definition HV 2.7]</a>, <a class="ext" href="../index.html#B549634ad">[1, Definition HV 2.8]</a>). The formula gets a network of operators (<a class="ext" href="../index.html#B5e930e6d">[1, Definition HV 2.15]</a>). Each operator is realised by a list of sites, which are swaps, twist regions and inverse full twists (<a class="ext" href="../index.html#Be739cfea">[1, Definition HV 2.17]</a>, <a class="ext" href="../index.html#B1ef2fde6">[1, Definition HV 2.27]</a>). The sites give one braid word for each point of a grid. The following result, printed in its exact form, expresses the count as a value of a polynomial in four variables and relates that polynomial, along the grid, to polynomials in one variable.</p>
+<div class="res proposition" id="r-Bf3f2f3d5"><p class="rhead"><b>Proposition HV 2.32.</b></p><div class="stmt"><p>Let \(K\) be a field, let \(\varphi:K\to\mathbb C\) be a ring homomorphism and let \(s\) be a unit of \(K\). Suppose \(\varphi(s)^m\neq1\) for every positive integer \(m\). </p>
+
+<p>Let \(V\) be a positive natural number and let \(\Phi\) be a formula in conjunctive normal form <a class="ext" href="../index.html#B36901d48">[1, Definition HV 2.7]</a>. Suppose every literal of \(\Phi\) has a variable less than \(V\). </p>
+
+<p>Put \(\delta=-s-s^{-1}\). Let \((B,\mathit{ops})\) be the network of \(\Phi\) <a class="ext" href="../index.html#B5e930e6d">[1, Definition HV 2.15]</a> and let \(W\) be the sites of the network <a class="ext" href="../index.html#Be57e3658">[1, Definition HV 2.28]</a> for \(B\) and \(\mathit{ops}\). </p>
+
+<p>Then there are a polynomial \(p\) in four variables over \(\mathbb C\) and, for every \(k:\mathrm{Fin}\,4\to\mathbb N\), a polynomial \(q_k\) in one variable over \(\mathbb C\) with the following properties. </p>
+<ol>
+<li>For every \(v\in\mathrm{Fin}\,4\), the degree of \(p\) in \(v\) is at most the degree bound of \(W\) in \(v\) <a class="ext" href="../index.html#B378c3fac">[1, Definition HV 2.24]</a>. </li>
+<li>The value of \(p\) at the point \(v\mapsto\varphi(\tau_v)\) is the number of satisfying assignments of \(\Phi\) <a class="ext" href="../index.html#B549634ad">[1, Definition HV 2.8]</a>, viewed as a complex number. Here \(\tau\) is the targets function for \(\delta\) <a class="ext" href="../index.html#B241cb56f">[1, Definition HV 2.29]</a>. </li>
+<li>For every \(k\), the degree of \(q_k\) is at most the wrong-sign count <a class="ext" href="../index.html#B65cf0aa6">[1, Definition HV 2.6]</a> of the braid word of \(W\) at \(k\) <a class="ext" href="../index.html#B508d37d0">[1, Definition HV 2.21]</a>. </li>
+<li>For every \(k\), the value of \(q_k\) at \(\varphi(s^{-8})\) equals the value of \(p\) at the point \(v\mapsto\varphi(s^4)^{k(v)}\). </li>
+<li>Let \(k\) be any such function, let \(j\) be a natural number and let \(w\) be a braid word on \(2(2B)\) strands, with letters in \(\mathrm{Fin}\,(2(2B)-1)\times\mathrm{Bool}\). Suppose the strands of \(w\) come back to their positions, that is, the permutation of \(w\) is trivial, with proof \(h\). Suppose also that the letters of \(w\), written as numbers, are the alternating word <a class="ext" href="../index.html#Ba47290d5">[1, Definition HV 2.1]</a> for \(j+1\) of the braid word of \(W\) at \(k\). Then \(\varphi(y)=q_k(\varphi(s^{8})^{j})\), where \(y\) is a product of four factors in \(K\). The first is the inverse of the monomial of the network of \(\Phi\) for \(\delta\) <a class="ext" href="../index.html#B40b88d95">[1, Definition HV 2.16]</a>. The second is the inner scalar of \(s\), \(k\) and \(W\) <a class="ext" href="../index.html#B87f97c19">[1, Definition HV 2.30]</a>. The third is the inverse of the plat scalar of \(s\), \(2B\) and the letters of \(w\) <a class="ext" href="../index.html#B3a282a35">[1, Definition HV 2.31]</a>. The fourth is the Jones polynomial <a class="ext" href="../index.html#B6fe1a794">[2, Definition HV 3.2]</a> of the plat closure of \(w\) <a class="ext" href="../index.html#B147a9829">[3, Definition HV 1.31]</a>, oriented by \(h\), with \(T\) replaced by \(s\). </li> </ol></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print; it serves the library's reduction, by polynomial interpolation, from counting the satisfying assignments of a formula to evaluating the Jones polynomial at a point that is not a root of unity.</p><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#Bf3f2f3d5">Open Proposition HV 2.32 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>JonesDichotomy.exists_network_polynomials</code> <span class="loc">Canon/Lemmas/JonesDichotomy/NetworkValue.lean:35–120</span></summary><pre><code>/-- Let `s` be a unit of a field `K` whose image `z` under `φ : K →+* ℂ` is no root of unity,
+`δ = -s - s⁻¹`, and let `Φ` be a formula on `V ≥ 1` variables, with `B` blocks and the site word
+`W` of its network. There are a polynomial `p` in four variables and polynomials `q k` in one
+variable over `ℂ` such that: the degree of `p` in the variable `v` is at most `siteDeg v W`; the
+value of `p` at the image of `targets δ` is the number of satisfying assignments of `Φ`; `q k`
+has degree at most the number of letters of the wrong sign of `realNat k W`, its value at `z⁻⁸`
+is the value of `p` at `X v = (z⁴) ^ k v`, and its value at `(z⁸) ^ j` is the image of
+`(netScalar δ V Φ)⁻¹ * innerScalar s k W * (platScalar s (2 B) (natWord w))⁻¹` times the value
+at `t ^ (1 / 2) = s` of the Jones polynomial of the oriented plat closure of any braid word `w`
+on `2 (2 B)` strands whose strands come back to their positions and whose letters are those of
+`altWordNat (j + 1) (realNat k W)`. -/
+theorem exists_network_polynomials {K : Type*} [Field K] (φ : K →+* ℂ) (s : Kˣ)
+    (hz : ∀ m : ℕ, 0 &lt; m → φ s ^ m ≠ 1) {V : ℕ} (hV : 0 &lt; V) {Φ : CNF}
+    (hΦ : ∀ c ∈ Φ, ∀ l ∈ c, l.1 &lt; V) :
+    ∃ (p : MvPolynomial (Fin 4) ℂ) (q : (Fin 4 → ℕ) → Polynomial ℂ),
+      (∀ v, p.degreeOf v ≤ siteDeg v (netSites (cnfNet V Φ).1 (cnfNet V Φ).2)) ∧
+      MvPolynomial.eval (fun v =&gt; φ (targets (-(s : K) - (s : K)⁻¹) v)) p = (numSat V Φ : ℂ) ∧
+      ∀ k : Fin 4 → ℕ,
+        (q k).natDegree ≤ wrongCount (realNat k (netSites (cnfNet V Φ).1 (cnfNet V Φ).2)) ∧
+        (q k).eval (φ ((s : K) ^ 8)⁻¹) =
+          MvPolynomial.eval (fun v =&gt; φ ((s : K) ^ 4) ^ k v) p ∧
+        ∀ (j : ℕ) (w : List (Fin (2 * (2 * (cnfNet V Φ).1) - 1) × Bool))
+          (h : Braid.platPerm (w.map fun x =&gt; x.1.val) = 1),
+          natWord w = altWordNat (j + 1) (realNat k (netSites (cnfNet V Φ).1 (cnfNet V Φ).2)) →
+          φ ((netScalar (-(s : K) - (s : K)⁻¹) V Φ)⁻¹ *
+              innerScalar (s : K) k (netSites (cnfNet V Φ).1 (cnfNet V Φ).2) *
+              (platScalar (s : K) (2 * (cnfNet V Φ).1) (natWord w))⁻¹ *
+              eval₂ (Int.castRingHom K) s
+                (jones (Braid.platClosure (2 * (cnfNet V Φ).1) w) (Braid.platOrientation w h))) =
+            (q k).eval (φ ((s : K) ^ 8) ^ j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(z\) be the complex value of \(s\) and put \(\delta=-z-z^{-1}\). If one of \(\delta\), \(\delta^2-1\), \(\delta^2-2\) vanished, then \(z^4\), \(z^6\) or \(z^8\), respectively, would equal \(1\). This is excluded, since \(z\) is not a root of unity. Hence a certain monomial in these quantities, attached to the network of the formula, is nonzero. An interpolation lemma then gives a polynomial \(p_0\) in four variables, whose value at the targets is an entry of the matrix of the network, and polynomials in one variable whose degrees are bounded by the wrong-sign counts of the braid words. Dividing \(p_0\) by the monomial gives the polynomial \(p\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Put \(z=\varphi(s)\). Since \(s\) is a unit, \(z\) is a unit of \(\mathbb C\), so \(z\ne0\).</p>
+<p>We show that \(z^2\ne-1\). If \(z^2=-1\), then \(z^4=1\). This contradicts the hypothesis on \(\varphi(s)^m\) with \(m=4\).</p>
+<p>Write \(\delta'=-z-z^{-1}\). Since \(\varphi\) is a ring homomorphism, \(\varphi(\delta)=\delta'\).</p>
+<p>We show that \(\delta'\ne0\). If \(\delta'=0\), then after clearing denominators we get \(z^2=-1\). This was excluded.</p>
+<p>We show that \(\delta'^2-1\ne0\). If it vanished, then clearing denominators gives \(z^4+z^2+1=0\). Multiplying by \(z^2-1\) gives \(z^6=1\), which contradicts the hypothesis with \(m=6\).</p>
+<p>We show that \(\delta'^2-2\ne0\). If it vanished, then clearing denominators gives \(z^4+1=0\). Multiplying by \(z^4-1\) gives \(z^8=1\), which contradicts the hypothesis with \(m=8\).</p>
+<p>Hence the monomial of the network \(\Phi\) at \(\delta'\) is nonzero, by <a class="ref leanonly">JonesDichotomy.netScalar_ne_zero</a>. Write \(\nu\) for this monomial, defined in <a class="ext" href="../index.html#B40b88d95">[1, Definition HV 2.16]</a>.</p>
+<p>Next we prepare the polynomials. The number of blocks of the network is \(V+2L+C\), where \(L\) is the number of literals and \(C\) the number of clauses <a class="ext" href="../index.html#B5e930e6d">[1, Definition HV 2.15]</a>. So it is at least \(V\), hence at least \(1\). Put \(r=4B+1\), so that \(4\le r\) and \(4B&lt;r\).</p>
+<p>The zigzag walk <a class="ext" href="../index.html#B71b5f6f4">[3, Definition HV 1.68]</a> of \(2(2B)\) steps has the same vertices as the code walk of the bit string of \(B\) zeros, by <a class="ref leanonly">JonesApproximation.vertex_zigzag_eq_vertex_codeWalk</a>. The blocks of the operators of the network exist, by <a class="ref leanonly">JonesDichotomy.lt_of_mem_cnfNet</a>.</p>
+<p>We now apply <a class="ref leanonly">JonesRep.Generic.exists_interpolation_polynomials</a>. It gives a polynomial \(p_0\) in four variables and polynomials \(q_{0,k}\) in one variable. The value of \(p_0\) at the targets of \(\delta'\) is the entry at the zero word of the matrix of the network (<a class="ref leanonly">JonesDichotomy.netMatrix</a>).</p>
+<p>For each \(k\), it also gives that \(q_{0,k}\) has degree at most the wrong-sign count of the braid word at \(k\). Its value at \(z^{-8}\) is the value of \(p_0\) at \((z^4)^{k}\). Its value at \((z^8)^j\) is the inner scalar times an entry of a normal form of the alternating word.</p>
+<p>Now we divide by the monomial. Put \(p=\nu^{-1}p_0\) and \(q_k=\nu^{-1}q_{0,k}\). Multiplying by a constant does not raise the degree in any variable.</p>
+<p>This gives the degree bound for \(p\) in each variable \(v\), and the degree bound for \(q_k\).</p>
+<p>The value of \(p\) at the images of the targets equals \(\nu^{-1}\) times the entry of the network at the zero word. The image of the targets of \(\delta\) under \(\varphi\) is the targets of \(\delta'\), which we check for each of the four values.</p>
+<p>By <a class="ref leanonly">JonesDichotomy.netMatrix_cnfNet</a>, that entry is \(\nu\) times the number of satisfying assignments <a class="ext" href="../index.html#B549634ad">[1, Definition HV 2.8]</a>. The factors \(\nu^{-1}\) and \(\nu\) cancel, so the value of \(p\) is the number of satisfying assignments.</p>
+<p>The value of \(q_k\) at \(\varphi(s^{8})^{-1}\) equals \(\nu^{-1}\) times the value of \(q_{0,k}\) there. This is \(\nu^{-1}\) times the value of \(p_0\) at \((z^4)^k\), which is the value of \(p\) there.</p>
+<p>Finally we prove the identity for the braid word \(w\). Let \(j\), \(w\) and \(h\) be as in the statement, with the letters of \(w\) equal to the alternating word of the braid word at \(k\) <a class="ext" href="../index.html#Ba47290d5">[1, Definition HV 2.1]</a>.</p>
+<p>The plat formula in the normal form (<a class="ref leanonly">JonesRep.Generic.map_eval₂_jones_platClosure_eq</a>) says that \(\varphi\) of the value of the Jones polynomial of the plat closure of \(w\) is \(\mu\cdot N_w\). Here \(\mu\) is the plat scalar <a class="ext" href="../index.html#B3a282a35">[1, Definition HV 2.31]</a> and \(N_w\) is the entry at the zigzag walk of the normal form of the matrix of \(w\).</p>
+<p>The normal form of the matrix of a braid word is the normal form of its word with numerical letters, by <a class="ref leanonly">JonesRep.Generic.normWordNat_natWord</a>. So \(N_w\) is the entry of the normal form of the alternating word at the zigzag walk.</p>
+<p>By the third clause of <a class="ref leanonly">JonesRep.Generic.exists_interpolation_polynomials</a>, the inner scalar times \(N_w\) equals \(q_{0,k}\) at \((z^8)^j\). The zigzag walk has the vertices of the code walk, so the clause applies.</p>
+<p>The plat scalar is nonzero because \(z\ne0\) and \(z^2\ne-1\), by <a class="ref leanonly">JonesDichotomy.platScalar_ne_zero</a>. Moreover \(\varphi\) carries the monomial, the inner scalar and the plat scalar to the same expressions at \(z\), by <a class="ref leanonly">JonesDichotomy.map_netScalar</a>, <a class="ref leanonly">JonesDichotomy.map_innerScalar</a> and <a class="ref leanonly">JonesDichotomy.map_platScalar</a>.</p>
+<p>Hence \(\varphi\) of \(\nu^{-1}\) times the inner scalar times the inverse of the plat scalar times the value equals \(\nu^{-1}\) times the inner scalar times \(N_w\). The plat scalar cancels against its inverse.</p>
+<p>This equals \(\nu^{-1}\) times \(q_{0,k}\) at \((z^8)^j\), which is \(q_k\) at \((z^8)^j\). This proves the last property.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/JonesDichotomy/NetworkValue.lean:35–120</span></summary><pre><code> by
+  -- the image `z` of `s`, and what its being no root of unity gives for `δ' = -z - z⁻¹`
+  set z : ℂ := φ s
+  have hz0 : z ≠ 0 := (Units.map (φ : K →* ℂ) s).ne_zero
+  have hz2 : z ^ 2 ≠ -1 := fun h2 =&gt; hz 4 (by norm_num) (by
+    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2]
+    norm_num)
+  have hδ : φ (-(s : K) - (s : K)⁻¹) = -z - z⁻¹ := by
+    rw [map_sub, map_neg, map_inv₀]
+  have hδ0 : -z - z⁻¹ ≠ 0 := by
+    intro h0
+    refine hz2 ?_
+    field_simp at h0
+    linear_combination -h0
+  have hδ1 : (-z - z⁻¹) ^ 2 - 1 ≠ 0 := by
+    intro h1
+    refine hz 6 (by norm_num) ?_
+    field_simp at h1
+    linear_combination (z ^ 2 - 1) * h1
+  have hδ2 : (-z - z⁻¹) ^ 2 - 2 ≠ 0 := by
+    intro h2
+    refine hz 8 (by norm_num) ?_
+    field_simp at h2
+    linear_combination (z ^ 4 - 1) * h2
+  have hS : netScalar (-z - z⁻¹) V Φ ≠ 0 := netScalar_ne_zero hδ0 hδ1 hδ2 V Φ
+  -- the polynomials of the network, at the level `4 B + 1` and the zigzag walk
+  have hB : 1 ≤ (cnfNet V Φ).1 := by
+    change 1 ≤ V + 2 * Φ.flatten.length + Φ.length
+    omega
+  have h4 : 4 ≤ 4 * (cnfNet V Φ).1 + 1 := by omega
+  obtain ⟨p₀, q₀, hdeg, hval, hq⟩ := exists_interpolation_polynomials hz0 hz h4
+    (Nat.lt_succ_self _) (cnfNet V Φ).2 (lt_of_mem_cnfNet hΦ)
+    (show 2 * (2 * (cnfNet V Φ).1) = 4 * (cnfNet V Φ).1 by omega)
+    (zigzag (4 * (cnfNet V Φ).1 + 1) (2 * (cnfNet V Φ).1) (by omega))
+    (fun i =&gt; vertex_zigzag_eq_vertex_codeWalk h4 (cnfNet V Φ).1 i)
+  -- both are divided by the monomial of the network
+  refine ⟨MvPolynomial.C (netScalar (-z - z⁻¹) V Φ)⁻¹ * p₀,
+    fun k =&gt; Polynomial.C (netScalar (-z - z⁻¹) V Φ)⁻¹ * q₀ k, fun v =&gt; ?_, ?_, fun k =&gt; ?_⟩
+  · exact (MvPolynomial.degreeOf_C_mul_le p₀ v _).trans (hdeg v)
+  · have htar : (fun v =&gt; φ (targets (-(s : K) - (s : K)⁻¹) v)) = targets (-z - z⁻¹) := by
+      funext v
+      rw [← hδ]
+      fin_cases v &lt;;&gt; simp [targets]
+    rw [htar, map_mul, MvPolynomial.eval_C, hval, netMatrix_cnfNet _ hδ0 hδ1 V Φ hΦ,
+      ← mul_assoc, inv_mul_cancel₀ hS, one_mul]
+  · obtain ⟨hk1, hk2, hk3⟩ := hq k
+    refine ⟨(Polynomial.natDegree_C_mul_le _ _).trans hk1, ?_, fun j w h hw =&gt; ?_⟩
+    · rw [Polynomial.eval_mul, Polynomial.eval_C, map_mul, MvPolynomial.eval_C, map_inv₀,
+        map_pow, hk2, map_pow]
+    · -- the plat formula in the normal form; the factor of the plat formula cancels
+      have hp : platScalar z (2 * (cnfNet V Φ).1) (natWord w) ≠ 0 :=
+        platScalar_ne_zero hz0 hz2 _ _
+      rw [Polynomial.eval_mul, Polynomial.eval_C, map_pow, ← hk3 j, ← hw, normWordNat_natWord,
+        map_mul, map_mul, map_mul, map_inv₀, map_inv₀, map_netScalar, map_innerScalar,
+        map_platScalar, hδ,
+        map_eval₂_jones_platClosure_eq (r := 4 * (cnfNet V Φ).1 + 1) φ s hz (by omega)
+          (by omega) w h, mul_assoc _ _ (_ * _), inv_mul_cancel_left₀ hp, mul_assoc]</code></pre></details>
+<p>The values of the one-variable polynomials come from Jones polynomials of plat closures, up to explicit scalar factors (<a class="ext" href="../index.html#B40b88d95">[1, Definition HV 2.16]</a>, <a class="ext" href="../index.html#B87f97c19">[1, Definition HV 2.30]</a>, <a class="ext" href="../index.html#B3a282a35">[1, Definition HV 2.31]</a>). The degree bounds in <a class="own" href="#r-Bf3f2f3d5">Proposition HV 2.32</a> are what makes interpolation possible. The conclusion is that counting is computed by questions to the Jones polynomial at any point that is not a root of unity (<a class="ext" href="../index.html#B48eb8f5b">[1, Proposition HV 2.33]</a>).</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> The dichotomy for the Jones polynomial</h2>
+<p>The reductions from counting leave three tasks for Theorem B: the polynomial-time case, the restriction to alternating diagrams, and the return from alternating diagrams to all diagrams. The second is done in <a class="ext" href="../index.html#paper-hv-counting">[1]</a>, whose reductions already ask only about alternating plat closures. The other two are carried out in <a class="ext" href="../index.html#paper-hv-dichotomy">[2]</a>.</p>
+<p><em>The polynomial-time case.</em> If \(\omega^k=1\) for some \(k\in\{2,3,4,6\}\), membership in FP is exactly <a class="ext" href="../index.html#B5fd63b48">[2, Proposition HV 3.3]</a>. Theorem B adds that the marked code has length polynomial in the number of crossings and components. So running time polynomial in the length of the code is also polynomial in the size of the diagram.</p>
+<p><em>Alternating diagrams at roots of unity.</em> In the proof of <a class="ext" href="../index.html#B60bfd147">[1, Proposition HV 2.5]</a>, the braid word of a counting circuit is made alternating by replacing every letter of the wrong sign by \(4r-1\) letters of the other sign. Here \(r\ge5\) is an integer for which \(\mathbb Q(z)\) is isomorphic to \(\mathbb Q(e^{\pi i/r})\), and the path model is taken at level \(r\). This changes neither the matrix of the word in the path model nor the permutation of the strands. One question about the resulting plat closure then suffices.</p>
+<p><em>Alternating diagrams at other points.</em> If \(\omega\) is not a root of unity, the alternating words are obtained by a second interpolation, in one variable, in the proof of <a class="ext" href="../index.html#B48eb8f5b">[1, Proposition HV 2.33]</a>. It uses the one-variable polynomials \(q_k\) of <a class="own" href="#r-Bf3f2f3d5">Proposition HV 2.32</a>, which have degree at most the number of letters of the wrong sign in the corresponding braid word (<a class="ext" href="../index.html#B65cf0aa6">[1, Definition HV 2.6]</a>).</p>
+<p><em>All diagrams.</em> Hardness on a subset of the instances gives hardness on the whole set provided that two instances with the same code have the same value. For the marked code this holds, because two oriented diagrams with the same code have the same Jones polynomial. Both this fact and the general principle are steps of the proof of <a class="own" href="#r-Bf90c61ea">Theorem HV 3.7</a> that are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> The dichotomy for the Tutte polynomial</h2>
+<p>With the Jones polynomial settled, it remains to carry hardness from diagrams to multigraphs. This stage belongs to <a class="ext" href="../index.html#paper-hv-dichotomy">[2]</a>, and it uses the tables describing checkerboard graphs from <a class="ext" href="../index.html#paper-hv-counting">[1]</a>.</p>
+<div class="recall"><p>The <em>checkerboard graph</em> of a diagram has one edge for each crossing, and its edges fall into two classes determined by a checkerboard colouring. Its vertex set is the set of numbers of the darts, so it may contain isolated vertices.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb6493824">[2, Definition HV 3.11]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram given by its planar-diagram code, with \(n\) crossings. The <em>checkerboard graph</em> of \(D\) is a multigraph with two classes of edges, in the sense of <a class="ext" href="../index.html#B41c1653c">[3, Definition HV 1.50]</a>. Its vertices are the numbers \(0,\dots,4n-1\) of the darts.</p>
+<p>It has one edge for each crossing \(c\), listed in the order of the crossings. The edge of \(c\) joins the circle label of the dart \((c,0)\) and the circle label of the dart \((c,2)\), from <a class="ext" href="../index.html#Bb0794912">[1, Definition HV 2.49]</a>. Its class is \(1\) if the checkerboard state of the colouring of <a class="ext" href="../index.html#B01731d17">[1, Definition HV 2.48]</a> has the bit true at \(c\), and \(0\) otherwise.</p>
+<p>The numbers that label no circle are vertices without edges.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>JonesCounting.taitClassed</code> <span class="loc">Canon/Lemmas/JonesCounting/TaitClassed.lean:37–44</span></summary><pre><code>/-- The checkerboard graph of a code as a multigraph with two classes of edges: its vertices
+are the numbers of the darts, the edge of a crossing joins the labels of the circles of the
+checkerboard state through its darts `0` and `2`, and its class is `1` where the state has the
+bit `true` and `0` elsewhere. The numbers that label no circle are vertices without edges. -/
+noncomputable def taitClassed (D : PD) : Graph.Classed 2 :=
+  ⟨4 * D.numCrossings, List.ofFn fun c : D.Crossing =&gt;
+    ((circleLabel D (c, 0), circleLabel D (c, 2)),
+      if D.checkerState (checker D) c = true then 1 else 0)⟩</code></pre></details></div>
+<p><em>The general point.</em> Put \(q=(a-1)(b-1)\). The transfer has two steps. First, questions about the Jones polynomial become questions about a cluster sum of checkerboard graphs (<a class="ext" href="../index.html#B80092234">[2, Proposition HV 3.12]</a>). Second, the cluster sum is recovered from values of the Tutte polynomial on a grid of modified graphs, by interpolation (<a class="ext" href="../index.html#Bbba6a535">[2, Proposition HV 3.10]</a>). As in the work of Jaeger, Vertigan and Welsh, the graphs are modified by replacing edges by parallel edges or by paths. Together they give hardness whenever \(q\notin\{0,1,2,3,4\}\), on any class of multigraphs that contains the checkerboard graphs and is kept by doubling and subdividing edges (<a class="ext" href="../index.html#Beb95891f">[2, Proposition HV 3.13]</a>). In the proof of <a class="own" href="#r-B73f0f831">Theorem HV 3.9</a>, this is applied to planar multigraphs: checkerboard graphs are planar, and doubling or subdividing an edge preserves planarity.</p>
+<p><em>The remaining hyperbolas.</em> A direct computation shows that the eight special points all lie where \(q\) is \(0\), \(2\), \(3\) or \(4\). These values of \(q\) are not covered by <a class="ext" href="../index.html#Beb95891f">[2, Proposition HV 3.13]</a>, so they need separate treatment. The proof of <a class="own" href="#r-B73f0f831">Theorem HV 3.9</a> uses one reduction for the lines \(a=1\) and \(b=1\), where \(q=0\), one for \(q=3\) and one for \(q=4\), all with planar instances and away from the special points. For \(q=2\) it uses a reduction whose instances are arbitrary multigraphs, and the planar clause makes no assertion on this hyperbola. None of these four reductions is set out here.</p>
+<p><em>Conclusion.</em> For \(q\notin\{1,2\}\), hardness on planar multigraphs implies hardness on all multigraphs, because the edge-list code is injective. The polynomial-time clause, on the hyperbola \(q=1\) and at the special points, is proved separately. Both are steps of the proof of <a class="own" href="#r-B73f0f831">Theorem HV 3.9</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> The HOMFLY-PT polynomial</h2>
+<p>The last task is to pass from the Jones polynomial to a polynomial in two variables that contains it. This is done in <a class="ext" href="../index.html#paper-hv-dichotomy">[2]</a>.</p>
+<p><em>The whole polynomial.</em> The Jones polynomial is a specialisation of the HOMFLY-PT polynomial (<a class="ext" href="../index.html#B32d15477">[2, Proposition HV 3.20]</a>), and hardness of the former carries over to the computation of the whole of the latter (<a class="ext" href="../index.html#Bfd4c916b">[2, Proposition HV 3.21]</a>). In the proof of <a class="own" href="#r-Ba918b60b">Theorem HV 3.23</a> a single convenient point is enough, namely \(t^{1/2}=2\). Since \(4^m>1\) for every \(m>0\), the number \(t=4\) is not a root of unity, and the reduction by interpolation applies.</p>
+<p><em>Evaluations.</em> Let \(a_0=t^{-1}\) and \(z_0=s-s^{-1}\) with \(s^2=t\), as in part (2) of <a class="own" href="#r-Ba918b60b">Theorem HV 3.23</a>. Then \(s\) is the complex value of a unit \(\sigma\) of \(F\), and \(P_D(a_0,z_0)=V_D(\sigma)\) for every oriented diagram with at least one component. The coordinates of these values have polynomial size, so a padding polynomial \(p\) exists. A number \(t\) lies in \(W\) exactly when \(t^k=1\) for some \(k\in\{2,3,4,6\}\). The two cases therefore match those of Theorem B.</p>
+<p>If \(t\notin W\), the proof splits once more according to whether \(t\) is a root of unity, and it uses the corresponding reduction to alternating diagrams from Section 6. If \(t\in W\), the padded code of the Jones value is computed in polynomial time. The same computation with \(s^2=1\) gives part (3). The passage from coordinate codes to padded codes is a step of the proof of <a class="own" href="#r-Ba918b60b">Theorem HV 3.23</a> that is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-hv-braids">[3]</a> supplies the objects and tools of the whole argument: link diagrams and their codes, braid groups and plat closures, the path model, quantum circuits, multigraphs, and the foundations of polynomial-time computation. Its central result, <a class="own" href="#r-B68e6d573">Proposition HV 1.72</a>, links circuits to the Jones polynomial and is the subject of Section 4. The definitions recalled in Section 2 come from it, except those of the Jones and HOMFLY-PT polynomials.</p>
+<p><a class="ext" href="../index.html#paper-hv-counting">[1]</a> reduces counting to the evaluation of the Jones polynomial, through circuits at roots of unity (<a class="own" href="#r-Bf3d7d0f4">Proposition HV 2.4</a>) and through networks of formulas elsewhere (<a class="own" href="#r-Bf3f2f3d5">Proposition HV 2.32</a>). This is the stage of Section 5. It also supplies the alternating braid words used in Section 6, polynomial-time arithmetic in number fields, and the tables that define the checkerboard graphs of Section 7.</p>
+<p><a class="ext" href="../index.html#paper-hv-dichotomy">[2]</a> defines the Jones and HOMFLY-PT polynomials and outlines the formal proofs of the four main results. It contains the polynomial-time cases, the passage from diagrams to checkerboard graphs, the transfer of hardness to the Tutte polynomial, and the specialisation of the HOMFLY-PT polynomial to the Jones polynomial. These are the stages of Sections 6, 7 and 8.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Complexity of the Jones, Tutte and HOMFLY-PT polynomials</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-hv-counting"><em>Counting reduces to the Jones polynomial</em></a></li><li value="2"><a href="../index.html#paper-hv-dichotomy"><em>Dichotomies for the Jones and Tutte polynomials and the hardness of the HOMFLY-PT polynomial</em></a></li><li value="3"><a href="../index.html#paper-hv-braids"><em>Braids, the path model, quantum circuits and foundations of polynomial-time computation</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-burton-homfly-pt-fpt">Burton (2017), The HOMFLY-PT polynomial is fixed-parameter tractable. <a href="https://arxiv.org/abs/1712.05776">https://arxiv.org/abs/1712.05776</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-edixhoven-couveignes-computational">Couveignes, Edixhoven (2011), Computational aspects of modular forms and Galois representations: how one can compute in polynomial time the value of Ramanujan's tau at a prime. <a href="https://arxiv.org/abs/math/0605244">https://arxiv.org/abs/math/0605244</a></li><li id="lit-ellis-monaghan-merino-tutte">Ellis-Monaghan, Merino (2008), Graph polynomials and their applications I: the Tutte polynomial. <a href="https://arxiv.org/abs/0803.3079">https://arxiv.org/abs/0803.3079</a></li><li id="lit-hass-lagarias-pippenger-complexity">Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems. <a href="https://arxiv.org/abs/math/9807016">https://arxiv.org/abs/math/9807016</a></li><li id="lit-ohtsuki-problems-invariants">Ohtsuki (ed.) (2002), Problems on invariants of knots and 3-manifolds. <a href="https://arxiv.org/abs/math/0406190">https://arxiv.org/abs/math/0406190</a></li><li id="lit-purcell-hyperbolic-knot-theory">Purcell (2020), Hyperbolic Knot Theory. <a href="https://arxiv.org/abs/2002.12652">https://arxiv.org/abs/2002.12652</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Vertigan (1991), On the computational complexity of Tutte, Jones, Homfly and Kauffman invariants [thesis]</li><li>Vertigan (2005), The computational complexity of Tutte invariants for planar graphs</li><li>Jaeger, Vertigan, Welsh (1990), On the computational complexity of the Jones and Tutte polynomials</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

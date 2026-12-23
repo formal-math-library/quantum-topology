@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.Knot.Kontsevich.Morse</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.Knot.Kontsevich.Morse</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Topology/Knot/Kontsevich/Morse.lean">Lean file</a></p><section id="ParametrizedKnot.hump"><h2>A "hump" parametrized knot: an explicit smooth embedding of the circle in the plane y = 0 of ℝ³</h2><p class="lean">definition <code>ParametrizedKnot.hump</code></p><pre><code>def hump : ParametrizedKnot where
+  toFun z := !₂[(z : ℂ).re, 0, (z : ℂ).im + (z : ℂ).re * (z : ℂ).re - 1 / 2]
+  injective' z w h := by
+    have h0 := congrArg (· 0) h; have h2 := congrArg (· 2) h
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+      at h0 h2
+    exact Circle.ext (Complex.ext h0 (by rw [h0] at h2; linarith))
+  contDiff' := by
+    simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    exact contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt;
+        simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt; fun_prop
+  deriv_ne_zero' t := by
+    simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    have hd : HasDerivAt (fun t =&gt; ![cos t, 0, sin t + cos t * cos t - 1 / 2])
+        ![-sin t, 0, cos t + (-sin t * cos t + cos t * -sin t)] t :=
+      hasDerivAt_pi.2 fun i =&gt; by
+        fin_cases i
+        exacts [hasDerivAt_cos t, hasDerivAt_const t (0 : ℝ),
+          ((hasDerivAt_sin t).add ((hasDerivAt_cos t).mul (hasDerivAt_cos t))).sub_const _]
+    have hd' : HasDerivAt (fun t =&gt; !₂[cos t, 0, sin t + cos t * cos t - 1 / 2])
+        !₂[-sin t, 0, cos t + (-sin t * cos t + cos t * -sin t)] t :=
+      (PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin 3 =&gt; ℝ).symm.hasFDerivAt.comp_hasDerivAt t hd
+    rw [hd'.deriv]
+    intro h; have h0 := congrArg (· 0) h; have h2 := congrArg (· 2) h
+    simp only [PiLp.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_two, Matrix.tail_cons,
+      Matrix.head_cons, neg_eq_zero] at h0 h2
+    nlinarith [sin_sq_add_cos_sq t]</code></pre><details><summary>In English</summary><p>This is a definition with no arguments and no hypotheses. It produces a term of type <a href="../d/Canon.Topology.Knot.Isotopy.html#ParametrizedKnot"><code>ParametrizedKnot</code></a>. It is built with the constructor <code>ParametrizedKnot.mk</code>, which asks for four things: a map from the unit circle to Euclidean 3-space, and three proofs about that map. The proofs are given in the source but their content is only that the conditions hold. The four pieces are as follows.</p><ul><li class="n">1. The map. Let z be a point of the unit circle {z ∈ ℂ : |z| = 1}, with real part Re z and imaginary part Im z. The map sends z to the point of <code>EuclideanSpace ℝ (Fin 3)</code> whose coordinates, indexed 0, 1, 2, are: coordinate 0 = Re z; coordinate 1 = 0; coordinate 2 = Im z + (Re z)·(Re z) − 1/2. Here 1/2 is real division. The triple is placed in the Euclidean space, meaning ℝ³ with the usual L²-norm, through the standard identification. No notation is reinterpreted. Writing z = cos t + i sin t, the point is (cos t, 0, sin t + cos² t − 1/2).</li><li class="n">2. Injectivity. The map from the circle to ℝ³ is injective, as the constructor requires. Equal coordinates 0 give equal real parts. Then equal coordinates 2 give equal imaginary parts.</li><li class="n">3. Smoothness. As the constructor requires, the composite t ↦ map(e<sup>it</sup>) from ℝ to ℝ³ is infinitely differentiable over ℝ. Here <code>Circle.exp</code> sends the real number t to e<sup>it</sup>. The smoothness order is <code>WithTop.some ⊤</code>, which means C<sup>∞</sup>. It does not mean analytic.</li><li class="n">4. Nonvanishing velocity. As the constructor requires, for every real t the derivative of t ↦ map(e<sup>it</sup>) at t is not the zero vector. That derivative is (−sin t, 0, cos t − 2 sin t cos t). If both the first and third entries were zero, then sin t = 0 and cos t = 0 together, which contradicts sin² t + cos² t = 1. What a reader might expect but the Lean does not require: the curve lies entirely in the coordinate plane where coordinate 1 is zero. So it is a planar simple closed curve. Nothing here asserts or proves anything about its knot type, and in particular nothing says it is knotted or unknotted. The parametrization by t runs through the angle with period 2π. Nothing is said about unit speed, regularity at other orders, or any particular orientation beyond the formula itself.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Topology.Knot.Kontsevich.Wheeling.Unknot.html#FramedTangle.zeroFramedHump">The hump knot, translated, as a framed tangle with the constant framing (0,1,0)</a> <code>FramedTangle.zeroFramedHump</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

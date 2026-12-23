@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DerivedGeometry.ClosedSupport.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DerivedGeometry.ClosedSupport.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DerivedGeometry/ClosedSupport/Statements.lean">Lean file</a></p><section id="DerivedGeometry.dmodules_supported_on_closed"><h2>d-modules with closed support and the delta module on the line</h2><p class="lean">statement <code>DerivedGeometry.dmodules_supported_on_closed</code></p><p>D-modules with closed support.  Let <code>k</code> be a field of characteristic zero.  For a closed immersion <code>i : Z ⟶ X</code> of separated schemes of finite type with open complement <code>j : W ⟶ X</code>, the pullback <code>i<sup>*</sup></code> of D-modules has a fully faithful left adjoint, whose essential image is the full subcategory of the D-modules that <code>j<sup>*</sup></code> kills.  For the origin <code>o</code> of the affine line, the line's D-modules being identified with complexes of left modules over the Weyl algebra compatibly with the tensor products and the forgetful functor to <code>k[x]</code>-modules, every such adjoint sends the unit <code>k</code> to the delta module <code>k[x, x⁻¹]/k[x]</code> in cohomological degree one, that is in homological degree <code>-1</code>.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-gl-closed-support-for-crystals</dd><dt>First proved or stated (we believe)</dt><dd>Kashiwara (1970), Algebraic study of systems of partial differential equations [master's thesis]; Gaitsgory, Rozenblyum (2014), Crystals and D-modules.</dd></dl><details><summary>Lean code <span class="count">49 lines</span></summary><pre><code>theorem dmodules_supported_on_closed (k : Type u) [Field k] [CharZero k] :
+    let ground : {R : CommDGAlgCat.{u} k // IsSemifree R} :=
+      ⟨groundAlgebra k, isSemifree_groundAlgebra k⟩
+    let A₀ := (toAnimated k).app _ (algebraVertex ground)
+    let A₁ := (toAnimated k).app _ (algebraVertex (polynomialDGAlgebra k 1))
+    let line : Prestack k := Spec A₁
+    let δ := lineDerivation k
+    let W := WeylAlgebra k (Fin 1)
+    (∀ (X Z U : Prestack k) (i : Z ⟶ X) (j : U ⟶ X), IsClosedImmersionWithComplement i j →
+      ∃ L : (DMod Z : SSet.{u + 1}) ⟶ DMod X,
+        IsLeftAdjoint L (underlyingPullback (deRhamMap i)) ∧ InfinityCat.IsFullyFaithful L ∧
+          essentialImage L = dmodKilledBy j) ∧
+    ∃ ε : (polynomialDGAlgebra k 1).1 ⟶ ground.1,
+      (∀ p : MvPolynomial (Fin 1) k, ε.hom.toAlgHom p = MvPolynomial.constantCoeff p) ∧
+      (∃ (o : Spec A₀ ⟶ line) (L : (DMod (Spec A₀) : SSet.{u + 1}) ⟶ DMod line),
+        IsMapOfAlgebraEdge ((algebraEdge ε).map (toAnimated k)) o ∧
+          IsLeftAdjoint L (underlyingPullback (deRhamMap o))) ∧
+      (∃ (v : (DMod (Spec A₀) : SSet.{u + 1}) _⦋0⦌) (h : _),
+        SymmetricMonoidalInfinityCategory.IsUnitObject ⟨_, qcohProj (deRham (Spec A₀)), h⟩ v) ∧
+      ∃ q, IsToDeRham (Y := line) q ∧
+        ∃ (Λ : nerve (ConnectionTuples δ) ⟶ DModTensor line)
+          (F : nerve (ChainComplex (ModuleCat.{u} W) ℤ) ⟶ DMod line)
+          (E : derivedInfinityCategory (ModuleCat.{u} W) ⟶ DMod line),
+          Λ ≫ qcohProj (deRham line) = ConnectionTuples.toNFin δ ∧
+          IsLocalization Λ (ConnectionTuples.quasiIsos δ) ∧
+          AreNaturallyEquivalentOver (modProj _)
+            (Λ ≫ Prestack.pullback q ≫
+              evaluation line (Spec.dgIdentityPoint (algebraVertex (polynomialDGAlgebra k 1))))
+            (nerveMap (ConnectionTuples.forget δ) ≫ constantForms (polynomialDGAlgebra k 1)) ∧
+          IsLocalization F
+            {e | QuasiIso (show ComposableArrows (ChainComplex (ModuleCat.{u} W) ℤ) 1 from e).hom} ∧
+          AreNaturallyEquivalentOver (qcohProj (deRham line))
+            (nerveMap (toWeylComplex k) ≫ F ≫ (DMod line).ι)
+            (nerveMap (ConnectionModule.single δ) ≫ Λ) ∧
+          InfinityCat.IsEquivalence E ∧
+          AreNaturallyEquivalentOver (qcohProj (deRham line))
+            (derivedOfFibrant (ModuleCat.{u} W) ≫ E ≫ (DMod line).ι)
+            (nerveMap (IsFibrantComplex (ModuleCat.{u} W)).ι ≫ F ≫ (DMod line).ι) ∧
+          ∀ (o : Spec A₀ ⟶ line) (L : (DMod (Spec A₀) : SSet.{u + 1}) ⟶ DMod line),
+            IsMapOfAlgebraEdge ((algebraEdge ε).map (toAnimated k)) o →
+            IsLeftAdjoint L (underlyingPullback (deRhamMap o)) →
+            ∀ v : (DMod (Spec A₀) : SSet.{u + 1}) _⦋0⦌,
+              (∃ h, SymmetricMonoidalInfinityCategory.IsUnitObject
+                ⟨_, qcohProj (deRham (Spec A₀)), h⟩ v) →
+              ∃ e : SSet.Edge (L.app _ v) (F.app _ (ComposableArrows.mk₀
+                  ((HomologicalComplex.single _ (ComplexShape.down ℤ) (-1)).obj
+                    (WeylAlgebra.principalParts k)))),
+                SSet.IsInvertibleEdge _ e.edge := by
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be a field of characteristic zero. The statement is a conjunction of two parts.</p><p>First part. Let X, Z and U be prestacks over k, and let i : Z ⟶ X and j : U ⟶ X be maps satisfying <code>IsClosedImmersionWithComplement i j</code>. Then there is a functor L from <code>DMod Z</code> to <code>DMod X</code> that is left adjoint to <code>underlyingPullback (deRhamMap i)</code>. This L is fully faithful, and its essential image equals <code>dmodKilledBy j</code>.</p><p>Second part. Write A₀ and A₁ for the images under <code>toAnimated k</code> of the ground algebra <code>groundAlgebra k</code> and of the polynomial dg algebra <code>polynomialDGAlgebra k 1</code>. Write line for Spec A₁, δ for <code>lineDerivation k</code>, and W for the Weyl algebra over k in one variable. There is a morphism ε of commutative dg algebras from the polynomial dg algebra to the ground algebra that sends every polynomial to its constant coefficient, and for which all of the following hold.</p><ul><li class="n">(a) There are a map o : Spec A₀ ⟶ line and a functor L from <code>DMod (Spec A₀)</code> to <code>DMod line</code> such that o is a map of the image under <code>toAnimated k</code> of the algebra edge of ε, in the sense of <code>IsMapOfAlgebraEdge</code>, and L is left adjoint to <code>underlyingPullback (deRhamMap o)</code>.</li></ul><ul><li class="n">(b) Some object of <code>DMod (Spec A₀)</code> is a unit object for the symmetric monoidal infinity-category given by <code>qcohProj (deRham (Spec A₀))</code>.</li></ul><ul><li class="n">(c) There are a map q satisfying <code>IsToDeRham</code> for the line, a map Λ from the nerve of <code>ConnectionTuples δ</code> to <code>DModTensor line</code>, a functor F from the nerve of the category of integer-indexed chain complexes of left W-modules to <code>DMod line</code>, and a functor E from the derived infinity-category of left W-modules to <code>DMod line</code>, with the following properties.</li></ul><ul><li class="n">1. Λ followed by <code>qcohProj (deRham line)</code> equals <code>ConnectionTuples.toNFin δ</code>.</li></ul><ul><li class="n">2. Λ is a localization at <code>ConnectionTuples.quasiIsos δ</code>.</li></ul><ul><li class="n">3. Λ followed by pullback along q and then evaluation at the identity point of the polynomial dg algebra is naturally equivalent, over <code>modProj</code>, to the nerve of <code>ConnectionTuples.forget δ</code> followed by <code>constantForms (polynomialDGAlgebra k 1)</code>.</li></ul><ul><li class="n">4. F is a localization at the quasi-isomorphisms.</li></ul><ul><li class="n">5. The nerve of <code>toWeylComplex k</code>, followed by F and the inclusion of <code>DMod line</code>, is naturally equivalent, over <code>qcohProj (deRham line)</code>, to the nerve of <code>ConnectionModule.single δ</code> followed by Λ.</li></ul><ul><li class="n">6. E is an equivalence of infinity-categories.</li></ul><ul><li class="n">7. The map <code>derivedOfFibrant</code> for left W-modules, followed by E and the inclusion of <code>DMod line</code>, is naturally equivalent, over <code>qcohProj (deRham line)</code>, to the nerve of the inclusion of fibrant complexes followed by F and the inclusion of <code>DMod line</code>.</li></ul><ul><li class="n">8. Let o : Spec A₀ ⟶ line be any map of the image under <code>toAnimated k</code> of the algebra edge of ε, let L be any left adjoint of <code>underlyingPullback (deRhamMap o)</code>, and let v be any unit object of <code>DMod (Spec A₀)</code> in the sense of (b). Then there is an invertible edge in <code>DMod line</code> from L(v) to the value of F at the chain complex that has <code>WeylAlgebra.principalParts k</code> in homological degree -1 and zero in all other degrees.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

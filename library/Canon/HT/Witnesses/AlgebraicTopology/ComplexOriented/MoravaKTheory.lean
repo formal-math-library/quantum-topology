@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.ComplexOriented.MoravaKTheory
+import Mathlib.Topology.Homotopy.HomotopyGroup
+
+namespace HT.Witnesses.AlgebraicTopology.ComplexOriented.MoravaKTheory
+
+end HT.Witnesses.AlgebraicTopology.ComplexOriented.MoravaKTheory

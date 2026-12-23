@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Monoidal.RigModuleCategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Monoidal.RigModuleCategory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CategoryTheory/Monoidal/RigModuleCategory.lean">Lean file</a></p><section id="CategoryTheory.RigModuleCategory"><h2>Module category over the rig category of finite free R-semimodules (a categorified action of the rig FinFree(R) on a symmetric monoidal category V)</h2><p class="lean">definition <code>CategoryTheory.RigModuleCategory</code></p><p>A *module category over <code>Vect</code>* for a commutative rig <code>R</code>: a module category structure over the symmetric rig category <code>Vect</code> of the <code>R</code>-modules isomorphic to some <code>Rᵏ</code> on a symmetric monoidal category <code>V</code>, whose product is written <code>⊕</code> and whose unit <code>0</code>.  It consists of</p><ul><li>the action, a functor <code>act</code> sending <code>X</code> in <code>Vect</code> to the endofunctor <code>X ⊗ -</code> of <code>V</code>;</li><li>for each <code>X</code> a strong symmetric monoidal structure on <code>X ⊗ -</code>, that is coherent isomorphisms <code>d<sub>r</sub> : X ⊗ (v ⊕ w) ≅ (X ⊗ v) ⊕ (X ⊗ w)</code> and <code>n<sub>r</sub> : X ⊗ 0 ≅ 0</code>, for which every <code>f ⊗ -</code> is a monoidal transformation;</li><li>isomorphisms <code>assoc</code> (the <code>a : (X ⊗ Y) ⊗ v ≅ X ⊗ (Y ⊗ v)</code>), <code>unit</code> (the <code>u : R ⊗ v ≅ v</code>), <code>distrib</code> (the <code>d<sub>l</sub> : (X ⊕ Y) ⊗ v ≅ (X ⊗ v) ⊕ (Y ⊗ v)</code>) and <code>annih</code> (the <code>n<sub>l</sub> : 0 ⊗ v ≅ 0</code>), natural in <code>v</code>, <code>X</code>, <code>Y</code> and monoidal in <code>v</code>;</li></ul><p>such that <code>X ↦ X ⊗ -</code> is a rig functor to the endofunctors of <code>V</code>: <code>assoc</code> and <code>unit</code> satisfy the pentagon and the two unit conditions of a monoidal functor from <code>(Vect, ⊗)</code> to the composition of endofunctors, <code>distrib</code> and <code>annih</code> satisfy the associativity, the two unit conditions and the symmetry condition of a symmetric monoidal functor from <code>(Vect, ⊕)</code> to the pointwise sum, and the two structures are compatible with the two distributors and the two annihilators of <code>Vect</code> and of the endofunctors.</p><dl><dt>See more</dt><dd><a href="../s/baez-dolan-higher-dimensional-algebra-tqft.html">Baez, Dolan (1995)</a> p.29; <a href="../s/baez-dolan-higher-dimensional-algebra-tqft.html">Baez, Dolan (1995)</a> p.29</dd><dt>Convention</dt><dd><code>Vect</code> is <code>FinFreeSemimoduleCat R</code> with the rig structure <code>symmetricRig R</code> (sum = direct sum); the action is curried, <code>act.obj X</code> is <code>X ⊗ -</code>; <code>d<sub>r</sub></code>, <code>n<sub>r</sub></code> are the monoidal structure <code>actBraided</code> of <code>act.obj X</code>; the laws of a rig functor to the endofunctors are written out on components.</dd></dl><details><summary>Lean code <span class="count">102 lines</span></summary><pre><code>structure RigModuleCategory (R : Type u) [CommSemiring R] (V : Type u') [Category.{v'} V]
+    [MonoidalCategory V] [SymmetricCategory V] where
+  /-- The action: `act.obj X` is the endofunctor `X ⊗ -` of `V`. -/
+  act : FinFreeSemimoduleCat R ⥤ V ⥤ V
+  /-- Each `X ⊗ -` is a strong symmetric monoidal functor of `(V, ⊕, 0)`; its structure
+  isomorphisms are `d_r` and `n_r`. -/
+  [actBraided : ∀ X : FinFreeSemimoduleCat R, (act.obj X).Braided]
+  /-- Each `f ⊗ -` is a monoidal transformation: `d_r` and `n_r` are natural in `X`. -/
+  [map_isMonoidal : ∀ {X Y : FinFreeSemimoduleCat R} (f : X ⟶ Y),
+    NatTrans.IsMonoidal (act.map f)]
+  /-- The associator `a : (X ⊗ Y) ⊗ v ≅ X ⊗ (Y ⊗ v)` of the action. -/
+  assoc : ∀ X Y : FinFreeSemimoduleCat R, act.obj (X ⊗ Y) ≅ act.obj Y ⋙ act.obj X
+  /-- The unitor `u : R ⊗ v ≅ v` of the action. -/
+  unit : act.obj (𝟙_ (FinFreeSemimoduleCat R)) ≅ 𝟭 V
+  /-- The distributor `d_l : (X ⊕ Y) ⊗ v ≅ (X ⊗ v) ⊕ (Y ⊗ v)` of the action. -/
+  distrib : ∀ X Y : FinFreeSemimoduleCat R,
+    act.obj ((symmetricRig R).add.tensorObj X Y) ≅ (act.obj X).prod' (act.obj Y) ⋙ tensor V
+  /-- The annihilator `n_l : 0 ⊗ v ≅ 0` of the action. -/
+  annih : act.obj (symmetricRig R).add.tensorUnit ≅ Functor.constUnit V
+  /-- The associator is a monoidal transformation. -/
+  [assoc_isMonoidal : ∀ X Y : FinFreeSemimoduleCat R, NatTrans.IsMonoidal (assoc X Y).hom]
+  /-- The unitor is a monoidal transformation. -/
+  [unit_isMonoidal : NatTrans.IsMonoidal unit.hom]
+  /-- The distributor is a monoidal transformation to the pointwise sum of `X ⊗ -` and
+  `Y ⊗ -`. -/
+  [distrib_isMonoidal : ∀ X Y : FinFreeSemimoduleCat R, NatTrans.IsMonoidal (distrib X Y).hom]
+  /-- The annihilator is a monoidal transformation to the constant functor at `0`. -/
+  [annih_isMonoidal : NatTrans.IsMonoidal annih.hom]
+  /-- The associator is natural in `X` and `Y`. -/
+  assoc_naturality {X X' Y Y' : FinFreeSemimoduleCat R} (f : X ⟶ X') (g : Y ⟶ Y') (x : V) :
+    (act.map (f ⊗ₘ g)).app x ≫ (assoc X' Y').hom.app x =
+      (assoc X Y).hom.app x ≫ (act.obj X).map ((act.map g).app x) ≫
+        (act.map f).app ((act.obj Y').obj x)
+  /-- The distributor is natural in `X` and `Y`. -/
+  distrib_naturality {X X' Y Y' : FinFreeSemimoduleCat R} (f : X ⟶ X') (g : Y ⟶ Y') (x : V) :
+    (act.map ((symmetricRig R).add.tensorHom f g)).app x ≫ (distrib X' Y').hom.app x =
+      (distrib X Y).hom.app x ≫ ((act.map f).app x ⊗ₘ (act.map g).app x)
+  /-- The pentagon: the two ways from `((X ⊗ Y) ⊗ Z) ⊗ x` to `X ⊗ (Y ⊗ (Z ⊗ x))` agree. -/
+  assoc_associator (X Y Z : FinFreeSemimoduleCat R) (x : V) :
+    (assoc (X ⊗ Y) Z).hom.app x ≫ (assoc X Y).hom.app ((act.obj Z).obj x) =
+      (act.map (α_ X Y Z).hom).app x ≫ (assoc X (Y ⊗ Z)).hom.app x ≫
+        (act.obj X).map ((assoc Y Z).hom.app x)
+  /-- The associator on `(R ⊗ X) ⊗ x` is the unitor of `X ⊗ x`. -/
+  assoc_leftUnitor (X : FinFreeSemimoduleCat R) (x : V) :
+    (assoc (𝟙_ (FinFreeSemimoduleCat R)) X).hom.app x ≫ unit.hom.app ((act.obj X).obj x) =
+      (act.map (λ_ X).hom).app x
+  /-- The associator on `(X ⊗ R) ⊗ x` is `X ⊗ -` applied to the unitor of `x`. -/
+  assoc_rightUnitor (X : FinFreeSemimoduleCat R) (x : V) :
+    (assoc X (𝟙_ (FinFreeSemimoduleCat R))).hom.app x ≫ (act.obj X).map (unit.hom.app x) =
+      (act.map (ρ_ X).hom).app x
+  /-- The distributor and the additive associators: the two ways from `((X ⊕ Y) ⊕ Z) ⊗ x` to
+  `(X ⊗ x) ⊕ ((Y ⊗ x) ⊕ (Z ⊗ x))` agree. -/
+  distrib_addAssociator (X Y Z : FinFreeSemimoduleCat R) (x : V) :
+    (distrib ((symmetricRig R).add.tensorObj X Y) Z).hom.app x ≫
+        (distrib X Y).hom.app x ▷ (act.obj Z).obj x ≫
+          (α_ ((act.obj X).obj x) ((act.obj Y).obj x) ((act.obj Z).obj x)).hom =
+      (act.map ((symmetricRig R).add.associator X Y Z).hom).app x ≫
+        (distrib X ((symmetricRig R).add.tensorObj Y Z)).hom.app x ≫
+          (act.obj X).obj x ◁ (distrib Y Z).hom.app x
+  /-- The distributor on `(0 ⊕ X) ⊗ x`, the annihilator and the additive left unitors. -/
+  distrib_addLeftUnitor (X : FinFreeSemimoduleCat R) (x : V) :
+    (distrib (symmetricRig R).add.tensorUnit X).hom.app x ≫
+        annih.hom.app x ▷ (act.obj X).obj x ≫ (λ_ ((act.obj X).obj x)).hom =
+      (act.map ((symmetricRig R).add.leftUnitor X).hom).app x
+  /-- The distributor on `(X ⊕ 0) ⊗ x`, the annihilator and the additive right unitors. -/
+  distrib_addRightUnitor (X : FinFreeSemimoduleCat R) (x : V) :
+    (distrib X (symmetricRig R).add.tensorUnit).hom.app x ≫
+        (act.obj X).obj x ◁ annih.hom.app x ≫ (ρ_ ((act.obj X).obj x)).hom =
+      (act.map ((symmetricRig R).add.rightUnitor X).hom).app x
+  /-- The distributor and the additive symmetries. -/
+  distrib_addBraiding (X Y : FinFreeSemimoduleCat R) (x : V) :
+    (distrib X Y).hom.app x ≫ (β_ ((act.obj X).obj x) ((act.obj Y).obj x)).hom =
+      (act.map ((symmetricRig R).addSymm.braiding X Y).hom).app x ≫ (distrib Y X).hom.app x
+  /-- Compatibility with the left distributors: the two ways from `(X ⊗ (Y ⊕ Z)) ⊗ x` to
+  `(X ⊗ (Y ⊗ x)) ⊕ (X ⊗ (Z ⊗ x))` agree. -/
+  assoc_distribLeft (X Y Z : FinFreeSemimoduleCat R) (x : V) :
+    (act.map ((symmetricRig R).distribLeft X Y Z).hom).app x ≫
+        (distrib (X ⊗ Y) (X ⊗ Z)).hom.app x ≫
+          ((assoc X Y).hom.app x ⊗ₘ (assoc X Z).hom.app x) =
+      (assoc X ((symmetricRig R).add.tensorObj Y Z)).hom.app x ≫
+        (act.obj X).map ((distrib Y Z).hom.app x) ≫
+          δ (act.obj X) ((act.obj Y).obj x) ((act.obj Z).obj x)
+  /-- Compatibility with the right distributors: the two ways from `((X ⊕ Y) ⊗ Z) ⊗ x` to
+  `(X ⊗ (Z ⊗ x)) ⊕ (Y ⊗ (Z ⊗ x))` agree. -/
+  assoc_distribRight (X Y Z : FinFreeSemimoduleCat R) (x : V) :
+    (act.map ((symmetricRig R).distribRight X Y Z).hom).app x ≫
+        (distrib (X ⊗ Z) (Y ⊗ Z)).hom.app x ≫
+          ((assoc X Z).hom.app x ⊗ₘ (assoc Y Z).hom.app x) =
+      (assoc ((symmetricRig R).add.tensorObj X Y) Z).hom.app x ≫
+        (distrib X Y).hom.app ((act.obj Z).obj x)
+  /-- Compatibility with the left annihilators: the two ways from `(0 ⊗ X) ⊗ x` to `0`
+  agree. -/
+  assoc_annihLeft (X : FinFreeSemimoduleCat R) (x : V) :
+    (act.map ((symmetricRig R).annihLeft X).hom).app x ≫ annih.hom.app x =
+      (assoc (symmetricRig R).add.tensorUnit X).hom.app x ≫
+        annih.hom.app ((act.obj X).obj x)
+  /-- Compatibility with the right annihilators: the two ways from `(X ⊗ 0) ⊗ x` to `0`
+  agree. -/
+  assoc_annihRight (X : FinFreeSemimoduleCat R) (x : V) :
+    (act.map ((symmetricRig R).annihRight X).hom).app x ≫ annih.hom.app x =
+      (assoc X (symmetricRig R).add.tensorUnit).hom.app x ≫
+        (act.obj X).map (annih.hom.app x) ≫ η (act.obj X)</code></pre></details><details><summary>In English</summary><p>Parameters. R is a type in universe u and carries a commutative semiring structure. V is a type in universe u' and carries a category structure whose hom-sets lie in universe v'. V also carries a monoidal structure (⊗<sub>V</sub>, unit 𝟙<sub>V</sub>, associator α, unitors λ and ρ) and a symmetric structure (braiding β). The structure itself lives in universe max(u+1, u', v'). Two monoidal structures on C = <a href="../d/Canon.CategoryTheory.Linear.TwoVectorSpace.KapranovVoevodsky.html#FinFreeSemimoduleCat"><code>FinFreeSemimoduleCat</code></a> R are involved. <a href="../d/Canon.CategoryTheory.Linear.TwoVectorSpace.KapranovVoevodsky.html#FinFreeSemimoduleCat"><code>FinFreeSemimoduleCat</code></a> is not unfolded here; the helper <code>SemimoduleCat.IsFinFree</code> says that an R-semimodule M has the property when, for some natural number k, M is R-linearly isomorphic to the functions Fin k → R. (1) The "multiplicative" structure is the monoidal instance that the library already puts on C. It is written X ⊗ Y, with unit 1, associator α<sub>C</sub> and unitors λ<sub>C</sub>, ρ<sub>C</sub>. (2) The "additive" structure is taken from the helper symmetricRig R, which is a <code>SymmetricRigCategory</code> built from finite coproducts. Its additive monoidal structure is the coproduct one: X ⊕ Y is the binary coproduct and 0 is the initial object. It has the coproduct associator α⁺ and unitors λ⁺, ρ⁺, and the coproduct symmetry β⁺ as its additive braiding. Its distributors are the inverses of the canonical maps: distribLeft X Y Z : X⊗(Y⊕Z) ≅ (X⊗Y)⊕(X⊗Z), and distribRight X Y Z : (X⊕Y)⊗Z ≅ (X⊗Z)⊕(Y⊗Z). Its annihilators annihLeft X : 0⊗X ≅ 0 and annihRight X : X⊗0 ≅ 0 come from the fact that tensoring with X preserves the initial object. In the printed signature both structures are displayed with the same tensor and unit notation. In the source, distrib, annih and the laws named "add…" use the additive structure (⊕, 0), while assoc and unit use the multiplicative one (⊗, 1). Likewise the "β_ X Y" in distrib_addBraiding is the additive braiding β⁺ of C, not a multiplicative one. Data and instance fields. - act: a functor from C to the category of endofunctors of V. Write A<sub>X</sub> for act(X). - actBraided (instance): for every X, A<sub>X</sub> is a braided monoidal functor V → V, meaning strong monoidal and compatible with β. Write μ, ε for its lax structure maps and δ, η for its oplax ones.</p><ul><li>map_isMonoidal (instance): for every morphism f : X → Y of C, act(f) : A<sub>X</sub> ⇒ A<sub>Y</sub> is a monoidal natural transformation.</li><li>assoc X Y: a natural isomorphism A<sub>X⊗Y</sub> ≅ A<sub>Y</sub> followed by A<sub>X</sub>. So its component at x is a<sub>X,Y,x</sub> : A<sub>X⊗Y</sub>(x) → A<sub>X</sub>(A<sub>Y</sub>(x)).</li><li>unit: a natural isomorphism A<sub>1</sub> ≅ identity functor of V, with components u<sub>x</sub>. - distrib X Y: a natural isomorphism from A<sub>X⊕Y</sub> to the functor x ↦ A<sub>X</sub>(x) ⊗<sub>V</sub> A<sub>Y</sub>(x). This functor is the pairing of A<sub>X</sub> and A<sub>Y</sub> into V×V followed by the tensor functor of V. Components d<sub>X,Y,x</sub>.</li><li>annih: a natural isomorphism from A<sub>0</sub> to <code>Functor.constUnit</code> V. The latter is the constant functor at 𝟙<sub>V</sub>, sending every morphism to the identity. Components z<sub>x</sub>. The helper instance makes this constant functor lax monoidal with ε = identity of 𝟙<sub>V</sub> and μ<sub>x,y</sub> = λ<sub>𝟙<sub>V</sub></sub> : 𝟙<sub>V</sub> ⊗ 𝟙<sub>V</sub> → 𝟙<sub>V</sub>.</li><li>assoc_isMonoidal, unit_isMonoidal, distrib_isMonoidal, annih_isMonoidal (instances): the forward maps of assoc X Y, unit, distrib X Y and annih are monoidal natural transformations. The monoidal structures on source and target are those the library finds: from actBraided, for composites and the identity, for the tensor-of-pair functor, and the lax structure above on the constant functor.</li></ul><p>Laws. All hold for every object x of V. Composites are read left to right ("then"). - assoc_naturality: for f : X → X' and g : Y → Y', act(f⊗g)<sub>x</sub> then a<sub>X',Y',x</sub> equals a<sub>X,Y,x</sub> then A<sub>X</sub>(act(g)<sub>x</sub>) then act(f)<sub>A<sub>Y'</sub>(x)</sub>.</p><ul><li>distrib_naturality: for f : X → X' and g : Y → Y', with f⊕g the coproduct of morphisms, act(f⊕g)<sub>x</sub> then d<sub>X',Y',x</sub> equals d<sub>X,Y,x</sub> then (act(f)<sub>x</sub> ⊗<sub>V</sub> act(g)<sub>x</sub>).</li><li>assoc_associator: a<sub>X⊗Y,Z,x</sub> then a<sub>X,Y,A<sub>Z</sub>(x)</sub> equals act(α<sub>C</sub>(X,Y,Z))<sub>x</sub> then a<sub>X,Y⊗Z,x</sub> then A<sub>X</sub>(a<sub>Y,Z,x</sub>).</li><li>assoc_leftUnitor: a<sub>1,X,x</sub> then u<sub>A<sub>X</sub>(x)</sub> equals act(λ<sub>C</sub>(X))<sub>x</sub>. - assoc_rightUnitor: a<sub>X,1,x</sub> then A<sub>X</sub>(u<sub>x</sub>) equals act(ρ<sub>C</sub>(X))<sub>x</sub>. - distrib_addAssociator: d<sub>X⊕Y,Z,x</sub> then (d<sub>X,Y,x</sub> whiskered on the right by A<sub>Z</sub>(x)) then α(A<sub>X</sub> x, A<sub>Y</sub> x, A<sub>Z</sub> x) equals act(α⁺(X,Y,Z))<sub>x</sub> then d<sub>X,Y⊕Z,x</sub> then (A<sub>X</sub>(x) whiskered on the left onto d<sub>Y,Z,x</sub>).</li><li>distrib_addLeftUnitor: d<sub>0,X,x</sub> then (z<sub>x</sub> ▷ A<sub>X</sub>(x)) then λ<sub>A<sub>X</sub>(x)</sub> equals act(λ⁺(X))<sub>x</sub>.</li><li>distrib_addRightUnitor: d<sub>X,0,x</sub> then (A<sub>X</sub>(x) ◁ z<sub>x</sub>) then ρ<sub>A<sub>X</sub>(x)</sub> equals act(ρ⁺(X))<sub>x</sub>.</li><li>distrib_addBraiding: d<sub>X,Y,x</sub> then β(A<sub>X</sub> x, A<sub>Y</sub> x) equals act(β⁺(X,Y))<sub>x</sub> then d<sub>Y,X,x</sub>.</li><li>assoc_distribLeft: act(distribLeft X Y Z)<sub>x</sub> then d<sub>X⊗Y,X⊗Z,x</sub> then (a<sub>X,Y,x</sub> ⊗<sub>V</sub> a<sub>X,Z,x</sub>) equals a<sub>X,Y⊕Z,x</sub> then A<sub>X</sub>(d<sub>Y,Z,x</sub>) then δ of A<sub>X</sub> at (A<sub>Y</sub> x, A<sub>Z</sub> x). Both sides are maps A<sub>X⊗(Y⊕Z)</sub>(x) → A<sub>X</sub> A<sub>Y</sub> x ⊗<sub>V</sub> A<sub>X</sub> A<sub>Z</sub> x.</li><li>assoc_distribRight: act(distribRight X Y Z)<sub>x</sub> then d<sub>X⊗Z,Y⊗Z,x</sub> then (a<sub>X,Z,x</sub> ⊗<sub>V</sub> a<sub>Y,Z,x</sub>) equals a<sub>X⊕Y,Z,x</sub> then d<sub>X,Y,A<sub>Z</sub>(x)</sub>.</li><li>assoc_annihLeft: act(annihLeft X)<sub>x</sub> then z<sub>x</sub> equals a<sub>0,X,x</sub> then z<sub>A<sub>X</sub>(x)</sub>.</li><li>assoc_annihRight: act(annihRight X)<sub>x</sub> then z<sub>x</sub> equals a<sub>X,0,x</sub> then A<sub>X</sub>(z<sub>x</sub>) then η of A<sub>X</sub>. Both sides are maps A<sub>X⊗0</sub>(x) → 𝟙<sub>V</sub>.</li></ul><p>What a reader might expect and the Lean does not require. - V is not assumed to have coproducts or an initial object. The "sum" in V is its tensor ⊗<sub>V</sub>, and A<sub>0</sub> goes to the tensor unit 𝟙<sub>V</sub>, not to an initial object.</p><ul><li>R is only a commutative semiring. It is not required to be a ring or a field. - There is no separate naturality law for unit or annih in the C-variable. - Coherence in C is stated only through the laws listed above. In particular there is no law linking unit with distrib or annih, and no law involving a multiplicative braiding of C.</li><li>The monoidal structure of each A<sub>X</sub> is arbitrary data (actBraided). It is constrained only by the isMonoidal conditions and the two laws that mention δ and η.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

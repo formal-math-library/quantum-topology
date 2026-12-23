@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Bordism.SpinP1TQFT</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Bordism.SpinP1TQFT</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Bordism/SpinP1TQFT.lean">Lean file</a></p><section id="BordismB.SpinP1TQFT"><h2>Spin topological quantum field theory on surfaces and bordisms with p₁-structure</h2><p class="lean">definition <code>BordismB.SpinP1TQFT</code></p><p>A <b>spin topological quantum field theory</b> in dimension three on the category of closed oriented surfaces and compact oriented 3-dimensional bordisms with a spin structure and a p₁-structure, given on representatives of the morphisms.</p><p>It consists of a complex vector space <code>space S</code> of finite dimension for every surface <code>S</code>, with an involution <code>parity S</code> whose eigenspaces for <code>1</code> and <code>-1</code> are the even and the odd part; an even linear map <code>map W</code> for every bordism, the same for bordisms that represent one morphism, with gluing going to composition and the product cylinder to the identity; and even isomorphisms <code>tensor : space S ⊗ space S&#x27; ≃ space (S ⊔ S&#x27;)</code> and <code>unit : space ∅ ≃ ℂ</code>, natural and compatible with associativity, the units and the symmetry, which puts the sign <code>(-1)<sup>(ab)</sup></code> on vectors of degrees <code>a</code> and <code>b</code>.  The bent product cylinder pairs the space of the reversed surface perfectly with <code>space S</code>, so that reversal of orientation goes to the dual.</p><dl><dt>See more</dt><dd><a href="../s/ohtsuki-problems-invariants.html">Ohtsuki (ed.) (2002)</a> p.123; <a href="../s/rowell-wang-math-tqc.html">Rowell, Wang (2018)</a> p.42; <a href="../s/freed-teleman-gapped-boundary-3d.html">Freed, Teleman (2021)</a> p.3</dd><dt>Convention</dt><dd>the projective functor of p.42 made a functor by the p₁-structures, as Blanchet and Masbaum do; an involution grades, not asked to be the action of the spin flip; canonical isomorphisms of disjoint unions enter by their mapping cylinders; duality is perfection of the pairing of the bent cylinder.</dd></dl><details><summary>Lean code <span class="count">88 lines</span></summary><pre><code>structure SpinP1TQFT where
+  /-- The space of a surface. -/
+  space : SpinP1Surface → Type
+  /-- The additive group of a space. -/
+  [addCommGroup : ∀ S, AddCommGroup (space S)]
+  /-- The scalar multiplication of a space. -/
+  [module : ∀ S, Module ℂ (space S)]
+  /-- The spaces have finite dimension. -/
+  finiteDimensional : ∀ S, FiniteDimensional ℂ (space S)
+  /-- The involution that gives the grading. -/
+  parity : ∀ S, space S →ₗ[ℂ] space S
+  /-- The linear map of a bordism. -/
+  map : ∀ {S T : SpinP1Surface}, SpinP1Bordism S T → (space S →ₗ[ℂ] space T)
+  /-- The isomorphism for a disjoint union of two surfaces. -/
+  tensor : ∀ (S S' : SpinP1Surface) σ α, S.IsSum S' σ α →
+    space S ⊗[ℂ] space S' ≃ₗ[ℂ] space ⟨S.manifold.sum S'.manifold, α, σ⟩
+  /-- The isomorphism for the empty surface. -/
+  unit : space SpinP1Surface.empty ≃ₗ[ℂ] ℂ
+  /-- The parity is an involution. -/
+  parity_parity : ∀ S x, parity S (parity S x) = x
+  /-- The space of the empty surface is even. -/
+  parity_empty : ∀ x, parity SpinP1Surface.empty x = x
+  /-- The maps are even. -/
+  map_parity : ∀ {S T : SpinP1Surface} (W : SpinP1Bordism S T) (x : space S),
+    map W (parity S x) = parity T (map W x)
+  /-- The isomorphisms for disjoint unions are even. -/
+  tensor_parity : ∀ (S S' : SpinP1Surface) σ α (h : S.IsSum S' σ α) (x : space S) (y : space S'),
+    tensor S S' σ α h (parity S x ⊗ₜ[ℂ] parity S' y) = parity _ (tensor S S' σ α h (x ⊗ₜ[ℂ] y))
+  /-- The map depends only on the morphism that the bordism represents. -/
+  map_congr : ∀ {S T : SpinP1Surface} (W W' : SpinP1Bordism S T), W.Equiv W' → map W = map W'
+  /-- Gluing goes to composition. -/
+  map_gluing : ∀ {S S' S'' : SpinP1Surface} (W₁ : SpinP1Bordism S S') (W₂ : SpinP1Bordism S' S'')
+    (X : SpinP1Bordism S S'') (j₁ : W₁.bordism.carrier → X.bordism.carrier)
+    (j₂ : W₂.bordism.carrier → X.bordism.carrier),
+    W₁.IsGluing W₂ X j₁ j₂ → map X = map W₂ ∘ₗ map W₁
+  /-- The product cylinder goes to the identity. -/
+  map_cylinder : ∀ S : SpinP1Surface, ∃ W : SpinP1Bordism S S,
+    W.IsMappingCylinder (Diffeomorph.refl _ _ _) (preserves_refl S.manifold) ∧ map W = LinearMap.id
+  /-- The isomorphisms for disjoint unions are natural. -/
+  map_sum : ∀ {S T S' T' : SpinP1Surface} (W : SpinP1Bordism S T) (W' : SpinP1Bordism S' T')
+    (σ₀ α₀) (h₀ : S.IsSum S' σ₀ α₀) (σ₁ α₁) (h₁ : T.IsSum T' σ₁ α₁)
+    (X : SpinP1Bordism ⟨S.manifold.sum S'.manifold, α₀, σ₀⟩
+      ⟨T.manifold.sum T'.manifold, α₁, σ₁⟩),
+    W.IsSum W' X → ∀ (x : space S) (y : space S'),
+      map X (tensor S S' σ₀ α₀ h₀ (x ⊗ₜ[ℂ] y)) =
+        tensor T T' σ₁ α₁ h₁ (map W x ⊗ₜ[ℂ] map W' y)
+  /-- Compatibility with the associativity isomorphisms. -/
+  map_associator : ∀ (S S' S'' : SpinP1Surface) σ α (h : S.IsSum S' σ α) σ' α'
+    (h' : S'.IsSum S'' σ' α') τ β
+    (k : SpinP1Surface.IsSum ⟨S.manifold.sum S'.manifold, α, σ⟩ S'' τ β) τ' β'
+    (k' : S.IsSum ⟨S'.manifold.sum S''.manifold, α', σ'⟩ τ' β'),
+    ∃ W : SpinP1Bordism ⟨_, β, τ⟩ ⟨_, β', τ'⟩,
+      W.IsMappingCylinder (ClosedOrientedManifold.sumAssoc S.manifold S'.manifold S''.manifold)
+        (ClosedOrientedManifold.preserves_sumAssoc S.manifold S'.manifold S''.manifold) ∧
+      ∀ (x : space S) (y : space S') (z : space S''),
+        map W (tensor _ S'' τ β k (tensor S S' σ α h (x ⊗ₜ[ℂ] y) ⊗ₜ[ℂ] z)) =
+          tensor S _ τ' β' k' (x ⊗ₜ[ℂ] tensor S' S'' σ' α' h' (y ⊗ₜ[ℂ] z))
+  /-- Compatibility with the left unit isomorphisms. -/
+  map_leftUnitor : ∀ (S : SpinP1Surface) σ α (h : SpinP1Surface.empty.IsSum S σ α),
+    ∃ W : SpinP1Bordism ⟨_, α, σ⟩ S,
+      W.IsMappingCylinder (ClosedOrientedManifold.emptySum S.manifold)
+        (ClosedOrientedManifold.preserves_emptySum S.manifold) ∧
+      ∀ (v : space SpinP1Surface.empty) (x : space S),
+        map W (tensor _ S σ α h (v ⊗ₜ[ℂ] x)) = unit v • x
+  /-- Compatibility with the right unit isomorphisms. -/
+  map_rightUnitor : ∀ (S : SpinP1Surface) σ α (h : S.IsSum SpinP1Surface.empty σ α),
+    ∃ W : SpinP1Bordism ⟨_, α, σ⟩ S,
+      W.IsMappingCylinder (ClosedOrientedManifold.sumEmpty S.manifold)
+        (ClosedOrientedManifold.preserves_sumEmpty S.manifold) ∧
+      ∀ (x : space S) (v : space SpinP1Surface.empty),
+        map W (tensor S _ σ α h (x ⊗ₜ[ℂ] v)) = unit v • x
+  /-- Compatibility with the symmetries, with the sign rule of Koszul. -/
+  map_braiding : ∀ (S S' : SpinP1Surface) σ α (h : S.IsSum S' σ α) σ' α' (h' : S'.IsSum S σ' α'),
+    ∃ W : SpinP1Bordism ⟨_, α, σ⟩ ⟨_, α', σ'⟩,
+      W.IsMappingCylinder (ClosedOrientedManifold.sumComm S.manifold S'.manifold)
+        (ClosedOrientedManifold.preserves_sumComm S.manifold S'.manifold) ∧
+      ∀ (a b : ZMod 2) (x : space S) (y : space S'),
+        x ∈ Module.End.involutionGrading (parity S) a →
+        y ∈ Module.End.involutionGrading (parity S') b →
+        map W (tensor S S' σ α h (x ⊗ₜ[ℂ] y)) =
+          (-1 : ℂ) ^ (a.val * b.val) • tensor S' S σ' α' h' (y ⊗ₜ[ℂ] x)
+  /-- Reversal of orientation is duality, by the bent product cylinder. -/
+  isPerfPair_pairing : ∀ S : SpinP1Surface, ∃ σbar αbar σ α,
+    ∃ (h : SpinP1Surface.IsSum ⟨S.manifold.reverse, αbar, σbar⟩ S σ α)
+    (W : SpinP1Bordism ⟨S.manifold.reverse.sum S.manifold, α, σ⟩ SpinP1Surface.empty),
+    S.IsEvaluation W ∧ LinearMap.IsPerfPair (TensorProduct.curry
+      (unit.toLinearMap ∘ₗ map W ∘ₗ
+        (tensor ⟨S.manifold.reverse, αbar, σbar⟩ S σ α h).toLinearMap))</code></pre></details><details><summary>In English</summary><p>This is a structure with no parameters. It assigns to each <a href="../d/Canon.Bordism.SpinP1Bordism.Surface.html#BordismB.SpinP1Surface"><code>BordismB.SpinP1Surface</code></a> S a finite-dimensional complex vector space V(S) with a linear involution, the parity. To each <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Bordism"><code>BordismB.SpinP1Bordism</code></a> from S to T it assigns a linear map V(S) → V(T) commuting with parity.</p><p>Bordisms related by <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Bordism.Equiv"><code>BordismB.SpinP1Bordism.Equiv</code></a> have equal maps. If X is a gluing of W₁ and then W₂ by <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Bordism.IsGluing"><code>BordismB.SpinP1Bordism.IsGluing</code></a>, its map is the map of W₁ followed by that of W₂. For each S, some <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Bordism.IsMappingCylinder"><code>BordismB.SpinP1Bordism.IsMappingCylinder</code></a> of the identity <code>Diffeomorph.refl</code> has the identity map.</p><p>For all structures on the disjoint union <code>BordismB.ClosedOrientedManifold.sum</code> satisfying <a href="../d/Canon.Bordism.SpinP1Bordism.Surface.html#BordismB.SpinP1Surface.IsSum"><code>BordismB.SpinP1Surface.IsSum</code></a>, there is a chosen parity-preserving isomorphism from V(S) ⊗ V(S') to the space of the union. It is natural for bordisms related by <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Bordism.IsSum"><code>BordismB.SpinP1Bordism.IsSum</code></a>. There is also a chosen isomorphism V(<a href="../d/Canon.Bordism.SpinP1Bordism.Surface.html#BordismB.SpinP1Surface.empty"><code>BordismB.SpinP1Surface.empty</code></a>) ≅ ℂ, and parity is the identity on this space.</p><p>For each of <code>BordismB.ClosedOrientedManifold.sumAssoc</code>, <code>BordismB.ClosedOrientedManifold.emptySum</code>, <code>BordismB.ClosedOrientedManifold.sumEmpty</code> and <code>BordismB.ClosedOrientedManifold.sumComm</code>, and all compatible structures, some mapping cylinder induces the expected associativity, unit or swap map. The swap has sign (-1)<sup>(ab)</sup> on vectors of degrees a and b in <a href="../d/Canon.Manifold.SpinCovering.html#Module.End.involutionGrading"><code>Module.End.involutionGrading</code></a>.</p><p>For each S, there are structures on <a href="../d/Canon.Bordism.Reverse.html#BordismB.ClosedOrientedManifold.reverse"><code>BordismB.ClosedOrientedManifold.reverse</code></a> of its manifold and on the union of this reverse with S, and a bordism from that union to the empty surface satisfying <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Surface.IsEvaluation"><code>BordismB.SpinP1Surface.IsEvaluation</code></a>. The resulting bilinear pairing, formed with <code>TensorProduct.curry</code>, is perfect in the sense of <code>LinearMap.IsPerfPair</code>.</p><p>The cylinder and duality conditions ask only for some suitable bordism, not for all. Parity need not be the action of the spin flip. No unitarity is required. The theory is not packaged as a Mathlib functor.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Bordism.SpinP1TQFT.html#BordismB.SpinP1TQFT.closedValue">Number assigned by a spin theory to a closed 3-manifold</a> <code>BordismB.SpinP1TQFT.closedValue</code></li></ul></details></section><section id="BordismB.SpinP1TQFT.closedValue"><h2>Number assigned by a spin theory to a closed 3-manifold</h2><p class="lean">definition <code>BordismB.SpinP1TQFT.closedValue</code></p><p>The <b>number</b> of the closed spin 3-manifold with p₁-structure <code>X</code>, a bordism from the empty surface to itself: the image of <code>1</code> under its map.</p><dl><dt>See more</dt><dd><a href="../s/ohtsuki-problems-invariants.html">Ohtsuki (ed.) (2002)</a> p.123</dd><dt>Convention</dt><dd>the invariant of a closed manifold in a theory, read through <code>unit : space ∅ ≃ ℂ</code>.</dd></dl><pre><code>def closedValue (Z : SpinP1TQFT) (X : SpinP1Bordism SpinP1Surface.empty SpinP1Surface.empty) : ℂ :=
+  Z.unit (Z.map X (Z.unit.symm 1))</code></pre><details><summary>In English</summary><p>Let Z be a <a href="../d/Canon.Bordism.SpinP1TQFT.html#BordismB.SpinP1TQFT"><code>BordismB.SpinP1TQFT</code></a>. Let X be a <a href="../d/Canon.Bordism.SpinP1Bordism.html#BordismB.SpinP1Bordism"><code>BordismB.SpinP1Bordism</code></a> from <a href="../d/Canon.Bordism.SpinP1Bordism.Surface.html#BordismB.SpinP1Surface.empty"><code>BordismB.SpinP1Surface.empty</code></a> to itself. The definition gives a complex number. Take the vector in the space of the empty surface that corresponds to 1 under the unit isomorphism of Z with ℂ. Apply the linear map that Z assigns to X. Then send the result back to ℂ by the same unit isomorphism. X is not required to be connected. No normalisation of the value is imposed, for example on the 3-sphere.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

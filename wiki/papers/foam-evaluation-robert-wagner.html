@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foam evaluation and \(\mathfrak{gl}_N\) link homology: polynomiality, invariance, Euler characteristic and comparison</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Foam evaluation and \(\mathfrak{gl}_N\) link homology: polynomiality, invariance, Euler characteristic and comparison</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="foam-evaluation-robert-wagner-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We give a connected account of the link homology built from the Robert–Wagner evaluation of foams. The evaluation of a closed decorated foam, a sum of rational functions over colourings, is a symmetric polynomial with integer coefficients. It therefore defines a pairing on foams, and so a state space for every plane web. The state spaces give a complex for every link diagram. For uncoloured diagrams and N at least 2, oriented Reidemeister moves change the integral equivariant complex only by a chain homotopy equivalence keeping the internal degree, and likewise after setting all variables to zero. For N at least 2 and diagrams with colours at most N-1, the rational chain modules are free of finite rank, and the Euler characteristic, both of the chains and of the homology at zero, is the gl_N invariant defined by the calculus of Murakami, Ohtsuki and Yamada. For uncoloured links the rational homology at zero is isomorphic, in each bidegree, to Khovanov–Rozansky homology, up to a fixed choice of degree signs and mirror image. The theorems are known. We state them with explicit hypotheses and conventions, and outline how their formal proofs fit together.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>A foam is a surface with singular lines along which three sheets meet. Foams serve as cobordisms between plane trivalent graphs, called webs, and a crossing of a link diagram can be resolved into webs. To obtain a link homology for \(\mathfrak{gl}_N\) in this way one needs a number, or a polynomial, for every closed foam. The question treated here is how an explicit formula for that polynomial leads to a link homology, and how the result is related to the \(\mathfrak{gl}_N\) link polynomial and to the homology defined by matrix factorizations.</p>
+<p><em>History and credit.</em> None of the four main theorems is claimed as new. To the best of our knowledge, Theorem A is due to Robert and Wagner (2020), A closed formula for the evaluation of foams. Theorems B and C rest on the same work, which shows that the state spaces categorify the calculus of Murakami, Ohtsuki and Yamada, and points out that the invariance of the link homology follows from its local relations. Other foam homologies came earlier. Blanchet (2010) treats \(N=2\), with foams that correspond to those used here. Khovanov (2004), sl(3) link homology, treats \(N=3\) without colours, and Mackaay and Vaz (2007) give the universal integral theory in that case. Mackaay, Stošić and Vaz (2009) treat \(N\geq4\) without colours over \(\mathbb Q\). Queffelec and Rose (2016), The sl_n foam 2-category, treat all \(N\geq2\), with colours and over \(\mathbb Z\), and Robert and Wagner obtain invariance by applying their computations.</p>
+<p>For the foam theory used here, Theorem D is due to Queffelec and Rose (2016) together with Robert and Wagner (2020), whose evaluation satisfies the relations of the former. The comparison was conjectured for \(N=3\) by Khovanov and Rozansky (2008), Matrix factorizations and link homology, who also expected foams to extend to every \(N\). For earlier foam theories it was proved by Mackaay and Vaz (2008) for \(N=3\), and by Mackaay, Stošić and Vaz (2009) for \(N\geq4\).</p>
+<p><em>The evaluation.</em> Theorem A says that the evaluation of a closed decorated foam, defined as a sum of rational functions, is a symmetric polynomial in \(x_1,\dots,x_N\) with integer coefficients <a class="own" href="#r-B5d36cd8a">Theorem EL 1.1</a>.</p>
+<p><em>The link homology.</em> Theorem B says that, for \(N\geq 2\) and uncoloured diagrams, the complex built from the state spaces is invariant under oriented Reidemeister moves up to chain homotopy equivalence keeping the internal degree. It holds over the integers, both equivariantly and at \(x_1=\dots=x_N=0\) <a class="own" href="#r-Bced36bba">Theorem EL 2.2</a>.</p>
+<p><em>The two comparisons.</em> Theorem C identifies the Euler characteristic of the complex of a coloured diagram with its \(\mathfrak{gl}_N\) invariant <a class="own" href="#r-B2ced1204">Theorem EL 3.4</a>. Theorem D identifies the rational homology at zero of an uncoloured link diagram with Khovanov–Rozansky homology, one bidegree at a time <a class="own" href="#r-Bf08c3641">Theorem EL 3.6</a>.</p>
+<p><em>The form of the statements.</em> The setting is combinatorial: foams are given by triangles, and webs and link diagrams by straight segments. Theorem A expresses polynomiality, symmetry and integrality as one membership statement. Theorem B covers every \(N\geq2\), but it is restricted to links whose components all have colour \(1\). Theorem C allows colours, but it concerns one diagram at a time and asserts no invariance for coloured diagrams. Its polynomial also has a particular normalisation: when components have different colours, agreement with the framing-independent quantum \(\mathfrak{sl}_N\) invariant is claimed only up to a power of \(q\) in the linking numbers. Theorem D is stated with an unspecified choice of signs of the degrees and of mirror image, although its proof settles that choice. It gives isomorphisms of rational vector spaces in each bidegree and claims no naturality.</p>
+<p><em>Strategy.</em> The proof has four stages. First, exchanging two pigments on part of a foam controls the possible poles of the evaluation, and polynomiality follows <a class="ext" href="../index.html#B3662719c">[1, Proposition EL 1.4]</a>. Secondly, the evaluation gives a pairing and hence state spaces. A web with suitable dual families of foams has a state space with a homogeneous basis <a class="own" href="#r-B5616090b">Proposition EL 1.69</a>, and this yields the Euler characteristic. An integral version of this stage is used in the next. Thirdly, invariance is reduced to a short list of basic moves, for which local complexes are cancelled <a class="own" href="#r-B6092ac01">Theorem EL 2.1</a>. Finally, invariance is used as the hypothesis of a comparison theorem with Khovanov–Rozansky homology <a class="ext" href="../index.html#Bf6d164a8">[2, Theorem EL 3.5]</a>.</p>
+<p><em>Organisation.</em> Section 2 fixes the setting and Section 3 states the main results. Sections 4 to 7 outline the four stages of the formal proof in order. Section 8 is a guide to the three papers that treat the stages in more detail: <a class="ext" href="../index.html#paper-el-evaluation">[1]</a>, <a class="ext" href="../index.html#paper-el-invariance">[3]</a> and <a class="ext" href="../index.html#paper-el-comparison">[2]</a>. For some auxiliary steps we describe only what the step gives, and say that it is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Throughout, \(N\) is a natural number, \(k\) is a commutative ring, and \(q\) is the grading variable. The elements of an \(N\)-element ordered set, one for each variable \(x_1,\dots,x_N\), are called pigments. The letters \(i\) and \(j\) denote the homological and the internal degree.</p>
+<div class="recall"><p>We write \(\Lambda_N(k)\) for the ring of polynomials in \(k[x_1,\dots,x_N]\) that are invariant under all permutations of the variables.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6c21dbfc">[1, Definition EL 1.3]</a></summary><div class="stmt exact"><p>Let \(N\) be a natural number and let \(k\) be a commutative ring. The ring \(\Lambda_N(k)\) of <em>symmetric polynomials</em> is the subalgebra of \(k[x_1,\dots,x_N]\) of polynomials invariant under all permutations of the variables.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.SymPoly</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/PolynomialValue.lean:25–27</span></summary><pre><code>/-- The ring of symmetric polynomials in `N` variables over `k`. -/
+abbrev SymPoly (N : ℕ) (k : Type) [CommRing k] : Type :=
+  MvPolynomial.symmetricSubalgebra (Fin N) k</code></pre></details></div>
+<p><em>Foams and their evaluation.</em></p>
+<div class="recall"><p>A <em>foam</em> is a finite system of oriented triangles in which at most three triangles meet along an edge. Its facets carry positive thicknesses. Along a binding, where three sheets meet in a prescribed cyclic order, the thickness of one sheet is the sum of the thicknesses of the other two. Further conditions prescribe the link of each point and the compatibility of the cyclic orders there.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 20; <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B9296f6b1">[1, Definition EL 1.50]</a></summary><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality. A <em>foam</em> with vertices in \(\alpha\) consists of the following data and conditions. The notions of side, edge, binding, thick side, facet, point and link are those of the preceding definitions, such as <a class="ext" href="../index.html#B085cfba6">[1, Definition EL 1.38]</a> and <a class="ext" href="../index.html#B1dee3809">[1, Definition EL 1.40]</a>.</p>
+<ol><li>A natural number \(T\), the number of triangles.</li>
+<li>A map \(v\) giving, for each triangle \(t\) and each \(k\in\mathrm{Fin}\,3\), a vertex \(v(t,k)\in\alpha\).</li>
+<li>A map \(\mathrm{prev}\) from sides to sides.</li>
+<li>For every triangle \(t\), the three vertices \(v(t,0)\), \(v(t,1)\), \(v(t,2)\) are pairwise different.</li>
+<li>Different triangles have different sets of three vertices.</li>
+<li>For every side \(s\), at most three sides lie along the edge of \(s\).</li>
+<li>If \(s\neq s'\) have the same edge and \(s\) lies along a regular edge, then the tail of \(s'\) is the head of \(s\).</li>
+<li>If a side \(s\) does not lie along a binding, then \(\mathrm{prev}(s)=s\).</li>
+<li>If a side \(s\) lies along a binding, then \(\mathrm{prev}(s)\) has the same edge as \(s\), \(\mathrm{prev}(s)\neq s\), and \(\mathrm{prev}(\mathrm{prev}(\mathrm{prev}(s)))=s\).</li>
+<li>If a side \(s\) lies along a binding, then at least one of \(s\), \(\mathrm{prev}(s)\) and \(\mathrm{prev}(\mathrm{prev}(s))\) is thick.</li>
+<li>A thickness \(\mathrm{th}(f)\in\mathbb N\) for every facet \(f\).</li>
+<li>Every thickness is positive.</li>
+<li>If a side \(s\) is thick, then the thickness of the facet of its triangle equals the sum of the thicknesses of the facets of the triangles of \(\mathrm{prev}(s)\) and \(\mathrm{prev}(\mathrm{prev}(s))\).</li>
+<li>For every point \(u\), the link graph of \(u\) is the link of an interior point or the link of a boundary point, by <a class="ext" href="../index.html#B2cd0ac46">[1, Definition EL 1.29]</a> and <a class="ext" href="../index.html#B53c12012">[1, Definition EL 1.30]</a>.</li>
+<li>For every point \(u\), the cyclic orders are compatible at \(u\), by <a class="ext" href="../index.html#B174aef7a">[1, Definition EL 1.49]</a>.</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>GlFoam.Foam</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Foam.lean:127–182</span></summary><pre><code>/-- A foam with vertices in `α`, given by a triangulation.  Its data are oriented triangles, for
+every side along a binding the side before it in the cyclic order of the three, and a positive
+thickness for every facet.  It is required that
+
+* the triangles form a simplicial complex: three different vertices each, no two with the same
+  three vertices, and at most three along an edge;
+* the two triangles along a regular edge are coherently oriented;
+* along a binding one side, the thick one, is directed against the two others, the thin ones, and
+  its thickness is the sum of theirs; the thin sides give the binding its direction, and the
+  cyclic order is taken with respect to it;
+* the link of every vertex is that of one of the local models: a regular point, a binding point,
+  a singular point, or a point of the boundary;
+* at every vertex the cyclic orders are compatible: they can be drawn on a sphere around it.
+
+In a foam drawn in space the cyclic orders follow the left-hand rule (`GlFoam.Foam.IsEmbedded`),
+so that `prev` turns by the right hand.  Reversing all cyclic orders at once keeps them compatible.
+
+See more: robert-wagner-closed-formula-evaluation p.20
+See more: robert-wagner-closed-formula-evaluation p.21
+Convention: foams are triangulated, glued along sides with equal ends; the cyclic order at a binding is given by its predecessor map `prev`; thicknesses are positive, label 0 left out as the source remarks; no bound N, thicker facets have no colouring; boundary allowed, closed: `IsClosed`. -/
+structure Foam (α : Type) [DecidableEq α] where
+  /-- The number of triangles. -/
+  numTriangles : ℕ
+  /-- The vertices of a triangle, in the order of its orientation. -/
+  vertex : Fin numTriangles → Fin 3 → α
+  /-- The side before in the cyclic order along a binding, and the side itself elsewhere. -/
+  prev : Fin numTriangles × Fin 3 → Fin numTriangles × Fin 3
+  /-- The three vertices of a triangle differ. -/
+  vertex_injective : ∀ t, Function.Injective (vertex t)
+  /-- Two triangles do not have the same vertices. -/
+  triangle_injective : Function.Injective fun t =&gt; Finset.univ.image (vertex t)
+  /-- At most three triangles meet along an edge. -/
+  sides_le : ∀ s, (sidesAlong vertex s).card ≤ 3
+  /-- The two sides along a regular edge are directed oppositely. -/
+  regular_opposite : ∀ s s', s ≠ s' → edge vertex s' = edge vertex s → IsRegular vertex s →
+    tail vertex s' = head vertex s
+  /-- Away from the bindings the cyclic order is trivial. -/
+  prev_of_not_binding : ∀ s, ¬ IsBinding vertex s → prev s = s
+  /-- Along a binding three steps back in the cyclic order run through the three sides. -/
+  prev_of_binding : ∀ s, IsBinding vertex s →
+    edge vertex (prev s) = edge vertex s ∧ prev s ≠ s ∧ prev (prev (prev s)) = s
+  /-- Along a binding one side is directed against the other two. -/
+  exists_thick : ∀ s, IsBinding vertex s →
+    IsThick vertex prev s ∨ IsThick vertex prev (prev s) ∨ IsThick vertex prev (prev (prev s))
+  /-- The thickness of a facet. -/
+  thickness : Facet vertex → ℕ
+  /-- Thicknesses are positive. -/
+  thickness_pos : ∀ f, 0 &lt; thickness f
+  /-- The thick facet at a binding is as thick as the two thin ones together. -/
+  flow : ∀ s, IsThick vertex prev s → thickness (facetOf vertex s.1) =
+    thickness (facetOf vertex (prev s).1) + thickness (facetOf vertex (prev (prev s)).1)
+  /-- Every vertex has the link of a point of a foam. -/
+  link : ∀ v ∈ points vertex,
+    IsInteriorLink (linkGraph vertex v) ∨ IsBoundaryLink (linkGraph vertex v)
+  /-- The cyclic orders around every vertex are compatible. -/
+  compatible : ∀ v ∈ points vertex, IsCompatibleAt vertex prev v</code></pre></details></div>
+<div class="recall"><p>A foam is <em>closed</em> when no side of a triangle lies on the boundary. Together with the conditions on a foam, this says that every edge lies in two or three triangles.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 20; <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 39.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bf9fc759f">[1, Definition EL 1.51]</a></summary><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality and let \(F\) be a foam with vertices in \(\alpha\). The foam \(F\) is <em>closed</em> when no side of \(F\) lies on the boundary, by <a class="ext" href="../index.html#B7599268b">[1, Definition EL 1.37]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.Foam.IsClosed</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Foam.lean:191–197</span></summary><pre><code>/-- The foam is closed: no edge lies on the boundary, every edge being shared by two or three
+triangles.
+
+See more: robert-wagner-closed-formula-evaluation p.20
+See more: robert-wagner-closed-formula-evaluation p.39 -/
+def IsClosed : Prop :=
+  ∀ s, ¬ IsBoundary F.vertex s</code></pre></details></div>
+<div class="recall"><p>A <em>decorated foam</em> is a foam with, on each facet, a symmetric polynomial with integer coefficients in as many variables as the thickness of the facet.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 24.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B83fde1d9">[1, Definition EL 1.52]</a></summary><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality. A <em>decorated foam</em> with vertices in \(\alpha\) consists of the following data.</p>
+<ol><li>A foam \(F\) with vertices in \(\alpha\), given by <a class="ext" href="../index.html#B9296f6b1">[1, Definition EL 1.50]</a>.</li>
+<li>For every facet \(f\) of \(F\), a decoration \(\delta(f)\). This is a symmetric polynomial with integer coefficients in \(\mathrm{th}(f)\) variables.</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>GlFoam.DecoratedFoam</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Foam.lean:201–209</span></summary><pre><code>/-- A decorated foam: a foam with, on every facet of thickness `l`, a symmetric polynomial in `l`
+variables with integer coefficients.
+
+See more: robert-wagner-closed-formula-evaluation p.24
+Convention: decorations need not be homogeneous; the source's homogeneous ones are a special case and span the others. -/
+structure DecoratedFoam (α : Type) [DecidableEq α] extends Foam α where
+  /-- The decoration of a facet. -/
+  decoration : ∀ f : Facet toFoam.vertex,
+    MvPolynomial.symmetricSubalgebra (Fin (toFoam.thickness f)) ℤ</code></pre></details></div>
+<div class="recall"><p>A <em>colouring</em> assigns to each facet a set of pigments whose size is the thickness of the facet. At a binding, the set of the thick sheet is the union of the sets of the other two sheets.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B615c9afb">[1, Definition EL 1.53]</a></summary><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality and let \(F\) be a foam with vertices in \(\alpha\). Let \(N\) be a natural number. A <em>colouring</em> of \(F\) by the pigments \(0,\dots,N-1\) is a map \(c\) from the facets of \(F\) to the finite subsets of \(\mathrm{Fin}\,N\) with two properties.</p>
+<ol><li>For every facet \(f\), the set \(c(f)\) has exactly \(\mathrm{th}(f)\) elements.</li>
+<li>For every thick side \(s\), the union of the sets of the facets of the triangles of \(\mathrm{prev}(s)\) and \(\mathrm{prev}(\mathrm{prev}(s))\) equals the set of the facet of the triangle of \(s\).</li></ol>
+<p>Thickness of a side is given by <a class="ext" href="../index.html#B085cfba6">[1, Definition EL 1.38]</a>. The pigment \(i\) of Lean is the pigment \(i+1\) of the source.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.Colouring</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Colouring.lean:30–40</span></summary><pre><code>/-- A colouring of a foam by the pigments `0, …, N - 1`: every facet gets as many pigments as its
+thickness, and at every binding the pigments of the thick facet are those of the two thin ones.
+As the thicknesses add up, the two thin facets have no pigment in common.
+
+See more: robert-wagner-closed-formula-evaluation p.21
+Convention: the pigment `i + 1` of the source is written `i : Fin N`. -/
+def Colouring (N : ℕ) (F : Foam α) : Type :=
+  {c : Facet F.vertex → Finset (Fin N) //
+    (∀ f, (c f).card = F.thickness f) ∧
+      ∀ s, IsThick F.vertex F.prev s →
+        c (F.facet (F.prev s).1) ∪ c (F.facet (F.prev (F.prev s)).1) = c (F.facet s.1)}</code></pre></details></div>
+<div class="recall"><p>The <em>Robert–Wagner evaluation</em> \(\langle F\rangle_N\) of a decorated foam \(F\) is the sum over all colourings of the value of \(F\) on the colouring <a class="ext" href="../index.html#Bfd905785">[1, Definition EL 1.59]</a>. It lies in the field of fractions of \(\mathbb Z[x_1,\dots,x_N]\). The definition makes sense for every foam, and closedness enters only as a hypothesis of later results.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 24.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bec5746f4">[1, Definition EL 1.60]</a></summary><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality and let \(F\) be a decorated foam with vertices in \(\alpha\). Let \(N\) be a natural number. The <em>Robert–Wagner evaluation</em> \(\langle F\rangle_N\) is the sum, over all colourings \(c\) of the underlying foam by the pigments \(0,\dots,N-1\), of the value of \(F\) on \(c\). It lies in the field of fractions of \(\mathbb Z[x_1,\dots,x_N]\).</p>
+<p>The value of a colouring is given by <a class="ext" href="../index.html#Bfd905785">[1, Definition EL 1.59]</a>. No hypothesis that \(F\) is closed is used in the definition.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.DecoratedFoam.evaluation</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Evaluation.lean:88–96</span></summary><pre><code>variable (N) in
+/-- The Robert–Wagner evaluation of a closed decorated foam in `N` variables: the sum over all
+colourings of their values, an element of the field of rational functions `ℚ(x₁, …, x_N)`, taken
+as the field of fractions of the integral polynomials.
+
+See more: robert-wagner-closed-formula-evaluation p.24
+Convention: the source defines the value for closed foams only; for a foam that is not closed the same sum, with halves rounded down in the exponents, is the default; the rational functions are taken as the fractions of integral polynomials. -/
+noncomputable def evaluation : FractionRing (MvPolynomial (Fin N) ℤ) :=
+  ∑ c : Colouring N F.toFoam, F.colourValue c</code></pre></details></div>
+<p><em>Webs and state spaces.</em></p>
+<div class="recall"><p>A <em>web</em> is a finite plane graph made of oriented straight segments with positive thicknesses. Two or three segments meet at each vertex, and the incoming and outgoing thicknesses have the same sum.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 31; <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B20bfce22">[1, Definition EL 1.61]</a></summary><div class="stmt exact"><p>A <em>web</em> in the plane consists of the following data and conditions.</p>
+<ol><li>A natural number, the number of segments.</li>
+<li>For each segment \(e\), a starting point, the tail of \(e\), and an end point, the head of \(e\), both in \(\mathbb R^2\).</li>
+<li>For each segment \(e\), a thickness in \(\mathbb N\).</li>
+<li>Every thickness is positive.</li>
+<li>For every segment, the tail differs from the head.</li>
+<li>If \(e\neq e'\), then the intersection of the closed segments of \(e\) and \(e'\) is contained in the set of common end points of the two segments.</li>
+<li>At every point that is the tail or head of some segment, the number of segments having that point as tail or as head is \(2\) or \(3\).</li>
+<li>At every point \(p\) of the plane, the sum of the thicknesses of the segments with head \(p\) equals the sum of the thicknesses of the segments with tail \(p\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>GlFoam.PlaneWeb</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Web.lean:28–60</span></summary><pre><code>/-- A web in the plane, drawn with `numEdges` oriented straight segments, each with a positive
+thickness.  Two segments meet at most in a common end point, and at every end point two or three
+segments meet, with the thickness that comes in equal to the thickness that goes out.  So an end
+point of degree two lies inside an edge of the graph, which has one thickness and one direction,
+and an end point of degree three is a vertex at which two thin edges of thicknesses `a` and `b`
+and a thick edge of thickness `a + b` meet, the thin edges both coming in or both going out.  A
+circle without vertices is a closed polygon.  The web may be empty.
+
+See more: robert-wagner-closed-formula-evaluation p.31
+See more: robert-wagner-closed-formula-evaluation p.15
+Convention: webs are piecewise linear and come with their division into segments; thicknesses are positive, an edge of thickness `0` being left out as in the source's remark on such edges. -/
+structure PlaneWeb where
+  /-- The number of segments. -/
+  numEdges : ℕ
+  /-- The point at which a segment starts. -/
+  tail : Fin numEdges → ℝ × ℝ
+  /-- The point at which a segment ends. -/
+  head : Fin numEdges → ℝ × ℝ
+  /-- The thickness of a segment. -/
+  thickness : Fin numEdges → ℕ
+  /-- Thicknesses are positive. -/
+  thickness_pos : ∀ e, 0 &lt; thickness e
+  /-- A segment is not a point. -/
+  tail_ne_head : ∀ e, tail e ≠ head e
+  /-- Two different segments have nothing but a common end point in common. -/
+  meet : ∀ e e', e ≠ e' → segment ℝ (tail e) (head e) ∩ segment ℝ (tail e') (head e') ⊆
+    ({tail e, head e} : Set (ℝ × ℝ)) ∩ {tail e', head e'}
+  /-- At every end point two or three segments meet. -/
+  degree : ∀ p, (p ∈ Set.range tail ∪ Set.range head) →
+    (Finset.univ.filter fun e =&gt; tail e = p ∨ head e = p).card ∈ ({2, 3} : Finset ℕ)
+  /-- What comes in at a point goes out of it. -/
+  flow : ∀ p, ∑ e ∈ Finset.univ.filter (fun e =&gt; head e = p), thickness e =
+    ∑ e ∈ Finset.univ.filter (fun e =&gt; tail e = p), thickness e</code></pre></details></div>
+<div class="recall"><p>A <em>foam from \(\Gamma_0\) to \(\Gamma_1\)</em> is a decorated foam embedded in \(\mathbb R^2\times[0,1]\), with an upright collar over \(\Gamma_0\) at the bottom and over \(\Gamma_1\) at the top, and with no other boundary.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 39.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B605b129d">[1, Definition EL 1.62]</a></summary><div class="stmt exact"><p>Let \(\Gamma_0\) and \(\Gamma_1\) be webs, the bottom and the top. A <em>foam from \(\Gamma_0\) to \(\Gamma_1\)</em> consists of the following data and conditions.</p>
+<ol><li>A decorated foam with vertices in \(\mathbb R^2\times\mathbb R\), given by <a class="ext" href="../index.html#B83fde1d9">[1, Definition EL 1.52]</a>.</li>
+<li>The underlying foam is embedded in space, with the cyclic orders of the left-hand rule. This is the Lean condition <code>IsEmbedded</code> for the identity map of the vertices.</li>
+<li>Every point of the foam has height in the closed interval \([0,1]\).</li>
+<li>There is \(\varepsilon\in(0,1)\) such that the foam has a lower collar over \(\Gamma_0\) of height \(\varepsilon\), in the sense of <code>HasLowerCollar</code>. Over every segment of \(\Gamma_0\) the foam has four triangles forming the fan of the upright rectangle between heights \(0\) and \(\varepsilon\), of the thickness of the segment. The fan is oriented so that its side at height \(0\) runs against the segment, from its head to its tail. No other triangle has a vertex at height \(0\).</li>
+<li>There is \(\varepsilon\in(0,1)\) such that the foam has an upper collar over \(\Gamma_1\) of height \(\varepsilon\), in the sense of <code>HasUpperCollar</code>. Over every segment of \(\Gamma_1\) the foam has four triangles forming the fan of the upright rectangle between heights \(1\) and \(1-\varepsilon\), of the thickness of the segment. The fan is oriented so that its side at height \(1\) runs along the segment, from its tail to its head. No other triangle has a vertex at height \(1\).</li>
+<li>Every side that lies on the boundary has both ends at height \(0\) or both ends at height \(1\), by <a class="ext" href="../index.html#B7599268b">[1, Definition EL 1.37]</a>.</li></ol>
+<p>The webs are as in <a class="ext" href="../index.html#B20bfce22">[1, Definition EL 1.61]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>GlFoam.FoamBetween</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Slab.lean:58–76</span></summary><pre><code>/-- A decorated foam from the web `bottom` to the web `top`: a decorated foam in the slab
+`ℝ² × [0, 1]` that near the two bounding planes is the product of the bottom web, reversed, and of
+the top web with an interval, and whose boundary lies in these planes.
+
+See more: robert-wagner-closed-formula-evaluation p.39
+Convention: piecewise linear form: foams come triangulated, the products in fans over the segments of the webs, and a term is a representative of the source's foam with boundary; its classes up to boundary-fixing isotopy are taken in the state spaces, where moving the vertices of a foam with the boundary fixed keeps its class (`StateSpace.foamClass_moved`). -/
+structure FoamBetween (bottom top : PlaneWeb) extends DecoratedFoam ((ℝ × ℝ) × ℝ) where
+  /-- The foam lies in space. -/
+  embedded : toFoam.IsEmbedded id
+  /-- The foam lies in the slab. -/
+  mem_slab : ∀ v ∈ points toFoam.vertex, v.2 ∈ Set.Icc (0 : ℝ) 1
+  /-- Near the lower plane the foam is the product of the bottom web with an interval. -/
+  lower_collar : ∃ ε ∈ Set.Ioo (0 : ℝ) 1, toFoam.HasLowerCollar bottom ε
+  /-- Near the upper plane the foam is the product of the top web with an interval. -/
+  upper_collar : ∃ ε ∈ Set.Ioo (0 : ℝ) 1, toFoam.HasUpperCollar top ε
+  /-- The boundary lies in the two planes. -/
+  boundary_mem_planes : ∀ s, IsBoundary toFoam.vertex s →
+    ((tail toFoam.vertex s).2 = 0 ∧ (head toFoam.vertex s).2 = 0) ∨
+      ((tail toFoam.vertex s).2 = 1 ∧ (head toFoam.vertex s).2 = 1)</code></pre></details></div>
+<div class="recall"><p>The <em>state space</em> of a web \(\Gamma\) over \(k\) is the \(\Lambda_N(k)\)-module of finite combinations of foams from the empty web to \(\Gamma\), modulo those whose pairing with every combination of foams from \(\Gamma\) to the empty web is zero. The pairing stacks two foams and evaluates the result <a class="ext" href="../index.html#B778d8173">[1, Definition EL 1.63]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 40; <a class="lit" href="#lit-robert-wagner-closed-formula-evaluation">Robert and Wagner (2020)</a>, p. 39.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0a060e76">[1, Definition EL 1.64]</a></summary><div class="stmt exact"><p>Let \(N\) be a natural number, let \(k\) be a commutative ring and let \(\Gamma\) be a web. The <em>state space</em> of \(\Gamma\) is the following \(\Lambda_N(k)\)-module. Start with the module of finitely supported \(\Lambda_N(k)\)-combinations of foams from the empty web to \(\Gamma\). Divide it by the submodule of combinations whose foam pairing with every combination of foams out of \(\Gamma\) is zero. The pairing is given by <a class="ext" href="../index.html#B778d8173">[1, Definition EL 1.63]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.StateSpace</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/StateSpace.lean:61–69</span></summary><pre><code>/-- The state space of a web: the module over symmetric polynomials spanned by the foams from the
+empty web to it, divided by the combinations whose pairing with every foam from it to the empty
+web is zero.
+
+See more: robert-wagner-closed-formula-evaluation p.40
+See more: robert-wagner-closed-formula-evaluation p.39
+Convention: the module without its grading, which is a further structure defined on it; foams out of the web replace mirror images of foams into it, the same foams; evaluation by the left-hand rule; symmetric scalars over any ring, as the source allows (p. 19), those over all polynomials by extending scalars. -/
+abbrev StateSpace (Γ : PlaneWeb) : Type :=
+  (FoamBetween PlaneWeb.empty Γ →₀ SymPoly N k) ⧸ LinearMap.ker (foamPairing N k Γ)</code></pre></details></div>
+<p><em>Diagrams and links.</em></p>
+<div class="recall"><p>A <em>drawn diagram</em> \(D\) is a link diagram made of oriented straight segments in the plane. Each segment has exactly one successor and one predecessor, and positive colours are constant along successive segments. Each crossing consists of an over segment and an under segment that meet transversally. No segment takes part in two crossings, and different crossings are kept apart. We call \(D\) <em>uncoloured</em> when all its colours are \(1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-rozansky-matrix-factorizations-i">Khovanov and Rozansky (2008)</a>, p. 104; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B85896873">[3, Definition EL 2.43]</a></summary><div class="stmt exact"><p>A <em>drawn diagram</em> consists of the following data and conditions. Here \(\det_2\) is given by <a class="ext" href="../index.html#B48e8c95f">[3, Definition EL 2.42]</a>.</p>
+<ol><li>A natural number, the number of segments, and for each segment \(e\) a tail and a head in \(\mathbb R^2\), and a colour that is a natural number.</li>
+<li>Every colour is positive.</li>
+<li>For every segment, the tail differs from the head.</li>
+<li>For every segment \(e\) there is exactly one segment whose tail is the head of \(e\), and exactly one segment whose head is the tail of \(e\).</li>
+<li>If the tail of \(e'\) is the head of \(e\), then \(e\) and \(e'\) have the same colour.</li>
+<li>A natural number, the number of crossings, and for each crossing \(c\) an over segment and an under segment.</li>
+<li>The map sending each over segment and each under segment to itself is injective on the disjoint union of the two families. So no segment takes part in two crossings.</li>
+<li>For every crossing \(c\), the determinant of the direction of the over segment and the direction of the under segment is not zero. The open over segment and the open under segment meet.</li>
+<li>If \(e\neq e'\) do not form a crossing, in either order, then the intersection of their closed segments lies among their common end points.</li>
+<li>Let \(c\) be a crossing and let \(e\) be a segment that is neither the over nor the under segment of \(c\). Then the convex hull of the four end points of \(c\) meets the closed segment \(e\) only in points that are ends of \(c\) and also ends of \(e\).</li>
+<li>For crossings \(c\neq c'\), the convex hulls of their four end points meet at most in points that are ends of both \(c\) and \(c'\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>GlFoam.DrawnDiagram</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Diagram.lean:28–91</span></summary><pre><code>/-- An oriented link diagram with coloured components, drawn in the plane with `numEdges`
+directed segments, the colour of a component being a positive integer `k`, which stands for the
+exterior power `Λ^k` of the vector representation.  At each end point one segment arrives and one
+leaves, of one colour.  Each of the `numCrossings` crossings is given by its over segment and its
+under segment, which cross inside both; no segment takes part in two crossings, and two segments
+that do not form a crossing meet at most in a common end point.  The quadrilateral spanned by the
+four ends of a crossing meets the other segments, and the other such quadrilaterals, at most in
+common end points.  A link diagram may be empty.
+
+See more: khovanov-rozansky-matrix-factorizations-i p.104
+See more: cdm-vassiliev-book p.21
+Convention: diagrams are piecewise linear, with a quadrilateral of its own at each crossing, as any diagram with finitely many transversal double points can be drawn; a diagram is taken as drawn, with the blackboard framing; colours are any positive integers, bounds being separate conditions. -/
+structure DrawnDiagram where
+  /-- The number of segments. -/
+  numEdges : ℕ
+  /-- The point at which a segment starts. -/
+  tail : Fin numEdges → ℝ × ℝ
+  /-- The point at which a segment ends. -/
+  head : Fin numEdges → ℝ × ℝ
+  /-- The colour of a segment. -/
+  colour : Fin numEdges → ℕ
+  /-- Colours are positive. -/
+  colour_pos : ∀ e, 0 &lt; colour e
+  /-- A segment is not a point. -/
+  tail_ne_head : ∀ e, tail e ≠ head e
+  /-- Each segment is followed by one segment. -/
+  existsUnique_next : ∀ e, ∃! e', tail e' = head e
+  /-- Each segment is preceded by one segment. -/
+  existsUnique_prev : ∀ e, ∃! e', head e' = tail e
+  /-- A component has one colour. -/
+  colour_next : ∀ e e', tail e' = head e → colour e' = colour e
+  /-- The number of crossings. -/
+  numCrossings : ℕ
+  /-- The segment that passes over at a crossing. -/
+  overEdge : Fin numCrossings → Fin numEdges
+  /-- The segment that passes under at a crossing. -/
+  underEdge : Fin numCrossings → Fin numEdges
+  /-- A segment takes part in one crossing at most. -/
+  crossing_injective : Function.Injective (Sum.elim overEdge underEdge)
+  /-- The two segments of a crossing cross transversally, inside both. -/
+  crosses : ∀ c, det2 (head (overEdge c) - tail (overEdge c))
+      (head (underEdge c) - tail (underEdge c)) ≠ 0 ∧
+    (openSegment ℝ (tail (overEdge c)) (head (overEdge c)) ∩
+      openSegment ℝ (tail (underEdge c)) (head (underEdge c))).Nonempty
+  /-- Two segments that do not form a crossing meet at most in a common end point. -/
+  meet : ∀ e e', e ≠ e' →
+    (∀ c, ¬(overEdge c = e ∧ underEdge c = e') ∧ ¬(overEdge c = e' ∧ underEdge c = e)) →
+    segment ℝ (tail e) (head e) ∩ segment ℝ (tail e') (head e') ⊆
+      ({tail e, head e} : Set (ℝ × ℝ)) ∩ {tail e', head e'}
+  /-- The quadrilateral of a crossing meets the other segments at most in common end points. -/
+  quad_edge : ∀ c e, e ≠ overEdge c → e ≠ underEdge c →
+    convexHull ℝ ({tail (overEdge c), head (overEdge c), tail (underEdge c),
+        head (underEdge c)} : Set (ℝ × ℝ)) ∩ segment ℝ (tail e) (head e) ⊆
+      ({tail (overEdge c), head (overEdge c), tail (underEdge c), head (underEdge c)} :
+        Set (ℝ × ℝ)) ∩ {tail e, head e}
+  /-- Two quadrilaterals meet at most in common end points. -/
+  quad_quad : ∀ c c', c ≠ c' →
+    convexHull ℝ ({tail (overEdge c), head (overEdge c), tail (underEdge c),
+        head (underEdge c)} : Set (ℝ × ℝ)) ∩
+      convexHull ℝ ({tail (overEdge c'), head (overEdge c'), tail (underEdge c'),
+        head (underEdge c')} : Set (ℝ × ℝ)) ⊆
+      ({tail (overEdge c), head (overEdge c), tail (underEdge c), head (underEdge c)} :
+        Set (ℝ × ℝ)) ∩
+        {tail (overEdge c'), head (overEdge c'), tail (underEdge c'), head (underEdge c')}</code></pre></details></div>
+<p>A planar diagram code \(P\) <a class="ext" href="../index.html#B65801c37">[3, Definition EL 2.55]</a> with an orientation \(o\) is the combinatorial counterpart of a diagram. Informally, \((P,o)\) is <em>read off</em> \(D\) when it records the crossings of \(D\) and the way in which they are joined. The relation between drawn diagrams and codes belongs to <a class="ext" href="../index.html#paper-el-invariance">[3]</a>.</p>
+<div class="recall"><p>Two oriented codes <em>differ by an oriented Reidemeister move</em> of a given form when one of them is obtained from the other by an oriented move of that form <a class="ext" href="../index.html#B0f0b4748">[3, Definition EL 2.64]</a>, in either direction, subject to a condition on loops without crossings <a class="ext" href="../index.html#B46ad9d54">[3, Definition EL 2.65]</a>. That condition allows the diagram from which a curl or a bigon has been removed to have more such loops.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bebb47eb7">[3, Definition EL 2.66]</a></summary><div class="stmt exact"><p>Let \(\tau\) be an element of the disjoint union of \(\mathrm{Bool}\times\mathrm{Bool}\), \(\mathrm{Bool}\times\mathrm{Bool}\) and \(\mathrm{Bool}\times\mathrm{Bool}\times\mathrm{Bool}\). Let \(X\) and \(Y\) be planar diagram codes with orientations.</p>
+<p>The codes \(X\) and \(Y\) <em>differ by an oriented Reidemeister move of form \(\tau\)</em> if one of the following two cases holds.</p>
+<ol>
+<li>The code \(Y\) is obtained from \(X\) by an oriented move of form \(\tau\) <a class="ext" href="../index.html#B0f0b4748">[3, Definition EL 2.64]</a>, and the loops of \(Y\) are among those of \(X\) <a class="ext" href="../index.html#B46ad9d54">[3, Definition EL 2.65]</a>.</li>
+<li>The code \(X\) is obtained from \(Y\) by an oriented move of form \(\tau\), and the loops of \(X\) are among those of \(Y\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsOrientedReidemeisterMove</code> <span class="loc">Canon/Diagram/Reidemeister.lean:357–382</span></summary><pre><code>/-- The oriented diagrams `X` and `Y` differ by a Reidemeister move of a given oriented form: one
+of them is the other with a curl added (first move), with one strand pushed over another (second
+move), or with a strand moved across a crossing (third move).  The sixteen oriented forms (the
+moves with a direction on each strand: four of the first move, four of the second, eight of the
+third) are given by two, two or three booleans.  Directions away from the move are kept: those of
+the strands through the remaining crossings, and those of the components without crossings.  The
+diagram with the curl, or with the two crossings of the second move, has its components without
+crossings among those of the other diagram, each with its direction; the other diagram may have
+more of them, the strands that close up when the curl or the bigon is removed, and these may have
+either direction.  In a third move the two diagrams have equally many such components, with the
+same directions.
+
+* `(ccw, firstOver)`: the loop of the curl is passed counterclockwise iff `ccw`; the strand is
+  the over strand at its first passage of the crossing of the curl iff `firstOver`.
+* `(parallel, firstPositive)`: the two strands run the same way along the two sides of the face
+  between them iff `parallel`; the crossing of this face that the upper strand meets first is
+  positive iff `firstPositive`; the move keeps the genus of the surface.
+* `(tm, tb, mb)`: the triangle is bounded by a top, a middle and a bottom strand; the crossing
+  of the top with the middle strand is positive iff `tm`, that of the top with the bottom iff
+  `tb`, that of the middle with the bottom iff `mb`.
+
+See more: cdm-vassiliev-book p.21
+Convention: an oriented form is named by the turning sense, layers and crossing signs that the directions determine at the move, a move and its inverse having the same form; a component without crossings keeps its direction unless the move creates or removes it, and one that the move creates may have either direction, which the code of the other diagram does not determine. -/
+def IsOrientedReidemeisterMove (τ : Bool × Bool ⊕ Bool × Bool ⊕ Bool × Bool × Bool)
+    (X Y : Σ D : PD, D.Orientation) : Prop :=
+  (IsOrientedMove τ X Y ∧ LoopsAmong Y X) ∨ (IsOrientedMove τ Y X ∧ LoopsAmong X Y)</code></pre></details></div>
+<div class="recall"><p>A <em>parametrized link</em> with \(n\) components is a family of \(n\) smooth \(2\pi\)-periodic immersed curves that are injective up to the period and pairwise disjoint. The definition allows a general ambient manifold. We use it only in \(\mathbb R^3\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 17; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 18; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 20.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bbce15a85">[3, Definition EL 2.67]</a></summary><div class="stmt exact"><p>Let \(E\) be a normed real vector space, let \(H\) be a topological space, and let \(I\) be a model with corners on \(E\) with model space \(H\). Let \(M\) be a topological space with a charted-space structure over \(H\), and let \(n\) be a natural number.</p>
+<p>A <em>parametrized link</em> with \(n\) components in \(M\) consists of the following data and conditions.</p>
+<ol>
+<li>The space \(M\) is a smooth manifold: its charts are infinitely differentiably compatible.</li>
+<li>The space \(M\) is a Hausdorff space.</li>
+<li>For each \(i\in\{0,\dots,n-1\}\), a map \(\gamma_i\colon\mathbb R\to M\), the \(i\)-th component.</li>
+<li>Each \(\gamma_i\) is infinitely differentiable as a map from \(\mathbb R\) to \(M\).</li>
+<li>Each \(\gamma_i\) has period \(2\pi\).</li>
+<li>The differential of \(\gamma_i\) is non-zero at every real number \(t\).</li>
+<li>Suppose \(\gamma_i(s)=\gamma_j(t)\). Then \(i=j\) and \(s-t=2\pi m\) for some integer \(m\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Knot.Link</code> <span class="loc">Canon/Knot/Basic.lean:39–69</span></summary><pre><code>/-- A parametrized link with `n` components in a Hausdorff smooth manifold `M` modelled on `I`: a
+smooth embedding of the disjoint union of `n` circles into `M`.  The ambient space is part of the
+notion: `M` is a smooth manifold and a Hausdorff space (the fields `isManifold` and `t2Space`; a
+space that is not one carries no link), so that smoothness of a curve does not depend on the
+charts and an injective immersion of the circles is an embedding.  The `i`-th circle is
+`ℝ / 2πℤ`, so the `i`-th component is a smooth `2π`-periodic curve `toFun i : ℝ → M`; its
+differential vanishes nowhere, and two parameters (on the same or on different components) have
+the same image only if they are the same point of the same circle.  The number `n` of components
+may be zero (the empty link); a parametrized knot is a link with one component.
+
+See more: cdm-vassiliev-book p.17
+See more: cdm-vassiliev-book p.18
+See more: cdm-vassiliev-book p.20
+Convention: the parametrizing circle is `ℝ` modulo `2π`, as for the circle `{(cos t, sin t)}`; the ambient space is any Hausdorff smooth manifold, of any dimension and possibly with boundary, the source's case being `ℝ³`; the number of components may be zero. -/
+structure Link (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
+    (n : ℕ) where
+  /-- The ambient space is a smooth manifold: its charts are smoothly compatible. -/
+  [isManifold : IsManifold I ∞ M]
+  /-- The ambient space is a Hausdorff space. -/
+  [t2Space : T2Space M]
+  /-- The `i`-th component, as a periodic curve. -/
+  toFun (i : Fin n) : ℝ → M
+  /-- Each component is a smooth curve. -/
+  contMDiff' (i : Fin n) : ContMDiff 𝓘(ℝ, ℝ) I ∞ (toFun i)
+  /-- Each component has period `2π`. -/
+  periodic' (i : Fin n) : Function.Periodic (toFun i) (2 * Real.pi)
+  /-- The differential of each component vanishes nowhere. -/
+  mfderiv_ne_zero' (i : Fin n) (t : ℝ) : mfderiv 𝓘(ℝ, ℝ) I (toFun i) t ≠ 0
+  /-- Distinct points of the circles have distinct images. -/
+  injective' (i j : Fin n) (s t : ℝ) :
+    toFun i s = toFun j t → i = j ∧ ∃ k : ℤ, s - t = k * (2 * Real.pi)</code></pre></details></div>
+<div class="recall"><p>An oriented code is a <em>diagram of</em> a link \(L\) in \(\mathbb R^3\) when it is presented by a plane diagram of \(L\). Components are not numbered, and the direction of a component without crossings is not compared.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B80197740">[3, Definition EL 2.69]</a></summary><div class="stmt exact"><p>Let \(k\) be a natural number. Let \(P\) be a planar diagram code <a class="ext" href="../index.html#B65801c37">[3, Definition EL 2.55]</a> with an orientation \(o\). Let \(L\) be a parametrized link in \(\mathbb R^3\) with \(k\) components.</p>
+<p>The oriented code \((P,o)\) is a <em>diagram of</em> \(L\) if there is a plane diagram \(D\) with \(k\) components <a class="ext" href="../index.html#B5d3b257b">[3, Definition EL 2.59]</a> with two properties.</p>
+<ol>
+<li>The oriented code \((P,o)\) is presented by \(D\) (<code>Presents</code>). That is, \(P\) is the code of \(D\) and \(o\) records the directions of its components.</li>
+<li>The diagram \(D\) is a diagram of \(L\) in the sense of <a class="ext" href="../index.html#B701ba167">[3, Definition EL 2.68]</a>.</li>
+</ol>
+<p>The components of the code are not numbered. The direction of a component without crossings is not compared with \(D\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsDiagramOf</code> <span class="loc">Canon/Diagram/Presents.lean:86–96</span></summary><pre><code>/-- The oriented code `(P, o)` is a diagram of the link `L` in `ℝ³`: it is the code of a plane
+diagram of `L`, that is of the vertical projection of some parametrized link isotopic to `L`, with
+the higher branch passing over at every crossing.  The direction `o` of the code is the direction
+of `L`; the components of a code are not numbered.
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: cdm-vassiliev-book p.21
+Convention: a link stands for its isotopy class, as in the source, so the projected link is any link isotopic to L whose vertical projection is regular; L is directed by its parametrization and o records this direction, and a diagram of the undirected link is a code with some such o. -/
+def IsDiagramOf (P : PD) (o : P.Orientation)
+    (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k) : Prop :=
+  ∃ D : PlaneDiagram k, P.Presents o D ∧ D.IsDiagramOf L</code></pre></details></div>
+<div class="recall"><p>The <em>mirror image</em> \(P^{!}\) of a code \(P\) has the same crossings, edges and loops, with over and under exchanged.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ozsvath-szabo-knot-invariants">Ozsváth and Szabó (2002)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B573774a7">[3, Definition EL 2.57]</a></summary><div class="stmt exact"><p>Let \(D\) be a planar diagram code <a class="ext" href="../index.html#B65801c37">[3, Definition EL 2.55]</a>. The <em>mirror image</em> \(D^{!}\) has the same crossings, the same map \(\mathrm{edge}\) and the same number of loops as \(D\).</p>
+<p>Its labelling \(\mathrm{isOver}'\) is the complement of that of \(D\). That is, \(\mathrm{isOver}'(d)=\neg\,\mathrm{isOver}(d)\) for every dart \(d\).</p>
+<p>The definition verifies that over and under darts still alternate around each crossing.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.mirror</code> <span class="loc">Canon/Diagram/Basic.lean:323–329</span></summary><pre><code>/-- The mirror image of a diagram: over and under are exchanged at every crossing.
+
+See more: ozsvath-szabo-knot-invariants p.2 -/
+def mirror (D : PD) : PD :=
+  { D with
+    isOver := fun d =&gt; !D.isOver d
+    isOver_rot := fun c i =&gt; by rw [D.isOver_rot c i] }</code></pre></details></div>
+<p><em>Complexes and homology.</em> A state \(r\) of a drawn diagram \(D\) <a class="ext" href="../index.html#B2225f8cb">[3, Definition EL 2.47]</a> determines a resolution \(D_r\) <a class="ext" href="../index.html#Baa4f81d5">[3, Definition EL 2.48]</a>, which is a web. The chain module \(C^i(D)\) over \(k\) is the product of the state spaces of the resolutions of homological degree \(i\), and the differential <a class="ext" href="../index.html#B651f25e1">[2, Definition EL 3.11]</a> is a signed sum of maps induced by elementary foams <a class="ext" href="../index.html#paper-el-comparison">[2]</a>. We write \(H^{i,j}(D)\) for the equivariant foam homology <a class="ext" href="../index.html#B1c65cd58">[2, Definition EL 3.16]</a>, with coefficients in \(\mathbb Z\), and \(H_0^{i,j}(D;k)\) for the homology obtained by setting \(x_1=\dots=x_N=0\), with coefficients in \(k\). In Theorem C, \(H_0^{i,j}(D;\mathbb Q)\) is formed from the chains over \(\mathbb Q\). In Theorem D and Section 7 it is formed from the chains over \(\mathbb Z\), with the coefficients then extended to \(\mathbb Q\).</p>
+<div class="recall"><p>A <em>graded complex</em> over a \(k\)-algebra \(R\) consists of \(R\)-modules \(C_i\), each the direct sum of \(k\)-submodules \(P_{i,j}\), and \(R\)-linear differentials of homological degree one that square to zero and keep the internal degree \(j\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4; <a class="lit" href="#lit-loday-vallette-algebraic-operads">Loday and Vallette (2012)</a>, p. 36.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0e067335">[2, Definition EL 3.8]</a></summary><div class="stmt exact"><p>Let \(R\) and \(k\) be commutative rings with \(R\) a \(k\)-algebra. Let \(C_i\) be, for each integer \(i\), an abelian group that is a module over \(R\) and over \(k\), with \(k\) acting through \(R\) compatibly. Let \(d_{i,i'}\colon C_i\to C_{i'}\) be \(R\)-linear maps for all integers \(i\) and \(i'\). Let \(P_{i,j}\) be a \(k\)-submodule of \(C_i\) for all integers \(i\) and \(j\).</p>
+<p>The data are a <em>graded complex</em> when four conditions hold.</p>
+<ol><li>For every \(i\), the composite \(d_{i+1,i+2}\circ d_{i,i+1}\) is zero.</li>
+<li>For all \(i\) and \(j\), the image of \(P_{i,j}\) under \(d_{i,i+1}\), viewed as a \(k\)-linear map, lies in \(P_{i+1,j}\).</li>
+<li>For every \(i\), the module \(C_i\) is the internal direct sum of the submodules \(P_{i,j}\), for \(j\in\mathbb Z\).</li>
+<li>If \(i'\neq i+1\), then \(d_{i,i'}=0\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.IsGradedComplex</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Complex.lean:31–45</span></summary><pre><code>/-- Modules `C i`, maps `d i i'` and submodules `P i j`, the pieces of degree `j`, form a cochain
+complex of graded modules: two successive maps from `i` to `i + 1` to `i + 2` compose to zero, the
+maps have degree zero for the grading `j`, each `C i` is the direct sum of its pieces, and a map
+`d i i'` with `i' ≠ i + 1` is zero.
+
+See more: bar-natan-khovanov-2002 p.4
+See more: loday-vallette-algebraic-operads p.36
+Convention: the differential raises the height by one and has degree 0 for the second grading; modules over commutative rings replace vector spaces, and the pieces are submodules over a ring below that of the maps, as for modules over a graded algebra. -/
+def IsGradedComplex {R k : Type*} [CommRing R] [CommRing k] [Algebra k R] {C : ℤ → Type*}
+    [∀ i, AddCommGroup (C i)] [∀ i, Module R (C i)] [∀ i, Module k (C i)]
+    [∀ i, IsScalarTower k R (C i)] (d : ∀ i i', C i →ₗ[R] C i')
+    (P : ∀ i, ℤ → Submodule k (C i)) : Prop :=
+  (∀ i, (d (i + 1) (i + 1 + 1)).comp (d i (i + 1)) = 0) ∧
+    (∀ i j, (P i j).map ((d i (i + 1)).restrictScalars k) ≤ P (i + 1) j) ∧
+    (∀ i, DirectSum.IsInternal (P i)) ∧ ∀ i i', i' ≠ i + 1 → d i i' = 0</code></pre></details></div>
+<div class="recall"><p>The <em>\(\mathfrak{gl}_N\) invariant</em> of \(D\) is \[\langle D\rangle_N=\sum_r(-1)^{h(r)}q^{\mathrm{sh}(r)}\langle D_r\rangle_{\mathrm{MOY}},\] where \(\langle D_r\rangle_{\mathrm{MOY}}\) is the Murakami–Ohtsuki–Yamada evaluation. Let \(\epsilon_c=\pm1\) be the sign of the crossing \(c\). Then \(h(r)=-\sum_c\epsilon_c r_c\) and \(\mathrm{sh}(r)=\sum_c\epsilon_c(b_c+r_c)\). Here \(b_c=a(N-a)\) if both colours at \(c\) are \(a\), and \(b_c=-\min(a,b)\) if they are \(a\neq b\).</p><p class="srcl"><span class="lead">See more.</span> Murakami, Ohtsuki, Yamada, Homfly polynomial via an invariant of colored plane graphs, §5; <a class="lit" href="#lit-khovanov-sl3-link-homology">Khovanov (2004)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B72ed7d91">[2, Definition EL 3.7]</a></summary><div class="stmt exact"><p>Let \(D\) be a drawn diagram. Let \(N\) be a natural number. The <em>\(\mathfrak{gl}_N\) invariant</em> of \(D\) is the following element of \(\mathbb Z[q,q^{-1}]\).</p>
+\[ \sum_{r}(-1)^{h(r)}\,q^{\mathrm{sh}(r)}\,\langle D_r\rangle_{\mathrm{MOY}}. \]
+<ol><li>The sum runs over all states \(r\) of \(D\), given by <a class="ext" href="../index.html#B2225f8cb">[3, Definition EL 2.47]</a>.</li>
+<li>The homological degree is \(h(r)=-\sum_c\epsilon_c\,r_c\), where \(\epsilon_c\) is \(1\) at a positive crossing and \(-1\) at a negative one.</li>
+<li>The shift is \(\mathrm{sh}(r)=\sum_c\epsilon_c\,(b_c+r_c)\), where \(b_c\) is the base shift of \(c\). The base shift is \(a(N-a)\) if the left and right colours of \(c\) both equal \(a\), and \(-\min(a,b)\) if they are \(a\) and \(b\) with \(a\neq b\).</li>
+<li>The factor \(\langle D_r\rangle_{\mathrm{MOY}}\) is the MOY evaluation of the resolution \(D_r\), given by <code>moyEvaluation</code> and <a class="ext" href="../index.html#Baa4f81d5">[3, Definition EL 2.48]</a>.</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.DrawnDiagram.colouredMOYInvariant</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/ColouredInvariant.lean:50–63</span></summary><pre><code>/-- The `gl_N` invariant of a coloured link diagram by the calculus of Murakami, Ohtsuki and
+Yamada: over all choices of a ladder at each crossing, the sum of the evaluations of the webs,
+with a sign for the parity of the homological degree and the power of `q` of the choice.  With
+every colour `1` it satisfies the skein relation of quantum `sl(N)`, and a circle of colour `k`
+has the quantum binomial `[N choose k]` as its value.  It is the invariant of the mirror image by
+the crossing formula of Murakami, Ohtsuki and Yamada, with their framing factor and their signs
+(`GlFoam.DrawnDiagram.colouredMOYInvariant_eq_moyInvariant`).
+
+See more: Murakami, Ohtsuki, Yamada, Homfly polynomial via an invariant of colored plane graphs, §5
+See more: khovanov-sl3-link-homology p.6
+Convention: a crossing of colours a, b is Σ_r (-1)^r q^(ε(c+r)) Γ_r, ε = ±1 the sign of the library's skein relation of quantum sl(n) (mirror of Khovanov–Rozansky's), c = a(N-a) for a = b (framing removed), else -min(a,b); MOY's constant sign for a ≠ b is omitted, such crossings being paired. -/
+noncomputable def colouredMOYInvariant (N : ℕ) : LaurentPolynomial ℤ :=
+  ∑ r : D.State, LaurentPolynomial.C (((D.stateDegree r).negOnePow : ℤˣ) : ℤ) *
+    LaurentPolynomial.T (D.stateShift N r) * (D.resolution r).moyEvaluation N</code></pre></details></div>
+<div class="recall"><p>The <em>Khovanov–Rozansky homology</em> \(H_N^{i,j}(P,o)\) of an oriented code is a rational vector space. It is the direct sum, over the two parities, of the cohomology in degree \(i\) of the degree \(j\) part of a complex <a class="ext" href="../index.html#Bc3bc350d">[2, Definition EL 3.32]</a> obtained from matrix factorizations. Khovanov and Rozansky (2008) take one parity, where the sum of both is taken here. The crossing that they call positive is taken here to have writhe \(-1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-rozansky-matrix-factorizations-i">Khovanov and Rozansky (2008)</a>, p. 83; <a class="lit" href="#lit-khovanov-rozansky-matrix-factorizations-i">Khovanov and Rozansky (2008)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bd5b686e6">[2, Definition EL 3.33]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number, let \(D\) be a planar diagram code with an orientation \(o\), and let \(i\) and \(j\) be integers.</p>
+<p>The <em>Khovanov–Rozansky homology</em> \(H_n^{i,j}(D)\) is a \(\mathbb Q\)-vector space. It is the direct sum of two spaces.</p>
+<ol>
+<li>The cohomology in cohomological degree \(i\) of the complex of vector spaces <a class="ext" href="../index.html#Bc3bc350d">[2, Definition EL 3.32]</a> with parity \(0\) and degree \(j\).</li>
+<li>The cohomology in cohomological degree \(i\) of the same complex with parity \(1\) and degree \(j\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovRozansky.linkHomology</code> <span class="loc">Canon/KhovanovRozansky/LinkHomology.lean:48–66</span></summary><pre><code>/-- The Khovanov–Rozansky homology `Hₙ^{i,j}(D)` of an oriented link diagram `D`, a rational
+vector space: the cohomology in cohomological degree `i` of the complex `C(D)`, reduced to a
+complex of graded rational vector spaces by taking the cohomology of its factorizations, in the
+degree `j` of the internal grading.  The cohomology of a factorization is the sum of its
+cohomology spaces in the two parities.
+
+The diagram is marked once on every arc between two crossings.  A component without crossings
+carries no mark: it is one of the circles without crossings and without marks to which the
+complex `C(D)` gives the factor `A⟨1⟩`, so that the diagram of the unknot without crossings has
+the homology `A⟨1⟩`.  By Proposition 35 of the source another choice of marks gives isomorphic
+spaces.  The source takes `n` positive; for `n = 0` the same formulas are used, and then the
+homology of the unknot is zero.
+
+See more: khovanov-rozansky-matrix-factorizations-i p.83
+See more: khovanov-rozansky-matrix-factorizations-i p.11
+Convention: one mark on each arc between two crossings, none on a circle without crossings, which gets the factor `A⟨1⟩` of `KhovanovRozansky.complex`; both parities of the cohomology are summed, the source finding it in one; crossing signs as in `complex`; `n = 0`, outside the source, by the same formulas. -/
+noncomputable def linkHomology (n : ℕ) (D : Diagram.PD) (o : D.Orientation) (i j : ℤ) :
+    ModuleCat ℚ :=
+  ModuleCat.of ℚ (((linkComplex n D o 0 j).homology i) × ((linkComplex n D o 1 j).homology i))</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the evaluation, on which the state spaces and the foam complex rest.</p>
+<div class="res theorem" id="r-B5d36cd8a"><p class="rhead"><b>Theorem A <span class="alt">(Theorem EL 1.1)</span>.</b></p><div class="stmt"><p>Let \(F\) be a closed decorated foam and let \(N\) be a natural number. Then \(\langle F\rangle_N\) is the image, in the field of fractions of \(\mathbb Z[x_1,\dots,x_N]\), of a symmetric polynomial in \(\mathbb Z[x_1,\dots,x_N]\).</p></div></div><p class="note">The exact statement also records that the vertices of the foam may be taken from any set with decidable equality.</p><p class="srcl"><span class="lead">See more.</span> Robert, Wagner (2020), A closed formula for the evaluation of foams, p. 26 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Robert and Wagner (2020, first public in 2017). We state it for foams described combinatorially by triangles, with decorations that need not be homogeneous.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality and let \(N\) be a natural number. Let \(F\) be a decorated foam with vertices in \(\alpha\). Suppose the underlying foam of \(F\) is closed, by <a class="ext" href="../index.html#Bf9fc759f">[1, Definition EL 1.51]</a>. Then there is a polynomial \(p\) in \(\mathbb Z[x_1,\dots,x_N]\) that is symmetric. Its image in the field of fractions of \(\mathbb Z[x_1,\dots,x_N]\) equals the evaluation \(\langle F\rangle_N\), given by <a class="ext" href="../index.html#Bec5746f4">[1, Definition EL 1.60]</a>.</p></div><p class="src"><a href="../index.html#B5d36cd8a">Open Theorem EL 1.1 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>GlFoam.exists_isSymmetric_algebraMap_eq_evaluation_proved</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Evaluation/Proofs.lean:20–43</span></summary><pre><code>/-- **Robert–Wagner, Proposition 2.18**, proved.
+
+Route: the transposition lemma, that exchanging neighbouring pigments exchanges the variables in
+the value of a colouring, is `GlFoam.DecoratedFoam.colourValue_permute_swap`, with the identities
+for Euler characteristics and circles it needs in `GlFoam.Colouring.eulerChar_bichrome` and
+`GlFoam.Colouring.circles_eq_cycles_emod_two`; its corollary, symmetry, is
+`GlFoam.DecoratedFoam.permuteVars_evaluation`.  The parity of positive circles with a third
+pigment under a Kempe move is `GlFoam.Colouring.even_positiveCircleCount_kempe_other`, and the
+sign of a move is `GlFoam.Colouring.even_sign_kempe`.  The locality of the Euler characteristic
+under a move is `GlFoam.eulerChar_symmDiff` with
+`GlFoam.Colouring.half_eulerChar_kempe`, and the cancellation on a class is
+`GlFoam.DecoratedFoam.evaluation_mem_regularAlong`.  The passage from one diagonal to a polynomial
+is `LinkPoly.FoamEvaluation.exists_isSymmetric_algebraMap_eq`.  Departures: foams are triangulated
+and need not lie in space, the local behaviour of circles coming from the compatibility of the
+cyclic orders (`GlFoam.Foam.exists_sector`); a Kempe move is taken on any union of components,
+so the sign rule needs no induction over components;
+decorations need not be homogeneous. -/
+theorem exists_isSymmetric_algebraMap_eq_evaluation_proved {α : Type} [DecidableEq α] (N : ℕ)
+    (F : DecoratedFoam α) (hF : F.toFoam.IsClosed) :
+    ∃ p : MvPolynomial (Fin N) ℤ, p.IsSymmetric ∧
+      algebraMap (MvPolynomial (Fin N) ℤ) (FractionRing (MvPolynomial (Fin N) ℤ)) p =
+        F.evaluation N :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The polynomiality criterion <a class="ext" href="../index.html#B3662719c">[1, Proposition EL 1.4]</a> reduces the theorem to a sign rule for exchanging two neighbouring pigments on part of a coloured foam. That sign rule is <a class="ext" href="../index.html#B8cbaf49c">[1, Proposition EL 1.8]</a>. Section 4 describes both.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We apply <a class="ext" href="../index.html#B3662719c">[1, Proposition EL 1.4]</a>, which proves the claim once a sign rule for Kempe moves of the first two pigments is known.</p>
+<p>That sign rule asks for the following. Let \(a&lt;b\) be pigments such that every other pigment \(k\) satisfies \(a&lt;k\) exactly when \(b&lt;k\). Let \(c\) be a colouring and let \(A\) be Kempe closed for \(a\) and \(b\). Then \(s(F,c')-s(F,c)-\lfloor\chi(A)/2\rfloor\) is even, where \(c'\) is the Kempe move of \(c\) on \(A\).</p>
+<p>This is exactly the sign rule <a class="ext" href="../index.html#B8cbaf49c">[1, Proposition EL 1.8]</a>, applied to the closed foam \(F\) with the given \(a\), \(b\), \(c\) and \(A\).</p>
+<p>Hence the hypothesis of <a class="ext" href="../index.html#B3662719c">[1, Proposition EL 1.4]</a> holds for every \(N\), and that result gives the symmetric polynomial \(p\) with integer coefficients whose image is \(\langle F\rangle_N\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/FoamEvaluation/Evaluation/Proofs.lean:20–43</span></summary><pre><code>  F.exists_isSymmetric_of_kempeSign hF N fun _ _ hab hside _ _ hA =&gt;
+    Colouring.even_sign_kempe hF hab hside hA</code></pre></details>
+<p><em>Remark.</em> Robert and Wagner (2020) already state that the evaluation is a symmetric polynomial and that its coefficients are integers. Theorem A expresses this as membership in \(\mathbb Z[x_1,\dots,x_N]^{S_N}\). The decorations are assumed to have integer coefficients, but they need not be homogeneous. As in Robert and Wagner (2020), a Kempe move may be made on any union of components at once.</p>
+<p>The second theorem makes the complex of a diagram into a link invariant.</p>
+<div class="res theorem" id="r-Bced36bba"><p class="rhead"><b>Theorem B <span class="alt">(Theorem EL 2.2)</span>.</b></p><div class="stmt"><p>Let \(N\geq2\), and let \(D\) and \(D'\) be uncoloured drawn diagrams.</p><ol><li>The chains \(C^i(D)\) over \(\mathbb Z\), with their differential and internal grading, form a graded complex over \(\Lambda_N(\mathbb Z)\).</li><li>Suppose oriented codes \((P,o)\) and \((P',o')\) are read off \(D\) and \(D'\), and differ by an oriented Reidemeister move of any form. Then the complexes of \(D\) and \(D'\) over \(\mathbb Z\) are chain homotopy equivalent by maps and homotopies that keep the internal degree. The same holds for the complexes at \(x_1=\dots=x_N=0\) with coefficients in \(\mathbb Z\).</li><li>Suppose oriented codes \((P,o)\) and \((P',o')\) are read off \(D\) and \(D'\), and are both diagrams of one parametrized link in \(\mathbb R^3\). Then both equivalences of (2) hold. Moreover, for all integers \(i\) and \(j\), there are isomorphisms of \(\mathbb Z\)-modules \[H^{i,j}(D)\cong H^{i,j}(D'),\qquad H_0^{i,j}(D;\mathbb Z)\cong H_0^{i,j}(D';\mathbb Z).\]</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Khovanov (2004), sl(3) link homology, pdf p. 6.</p><p class="firstp"><b>Remark.</b> As best we can tell, this rests on the work of Robert and Wagner (2020, first public in 2017), who point out that invariance follows from the local relations of their evaluation. With other foam evaluations, Khovanov (2004, first public in 2003) had treated \(N=3\), Mackaay, Stošić and Vaz (2009, first public in 2007) \(N\geq4\) over \(\mathbb Q\), and Queffelec and Rose (2016, first public in 2014) all \(N\geq2\) over \(\mathbb Z\). Robert and Wagner apply the computations of Queffelec and Rose to their evaluation.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(N\geq 2\) be a natural number. Write \(\Lambda_N(\mathbb Z)\) for the ring of symmetric polynomials in \(x_1,\dots,x_N\) with integer coefficients. Then the following three statements hold.</p>
+<ol>
+<li>Let \(D\) be a drawn diagram <a class="ext" href="../index.html#B85896873">[3, Definition EL 2.43]</a> all of whose segments have colour \(1\). Then its chains \(C^i(D)\) over \(\mathbb Z\), with the differential and the pieces of each internal degree \(j\), form a graded complex over \(\Lambda_N(\mathbb Z)\) in the sense of <a class="ext" href="../index.html#B0e067335">[2, Definition EL 3.8]</a>.</li>
+<li>Let \(D\) and \(D'\) be drawn diagrams. Let \(P\) and \(P'\) be planar diagram codes with orientations \(o\) and \(o'\). Let \(\tau\) be a form of oriented Reidemeister move.
+<br/>Suppose every segment of \(D\) and of \(D'\) has colour \(1\). Suppose the code \((P,o)\) is read off \(D\) and the code \((P',o')\) is read off \(D'\). Suppose \((P,o)\) and \((P',o')\) differ by an oriented Reidemeister move of form \(\tau\), as in <a class="ext" href="../index.html#Bebb47eb7">[3, Definition EL 2.66]</a>.
+<br/>Then the complexes of \(D\) and \(D'\) over \(\mathbb Z\) are chain homotopy equivalent by maps and homotopies that keep the internal degree. The complexes obtained by setting \(x_1=\dots=x_N=0\), with coefficients in \(\mathbb Z\), are chain homotopy equivalent in the same way.</li>
+<li>Let \(n\) be a natural number and let \(L\) be a parametrized link in \(\mathbb R^3\) with \(n\) components <a class="ext" href="../index.html#Bbce15a85">[3, Definition EL 2.67]</a>. Let \(D\), \(D'\), \(P\), \(P'\), \(o\) and \(o'\) be as in the previous item.
+<br/>Suppose every segment of \(D\) and of \(D'\) has colour \(1\). Suppose \((P,o)\) is read off \(D\) and \((P',o')\) is read off \(D'\). Suppose \((P,o)\) and \((P',o')\) are both diagrams of \(L\), as in <a class="ext" href="../index.html#B80197740">[3, Definition EL 2.69]</a>.
+<br/>Then the two chain homotopy equivalences of the previous item hold. In addition, the following holds for all integers \(i\) and \(j\).
+<br/>The equivariant foam homologies \(H^{i,j}(D)\) and \(H^{i,j}(D')\) over \(\mathbb Z\) are isomorphic as \(\mathbb Z\)-modules. The homologies of \(D\) and \(D'\) at \(x_1=\dots=x_N=0\), with coefficients in \(\mathbb Z\), are also isomorphic as \(\mathbb Z\)-modules.</li>
+</ol></div><p class="src"><a href="../index.html#Bced36bba">Open Theorem EL 2.2 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>GlFoam.homotopyEquivalent_of_reidemeisterMove_proved</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Homology/Proofs/Invariance.lean:32–85</span></summary><pre><code>/-- **Foam state spaces give a link homology**, proved.
+
+Route: Khovanov's Theorem 1 and Corollary 1, move by move as in his Section 5. The complex is
+`GlFoam.DrawnDiagram.isComplex`. The curls are `GlFoam.gradedHomotopyEquivalent_of_first`,
+splitting off the smoothed circle by dots, his Proposition 7
+(`GlFoam.CurlMaps.exists_splitting_up`). The second moves, his Propositions 10 and 11, are
+`GlFoam.gradedHomotopyEquivalent_of_secondParallel`, where the digon is taken apart by
+`GlFoam.DrawnDiagram.IsParallelBigon.roundMap_involutive`, and
+`GlFoam.gradedHomotopyEquivalent_of_secondAntiMove`, where the square of states is taken apart by
+`GlFoam.BigonSquare.fst_total`; both contract to the diagram pulled straight. For the third move,
+his Proposition 12, one case suffices, as he remarks
+(`Diagram.PD.IsOrientedReidemeisterMove.orientedReidemeisterEquivalent_braidlike`), and it is
+`GlFoam.DrawnDiagram.gradedHomotopyEquivalent_of_flips` with
+`GlFoam.DrawnDiagram.IsBraidWord.hasMatchedCubes`. The corollary is
+`GlFoam.invariant_of_isDiagramOf`, by Reidemeister's theorem on codes
+(`Diagram.PD.IsDiagramOf.orientedReidemeisterEquivalent`).
+Departures: the moves are read on codes, so equal codes are compared first
+(`GlFoam.gradedHomotopyEquivalent_of_isoCarrying`) and the other oriented forms are reduced to the
+curls, the two second moves and the all-positive third move
+(`GlFoam.gradedHomotopyEquivalent_of_forms`); both sides of that third move sit in one ambient
+diagram with a bigon, where their cubes are matched through a computed local model of four
+crossings; the signs of the steps are shown to square to one rather than computed. -/
+theorem homotopyEquivalent_of_reidemeisterMove_proved (N : ℕ) (hN : 2 ≤ N) :
+    (∀ D : DrawnDiagram, (∀ e, D.colour e = 1) →
+      IsGradedComplex (R := MvPolynomial.symmetricSubalgebra (Fin N) ℤ)
+        (C := D.Chain N ℤ) (D.differential N ℤ) (D.chainPart N ℤ)) ∧
+    (∀ (D D' : DrawnDiagram) (P P' : Diagram.PD) (o : P.Orientation) (o' : P'.Orientation)
+      (τ : Bool × Bool ⊕ Bool × Bool ⊕ Bool × Bool × Bool),
+      (∀ e, D.colour e = 1) → (∀ e, D'.colour e = 1) → D.IsCodedBy P o → D'.IsCodedBy P' o' →
+      Diagram.PD.IsOrientedReidemeisterMove τ ⟨P, o⟩ ⟨P', o'⟩ →
+      DrawnDiagram.GradedHomotopyEquivalent N ℤ D D' ∧
+        DrawnDiagram.SpecialHomotopyEquivalent N ℤ ℤ D D') ∧
+    ∀ {n : ℕ} (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+      (D D' : DrawnDiagram) (P P' : Diagram.PD) (o : P.Orientation) (o' : P'.Orientation),
+      (∀ e, D.colour e = 1) → (∀ e, D'.colour e = 1) → D.IsCodedBy P o → D'.IsCodedBy P' o' →
+      P.IsDiagramOf o L → P'.IsDiagramOf o' L →
+      DrawnDiagram.GradedHomotopyEquivalent N ℤ D D' ∧
+        DrawnDiagram.SpecialHomotopyEquivalent N ℤ ℤ D D' ∧
+        ∀ i j : ℤ, Nonempty (D.foamHomology N ℤ i j ≃ₗ[ℤ] D'.foamHomology N ℤ i j) ∧
+          Nonempty (D.specialHomology N ℤ ℤ i j ≃ₗ[ℤ] D'.specialHomology N ℤ ℤ i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Item (1) is the general fact that the differential squares to zero and keeps the internal degree. Invariance under the basic forms of the moves is <a class="own" href="#r-B6092ac01">Theorem EL 2.1</a>. Its hypothesis on cubes is verified by finding a braid word \(1212\) of positive crossings among the five local crossings, since the cubes at such a word split and match. All other oriented forms reduce to the basic ones. Equivalences keeping the degree pass to the complexes at zero <a class="ext" href="../index.html#B19d8a07c">[2, Definition EL 3.19]</a>. For two diagrams of one link, one uses Reidemeister's theorem for codes. The proofs of the lemmas on braid words, of the reduction of the forms and of Reidemeister's theorem for codes are not set out here. Section 6 says what each of them gives.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first prepare three auxiliary statements, and then prove the three items.</p>
+<p>The first is about codes. Uncoloured diagrams whose codes are isomorphic have homotopy equivalent complexes over \(\mathbb Z\), keeping the degrees. This is the lemma on isomorphic codes.</p>
+<p>The second is about basic forms. Let \(\tau\) be a curl form, a second-move form, or the third move with three positive crossings. Then diagrams whose codes differ by a move of form \(\tau\) are graded homotopy equivalent, by <a class="own" href="#r-B6092ac01">Theorem EL 2.1</a>.</p>
+<p>That result needs the cube hypothesis. We verify it as follows. Let \(D\), \(D_p\), \(m\), \(b\) and \(g\) be as in the hypothesis, with the five local crossings listed.</p>
+<p>By the lemma <a class="ref leanonly">GlFoam.DrawnDiagram.BigonInsertion.isBraidWord</a>, four of the five local crossings form a braid word \(1212\). The lower and the upper places are all positive, so both triples of the word are positive, by <a class="ref leanonly">GlFoam.DrawnDiagram.isPositive_three</a>.</p>
+<p>The cubes at a braid word of positive crossings split and match, by <a class="ref leanonly">GlFoam.DrawnDiagram.IsBraidWord.hasMatchedCubes</a>. This is the conclusion required by the cube hypothesis.</p>
+<p>The third is about all moves. Diagrams that differ by a move of any form \(\tau\) are graded homotopy equivalent, by <a class="ref leanonly">GlFoam.gradedHomotopyEquivalent_of_forms</a>. Its inputs are the statement on isomorphic codes and the statement on basic forms.</p>
+<p>The reason is that the other oriented forms reduce to the curls, the two second moves and the all-positive third move, up to a change of the codes by isomorphism.</p>
+<p>Now item 1. The chains of a diagram all of whose segments have colour \(1\) form a graded complex over \(\Lambda_N(\mathbb Z)\). The general fact that the differential squares to zero, has degree zero, and vanishes away from consecutive degrees gives this directly.</p>
+<p>For item 2, let the codes be read off \(D\) and \(D'\) and differ by a move of form \(\tau\). The third auxiliary statement gives a graded homotopy equivalence between the complexes of \(D\) and \(D'\).</p>
+<p>Equivalences keeping the degree are carried to the complexes at \(x_1=\dots=x_N=0\) with coefficients in \(\mathbb Z\), by <a class="ref leanonly">GlFoam.DrawnDiagram.GradedHomotopyEquivalent.special</a>. So the special complexes are equivalent in the same way, by <a class="ext" href="../index.html#B19d8a07c">[2, Definition EL 3.19]</a>.</p>
+<p>For item 3, let \((P,o)\) and \((P',o')\) both be diagrams of \(L\), as in <a class="ext" href="../index.html#B80197740">[3, Definition EL 2.69]</a>. By Reidemeister's theorem on codes, they are joined by a sequence of moves and isomorphisms.</p>
+<p>The lemma on invariance for diagrams of one link applies, taking coefficients in \(\mathbb Z\) and the statements on codes and moves as input. It gives the two equivalences and, in each bidegree, the two isomorphisms of homology, as required, by <a class="ref leanonly">GlFoam.invariant_of_isDiagramOf</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/FoamEvaluation/Homology/Proofs/Invariance.lean:32–85</span></summary><pre><code>  have hcode := fun (D D' : DrawnDiagram) (P P' : PD) (o : P.Orientation) (o' : P'.Orientation)
+    hD hD' hP hP' hi =&gt; gradedHomotopyEquivalent_of_isoCarrying N (D := D) (D' := D') (P := P)
+      (P' := P') (o := o) (o' := o') hD hD' hP hP' hi
+  have hform := fun τ hτ =&gt; gradedHomotopyEquivalent_of_basicForm (τ := τ) hN
+    (fun _ hDp _ _ b _ _ hga hlo hup =&gt;
+      (b.isBraidWord hga).hasMatchedCubes hDp N (DrawnDiagram.isPositive_three hlo hup)) hτ
+  have hmove := fun (D D' : DrawnDiagram) (P P' : PD) (o : P.Orientation) (o' : P'.Orientation)
+    (τ : Bool × Bool ⊕ Bool × Bool ⊕ Bool × Bool × Bool) hD hD' hP hP' hm =&gt;
+    gradedHomotopyEquivalent_of_forms hcode hform (D := D) (D' := D') (P := P) (P' := P') (o := o)
+      (o' := o') (τ := τ) hD hD' hP hP' hm
+  ⟨fun D _ =&gt; D.isComplex N ℤ, fun D D' P P' o o' τ hD hD' hP hP' hm =&gt;
+    ⟨hmove D D' P P' o o' τ hD hD' hP hP' hm, (hmove D D' P P' o o' τ hD hD' hP hP' hm).special ℤ⟩,
+    fun _ _ _ _ _ _ _ hD hD' hP hP' hL hL' =&gt;
+    invariant_of_isDiagramOf hcode hmove hD hD' hP hP' hL hL' ℤ⟩</code></pre></details>
+<p><em>Remark.</em> Theorem B is restricted to uncoloured links. Khovanov (2004) treats the case of \(\mathfrak{sl}_3\) over \(\mathbb Z\), and Mackaay and Vaz (2007) its universal form. Queffelec and Rose (2016) prove invariance over \(\mathbb Z\) for all \(N\geq2\), and Robert and Wagner (2020) apply their computations to the evaluation used here. The proof outlined here follows Khovanov's treatment move by move. It differs in reading the moves on codes, and in comparing the two sides of the third move inside one larger diagram.</p>
+<p>The third theorem says in which sense the complex categorifies the link polynomial. Here colours are allowed and the coefficients are rational.</p>
+<div class="res theorem" id="r-B2ced1204"><p class="rhead"><b>Theorem C <span class="alt">(Theorem EL 3.4)</span>.</b></p><div class="stmt"><p>Let \(N\geq2\), and let \(D\) be a drawn diagram whose colours are all at most \(N-1\).</p><ol><li>The chains \(C^i(D)\) over \(\mathbb Q\), with their differential and internal grading, form a graded complex over \(\Lambda_N(\mathbb Q)\).</li><li>There is a map \(p\colon\mathbb Z\to\mathbb Z[q,q^{-1}]\), non-zero at only finitely many integers, such that each \(C^i(D)\) is free of finite rank with graded rank \(p(i)\), and \[\sum_i(-1)^i p(i)=\langle D\rangle_N.\]</li><li>Each \(H_0^{i,j}(D;\mathbb Q)\) is finite dimensional over \(\mathbb Q\), only finitely many of these spaces are non-zero, and \[\sum_{i,j}(-1)^i\dim_{\mathbb Q}H_0^{i,j}(D;\mathbb Q)\,q^j=\langle D\rangle_N.\]</li></ol></div></div><p class="note">The exact statement lists the three assertions of item (2) separately.</p><p class="srcl"><span class="lead">See more.</span> Khovanov (2004), sl(3) link homology, pdf p. 6.</p><p class="firstp"><b>Remark.</b> As best we can tell, this follows from the work of Robert and Wagner (2020, first public in 2017), who showed that their state spaces categorify the calculus of Murakami, Ohtsuki and Yamada. Khovanov (2004, first public in 2003) had earlier treated the uncoloured case \(N=3\), and Mackaay, Stošić and Vaz (2009, first public in 2007) the uncoloured case \(N\geq4\), with different constructions of the foam theory. Queffelec and Rose (2016, first public in 2014) had treated links with colours.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(N\geq 2\) be a natural number. Let \(D\) be a drawn diagram <a class="ext" href="../index.html#B85896873">[3, Definition EL 2.43]</a> whose segments all have colours at most \(N-1\). Write \(\Lambda_N(\mathbb Q)\) for the ring of symmetric polynomials in \(x_1,\dots,x_N\) with rational coefficients.</p>
+<p>Then the following five statements hold.</p>
+<ol>
+<li>The chains \(C^i(D)\) over \(\mathbb Q\), with the differential and the pieces of each internal degree \(j\), form a graded complex over \(\Lambda_N(\mathbb Q)\) in the sense of <a class="ext" href="../index.html#B0e067335">[2, Definition EL 3.8]</a>.</li>
+<li>There is a map \(p\) from \(\mathbb Z\) to \(\mathbb Z[q,q^{-1}]\) that is non-zero at only finitely many integers.</li>
+<li>For each integer \(i\), the chain module \(C^i(D)\) is free of finite rank with graded rank \(p(i)\).</li>
+<li>The sum \(\sum_i(-1)^i\,p(i)\) equals the \(\mathfrak{gl}_N\) invariant \(\langle D\rangle_N\) of the coloured diagram.</li>
+<li>For all integers \(i\) and \(j\), the homology \(H^{i,j}(D)\) at \(x_1=\dots=x_N=0\), with coefficients in \(\mathbb Q\), is finite dimensional over \(\mathbb Q\). Only finitely many pairs \((i,j)\) have non-zero homology. The sum over all pairs \((i,j)\) of \((-1)^i\dim_{\mathbb Q}H^{i,j}(D)\,q^{j}\) equals \(\langle D\rangle_N\).</li>
+</ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The hypotheses \(N\geq 2\) and colours at most \(N-1\) are marked in the Lean as unused, but they remain hypotheses of the statement.</p><p class="src"><a href="../index.html#B2ced1204">Open Theorem EL 3.4 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>GlFoam.gradedEulerChar_eq_colouredMOYInvariant_proved</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Homology/Proofs/EulerCharacteristic.lean:26–61</span></summary><pre><code>/-- **Foam link homology categorifies the `gl_N` invariant**, proved.
+
+Route: Robert–Wagner: the state spaces of the webs categorify the calculus of Murakami, Ohtsuki and
+Yamada, and a chain module is a sum of shifted state spaces of resolutions.  Their relations are
+`Brick.hasDualFamilies_merge` (digon), `Brick.hasDualFamilies_slide` (associativity) and
+`Brick.hasDualFamilies_switch_window` (square); their lemma that the relations compute every web
+is `ColumnWord.BrickMoves.of_hasSweep` with `ColumnWord.BrickMoves.of_isClosedWord`.  For `N = 3`
+the relations are Khovanov's Propositions 7 to 9, from which his Corollary 2 has the rank of the
+state space of a web.  The Euler characteristic is `DrawnDiagram.finsum_chainRank` and, at zero,
+`DrawnDiagram.eulerChar_specialHomology`; the complex is `DrawnDiagram.isComplex`.
+Departures: the relations are proved only as transfers of homogeneous dual families
+(`HasFoamRelation`), with non-vanishing determinants in place of their idempotents, so no sign or
+Schur polynomial is computed; the webs are first moved onto brick webs
+(`isTraceInvariant_hasDualFamilies`), where their cycle move becomes a lift by `N`
+(`Brick.hasDualFamilies_web_lift`); a basis comes from dual families by
+`HasDualFamilies.hasHomogeneousBasis`. -/
+theorem gradedEulerChar_eq_colouredMOYInvariant_proved (N : ℕ) (_hN : 2 ≤ N) (D : DrawnDiagram)
+    (_hD : ∀ e, D.colour e ≤ N - 1) :
+    IsGradedComplex (R := MvPolynomial.symmetricSubalgebra (Fin N) ℚ)
+        (C := D.Chain N ℚ) (D.differential N ℚ) (D.chainPart N ℚ) ∧
+    (∃ p : ℤ → LaurentPolynomial ℤ, (Function.support p).Finite ∧
+      (∀ i, D.HasChainRank N ℚ i (p i)) ∧
+      ∑ᶠ i : ℤ, LaurentPolynomial.C ((i.negOnePow : ℤˣ) : ℤ) * p i =
+        D.colouredMOYInvariant N) ∧
+    (∀ i j : ℤ, FiniteDimensional ℚ (D.specialHomology N ℚ ℚ i j)) ∧
+    {x : ℤ × ℤ | Nontrivial (D.specialHomology N ℚ ℚ x.1 x.2)}.Finite ∧
+    ∑ᶠ x : ℤ × ℤ, LaurentPolynomial.C
+        (((x.1.negOnePow : ℤˣ) : ℤ) * (Module.finrank ℚ (D.specialHomology N ℚ ℚ x.1 x.2) : ℤ)) *
+      LaurentPolynomial.T x.2 = D.colouredMOYInvariant N :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Every resolution of \(D\) has dual families of foams, by a step described in Section 5 and not set out here. Hence its state space has a homogeneous basis <a class="own" href="#r-B5616090b">Proposition EL 1.69</a>. The chain modules are therefore free, and the graded rank of \(C^i(D)\) is the sum, over the states of homological degree \(i\), of the shifted web evaluations that occur in the definition of \(\langle D\rangle_N\) <a class="ext" href="../index.html#B72ed7d91">[2, Definition EL 3.7]</a>. A further step, also not set out here, passes to the homology at zero.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>First we show that every resolution of \(D\) has a homogeneous basis. Let \(r\) be a state. The web \(D_r\) has dual families, by <a class="ref leanonly">GlFoam.DrawnDiagram.hasDualFamilies_resolution_of_moves</a>, which requires two properties.</p>
+<p>The first is that having dual families is kept by subdividing a web and by redrawing it with the same sequence of events in a sweep, which is <a class="ref leanonly">GlFoam.isTraceInvariant_hasDualFamilies</a>. The second is that having dual families passes through all moves of brick webs, which is <a class="ref leanonly">GlFoam.Brick.brickMoves_hasDualFamilies</a>.</p>
+<p>A web with dual families has a homogeneous basis, by <a class="own" href="#r-B5616090b">Proposition EL 1.69</a>. So \(D_r\) has a homogeneous basis for every state \(r\).</p>
+<p>Item 1 holds because the chains over \(\mathbb Q\) form a graded complex. The differential squares to zero, has degree zero, and vanishes away from consecutive degrees. Call this fact \(h\).</p>
+<p>For items 2 to 4 we take for \(p\) the graded rank \(\mathrm{chainRank}\), that is, \(p(i)=\sum_q^{\,\mathrm{shift}}\langle D_r\rangle_{\mathrm{MOY}}\) summed over the states of homological degree \(i\). This is defined in <a class="ref leanonly">GlFoam.DrawnDiagram.chainRank</a>.</p>
+<p>It is non-zero at only finitely many integers, by <a class="ref leanonly">GlFoam.DrawnDiagram.finite_support_chainRank</a>. This is item 2.</p>
+<p>Item 3 holds because the chains are free with this graded rank, when every resolution has a homogeneous basis. This is <a class="ref leanonly">GlFoam.DrawnDiagram.hasChainRank_chainRank</a>.</p>
+<p>For item 4, the alternating sum of the graded ranks is the \(\mathfrak{gl}_N\) invariant, by <a class="ref leanonly">GlFoam.DrawnDiagram.finsum_chainRank</a>, which is \(\langle D\rangle_N\) of <a class="ext" href="../index.html#B72ed7d91">[2, Definition EL 3.7]</a>.</p>
+<p>Item 5 holds by the Euler characteristic lemma at zero, <a class="ref leanonly">GlFoam.DrawnDiagram.eulerChar_specialHomology</a>. It needs the homogeneous bases of the resolutions and the fact \(h\). It states finite dimensionality, finiteness of the set of non-zero pairs, and the equality with the invariant.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/FoamEvaluation/Homology/Proofs/EulerCharacteristic.lean:26–61</span></summary><pre><code> by
+  have hb : ∀ r : D.State, HasHomogeneousBasis N (D.resolution r) := fun r =&gt;
+    (D.hasDualFamilies_resolution_of_moves N (isTraceInvariant_hasDualFamilies N)
+      (Brick.brickMoves_hasDualFamilies N) r).hasHomogeneousBasis
+  have hc := D.isComplex N ℚ
+  exact ⟨hc, ⟨D.chainRank N, D.finite_support_chainRank N,
+    D.hasChainRank_chainRank N hb, D.finsum_chainRank N⟩,
+    D.eulerChar_specialHomology N hb hc⟩</code></pre></details>
+<p><em>Remarks.</em> The hypotheses \(N\geq2\) and colours at most \(N-1\) are not used in the formal proof, but they remain part of the statement. The sums are taken over their supports, which the theorem shows to be finite; by convention such a sum would be \(0\) if the support were infinite <a class="ext" href="../index.html#B1cd1b588">[2, Theorem EL 3.2]</a>.</p>
+<p>The equality in Theorem C is with \(\langle D\rangle_N\) as normalised in Section 2. For components of different colours, the crossing formula used here matches the framing-independent quantum \(\mathfrak{sl}_N\) invariant only up to a power of \(q\) in the linking numbers. Agreement with that invariant is therefore claimed only up to such a factor, both for the chains and for the homology at zero. Compared with the crossing formula of Murakami, Ohtsuki and Yamada, ours is that of the mirror image. It includes a framing correction at crossings of equal colours, and it omits a constant sign at crossings of different colours. Without colours, the case \(N=3\) is treated by Khovanov (2004) and the case \(N\geq4\) by Mackaay, Stošić and Vaz (2009). Queffelec and Rose (2016) treat links with colours.</p>
+<p>The last theorem compares the foam theory with the theory defined by matrix factorizations.</p>
+<div class="res theorem" id="r-Bf08c3641"><p class="rhead"><b>Theorem D <span class="alt">(Theorem EL 3.6)</span>.</b></p><div class="stmt"><p>Let \(N\geq1\). There are signs \(a,b\in\{1,-1\}\) such that one of the following two statements holds for all parametrized links \(L\) in \(\mathbb R^3\), all oriented codes \((P,o)\) that are diagrams of \(L\), and all uncoloured drawn diagrams \(D\) off which \((P,o)\) is read.</p><ol><li>The chains of \(D\) over \(\mathbb Z\) form a graded complex over \(\Lambda_N(\mathbb Z)\), and for all integers \(i\) and \(j\) there is an isomorphism of \(\mathbb Q\)-vector spaces \[H_0^{i,j}(D;\mathbb Q)\cong H_N^{ai,bj}(P,o).\]</li><li>For every orientation \(o'\) of the mirror image \(P^{!}\) that has the same outgoing darts as \(o\), the chains of \(D\) over \(\mathbb Z\) form a graded complex over \(\Lambda_N(\mathbb Z)\), and for all integers \(i\) and \(j\) there is an isomorphism of \(\mathbb Q\)-vector spaces \[H_0^{i,j}(D;\mathbb Q)\cong H_N^{ai,bj}(P^{!},o').\]</li></ol></div></div><p class="note">The signs, and the alternative that holds, are the same for all links.</p><p class="srcl"><span class="lead">See more.</span> Khovanov, Rozansky (2008), Matrix factorizations and link homology, pdf p. 12.</p><p class="firstp"><b>Remark.</b> As best we can tell, this comparison is due, for the foam theory used here, to Queffelec and Rose (2016, first public in 2014) together with Robert and Wagner (2020, first public in 2017). For earlier foam theories it was proved by Mackaay and Vaz (2008) for \(N=3\), and by Mackaay, Stošić and Vaz (2009) for \(N\geq4\), both first public in 2007. Our statement is for colour \(1\) and over \(\mathbb Q\), and leaves open the signs of the gradings and a possible mirror image.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(N\geq 1\) be a natural number. Then there are units \(a\) and \(b\) of \(\mathbb Z\), that is \(a,b\in\{1,-1\}\), such that one of the following two statements holds.</p>
+<ol>
+<li>Let \(n\) be a natural number and let \(L\) be a parametrized link in \(\mathbb R^3\) with \(n\) components <a class="ext" href="../index.html#Bbce15a85">[3, Definition EL 2.67]</a>. Let \(P\) be a planar diagram code with an orientation \(o\). Let \(D\) be a drawn diagram <a class="ext" href="../index.html#B85896873">[3, Definition EL 2.43]</a>.
+<br/>Suppose \((P,o)\) is a diagram of \(L\) <a class="ext" href="../index.html#B80197740">[3, Definition EL 2.69]</a>, every segment of \(D\) has colour \(1\), and the code \((P,o)\) is read off \(D\).
+<br/>Then the chains of \(D\) over \(\mathbb Z\) form a graded complex over \(\Lambda_N(\mathbb Z)\) <a class="ext" href="../index.html#B0e067335">[2, Definition EL 3.8]</a>. Moreover, for all integers \(i\) and \(j\), the homology \(H^{i,j}(D)\) at \(x_1=\dots=x_N=0\) with coefficients in \(\mathbb Q\) is isomorphic as a \(\mathbb Q\)-vector space to \(H_N^{ai,bj}(P,o)\) of <a class="ext" href="../index.html#Bd5b686e6">[2, Definition EL 3.33]</a>.</li>
+<li>Let \(n\), \(L\), \(P\), \(o\) and \(D\) be as in the first statement, with the same hypotheses.
+<br/>Let \(o'\) be an orientation of the mirror image \(P^{!}\) <a class="ext" href="../index.html#B573774a7">[3, Definition EL 2.57]</a> with \(o'.\mathrm{out}(x)=o.\mathrm{out}(x)\) for every dart \(x\) of \(P\).
+<br/>Then the chains of \(D\) over \(\mathbb Z\) form a graded complex over \(\Lambda_N(\mathbb Z)\). Moreover, for all integers \(i\) and \(j\), the homology \(H^{i,j}(D)\) at \(x_1=\dots=x_N=0\) with coefficients in \(\mathbb Q\) is isomorphic as a \(\mathbb Q\)-vector space to \(H_N^{ai,bj}(P^{!},o')\).</li>
+</ol>
+<p>The units \(a\) and \(b\) are chosen before \(n\), \(L\), \(P\) and \(D\), so they are the same for all links.</p></div><p class="src"><a href="../index.html#Bf08c3641">Open Theorem EL 3.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>GlFoam.specialHomology_equiv_linkHomology_proved</code> <span class="loc">Canon/LinkPoly/FoamEvaluation/Homology/Proofs/Comparison.lean:28–73</span></summary><pre><code>/-- **Foam homology agrees with Khovanov–Rozansky homology**, proved: in the same degrees, without
+mirror.
+
+Route: Khovanov and Rozansky give only the other side (`KhovanovRozansky.linkHomology`), and the
+invariance of the foam complex is `homotopyEquivalent_of_reidemeisterMove_proved`; the
+comparison itself is proved here.  By Alexander's theorem and both invariances it suffices to treat
+the drawn closure of a braid word (`nonempty_specialHomology_equiv_linkHomology_of_closures`).
+There the Khovanov–Rozansky homology is the homology of a cube of trace quotients of Bott–Samelson
+bimodules (`Vinyl.nonempty_linkHomology_linearEquiv_traceCube`), the state space of a resolution at
+zero is the same quotient (`Vinyl.HasPieces.exists_traceEquiv` with
+`BraidDrawing.hasPieces_resolutionFrames`), and the membrane of a step is the map of the changed
+letter (`BraidDrawing.row_invariantsMap_step`).
+Departures: the published comparison, by Queffelec and Rose and for this evaluation by Robert and
+Wagner, rests on local relations of foams and on the uniqueness of the link homology of a
+categorical skew Howe duality, which are not used; no matrix factorisation of a web is compared with
+a foam state space; for `N = 1` the chains are computed directly
+(`DrawnDiagram.nonempty_specialHomology_one_equiv_linkHomology`); integral coefficients are made
+rational by `DrawnDiagram.nonempty_specialHomology_rat`. -/
+theorem specialHomology_equiv_linkHomology_proved (N : ℕ) (hN : 1 ≤ N) :
+    ∃ a b : ℤˣ,
+      (∀ {n : ℕ} (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+        (P : Diagram.PD) (o : P.Orientation) (D : DrawnDiagram),
+        P.IsDiagramOf o L → (∀ e, D.colour e = 1) → D.IsCodedBy P o →
+        IsGradedComplex (R := MvPolynomial.symmetricSubalgebra (Fin N) ℤ)
+          (C := D.Chain N ℤ) (D.differential N ℤ) (D.chainPart N ℤ) ∧
+        ∀ i j : ℤ, Nonempty
+          (D.specialHomology N ℤ ℚ i j ≃ₗ[ℚ]
+          KhovanovRozansky.linkHomology N P o (a * i) (b * j))) ∨
+      (∀ {n : ℕ} (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+        (P : Diagram.PD) (o : P.Orientation) (D : DrawnDiagram),
+        P.IsDiagramOf o L → (∀ e, D.colour e = 1) → D.IsCodedBy P o →
+        IsGradedComplex (R := MvPolynomial.symmetricSubalgebra (Fin N) ℤ)
+          (C := D.Chain N ℤ) (D.differential N ℤ) (D.chainPart N ℤ) ∧
+        ∀ o' : P.mirror.Orientation,
+          (∀ x : Fin P.numCrossings × ZMod 4, o'.out x = o.out x) → ∀ i j : ℤ,
+          Nonempty (D.specialHomology N ℤ ℚ i j ≃ₗ[ℚ]
+            KhovanovRozansky.linkHomology N P.mirror o' (a * i) (b * j))) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Take \(a=b=1\) and prove the first alternative. The comparison theorem <a class="ext" href="../index.html#Bf6d164a8">[2, Theorem EL 3.5]</a> gives the graded complex and the isomorphisms, provided that for \(N\geq2\) the foam complexes of any two diagrams of a link are graded homotopy equivalent over \(\mathbb Z\). This is item (3) of <a class="own" href="#r-Bced36bba">Theorem EL 2.2</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We take \(a=1\) and \(b=1\), and show that the first statement holds. These units are chosen before \(n\), \(L\), \(P\) and \(D\), as required.</p>
+<p>Let \(L\), \(P\), \(o\) and \(D\) be given, with \((P,o)\) a diagram of \(L\), every segment of \(D\) of colour \(1\), and \((P,o)\) read off \(D\).</p>
+<p>We apply the statement <a class="ext" href="../index.html#Bf6d164a8">[2, Theorem EL 3.5]</a> with this \(N\). It needs an invariance hypothesis. If \(2\le N\), then for every link and every two diagrams of it the foam complexes must be graded homotopy equivalent over \(\mathbb Z\).</p>
+<p>This is the third item of <a class="own" href="#r-Bced36bba">Theorem EL 2.2</a>, applied for \(N\ge2\) to the two diagrams. Its first conclusion is the required graded homotopy equivalence.</p>
+<p>With this hypothesis the statement gives two results. The chains of \(D\) over \(\mathbb Z\) form a graded complex. For all \(i\) and \(j\), there is a \(\mathbb Q\)-linear isomorphism from the homology at zero to \(H_N^{i,j}(P,o)\).</p>
+<p>The first result is the first claim of the statement to be proved. For the second, the degrees are \(1\cdot i\) and \(1\cdot j\), which equal \(i\) and \(j\).</p>
+<p>So the isomorphism of the previous step is exactly an isomorphism to \(H_N^{ai,bj}(P,o)\). This proves the first alternative.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/LinkPoly/FoamEvaluation/Homology/Proofs/Comparison.lean:28–73</span></summary><pre><code> by
+  refine ⟨1, 1, Or.inl fun {_} L P o D hP hD hc =&gt; ?_⟩
+  have h := nonempty_specialHomology_equiv_linkHomology_of_invariance N hN
+    (fun h2 {_} L D D' P P' o o' hD hD' hP hP' hL hL' =&gt;
+      ((homotopyEquivalent_of_reidemeisterMove_proved N h2).2.2
+        L D D' P P' o o' hD hD' hP hP' hL hL').1)
+    L P o D hP hD hc
+  refine ⟨h.1, fun i j =&gt; ?_⟩
+  rw [Units.val_one, one_mul, one_mul]
+  exact h.2 i j</code></pre></details>
+<p><em>Remarks.</em> The proof gives more than the statement: with the conventions used here no sign change and no mirror image are needed. This depends on taking the crossing that Khovanov and Rozansky call positive to have writhe \(-1\); with the other handedness the second alternative would hold. The statement leaves the matching of gradings loose because conventions for mirrors and signs differ in the literature. The link \(L\) enters only through the hypothesis that the code is a diagram of it <a class="ext" href="../index.html#Be70bd2c8">[2, Theorem EL 3.3]</a>. The comparison is for uncoloured links, after the variables have been set to zero and the coefficients taken in \(\mathbb Q\).</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> First stage: the evaluation is a polynomial</h2>
+<p>The definitions leave the evaluation of a closed foam as a sum of rational functions, and the first task is to show that its poles cancel. This stage is carried out in <a class="ext" href="../index.html#paper-el-evaluation">[1]</a>.</p>
+<p>Two properties are needed. The first is symmetry. Exchanging two neighbouring variables corresponds to renaming two pigments in every colouring, and this gives the invariance of the sum <a class="ext" href="../index.html#B481f15c9">[1, Proposition EL 1.6]</a>. The second is the absence of a pole along the diagonal where two neighbouring variables coincide <a class="ext" href="../index.html#Bea07dfae">[1, Proposition EL 1.24]</a>. A single term of the sum may have such a pole, so the terms must be compared with one another.</p>
+<p>The comparison uses Kempe moves. Given a colouring and two pigments \(a\) and \(b\), one considers the bichrome surface belonging to these pigments and exchanges \(a\) and \(b\) on a union of its components. The precise notion is as follows.</p>
+<div class="recall"><p>Let \(c\) be a colouring and let \(A\) be a finite set of triangles that is Kempe closed for \(a\) and \(b\) <a class="ext" href="../index.html#Bd1e78798">[1, Definition EL 1.14]</a>. The <em>Kempe move</em> of \(c\) on \(A\) is the colouring obtained by exchanging \(a\) and \(b\) as \(A\) prescribes <a class="ext" href="../index.html#B8ce8b9fd">[1, Definition EL 1.15]</a>. That \(A\) is Kempe closed ensures that the condition at the bindings is preserved.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3f6207c8">[1, Definition EL 1.16]</a></summary><div class="stmt exact"><p>Let \(\alpha\) be a type with decidable equality, let \(F\) be a foam with vertices in \(\alpha\), and let \(N\) be a natural number. Let \(c\) be a colouring of \(F\), let \(a\) and \(b\) be pigments, and let \(A\) be a finite set of triangles that is Kempe closed for \(a\) and \(b\), by <a class="ext" href="../index.html#Bd1e78798">[1, Definition EL 1.14]</a>. The <em>Kempe move</em> of \(c\) on \(A\) is the colouring of \(F\) that sends each facet to its pigments after the exchange, by <a class="ext" href="../index.html#B8ce8b9fd">[1, Definition EL 1.15]</a>.</p>
+<p>The two conditions for a colouring are verified in the definition. The sets have the right number of elements because a transposition is injective. The union condition at thick sides holds because \(A\) is Kempe closed.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.Colouring.kempe</code> <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/KempeMove.lean:113–142</span></summary><pre><code>variable (c) in
+/-- The Kempe move on a union of components: `a` and `b` are exchanged there. -/
+noncomputable def kempe (hA : c.IsKempeClosed a b A) : Colouring N F := by
+  refine ⟨c.kempePigments a b A, fun f =&gt; ?_, fun s hs =&gt; ?_⟩
+  · unfold kempePigments
+    split_ifs
+    · rw [Finset.card_map, c.2.1]
+    · exact c.2.1 f
+  · classical
+    rw [kempePigments_facet hA, kempePigments_facet hA, kempePigments_facet hA]
+    have e1 := edge_prev hs.1
+    have e2 := (edge_prev (isBinding_prev hs.1)).trans e1
+    have near : ∀ x y : F.Side, edge F.vertex y = edge F.vertex x → x.1 ∈ A →
+        (if y.1 ∈ A then (c.pigments y.1).map (Equiv.swap a b).toEmbedding else c.pigments y.1) =
+          (c.pigments y.1).map (Equiv.swap a b).toEmbedding := by
+      intro x y he hx
+      split_ifs with hy
+      · rfl
+      · refine (map_swap_of_iff (not_not.1 fun h =&gt; hy ?_)).symm
+        rcases ends_of_edge_eq he with ⟨h', -⟩ | ⟨h', -⟩
+        · exact hA.2 _ hx _ ((mem_bichrome c a b).2 h) y.2 x.2 h'
+        · exact hA.2 _ hx _ ((mem_bichrome c a b).2 h) y.2 (x.2 + 1) h'
+    have hc : c.pigments (F.prev s).1 ∪ c.pigments (F.prev (F.prev s)).1 = c.pigments s.1 :=
+      c.2.2 s hs
+    by_cases h : ∃ x : F.Side, edge F.vertex x = edge F.vertex s ∧ x.1 ∈ A
+    · obtain ⟨x, hxe, hx⟩ := h
+      rw [near x _ (e1.trans hxe.symm) hx, near x _ (e2.trans hxe.symm) hx,
+        near x _ hxe.symm hx, ← Finset.map_union, hc]
+    · rw [if_neg fun h' =&gt; h ⟨_, e1, h'⟩, if_neg fun h' =&gt; h ⟨_, e2, h'⟩,
+        if_neg fun h' =&gt; h ⟨_, rfl, h'⟩, hc]</code></pre></details></div>
+<p>A Kempe move changes the denominator of a term in a controlled way <a class="ext" href="../index.html#paper-el-evaluation">[1]</a>. For cancellation one must also know how the sign of the term changes. Let \(s(F,c)\) be the integer whose parity determines the sign of the colouring \(c\). Let \(a&lt;b\) be pigments with no other pigment between them, let \(A\) be Kempe closed for \(a\) and \(b\), and let \(c'\) be the Kempe move of \(c\) on \(A\). For a closed foam, the sign rule <a class="ext" href="../index.html#B8cbaf49c">[1, Proposition EL 1.8]</a> gives \[s(F,c')-s(F,c)\equiv\left\lfloor\chi(A)/2\right\rfloor\pmod 2,\] where \(\chi(A)\) is the Euler characteristic attached to \(A\).</p>
+<p>The criterion <a class="ext" href="../index.html#B3662719c">[1, Proposition EL 1.4]</a> assembles these facts. It takes the sign rule as its hypothesis and concludes that the evaluation is the image of a symmetric polynomial with integer coefficients. Since the sign rule holds for every closed foam, Theorem A follows <a class="own" href="#r-B5d36cd8a">Theorem EL 1.1</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Second stage: state spaces and the Euler characteristic</h2>
+<p>The first stage provides a polynomial for every closed foam, and it remains to turn these polynomials into modules whose size can be computed. The bases of the state spaces are constructed in <a class="ext" href="../index.html#paper-el-evaluation">[1]</a>, and the Euler characteristic is computed in <a class="ext" href="../index.html#paper-el-comparison">[2]</a>.</p>
+<p>A foam into a web \(\Gamma\) and a foam out of \(\Gamma\) can be stacked, and the value of the stack defines a \(\Lambda_N(k)\)-bilinear pairing <a class="ext" href="../index.html#B778d8173">[1, Definition EL 1.63]</a>. The state space is the quotient by the kernel of this pairing <a class="ext" href="../index.html#B0a060e76">[1, Definition EL 1.64]</a>. From the definition alone it is not visible that the quotient is free, or what its rank is. The following notion provides a test.</p>
+<div class="recall"><p>A web \(\Gamma\) <em>has dual families</em> when there are integers \(d_1,\dots,d_n\), combinations \(u_a\) of foams into \(\Gamma\) of degree \(d_a\), and combinations \(v_a\) of foams out of \(\Gamma\) of degree \(-d_a\), with two properties. The matrix of pairings of the \(u_a\) with the \(v_b\) over \(\mathbb Q\) has non-zero determinant, and \(\sum_a q^{d_a}\) is the Murakami–Ohtsuki–Yamada evaluation of \(\Gamma\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B956ffed8">[1, Definition EL 1.66]</a></summary><div class="stmt exact"><p>Let \(N\) be a natural number and let \(\Gamma\) be a web. The web \(\Gamma\) <em>has dual families</em> when there are the following data. There are a natural number \(n\) and integers \(d_a\) for \(a&lt;n\). There are combinations \(u_a\) of foams from the empty web to \(\Gamma\), and combinations \(v_a\) of foams from \(\Gamma\) to the empty web. Four properties must hold.</p>
+<ol><li>For every \(a\), the combination \(u_a\) lies in the span of degree \(d_a\), by <a class="ext" href="../index.html#Bb733f14a">[1, Definition EL 1.65]</a>.</li>
+<li>For every \(a\), the combination \(v_a\) lies in the span of degree \(-d_a\).</li>
+<li>The \(n\times n\) matrix with entries the foam pairings of \(u_a\) and \(v_b\) over \(\mathbb Q\), by <a class="ext" href="../index.html#B778d8173">[1, Definition EL 1.63]</a>, has non-zero determinant.</li>
+<li>The MOY evaluation of \(\Gamma\) equals \(\sum_a q^{d_a}\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.HasDualFamilies</code> <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/DualFamilies.lean:29–37</span></summary><pre><code>/-- The web has homogeneous families into it and out of it, in opposite degrees summing to its
+MOY evaluation, that pair to a matrix of non-zero determinant. -/
+def HasDualFamilies (N : ℕ) (Γ : PlaneWeb) : Prop :=
+  ∃ (n : ℕ) (d : Fin n → ℤ) (u : Fin n → (FoamBetween PlaneWeb.empty Γ →₀ SymPoly N ℚ))
+    (v : Fin n → (FoamBetween Γ PlaneWeb.empty →₀ SymPoly N ℚ)),
+    (∀ a, u a ∈ foamSpanPart N PlaneWeb.empty Γ (d a)) ∧
+      (∀ a, v a ∈ foamSpanPart N Γ PlaneWeb.empty (-(d a))) ∧
+      (Matrix.of fun a b =&gt; foamPairing N ℚ Γ (u a) (v b)).det ≠ 0 ∧
+      Γ.moyEvaluation N = ∑ a, LaurentPolynomial.T (d a)</code></pre></details></div>
+<div class="recall"><p>The state space of \(\Gamma\) over \(\mathbb Q\) <em>has a homogeneous basis</em> when it has a finite basis over \(\Lambda_N(\mathbb Q)\) whose elements are homogeneous, with degrees that sum, as powers of \(q\), to the Murakami–Ohtsuki–Yamada evaluation of \(\Gamma\). In addition, if an element is homogeneous of degree \(j\), then its coordinates at basis elements of other degrees must have value zero at \(x_1=\dots=x_N=0\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B2bc2743b">[1, Definition EL 1.68]</a></summary><div class="stmt exact"><p>Let \(N\) be a natural number and let \(\Gamma\) be a web. The state space of \(\Gamma\) over \(\mathbb Q\) <em>has a homogeneous basis</em> when three conditions hold. There must be a natural number \(n\), a basis \(b\) of the state space over \(\Lambda_N(\mathbb Q)\) indexed by \(\{0,\dots,n-1\}\), and degrees \(\deg a\in\mathbb Z\), such that the following hold.</p>
+<ol><li>For every index \(a\), the basis element \(b_a\) lies in the piece of degree \(\deg a\).</li>
+<li>Let \(j\) be an integer, let \(x\) be an element of the piece of degree \(j\), and let \(a\) be an index with \(\deg a\neq j\). Then the value at zero of the coordinate of \(x\) at \(b_a\) is \(0\).</li>
+<li>The MOY evaluation of \(\Gamma\) equals \(\sum_a q^{\deg a}\).</li></ol>
+<p>The value at zero is given by <a class="ext" href="../index.html#B4cab8a77">[1, Definition EL 1.67]</a>, the state space by <a class="ext" href="../index.html#B0a060e76">[1, Definition EL 1.64]</a>, and the MOY evaluation by <code>moyEvaluation</code>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>GlFoam.HasHomogeneousBasis</code> <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/EulerSpecialChain.lean:32–39</span></summary><pre><code>/-- The state space of the web has a basis of homogeneous classes in which the coordinates of a
+homogeneous class vanish at zero away from its degree, with degrees summing to the MOY
+evaluation. -/
+def HasHomogeneousBasis (Γ : PlaneWeb) : Prop :=
+  ∃ (n : ℕ) (b : Module.Basis (Fin n) (SymPoly N ℚ) (StateSpace N ℚ Γ)) (deg : Fin n → ℤ),
+    (∀ a, b a ∈ StateSpace.part N ℚ Γ (deg a)) ∧
+      (∀ j, ∀ x ∈ StateSpace.part N ℚ Γ j, ∀ a, deg a ≠ j → evalZero N ℚ (b.repr x a) = 0) ∧
+      Γ.moyEvaluation N = ∑ a, LaurentPolynomial.T (deg a)</code></pre></details></div>
+<div class="res proposition" id="r-B5616090b"><p class="rhead"><b>Proposition EL 1.69.</b></p><div class="stmt"><p>Let \(N\) be a natural number and let \(\Gamma\) be a web that has dual families. Then the state space of \(\Gamma\) over \(\mathbb Q\) has a homogeneous basis.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(N\) be a natural number and let \(\Gamma\) be a web. Suppose \(\Gamma\) has dual families, by <a class="ext" href="../index.html#B956ffed8">[1, Definition EL 1.66]</a>. Then the state space of \(\Gamma\) over \(\mathbb Q\) has a homogeneous basis, by <a class="ext" href="../index.html#B2bc2743b">[1, Definition EL 1.68]</a>.</p></div><p class="src"><a href="../index.html#B5616090b">Open Proposition EL 1.69 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>GlFoam.HasDualFamilies.hasHomogeneousBasis</code> <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/GradedFamilies.lean:363–437</span></summary><pre><code>/-- **A basis from dual families.** -/
+theorem HasDualFamilies.hasHomogeneousBasis (h : HasDualFamilies N Γ) :
+    HasHomogeneousBasis N Γ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(u_a\), \(v_b\) and \(d_a\) be as in the definition of dual families <a class="ext" href="../index.html#B956ffed8">[1, Definition EL 1.66]</a>. The pairing of homogeneous elements is homogeneous <a class="ext" href="../index.html#B778d8173">[1, Definition EL 1.63]</a>, so the entry of the pairing matrix at \((a,b)\) has degree \(d_a-d_b\). Since the determinant is non-zero, the matrix has an inverse over \(\Lambda_N(\mathbb Q)\) with homogeneous entries. Combining the \(v_b\) with the entries of this inverse gives a family dual to the \(u_a\). Writing the pairing as a sum over the colourings of \(\Gamma\), whose number is \(n\), one shows that it expands in this dual pair. The homogeneous basis is built from the classes of the \(u_a\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ext" href="../index.html#B956ffed8">[1, Definition EL 1.66]</a>, we are given a number \(n\), degrees \(d_1,\dots,d_n\), combinations \(u_a\) of foams from \(\emptyset\) to \(\Gamma\) and combinations \(v_b\) of foams from \(\Gamma\) to \(\emptyset\). The \(u_a\) lie in the span of degree \(d_a\), by <a class="ext" href="../index.html#Bb733f14a">[1, Definition EL 1.65]</a>. The \(v_b\) lie in the span of degree \(-d_b\).</p>
+<p>The determinant of the matrix of pairings is non-zero, and the degrees \(d_a\) record the Murakami–Ohtsuki–Yamada value of \(\Gamma\). We build a homogeneous basis of the state space over \(\mathbb Q\) from the classes of the \(u_a\).</p>
+<p>Let \(P\) be the \(n\times n\) matrix over \(\Lambda_N(\mathbb Q)\) with entries the pairings of \(u_a\) with \(v_b\), by <a class="ext" href="../index.html#B778d8173">[1, Definition EL 1.63]</a>. The pairing of two homogeneous elements is homogeneous, of degree the sum of degrees.</p>
+<p>So the entry \(P_{ab}\) is homogeneous of degree \(d_a-d_b\). Since the determinant of \(P\) is non-zero, <a class="ref leanonly">GlFoam.exists_inverse_of_isSymDegree</a> gives a matrix \(Q\) with \(PQ=1\) whose entries \(Q_{ba}\) are homogeneous of degree \(d_b-d_a\).</p>
+<p>Define \(y_i=\sum_bQ_{bi}v_b\). Pairing is linear, so the pairing of any \(w\) with \(y_i\) equals \(\sum_b\langle w,v_b\rangle Q_{bi}\).</p>
+<p>Taking \(w=u_i\) and using \(PQ=1\), we obtain that the pairing of \(u_i\) with \(y_j\) is \(1\) if \(i=j\) and \(0\) otherwise. So the families \(u\) and \(y\) are dual.</p>
+<p>Next we show that the pairing expands in this dual pair: the pairing of \(w\) with \(z\) equals \(\sum_i\langle w,y_i\rangle\langle u_i,z\rangle\). We pass to colourings.</p>
+<p>Work over the fraction field of the polynomial ring. There the pairing of two foams is a dot product.</p>
+<p>It is the dot product of a row and a column indexed by the colourings of \(\Gamma\), by the formula for the pairing as a sum over colourings.</p>
+<p>Let \(U\) be the matrix whose rows are the colour rows of the \(u_i\), and \(Y\) the matrix whose columns are the colour columns of the \(y_j\). Duality says that \(UY=1\).</p>
+<p>The number of colourings of \(\Gamma\) equals \(n\), because the degrees record the Murakami–Ohtsuki–Yamada value <a class="ref leanonly">GlFoam.PlaneWeb.moyEvaluation</a>. So \(U\) and \(Y\) are square matrices of the same size.</p>
+<p>A square matrix with a right inverse has it as a left inverse, so \(YU=1\). For a row \(\rho\) and a column \(\gamma\) we then have \(\rho\cdot\gamma=\rho\,(YU)\,\gamma=(\rho Y)\cdot(U\gamma)\).</p>
+<p>This is the sum \(\sum_i\langle w,y_i\rangle\langle u_i,z\rangle\). The map from symmetric polynomials to the fraction field is injective, so the expansion holds for the polynomials themselves.</p>
+<p>Now duality and the expansion give a basis of the state space by <a class="ref leanonly">LinkPoly.UniversalConstruction.pairingBasis</a>. Its basis vectors are the classes of the \(u_i\), by <a class="ref leanonly">LinkPoly.UniversalConstruction.pairingBasis_apply</a>.</p>
+<p>It remains to check the two conditions on degrees. First, the class of \(u_a\) lies in the part of degree \(d_a\), by <a class="ref leanonly">GlFoam.StateSpace.part</a>. We prove this for every element of the span of degree \(d_a\) by induction on its definition.</p>
+<p>The class of zero lies in the part. A sum of two classes in the part lies in it. A generator, a product of a homogeneous polynomial and a homogeneous foam of the right degree, spans the part by definition.</p>
+<p>Second, let \(x\) be in the part of degree \(j\), and let \(a\) satisfy \(d_a\neq j\). We must show that the coordinate of \(x\) at \(a\) has constant coefficient \(0\).</p>
+<p>The part of degree \(j\) is spanned by classes of homogeneous products of this kind. So \(x\) is the class of some \(w\) in the span of degree \(j\).</p>
+<p>The coordinate of \(x\) at \(a\) is the pairing \(\langle w,y_a\rangle\). By the description of \(y_a\), it equals \(\sum_b\langle w,v_b\rangle Q_{ba}\).</p>
+<p>Each summand is homogeneous of degree \(j-d_b\) plus \(d_b-d_a\), that is, \(j-d_a\), by the rule that degrees add under products. A sum of elements of one degree has that degree.</p>
+<p>The degree \(j-d_a\) is not zero, so the constant coefficient of the coordinate vanishes by <a class="ref leanonly">GlFoam.IsSymDegree.constantCoeff_eq_zero</a>. This proves the second condition and gives the homogeneous basis.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/GradedFamilies.lean:363–437</span></summary><pre><code> by
+  classical
+  obtain ⟨n, d, u, v, hu, hv, hdet, hmoy⟩ := h
+  set P : Matrix (Fin n) (Fin n) (SymPoly N ℚ) :=
+    Matrix.of fun a b =&gt; foamPairing N ℚ Γ (u a) (v b) with hPdef
+  have hP : ∀ a b, IsSymDegree (P a b) (d a - d b) := fun a b =&gt; by
+    rw [sub_eq_add_neg]
+    exact isSymDegree_foamPairing (hu a) (hv b)
+  obtain ⟨Q, hPQ, hQ⟩ := exists_inverse_of_isSymDegree P d hP hdet
+  let y : Fin n → (FoamBetween Γ PlaneWeb.empty →₀ SymPoly N ℚ) := fun i =&gt; ∑ b, Q b i • v b
+  have hy : ∀ w i, foamPairing N ℚ Γ w (y i) = ∑ b, foamPairing N ℚ Γ w (v b) * Q b i :=
+    fun w i =&gt; by
+      rw [show y i = ∑ b, Q b i • v b from rfl, map_sum]
+      refine Finset.sum_congr rfl fun b _ =&gt; ?_
+      rw [map_smul, smul_eq_mul, mul_comm]
+  have hdual : ∀ i j, foamPairing N ℚ Γ (u i) (y j) = if i = j then 1 else 0 := fun i j =&gt; by
+    rw [hy, ← Matrix.one_apply, ← hPQ, Matrix.mul_apply]
+    rfl
+  set U : Matrix (Fin n) {γ // γ ∈ Γ.colourings N} (FractionRing (MvPolynomial (Fin N) ℚ)) :=
+    Matrix.of fun i =&gt; colourRow N (u i)
+  set Y : Matrix {γ // γ ∈ Γ.colourings N} (Fin n) (FractionRing (MvPolynomial (Fin N) ℚ)) :=
+    Matrix.of fun γ i =&gt; colourColumn N (y i) γ
+  have hUY : U * Y = 1 := by
+    ext i j
+    rw [Matrix.mul_apply, Matrix.one_apply]
+    refine (foamPairing_colour (u i) (y j)).symm.trans ?_
+    rw [hdual]
+    split_ifs &lt;;&gt; simp
+  have hYU : Y * U = 1 :=
+    (Matrix.mul_eq_one_comm_of_equiv (Fintype.equivFinOfCardEq (card_colourings_eq hmoy)).symm).1
+      hUY
+  have hexp : ∀ w z, foamPairing N ℚ Γ w z =
+      ∑ i, foamPairing N ℚ Γ w (y i) * foamPairing N ℚ Γ (u i) z := fun w z =&gt; by
+    refine symPolyMap_injective N ?_
+    rw [map_sum, foamPairing_colour]
+    simp only [map_mul, foamPairing_colour]
+    calc colourRow N w ⬝ᵥ colourColumn N z
+        = Matrix.vecMul (colourRow N w) (Y * U) ⬝ᵥ colourColumn N z := by
+          rw [hYU, Matrix.vecMul_one]
+      _ = Matrix.vecMul (colourRow N w) Y ⬝ᵥ Matrix.mulVec U (colourColumn N z) := by
+          rw [← Matrix.vecMul_vecMul, ← Matrix.dotProduct_mulVec]
+      _ = _ := rfl
+  refine ⟨n, LinkPoly.UniversalConstruction.pairingBasis (foamPairing N ℚ Γ) u y hdual hexp, d,
+    fun a =&gt; ?_, fun j x hx a hne =&gt; ?_, hmoy⟩
+  · rw [LinkPoly.UniversalConstruction.pairingBasis_apply]
+    refine foamSpanPart_induction
+      (P := fun w =&gt; Submodule.Quotient.mk w ∈ StateSpace.part N ℚ Γ (d a)) ?_ ?_ ?_ (hu a)
+    · rw [Submodule.Quotient.mk_zero]
+      exact zero_mem _
+    · intro w w' hw hw'
+      rw [Submodule.Quotient.mk_add]
+      exact add_mem hw hw'
+    · intro p m F hp hF hd
+      refine Submodule.subset_span ⟨p, m, F, hp, hF, hd, ?_⟩
+      rw [StateSpace.foamClass, ← Submodule.Quotient.mk_smul, Finsupp.smul_single_one]
+  · have hle : StateSpace.part N ℚ Γ j ≤ (foamSpanPart N PlaneWeb.empty Γ j).map
+        ((LinearMap.ker (foamPairing N ℚ Γ)).mkQ.restrictScalars ℚ) := Submodule.span_le.2 &lt;| by
+      rintro _ ⟨p, m, F, hp, hF, hd, rfl⟩
+      refine ⟨Finsupp.single F p, Submodule.subset_span ⟨p, m, F, hp, hF, hd, rfl⟩, ?_⟩
+      rw [LinearMap.restrictScalars_apply, Submodule.mkQ_apply, StateSpace.foamClass,
+        ← Submodule.Quotient.mk_smul, Finsupp.smul_single_one]
+    obtain ⟨w, hw, rfl⟩ := hle hx
+    have hrepr : (LinkPoly.UniversalConstruction.pairingBasis (foamPairing N ℚ Γ) u y hdual
+        hexp).repr (Submodule.Quotient.mk w) a = foamPairing N ℚ Γ w (y a) := by
+      simp [LinkPoly.UniversalConstruction.pairingBasis,
+        LinkPoly.UniversalConstruction.coordinates]
+    rw [LinearMap.restrictScalars_apply, Submodule.mkQ_apply, hrepr]
+    refine IsSymDegree.constantCoeff_eq_zero (m := j - d a) ?_ (sub_ne_zero.2 (Ne.symm hne))
+    rw [hy]
+    refine IsSymDegree.sum _ _ fun b _ =&gt; ?_
+    have := (isSymDegree_foamPairing hw (hv b)).mul (hQ b a)
+    convert this using 1
+    ring</code></pre></details>
+<p>To apply this result to a diagram, one needs dual families for all its resolutions. The proof of Theorem C obtains them from two facts: having dual families is kept by subdividing a web and by redrawing it with the same sequence of events in a sweep, and it passes through all the moves of a class of webs assembled from elementary pieces. These two facts, and the deduction from them that every resolution has dual families, are not set out here. The moves correspond to the digon, associativity and square relations and the cycle move of Robert and Wagner (2020). Here the relations serve only to transfer dual families, and non-vanishing determinants take the place of explicit idempotents. The same moves also give an integral version of this stage, a duality for every resolution, which the third stage uses. It is not set out here either.</p>
+<p>Theorem C now follows by counting. For each homological degree \(i\), let \(p(i)\) be the sum of the shifted evaluations of the resolutions of that degree. The homogeneous bases show that \(C^i(D)\) is free with graded rank \(p(i)\), and the alternating sum of the \(p(i)\) is the state sum that defines \(\langle D\rangle_N\) <a class="ext" href="../index.html#B72ed7d91">[2, Definition EL 3.7]</a>. The passage to the homology at zero uses the same bases and the fact that the chains form a graded complex. It gives finite dimensionality, finiteness of the set of non-zero bidegrees, and the equality of Euler characteristics <a class="own" href="#r-B2ced1204">Theorem EL 3.4</a>. The details of this last passage are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Third stage: invariance under Reidemeister moves</h2>
+<p>The second stage computes the size of the complex of one diagram, but it does not compare the complexes of two diagrams of the same link. That comparison is carried out in <a class="ext" href="../index.html#paper-el-invariance">[3]</a>, for uncoloured diagrams and \(N\geq2\). It uses the integral duality for resolutions mentioned in Section 5.</p>
+<p>There are many oriented forms of the three Reidemeister moves. The basic forms are the first moves, the second moves, and the third move with three positive crossings. The following theorem treats them. It is conditional on a statement about cubes of resolutions, and we print it in its exact form because the condition is specific.</p>
+<div class="res theorem" id="r-B6092ac01"><p class="rhead"><b>Theorem EL 2.1.</b></p><div class="stmt"><p>Let \(N\) be a natural number with \(2\le N\). Suppose the following hypothesis on cubes, called the cube hypothesis, holds. Its conclusion is that the cubes split and match, by <a class="ext" href="../index.html#B35b5915c">[3, Definition EL 2.31]</a>.</p>
+<ol><li>Let \(D\), \(D'\) and \(D_p\) be drawn diagrams. All colours of \(D\) and of \(D_p\) equal \(1\).</li>
+<li>Let \(m\) be a third match of \(D\) with \(D'\) for the Boolean true, by <a class="ext" href="../index.html#B5282509e">[3, Definition EL 2.23]</a>. The three corners of \(m\) are positive crossings of \(D\).</li>
+<li>Let \(b\) be a bigon insertion into \(D\) at \((m.\mathrm{corner}\,2,\mathrm{true})\) and \((m.\mathrm{corner}\,1,\mathrm{true})\), giving \(D_p\), by <a class="ext" href="../index.html#Bf1b38c11">[3, Definition EL 2.22]</a>.</li>
+<li>Let \(p\) be a natural number and let \(g\) be a bijection from \(\mathrm{Fin}\,p\sqcup\mathrm{Fin}\,5\) to the crossings of \(D_p\). For every \(a\), the crossing \(g(\mathrm{inr}\,a)\) is the \(a\)-th entry of the list \(\kappa(m.\mathrm{corner}\,0)\), \(\kappa(m.\mathrm{corner}\,1)\), \(\kappa(m.\mathrm{corner}\,2)\), \(\mathrm{near}\), \(\mathrm{far}\).</li>
+<li>Suppose the crossings of \(D_p\) at the lower places and at the upper places are positive. Then the cubes split and match for \(g\) and \(N\).</li></ol>
+<p>Let \(\tau\) be a form of oriented Reidemeister move, an element of the sum \((\mathrm{Bool}\times\mathrm{Bool})\sqcup(\mathrm{Bool}\times\mathrm{Bool})\sqcup(\mathrm{Bool}\times\mathrm{Bool}\times\mathrm{Bool})\). Suppose \(\tau\) lies in the range of the first injection, or in the set <code>PD.braidlikeForms</code>. Let \(D\) and \(D'\) be drawn diagrams. Let \(P\) and \(P'\) be planar diagram codes with orientations \(o\) and \(o'\), given by <code>Diagram.PD</code>.</p>
+<p>Suppose all colours of \(D\) and of \(D'\) equal \(1\). Suppose \((P,o)\) is read off \(D\) and \((P',o')\) is read off \(D'\), by <a class="ext" href="../index.html#B43e19124">[3, Definition EL 2.71]</a>. Suppose \((P,o)\) and \((P',o')\) differ by an oriented move of form \(\tau\), by <code>PD.IsOrientedMove</code>. Suppose the loops condition <code>PD.LoopsAmong</code> holds for \((P',o')\) and \((P,o)\). Then \(D\) and \(D'\) are graded homotopy equivalent over \(\mathbb Z\) for \(N\), by <a class="ext" href="../index.html#B180ce396">[2, Definition EL 3.18]</a>.</p></div></div><p class="note">Informally, for \(N\geq2\): suppose that, whenever a bigon is inserted in the prescribed way into an uncoloured diagram at a third move with three positive crossings, and the crossings of the resulting auxiliary diagram at the prescribed places are positive, the cubes of resolutions at its five local crossings split and match <a class="ext" href="../index.html#B35b5915c">[3, Definition EL 2.31]</a>. Then uncoloured diagrams whose codes differ by a move of basic form have homotopy equivalent complexes, by equivalences that keep the internal degree. The codes are also subject to a condition on loops without crossings.</p><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#B6092ac01">Open Theorem EL 2.1 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>GlFoam.gradedHomotopyEquivalent_of_basicForm</code> <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/InvarianceBraidlikeForms.lean:24–44</span></summary><pre><code>/-- **The basic forms.**  Two diagrams that differ by a curl, by a second move or by the third move
+with three positive crossings are homotopy equivalent, the cubes of the ambient diagram matched. -/
+theorem gradedHomotopyEquivalent_of_basicForm {N : ℕ} (hN : 2 ≤ N)
+    (hcubes : ∀ {D D' Dp : DrawnDiagram}, (∀ x, D.colour x = 1) → ∀ (hDp : ∀ x, Dp.colour x = 1)
+      (m : DrawnDiagram.ThirdMatch D D' true), (∀ i, D.IsPositive (m.corner i)) →
+      ∀ (b : DrawnDiagram.BigonInsertion D Dp (m.corner 2, true) (m.corner 1, true)) {p : ℕ}
+      (g : Fin p ⊕ Fin 5 ≃ Fin Dp.numCrossings), (∀ a, g (.inr a) = ![b.crossing (m.corner 0),
+        b.crossing (m.corner 1), b.crossing (m.corner 2), b.near, b.far] a) →
+      ∀ hlo hup, DrawnDiagram.HasMatchedCubes hDp g N hlo hup)
+    {τ : Bool × Bool ⊕ Bool × Bool ⊕ Bool × Bool × Bool}
+    (hτ : τ ∈ Set.range Sum.inl ∪ PD.braidlikeForms) (D D' : DrawnDiagram) (P P' : PD)
+    (o : P.Orientation) (o' : P'.Orientation) (hD : ∀ e, D.colour e = 1)
+    (hD' : ∀ e, D'.colour e = 1) (hP : D.IsCodedBy P o) (hP' : D'.IsCodedBy P' o')
+    (hm : PD.IsOrientedMove τ ⟨P, o⟩ ⟨P', o'⟩) (hl : PD.LoopsAmong ⟨P', o'⟩ ⟨P, o⟩) :
+    DrawnDiagram.GradedHomotopyEquivalent N ℤ D D' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The forms are treated separately. For a first move, the claim follows from the invariance under a curl <a class="ext" href="../index.html#B596b32bd">[3, Theorem EL 2.6]</a>. For the third move with three positive crossings, the hypothesis on cubes is the input of the invariance statement for that move. The second moves are divided according to whether the two strands of the bigon are parallel or antiparallel. The parallel case rests on <a class="ext" href="../index.html#Ba3103b23">[3, Theorem EL 2.11]</a> and uses the condition on loops that relates the codes. The antiparallel case rests on a contraction at every antiparallel bigon <a class="ext" href="../index.html#B1aaebf09">[3, Proposition EL 2.17]</a>, which is where the integral duality for resolutions is used.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The form \(\tau\) lies in the range of the first injection, or in the set of braid-like forms. The latter consists of the second-move forms and of the third move with three positive crossings. We consider the three cases.</p>
+<p>First, let \(\tau\) come from the first injection, so that the move is a first Reidemeister move. Then the claim is the invariance under a curl for diagrams read off codes, which uses <a class="ext" href="../index.html#B596b32bd">[3, Theorem EL 2.6]</a> and \(2\le N\).</p>
+<p>Second, let \(\tau\) be the third move with three positive crossings. Then the invariance under the braid-like third move applies.</p>
+<p>That result takes as input the cube hypothesis, that the cubes of an ambient diagram split and match. We have it by assumption. It gives the claim for \(D\) and \(D'\).</p>
+<p>Third, let \(\tau\) be a second move, with parallel flag \(\mathrm{parallel}\). We split according to this Boolean.</p>
+<p>If the flag says that the bigon is antiparallel, the invariance under the antiparallel second move applies. It rests on the contraction <a class="ext" href="../index.html#B1aaebf09">[3, Proposition EL 2.17]</a> and needs \(2\le N\).</p>
+<p>If the flag says that the bigon is parallel, the invariance under the parallel second move applies. It rests on <a class="ext" href="../index.html#Ba3103b23">[3, Theorem EL 2.11]</a>, and it uses the loops condition relating the codes.</p>
+<p>In each case the hypotheses of the cited result are the ones we have. All colours are \(1\), the codes are read off the diagrams, and the codes differ by the move of form \(\tau\).</p>
+<p>So \(D\) and \(D'\) are graded homotopy equivalent.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/LinkPoly/FoamEvaluation/InvarianceBraidlikeForms.lean:24–44</span></summary><pre><code> by
+  rcases hτ with ⟨t, rfl⟩ | rfl | ⟨⟨parallel, s⟩, rfl⟩
+  · exact gradedHomotopyEquivalent_of_first hN hD hD' hP hP' hm
+  · exact DrawnDiagram.gradedHomotopyEquivalent_of_flips hcubes hD hD' hP hP' hm
+  · cases parallel
+    · exact gradedHomotopyEquivalent_of_secondAntiMove hN hD hD' hP hP' hm
+    · exact gradedHomotopyEquivalent_of_secondParallel N hD hD' hP hP' hm hl</code></pre></details>
+<p><em>The local arguments.</em> Each basic form has its own description of how the two diagrams correspond. For the first move this is a curl match <a class="ext" href="../index.html#B56170c10">[3, Definition EL 2.5]</a>, for the parallel second move a parallel second match <a class="ext" href="../index.html#Bfa5a6931">[3, Definition EL 2.10]</a>, and for the antiparallel second move the straightening of a bigon <a class="ext" href="../index.html#B877d09df">[3, Definition EL 2.15]</a>. The crossings of a diagram are split into outer and local ones <a class="ext" href="../index.html#B931db2d3">[3, Definition EL 2.41]</a>. The diagram then gives a family of local complexes over the outer states <a class="ext" href="../index.html#Bb35d204a">[3, Definition EL 2.33]</a>, and such families are compared up to natural homotopy <a class="ext" href="../index.html#B9b7ed15a">[3, Definition EL 2.35]</a>.</p>
+<p><em>The third move.</em> Here a third match <a class="ext" href="../index.html#B5282509e">[3, Definition EL 2.23]</a> relates the two diagrams, and a bigon is inserted into one of them <a class="ext" href="../index.html#Bf1b38c11">[3, Definition EL 2.22]</a>. The result is a single ambient diagram with five local crossings: the three crossings of the move and the two of the bigon. The invariance is thereby reduced to cubes of five crossings in that ambient diagram <a class="ext" href="../index.html#Bf879021a">[3, Proposition EL 2.30]</a>. In the proof of Theorem B, four of the five crossings form the braid word \(1212\), and both triples of the word are positive because the crossings at the prescribed places are. For positive crossings in such a position the cubes split and match. This supplies the hypothesis of <a class="own" href="#r-B6092ac01">Theorem EL 2.1</a>, so Theorem B does not carry it. The proofs of the lemmas that give the braid word and the matching of the cubes are not set out here.</p>
+<p><em>From the basic forms to all diagrams of a link.</em> Three further steps complete the proof of Theorem B <a class="own" href="#r-Bced36bba">Theorem EL 2.2</a>, and none of them is set out here. First, uncoloured diagrams with isomorphic codes have homotopy equivalent complexes, by equivalences keeping the degree. Secondly, every oriented form of a move reduces to the basic forms, up to isomorphism of codes. Thirdly, by Reidemeister's theorem for codes, any two codes that are diagrams of one link are joined by a sequence of moves and isomorphisms. The equivalences are then composed along the sequence. They pass to the complexes at zero <a class="ext" href="../index.html#B19d8a07c">[2, Definition EL 3.19]</a>, and they give the isomorphisms of homology in every bidegree.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> Fourth stage: comparison with Khovanov–Rozansky homology</h2>
+<p>The third stage shows that, for uncoloured links and \(N\geq2\), the foam homology depends up to isomorphism only on the link. It remains to identify it, over \(\mathbb Q\) and at \(x_1=\dots=x_N=0\), with the homology defined by matrix factorizations. This is done in <a class="ext" href="../index.html#paper-el-comparison">[2]</a>.</p>
+<p>The second theory is set up independently of foams. It starts from matrix factorizations <a class="ext" href="../index.html#B9f9ba248">[2, Definition EL 3.26]</a>, attaches a complex to a marked tangle diagram <a class="ext" href="../index.html#Bb5b352ea">[2, Definition EL 3.29]</a>, and takes the homology of the resulting complex of rational vector spaces in each bidegree <a class="ext" href="../index.html#Bd5b686e6">[2, Definition EL 3.33]</a>.</p>
+<p>The bridge between the two theories is the comparison theorem <a class="ext" href="../index.html#Bf6d164a8">[2, Theorem EL 3.5]</a>. It has an invariance hypothesis: for \(N\geq2\), the foam complexes of any two diagrams of a link must be graded homotopy equivalent over \(\mathbb Z\). Under this hypothesis it gives, for an uncoloured diagram \(D\) with code \((P,o)\), the graded complex over \(\Lambda_N(\mathbb Z)\) and isomorphisms \[H_0^{i,j}(D;\mathbb Q)\cong H_N^{i,j}(P,o)\] for all \(i\) and \(j\). Theorem B supplies the hypothesis <a class="own" href="#r-Bced36bba">Theorem EL 2.2</a>. For \(N=1\) nothing has to be supplied, which is why Theorem D includes that case although Theorem B does not.</p>
+<p>The proof of the comparison theorem first reduces to closures of braids, by Alexander's theorem and the invariance of both theories. For a braid closure, both homologies are identified with the homology of one cube, whose vertices are quotients of Bott–Samelson bimodules. A further step identifies the homology at zero of the integral complex, with rational coefficients, with that of the rational complex. The case \(N=1\) is computed directly, using the homogeneous bases of <a class="own" href="#r-B5616090b">Proposition EL 1.69</a>. These steps are not set out here. The route differs from the published comparison, which uses local relations of foams and the uniqueness of a link homology obtained from categorical skew Howe duality. No matrix factorization of a web is compared with a foam state space.</p>
+<p>With the handedness of crossings fixed in Section 2, the degrees on the two sides agree as they stand. The first alternative of Theorem D therefore holds with \(a=b=1\), and the proof is complete <a class="own" href="#r-Bf08c3641">Theorem EL 3.6</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-el-evaluation">[1]</a> defines foams, colourings, the evaluation, webs and state spaces. It outlines the formal proof of Theorem A by Kempe moves, which is the first stage. It also outlines the formal proof that dual families give homogeneous bases <a class="own" href="#r-B5616090b">Proposition EL 1.69</a>, which is the main input of the second stage.</p>
+<p><a class="ext" href="../index.html#paper-el-invariance">[3]</a> contains the drawn diagrams, their codes and the moves on codes, which are used in every statement about links. It treats the third stage: the reduction of all moves to the basic forms, the cancellation of local complexes for each form, and an outline of the formal proof of Theorem B.</p>
+<p><a class="ext" href="../index.html#paper-el-comparison">[2]</a> builds the complex of a diagram and its homology, which the third stage uses. It completes the second stage with the Euler characteristic, and it carries out the fourth stage with the construction of Khovanov–Rozansky homology and the comparison. It and <a class="ext" href="../index.html#paper-el-invariance">[3]</a> refer to each other. The logical order is the construction of the complex, then invariance, then the comparison. Invariance also uses the integral version of the second stage, and the comparison uses the homogeneous bases when \(N=1\).</p>
+<p>Each main theorem also appears a second time with the same statement: Theorem A as <a class="ext" href="../index.html#Bf7c1aad5">[1, Theorem EL 1.2]</a>, Theorem B as <a class="ext" href="../index.html#B1af9a8d5">[2, Theorem EL 3.1]</a>, Theorem C as <a class="ext" href="../index.html#B1cd1b588">[2, Theorem EL 3.2]</a> and Theorem D as <a class="ext" href="../index.html#Be70bd2c8">[2, Theorem EL 3.3]</a>. Their proofs are those of the results shown in Section 3.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Foam evaluation and link homology</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-el-evaluation"><em>The evaluation of foams and the state spaces of webs</em></a></li><li value="2"><a href="../index.html#paper-el-comparison"><em>Foam link homology: Euler characteristic and comparison with Khovanov–Rozansky homology</em></a></li><li value="3"><a href="../index.html#paper-el-invariance"><em>Invariance of foam link homology under Reidemeister moves</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bar-natan-khovanov-2002">Bar-Natan (2002), On Khovanov's categorification of the Jones polynomial. <a href="https://arxiv.org/abs/math/0201043">https://arxiv.org/abs/math/0201043</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-hass-lagarias-pippenger-complexity">Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems. <a href="https://arxiv.org/abs/math/9807016">https://arxiv.org/abs/math/9807016</a></li><li id="lit-khovanov-sl3-link-homology">Khovanov (2004), sl(3) link homology. <a href="https://arxiv.org/abs/math/0304375">https://arxiv.org/abs/math/0304375</a></li><li id="lit-khovanov-rozansky-matrix-factorizations-i">Khovanov, Rozansky (2008), Matrix factorizations and link homology. <a href="https://arxiv.org/abs/math/0401268">https://arxiv.org/abs/math/0401268</a></li><li id="lit-loday-vallette-algebraic-operads">Loday, Vallette (2012), Algebraic Operads. <a href="https://www.math.univ-paris13.fr/~vallette/Operads.pdf">https://www.math.univ-paris13.fr/~vallette/Operads.pdf</a></li><li id="lit-ozsvath-szabo-knot-invariants">Ozsváth, Szabó (2002), Holomorphic disks and knot invariants. <a href="https://arxiv.org/abs/math/0209056">https://arxiv.org/abs/math/0209056</a></li><li id="lit-robert-wagner-closed-formula-evaluation">Robert, Wagner (2020), A closed formula for the evaluation of foams. <a href="https://arxiv.org/abs/1702.04140">https://arxiv.org/abs/1702.04140</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Robert, Wagner (2020), A closed formula for the evaluation of foams</li><li>Khovanov (2004), sl(3) link homology [N = 3, other foam evaluation]</li><li>Queffelec, Rose (2016), The sl_n foam 2-category [all N ≥ 2, over Z]</li><li>Robert, Wagner (2020), A closed formula for the evaluation of foams [the evaluation used here, equivariant]</li><li>Khovanov (2004), sl(3) link homology [N = 3, without colours]</li><li>Queffelec, Rose (2016), The sl_n foam 2-category [colours]</li><li>Robert, Wagner (2020), A closed formula for the evaluation of foams [the evaluation used here]</li><li>Queffelec, Rose (2016), The sl_n foam 2-category</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

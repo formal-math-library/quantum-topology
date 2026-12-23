@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DerivedGeometry.DG.ModuleTensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DerivedGeometry.DG.ModuleTensor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DerivedGeometry/DG/ModuleTensor.lean">Lean file</a></p><section id="DerivedGeometry.DGModule.tensorSemifree"><h2>Tensor product N ⊗<sub>A</sub> F of a DG module with a semifree DG module</h2><p class="lean">definition <code>DerivedGeometry.DGModule.tensorSemifree</code></p><p>The <i>tensor product</i> <code>N ⊗<sub>R</sub> F</code> of a dg module with a semifree dg module over a commutative dg algebra, written on the generators of <code>F</code>.</p><dl><dt>See more</dt><dd><a href="../s/loday-vallette-algebraic-operads.html">Loday, Vallette (2012)</a> p.37</dd><dt>Convention</dt><dd>over a commutative dg algebra in place of the ground field; right multiplication on <code>N</code> is left multiplication with the Koszul sign.</dd></dl><details><summary>Lean code <span class="count">43 lines</span></summary><pre><code>noncomputable def tensorSemifree : DGModule R.obj where
+  carrier := F.basis →₀ N.carrier
+  deg := N.tensorDegree F
+  isInternal := N.tensor_isInternal F
+  smul_mem {m n a x} ha hx i := by
+    rw [Finsupp.smul_apply, show m + n - F.degree i = m + (n - F.degree i) by ring]
+    exact N.smul_mem ha (hx i)
+  d := N.tensorDiff F
+  d_mem {n x} hx := by
+    rw [← x.sum_single, Finsupp.sum, map_sum]
+    refine sum_mem fun i _ =&gt; ?_
+    rw [tensorDiff_single i (hx i)]
+    refine add_mem (tensor_single_mem (N.d_mem (hx i)) (by ring))
+      (zsmul_mem ?_ _)
+    intro j
+    rw [rightMulVec_apply]
+    convert N.smul_mem (twistPow_mem _ (F.differential_mem i j)) (hx i) using 2
+    ring
+  d_d x := by
+    induction x using tensor_induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt; simp [hx, hy]
+    | single i m c hc =&gt;
+      rw [tensorDiff_single i hc, map_add, map_zsmul, tensorDiff_single i (N.d_mem hc),
+        N.tensorDiff_rightMulVec F hc, N.d_d, F.differential_sq i]
+      simp [Int.negOnePow_sub]
+  d_smul {e a} x ha := by
+    induction x using tensor_induction_on with
+    | zero =&gt; simp
+    | add x y hx hy =&gt;
+      simp only [smul_add, map_add, hx, hy]
+      abel
+    | single i m c hc =&gt;
+      have h : N.rightMulVec (e + m) (a • c) (F.differential i) =
+          a • N.rightMulVec m c (F.differential i) := by
+        ext j
+        rw [Finsupp.smul_apply, rightMulVec_apply, rightMulVec_apply, smul_smul, smul_smul,
+          mul_eq_twistPow_mul ha, twistPow_twistPow]
+      rw [Finsupp.smul_single, tensorDiff_single i (N.smul_mem ha hc), tensorDiff_single i hc,
+        N.d_smul _ ha, h, Finsupp.single_add, smul_add, smul_add, Finsupp.smul_single,
+        smul_comm a ((m.negOnePow : ℤ)), smul_smul, ← Units.val_mul, ← Int.negOnePow_add,
+        Finsupp.smul_single, Finsupp.smul_single]
+      abel</code></pre></details><details><summary>In English</summary><p>Arguments. There is a commutative ring k, passed implicitly together with its <code>CommRing</code> instance. There is an object R of <a href="../d/Canon.AlgebraicTopology.Quasicategory.DGAlgebra.html#CommDGAlgCat"><code>CommDGAlgCat</code></a> k, also implicit. Write A for its underlying DG algebra R.obj, an object of <a href="../d/Canon.AlgebraicTopology.Quasicategory.DGAlgebra.html#DGAlgCat"><code>DGAlgCat</code></a> k. From the <code>DGAlgCat.mk</code> signature, A consists of the following data: a k-algebra whose underlying set is also written A; a grading A = ⊕<sub>n∈ℤ</sub> A<sub>n</sub> into k-submodules, forming a <code>GradedAlgebra</code>; a k-linear differential d<sub>A</sub> with d<sub>A</sub>(A<sub>n</sub>) ⊆ A<sub>n-1</sub> and d<sub>A</sub>∘d<sub>A</sub> = 0; the Leibniz rule d<sub>A</sub>(xy) = d<sub>A</sub>(x)y + (-1)<sup>m</sup> x d<sub>A</sub>(y) for x ∈ A<sub>m</sub>. The explicit arguments are a <code>DGModule</code> N over A and a <code>SemifreeModule</code> F over A. N consists of: an additive group with an A-module structure; the registered <code>AddCommGroup</code> and <code>Module</code> instances on its carrier just return these fields; a ℤ-indexed family of additive subgroups N<sub>n</sub> for which <code>DirectSum.IsInternal</code> holds; the condition A<sub>m</sub> · N<sub>n</sub> ⊆ N<sub>m+n</sub>; an additive differential d<sub>N</sub> with d<sub>N</sub>(N<sub>n</sub>) ⊆ N<sub>n-1</sub> and d<sub>N</sub>∘d<sub>N</sub> = 0; the rule d<sub>N</sub>(a•x) = d<sub>A</sub>(a)•x + (-1)<sup>m</sup> a•d<sub>N</sub>(x) for a ∈ A<sub>m</sub>. F consists of: an index type I, the basis; a degree function |·| : I → ℤ; a rank function I → ℕ; for each i ∈ I a finitely supported family (a<sub>ij</sub>)<sub>j∈I</sub> of elements of A, written F.differential i, with a<sub>ij</sub> ∈ A<sub>|i|-1-|j|</sub>; the condition that a<sub>ij</sub> ≠ 0 implies rank j &lt; rank i; the condition that <code>SemifreeModule.extendD</code> applied to each differential i is 0.</p><p>Result. The result is a DG module over A, the same DG algebra R.obj. Its fields are as follows. Carrier. The carrier is the group of finitely supported functions x : I → N, that is ⊕<sub>i∈I</sub> N. Addition is pointwise. The A-action is pointwise: (a•x)(i) = a•x(i). Grading. The degree-n piece is the subgroup of those x with x(i) ∈ N<sub>n-|i|</sub> for every i ∈ I (helper tensorDegree). Think of x(i) as x(i) ⊗ e<sub>i</sub>, with N on the left and the basis element e<sub>i</sub> of degree |i| on the right. Internality of this grading is supplied by the lemma tensor_isInternal. The condition A<sub>m</sub> · (degree n) ⊆ (degree m+n) is proved. Differential: how it is built. The differential D is the additive map tensorDiff. It is built with tensorLift, which does the following: for each i, it decomposes x(i) into homogeneous components, using a decomposition chosen from the internality of N's grading; it applies a given additive map to each component c ∈ N<sub>m</sub>; it sums the results over all i and all m. Differential: the formula. For c ∈ N<sub>m</sub> at index i: D(c ⊗ e<sub>i</sub>) = single(i, d<sub>N</sub> c) + (-1)<sup>m</sup> · Σ<sub>j</sub> (τ<sub>m</sub>(a<sub>ij</sub>) • c) ⊗ e<sub>j</sub>. Here single(i, y) is the function that is y at i and 0 elsewhere. The sum is the helper rightMulVec: applied to a finitely supported family v : I → A, it maps it entrywise to j ↦ τ<sub>m</sub>(v<sub>j</sub>) • c, with value 0 off the support. The map τ<sub>m</sub> (helper twistPow) is as follows: if m is even, τ<sub>m</sub> is the identity of A; if m is odd, τ<sub>m</sub> is the twist, an additive map A → A sending a = Σ<sub>n</sub> a<sub>n</sub> (homogeneous components) to Σ<sub>n</sub> (-1)<sup>n</sup> a<sub>n</sub>. So for homogeneous a of degree p, τ<sub>m</sub>(a) = (-1)<sup>mp</sup> a. This matches the usual sign for moving a past c when writing c·a<sub>ij</sub> as a left action. Laws. The following are all proved: D maps degree n into degree n-1; D∘D = 0; D(a•x) = d<sub>A</sub>(a)•x + (-1)<sup>m</sup> a•D(x) for a ∈ A<sub>m</sub>. The grading is homological: differentials lower degree by 1. The sign (-1)<sup>m</sup> uses the N-degree m.</p><p>What is not required. Only R.obj is used; R's membership in the commutative subcategory is presumably needed only in the proofs. The rank function of F and its well-foundedness condition play no role in the construction. N need not be semifree, bounded or finite. I may be infinite, and the degrees are unrestricted integers. No universal property, functoriality, or identification with an abstractly defined tensor product N ⊗<sub>A</sub> F is stated; the object is only this explicit model.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

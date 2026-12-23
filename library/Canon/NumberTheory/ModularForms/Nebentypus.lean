@@ -1,0 +1,159 @@
+import Canon.NumberTheory.ModularForms.Hecke.Basic
+import Mathlib.Algebra.MvPolynomial.Supported
+import Mathlib.NumberTheory.DirichletCharacter.Basic
+import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
+import Mathlib.RingTheory.PowerSeries.Order
+
+open scoped MatrixGroups ModularForm
+
+open UpperHalfPlane CongruenceSubgroup
+
+noncomputable section
+
+/-- `ε(γ) = ε(d)` for `γ = (a b; c d) ∈ SL(2, ℤ)`: a Dirichlet character mod `N`, read on matrices
+through the lower-right entry reduced mod `N`. On `Γ₀(N)` it is a character (`ad ≡ 1 mod N`).
+See more: Stein, *Modular Forms: A Computational Approach*, §10.3, p. 180, unnumbered.
+Catalogue: nt-not-epsilon-gamma-for-a-matrix-gamma-via-a-dirichlet-character. -/
+def DirichletCharacter.onSL2 {R : Type*} [CommMonoidWithZero R] {N : ℕ}
+    (ε : DirichletCharacter R N) (γ : SL(2, ℤ)) : R :=
+  ε ((γ 1 1 : ℤ) : ZMod N)
+
+namespace ModularForm
+
+variable {N : ℕ} {k : ℤ}
+
+/-- A form `f ∈ M_k(Γ₁(N))` has (Nebentypus) character `ε` when `f ∣[k] γ = ε(d) f` for every
+`γ = (a b; c d) ∈ Γ₀(N)`, i.e. `f((aτ + b)/(cτ + d)) = ε(d) (cτ + d)^k f(τ)`; equivalently
+`⟨d⟩ f = ε(d) f` for the diamond operators. Then `ε` is called the character of `f`.
+See more: Stein, *Modular Forms: A Computational Approach*, Definition 9.3, p. 160.
+Catalogue: nt-def-nebentypus-character. -/
+def HasCharacter (f : ModularForm (Gamma1 N) k) (ε : DirichletCharacter ℂ N) : Prop :=
+  ∀ γ ∈ Gamma0 N, ⇑f ∣[k] γ = ε.onSL2 γ • ⇑f
+
+variable (N k) in
+/-- `M_k(N, ε)`: the forms in `M_k(Γ₁(N))` with character `ε`. If `ε(-1) ≠ (-1)^k` it is `0`.
+See more: Deligne–Serre, *Formes modulaires de poids 1*, §1.5, unnumbered.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.1, p. 160, unnumbered.
+See more: Zagier, *Elliptic modular forms and their applications*, p. 17, prose.
+Catalogue: nt-def-modular-form-with-nebentypus-character. -/
+def withCharacter (ε : DirichletCharacter ℂ N) : Submodule ℂ (ModularForm (Gamma1 N) k) where
+  carrier := {f | f.HasCharacter ε}
+  zero_mem' := by
+    simp only [Set.mem_ofPred_eq, HasCharacter, FunLike.coe_zero, SlashAction.zero_slash,
+      smul_zero, implies_true]
+  add_mem' {f g} hf hg := by
+    simp only [Set.mem_ofPred_eq, HasCharacter] at hf hg ⊢
+    intro γ hγ
+    rw [FunLike.coe_add, SlashAction.add_slash, hf γ hγ, hg γ hγ, smul_add]
+  smul_mem' c f hf := by
+    simp only [Set.mem_ofPred_eq, HasCharacter] at hf ⊢
+    intro γ hγ
+    rw [FunLike.coe_smul, SL_smul_slash, hf γ hγ, smul_comm]
+
+variable (N k) in
+/-- `S_k(N, ε)`: the cusp forms (vanishing at every cusp `ℙ¹(ℚ)`) in `M_k(N, ε)`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.1, pp. 160-161, unnumbered.
+Catalogue: nt-def-cusp-forms-and-eisenstein-series-with-a-given-nebentypus-cha. -/
+def cuspFormsWithCharacter (ε : DirichletCharacter ℂ N) :
+    Submodule ℂ (ModularForm (Gamma1 N) k) :=
+  withCharacter N k ε ⊓ cuspFormSubmodule (Gamma1 N) k
+
+/-- The `n`-th Hecke operator with character `ε` on functions `ℍ → ℂ`,
+`Tₙ f = Σ_{ad = n} ε(a) Σ_{0 ≤ b < d} f ∣[k] (a b; 0 d)`, so that on `M_k(N, ε)`
+`T_p (Σ aₙ qⁿ) = Σ a_{pn} qⁿ + ε(p) p^{k-1} Σ aₙ q^{pn}` (`T_p = U_p` for `p ∣ N`); `T₀ = 0`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.1, pp. 160-161, unnumbered.
+Catalogue: nt-def-cusp-forms-and-eisenstein-series-with-a-given-nebentypus-cha. -/
+def heckeOperatorChar (ε : DirichletCharacter ℂ N) (k : ℤ) (n : ℕ) (f : ℍ → ℂ) : ℍ → ℂ :=
+  ∑ p ∈ n.divisorsAntidiagonal,
+    ε (p.1 : ZMod N) • ∑ b ∈ Finset.range p.2, f ∣[k] heckeMatrix p.1 p.2 b
+
+variable (N k) in
+/-- `E_k(N, ε)`, the Eisenstein subspace: the subspace `W` of `M_k(N, ε)` stable under every
+Hecke operator `Tₙ` with `M_k(N, ε) = S_k(N, ε) ⊕ W`, taken as the supremum of all such `W`
+(there is exactly one, which is then its value).
+See more: Stein, *Modular Forms: A Computational Approach*, §9.1, pp. 160-161, unnumbered.
+Catalogue: nt-def-cusp-forms-and-eisenstein-series-with-a-given-nebentypus-cha. -/
+def eisensteinWithCharacter (ε : DirichletCharacter ℂ N) :
+    Submodule ℂ (ModularForm (Gamma1 N) k) :=
+  sSup {W | W ⊓ cuspFormsWithCharacter N k ε = ⊥ ∧
+    W ⊔ cuspFormsWithCharacter N k ε = withCharacter N k ε ∧
+    ∀ n : ℕ, ∀ f ∈ W, ∃ g ∈ W, ⇑g = heckeOperatorChar ε k n ⇑f}
+
+/-- The Hecke algebra `𝕋 = ℤ[T₁, T₂, …]`, the polynomial ring over `ℤ` in the indeterminates
+`Tₙ`, `n ≥ 1`; it acts on `S_k(Γ₁(N))` for every `N`, `Tₙ` acting as the `n`-th Hecke operator.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.2, p. 162, unnumbered.
+Catalogue: nt-def-hecke-algebra-17. -/
+abbrev HeckeAlgebra : Type := MvPolynomial ℕ+ ℤ
+
+/-- The indeterminate `Tₙ ∈ 𝕋`, `n ≥ 1`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.2, p. 162, unnumbered.
+Catalogue: nt-def-hecke-algebra-17. -/
+def HeckeAlgebra.T (n : ℕ+) : HeckeAlgebra :=
+  MvPolynomial.X n
+
+/-- The anemic Hecke algebra `𝕋(N) ⊆ 𝕋`: the subring generated by the `Tₙ` with `(n, N) = 1`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.2, p. 162, unnumbered.
+Catalogue: nt-def-hecke-algebra-17. -/
+def HeckeAlgebra.anemic (N : ℕ) : Subalgebra ℤ HeckeAlgebra :=
+  Algebra.adjoin ℤ (HeckeAlgebra.T '' {n : ℕ+ | Nat.Coprime n N})
+
+end ModularForm
+
+/-- The order of a series `F = Σ aₘ (q^{1/N})^m ∈ R[[q^{1/N}]]` measured in powers of `q`:
+`min {m / N : aₘ ≠ 0} ∈ ℚ`, and `+∞` for `F = 0` (`min ∅ = +∞`).
+See more: Stein, *Modular Forms: A Computational Approach*, §9.4.1, p. 170, unnumbered.
+Catalogue: nt-def-order-of-vanishing-2. -/
+def PowerSeries.qOrder {R : Type*} [Semiring R] (N : ℕ+) (F : PowerSeries R) : WithTop ℚ :=
+  ENat.map (fun m ↦ (m : ℚ) / N) F.order
+
+/-- `ord_𝔪(F) = ord_q(F mod 𝔪) = min {n ∈ ℚ : aₙ ∉ 𝔪}` for `F ∈ R[[q^{1/N}]]` and an ideal `𝔪`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.4.1.2, p. 171, unnumbered.
+Catalogue: nt-def-order-of-vanishing-mod-m. -/
+def PowerSeries.qOrderMod {R : Type*} [CommRing R] (m : Ideal R) (N : ℕ+)
+    (F : PowerSeries R) : WithTop ℚ :=
+  (PowerSeries.map (Ideal.Quotient.mk m) F).qOrder N
+
+namespace UpperHalfPlane
+
+/-- `aₙ(f)` for `n ∈ ℚ`: the coefficient of `qⁿ` in the expansion of `f` in powers of `q^{1/N}`
+(`N` a width with `(1 N; 0 1) ∈ Γ`); `0` unless `nN ∈ ℕ`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.4.1, p. 170, unnumbered.
+Catalogue: nt-def-order-of-vanishing-2. -/
+def qCoeff (N : ℕ+) (f : ℍ → ℂ) (n : ℚ) : ℂ :=
+  if (n * N).den = 1 ∧ 0 ≤ n then (qExpansion (N : ℕ) f).coeff (n * N).num.toNat else 0
+
+/-- `ord_q(f) = min {n ∈ ℚ : aₙ(f) ≠ 0}`, with `ord_q(0) = +∞`, computed in `q^{1/N}`.
+See more: Stein, *Modular Forms: A Computational Approach*, §9.4.1, p. 170, unnumbered.
+Catalogue: nt-def-order-of-vanishing-2. -/
+def ordInfty (N : ℕ+) (f : ℍ → ℂ) : WithTop ℚ :=
+  (qExpansion (N : ℕ) f).qOrder N
+
+end UpperHalfPlane
+
+/-- `S_k(Γ; ℚ)` for a congruence subgroup `Γ₁(N) ≤ Γ ≤ SL(2, ℤ)`, `N ≥ 1`: the cusp forms in
+`S_k(Γ)` whose `q`-expansion lies in `ℚ[[q]]`, a `ℚ`-subspace of the functions `ℍ → ℂ`.
+See more: Stein, *Modular Forms: A Computational Approach*, §10.6, p. 186, unnumbered.
+Catalogue: nt-def-sk-gamma-q-cusp-forms-with-rational-q-expansion. -/
+def CuspForm.rationalSubspace {N : ℕ} [NeZero N] (Γ : Subgroup SL(2, ℤ)) (hΓ : Gamma1 N ≤ Γ)
+    (k : ℤ) : Submodule ℚ (ℍ → ℂ) :=
+  have h1 : (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
+    rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (hΓ ((Gamma1_mem N _).2 (by
+      simp only [ModularGroup.T, Fin.isValue, Matrix.of_apply, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Int.cast_one,
+        Int.cast_zero, and_self])))]
+    exact AddSubgroup.mem_zmultiples 1
+  { carrier := {f | ∃ g : CuspForm Γ k, ⇑g = f ∧ ∀ n, ∃ r : ℚ, (qExpansion 1 f).coeff n = r}
+    zero_mem' := ⟨0, FunLike.coe_zero, fun _ ↦ ⟨0, by
+      simp only [qExpansion_zero, map_zero, Rat.cast_zero]⟩⟩
+    add_mem' := by
+      rintro _ _ ⟨g, rfl, hg⟩ ⟨g', rfl, hg'⟩
+      refine ⟨g + g', FunLike.coe_add .., fun n ↦ ?_⟩
+      obtain ⟨⟨r, hr⟩, ⟨r', hr'⟩⟩ := And.intro (hg n) (hg' n)
+      exact ⟨r + r', by rw [ModularForm.qExpansion_add one_pos h1, map_add, hr, hr',
+        Rat.cast_add]⟩
+    smul_mem' := by
+      rintro c _ ⟨g, rfl, hg⟩
+      refine ⟨(c : ℂ) • g, by rw [FunLike.coe_smul, Rat.cast_smul_eq_qsmul], fun n ↦ ?_⟩
+      obtain ⟨r, hr⟩ := hg n
+      exact ⟨c * r, by rw [← Rat.cast_smul_eq_qsmul ℂ, ModularForm.qExpansion_smul one_pos h1,
+        PowerSeries.coeff_smul, hr, smul_eq_mul, Rat.cast_mul]⟩ }

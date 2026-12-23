@@ -1,0 +1,357 @@
+import Canon.Lemmas.DerivedGeometry.EtaleLift.RegularSequence
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.RingTheory.Regular.RegularSequence
+import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
+import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
+
+/-!
+# Sections of smooth algebras are cut out by regular sequences
+
+Let `ε : B → A` be an `A`-algebra section of a smooth algebra `B` over a Noetherian `ℚ`-algebra
+`A`.  Where the differentials of `B` are free, their basis gives, on a neighbourhood of the
+section, generators of the kernel of `ε` and derivations dual to them.  Elements with dual
+derivations form a weakly regular sequence.
+
+## Main results
+
+* `DerivedGeometry.isWeaklyRegular_of_dual_derivations`.
+* `DerivedGeometry.exists_dual_generators_of_free`: where the differentials are free.
+* `DerivedGeometry.exists_regular_section_near`: near any prime containing the kernel.
+-/
+
+universe u
+
+open RingTheory
+
+namespace DerivedGeometry
+
+/-- Elements with dual derivations form a weakly regular sequence. -/
+theorem isWeaklyRegular_of_dual_derivations {R P : Type u} [CommRing R] [CommRing P] [Algebra R P]
+    [Algebra ℚ P] [IsNoetherianRing P] {n : ℕ} (b : Fin n → P) (D : Fin n → Derivation R P P)
+    (hD : ∀ i j, D i (b j) = if i = j then 1 else 0) :
+    Sequence.IsWeaklyRegular P (List.ofFn b) := by
+  refine ⟨fun i hi ↦ ?_⟩
+  have hi' : i < n := by simpa using hi
+  set J : Ideal P := Ideal.ofList ((List.ofFn b).take i) with hJ
+  have hmem : ∀ z ∈ (J • ⊤ : Submodule P P), D ⟨i, hi'⟩ z ∈ (J • ⊤ : Submodule P P) := fun z hz ↦ by
+    rw [smul_eq_mul, Ideal.mul_top] at hz ⊢
+    have key : ∀ y ∈ (List.ofFn b).take i, D ⟨i, hi'⟩ y = 0 := fun y hy ↦ by
+      obtain ⟨l, hl, rfl⟩ := List.mem_take_iff_getElem.1 hy
+      rw [List.getElem_ofFn, hD, if_neg fun h ↦ by
+        have := congrArg Fin.val h
+        simp only at this
+        omega]
+    induction hz using Submodule.span_induction with
+    | mem y hy => rw [key y hy]; exact zero_mem _
+    | zero => rw [map_zero]; exact zero_mem _
+    | add y y' _ _ h h' => rw [map_add]; exact add_mem h h'
+    | smul a y hy h =>
+      rw [smul_eq_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+      exact add_mem (J.mul_mem_left a h) (J.mul_mem_right _ hy)
+  let D' : P ⧸ (J • ⊤ : Submodule P P) →+ P ⧸ (J • ⊤ : Submodule P P) :=
+    QuotientAddGroup.map _ _ (D ⟨i, hi'⟩).toLinearMap.toAddMonoidHom hmem
+  refine isSMulRegular_of_leibniz _ D' fun z ↦ ?_
+  obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ z
+  change Submodule.Quotient.mk (D ⟨i, hi'⟩ ((List.ofFn b)[i] * z)) =
+    Submodule.Quotient.mk (z + (List.ofFn b)[i] * D ⟨i, hi'⟩ z)
+  rw [List.getElem_ofFn, Derivation.leibniz, hD, if_pos rfl]
+  simp [add_comm]
+
+variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
+
+/-- A derivation extends to a localisation at one element. -/
+theorem exists_derivation_away (d : Derivation A B B) (g : B) (L : Type u) [CommRing L]
+    [Algebra B L] [Algebra A L] [IsScalarTower A B L] [IsLocalization.Away g L] :
+    ∃ d' : Derivation A L L, ∀ b, d' (algebraMap B L b) = algebraMap B L (d b) := by
+  let θ : B →ₐ[A] TrivSqZeroExt L L :=
+    AlgHom.ofLinearMap
+      { toFun := fun b ↦ TrivSqZeroExt.inl (algebraMap B L b) +
+          TrivSqZeroExt.inr (algebraMap B L (d b))
+        map_add' := fun x y ↦ by ext <;> simp
+        map_smul' := fun a x ↦ by
+          ext <;> simp [Algebra.smul_def, ← IsScalarTower.algebraMap_apply,
+            TrivSqZeroExt.algebraMap_eq_inl'] }
+      (by ext <;> simp)
+      (fun x y ↦ by
+        ext
+        · simp
+        · simp [Derivation.leibniz, mul_comm (algebraMap B L (d x))])
+  have hu : IsUnit (θ g) := TrivSqZeroExt.isUnit_iff_isUnit_fst.2 <| by
+    simpa [θ] using IsLocalization.Away.algebraMap_isUnit (S := L) g
+  let ψ : L →+* TrivSqZeroExt L L := IsLocalization.Away.lift g (g := θ.toRingHom) hu
+  have hψ : ∀ b, ψ (algebraMap B L b) = θ b :=
+    fun b ↦ IsLocalization.Away.lift_eq g (g := θ.toRingHom) hu b
+  have hfst : ∀ z, (ψ z).fst = z := fun z ↦ by
+    have : ((TrivSqZeroExt.fstHom L L L).toRingHom.comp ψ) = RingHom.id L :=
+      IsLocalization.ringHom_ext (Submonoid.powers g) (RingHom.ext fun b ↦ by simp [hψ, θ])
+    exact RingHom.congr_fun this z
+  have hA : ∀ a, (ψ (algebraMap A L a)).snd = 0 := fun a ↦ by
+    rw [IsScalarTower.algebraMap_apply A B L, hψ]
+    simp [θ, TrivSqZeroExt.algebraMap_eq_inl']
+  refine ⟨Derivation.mk'
+    { toFun := fun z ↦ (ψ z).snd
+      map_add' := fun x y ↦ by simp
+      map_smul' := fun a x ↦ by simp [Algebra.smul_def, hfst, hA] } fun x y ↦ ?_, fun b ↦ ?_⟩
+  · simp [hfst, smul_eq_mul, mul_comm (ψ x).snd]
+  · simp [hψ, θ]
+
+variable [Algebra ℚ B] [IsNoetherianRing B]
+
+omit [Algebra ℚ B] in
+/-- Where the differentials are free, the kernel of a section is, on some basic open containing
+the section, generated by elements with dual derivations. -/
+theorem exists_dual_generators_of_free [Algebra.FiniteType A B]
+    [Module.Free B (Ω[B⁄A])] (ε : B →ₐ[A] A) :
+    ∃ g : B, ε g = 1 ∧ ∃ (ε' : Localization.Away g →ₐ[A] A) (n : ℕ)
+      (b : Fin n → Localization.Away g)
+      (D : Fin n → Derivation A (Localization.Away g) (Localization.Away g)),
+        (∀ z, ε' (algebraMap B _ z) = ε z) ∧ RingHom.ker ε' = Ideal.span (Set.range b) ∧
+          ∀ i j, D i (b j) = if i = j then 1 else 0 := by
+  classical
+  let ι := Module.Free.ChooseBasisIndex B (Ω[B⁄A])
+  let n := Fintype.card ι
+  let e : Module.Basis (Fin n) B (Ω[B⁄A]) :=
+    (Module.Free.chooseBasis B (Ω[B⁄A])).reindex (Fintype.equivFin ι)
+  let p : Fin n → Derivation A B B := fun i ↦ (e.coord i).compDer (KaehlerDifferential.D A B)
+  set I : Ideal B := RingHom.ker ε with hI
+  have hsub : ∀ z, z - algebraMap A B (ε z) ∈ I := fun z ↦ by
+    rw [hI, RingHom.mem_ker, map_sub, AlgHom.commutes, Algebra.algebraMap_self_apply, sub_self]
+  -- every form is, on the section, the differential of an element of the kernel
+  have hlift : ∀ ω : Ω[B⁄A], ∃ z ∈ I, ∀ i, ε (p i z) = ε (e.coord i ω) := fun ω ↦ by
+    have hω : ω ∈ Submodule.span B (Set.range (KaehlerDifferential.D A B)) := by
+      rw [KaehlerDifferential.span_range_derivation]; trivial
+    induction hω using Submodule.span_induction with
+    | mem ω hω =>
+      obtain ⟨z, rfl⟩ := hω
+      exact ⟨_, hsub z, fun i ↦ by simp [p]⟩
+    | zero => exact ⟨0, I.zero_mem, fun i ↦ by simp⟩
+    | add ω ω' _ _ h h' =>
+      obtain ⟨z, hz, hzp⟩ := h
+      obtain ⟨z', hz', hzp'⟩ := h'
+      exact ⟨z + z', I.add_mem hz hz', fun i ↦ by simp [hzp, hzp']⟩
+    | smul c ω _ h =>
+      obtain ⟨z, hz, hzp⟩ := h
+      exact ⟨algebraMap A B (ε c) * z, I.mul_mem_left _ hz, fun i ↦ by simp [hzp]⟩
+  choose b₀ hb₀ hpb₀ using fun l ↦ hlift (e l)
+  have hδ : ∀ i l, ε (p i (b₀ l)) = if i = l then 1 else 0 := fun i l ↦ by
+    rw [hpb₀, Module.Basis.coord_apply, e.repr_self, Finsupp.single_apply]
+    by_cases h : i = l <;> simp [h, eq_comm]
+  -- an element of the kernel with differential zero on the section lies in its square
+  let δ : Derivation A B I.Cotangent := Derivation.mk'
+    { toFun := fun z ↦ I.toCotangent ⟨z - algebraMap A B (ε z), hsub z⟩
+      map_add' := fun x y ↦ by
+        rw [← map_add]
+        exact congrArg _ (Subtype.ext (by simp only [map_add, AddMemClass.mk_add_mk]; ring))
+      map_smul' := fun a x ↦ by
+        refine ((congrArg I.toCotangent (Subtype.ext ?_ :
+          _ = algebraMap A B a • (⟨_, hsub x⟩ : I))).trans (map_smul _ _ _)).trans
+            (algebraMap_smul B a _)
+        simp only [SetLike.val_smul, smul_eq_mul, Algebra.smul_def, map_mul, AlgHom.commutes,
+          Algebra.algebraMap_self_apply, mul_sub] } fun x y ↦ by
+      simp only [LinearMap.coe_mk, AddHom.coe_mk, ← map_smul, ← map_add]
+      rw [← sub_eq_zero, ← map_sub, Ideal.toCotangent_eq_zero, pow_two]
+      have := Ideal.mul_mem_mul (hsub x) (hsub y)
+      convert (I * I).neg_mem this using 1
+      simp only [AddSubgroupClass.coe_sub, Submodule.coe_add, SetLike.val_smul, smul_eq_mul,
+          map_mul]
+      ring
+  have hsq : ∀ w ∈ I, (∀ i, ε (p i w) = 0) → w ∈ I ^ 2 := fun w hw hpw ↦ by
+    have h : δ w = 0 := by
+      rw [← Derivation.liftKaehlerDifferential_comp_D δ w,
+        ← e.sum_repr (KaehlerDifferential.D A B w), map_sum]
+      refine Finset.sum_eq_zero fun i _ ↦ ?_
+      rw [map_smul]
+      obtain ⟨z, hz⟩ := I.toCotangent_surjective (δ.liftKaehlerDifferential (e i))
+      rw [← hz, ← map_smul, Ideal.toCotangent_eq_zero, pow_two]
+      exact Ideal.mul_mem_mul (RingHom.mem_ker.2 (hpw i)) z.2
+    have h' : I.toCotangent ⟨w - algebraMap A B (ε w), hsub w⟩ = 0 := h
+    rw [Ideal.toCotangent_eq_zero] at h'
+    have h'' : w - algebraMap A B (ε w) ∈ I ^ 2 := h'
+    rwa [RingHom.mem_ker.1 hw, map_zero, sub_zero] at h''
+  -- near the section the kernel is generated by the lifts
+  set N : Ideal B := Ideal.span (Set.range b₀) with hN
+  have hNI : N ≤ I := Ideal.span_le.2 fun y ⟨l, hl⟩ ↦ hl ▸ hb₀ l
+  have hgen : ∀ z ∈ I, ∃ y ∈ N, z - y ∈ I ^ 2 := fun z hz ↦ by
+    refine ⟨∑ l, algebraMap A B (ε (p l z)) * b₀ l,
+      sum_mem fun l _ ↦ N.mul_mem_left _ (Ideal.subset_span ⟨l, rfl⟩),
+      hsq _ (I.sub_mem hz (sum_mem fun l _ ↦ I.mul_mem_left _ (hb₀ l))) fun i ↦ ?_⟩
+    simp [hδ]
+  obtain ⟨r, hr, hrI⟩ : ∃ r, r - 1 ∈ I ∧ ∀ m ∈ I.map (Ideal.Quotient.mk N), r • m = 0 := by
+    refine Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul I
+      ((I.map (Ideal.Quotient.mk N)).restrictScalars B) ?_ ?_
+    · exact IsNoetherian.noetherian _
+    · rintro m hm
+      obtain ⟨z, hz, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 hm
+      obtain ⟨y, hy, hzy⟩ := hgen z hz
+      rw [show Ideal.Quotient.mk N z = Ideal.Quotient.mk N (z - y) by
+        rw [map_sub, Ideal.Quotient.eq_zero_iff_mem.2 hy, sub_zero]]
+      generalize z - y = w at hzy
+      rw [pow_two] at hzy
+      refine Submodule.mul_induction_on hzy (fun s hs t ht ↦ ?_) fun s t hs ht ↦ ?_
+      · have ht' : Ideal.Quotient.mk N t ∈ (I.map (Ideal.Quotient.mk N)).restrictScalars B :=
+          Ideal.mem_map_of_mem _ ht
+        exact Submodule.smul_mem_smul hs ht'
+      · rw [map_add]; exact add_mem hs ht
+  have hεr : ε r = 1 := by
+    have := RingHom.mem_ker.1 hr
+    rwa [map_sub, map_one, sub_eq_zero] at this
+  let M : Matrix (Fin n) (Fin n) B := Matrix.of fun i l ↦ p i (b₀ l)
+  have hdet : ε M.det = 1 := by
+    rw [AlgHom.map_det, show ε.mapMatrix M = 1 from Matrix.ext fun i l ↦ by
+      simp [M, hδ, Matrix.one_apply], Matrix.det_one]
+  refine ⟨r * M.det, by rw [map_mul, hεr, hdet, _root_.one_mul], ?_⟩
+  set L := Localization.Away (r * M.det)
+  have hg : IsUnit (algebraMap B L (r * M.det)) := IsLocalization.Away.algebraMap_isUnit _
+  rw [map_mul, IsUnit.mul_iff] at hg
+  have hεg : IsUnit (ε.toRingHom (r * M.det)) := by
+    change IsUnit (ε (r * M.det))
+    rw [map_mul, hεr, hdet, _root_.one_mul]
+    exact isUnit_one
+  let ε' : L →ₐ[A] A :=
+    { IsLocalization.Away.lift (r * M.det) (g := ε.toRingHom) hεg with
+      commutes' := fun a ↦ by
+        change IsLocalization.Away.lift (r * M.det) hεg (algebraMap A L a) = _
+        rw [IsScalarTower.algebraMap_apply A B L, IsLocalization.Away.lift_eq]
+        exact ε.commutes a }
+  have hε' : ∀ z, ε' (algebraMap B L z) = ε z := fun z ↦
+    IsLocalization.Away.lift_eq (r * M.det) (g := ε.toRingHom) hεg z
+  choose p' hp' using fun i ↦ exists_derivation_away (p i) (r * M.det) L
+  have hMdet : IsUnit (M.map (algebraMap B L)).det := by
+    rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]; exact hg.2
+  refine ⟨ε', n, fun l ↦ algebraMap B L (b₀ l),
+    fun i ↦ ∑ k, (M.map (algebraMap B L))⁻¹ i k • p' k, hε', le_antisymm (fun z hz ↦ ?_) ?_,
+    fun i l ↦ ?_⟩
+  · obtain ⟨⟨w, y⟩, hw⟩ := IsLocalization.surj (Submonoid.powers (r * M.det)) z
+    have hwI : w ∈ I := by
+      rw [hI, RingHom.mem_ker, ← hε', ← hw, map_mul, RingHom.mem_ker.1 hz, zero_mul]
+    have hrw : r * w ∈ N := by
+      rw [← Ideal.Quotient.eq_zero_iff_mem, map_mul]
+      exact hrI _ (Ideal.mem_map_of_mem _ hwI)
+    have hmem := Ideal.mem_map_of_mem (algebraMap B L) hrw
+    rw [hN, Ideal.map_span, ← Set.range_comp, map_mul] at hmem
+    have hwmem : algebraMap B L w ∈ Ideal.span (Set.range fun l ↦ algebraMap B L (b₀ l)) :=
+      (Ideal.unit_mul_mem_iff_mem _ hg.1).1 hmem
+    have hw' : z * algebraMap B L y = algebraMap B L w := hw
+    rw [← hw'] at hwmem
+    exact (Ideal.mul_unit_mem_iff_mem _ (IsLocalization.map_units L y)).1 hwmem
+  · exact Ideal.span_le.2 fun z ⟨l, hl⟩ ↦ by
+      rw [SetLike.mem_coe, RingHom.mem_ker, ← hl, hε']; exact RingHom.mem_ker.1 (hb₀ l)
+  · rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]
+    simp only [Derivation.coeFnAddMonoidHom_apply, Derivation.smul_apply, smul_eq_mul, hp']
+    rw [← Matrix.one_apply (α := L), ← Matrix.nonsing_inv_mul _ hMdet, Matrix.mul_apply]
+    rfl
+
+/-- The differentials over a localisation of the base are those over the base. -/
+theorem bijective_kaehlerDifferential_map_of_isLocalization {R S T : Type u} [CommRing R]
+    [CommRing S] [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
+    (M : Submonoid R) [IsLocalization M S] :
+    Function.Bijective (KaehlerDifferential.map R S T T) := by
+  have : Algebra.FormallyUnramified R S := Algebra.FormallyUnramified.of_isLocalization M
+  refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, KaehlerDifferential.map_surjective R S T⟩
+  obtain ⟨y, rfl⟩ := (KaehlerDifferential.exact_mapBaseChange_map R S T x).1 hx
+  have : Subsingleton (TensorProduct S T (Ω[S⁄R])) := inferInstance
+  rw [Subsingleton.elim y 0, map_zero]
+
+/-- **Sections of smooth algebras are regular immersions**: near a prime containing the kernel of
+a section of a smooth algebra, after restricting both algebras to basic opens, the kernel is
+generated by elements with dual derivations, which form a weakly regular sequence. -/
+theorem exists_regular_section_near [IsNoetherianRing A] [Algebra.Smooth A B] (ε : B →ₐ[A] A)
+    (q : Ideal B) [q.IsPrime] (hq : RingHom.ker ε ≤ q) :
+    ∃ (a : A) (g : B), g ∉ q ∧ algebraMap A B a ∉ q ∧
+      ∃ (C : Type u) (_ : CommRing C) (_ : Algebra B C) (_ : Algebra A C)
+        (_ : Algebra (Localization.Away a) C),
+        IsScalarTower A B C ∧ IsScalarTower A (Localization.Away a) C ∧
+          IsLocalization.Away g C ∧ Algebra.Smooth (Localization.Away a) C ∧
+          ∃ (ε' : C →ₐ[Localization.Away a] Localization.Away a) (n : ℕ) (b : Fin n → C)
+            (D : Fin n → Derivation (Localization.Away a) C C),
+            (∀ z, ε' (algebraMap B C z) = algebraMap A (Localization.Away a) (ε z)) ∧
+              RingHom.ker ε' = Ideal.span (Set.range b) ∧
+              (∀ i j, D i (b j) = if i = j then 1 else 0) ∧
+              Sequence.IsWeaklyRegular C (List.ofFn b) := by
+  obtain ⟨h, hhq, hh⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth A q
+  set a := ε h with ha_def
+  set A' := Localization.Away a
+  have haq : algebraMap A B a ∉ q := fun h' ↦ hhq <| by
+    have : h - algebraMap A B a ∈ q := hq (by
+      rw [RingHom.mem_ker, map_sub, AlgHom.commutes, Algebra.algebraMap_self_apply, ← ha_def,
+        sub_self])
+    simpa using q.add_mem this h'
+  -- the part of the standard smooth open over the basic open of the base
+  set g₀ := h * algebraMap A B a with hg₀
+  set C₀ := Localization.Away (algebraMap B (Localization.Away h) (algebraMap A B a))
+  have : IsLocalization.Away g₀ C₀ :=
+    IsLocalization.Away.mul' (Localization.Away h) C₀ h (algebraMap A B a)
+  have : Algebra.IsStandardSmooth (Localization.Away h) C₀ :=
+    Algebra.IsStandardSmooth.localization_away
+      (algebraMap B (Localization.Away h) (algebraMap A B a))
+  have : Algebra.IsStandardSmooth A C₀ := Algebra.IsStandardSmooth.trans A (Localization.Away h) C₀
+  have hua : IsUnit (algebraMap A C₀ a) := by
+    rw [IsScalarTower.algebraMap_apply A B C₀,
+      IsScalarTower.algebraMap_apply B (Localization.Away h) C₀]
+    exact IsLocalization.Away.algebraMap_isUnit _
+  let := (IsLocalization.Away.lift a (g := algebraMap A C₀) hua : A' →+* C₀).toAlgebra
+  have : IsScalarTower A A' C₀ :=
+    .of_algebraMap_eq fun x ↦ (IsLocalization.Away.lift_eq a (g := algebraMap A C₀) hua x).symm
+  have : Algebra.FormallySmooth A' C₀ :=
+    Algebra.FormallySmooth.localization_base (R := A) (Submonoid.powers a)
+  have : Algebra.FinitePresentation A' C₀ :=
+    .of_restrict_scalars_finitePresentation A A' C₀
+  have : Algebra.Smooth A' C₀ := ⟨inferInstance, inferInstance⟩
+  have : Module.Free C₀ (Ω[C₀⁄A']) := Module.Free.of_equiv
+    (LinearEquiv.ofBijective (KaehlerDifferential.map A A' C₀ C₀)
+      (bijective_kaehlerDifferential_map_of_isLocalization (Submonoid.powers a)))
+  have : IsNoetherianRing C₀ :=
+    IsLocalization.isNoetherianRing (Submonoid.powers g₀) C₀ inferInstance
+  -- the section on it
+  have hεg₀ : IsUnit ((algebraMap A A').comp ε.toRingHom g₀) := by
+    change IsUnit (algebraMap A A' (ε g₀))
+    rw [hg₀, map_mul, AlgHom.commutes, Algebra.algebraMap_self_apply, ← ha_def, map_mul]
+    exact (IsLocalization.Away.algebraMap_isUnit a).mul (IsLocalization.Away.algebraMap_isUnit a)
+  let ε₀' : C₀ →+* A' := IsLocalization.Away.lift g₀ hεg₀
+  have hε₀' : ∀ z, ε₀' (algebraMap B C₀ z) = algebraMap A A' (ε z) :=
+    fun z ↦ IsLocalization.Away.lift_eq g₀ hεg₀ z
+  let ε₀ : C₀ →ₐ[A'] A' :=
+    { ε₀' with
+      commutes' := by
+        refine fun x ↦ RingHom.congr_fun (IsLocalization.ringHom_ext (Submonoid.powers a)
+          (j := ε₀'.comp (algebraMap A' C₀)) (k := RingHom.id A') (RingHom.ext fun y ↦ ?_)) x
+        change ε₀' (algebraMap A' C₀ (algebraMap A A' y)) = algebraMap A A' y
+        rw [← IsScalarTower.algebraMap_apply A A' C₀, IsScalarTower.algebraMap_apply A B C₀, hε₀',
+          AlgHom.commutes, Algebra.algebraMap_self_apply] }
+  obtain ⟨g₁, hg₁, ε', n, b, D, hε', hker, hD⟩ := exists_dual_generators_of_free ε₀
+  let C := Localization.Away g₁
+  have : IsNoetherianRing C := IsLocalization.isNoetherianRing (Submonoid.powers g₁) C inferInstance
+  have : Algebra.Smooth C₀ C := Algebra.Smooth.of_isLocalization_Away g₁
+  have : IsLocalization.Away (g₀ * (IsLocalization.Away.sec g₀ g₁).1) C :=
+    IsLocalization.Away.mul_of_associated (T := C) g₀ _ g₁
+      (IsLocalization.Away.associated_sec_fst g₀ g₁)
+  -- the new element misses the prime, the section taking it to a unit
+  have hnot : (IsLocalization.Away.sec g₀ g₁).1 ∉ q := fun hmem ↦ haq <| by
+    obtain ⟨v, hv⟩ := IsLocalization.Away.associated_sec_fst g₀ g₁
+    have hunit : IsUnit (algebraMap A A' (ε (IsLocalization.Away.sec g₀ g₁).1)) := by
+      rw [← hε₀']
+      change IsUnit (ε₀ (algebraMap B C₀ _))
+      exact IsUnit.of_mul_eq_one (ε₀ v) (by rw [← map_mul, hv, hg₁])
+    obtain ⟨m, c, hcm⟩ :=
+      (IsLocalization.Away.algebraMap_isUnit_iff (S := A') a).1 hunit
+    refine ‹q.IsPrime›.mem_of_pow_mem m ?_
+    set w := (IsLocalization.Away.sec g₀ g₁).1
+    rw [← map_pow, hcm]
+    have hw : algebraMap A B (ε w) ∈ q := by
+      have hsub : w - algebraMap A B (ε w) ∈ q := hq (by
+        rw [RingHom.mem_ker, map_sub, AlgHom.commutes, Algebra.algebraMap_self_apply, sub_self])
+      simpa using q.sub_mem hmem hsub
+    rw [map_mul]
+    exact q.mul_mem_right _ hw
+  refine ⟨a, g₀ * (IsLocalization.Away.sec g₀ g₁).1,
+    Ideal.IsPrime.mul_notMem ‹_› (Ideal.IsPrime.mul_notMem ‹_› hhq haq) hnot, haq, C, inferInstance,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    Algebra.Smooth.comp A' C₀ C, ε', n, b, D, fun z ↦ ?_, hker, hD,
+    isWeaklyRegular_of_dual_derivations b D hD⟩
+  rw [IsScalarTower.algebraMap_apply B C₀ C, hε']
+  exact hε₀' z
+
+end DerivedGeometry

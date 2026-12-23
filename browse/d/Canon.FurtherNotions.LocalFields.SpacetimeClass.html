@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherNotions.LocalFields.SpacetimeClass</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherNotions.LocalFields.SpacetimeClass</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherNotions/LocalFields/SpacetimeClass.lean">Lean file</a></p><section id="FurtherNotions.SpacetimeClass"><h2>class of spacetimes of dimension m + 1</h2><p class="lean">definition <code>FurtherNotions.SpacetimeClass</code></p><p>A <b>class of spacetimes</b> of dimension <code>m + 1</code>.</p><ul><li>The spacetimes are smooth manifolds, with or without boundary, compact or not, which may carry structure, such as an orientation or a metric.</li><li>The boundaries are closed manifolds of dimension <code>m</code>, which may carry structure too.</li><li>A bordism from <code>Y₀</code> to <code>Y₁</code> is a compact spacetime whose boundary is identified with <code>Y₀ ⊔ Y₁</code>: its manifold is that of a bordism of manifolds from <code>Y₀</code> to <code>Y₁</code>.</li><li>A gluing <code>g : Gluing X X&#x27; Z</code> presents the bordism <code>Z</code> as composed of <code>X</code> and <code>X&#x27;</code> along the boundary between them, by the inclusions <code>left g</code> and <code>right g</code> of the two pieces.  Any two composable bordisms can be glued.</li></ul><dl><dt>See more</dt><dd><a href="../s/freed-remarks-chern-simons.html">Freed (2009)</a> p.8; <a href="../s/freed-remarks-chern-simons.html">Freed (2009)</a> p.9</dd><dt>Convention</dt><dd>manifolds are smooth, of dimension <code>n = m + 1 ≥ 1</code>. The arrow of time of a boundary is given by the collar that each bordism has there. Structure, such as a metric, is glued too, so a gluing is data; a composite of two bordisms is any bordism glued from them.</dd></dl><details><summary>Lean code <span class="count">38 lines</span></summary><pre><code>structure SpacetimeClass (m : ℕ) where
+  /-- The spacetimes. -/
+  Spacetime : Type w
+  /-- The set of points of a spacetime. -/
+  carrier : Spacetime → Type
+  [topologicalSpace (X : Spacetime) : TopologicalSpace (carrier X)]
+  [t2Space (X : Spacetime) : T2Space (carrier X)]
+  [secondCountableTopology (X : Spacetime) : SecondCountableTopology (carrier X)]
+  [chartedSpace (X : Spacetime) : ChartedSpace (EuclideanHalfSpace (m + 1)) (carrier X)]
+  [isManifold (X : Spacetime) : IsManifold (𝓡∂ (m + 1)) ∞ (carrier X)]
+  /-- The boundaries: closed manifolds of dimension `m` with the structure that they carry. -/
+  Boundary : Type w
+  /-- The closed manifold under a boundary. -/
+  manifold : Boundary → Unoriented.BordismB.ClosedManifold m
+  /-- The bordisms between two boundaries. -/
+  Bordism : Boundary → Boundary → Type w
+  /-- The spacetime of a bordism. -/
+  spacetime {Y₀ Y₁ : Boundary} : Bordism Y₀ Y₁ → Spacetime
+  /-- The bordism of manifolds under a bordism. -/
+  bordism {Y₀ Y₁ : Boundary} : Bordism Y₀ Y₁ → Unoriented.BordismB (manifold Y₀) (manifold Y₁)
+  /-- The manifold of a bordism is that of its spacetime. -/
+  diffeomorph {Y₀ Y₁ : Boundary} (X : Bordism Y₀ Y₁) :
+    (bordism X).carrier ≃ₘ^∞⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ carrier (spacetime X)
+  /-- The ways in which a bordism is composed of two others. -/
+  Gluing {Y₀ Y₁ Y₂ : Boundary} : Bordism Y₀ Y₁ → Bordism Y₁ Y₂ → Bordism Y₀ Y₂ → Type
+  /-- The inclusion of the first piece of a gluing. -/
+  left {Y₀ Y₁ Y₂ : Boundary} {X : Bordism Y₀ Y₁} {X' : Bordism Y₁ Y₂} {Z : Bordism Y₀ Y₂} :
+    Gluing X X' Z → (bordism X).carrier → (bordism Z).carrier
+  /-- The inclusion of the second piece of a gluing. -/
+  right {Y₀ Y₁ Y₂ : Boundary} {X : Bordism Y₀ Y₁} {X' : Bordism Y₁ Y₂} {Z : Bordism Y₀ Y₂} :
+    Gluing X X' Z → (bordism X').carrier → (bordism Z).carrier
+  /-- The two pieces are glued along the closed manifold between them. -/
+  isGluing {Y₀ Y₁ Y₂ : Boundary} {X : Bordism Y₀ Y₁} {X' : Bordism Y₁ Y₂} {Z : Bordism Y₀ Y₂}
+    (g : Gluing X X' Z) :
+    Unoriented.BordismB.IsGluing (bordism X) (bordism X') (bordism Z) (left g) (right g)
+  /-- Composable bordisms can be glued. -/
+  exists_gluing {Y₀ Y₁ Y₂ : Boundary} (X : Bordism Y₀ Y₁) (X' : Bordism Y₁ Y₂) :
+    ∃ Z : Bordism Y₀ Y₂, Nonempty (Gluing X X' Z)</code></pre></details><details><summary>In English</summary><p>For a natural number m, a <code>SpacetimeClass m</code> consists of the following data and conditions. There is a type <code>Spacetime</code> of spacetimes. Each spacetime X has an underlying type of points <code>carrier X</code>, with a Hausdorff, second countable topology and an atlas of charts in the Euclidean half-space of dimension m + 1, which makes it a smooth manifold, possibly with boundary. There is a type <code>Boundary</code>, and each Y in it has an underlying closed manifold <code>manifold Y</code>, an element of <code>Unoriented.BordismB.ClosedManifold m</code>. For every two boundaries Y₀ and Y₁ there is a type <code>Bordism Y₀ Y₁</code> of bordisms from Y₀ to Y₁. Each such bordism X has a spacetime <code>spacetime X</code> and an underlying unoriented bordism of manifolds <code>bordism X</code>, an element of <a href="../d/Canon.Bordism.Unoriented.Basic.html#Unoriented.BordismB"><code>Unoriented.BordismB</code></a> from <code>manifold Y₀</code> to <code>manifold Y₁</code>. It also comes with a chosen smooth diffeomorphism <code>diffeomorph X</code> from the carrier of <code>bordism X</code> to the carrier of <code>spacetime X</code>. For all bordisms X from Y₀ to Y₁, X' from Y₁ to Y₂ and Z from Y₀ to Y₂, there is a type <code>Gluing X X&#x27; Z</code>, which may be empty. Each g in this type gives a map <code>left g</code> from the carrier of <code>bordism X</code> to the carrier of <code>bordism Z</code>, and a map <code>right g</code> from the carrier of <code>bordism X&#x27;</code> to the carrier of <code>bordism Z</code>. These two maps are required to satisfy <a href="../d/Canon.Bordism.Unoriented.Gluing.html#Unoriented.BordismB.IsGluing"><code>Unoriented.BordismB.IsGluing</code></a> for <code>bordism X</code>, <code>bordism X&#x27;</code> and <code>bordism Z</code>. Finally, for every bordism X from Y₀ to Y₁ and every bordism X' from Y₁ to Y₂, there is a bordism Z from Y₀ to Y₂ for which <code>Gluing X X&#x27; Z</code> is nonempty. The types <code>Spacetime</code>, <code>Boundary</code> and <code>Bordism Y₀ Y₁</code> lie in a common arbitrary universe, while the carriers of spacetimes and the types of gluings lie in the lowest universe <code>Type</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.Spectrum.Symmetric.TrueHomotopyGroups
+
+namespace HT.Witnesses.AlgebraicTopology.Spectrum.Symmetric.TrueHomotopyGroups
+
+end HT.Witnesses.AlgebraicTopology.Spectrum.Symmetric.TrueHomotopyGroups

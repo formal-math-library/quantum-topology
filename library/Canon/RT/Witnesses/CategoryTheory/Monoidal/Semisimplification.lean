@@ -1,0 +1,1 @@
+import Canon.CategoryTheory.Monoidal.Semisimplification

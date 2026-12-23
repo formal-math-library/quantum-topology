@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Surface.JohnsonFiltration</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Surface.JohnsonFiltration</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Surface/JohnsonFiltration.lean">Lean file</a></p><section id="Surface.johnsonFiltration"><h2>Johnson filtration of the mapping class group (based at a boundary point)</h2><p class="lean">definition <code>Surface.johnsonFiltration</code></p><p>The <code>k</code>-th term <code>M(k)</code> of the <b>Johnson filtration</b> of the mapping class group of a surface with a base point <code>x₀</code> on its boundary: the mapping classes of the diffeomorphisms <code>f</code> for which <code>f<sub>*</sub></code> is the identity of <code>π ⧸ Γ<sub>k+1</sub> π</code>, where <code>π = π₁(S, x₀)</code> and <code>Γ₁ π = π</code>.</p><dl><dt>See more</dt><dd><a href="../s/mss-torelli-group-johnson.html">Morita, Sakasai, Suzuki (2017)</a> p.7; <a href="../s/mss-torelli-group-johnson.html">Morita, Sakasai, Suzuki (2017)</a> p.2</dd><dt>Convention</dt><dd>Γ<sub>k+1</sub> is Mathlib's lower central series of index k, so k = 0 gives the whole group and, for a connected surface, k = 1 the Torelli group; one representative is asked, every other inducing the same map, as isotopies fix the base point.</dd></dl><details><summary>Lean code <span class="count">32 lines</span></summary><pre><code>def johnsonFiltration (x₀ : S) (hx₀ : x₀ ∈ I.boundary S) (k : ℕ) :
+    Subgroup (Mod o (∅ : Set S)) where
+  carrier := {φ | ∃ f : diffeoGroup o (∅ : Set S), QuotientGroup.mk f = φ ∧
+    (QuotientGroup.map _ _ (FundamentalGroup.mapOfEq ((f : S ≃ₜ S) : C(S, S)) (f.2.1.2 x₀ hx₀))
+        (Group.lowerCentralSeries_le_comap _ k)) = MonoidHom.id _}
+  one_mem' := ⟨1, rfl, by
+    ext y
+    exact congrArg QuotientGroup.mk
+      ((FundamentalGroup.mapOfEq_rfl_apply _ y).trans (FundamentalGroup.map_id_apply x₀ y))⟩
+  mul_mem' := by
+    rintro _ _ ⟨f, rfl, hf⟩ ⟨g, rfl, hg⟩
+    refine ⟨f * g, rfl, ?_⟩
+    ext y
+    have h := DFunLike.congr_fun (FundamentalGroup.mapOfEq_comp ((g : S ≃ₜ S) : C(S, S))
+      ((f : S ≃ₜ S) : C(S, S)) (g.2.1.2 x₀ hx₀) (f.2.1.2 x₀ hx₀) ((f * g).2.1.2 x₀ hx₀)) y
+    exact (congrArg QuotientGroup.mk h.symm).trans
+      ((DFunLike.congr_fun hf (QuotientGroup.mk _)).trans
+        (DFunLike.congr_fun hg (QuotientGroup.mk y)))
+  inv_mem' := by
+    rintro _ ⟨f, rfl, hf⟩
+    refine ⟨f⁻¹, rfl, ?_⟩
+    ext y
+    have h := DFunLike.congr_fun (FundamentalGroup.mapOfEq_comp ((f⁻¹).1 : C(S, S))
+      ((f : S ≃ₜ S) : C(S, S)) ((f⁻¹).2.1.2 x₀ hx₀) (f.2.1.2 x₀ hx₀)
+      (Homeomorph.apply_symm_apply (f : S ≃ₜ S) x₀)) y
+    have h' : ((f : S ≃ₜ S) : C(S, S)).comp ((f⁻¹).1 : C(S, S)) = ContinuousMap.id S :=
+      ContinuousMap.ext (Homeomorph.apply_symm_apply (f : S ≃ₜ S))
+    simp only [h'] at h
+    exact ((DFunLike.congr_fun hf (QuotientGroup.mk _)).symm.trans
+      (congrArg QuotientGroup.mk h)).trans
+      (congrArg QuotientGroup.mk
+        ((FundamentalGroup.mapOfEq_rfl_apply _ y).trans (FundamentalGroup.map_id_apply x₀ y)))</code></pre></details><details><summary>In English</summary><p>Arguments. E is a real normed vector space, given by the instances <code>NormedAddCommGroup E</code> and <code>NormedSpace ℝ E</code>. H is a topological space. I is a model with corners from E to H. S is a topological space with a charted-space structure over H, and <code>IsManifold I ∞ S</code> makes it a C<sup>∞</sup> manifold with corners modelled on I; the smoothness level is the top element of ℕ∞, not analytic. o is a <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation"><code>Manifold.Orientation</code></a> of S. x₀ is a point of S, and hx₀ is a hypothesis that x₀ lies in the boundary of S with respect to I. k is a natural number. Value. The result is a subgroup of the group <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.Mod"><code>Surface.Mod</code></a> o ∅, that is, Mod formed with the empty set of marked points. The membership test below writes elements of Mod o ∅ as images QuotientGroup.mk f of elements f of <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> o ∅. So the carrier of Mod o ∅ is a quotient group of <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> o ∅, which is a subgroup of the homeomorphism group of S. The helper lemma supplied is that <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.smoothIsotopicToOne"><code>Surface.smoothIsotopicToOne</code></a> o P is a normal subgroup, which is the subgroup this quotient uses. Preliminary. Let γ<sub>k</sub>(G) be the k-th term of the lower central series of a group G, taken starting from the whole group G. So γ<sub>0</sub> = G and γ<sub>j+1</sub> = [γ<sub>j</sub>, G]. Membership. A class φ belongs to the subgroup exactly when there exists some f in <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> o ∅ satisfying two conditions:</p><ul><li>f maps to φ in the quotient.</li><li>The induced map on the quotient group π₁(S, x₀)/γ<sub>k</sub>(π₁(S, x₀)) is the identity homomorphism.</li></ul><p>The induced map is built as follows. The proof that f belongs to <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> o ∅ contains, as a component, the fact that f fixes every boundary point; applied to x₀ and hx₀ it gives f(x₀) = x₀. Using this equality, f induces an endomorphism of Mathlib's fundamental group π₁(S, x₀), written <code>FundamentalGroup S x₀</code>, by sending a loop class [a] to [f ∘ a]. This endomorphism carries γ<sub>k</sub> into γ<sub>k</sub>, so it descends to the quotient by γ<sub>k</sub>. This is the ordinary <code>FundamentalGroup</code>, not <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat"><code>FundamentalGroup.Concat</code></a>. Its product is composition in the fundamental groupoid. That order makes no difference to the lower central series or to the condition. The proofs check that the identity class and products and inverses of members are members. Not required. S need not be 2-dimensional, compact, connected or of finite type. E need not be finite-dimensional. There is no condition on the number of boundary components, and no requirement that x₀'s component is the only one. Membership asks that some representative f acts trivially; it does not ask this of every representative. Indexing follows γ<sub>k</sub> with γ<sub>0</sub> the whole group. So k = 0 gives all of Mod o ∅, and k = 1 asks for trivial action on the abelianization of π₁. Books often index the Johnson filtration as the kernel on π/γ<sub>k+1</sub>, so the index here may be shifted from a given source. Nothing is proved here about the subgroups decreasing in k or being normal. The declaration cannot be used unless a boundary point x₀ is given.</p></details></section><section id="Surface.outerJohnsonFiltration"><h2>Outer (free-basepoint) Johnson filtration of the mapping class group</h2><p class="lean">definition <code>Surface.outerJohnsonFiltration</code></p><p>The <code>k</code>-th term <code>M(k)</code> of the <b>Johnson filtration read in outer automorphisms</b>: the mapping classes of the diffeomorphisms <code>f</code> for which, along some path from <code>f x₀</code> to <code>x₀</code>, the automorphism induced by <code>f</code> is the identity of <code>π ⧸ Γ<sub>k+1</sub> π</code>.  For a connected surface this is the kernel of the homomorphism to <code>Out(π ⧸ Γ<sub>k+1</sub> π)</code>, another path changing the automorphism by an inner one.</p><dl><dt>See more</dt><dd><a href="../s/mss-torelli-group-johnson.html">Morita, Sakasai, Suzuki (2017)</a> p.2</dd><dt>Convention</dt><dd>Γ<sub>k+1</sub> is Mathlib's lower central series of index k, so k = 0 gives the whole group of a connected surface and k = 1 the Torelli group; one representative and one path are asked; used for closed surfaces, where the base point may move.</dd></dl><details><summary>Lean code <span class="count">47 lines</span></summary><pre><code>def outerJohnsonFiltration (x₀ : S) (k : ℕ) : Subgroup (Mod o (∅ : Set S)) where
+  carrier := {φ | ∃ (f : diffeoGroup o (∅ : Set S)) (γ : Path ((f : S ≃ₜ S) x₀) x₀),
+    QuotientGroup.mk f = φ ∧
+      (QuotientGroup.map _ _ ((f : S ≃ₜ S).mulAutFundamentalGroup γ).toMonoidHom
+          (Group.lowerCentralSeries_le_comap _ k)) = MonoidHom.id _}
+  one_mem' := ⟨1, Path.refl x₀, rfl, by
+    ext y
+    refine congrArg QuotientGroup.mk ?_
+    obtain ⟨a, ha⟩ := Path.Homotopic.Quotient.mk_surjective (FundamentalGroup.toPath y.unop)
+    obtain rfl : FundamentalGroup.Concat.mk a = y := by rw [FundamentalGroup.Concat.mk, ha]; rfl
+    refine (Homeomorph.mulAutFundamentalGroup_concatMk _ _ a).trans
+      (Homeomorph.concatMk_eq_concatMk ?_)
+    have ha' : a.map (1 : S ≃ₜ S).continuous = a := Path.ext rfl
+    change Path.Homotopic.Quotient.mk ((Path.refl x₀).symm.trans
+      ((a.map (1 : S ≃ₜ S).continuous).trans (Path.refl x₀))) = _
+    rw [ha']
+    simp⟩
+  mul_mem' := by
+    rintro _ _ ⟨f, γ, rfl, hf⟩ ⟨g, δ, rfl, hg⟩
+    refine ⟨f * g, (δ.map (f : S ≃ₜ S).continuous).trans γ, rfl, ?_⟩
+    ext y
+    exact (congrArg QuotientGroup.mk (MulEquiv.congr_fun
+      (Homeomorph.mulAutFundamentalGroup_comp (f : S ≃ₜ S) (g : S ≃ₜ S) γ δ) y)).trans
+      ((DFunLike.congr_fun hf (QuotientGroup.mk _)).trans
+        (DFunLike.congr_fun hg (QuotientGroup.mk y)))
+  inv_mem' := by
+    rintro _ ⟨f, γ, rfl, hf⟩
+    refine ⟨f⁻¹, ((γ.map (f⁻¹).1.continuous).cast
+      (Homeomorph.symm_apply_apply (f : S ≃ₜ S) x₀).symm rfl).symm, rfl, ?_⟩
+    ext y
+    refine (DFunLike.congr_fun hf (QuotientGroup.mk _)).symm.trans (congrArg QuotientGroup.mk ?_)
+    obtain ⟨a, ha⟩ := Path.Homotopic.Quotient.mk_surjective (FundamentalGroup.toPath y.unop)
+    obtain rfl : FundamentalGroup.Concat.mk a = y := by rw [FundamentalGroup.Concat.mk, ha]; rfl
+    refine ((congrArg _ (Homeomorph.mulAutFundamentalGroup_concatMk _ _ a)).trans
+      (Homeomorph.mulAutFundamentalGroup_concatMk _ _ _)).trans
+      (Homeomorph.concatMk_eq_concatMk ?_)
+    have hX : ∀ g : S ≃ₜ S, g = (f : S ≃ₜ S).symm → ∀ δ : Path (g x₀) x₀,
+        (∀ t, δ t = g (γ (unitInterval.symm t))) →
+        (δ.symm.trans ((a.map g.continuous).trans δ)).map (f : S ≃ₜ S).continuous =
+          γ.trans (a.trans γ.symm) := by
+      rintro g rfl δ hδ
+      ext t
+      simp only [Path.map_coe, Function.comp_apply, Path.trans_apply]
+      split_ifs &lt;;&gt; simp [hδ]
+    rw [hX (f⁻¹).1 rfl _ fun t =&gt; rfl]
+    simp [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+      ← Path.Homotopic.Quotient.trans_assoc (γ₀ := (Path.Homotopic.Quotient.mk γ).symm)]</code></pre></details><details><summary>In English</summary><p>Arguments. The same ambient data as before: a real normed space E, a topological space H, a model with corners I, and a C<sup>∞</sup> manifold with corners S modelled on I. There is an orientation o of S, a point x₀ of S (with no boundary hypothesis) and a natural number k. Value. The result is a subgroup of <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.Mod"><code>Surface.Mod</code></a> o ∅, whose elements are classes QuotientGroup.mk f of f in <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> o ∅, as in the previous entry. Membership. A class φ belongs to the subgroup exactly when there exist f in <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> o ∅ and a continuous path c from f(x₀) to x₀ such that:</p><ul><li>f maps to φ in the quotient.</li><li>The automorphism A(f, c) of <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat"><code>FundamentalGroup.Concat</code></a> S x₀, built below, induces the identity on the quotient by its k-th lower central series term γ<sub>k</sub>.</li></ul><p>Here γ<sub>0</sub> is the whole group and γ<sub>j+1</sub> = [γ<sub>j</sub>, whole]. Construction of A(f, c) (helper <code>Homeomorph.mulAutFundamentalGroup</code>). Let F be the self-equivalence of the fundamental groupoid of S whose functor is induced by f and whose inverse is induced by f⁻¹. Full faithfulness of F gives a multiplicative isomorphism from the endomorphisms of x₀ to the endomorphisms of f(x₀). Passing to opposite groups turns it into an isomorphism from <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat"><code>FundamentalGroup.Concat</code></a> S x₀ to <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat"><code>FundamentalGroup.Concat</code></a> S f(x₀). This is then composed with <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat.basepointChange"><code>FundamentalGroup.Concat.basepointChange</code></a> c, which goes from <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat"><code>FundamentalGroup.Concat</code></a> S f(x₀) back to <a href="../d/Canon.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup.Core.html#FundamentalGroup.Concat"><code>FundamentalGroup.Concat</code></a> S x₀. By the lemma the proofs use, the loop class [a] is sent to the class of c̄ · (f ∘ a) · c, concatenated left to right, where c̄ is c reversed. The proofs check closure under identity, products and inverses. Not required. The same caveats apply as for the first declaration: no dimension 2, compactness, connectedness or finite-dimensionality is assumed, and the lower central series index is shifted in the same way. x₀ need not lie on the boundary, and f need not fix x₀. If S is not path-connected, suitable paths may fail to exist. Because c is existentially quantified, the condition amounts to: the action on π₁/γ<sub>k</sub> is trivial up to the change coming from the choice of path. It is not stated as triviality of an outer action in any further sense. Again a single representative f suffices.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

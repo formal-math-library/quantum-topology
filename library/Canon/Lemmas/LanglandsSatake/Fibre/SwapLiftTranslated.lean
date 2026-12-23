@@ -1,0 +1,192 @@
+/-
+Copyright 2026 Anthropic PBC
+SPDX-License-Identifier: Apache-2.0
+-/
+import Canon.Lemmas.LanglandsSatake.Fibre.SwapLift
+import Canon.Lemmas.LanglandsSatake.Fibre.SwapTranslationSlices
+
+/-!
+# The lift into the translated family of the opposite pair
+
+Let `L` and `L'` be modules on the lattices times the line without submodule or quotient at the
+origin, which restrict, where the parameter is invertible, to the direct images by the sums of
+lattices at `0` and `t` of modules on pairs of levels `N`, `a`, resp. `a`, `N`. The translation
+carries the restriction of `L'` to a direct image by the sums of the first kind, so every map
+between the cuts of `L` and of the inverse image of `L'` at a point `c ≠ 0` is that of a map.
+
+## Main results
+
+* `LanglandsSatake.nonempty_restrictDModules_translation_iso`: the restriction of the translated
+  family.
+* `LanglandsSatake.surjective_map_of_eq_of_iso`: fullness along an isomorphism of the target.
+* `LanglandsSatake.exists_map_cutTarget_eq_translation`: the lift.
+-/
+
+noncomputable section
+
+universe w u
+
+open AlgebraicGeometry CategoryTheory Limits DerivedGeometry ClassicalLanglands
+  ClassicalLanglands.ProperComparison LanglandsStatement
+open scoped Polynomial
+open Polynomial (X C)
+
+namespace LanglandsSatake
+
+attribute [local instance] smooth_smoothVariety MatrixRealisation.smooth_latticeAmbient smooth_prod
+
+/-- A functor full on the maps into `M'` is full on those into an isomorphic object. -/
+theorem surjective_map_of_eq_of_iso {A B : Type*} [Category A] [Category B] (F : A ⥤ B)
+    {L M M' : A} (e : M ≅ M') {G : A ⥤ B}
+    (h : ∀ ψ : G.obj L ⟶ G.obj M', ∃ f : L ⟶ M', G.map f = ψ) (hG : G = F) :
+    Function.Surjective (F.map : (L ⟶ M) → _) := fun ψ => by
+  subst hG
+  obtain ⟨f, hf⟩ := h (ψ ≫ G.map e.hom)
+  exact ⟨f ≫ e.inv, by rw [Functor.map_comp, hf, Category.assoc, ← Functor.map_comp, e.hom_inv_id,
+    CategoryTheory.Functor.map_id, Category.comp_id]⟩
+
+variable {k H : Type u} [Field k] [CommRing H] [HopfAlgebra k H] (ρ : MatrixRealisation k H)
+  {N a b : ℕ} [IsAlgClosed k] [CharZero k] [Algebra.Smooth k k[X]]
+  {R' : Type u} [CommRing R'] [Algebra k R'] [Algebra.Smooth k R'] [Algebra k[X] R']
+  [IsScalarTower k k[X] R'] [IsLocalization.Away (X : k[X]) R']
+  [Smooth (ρ.latticeAmbient b k ⨯ baseOver k k[X]).hom]
+  [Smooth (ρ.latticeAmbient b k ⨯ baseOver k R').hom]
+  [Smooth ((ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k) ⨯ baseOver k R').hom]
+  [Smooth ((ρ.latticeAmbient a k ⨯ ρ.latticeAmbient N k) ⨯ baseOver k R').hom]
+  [IsOpenImmersion (parameterChange (IsScalarTower.toAlgHom k k[X] R')
+    (ρ.latticeAmbient b k)).left]
+  (hb : N + a = b) (hs : IsUnit (IsScalarTower.toAlgHom k k[X] R' X)) {r q r' q' : R'[X]}
+  (hq : IsRootMultiplier N a (IsScalarTower.toAlgHom k k[X] R' X) r q)
+  (hq' : IsRootMultiplier a N (IsScalarTower.toAlgHom k k[X] R' X) r' q')
+  {L' : SheafOfModules.{u} (differentialOperatorSheaf (ρ.latticeAmbient b k ⨯ baseOver k k[X]))}
+  {N₂ : SheafOfModules.{u} (differentialOperatorSheaf
+    (ρ.latticeAmbient a k ⨯ ρ.latticeAmbient N k))}
+  (e' : (restrictDModules (parameterChange (IsScalarTower.toAlgHom k k[X] R')
+      (ρ.latticeAmbient b k))).obj L' ≅
+    (pushforwardDModule (familySumAmbient ρ
+        (slotRootSplit ρ a N b (IsScalarTower.toAlgHom k k[X] R' X) r' q')
+        fun j => (exists_inverse_slotRootSplit ρ hs hq' (by omega) j).imp fun _ e => e.1)).obj
+      ((modulePullback (prod.fst : (ρ.latticeAmbient a k ⨯ ρ.latticeAmbient N k) ⨯
+        baseOver k R' ⟶ _)).obj N₂))
+
+omit [IsAlgClosed k] [Algebra.Smooth k k[X]] [Algebra.Smooth k R'] in
+include e' in
+/-- **The restriction of the translated family** is a direct image by the sums of the opposite
+pair. -/
+theorem nonempty_restrictDModules_translation_iso :
+    haveI : IsIso (lineProductTranslation ρ b).left :=
+      inferInstanceAs (IsIso ((Over.forget _).map
+        (productTranslation ρ b lineInvolution_comp_self lineInvolution_X).hom))
+    Nonempty ((restrictDModules (parameterChange (IsScalarTower.toAlgHom k k[X] R')
+        (ρ.latticeAmbient b k))).obj ((restrictDModules (lineProductTranslation ρ b)).obj L') ≅
+      (pushforwardDModule (familySumAmbient ρ
+          (slotRootSplit ρ N a b (IsScalarTower.toAlgHom k k[X] R' X) r q)
+          fun j => (exists_inverse_slotRootSplit ρ hs hq hb j).imp fun _ e => e.1)).obj
+        ((modulePullback (prod.fst : (ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k) ⨯
+          baseOver k R' ⟶ _)).obj
+          ((modulePullback (prod.lift prod.snd prod.fst : ρ.latticeAmbient N k ⨯
+            ρ.latticeAmbient a k ⟶ ρ.latticeAmbient a k ⨯ ρ.latticeAmbient N k)).obj N₂))) := by
+  obtain ⟨σ', hσ', hs'', hι⟩ := exists_involution_away (R' := R')
+    lineInvolution_comp_self (X : k[X]) lineInvolution_X
+  -- with the root written as in the sums
+  have hs' : σ' (IsScalarTower.toAlgHom k k[X] R' X) = -IsScalarTower.toAlgHom k k[X] R' X := hs''
+  let j := parameterChange (IsScalarTower.toAlgHom k k[X] R') (ρ.latticeAmbient b k)
+  let τ' := (productTranslation ρ b hσ' hs').hom
+  let θ : (ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k) ⨯ baseOver k R' ⟶
+      (ρ.latticeAmbient a k ⨯ ρ.latticeAmbient N k) ⨯ baseOver k R' :=
+    prod.map (prod.lift prod.snd prod.fst) (baseMap k σ')
+  have : IsIso (lineProductTranslation ρ b).left :=
+    inferInstanceAs (IsIso ((Over.forget _).map
+      (productTranslation ρ b lineInvolution_comp_self lineInvolution_X).hom))
+  have : IsIso τ'.left :=
+    inferInstanceAs (IsIso ((Over.forget _).map (productTranslation ρ b hσ' hs').hom))
+  have : IsIso θ.left := isIso_swap_baseMap hσ' _ _
+  obtain ⟨c⟩ := nonempty_restrictDModules_comp_iso j (lineProductTranslation ρ b) τ' j
+    (parameterChange_productTranslation ρ b lineInvolution_comp_self lineInvolution_X hσ' hs' _ hι
+      rfl)
+  obtain ⟨d⟩ := nonempty_translation_sum_iso ρ hσ' hs' hs hb hq hq'
+  let sums := familySumAmbient ρ (slotRootSplit ρ N a b (IsScalarTower.toAlgHom k k[X] R' X) r q)
+    fun j => (exists_inverse_slotRootSplit ρ hs hq hb j).imp fun _ e => e.1
+  exact ⟨c.app L' ≪≫ (restrictDModules τ').mapIso e' ≪≫ d.app _ ≪≫
+    (pushforwardDModule sums).mapIso ((sheafTensorTransferIso θ).symm.app _ ≪≫
+      (transferPullbackCompIso θ prod.fst ≪≫ transferPullbackCongr (prod.map_fst _ _) ≪≫
+        (transferPullbackCompIso prod.fst (prod.lift prod.snd prod.fst)).symm).app N₂)⟩
+
+variable [∀ X : Over (Spec (CommRingCat.of k)),
+    HasDerivedCategory.{w} (SheafOfModules.{u} (differentialOperatorSheaf X))]
+  {P : HolonomicPreservation.{w} k} (I : HolonomicInputs P) {c : k} (hc : c ≠ 0)
+  [SmoothOfRelativeDimension 1 (toSchemeHom (prodVarietyFst
+    (prodVariety (ambientVariety ρ N) (ambientVariety ρ a)) (parameterVariety k R')))]
+  {N₁ : SheafOfModules.{u} (differentialOperatorSheaf
+    (ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k))} (hN₁ : IsHolonomicDModule N₁)
+  (hN₂ : IsHolonomicDModule N₂)
+  {L : SheafOfModules.{u} (differentialOperatorSheaf (ρ.latticeAmbient b k ⨯ baseOver k k[X]))}
+  (hL : IsHolonomicDModule L) (hL' : IsHolonomicDModule L')
+  (hLe : ∀ (Q : SheafOfModules.{u} (differentialOperatorSheaf _)) (p : L ⟶ Q), Epi p →
+    isQuasicoherentDModule _ Q →
+      IsZero (Q.over (puncture (ambientVariety ρ b) (X : k[X]))) → IsZero Q)
+  (hL'i : ∀ (Q : SheafOfModules.{u} (differentialOperatorSheaf _)) (f : Q ⟶ L'), Mono f →
+    isQuasicoherentDModule _ Q →
+      IsZero (Q.over (puncture (ambientVariety ρ b) (X : k[X]))) → IsZero Q)
+  (e : (restrictDModules (parameterChange (IsScalarTower.toAlgHom k k[X] R')
+      (ρ.latticeAmbient b k))).obj L ≅
+    (pushforwardDModule (familySumAmbient ρ
+        (slotRootSplit ρ N a b (IsScalarTower.toAlgHom k k[X] R' X) r q)
+        fun j => (exists_inverse_slotRootSplit ρ hs hq hb j).imp fun _ e => e.1)).obj
+      ((modulePullback (prod.fst : (ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k) ⨯
+        baseOver k R' ⟶ _)).obj N₁))
+
+include I hc hN₁ hN₂ hL hL' hLe hL'i e e' in
+/-- **Every map between the cuts of `L` and of the translate of `L'` at a non-zero point is that of
+a map of the families.** -/
+theorem exists_map_cutTarget_eq_translation :
+    Function.Surjective
+      ((cutTarget (parameterFunction (ρ.latticeAmbient b k) (X - C c : k[X]))).map :
+        (L ⟶ (modulePullback (lineProductTranslation ρ b)).obj L') → _) := by
+  let τ := lineProductTranslation ρ b
+  let j := parameterChange (IsScalarTower.toAlgHom k k[X] R') (ρ.latticeAmbient b k)
+  let σ : prodVariety (prodVariety (ambientVariety ρ N) (ambientVariety ρ a))
+      (parameterVariety k R') ⟶ prodVariety (ambientVariety ρ b) (parameterVariety k R') :=
+    ObjectProperty.homMk (familySumAmbient ρ
+      (slotRootSplit ρ N a b (IsScalarTower.toAlgHom k k[X] R' X) r q)
+      fun j => (exists_inverse_slotRootSplit ρ hs hq hb j).imp fun _ e => e.1)
+  have : IsClosedImmersion (toSchemeHom σ) := isClosedImmersion_familySumAmbient ρ
+    (slotRootSplit ρ N a b (IsScalarTower.toAlgHom k k[X] R' X) r q)
+    fun j => (exists_inverse_slotRootSplit ρ hs hq hb j).imp fun _ e => e.1
+  have : IsIso τ.left :=
+    inferInstanceAs (IsIso ((Over.forget _).map
+      (productTranslation ρ b lineInvolution_comp_self lineInvolution_X).hom))
+  have : IsIso (prod.lift prod.snd prod.fst : ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k ⟶
+      ρ.latticeAmbient a k ⨯ ρ.latticeAmbient N k).left :=
+    inferInstanceAs (IsIso ((Over.forget _).map
+      (prod.braiding (ρ.latticeAmbient N k) (ρ.latticeAmbient a k)).hom))
+  have hW : j.left.opensRange = puncture (ambientVariety ρ b) (X : k[X]) :=
+    opensRange_parameterChange_away (R' := R') (X : k[X]) _
+  have hWτ : τ.left ⁻¹ᵁ puncture (ambientVariety ρ b) (X : k[X]) =
+      puncture (ambientVariety ρ b) (X : k[X]) :=
+    preimage_productTranslation ρ b lineInvolution_comp_self (X : k[X]) lineInvolution_X
+  have hcpt : ∀ O : (ρ.latticeAmbient b k ⨯ baseOver k k[X]).left.Opens, IsAffineOpen O →
+      IsCompact ((O ⊓ puncture (ambientVariety ρ b) (X : k[X]) :
+        (ρ.latticeAmbient b k ⨯ baseOver k k[X]).left.Opens) :
+          Set (ρ.latticeAmbient b k ⨯ baseOver k k[X]).left) := by
+    rw [← hW]
+    exact isCompact_inf_opensRange_away _
+  have hMi := injective_res_restrictDModules τ
+    (injective_res_of_forall_mono hcpt hL'.1.1 hL'i)
+  rw [hWτ] at hMi
+  let ε := (sheafTensorTransferIso τ).app L'
+  have hM : IsHolonomicDModule ((restrictDModules τ).obj L') :=
+    IsHolonomicDModule.prop_of_iso ε (isHolonomicDModule_transferPullback τ hL')
+  obtain ⟨e''⟩ := nonempty_restrictDModules_translation_iso ρ hb hs hq hq' e'
+  exact surjective_map_of_eq_of_iso _ ε (fun φ =>
+    exists_map_cutTarget_eq_of_puncture I hc
+    (prodVariety (ambientVariety ρ N) (ambientVariety ρ a)) (ambientVariety ρ b) σ
+    (familySumAmbient_snd ρ (slotRootSplit ρ N a b (IsScalarTower.toAlgHom k k[X] R' X) r q)
+      fun j => (exists_inverse_slotRootSplit ρ hs hq hb j).imp fun _ e => e.1) hN₁
+    (isHolonomicDModule_transferPullback
+      (prod.lift prod.snd prod.fst : ρ.latticeAmbient N k ⨯ ρ.latticeAmbient a k ⟶ _) hN₂)
+    hL hM hLe hMi e e'' φ) rfl
+
+end LanglandsSatake
+
+end

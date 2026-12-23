@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The central Hopf monad of a rigid category and the Drinfeld double</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>The central Hopf monad of a rigid category and the Drinfeld double</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="hopf-monad-centre-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> Let \(\mathcal C\) be a monoidal category with left and right duals, and suppose that for every object \(V\) a coend \(Z(V)\) of the objects \({}^{\vee}X\otimes V\otimes X\) is given. Then \(Z\) carries exactly one multiplication, unit, comultiplication and counit satisfying the natural equations on the legs of the coends, and these make \(Z\) a Hopf monad with a left and a right antipode. A canonical R-matrix makes the monad quasitriangular, so that its modules form a braided category. The Drinfeld centre of \(\mathcal C\) is isomorphic, not only equivalent, to this braided category, by a functor that leaves underlying objects and morphisms unchanged. For the finite-dimensional modules of a finite-dimensional Hopf algebra \(H\), taken with the reversed tensor product, the coends exist, and the central Hopf monad is induction from \(H\) to its Drinfeld double, with matching R-matrices. The theorems are explicit forms of known results, for the identity monad on a rigid category. We state the structure maps, half-braidings and side conventions in full, and outline the formal proofs.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>An object of the Drinfeld centre of a monoidal category \(\mathcal C\) is an object \(M_1\) with a half-braiding, a family of morphisms \(\sigma_Y\colon M_1\otimes Y\to Y\otimes M_1\). If \(\mathcal C\) has left duals, each \(\sigma_Y\) can be turned into a morphism \(({}^{\vee}Y\otimes M_1)\otimes Y\to M_1\), and the whole family becomes one morphism \(Z(M_1)\to M_1\) out of a coend <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a>. Two questions follow. Which structure on \(Z\) makes the central objects exactly its modules? And which monad is \(Z\) when \(\mathcal C\) consists of the modules of a Hopf algebra?</p>
+<p><em>History.</em> The answers are known, and we claim no priority. Day and Street (2007) showed that, when the coends exist, \(Z\) is a monad and the centre is isomorphic to its category of modules. As best we can tell, the Hopf monad structure on \(Z\), its quasitriangularity and the braided form of this isomorphism are due to Bruguières and Virelizier (2012). The double \(D(H)\) was introduced by Drinfeld (1986). Majid (1991) attributes the description of the centre of the modules of \(H\) by \(D(H)\) to Drinfeld, in a private communication. Bruguières and Virelizier (2012) extended it to Hopf monads. Results of Bruguières and Virelizier (2012) are cited by their numbers in the 2008 preprint, which is titled <em>The double of a Hopf monad</em>. The relevant ones are Theorem 5.6 for Theorem A, Theorem 6.4 with Remark 5.16 for Theorem B, and Corollary 5.14 with Theorem 6.5 for Theorem C. For Hopf algebras we also refer to Etingof, Gelaki, Nikshych and Ostrik (2015).</p>
+<p><em>The central Hopf monad.</em> Let \(\mathcal C\) have left and right duals, and let \(Z\) be a choice of the coends above, called a centralizer. Theorem A <a class="own" href="#r-B090912f1">Theorem HG 3.5</a> says that the equations on the legs of the coends determine exactly one structure on \(Z\), and that this structure is a Hopf monad with both antipodes. Theorem B <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a> says that the canonical R-matrix of this monad is an R-matrix and gives a braiding of its modules.</p>
+<p><em>The centre.</em> Theorem C <a class="own" href="#r-B07ef309e">Theorem HG 3.11</a> says that the Drinfeld centre of \(\mathcal C\) and the category of modules of the central monad are isomorphic as braided categories. The isomorphism commutes with the forgetful functors, and its monoidal comparisons have identities as underlying morphisms.</p>
+<p><em>The double.</em> Theorem D <a class="own" href="#r-Ba4ac0a07">Theorem HG 3.13</a> treats a finite-dimensional Hopf algebra \(H\) over a field. For its finite-dimensional modules with the reversed tensor product a centralizer exists. Every central Hopf monad there is isomorphic to the monad \(D(H)\otimes_H-\), and the isomorphism matches the R-matrices. The half-braiding belonging to a \(D(H)\)-module is an explicit sum over a basis of \(H\).</p>
+<p><em>Comparison with the literature.</em> Theorems A and B are narrower than the corresponding theorems of Bruguières and Virelizier (2012). The first of those concerns the centralizer \(Z_T\) of a Hopf monad \(T\), and the second concerns the monad \(D_T\). Here \(T\) is the identity, and \(D_T\) becomes the centralizer. Theorem A assumes both left and right duals throughout, whereas they need only left duals for the bimonad structure. It expresses the Hopf property by invertible fusion operators, with the antipodes as a further conclusion <a class="own" href="#r-B090912f1">Theorem HG 3.5</a>. In Theorem C the functor is stated from the centre to the modules, whereas Bruguières and Virelizier (2012) start from the modules. The braided claim is announced in their Remark 5.16 and proved as the case \(T=\mathrm{id}\) of their Theorem 6.5; here it is checked directly. Their assertions on monadicity and Hopf monads are left out <a class="own" href="#r-B07ef309e">Theorem HG 3.11</a>. For Theorem D, the braided equivalence, its compatibility with the forgetful functors and the formula over a basis are in Section 7.14 of Etingof, Gelaki, Nikshych and Ostrik (2015). The isomorphism form is in Theorems 6.5 and 8.13 and Remark 8.14 of Bruguières and Virelizier (2012), and their Theorem 6.9 covers the centralizer of the category of \(H\)-modules. As best we can tell, what is added here is the explicit matching with \(D(H)\otimes_H-\) and the side conventions <a class="own" href="#r-Ba4ac0a07">Theorem HG 3.13</a>. The proofs differ as well. Bruguières and Virelizier (2012) obtain the antipodes from the duals of modules, and the R-matrix from the braiding of the centre. Here the antipodes come from the duals of free central objects, and the equations of the R-matrix are checked directly.</p>
+<p>One limit should be kept in mind. Theorems A, B and C start from a given centralizer and do not assert that a rigid category has one. Existence of a centralizer is proved only in the setting of Theorem D.</p>
+<p><em>Strategy.</em> The objects \(Z(V)\) are studied in two forms. As coends they have legs \(({}^{\vee}X\otimes V)\otimes X\to Z(V)\), on which structure maps are specified. As conjugation coends <a class="ext" href="../index.html#Bac5dcd84">[1, Definition HG 1.8]</a> they carry a family \(V\otimes Y\to Y\otimes T(V)\), which is close to a half-braiding and has a universal property with a parameter, stated in Section 4. The second form yields the fusion morphisms, the R-matrix and the passage between actions and half-braidings, all in <a class="ext" href="../index.html#paper-hg-central-monad">[1]</a>. For a Hopf algebra, the induced modules \(D(H)\otimes_HX\) are themselves conjugation coends for the reversed tensor product <a class="ext" href="../index.html#B95050b1c">[2, Definition HG 2.51]</a>. A comparison of two families of coends then identifies the monads <a class="ext" href="../index.html#Bf73b550c">[2, Theorem HG 2.64]</a>. The last comparison and outlines of the formal proofs of the main theorems are in <a class="ext" href="../index.html#paper-hg-double">[2]</a>.</p>
+<p><em>Organisation.</em> Section 2 fixes conventions and recalls the notions used in the main results, which are stated in Section 3. Section 4 treats the structure maps, Section 5 the Hopf property and the R-matrix, Section 6 the centre, and Section 7 the Drinfeld double. Section 8 is a guide to the background. Some steps of the proofs have no numbered statement to cite. We describe what they give and say that they are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Composition \(g\circ f\) means first \(f\), then \(g\). The associativity and unit isomorphisms of a monoidal category are \(\alpha\), \(\lambda\) and \(\rho\), and \(\mathbf 1\) is the unit object. A left dual \({}^{\vee}X\) comes with \(\mathrm{ev}_X\colon{}^{\vee}X\otimes X\to\mathbf 1\) and \(\mathrm{coev}_X\colon\mathbf 1\to X\otimes{}^{\vee}X\) <a class="ext" href="../index.html#B582594ee">[1, Definition HG 1.3]</a>. A right dual \(X^{\vee}\) comes with \(\mathrm{ev}'_X\colon X\otimes X^{\vee}\to\mathbf 1\) and \(\mathrm{coev}'_X\colon\mathbf 1\to X^{\vee}\otimes X\) <a class="ext" href="../index.html#B0eb43856">[1, Definition HG 1.4]</a>. We call \(\mathcal C\) <em>rigid</em> if every object has both a left and a right dual. Categories are not assumed to be strict or small.</p>
+<div class="recall"><p>A <em>centralizer</em> \(Z\) of a monoidal category with left duals chooses, for every object \(V\), a coend \(Z(V)\) of the conjugation bifunctor of \(V\). Its legs are morphisms \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\), dinatural in \(X\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 32.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a></summary><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\).</p>
+<p>A <em>centralizer</em> of \(\mathcal C\) consists of the following data, for every object \(V\).</p>
+<ol>
+<li>A cowedge of the conjugation bifunctor of \(V\) <a class="ext" href="../index.html#B74bbeecc">[1, Definition HG 1.11]</a>. Its apex is written \(Z(V)\). Its legs are morphisms \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\), which are dinatural in \(X\).</li>
+<li>The statement that this cowedge is a colimit, so that \(Z(V)\) is a coend of the conjugation bifunctor.</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>CategoryTheory.Centralizer</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Centralizer.lean:22–33</span></summary><pre><code>variable (C) in
+/-- A **centralizer** of a monoidal category in which every object has a left dual `∨X`: for
+every object `V` a coend `Z(V) = ∫^X ∨X ⊗ V ⊗ X` of `(X, Y) ↦ ∨X ⊗ V ⊗ Y`, with its universal
+dinatural transformation. The category is centralizable when one exists.
+
+See more: bruguieres-virelizier-quantum-double-hopf p.32
+Convention: the source's left dual `∨X` is Mathlib's right dual `Xᘁ`, and the universal natural transformation `∂_{V,X} : V ⊗ X ⟶ X ⊗ Z(V)` is given by its transpose `∨X ⊗ V ⊗ X ⟶ Z(V)`. -/
+structure Centralizer where
+  /-- The universal dinatural transformation, as a cowedge. -/
+  cowedge : ∀ V : C, Cowedge (conjBifunctor V)
+  /-- It is a coend. -/
+  isColimit : ∀ V : C, IsColimit (cowedge V)</code></pre></details></div>
+<div class="recall"><p>A <em>structure</em> on a centralizer \(Z\) consists of natural transformations \(\mu_V\colon Z(Z(V))\to Z(V)\) and \(\eta_V\colon V\to Z(V)\), a natural family \(Z_2(V,W)\colon Z(V\otimes W)\to Z(V)\otimes Z(W)\), and a morphism \(Z_0\colon Z(\mathbf 1)\to\mathbf 1\), subject to one equation each in terms of the legs. The equations are displayed in Section 4. The monad and opmonoidal laws are not part of the definition.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-shimizu-non-degeneracy-conditions">Shimizu (2016)</a>, p. 8; <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 28.</p><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>CategoryTheory.Centralizer.Structure</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad.lean:45–77</span></summary><pre><code>/-- The structure maps `(μ, η, Z₂, Z₀)` of the **central Hopf monad** (the double of the identity
+Hopf monad) on the endofunctor `Z` of a centralizer: they are characterised on the legs by
+`μ_V i^{ZV}_Y (∨Y ⊗ i^V_X ⊗ Y) = i^V_{X⊗Y} (φ_{X,Y} ⊗ V ⊗ X ⊗ Y)`, `η_V = i^V_𝟙`,
+`Z₂(V,W) i^{V⊗W}_X = (i^V_X ⊗ i^W_X)(∨X ⊗ V ⊗ coev_X ⊗ W ⊗ X)` and `Z₀ i^𝟙_X = ev_X`.
+
+See more: shimizu-non-degeneracy-conditions p.8
+See more: bruguieres-virelizier-quantum-double-hopf p.28
+Convention: the four maps are fixed by their equations on the legs, for any left duals and any coends, `φ_{X,Y}`, `∨𝟙 ≅ 𝟙` being the canonical comparisons of duals; exactly one exists (`Centralizer.uniqueStructure`), and the laws of a monad and of an opmonoidal functor follow, so they are not fields. -/
+structure Structure where
+  /-- The multiplication. -/
+  μ : Z.functor ⋙ Z.functor ⟶ Z.functor
+  /-- The unit. -/
+  η : 𝟭 C ⟶ Z.functor
+  /-- The comultiplication `Z₂`. -/
+  δ : ∀ V W : C, Z.functor.obj (V ⊗ W) ⟶ Z.functor.obj V ⊗ Z.functor.obj W
+  /-- The counit `Z₀`. -/
+  ε : Z.functor.obj (𝟙_ C) ⟶ 𝟙_ C
+  /-- Naturality of `Z₂`. -/
+  δ_natural : ∀ {V V' W W' : C} (f : V ⟶ V') (g : W ⟶ W'),
+    Z.functor.map (f ⊗ₘ g) ≫ δ V' W' = δ V W ≫ (Z.functor.map f ⊗ₘ Z.functor.map g)
+  /-- The multiplication on the legs. -/
+  ι_μ : ∀ V X Y : C,
+    (Yᘁ ◁ Z.ι V X) ▷ Y ≫ Z.ι (Z.functor.obj V) Y ≫ μ.app V =
+      𝟙 _ ⊗≫ (rightDualTensorIso X Y).inv ▷ V ▷ (X ⊗ Y) ≫ Z.ι V (X ⊗ Y)
+  /-- The unit is the leg at the unit object. -/
+  η_eq : ∀ V : C,
+    η.app V = (ρ_ V).inv ≫ ((λ_ V).inv ≫ (rightDualUnitIso C).inv ▷ V) ▷ 𝟙_ C ≫ Z.ι V (𝟙_ C)
+  /-- The comultiplication on the legs. -/
+  ι_δ : ∀ V W X : C,
+    Z.ι (V ⊗ W) X ≫ δ V W =
+      𝟙 _ ⊗≫ ((Xᘁ : C) ⊗ V) ◁ η_ X Xᘁ ▷ (W ⊗ X) ⊗≫ (Z.ι V X ⊗ₘ Z.ι W X)
+  /-- The counit on the legs is the evaluation. -/
+  ι_ε : ∀ X : C, Z.ι (𝟙_ C) X ≫ ε = (ρ_ (Xᘁ : C)).hom ▷ X ≫ ε_ X Xᘁ</code></pre></details></div>
+<div class="recall"><p>A monad \(T\) whose functor has an opmonoidal structure \((T_2,T_0)\) is a <em>bimonad</em> if its unit and multiplication are compatible with \(T_2\) and \(T_0\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 10.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bef32e869">[1, Definition HG 1.1]</a></summary><div class="stmt exact"><p>Let \(T\) be a monad on \(\mathcal C\) with unit \(\eta\) and multiplication \(\mu\). Suppose the functor \(T\) carries an opmonoidal structure. Write \(T_2(X,Y)\colon T(X\otimes Y)\to T(X)\otimes T(Y)\) for its comultiplication and \(T_0\colon T(\mathbf 1)\to\mathbf 1\) for its counit.</p>
+<p>The monad \(T\) is a <em>bimonad</em> if the following four conditions hold.</p>
+<ol>
+<li>For all objects \(X,Y\), we have \(T_2(X,Y)\circ\eta_{X\otimes Y}=\eta_X\otimes\eta_Y\).</li>
+<li>We have \(T_0\circ\eta_{\mathbf 1}=\mathrm{id}_{\mathbf 1}\).</li>
+<li>For all objects \(X,Y\), we have \(T_2(X,Y)\circ\mu_{X\otimes Y}=(\mu_X\otimes\mu_Y)\circ T_2(T(X),T(Y))\circ T(T_2(X,Y))\).</li>
+<li>We have \(T_0\circ\mu_{\mathbf 1}=T_0\circ T(T_0)\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean class · <code>CategoryTheory.Monad.IsBimonad</code> <span class="loc">Canon/CategoryTheory/Monad/HopfMonad/Bimonad.lean:29–46</span></summary><pre><code>/-- A **bimonad** (opmonoidal monad) on a monoidal category: a monad `T` with an opmonoidal
+structure `(T₂, T₀)` on its functor, here `(δ, η)` of `Functor.OplaxMonoidal`, for which the unit
+and the multiplication are opmonoidal natural transformations:
+`T₂(X,Y) μ_{X⊗Y} = (μ_X ⊗ μ_Y) T₂(TX,TY) T(T₂(X,Y))`, `T₀ μ_𝟙 = T₀ T(T₀)`,
+`T₂(X,Y) η_{X⊗Y} = η_X ⊗ η_Y` and `T₀ η_𝟙 = id`.
+
+See more: bruguieres-virelizier-quantum-double-hopf p.10 -/
+class IsBimonad : Prop where
+  /-- The unit respects the comultiplications. -/
+  unit_δ : ∀ X Y : C, T.η.app (X ⊗ Y) ≫ δ T.toFunctor X Y = T.η.app X ⊗ₘ T.η.app Y
+  /-- The unit respects the counits. -/
+  unit_counit : T.η.app (𝟙_ C) ≫ Functor.OplaxMonoidal.η T.toFunctor = 𝟙 (𝟙_ C)
+  /-- The multiplication respects the comultiplications. -/
+  mul_δ : ∀ X Y : C, T.μ.app (X ⊗ Y) ≫ δ T.toFunctor X Y =
+    T.map (δ T.toFunctor X Y) ≫ δ T.toFunctor (T.obj X) (T.obj Y) ≫
+      (T.μ.app X ⊗ₘ T.μ.app Y)
+  /-- The multiplication respects the counits. -/
+  mul_counit : T.μ.app (𝟙_ C) ≫ Functor.OplaxMonoidal.η T.toFunctor = T.map (Functor.OplaxMonoidal.η T.toFunctor) ≫ Functor.OplaxMonoidal.η T.toFunctor</code></pre></details></div>
+<p>A module of a monad is written \((|P|,a_P)\), with action \(a_P\). The modules of a bimonad \(T\) are given the monoidal structure in which \((|P|,a_P)\otimes(|Q|,a_Q)\) has underlying object \(|P|\otimes|Q|\) and action \((a_P\otimes a_Q)\circ T_2(|P|,|Q|)\), as in the statement of <a class="own" href="#r-B07ef309e">Theorem HG 3.11</a>. A bimonad is a <em>Hopf monad</em> if its left and right fusion operators are invertible <a class="own" href="#r-B853e2fe8">Definition HG 1.2</a>. Their formulas are given in Section 5.</p>
+<div class="recall"><p>A <em>left antipode</em> of \(T\) is a natural family \(s_X\colon T({}^{\vee}(T(X)))\to{}^{\vee}X\) satisfying an evaluation and a coevaluation condition. The definition uses the opmonoidal structure of \(T\) but does not assume the bimonad laws.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B582594ee">[1, Definition HG 1.3]</a></summary><div class="stmt exact"><p>Let \(T\) be a monad on \(\mathcal C\) with unit \(\eta\) and multiplication \(\mu\). Suppose the functor \(T\) carries an opmonoidal structure. Write \(T_2(X,Y)\colon T(X\otimes Y)\to T(X)\otimes T(Y)\) for its comultiplication and \(T_0\colon T(\mathbf 1)\to\mathbf 1\) for its counit. Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\).</p>
+<p>A <em>left antipode</em> of \(T\) consists of the following data and conditions.</p>
+<ol>
+<li>For every object \(X\), a morphism \(s_X\colon T({}^{\vee}(T(X)))\to {}^{\vee}X\).</li>
+<li>For every morphism \(f\colon X\to Y\), we have \(s_X\circ T({}^{\vee}(T(f)))={}^{\vee}f\circ s_Y\).</li>
+<li>For every object \(X\), the evaluation condition
+\[T_0\circ T(\mathrm{ev}_X)\circ T({}^{\vee}\eta_X\otimes X)=\mathrm{ev}_{T(X)}\circ\bigl((s_{T(X)}\circ T({}^{\vee}\mu_X))\otimes T(X)\bigr)\circ T_2({}^{\vee}(T(X)),X).\]</li>
+<li>For every object \(X\), the coevaluation condition
+\[(\eta_X\otimes {}^{\vee}X)\circ\mathrm{coev}_X\circ T_0=(\mu_X\otimes s_X)\circ T_2(T(X),{}^{\vee}(T(X)))\circ T(\mathrm{coev}_{T(X)}).\]</li>
+</ol>
+<p>Here \({}^{\vee}f\colon {}^{\vee}Y\to {}^{\vee}X\) is the dual of a morphism \(f\colon X\to Y\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>CategoryTheory.Monad.LeftAntipode</code> <span class="loc">Canon/CategoryTheory/Monad/HopfMonad.lean:136–156</span></summary><pre><code>/-- A **left antipode** of a bimonad `T` on a category with left duals `∨X`: a natural family
+`s_X : T(∨(TX)) ⟶ ∨X` with `T₀ T(ev_X) T(∨η_X ⊗ X) = ev_{TX} (s_{TX} T(∨μ_X) ⊗ TX) T₂(∨TX, X)`
+and `(η_X ⊗ ∨X) coev_X T₀ = (μ_X ⊗ s_X) T₂(TX, ∨TX) T(coev_{TX})`.
+
+See more: bruguieres-virelizier-quantum-double-hopf p.11
+Convention: the source's left dual `∨X`, with evaluation `∨X ⊗ X ⟶ 𝟙`, is Mathlib's right dual `Xᘁ`; the definition asks for the opmonoidal structure alone, the bimonad laws being `IsBimonad`. -/
+structure LeftAntipode [RightRigidCategory C] where
+  /-- The component at `X`. -/
+  app : ∀ X : C, T.obj (T.obj X)ᘁ ⟶ Xᘁ
+  /-- The axiom for the evaluation. -/
+  evaluation : ∀ X : C,
+    T.map ((rightAdjointMate (T.η.app X)) ▷ X ≫ ε_ X Xᘁ) ≫ Functor.OplaxMonoidal.η T.toFunctor =
+      δ T.toFunctor (T.obj X)ᘁ X ≫
+        (T.map (rightAdjointMate (T.μ.app X)) ≫ app (T.obj X)) ▷ T.obj X ≫ ε_ (T.obj X) (T.obj X)ᘁ
+  /-- The axiom for the coevaluation. -/
+  coevaluation : ∀ X : C,
+    Functor.OplaxMonoidal.η T.toFunctor ≫ η_ X Xᘁ ≫ T.η.app X ▷ Xᘁ =
+      T.map (η_ (T.obj X) (T.obj X)ᘁ) ≫ δ T.toFunctor (T.obj X) (T.obj X)ᘁ ≫
+        (T.μ.app X ⊗ₘ app X)
+  /-- Naturality. -/
+  naturality : ∀ {X Y : C} (f : X ⟶ Y), T.map (rightAdjointMate (T.map f)) ≫ app X = app Y ≫ rightAdjointMate f</code></pre></details></div>
+<div class="recall"><p>A <em>right antipode</em> is a natural family \(s_X\colon T((T(X))^{\vee})\to X^{\vee}\) satisfying the corresponding two conditions for right duals. Again the bimonad laws are not assumed.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0eb43856">[1, Definition HG 1.4]</a></summary><div class="stmt exact"><p>Let \(T\) be a monad on \(\mathcal C\) with unit \(\eta\) and multiplication \(\mu\). Suppose the functor \(T\) carries an opmonoidal structure. Write \(T_2(X,Y)\colon T(X\otimes Y)\to T(X)\otimes T(Y)\) for its comultiplication and \(T_0\colon T(\mathbf 1)\to\mathbf 1\) for its counit. Assume that every object \(X\) of \(\mathcal C\) has a right dual \(X^{\vee}\). Its evaluation is \(\mathrm{ev}'_X\colon X\otimes X^{\vee}\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}'_X\colon \mathbf 1\to X^{\vee}\otimes X\).</p>
+<p>A <em>right antipode</em> of \(T\) consists of the following data and conditions.</p>
+<ol>
+<li>For every object \(X\), a morphism \(s_X\colon T((T(X))^{\vee})\to X^{\vee}\).</li>
+<li>For every morphism \(f\colon X\to Y\), we have \(s_X\circ T((T(f))^{\vee})=f^{\vee}\circ s_Y\).</li>
+<li>For every object \(X\), the evaluation condition
+\[T_0\circ T\bigl(\mathrm{ev}'_X\circ(X\otimes\eta_X^{\vee})\bigr)=\mathrm{ev}'_{T(X)}\circ\bigl(T(X)\otimes(s_{T(X)}\circ T(\mu_X^{\vee}))\bigr)\circ T_2(X,(T(X))^{\vee}).\]</li>
+<li>For every object \(X\), the coevaluation condition
+\[(X^{\vee}\otimes\eta_X)\circ\mathrm{coev}'_X\circ T_0=(s_X\otimes\mu_X)\circ T_2((T(X))^{\vee},T(X))\circ T(\mathrm{coev}'_{T(X)}).\]</li>
+</ol>
+<p>Here \(f^{\vee}\colon Y^{\vee}\to X^{\vee}\) is the dual of a morphism \(f\colon X\to Y\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>CategoryTheory.Monad.RightAntipode</code> <span class="loc">Canon/CategoryTheory/Monad/HopfMonad.lean:158–178</span></summary><pre><code>/-- A **right antipode** of a bimonad `T` on a category with right duals `X∨`: a natural family
+`s_X : T((TX)∨) ⟶ X∨` with `T₀ T(ev'_X) T(X ⊗ η_X∨) = ev'_{TX} (TX ⊗ s_{TX} T(μ_X∨)) T₂(X, TX∨)`
+and `(X∨ ⊗ η_X) coev'_X T₀ = (s_X ⊗ μ_X) T₂(TX∨, TX) T(coev'_{TX})`.
+
+See more: bruguieres-virelizier-quantum-double-hopf p.11
+Convention: the source's right dual `X∨`, with evaluation `X ⊗ X∨ ⟶ 𝟙`, is Mathlib's left dual `ᘁX`; the definition asks for the opmonoidal structure alone, the bimonad laws being `IsBimonad`. -/
+structure RightAntipode [LeftRigidCategory C] where
+  /-- The component at `X`. -/
+  app : ∀ X : C, T.obj (ᘁ(T.obj X)) ⟶ (ᘁX)
+  /-- The axiom for the evaluation. -/
+  evaluation : ∀ X : C,
+    T.map (X ◁ (leftAdjointMate (T.η.app X)) ≫ ε_ (ᘁX) X) ≫ Functor.OplaxMonoidal.η T.toFunctor =
+      δ T.toFunctor X (ᘁ(T.obj X)) ≫
+        T.obj X ◁ (T.map (leftAdjointMate (T.μ.app X)) ≫ app (T.obj X)) ≫ ε_ (ᘁ(T.obj X)) (T.obj X)
+  /-- The axiom for the coevaluation. -/
+  coevaluation : ∀ X : C,
+    Functor.OplaxMonoidal.η T.toFunctor ≫ η_ (ᘁX) X ≫ (ᘁX) ◁ T.η.app X =
+      T.map (η_ (ᘁ(T.obj X)) (T.obj X)) ≫ δ T.toFunctor (ᘁ(T.obj X)) (T.obj X) ≫
+        (app X ⊗ₘ T.μ.app X)
+  /-- Naturality. -/
+  naturality : ∀ {X Y : C} (f : X ⟶ Y), T.map (leftAdjointMate (T.map f)) ≫ app X = app Y ≫ leftAdjointMate f</code></pre></details></div>
+<div class="recall"><p>An <em>R-matrix</em> of a Hopf monad \(T\) on a category with left duals is a natural family \(R_{X,Y}\colon X\otimes Y\to T(Y)\otimes T(X)\) satisfying five equations: compatibility with \(T_2\), the values at a tensor product in either argument, and the values at \(\mathbf 1\) in either argument. Invertibility of the induced braiding is not part of the definition.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 14.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1952d469">[1, Definition HG 1.5]</a></summary><div class="stmt exact"><p>Let \(T\) be a monad on \(\mathcal C\) with unit \(\eta\) and multiplication \(\mu\). Suppose the functor \(T\) carries an opmonoidal structure. Write \(T_2(X,Y)\colon T(X\otimes Y)\to T(X)\otimes T(Y)\) for its comultiplication and \(T_0\colon T(\mathbf 1)\to\mathbf 1\) for its counit. Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\). Suppose that \(T\) is a Hopf monad (<a class="own" href="#r-B853e2fe8">Definition HG 1.2</a>).</p>
+<p>Let \(R\) be a family of morphisms \(R_{X,Y}\colon X\otimes Y\to T(Y)\otimes T(X)\), one for each pair of objects \(X,Y\). The family \(R\) is an <em>R-matrix</em> of \(T\) if it satisfies the following six conditions.</p>
+<ol>
+<li>For all morphisms \(f\colon X\to X'\) and \(g\colon Y\to Y'\), we have \(R_{X',Y'}\circ(f\otimes g)=(T(g)\otimes T(f))\circ R_{X,Y}\).</li>
+<li>For all objects \(X,Y\), we have
+\[(\mu_Y\otimes\mu_X)\circ T_2(T(Y),T(X))\circ T(R_{X,Y})=(\mu_Y\otimes\mu_X)\circ R_{T(X),T(Y)}\circ T_2(X,Y).\]</li>
+<li>For all objects \(X,Y,Z\), we have
+\[(T(Z)\otimes T_2(X,Y))\circ R_{X\otimes Y,Z}=\alpha_{T(Z),T(X),T(Y)}\circ\bigl((\mu_Z\otimes T(X))\otimes T(Y)\bigr)\circ(R_{X,T(Z)}\otimes T(Y))\circ\alpha^{-1}_{X,T(Z),T(Y)}\circ(X\otimes R_{Y,Z})\circ\alpha_{X,Y,Z}.\]</li>
+<li>For all objects \(X,Y,Z\), we have
+\[(T_2(Y,Z)\otimes T(X))\circ R_{X,Y\otimes Z}=\alpha^{-1}_{T(Y),T(Z),T(X)}\circ\bigl(T(Y)\otimes(T(Z)\otimes\mu_X)\bigr)\circ\bigl(T(Y)\otimes R_{T(X),Z}\bigr)\circ\alpha_{T(Y),T(X),Z}\circ(R_{X,Y}\otimes Z)\circ\alpha^{-1}_{X,Y,Z}.\]</li>
+<li>For every object \(X\), we have \(\rho_{T(X)}\circ(T(X)\otimes T_0)\circ R_{\mathbf 1,X}=\eta_X\circ\lambda_X\).</li>
+<li>For every object \(X\), we have \(\lambda_{T(X)}\circ(T_0\otimes T(X))\circ R_{X,\mathbf 1}=\eta_X\circ\rho_X\).</li>
+</ol>
+<p>Invertibility of the braiding that \(R\) induces on modules is not part of the definition.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>CategoryTheory.Monad.IsRMatrix</code> <span class="loc">Canon/CategoryTheory/Monad/HopfMonad.lean:182–216</span></summary><pre><code>/-- An **R-matrix** of a Hopf monad `T` on a category with duals: a natural family
+`R_{X,Y} : X ⊗ Y ⟶ TY ⊗ TX` with
+`(μ_Y ⊗ μ_X) R_{TX,TY} T₂(X,Y) = (μ_Y ⊗ μ_X) T₂(TY,TX) T(R_{X,Y})`, the two identities for
+`R_{X⊗Y,Z}` and `R_{X,Y⊗Z}`, and `(TX ⊗ T₀) R_{𝟙,X} = η_X = (T₀ ⊗ TX) R_{X,𝟙}`. A Hopf monad
+with an R-matrix is quasitriangular; its modules are then braided.
+
+See more: bruguieres-virelizier-quantum-double-hopf p.14
+Convention: the five equations of the definition; of the autonomous category only the duals `Xᘁ` are asked, which already make `(s ⊗ r) R_{M,N}` invertible on modules, so no invertibility is part of the definition. -/
+structure IsRMatrix [RightRigidCategory C] [T.IsHopfMonad]
+    (R : ∀ X Y : C, X ⊗ Y ⟶ T.obj Y ⊗ T.obj X) : Prop where
+  /-- Naturality in both arguments. -/
+  natural : ∀ {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y'),
+    (f ⊗ₘ g) ≫ R X' Y' = R X Y ≫ (T.map g ⊗ₘ T.map f)
+  /-- Compatibility with the comultiplication. -/
+  comm_δ : ∀ X Y : C,
+    T.map (R X Y) ≫ δ T.toFunctor (T.obj Y) (T.obj X) ≫ (T.μ.app Y ⊗ₘ T.μ.app X) =
+      δ T.toFunctor X Y ≫ R (T.obj X) (T.obj Y) ≫ (T.μ.app Y ⊗ₘ T.μ.app X)
+  /-- The value at a tensor product in the first argument. -/
+  tensor_left : ∀ X Y Z : C,
+    R (X ⊗ Y) Z ≫ T.obj Z ◁ δ T.toFunctor X Y =
+      (α_ X Y Z).hom ≫ X ◁ R Y Z ≫ (α_ X (T.obj Z) (T.obj Y)).inv ≫
+        R X (T.obj Z) ▷ T.obj Y ≫ (T.μ.app Z ▷ T.obj X) ▷ T.obj Y ≫
+          (α_ (T.obj Z) (T.obj X) (T.obj Y)).hom
+  /-- The value at a tensor product in the second argument. -/
+  tensor_right : ∀ X Y Z : C,
+    R X (Y ⊗ Z) ≫ δ T.toFunctor Y Z ▷ T.obj X =
+      (α_ X Y Z).inv ≫ R X Y ▷ Z ≫ (α_ (T.obj Y) (T.obj X) Z).hom ≫
+        T.obj Y ◁ R (T.obj X) Z ≫ T.obj Y ◁ T.obj Z ◁ T.μ.app X ≫
+          (α_ (T.obj Y) (T.obj Z) (T.obj X)).inv
+  /-- The value at the unit in the first argument. -/
+  unit_left : ∀ X : C,
+    R (𝟙_ C) X ≫ T.obj X ◁ Functor.OplaxMonoidal.η T.toFunctor ≫ (ρ_ (T.obj X)).hom = (λ_ X).hom ≫ T.η.app X
+  /-- The value at the unit in the second argument. -/
+  unit_right : ∀ X : C,
+    R X (𝟙_ C) ≫ Functor.OplaxMonoidal.η T.toFunctor ▷ T.obj X ≫ (λ_ (T.obj X)).hom = (ρ_ X).hom ≫ T.η.app X</code></pre></details></div>
+<div class="recall"><p>The <em>canonical R-matrix</em> of a structure on \(Z\) is the family \(R_{X,Y}=(\eta_Y\otimes i^X_Y)\circ(\mathrm{coev}_Y\otimes X\otimes Y)\), a morphism \(X\otimes Y\to Z(Y)\otimes Z(X)\). Here unit and associativity isomorphisms are suppressed.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 35; <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 32.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bf122f471">[1, Definition HG 1.19]</a></summary><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\). Let \(Z\) be a centralizer of \(\mathcal C\), with object \(Z(V)\) and legs \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\) for every object \(V\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>), with unit \(\eta\). Let \(X\) and \(Y\) be objects.</p>
+<p>The <em>canonical R-matrix</em> is the morphism \(R_{X,Y}\colon X\otimes Y\to Z(Y)\otimes Z(X)\) given by
+\[R_{X,Y}=(\eta_Y\otimes i^X_Y)\circ(\mathrm{coev}_Y\otimes X\otimes Y).\]
+The coevaluation is inserted in front of \(X\otimes Y\) after the unit constraint, and the result is rebracketed by associativity isomorphisms to the form \(Y\otimes(({}^{\vee}Y\otimes X)\otimes Y)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.Centralizer.Structure.rMatrix</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/RMatrix.lean:25–31</span></summary><pre><code>/-- The canonical R-matrix `R_{X,Y} = (η_Y ⊗ i^X_Y)(coev_Y ⊗ X ⊗ Y) : X ⊗ Y ⟶ Z(Y) ⊗ Z(X)` of
+the central Hopf monad.
+
+See more: bruguieres-virelizier-quantum-double-hopf p.35
+See more: bruguieres-virelizier-quantum-double-hopf p.32 -/
+noncomputable def rMatrix (X Y : C) : X ⊗ Y ⟶ (Z.cowedge Y).pt ⊗ (Z.cowedge X).pt :=
+  𝟙 _ ⊗≫ η_ Y Yᘁ ▷ (X ⊗ Y) ⊗≫ MonoidalCategoryStruct.tensorHom (X₁ := Y) (s.η.app Y) (Z.ι X Y)</code></pre></details></div>
+<div class="recall"><p>Let \(M=(M_1,\sigma)\) be an object of the Drinfeld centre, with \(\sigma_Y\colon M_1\otimes Y\to Y\otimes M_1\). The <em>action</em> of its half-braiding is the morphism \(r_\sigma\colon Z(M_1)\to M_1\) with \[r_\sigma\circ i^{M_1}_Y=\lambda_{M_1}\circ(\mathrm{ev}_Y\otimes M_1)\circ\alpha^{-1}\circ({}^{\vee}Y\otimes\sigma_Y)\circ\alpha\] for every object \(Y\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-shimizu-non-degeneracy-conditions">Shimizu (2016)</a>, p. 9; <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 32.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a></summary><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\). Let \(Z\) be a centralizer of \(\mathcal C\), with object \(Z(V)\) and legs \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\) for every object \(V\). Let \(M=(M_1,\sigma)\) be an object of the Drinfeld centre of \(\mathcal C\), where \(\sigma_Y\colon M_1\otimes Y\to Y\otimes M_1\) is the half-braiding.</p>
+<p>The <em>action of a half-braiding</em> is a morphism \(r_\sigma\colon Z(M_1)\to M_1\). It is the morphism induced, by the universal property of the coend \(Z(M_1)\), by the family of morphisms \(({}^{\vee}Y\otimes M_1)\otimes Y\to M_1\) given, for every object \(Y\), by the composite \(\lambda_{M_1}\circ(\mathrm{ev}_Y\otimes M_1)\circ\alpha^{-1}\circ({}^{\vee}Y\otimes\sigma_Y)\circ\alpha\).</p>
+<p>So \(r_\sigma\circ i^{M_1}_Y\) equals this composite for every object \(Y\). The verification that the family is a cowedge is part of the definition.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.Centralizer.centerAction</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/CenterAction.lean:22–40</span></summary><pre><code>/-- The **action** `r_σ : Z(M) ⟶ M` of a half-braiding `σ` on `M`: the morphism with
+`r_σ i^M_Y = (ev_Y ⊗ M)(∨Y ⊗ σ_Y)` for every `Y` (`ι_centerAction`), which is unique by the
+universal property of the coend (`hom_ext`).
+
+See more: shimizu-non-degeneracy-conditions p.9
+See more: bruguieres-virelizier-quantum-double-hopf p.32
+Convention: the correspondence of the source sends an action `r` to `(∂_{M,Y})` followed by `Y ⊗ r`; this is its inverse, written on the transposes `i^M_Y`. -/
+noncomputable def centerAction (M : Center C) : (Z.cowedge M.1).pt ⟶ M.1 :=
+  Cowedge.IsColimit.desc (Z.isColimit M.1)
+    (fun Y =&gt;
+      (α_ _ _ _).hom ≫ (Yᘁ : C) ◁ (M.2.β Y).hom ≫ (α_ _ _ _).inv ≫ ε_ Y Yᘁ ▷ M.1 ≫
+        (λ_ M.1).hom)
+    fun X Y f =&gt; by
+      dsimp
+      rw [associator_naturality_left_assoc, associator_naturality_right_assoc,
+        ← MonoidalCategory.whiskerLeft_comp_assoc, M.2.naturality,
+        MonoidalCategory.whiskerLeft_comp, Category.assoc, ← whisker_exchange_assoc,
+        associator_inv_naturality_middle_assoc, associator_inv_naturality_left_assoc,
+        ← comp_whiskerRight_assoc, ← comp_whiskerRight_assoc, rightAdjointMate_comp_evaluation]</code></pre></details></div>
+<p><em>The Hopf algebra setting.</em> For Theorem D and Section 7, \(k\) is a field and \(H\) is a finite-dimensional Hopf algebra over \(k\), with \(k\) and \(H\) in the same universe. We write \(\mathcal C\) for the category of finite-dimensional \(H\)-modules, which has both left and right duals, and \(\mathcal C^{\mathrm{mop}}\) for the same category with the reversed tensor product. The right duals of \(\mathcal C\) are the left duals of \(\mathcal C^{\mathrm{mop}}\). The object of \(\mathcal C\) underlying an object \(X\) of \(\mathcal C^{\mathrm{mop}}\) is \(X^{\circ}\). A superscript \(\mathrm{mop}\) on a morphism or a monad <a class="ext" href="../index.html#B726c6fd1">[1, Definition HG 1.7]</a> means that it is viewed in \(\mathcal C^{\mathrm{mop}}\).</p>
+<div class="recall"><p>A finite-dimensional representation of a \(k\)-algebra \(A\) is a finite-dimensional vector space \(V\) with an algebra map \(\rho_V\colon A\to\mathrm{End}_k(V)\). The algebra \(A\) may be arbitrary.</p><p class="srcl"><span class="lead">Original citation.</span> Milne (2020), Class Field Theory, p.128.</p><p class="srcl"><span class="lead">See more.</span> Etingof et al., Introduction to representation theory, arXiv:0901.0827, Definition 1.9; Frohman, Kania-Bartoszynska, Lê, Unicity for representations of the Kauffman bracket skein algebra, arXiv:1707.09234, §2.2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bdc1ed466">[2, Definition HG 2.13]</a></summary><div class="stmt exact"><p>Let \(k\) be a field in universe \(u\) and let \(A\) be a ring in universe \(v\) that is a \(k\)-algebra.</p>
+<p>A <em>finite-dimensional representation</em> of \(A\) over \(k\) consists of the following data.</p>
+<ol>
+<li>A \(k\)-vector space \(V\) in universe \(u\).</li>
+<li>An abelian group structure on \(V\).</li>
+<li>A \(k\)-module structure on \(V\).</li>
+<li>The condition that \(V\) is finite-dimensional over \(k\).</li>
+<li>A homomorphism of \(k\)-algebras \(\rho\colon A\to\mathrm{End}_k(V)\).</li>
+</ol>
+<p>This is a finite-dimensional left \(A\)-module, with \(a\cdot v=\rho(a)v\). The algebra \(A\) is arbitrary.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Hopf.FDRep</code> <span class="loc">Canon/Hopf/FDRep.lean:26–40</span></summary><pre><code>/-- A finite-dimensional representation of a `k`-algebra `A`: a finite-dimensional `k`-vector
+space `V` with a homomorphism of `k`-algebras `ρ` from `A` to the `k`-linear endomorphisms of `V`.
+This is the same as a left `A`-module that is finite-dimensional over `k`, with `a • v = ρ a v`.
+The homomorphisms of representations are the morphisms of the category `Hopf.FDRep.category`.
+
+Original citation: Milne (2020), Class Field Theory, p.128.
+See more: Etingof et al., Introduction to representation theory, arXiv:0901.0827, Definition 1.9;
+Frohman, Kania-Bartoszynska, Lê, Unicity for representations of the Kauffman bracket skein algebra,
+arXiv:1707.09234, §2.2
+Convention: `A` is any algebra over the field, where the sources take a finite-dimensional algebra or a Hopf algebra, and the space is finite-dimensional over the field. The space lies in the universe of the field, as every finite-dimensional space does up to isomorphism. -/
+structure FDRep (k : Type u) (A : Type v) [Field k] [Ring A] [Algebra k A] where
+  /-- The underlying vector space. -/
+  V : Type u
+  [addCommGroup : AddCommGroup V]
+  [module : Module k V]
+  [finite : Module.Finite k V]
+  /-- The action of the algebra, as a homomorphism of algebras into the endomorphisms. -/
+  ρ : AlgHom k A (Module.End k V)</code></pre></details></div>
+<div class="recall"><p>The inclusion \(h\mapsto1\otimes h\) of \(H\) in its Drinfeld double \(D(H)\) is a morphism of bialgebras. The double itself <a class="own" href="#r-Bb9f22463">Definition HG 2.5</a> is a Hopf algebra on \(H^{*}\otimes_kH\), whose formulas are given in Section 7.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 182.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5d85ac2b">[2, Definition HG 2.7]</a></summary><div class="stmt exact"><p>Let \(k\) and \(H\) be types in the same universe. Let \(k\) be a field and let \(H\) be a finite-dimensional Hopf algebra over \(k\). Let \(D(H)\) be the Drinfeld double (<a class="own" href="#r-Bb9f22463">Definition HG 2.5</a>).</p>
+<p>The <em>inclusion of \(H\) as a morphism of bialgebras</em> is the map \(H\to D(H)\) given by \(h\mapsto1\otimes h\) <a class="ext" href="../index.html#B4cc62608">[2, Definition HG 2.4]</a>, as a morphism of \(k\)-bialgebras.</p>
+<p>The following are verified: the map preserves products and the unit, it preserves the counit, and it preserves the coproduct.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble.inrBialgHom</code> <span class="loc">Canon/Hopf/DrinfeldDoubleInclusion.lean:34–43</span></summary><pre><code>/-- The inclusion `h ↦ 1 ⊗ h` of `H` in its Drinfeld double, a morphism of bialgebras.
+
+See more: egno-tensor-categories p.182 -/
+noncomputable def inrBialgHom : H →ₐc[k] DrinfeldDouble k H :=
+  BialgHom.ofAlgHom
+    (AlgHom.ofLinearMap (inr k H) (inr_one k H) fun a b =&gt; (inr_mul_inr k H a b).symm)
+    (AlgHom.ext fun a =&gt; by
+      change (TensorProduct.lid k k).toLinearMap (Dual.counit k H 1 ⊗ₜ[k] Coalgebra.counit a) = _
+      simp)
+    (AlgHom.ext fun a =&gt; (comul_inr k H a).symm)</code></pre></details></div>
+<p>Let \(P=D(H)\otimes_H-\) be the <em>double monad</em> on \(\mathcal C\), given by induction along this inclusion <a class="own" href="#r-B219bb6e7">Definition HG 2.27</a>. The canonical R-matrix of \(D(H)\) <a class="ext" href="../index.html#B099443ab">[2, Definition HG 2.6]</a> gives the braiding of finite-dimensional \(D(H)\)-modules <a class="ext" href="../index.html#B3d5559d9">[2, Definition HG 2.18]</a> and induces a family \(R^{\mathrm{ind}}_{X,Y}\colon X\otimes Y\to P(Y)\otimes P(X)\) <a class="ext" href="../index.html#Baed5b40b">[2, Definition HG 2.28]</a>. A <em>quasitriangular morphism</em> is a morphism of bimonads <a class="ext" href="../index.html#B33028750">[1, Definition HG 1.6]</a> that carries one given R-matrix to another. This is how the term is used in the proof of <a class="own" href="#r-Ba4ac0a07">Theorem HG 3.13</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>The first two theorems concern the monad itself.</p>
+<div class="res theorem" id="r-B090912f1"><p class="rhead"><b>Theorem A <span class="alt">(Theorem HG 3.5)</span>.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a rigid monoidal category and let \(Z\) be a centralizer of \(\mathcal C\). <ol><li>For every object \(Y\) and every category \(J\), the functor \(X\mapsto({}^{\vee}Y\otimes X)\otimes Y\) preserves colimits of shape \(J\).</li><li>There is exactly one structure \((\mu,\eta,Z_2,Z_0)\) of the central Hopf monad on \(Z\).</li><li>For this structure the monad laws hold: for every object \(V\), \[\mu_V\circ Z(\mu_V)=\mu_V\circ\mu_{Z(V)},\qquad \mu_V\circ\eta_{Z(V)}=\mathrm{id}_{Z(V)}=\mu_V\circ Z(\eta_V).\] The opmonoidal laws hold: for all objects \(U,V,W\), \[\alpha_{Z(U),Z(V),Z(W)}\circ(Z_2(U,V)\otimes Z(W))\circ Z_2(U\otimes V,W)=(Z(U)\otimes Z_2(V,W))\circ Z_2(U,V\otimes W)\circ Z(\alpha_{U,V,W}),\] \[\lambda_{Z(V)}^{-1}=(Z_0\otimes Z(V))\circ Z_2(\mathbf 1,V)\circ Z(\lambda_V^{-1}),\qquad \rho_{Z(V)}^{-1}=(Z(V)\otimes Z_0)\circ Z_2(V,\mathbf 1)\circ Z(\rho_V^{-1}).\]</li><li>With this structure the central monad is a Hopf monad, and it has a left antipode and a right antipode.</li></ol></p></div></div><p class="note">The universe levels in the exact statement are arbitrary. The theorem is the case of the identity Hopf monad of a theorem of Bruguières and Virelizier (2012) on centralizers of Hopf monads. They need right duals only for the antipodes, and the theorem here expresses the Hopf property by invertible fusion operators.</p><p class="srcl"><span class="lead">See more.</span> Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers, Theorem 5.6 of the 2008 preprint, titled The double of a Hopf monad.</p><p class="firstp"><b>Remark.</b> As best we can tell, that \(Z\) is a monad goes back to Day and Street (2007), <em>Centres of monoidal categories of functors</em>. The Hopf monad structure is due to Bruguières and Virelizier (2012), <em>Quantum double of Hopf monads and categorical centers</em>, Theorem 5.6 of the 2008 preprint, which is titled <em>The double of a Hopf monad</em>. Our version writes out the structure maps and their laws explicitly.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object has a left dual \({}^{\vee}X\) and a right dual \(X^{\vee}\). Let \(w\) and \(w'\) be universe levels. Let \(Z\) be a centralizer of \(\mathcal C\) <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a>. Its legs are \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\).</p>
+<p>Then the following hold.</p>
+<ol>
+<li>For every object \(Y\) and every category \(J\) with objects in universe \(w\) and morphisms in universe \(w'\), the functor \(X\mapsto({}^{\vee}Y\otimes X)\otimes Y\) preserves colimits of shape \(J\).</li>
+<li>There is exactly one structure of the central Hopf monad on \(Z\).</li>
+<li>Let \(s\) be a structure of the central Hopf monad on \(Z\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>), with data \(\mu,\eta,Z_2,Z_0\). Consider the central monad of <a class="own" href="#r-Ba878f237">Definition HG 1.18</a> with its opmonoidal structure \((Z_2,Z_0)\). Then the following hold.
+<ol>
+<li>The monad laws hold: for every object \(V\), we have \(\mu_V\circ Z(\mu_V)=\mu_V\circ\mu_{Z(V)}\), \(\mu_V\circ\eta_{Z(V)}=\mathrm{id}_{Z(V)}\) and \(\mu_V\circ Z(\eta_V)=\mathrm{id}_{Z(V)}\).</li>
+<li>The opmonoidal laws hold. For all objects \(U,V,W\), we have
+\[\alpha_{Z(U),Z(V),Z(W)}\circ(Z_2(U,V)\otimes Z(W))\circ Z_2(U\otimes V,W)=(Z(U)\otimes Z_2(V,W))\circ Z_2(U,V\otimes W)\circ Z(\alpha_{U,V,W}).\]
+For every object \(V\), we have \(\lambda_{Z(V)}^{-1}=(Z_0\otimes Z(V))\circ Z_2(\mathbf 1,V)\circ Z(\lambda_V^{-1})\) and \(\rho_{Z(V)}^{-1}=(Z(V)\otimes Z_0)\circ Z_2(V,\mathbf 1)\circ Z(\rho_V^{-1})\).</li>
+<li>The central monad is a Hopf monad (<a class="own" href="#r-B853e2fe8">Definition HG 1.2</a>).</li>
+<li>The central monad has a left antipode <a class="ext" href="../index.html#B582594ee">[1, Definition HG 1.3]</a>.</li>
+<li>The central monad has a right antipode <a class="ext" href="../index.html#B0eb43856">[1, Definition HG 1.4]</a>.</li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#B090912f1">Open Theorem HG 3.5 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>CategoryTheory.Centralizer.exists_unique_structure_isHopfMonad_proved</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/Existence.lean:79–120</span></summary><pre><code>/-- Existence of the central Hopf monad.
+
+Route: each `∨Y ⊗ - ⊗ Y` is a left adjoint, since tensoring with a dualisable object is one
+(`CategoryTheory.tensorLeftAdjunction`, `CategoryTheory.tensorRightAdjunction`). The extended
+factorization property of the source is the universality of the coends
+(`CategoryTheory.Centralizer.existsUnique_desc`), applied twice for `Z(Z(V))`
+(`CategoryTheory.CentralMonad.u_u_hom_ext`). As in the source it gives the structure maps, their
+uniqueness (`CategoryTheory.Centralizer.uniqueStructure`) and the laws of the monad and of the
+comonoidal structure (`CategoryTheory.Centralizer.Structure.μ_assoc`,
+`CategoryTheory.Centralizer.Structure.δ_assoc`). Departures: that the multiplication is comonoidal
+is not computed on the universal families: it follows since `Z(V)` carries the free central object,
+the left adjoint of the forgetful functor of the centre (`CategoryTheory.CentralMonad.mu_comul`).
+For the antipodes the source cites the isomorphism of the category of modules of `Z` with the
+centre, the duals there, and the theorem that a bimonad has antipodes when its modules have duals;
+here only the action of `Z` on a central object (`CategoryTheory.CentralMonad.counit`) and the duals
+of the centre are used: the antipodes are the actions on the duals of free central objects
+(`CategoryTheory.CentralMonad.antipode`, `CategoryTheory.CentralMonad.antipode'`), and their laws
+are checked. The fusion operators, which are invertible in the source because there are antipodes,
+are inverted through the half-braidings (`CategoryTheory.CentralMonad.isIso_comul_mu_left`,
+`CategoryTheory.CentralMonad.isIso_comul_mu_right`). -/
+theorem exists_unique_structure_isHopfMonad_proved (Z : Centralizer C) :
+    (∀ (Y : C) (J : Type w) [Category.{w'} J],
+      PreservesColimitsOfShape J (tensorLeft (Yᘁ : C) ⋙ tensorRight Y)) ∧
+    Nonempty (Unique Z.Structure) ∧
+    ∀ s : Z.Structure,
+      ((∀ V, Z.functor.map (s.μ.app V) ≫ s.μ.app V = s.μ.app (Z.functor.obj V) ≫ s.μ.app V) ∧
+        (∀ V, s.η.app (Z.functor.obj V) ≫ s.μ.app V = 𝟙 _) ∧
+        ∀ V, Z.functor.map (s.η.app V) ≫ s.μ.app V = 𝟙 _) ∧
+      ((∀ U V W, s.δ (U ⊗ V) W ≫ s.δ U V ▷ Z.functor.obj W ≫ (α_ _ _ _).hom =
+          Z.functor.map (α_ U V W).hom ≫ s.δ U (V ⊗ W) ≫ Z.functor.obj U ◁ s.δ V W) ∧
+        (∀ V, (λ_ (Z.functor.obj V)).inv =
+          Z.functor.map (λ_ V).inv ≫ s.δ (𝟙_ C) V ≫ s.ε ▷ Z.functor.obj V) ∧
+        ∀ V, (ρ_ (Z.functor.obj V)).inv =
+          Z.functor.map (ρ_ V).inv ≫ s.δ V (𝟙_ C) ≫ Z.functor.obj V ◁ s.ε) ∧
+      s.toMonad.IsHopfMonad ∧
+      Nonempty s.toMonad.LeftAntipode ∧ Nonempty s.toMonad.RightAntipode :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Tensoring on the left with \({}^{\vee}Y\) and on the right with \(Y\) are left adjoints, so their composite preserves colimits. The equations on the legs have exactly one solution, and this solution satisfies the monad and opmonoidal laws. These steps belong to the stage of Section 4 and are not set out here. The Hopf property is <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a>, discussed in Section 5. The antipodes are constructed from the duals of the free central objects. That construction is also not set out here. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the three parts separately.</p>
+<p>For the first part, fix an object \(Y\) and a shape \(J\).</p>
+<p>By Mathlib's <code>tensorLeftAdjunction</code>, tensoring on the left with the dual \({}^{\vee}Y\) is a left adjoint, and by Mathlib's <code>tensorRightAdjunction</code> so is tensoring on the right with \(Y\).</p>
+<p>A left adjoint preserves all colimits, so each of the two functors preserves colimits of shape \(J\).</p>
+<p>Hence so does their composite \(X\mapsto({}^{\vee}Y\otimes X)\otimes Y\).</p>
+<p>For the second part, <a class="ref leanonly">CategoryTheory.Centralizer.uniqueStructure</a> shows that the structure maps on a centralizer exist and are unique.</p>
+<p>So there is exactly one structure on \(Z\).</p>
+<p>For the third part, let \(s\) be a structure.</p>
+<p>The monad laws are the three results <a class="ref leanonly">CategoryTheory.Centralizer.Structure.μ_assoc</a>, <a class="ref leanonly">CategoryTheory.Centralizer.Structure.η_μ</a> and <a class="ref leanonly">CategoryTheory.Centralizer.Structure.map_η_μ</a>.</p>
+<p>They give associativity of \(\mu\), the left unit law \(\mu_V\circ\eta_{Z(V)}=\mathrm{id}\), and the right unit law \(\mu_V\circ Z(\eta_V)=\mathrm{id}\).</p>
+<p>The opmonoidal laws are <a class="ref leanonly">CategoryTheory.Centralizer.Structure.δ_assoc</a>, <a class="ref leanonly">CategoryTheory.Centralizer.Structure.δ_left_counit</a> and <a class="ref leanonly">CategoryTheory.Centralizer.Structure.δ_right_counit</a>.</p>
+<p>They give coassociativity of \(Z_2\) and the left and right counit laws.</p>
+<p>The central monad is a Hopf monad by <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a>.</p>
+<p>The central monad has a left antipode and a right antipode.</p>
+<p>Both are constructed for this structure, from the duals of the free central objects.</p>
+<p>Together these give all the listed properties.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/Existence.lean:79–120</span></summary><pre><code> by
+  refine ⟨fun Y J _ =&gt; ?_, ⟨Z.uniqueStructure⟩, fun s =&gt;
+    ⟨⟨s.μ_assoc, s.η_μ, s.map_η_μ⟩, ⟨s.δ_assoc, s.δ_left_counit, s.δ_right_counit⟩,
+      s.isHopfMonad, ⟨s.leftAntipode⟩, ⟨s.rightAntipode⟩⟩⟩
+  have := (tensorLeftAdjunction Y (Yᘁ : C)).leftAdjoint_preservesColimits.{w', w}
+  have := (tensorRightAdjunction Y (Yᘁ : C)).leftAdjoint_preservesColimits.{w', w}
+  infer_instance</code></pre></details>
+<div class="res theorem" id="r-B644ecfd3"><p class="rhead"><b>Theorem B <span class="alt">(Theorem HG 3.6)</span>.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a rigid monoidal category and let \(Z\) be a centralizer of \(\mathcal C\). There is exactly one structure \((\mu,\eta,Z_2,Z_0)\) of the central Hopf monad on \(Z\). It satisfies the monad laws and the opmonoidal laws displayed in <a class="own" href="#r-B090912f1">Theorem HG 3.5</a>, and the central monad is a Hopf monad. Moreover: <ol><li>The canonical R-matrix \(R\) is an R-matrix of the central monad.</li><li>The monoidal category of modules of the central monad has a braiding \(c\) such that, for all modules \(P,Q\), the underlying morphism of \(c_{P,Q}\) is \((a_Q\otimes a_P)\circ R_{|P|,|Q|}\).</li></ol></p></div></div><p class="note">This is the case of the identity Hopf monad of a theorem of Bruguières and Virelizier (2012). They take monoidal categories to be strict, and the statement here keeps the associativity and unit isomorphisms.</p><p class="srcl"><span class="lead">See more.</span> Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers, Theorem 6.4 with Remark 5.16 of the 2008 preprint, titled The double of a Hopf monad.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bruguières and Virelizier (2012), <em>Quantum double of Hopf monads and categorical centers</em>, Theorem 6.4 with Remark 5.16 of the 2008 preprint, which is titled <em>The double of a Hopf monad</em>. Our version writes out the structure maps and their laws explicitly.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object has a left dual \({}^{\vee}X\) and a right dual \(X^{\vee}\). Let \(Z\) be a centralizer of \(\mathcal C\) <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a>. Its legs are \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\).</p>
+<p>Then the following hold.</p>
+<ol>
+<li>There is exactly one structure of the central Hopf monad on \(Z\).</li>
+<li>Let \(s\) be a structure of the central Hopf monad on \(Z\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>), with data \(\mu,\eta,Z_2,Z_0\). Consider the central monad of <a class="own" href="#r-Ba878f237">Definition HG 1.18</a> with its opmonoidal structure \((Z_2,Z_0)\). Then the following hold.
+<ol>
+<li>The monad laws hold: for every object \(V\), we have \(\mu_V\circ Z(\mu_V)=\mu_V\circ\mu_{Z(V)}\), \(\mu_V\circ\eta_{Z(V)}=\mathrm{id}_{Z(V)}\) and \(\mu_V\circ Z(\eta_V)=\mathrm{id}_{Z(V)}\).</li>
+<li>The opmonoidal laws hold. For all objects \(U,V,W\), we have
+\[\alpha_{Z(U),Z(V),Z(W)}\circ(Z_2(U,V)\otimes Z(W))\circ Z_2(U\otimes V,W)=(Z(U)\otimes Z_2(V,W))\circ Z_2(U,V\otimes W)\circ Z(\alpha_{U,V,W}).\]
+For every object \(V\), we have \(\lambda_{Z(V)}^{-1}=(Z_0\otimes Z(V))\circ Z_2(\mathbf 1,V)\circ Z(\lambda_V^{-1})\) and \(\rho_{Z(V)}^{-1}=(Z(V)\otimes Z_0)\circ Z_2(V,\mathbf 1)\circ Z(\rho_V^{-1})\).</li>
+<li>The central monad is a Hopf monad (<a class="own" href="#r-B853e2fe8">Definition HG 1.2</a>).</li>
+<li>The canonical R-matrix of \(s\) <a class="ext" href="../index.html#Bf122f471">[1, Definition HG 1.19]</a> is an R-matrix of the central monad <a class="ext" href="../index.html#B1952d469">[1, Definition HG 1.5]</a>.</li>
+<li>Give the category of modules of the central monad the monoidal structure in which the tensor product of modules \((|P|,a_P)\) and \((|Q|,a_Q)\) has underlying object \(|P|\otimes|Q|\) and action \((a_P\otimes a_Q)\circ Z_2(|P|,|Q|)\). Then there is a braiding \(c\) of this category such that, for all modules \(P,Q\), the underlying morphism of \(c_{P,Q}\) is \((a_Q\otimes a_P)\circ R_{|P|,|Q|}\).</li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#B644ecfd3">Open Theorem HG 3.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>CategoryTheory.Centralizer.isRMatrix_rMatrix_proved</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/Quasitriangular.lean:66–98</span></summary><pre><code>/-- Quasitriangularity of the central Hopf monad.
+
+Route: the structure is that of the monad of free central objects
+(`CategoryTheory.Centralizer.uniqueStructure`, `Structure.isHopfMonad`), and its laws are checked on
+the universal families (`Structure.μ_assoc`, `Structure.δ_assoc`). `R_{X,Y}` is the universal family
+followed by the inclusion; the three identities are checked on the universal family
+(`CentralMonad.rMatrix_comul`, `CentralMonad.rMatrix_tensor_left`,
+`CentralMonad.rMatrix_tensor_right`), where the source carries the braiding of the centre to the
+modules by its theorem on doubles of Hopf monads and reads `R` off by its theorem that braidings of
+modules are R-matrices. The morphism `(s ⊗ r) R_{M,N}` is the half-braiding of the module `(M, r)`,
+hence invertible (`CentralMonad.isIso_rMatrix_action`), and the hexagons are its multiplicativity.
+-/
+theorem isRMatrix_rMatrix_proved (Z : Centralizer C) :
+    Nonempty (Unique Z.Structure) ∧
+    ∀ s : Z.Structure,
+      ((∀ V, Z.functor.map (s.μ.app V) ≫ s.μ.app V = s.μ.app (Z.functor.obj V) ≫ s.μ.app V) ∧
+        (∀ V, s.η.app (Z.functor.obj V) ≫ s.μ.app V = 𝟙 _) ∧
+        ∀ V, Z.functor.map (s.η.app V) ≫ s.μ.app V = 𝟙 _) ∧
+      ((∀ U V W, s.δ (U ⊗ V) W ≫ s.δ U V ▷ Z.functor.obj W ≫ (α_ _ _ _).hom =
+          Z.functor.map (α_ U V W).hom ≫ s.δ U (V ⊗ W) ≫ Z.functor.obj U ◁ s.δ V W) ∧
+        (∀ V, (λ_ (Z.functor.obj V)).inv =
+          Z.functor.map (λ_ V).inv ≫ s.δ (𝟙_ C) V ≫ s.ε ▷ Z.functor.obj V) ∧
+        ∀ V, (ρ_ (Z.functor.obj V)).inv =
+          Z.functor.map (ρ_ V).inv ≫ s.δ V (𝟙_ C) ≫ Z.functor.obj V ◁ s.ε) ∧
+      ∃ _ : s.toMonad.IsHopfMonad,
+      s.toMonad.IsRMatrix s.rMatrix ∧
+      letI :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The structure and its laws are obtained as in <a class="own" href="#r-B090912f1">Theorem HG 3.5</a>, and the Hopf property is <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a>. The canonical R-matrix <a class="ext" href="../index.html#Bf122f471">[1, Definition HG 1.19]</a> satisfies the five equations of <a class="ext" href="../index.html#B1952d469">[1, Definition HG 1.5]</a>. Section 5 explains which of them follow from propositions on conjugation coends and which steps are not set out here. The braiding of modules is the one built from \(R\), and its formula holds by construction. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The proof assembles results proved earlier for a centralizer.</p>
+<p>Existence and uniqueness of the structure is <a class="ref leanonly">CategoryTheory.Centralizer.uniqueStructure</a>.</p>
+<p>Now let \(s\) be a structure.</p>
+<p>The monad laws are <a class="ref leanonly">CategoryTheory.Centralizer.Structure.μ_assoc</a>, <a class="ref leanonly">CategoryTheory.Centralizer.Structure.η_μ</a> and <a class="ref leanonly">CategoryTheory.Centralizer.Structure.map_η_μ</a>.</p>
+<p>The opmonoidal laws are <a class="ref leanonly">CategoryTheory.Centralizer.Structure.δ_assoc</a>, <a class="ref leanonly">CategoryTheory.Centralizer.Structure.δ_left_counit</a> and <a class="ref leanonly">CategoryTheory.Centralizer.Structure.δ_right_counit</a>.</p>
+<p>By <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a>, the central monad of \(s\) is a Hopf monad.</p>
+<p>We use this Hopf monad structure in what follows.</p>
+<p>The canonical R-matrix of \(s\) <a class="ext" href="../index.html#Bf122f471">[1, Definition HG 1.19]</a> satisfies the five equations of an R-matrix <a class="ext" href="../index.html#B1952d469">[1, Definition HG 1.5]</a>.</p>
+<p>This is the earlier result on the R-matrix of the central monad.</p>
+<p>Next we give the modules of the central monad the monoidal structure in which the tensor product uses \(Z_2\) (<a class="ref leanonly">CategoryTheory.Monad.Algebra.monoidalCategory</a>).</p>
+<p>The braiding on these modules is the one built from the R-matrix (<a class="ref leanonly">CategoryTheory.Centralizer.Structure.modulesBraiding</a>).</p>
+<p>Its underlying morphism at modules \(P\) and \(Q\) is \(R_{|P|,|Q|}\) followed by \(a_Q\otimes a_P\) (<a class="ref leanonly">CategoryTheory.Centralizer.Structure.modulesBraidingIso_hom_f</a>).</p>
+<p>This is the required braiding \(c\), so all the listed properties hold.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/Quasitriangular.lean:66–98</span></summary><pre><code> Monad.Algebra.monoidalCategory (T := s.toMonad)
+      ∃ b : BraidedCategory s.toMonad.Algebra, ∀ M N : s.toMonad.Algebra,
+        (b.braiding M N).hom.f = s.rMatrix M.A N.A ≫ (N.a ⊗ₘ M.a) :=
+  ⟨⟨Z.uniqueStructure⟩, fun s =&gt;
+    have := s.isHopfMonad
+    ⟨⟨s.μ_assoc, s.η_μ, s.map_η_μ⟩, ⟨s.δ_assoc, s.δ_left_counit, s.δ_right_counit⟩,
+      this, s.isRMatrix, s.modulesBraiding, s.modulesBraidingIso_hom_f⟩⟩</code></pre></details>
+<p>The third theorem identifies the modules of this monad.</p>
+<div class="res theorem" id="r-B07ef309e"><p class="rhead"><b>Theorem C <span class="alt">(Theorem HG 3.11)</span>.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a rigid monoidal category and let \(Z\) be a centralizer of \(\mathcal C\). There is exactly one structure \((\mu,\eta,Z_2,Z_0)\) of the central Hopf monad on \(Z\), and with it the central monad is a bimonad. Let \(R\) be its canonical R-matrix. <ol><li>For every object \(M=(M_1,\sigma)\) of the Drinfeld centre there is exactly one morphism \(r\colon Z(M_1)\to M_1\) such that, for every object \(Y\), \[r\circ i^{M_1}_Y=\lambda_{M_1}\circ(\mathrm{ev}_Y\otimes M_1)\circ\alpha^{-1}\circ({}^{\vee}Y\otimes\sigma_Y)\circ\alpha.\]</li><li>There are a braiding \(c\) of the monoidal category of modules and a natural transformation with components \(r_M\colon Z(M_1)\to M_1\) such that the following hold. <ul><li>For every \(M\), \(r_M\circ\eta_{M_1}=\mathrm{id}_{M_1}\) and \(r_M\circ\mu_{M_1}=r_M\circ Z(r_M)\), and \(r_M\) is the action of the half-braiding of \(M\).</li><li>For all modules \(P,Q\), \(c_{P,Q}\) has underlying morphism \((a_Q\otimes a_P)\circ R_{|P|,|Q|}\).</li><li>Let \(F\) be the functor from the centre to the modules that sends \(M\) to \((M_1,r_M)\) and a morphism to its underlying morphism. Then \(F\) commutes with the forgetful functors to \(\mathcal C\), and there is a functor \(G\) from the modules to the centre such that \(G\circ F\) and \(F\circ G\) are the identity functors.</li><li>The functor \(F\) is braided. Its unit comparison has underlying morphism \(\mathrm{id}_{\mathbf 1}\), and its tensor comparison at \(M,N\) has underlying morphism \(\mathrm{id}_{M_1\otimes N_1}\).</li></ul></li></ol></p></div></div><p class="note">The corresponding theorem of Bruguières and Virelizier (2012) gives the functor from the modules to the centre, for an abstract centralizer. The braided claim is announced in their Remark 5.16 and proved as the case \(T=\mathrm{id}\) of their Theorem 6.5; here it is checked directly. Their assertions on monadicity and on Hopf monads are not part of the theorem here. The isomorphism of the centre with the category of modules, without the braided structure, was shown by Day and Street (2007).</p><p class="srcl"><span class="lead">See more.</span> Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers, Corollary 5.14 and Theorem 6.5 of the 2008 preprint, titled The double of a Hopf monad.</p><p class="firstp"><b>Remark.</b> As best we can tell, the description of the centre as modules over a monad goes back to Day and Street (2007), <em>Centres of monoidal categories of functors</em>. The form with the central Hopf monad is due to Bruguières and Virelizier (2012), <em>Quantum double of Hopf monads and categorical centers</em>, Corollary 5.14 and Theorem 6.5 of the 2008 preprint, which is titled <em>The double of a Hopf monad</em>.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object has a left dual \({}^{\vee}X\) and a right dual \(X^{\vee}\). Let \(Z\) be a centralizer of \(\mathcal C\) <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a>. Its legs are \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\). Write \(M=(M_1,\sigma)\) for an object of the Drinfeld centre of \(\mathcal C\), with half-braiding components \(\sigma_Y\colon M_1\otimes Y\to Y\otimes M_1\).</p>
+<p>Then the following hold.</p>
+<ol>
+<li>There is exactly one structure of the central Hopf monad on \(Z\).</li>
+<li>Let \(s\) be a structure of the central Hopf monad on \(Z\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>), with data \(\mu,\eta,Z_2,Z_0\). Consider the central monad of <a class="own" href="#r-Ba878f237">Definition HG 1.18</a> with its opmonoidal structure \((Z_2,Z_0)\). Then the following hold.
+<ol>
+<li>The central monad is a bimonad <a class="ext" href="../index.html#Bef32e869">[1, Definition HG 1.1]</a>. Give its category of modules the monoidal structure in which the tensor product of modules \((|P|,a_P)\) and \((|Q|,a_Q)\) has underlying object \(|P|\otimes|Q|\) and action \((a_P\otimes a_Q)\circ Z_2(|P|,|Q|)\).</li>
+<li>For every object \(M=(M_1,\sigma)\) of the centre, there is exactly one morphism \(r\colon Z(M_1)\to M_1\) such that, for every object \(Y\), the composite \(r\circ i^{M_1}_Y\) equals \(\lambda_{M_1}\circ(\mathrm{ev}_Y\otimes M_1)\circ\alpha^{-1}\circ({}^{\vee}Y\otimes\sigma_Y)\circ\alpha\).</li>
+<li>There are a braiding \(c\) of the category of modules and a natural transformation \(r\), with component \(r_M\colon Z(M_1)\to M_1\) at every object \(M\) of the centre, with the following properties.
+<ol>
+<li>Every component satisfies \(r_M\circ\eta_{M_1}=\mathrm{id}_{M_1}\) and \(r_M\circ\mu_{M_1}=r_M\circ Z(r_M)\).</li>
+<li>For all modules \(P,Q\), the underlying morphism of \(c_{P,Q}\) is \((a_Q\otimes a_P)\circ R_{|P|,|Q|}\).</li>
+<li>For every object \(M\) of the centre, \(r_M\) is the action of the half-braiding of \(M\) <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a>.</li>
+<li>Let \(F\) be the functor from the centre to the modules that sends \(M\) to \((M_1,r_M)\) and a morphism to its underlying morphism. Then \(F\) followed by the forgetful functor of the modules is the forgetful functor of the centre.</li>
+<li>There is a functor \(G\) from the modules to the centre such that \(G\circ F\) and \(F\circ G\) are the identity functors.</li>
+<li>The functor \(F\) is braided, its unit comparison has the identity of \(\mathbf 1\) as underlying morphism, and its tensor comparison at \(M,N\) has the identity of \(M_1\otimes N_1\) as underlying morphism.</li>
+</ol></li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#B07ef309e">Open Theorem HG 3.11 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>CategoryTheory.Centralizer.center_isomorphic_modules_proved</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/CentreIso.lean:142–191</span></summary><pre><code>/-- The centre of a rigid category is isomorphic, as a braided monoidal category over `C`, to
+the category of modules of its central Hopf monad.
+
+Route: the source's proof of the isomorphism, for the identity functor. Its lemma that a natural
+family factors uniquely through the centralizer is the universal property of
+`Centralizer.conjCoend`: the coends are turned into universal natural families
+`V ⊗ Y ⟶ Y ⊗ Z V`. By its next two lemmas
+half-braidings correspond to actions (`CentralMonad.actionOfBraiding`,
+`CentralMonad.halfBraidingOfAction`, inverses of half-braidings coming from left duals by
+`LaxHalfBraiding.toHalfBraiding`) and morphisms of the centre to linear maps
+(`CentralMonad.map_comp_actionOfBraiding_iff`), so the two functors are inverse
+(`Structure.toModules_comp_toCenter`, `Structure.toCenter_comp_toModules`). That the centralizer is
+a bimonad is `Structure.isBimonad`, with the one structure of `Centralizer.uniqueStructure`; the
+functor is strict monoidal by the universal property of the comonoidal maps
+(`CentralMonad.actionOfBraiding_tensor`, `CentralMonad.actionOfBraiding_unit`) and carries the
+braiding to that of the R-matrix (`CentralMonad.braiding_hom_f_eq_tauHom`).
+Departures: the centralizer of a general bimonad and the centre relative to it are not formed, the
+monoidal structure of the centre is Mathlib's, and the braided part, which the source gets from its
+theorem on doubles of Hopf monads, is checked directly. -/
+theorem center_isomorphic_modules_proved (Z : Centralizer C) :
+    Nonempty (Unique Z.Structure) ∧
+    ∀ s : Z.Structure, ∃ _ : s.toMonad.IsBimonad,
+      letI :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Existence of \(r\) is the construction of the action <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a>. Uniqueness holds because a morphism out of a coend is determined by its composites with the legs. The unit and associativity laws hold for the action of every half-braiding, which gives \(F\) <a class="own" href="#r-Bfa84b872">Definition HG 3.7</a>. The functor \(G\) is <a class="own" href="#r-B8f650d4e">Definition HG 3.8</a>, and the two composites are identities by <a class="ext" href="../index.html#Bc7ee5dd8">[2, Lemma HG 3.9]</a> and <a class="ext" href="../index.html#B1e6f9b19">[2, Lemma HG 3.10]</a>. The braiding is the one of <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a>. That \(F\) carries the braiding of the centre to it is a step not set out here. Section 6 describes this stage. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Existence and uniqueness of the structure is <a class="ref leanonly">CategoryTheory.Centralizer.uniqueStructure</a>.</p>
+<p>Now fix a structure \(s\).</p>
+<p>The central monad of \(s\) is a bimonad <a class="ext" href="../index.html#Bef32e869">[1, Definition HG 1.1]</a>, established for every structure.</p>
+<p>So its modules form a monoidal category (<a class="ref leanonly">CategoryTheory.Monad.Algebra.monoidalCategory</a>).</p>
+<p>We first treat the action of a half-braiding.</p>
+<p>Let \(M=(M_1,\sigma)\) be an object of the centre.</p>
+<p>By <a class="ref leanonly">CategoryTheory.Centralizer.ι_centerAction</a>, the action \(r_\sigma\) of \(M\) <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a> has the required composite with each leg \(i^{M_1}_Y\).</p>
+<p>This proves existence of \(r\).</p>
+<p>For uniqueness, let \(r'\) be another morphism with the same composites.</p>
+<p>Then \(r'\) and \(r_\sigma\) agree after every leg.</p>
+<p>By <a class="ref leanonly">CategoryTheory.Centralizer.hom_ext</a>, morphisms out of the coend that agree on all legs are equal, so \(r'=r_\sigma\).</p>
+<p>Next we take the braiding to be the one built from the R-matrix (<a class="ref leanonly">CategoryTheory.Centralizer.Structure.modulesBraiding</a>).</p>
+<p>We take \(r\) to be the natural transformation whose component at \(M\) is the action of its half-braiding.</p>
+<p>We must check the unit law and the associativity law for this \(r\).</p>
+<p>Both hold for the action of every half-braiding.</p>
+<p>The formula for the underlying morphism of the braiding holds by the definition of this braiding.</p>
+<p>The component \(r_M\) equals \(r_\sigma\) by <a class="ref leanonly">CategoryTheory.Centralizer.centerAction_eq</a>, which identifies the action with that of the conjugation coends.</p>
+<p>Let \(F\) be the functor that sends \(M\) to \((M_1,r_M)\) (<a class="ref leanonly">CategoryTheory.Monad.liftToAlgebra</a>).</p>
+<p>By construction, \(F\) followed by the forgetful functor of modules is the forgetful functor of the centre.</p>
+<p>We take \(G\) to be the functor from modules to the centre (<a class="own" href="#r-B8f650d4e">Definition HG 3.8</a>).</p>
+<p>Then \(F\) followed by \(G\) is the identity by <a class="ext" href="../index.html#Bc7ee5dd8">[2, Lemma HG 3.9]</a>.</p>
+<p>And \(G\) followed by \(F\) is the identity by <a class="ext" href="../index.html#B1e6f9b19">[2, Lemma HG 3.10]</a>.</p>
+<p>Finally, \(F\) is braided, because it carries the braiding of the centre to the braiding of modules built from \(R\) (<a class="ref leanonly">CategoryTheory.Centralizer.Structure.toModulesBraided</a>).</p>
+<p>Its unit and tensor comparisons have identity underlying morphisms by construction.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/CentreIso.lean:142–191</span></summary><pre><code> Monad.Algebra.monoidalCategory (T := s.toMonad)
+      (∀ M : Center C, ∃! r : (Z.cowedge M.1).pt ⟶ M.1,
+        ∀ Y : C, Z.ι M.1 Y ≫ r =
+          (α_ _ _ _).hom ≫ (Yᘁ : C) ◁ (M.2.β Y).hom ≫ (α_ _ _ _).inv ≫ ε_ Y Yᘁ ▷ M.1 ≫
+            (λ_ M.1).hom) ∧
+      ∃ (b : BraidedCategory s.toMonad.Algebra)
+        (r : Center.forget C ⋙ s.toMonad.toFunctor ⟶ Center.forget C)
+        (hu : ∀ M, s.toMonad.η.app ((Center.forget C).obj M) ≫ r.app M = 𝟙 _)
+        (ha : ∀ M, s.toMonad.μ.app ((Center.forget C).obj M) ≫ r.app M =
+          s.toMonad.map (r.app M) ≫ r.app M),
+        (∀ M N : s.toMonad.Algebra,
+          (b.braiding M N).hom.f = s.rMatrix M.A N.A ≫ (N.a ⊗ₘ M.a)) ∧
+        (∀ M : Center C, r.app M = Z.centerAction M) ∧
+        letI := b
+        let F := s.toMonad.liftToAlgebra (Center.forget C) r hu ha
+        F ⋙ s.toMonad.forget = Center.forget C ∧
+        (∃ G : s.toMonad.Algebra ⥤ Center C, F ⋙ G = 𝟭 _ ∧ G ⋙ F = 𝟭 _) ∧
+        ∃ _ : F.Braided,
+          (Functor.LaxMonoidal.ε F).f = 𝟙 (𝟙_ C) ∧
+          ∀ M N : Center C, (Functor.LaxMonoidal.μ F M N).f = 𝟙 (M.1 ⊗ N.1) := by
+  refine ⟨⟨Z.uniqueStructure⟩, fun s =&gt; ?_⟩
+  have := s.isBimonad
+  exact ⟨s.isBimonad, fun M =&gt; ⟨_, Z.ι_centerAction M,
+    fun r hr =&gt; Z.hom_ext fun Y =&gt; (hr Y).trans (Z.ι_centerAction M Y).symm⟩,
+    s.modulesBraiding, s.centerActionNatTrans, s.centerActionNatTrans_unit,
+    s.centerActionNatTrans_assoc, fun M N =&gt; rfl, fun M =&gt; (Z.centerAction_eq M).symm,
+    rfl, ⟨s.toCenter, s.toModules_comp_toCenter, s.toCenter_comp_toModules⟩,
+    s.toModulesBraided, rfl, fun M N =&gt; rfl⟩</code></pre></details>
+<p>The last theorem is the case of a Hopf algebra. It uses the Hopf algebra setting of Section 2.</p>
+<div class="res theorem" id="r-Ba4ac0a07"><p class="rhead"><b>Theorem D <span class="alt">(Theorem HG 3.13)</span>.</b></p><div class="stmt"><p>Let \(k\), \(H\), \(\mathcal C\), \(P\) and \(R^{\mathrm{ind}}\) be as in Section 2. <ol><li>The category \(\mathcal C^{\mathrm{mop}}\) has a centralizer.</li><li>The monad \(P\) is a Hopf monad and \(R^{\mathrm{ind}}\) is an R-matrix of \(P\). The monoidal category of \(P\)-modules has a braiding \(c\) such that \(c_{(M,r),(N,s)}\) has underlying morphism \((s\otimes r)\circ R^{\mathrm{ind}}_{M,N}\). Let \(K\) be the comparison functor from finite-dimensional \(D(H)\)-modules to \(P\)-modules for the induction adjunction along \(H\to D(H)\). There is a functor \(G\) from \(P\)-modules to \(D(H)\)-modules such that \(K\circ G\) and \(G\circ K\) are the identity functors. The functor \(K\) is braided, and its unit and tensor comparisons have identities as underlying linear maps.</li><li>Let \(Z\) be any centralizer of \(\mathcal C^{\mathrm{mop}}\). Then \(Z\) has exactly one structure, its central monad is a Hopf monad, and its canonical R-matrix is an R-matrix of that monad. There is an isomorphism of monads \(\theta\) from the central monad to \(P^{\mathrm{mop}}\) that is a quasitriangular morphism from the canonical R-matrix to the family \((X,Y)\mapsto(R^{\mathrm{ind}}_{Y^{\circ},X^{\circ}})^{\mathrm{mop}}\). Moreover, write \(V'\) for the restriction to \(H\) of a \(D(H)\)-module \(V\), viewed in \(\mathcal C^{\mathrm{mop}}\), and \(f'\) for the restriction of a morphism \(f\). There are half-braidings \(\gamma_V\) of the objects \(V'\), with \(\gamma_{W,Y}\circ(f'\otimes Y)=(Y\otimes f')\circ\gamma_{V,Y}\) for all \(f\colon V\to W\) and all \(Y\), such that the following hold. <ul><li>For every basis \(e_0,\dots,e_{n-1}\) of \(H\) with coordinate forms \(e^0,\dots,e^{n-1}\), every object \(X\) of \(\mathcal C^{\mathrm{mop}}\), and all \(x\in X^{\circ}\) and \(v\in V\), \[\gamma_{V,X}(x\otimes v)=\sum_{i=0}^{n-1}\rho_V(e^i\otimes1)v\otimes\rho_{X^{\circ}}(e_i)x.\]</li><li>For every \(D(H)\)-module \(M\), let \(r_M\colon P(M|_H)\to M|_H\) be the action of \(P\) on \(K(M)\). Then \(r_M^{\mathrm{mop}}\circ\theta_{M'}\) is the action \(Z(M')\to M'\) of \(Z\) on the central object \((M',\gamma_M)\).</li><li>Let \(F\) be the functor from \(D(H)\)-modules to the right-half-braiding centre of \(\mathcal C\) that sends \(M\) to \((M',\gamma_M)\) and is restriction on morphisms. There is a functor \(G'\) in the other direction such that \(F\circ G'\) and \(G'\circ F\) are the identity functors. The functor \(F\) is braided, and its unit and tensor comparisons have identities as underlying linear maps.</li></ul></li></ol></p></div></div><p class="note">The right-half-braiding centre of \(\mathcal C\) is the centre of \(\mathcal C^{\mathrm{mop}}\) with its tensor product reversed once more. The braided equivalence, its compatibility with the forgetful functors and the formula over a basis are in Etingof, Gelaki, Nikshych and Ostrik (2015). The isomorphism form and the centralizer of the category of \(H\)-modules are covered by Bruguières and Virelizier (2012). As best we can tell, what is added here is the explicit matching with \(D(H)\otimes_H-\) and the side conventions.</p><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, pdf p. 225.</p><p class="firstp"><b>Remark.</b> As best we can tell, the description of the centre by modules over the Drinfeld double \(D(H)\) is due to Drinfeld. The double appears in Drinfeld (1986), <em>Quantum groups</em>, and Majid (1991), <em>Representations, duals and quantum doubles of monoidal categories</em>, attributes the description of the centre to a private communication from Drinfeld. It was extended to Hopf monads by Bruguières and Virelizier (2012), <em>Quantum double of Hopf monads and categorical centers</em>. The compatibility with forgetful functors and the formula over a basis are in Etingof, Gelaki, Nikshych and Ostrik (2015), <em>Tensor Categories</em>, Section 7.14. The isomorphism form and the centralizer of the category of \(H\)-modules are covered by Theorems 6.5, 6.9 and 8.13 and Remark 8.14 of Bruguières and Virelizier, in the numbering of their 2008 preprint. Our version adds the explicit matching with induction from \(H\) to \(D(H)\) and spells out the duality and braiding conventions.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) be a field and let \(H\) be a finite-dimensional Hopf algebra over \(k\), with \(k\) and \(H\) in the same universe. Write \(\mathcal C\) for the category of finite-dimensional \(H\)-modules <a class="ext" href="../index.html#Bdc1ed466">[2, Definition HG 2.13]</a>. Give \(\mathcal C\) its structure of a left rigid category, in which every object \(X\) has a right dual \(X^{\vee}\). Give \(\mathcal C^{\mathrm{mop}}\) the resulting right rigid structure, in which every object \(X\) has a left dual \({}^{\vee}X\). Give the category of finite-dimensional modules of the Drinfeld double \(D(H)\) <a class="own" href="#r-Bb9f22463">Definition HG 2.5</a> the braiding <a class="ref leanonly">Hopf.DrinfeldDouble.fdRepBraidedCategory</a>. Let \(P\) be the double monad \(D(H)\otimes_H-\) on \(\mathcal C\) <a class="ref leanonly">Hopf.DrinfeldDouble.doubleMonad</a>. Let \(R^{\mathrm{ind}}\) be the R-matrix family of \(P\) induced by the canonical universal R-matrix of \(D(H)\) <a class="ref leanonly">Hopf.DrinfeldDouble.isUniversalRMatrix_rMatrix</a>. Then the following three statements hold.</p>
+<ol>
+<li>The category \(\mathcal C^{\mathrm{mop}}\) has a centralizer <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a>.</li>
+<li>The monad \(P\) is a Hopf monad. The family \(R^{\mathrm{ind}}\) is an R-matrix of \(P\). The category of \(P\)-modules carries the monoidal structure defined by the opmonoidal structure of \(P\). It has a braiding \(c\) such that \(c_{(M,r),(N,s)}\) has underlying morphism \((s\otimes r)\circ R^{\mathrm{ind}}_{M,N}\) for all \(P\)-modules \((M,r)\) and \((N,s)\). Let \(K\) be the comparison functor from \(D(H)\)-modules to \(P\)-modules for the induction adjunction along the inclusion \(\mathrm{inr}\colon H\to D(H)\) <a class="ext" href="../index.html#B5d85ac2b">[2, Definition HG 2.7]</a>. There is a functor \(G\) from \(P\)-modules to \(D(H)\)-modules with \(K\circ G\) and \(G\circ K\) both equal to the identity functor. The functor \(K\) is braided, for the braiding \(c\) and the braiding of \(D(H)\)-modules. Its unit comparison has the identity as underlying linear map. So does its tensor comparison \(K(U)\otimes K(V)\to K(U\otimes V)\) for all \(D(H)\)-modules \(U\) and \(V\).</li>
+<li>Let \(Z\) be any centralizer of \(\mathcal C^{\mathrm{mop}}\). Then \(Z\) has exactly one structure, in the sense of a multiplication, unit, comultiplication and counit. Let \(s\) be a structure of \(Z\). Then the central monad of \(s\) is a Hopf monad. There is an isomorphism of monads \(\theta\colon\) (central monad of \(s\)) \(\to P^{\mathrm{mop}}\), where \(P^{\mathrm{mop}}\) is \(P\) on \(\mathcal C^{\mathrm{mop}}\), such that the following hold. The canonical R-matrix of \(s\) is an R-matrix of the central monad of \(s\). The morphism \(\theta\) is a quasitriangular morphism from the canonical R-matrix of \(s\) to the family sending \(X,Y\) to \((R^{\mathrm{ind}}_{Y^{\circ},X^{\circ}})^{\mathrm{mop}}\), where \(X^{\circ}\) and \(Y^{\circ}\) are the objects of \(\mathcal C\) underlying \(X\) and \(Y\). Moreover there are two families of data as follows. For each \(D(H)\)-module \(V\) there is a half-braiding \(\gamma_V\) of the restriction of \(V\) to \(H\), viewed in \(\mathcal C^{\mathrm{mop}}\). Let \(f\colon V\to W\) be a morphism of \(D(H)\)-modules and let \(f'\) be its restriction viewed in \(\mathcal C^{\mathrm{mop}}\). Let \(Y\) be an object of \(\mathcal C^{\mathrm{mop}}\). Then the component of \(\gamma_W\) at \(Y\), composed after \(f'\otimes Y\), equals the component of \(\gamma_V\) at \(Y\) followed by \(Y\otimes f'\). These data satisfy the following.
+<ol>
+<li>Let \(n\) be a natural number and \(e_0,\dots,e_{n-1}\) a basis of \(H\) over \(k\), with coordinate forms \(e^0,\dots,e^{n-1}\). Let \(V\) be a \(D(H)\)-module, \(X\) an object of \(\mathcal C^{\mathrm{mop}}\), \(x\) a vector of \(X^{\circ}\) and \(v\) a vector of \(V\). Then the component of \(\gamma_V\) at \(X\) sends \(x\otimes v\) to \(\sum_{i=0}^{n-1}\rho_V(e^i\otimes 1)v\otimes\rho_{X^{\circ}}(e_i)x\).</li>
+<li>For each \(D(H)\)-module \(M\), let \(r_M\colon P(M|_H)\to M|_H\) be the action of \(P\) on \(K(M)\). Let \(M'\) be the restriction of \(M\) to \(H\), viewed in \(\mathcal C^{\mathrm{mop}}\). Then \(r_M^{\mathrm{mop}}\circ\theta_{M'}\) equals the action \(Z(M')\to M'\) of \(Z\) on the central object \((M',\gamma_M)\).</li>
+<li>Let \(F\) be the functor from \(D(H)\)-modules to the right-half-braiding centre of \(\mathcal C\) <a class="ref leanonly">CategoryTheory.RightCenter</a> that sends \(M\) to \((M',\gamma_M)\) and is the restriction on morphisms. This centre is the centre of \(\mathcal C^{\mathrm{mop}}\), with the outer opposite only reversing the tensor product. There is a functor \(G'\) from that centre to \(D(H)\)-modules with \(F\circ G'\) and \(G'\circ F\) both equal to the identity functor. The functor \(F\) is braided. Its unit comparison has the identity as underlying linear map. So does its tensor comparison for all \(D(H)\)-modules \(U\) and \(V\).</li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#Ba4ac0a07">Open Theorem HG 3.13 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Hopf.DrinfeldDouble.centralHopfMonad_iso_doubleMonad_proved</code> <span class="loc">Canon/Hopf/DrinfeldDoubleInclusion/Proofs.lean:124–211</span></summary><pre><code>/-- The central Hopf monad of `H`-mod is `D(H) ⊗_H -`.
+
+Route: the universal property of the coends is that of induction along `H → D(H)`
+(`Hopf.DoubleCenter.freeCoends`, `Hopf.DoubleCenter.nonempty_centralizer`): right half-braidings
+`∑ eⁱ v ⊗ eᵢ x` identify `D(H)`-mod with the centre
+(`Hopf.DrinfeldDouble.exists_centreFunctor_inverse`,
+`Hopf.DrinfeldDouble.exists_centreFunctor_braided`).  This is Proposition 8.3.8 of the book, which
+the page cites and which rests on its Section 7.14; that the double is quasitriangular is
+`Hopf.DrinfeldDouble.isUniversalRMatrix_rMatrix`.  The general theorems on centralizers
+give the structure, its uniqueness and its R-matrix
+(`Centralizer.exists_unique_structure_isHopfMonad_proved`, `Centralizer.Structure.isRMatrix`), and
+the comparison of the two families of coends gives the isomorphism of quasitriangular Hopf monads
+(`Hopf.DoubleCenter.exists_iso_inductionMonad`).  Departures: the coend is not computed as `H* ⊗ X`
+from a coend formula for comodules but by this universal property, and that `D(H) ⊗_H -` is a
+quasitriangular Hopf monad with `D(H)`-mod as its modules is proved from the induction adjunction
+(`Hopf.FDRep.inductionMonad_isHopfMonad`, `Hopf.FDRep.isRMatrix_inducedRMatrix`,
+`Hopf.FDRep.exists_comparison_braided`). -/
+theorem centralHopfMonad_iso_doubleMonad_proved :
+    letI : LeftRigidCategory (FDRep k H) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The existence of a centralizer is a step not set out here. The monad \(P\) is induction along the inclusion <a class="ext" href="../index.html#B5d85ac2b">[2, Definition HG 2.7]</a>. Its Hopf and R-matrix properties, the inverse of \(K\) and the proof that \(K\) is braided are steps not set out here. For a centralizer \(Z\) of \(\mathcal C^{\mathrm{mop}}\), the structure and its properties are <a class="own" href="#r-B090912f1">Theorem HG 3.5</a>, <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a> and <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a>. The isomorphism \(\theta\), with its compatibility with R-matrices and actions, is <a class="ext" href="../index.html#Bf73b550c">[2, Theorem HG 2.64]</a>. The half-braidings are those of <a class="own" href="#r-Bb5f1a41a">Definition HG 2.53</a>, and \(F\) is built from them. Section 7 describes this stage. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We fix the rigid structures, the braiding of the double and the Hopf algebra structures in the statement.</p>
+<p>We also give \(\mathcal C^{\mathrm{mop}}\) its right duals from the left duals of \(\mathcal C\), so that it is a rigid category.</p>
+<p>We prove the three parts in order.</p>
+<p>The first part is the existence of a centralizer of \(\mathcal C^{\mathrm{mop}}\), which is <a class="ref leanonly">Hopf.DoubleCenter.nonempty_centralizer</a>.</p>
+<p>For the second part, we show that \(P\) is a Hopf monad.</p>
+<p>This is the Hopf property of induction along the inclusion \(H\to D(H)\), applied to <a class="ext" href="../index.html#B5d85ac2b">[2, Definition HG 2.7]</a>.</p>
+<p>By <a class="ref leanonly">Hopf.FDRep.isRMatrix_inducedRMatrix</a>, the family \(R^{\mathrm{ind}}\) is an R-matrix of \(P\).</p>
+<p>Here we use that the canonical R-matrix of the double is a universal R-matrix (<a class="ref leanonly">Hopf.DrinfeldDouble.isUniversalRMatrix_rMatrix</a>).</p>
+<p>The modules of \(P\) receive a braiding from this universal R-matrix (<a class="ref leanonly">Hopf.FDRep.algebraBraided</a>).</p>
+<p>By <a class="ref leanonly">Hopf.FDRep.algebraBraided_braiding</a>, the braiding of \((M,r)\) and \((N,s)\) has underlying morphism \(R^{\mathrm{ind}}_{M,N}\) followed by \(s\otimes r\).</p>
+<p>Next we construct the inverse of the comparison functor \(K\).</p>
+<p>The functor \(G\) takes a \(P\)-module to the \(D(H)\)-module with the same space (<a class="ref leanonly">Hopf.FDRep.algebraToRep</a>).</p>
+<p>By <a class="ref leanonly">Hopf.FDRep.comparison_algebraToRep</a>, \(K\) followed by \(G\) is the identity.</p>
+<p>By <a class="ref leanonly">Hopf.FDRep.algebraToRep_comparison</a>, \(G\) followed by \(K\) is the identity.</p>
+<p>By <a class="ref leanonly">Hopf.FDRep.exists_comparison_braided</a>, \(K\) is braided, and its unit and tensor comparisons have the identity as underlying linear map.</p>
+<p>This finishes the second part.</p>
+<p>For the third part, let \(Z\) be a centralizer of \(\mathcal C^{\mathrm{mop}}\).</p>
+<p>By <a class="own" href="#r-B090912f1">Theorem HG 3.5</a>, \(Z\) has exactly one structure.</p>
+<p>Let \(s\) be a structure.</p>
+<p>By <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a>, its central monad is a Hopf monad, and by <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a> its canonical R-matrix is an R-matrix of this monad.</p>
+<p>The comparison of the two families of coends gives the isomorphism \(\theta\) from the central monad of \(s\) to \(P^{\mathrm{mop}}\) <a class="ext" href="../index.html#Bf73b550c">[2, Theorem HG 2.64]</a>.</p>
+<p>It is a morphism of bimonads that carries the canonical R-matrix to the family induced by the double.</p>
+<p>So \(\theta\) is a quasitriangular morphism in the sense of <a class="ref leanonly">CategoryTheory.Monad.IsQuasitriangularHom</a>.</p>
+<p>It also identifies the action of \(P\) on \(M|_H\) with the action of \(Z\) on the central object \((M',\gamma_M)\).</p>
+<p>The half-braidings \(\gamma_V\) are the right half-braidings of the restrictions (<a class="own" href="#r-Bb5f1a41a">Definition HG 2.53</a>).</p>
+<p>Their components are given by the formula \(x\otimes v\mapsto\sum_i\rho_V(e^i\otimes 1)v\otimes\rho_{X^{\circ}}(e_i)x\).</p>
+<p>They are natural in \(V\), because restriction of a morphism of \(D(H)\)-modules is a morphism of \(H\)-modules.</p>
+<p>The functor \(F\) from \(D(H)\)-modules to the right-half-braiding centre (<a class="ref leanonly">CategoryTheory.MonoidalOpposite.liftToRightCenter</a>) is built from these half-braidings.</p>
+<p>It has an inverse \(G'\) and is braided, with identity unit and tensor comparisons.</p>
+<p>This gives the three listed properties.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Hopf/DrinfeldDoubleInclusion/Proofs.lean:124–211</span></summary><pre><code> FDRep.rigidCategory.toLeftRigidCategory
+    letI := MonoidalOpposite.rightRigidCategory (FDRep k H)
+    letI := fdRepBraidedCategory k H
+    Nonempty (Centralizer (FDRep k H)ᴹᵒᵖ) ∧
+    (∃ _ : (doubleMonad k H).IsHopfMonad,
+      (doubleMonad k H).IsRMatrix
+        (FDRep.inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H)) ∧
+      letI := Monad.Algebra.monoidalCategory (T := doubleMonad k H)
+      ∃ b : BraidedCategory (doubleMonad k H).Algebra,
+        (∀ M N : (doubleMonad k H).Algebra,
+          (b.braiding M N).hom.f =
+            FDRep.inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H) M.A N.A ≫
+              (N.a ⊗ₘ M.a)) ∧
+        letI := b
+        let K : FDRep k (DrinfeldDouble k H) ⥤ (doubleMonad k H).Algebra := Monad.comparison
+          (FDRep.induceAdjunction (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H))
+        (∃ G : (doubleMonad k H).Algebra ⥤ FDRep k (DrinfeldDouble k H),
+          K ⋙ G = 𝟭 _ ∧ G ⋙ K = 𝟭 _) ∧
+        ∃ _ : K.Braided,
+          FDRep.underlyingMap (Functor.LaxMonoidal.ε K).f = LinearMap.id ∧
+          ∀ U V, FDRep.underlyingMap (Functor.LaxMonoidal.μ K U V).f = LinearMap.id) ∧
+    ∀ Z : Centralizer (FDRep k H)ᴹᵒᵖ, Nonempty (Unique Z.Structure) ∧
+      ∀ s : Z.Structure, ∃ (_ : s.toMonad.IsHopfMonad)
+        (e : s.toMonad ≅ (doubleMonad k H).mop),
+        s.toMonad.IsRMatrix s.rMatrix ∧
+        Monad.IsQuasitriangularHom e.hom s.rMatrix
+          (fun X Y =&gt; (FDRep.inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H)
+            Y.unmop X.unmop).mop) ∧
+        ∃ (γ : ∀ V, HalfBraiding ((FDRep.restrict
+            (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙ mopFunctor _).obj V))
+          (hγ : ∀ {V W : FDRep k (DrinfeldDouble k H)} (f : V ⟶ W) (Y : (FDRep k H)ᴹᵒᵖ),
+            (FDRep.restrict (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙
+                mopFunctor _).map f ▷ Y ≫ ((γ W).β Y).hom =
+              ((γ V).β Y).hom ≫ Y ◁ (FDRep.restrict
+                (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙ mopFunctor _).map f),
+          (∀ (n : ℕ) (b : Module.Basis (Fin n) k H) (V : FDRep k (DrinfeldDouble k H))
+              (X : (FDRep k H)ᴹᵒᵖ) (x : X.unmop.V) (v : V.V),
+            FDRep.underlyingMap ((γ V).β X).hom.unmop (x ⊗ₜ[k] v) =
+              ∑ i, V.ρ (dualInclusion k H (b.coord i)) v ⊗ₜ[k] X.unmop.ρ (b i) x) ∧
+          (∀ V : FDRep k (DrinfeldDouble k H),
+            e.hom.app ((FDRep.restrict (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙
+                mopFunctor _).obj V) ≫
+              ((Monad.comparison (FDRep.induceAdjunction
+                (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H))).obj V).a.mop =
+              Z.centerAction ⟨_, γ V⟩) ∧
+          let F : FDRep k (DrinfeldDouble k H) ⥤ RightCenter (FDRep k H) :=
+            MonoidalOpposite.liftToRightCenter
+              (FDRep.restrict (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H)) γ hγ
+          (∃ G : RightCenter (FDRep k H) ⥤ FDRep k (DrinfeldDouble k H),
+            F ⋙ G = 𝟭 _ ∧ G ⋙ F = 𝟭 _) ∧
+          ∃ _ : F.Braided,
+            FDRep.underlyingMap (Functor.LaxMonoidal.ε F).unmop.f.unmop = LinearMap.id ∧
+            ∀ U V,
+              FDRep.underlyingMap (Functor.LaxMonoidal.μ F U V).unmop.f.unmop = LinearMap.id := by
+  let : LeftRigidCategory (FDRep k H) := FDRep.rigidCategory.toLeftRigidCategory
+  let := MonoidalOpposite.rightRigidCategory (FDRep k H)
+  let := fdRepBraidedCategory k H
+  let := TensorCat.leftRigidCategoryMop (FDRep k H)
+  let : RigidCategory (FDRep k H)ᴹᵒᵖ := {}
+  refine ⟨DoubleCenter.nonempty_centralizer k H, ?_, fun Z =&gt; ?_⟩
+  · have := FDRep.inductionMonad_isHopfMonad (inrBialgHom k H)
+    refine ⟨this, FDRep.isRMatrix_inducedRMatrix (inrBialgHom k H)
+      (isUniversalRMatrix_rMatrix k H), FDRep.algebraBraided (isUniversalRMatrix_rMatrix k H),
+      FDRep.algebraBraided_braiding (isUniversalRMatrix_rMatrix k H),
+      ⟨FDRep.algebraToRep (inrBialgHom k H),
+        FDRep.comparison_algebraToRep (inrBialgHom k H),
+        FDRep.algebraToRep_comparison (inrBialgHom k H)⟩,
+      FDRep.exists_comparison_braided (isUniversalRMatrix_rMatrix k H)⟩
+  · exact ⟨(Centralizer.exists_unique_structure_isHopfMonad_proved.{0, 0} Z).2.1,
+      exists_iso_centre k H Z⟩</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> The structure maps of the centralizer</h2>
+<p>The setting leaves us with a family of coends \(Z(V)\) and no structure on it. The first stage, carried out in <a class="ext" href="../index.html#paper-hg-central-monad">[1]</a>, makes \(Z\) a functor and specifies its structure maps. A morphism \(V\to V'\) acts on the coends <a class="ext" href="../index.html#Bed2c89e2">[1, Definition HG 1.14]</a>, and this gives an endofunctor <a class="ext" href="../index.html#Bd9fc938e">[1, Definition HG 1.15]</a>. The remaining maps are fixed as follows.</p>
+<div class="res definition" id="r-B5decb46f"><p class="rhead"><b>Definition HG 1.17.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a monoidal category with left duals and let \(Z\) be a centralizer of \(\mathcal C\). Let \(\varphi_{X,Y}\colon{}^{\vee}Y\otimes{}^{\vee}X\to{}^{\vee}(X\otimes Y)\) and \(\theta\colon{}^{\vee}\mathbf 1\to\mathbf 1\) be the canonical isomorphisms. A <em>structure of the central Hopf monad</em> on \(Z\) consists of natural transformations \(\mu_V\colon Z(Z(V))\to Z(V)\) and \(\eta_V\colon V\to Z(V)\), morphisms \(Z_2(V,W)\colon Z(V\otimes W)\to Z(V)\otimes Z(W)\) natural in \(V\) and \(W\), and a morphism \(Z_0\colon Z(\mathbf 1)\to\mathbf 1\), such that for all objects \[\mu_V\circ i^{Z(V)}_Y\circ\bigl(({}^{\vee}Y\otimes i^V_X)\otimes Y\bigr)=i^V_{X\otimes Y}\circ\bigl((\varphi_{X,Y}\otimes V)\otimes(X\otimes Y)\bigr),\] \[\eta_V=i^V_{\mathbf 1}\circ\bigl(((\theta^{-1}\otimes V)\circ\lambda_V^{-1})\otimes\mathbf 1\bigr)\circ\rho_V^{-1},\] \[Z_2(V,W)\circ i^{V\otimes W}_X=(i^V_X\otimes i^W_X)\circ\kappa,\qquad Z_0\circ i^{\mathbf 1}_X=\mathrm{ev}_X\circ(\rho_{{}^{\vee}X}\otimes X).\] Here \(\kappa\) inserts \(\mathrm{coev}_X\) between \(V\) and \(W\) and rebrackets. In the first equation both sides are composed with associativity isomorphisms so that they have the same domain.</p></div></div><p class="note">The monad laws and the opmonoidal laws are not required. They are consequences of the equations on the legs.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-shimizu-non-degeneracy-conditions">Shimizu (2016)</a>, p. 8; <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 28.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\). Let \(Z\) be a centralizer of \(\mathcal C\), with object \(Z(V)\) and legs \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\) for every object \(V\).</p>
+<p>Let \(\varphi_{X,Y}\colon {}^{\vee}Y\otimes {}^{\vee}X\to {}^{\vee}(X\otimes Y)\) be the canonical isomorphisms of duals. Let \(\theta\colon {}^{\vee}\mathbf 1\to\mathbf 1\) be the canonical isomorphism <a class="ext" href="../index.html#B78017c74">[1, Definition HG 1.16]</a>.</p>
+<p>A <em>structure of the central Hopf monad</em> on \(Z\) consists of the following data and conditions.</p>
+<ol>
+<li>A natural transformation \(\mu_V\colon Z(Z(V))\to Z(V)\).</li>
+<li>A natural transformation \(\eta_V\colon V\to Z(V)\).</li>
+<li>For all objects \(V,W\), a morphism \(Z_2(V,W)\colon Z(V\otimes W)\to Z(V)\otimes Z(W)\).</li>
+<li>A morphism \(Z_0\colon Z(\mathbf 1)\to\mathbf 1\).</li>
+<li>For all morphisms \(f\colon V\to V'\) and \(g\colon W\to W'\), we have \(Z_2(V',W')\circ Z(f\otimes g)=(Z(f)\otimes Z(g))\circ Z_2(V,W)\).</li>
+<li>For all objects \(V,X,Y\), the multiplication satisfies
+\[\mu_V\circ i^{Z(V)}_Y\circ\bigl(({}^{\vee}Y\otimes i^V_X)\otimes Y\bigr)=i^V_{X\otimes Y}\circ\bigl((\varphi_{X,Y}\otimes V)\otimes(X\otimes Y)\bigr).\]
+Both sides are composed with the canonical associativity isomorphisms so that they have the same domain.</li>
+<li>For every object \(V\), we have \(\eta_V=i^V_{\mathbf 1}\circ\bigl(((\theta^{-1}\otimes V)\circ\lambda_V^{-1})\otimes\mathbf 1\bigr)\circ\rho_V^{-1}\).</li>
+<li>For all objects \(V,W,X\), we have \(Z_2(V,W)\circ i^{V\otimes W}_X=(i^V_X\otimes i^W_X)\circ\kappa\).
+Here \(\kappa\) inserts \(\mathrm{coev}_X\) between \(V\) and \(W\) and then rebrackets by associativity isomorphisms.</li>
+<li>For every object \(X\), we have \(Z_0\circ i^{\mathbf 1}_X=\mathrm{ev}_X\circ(\rho_{{}^{\vee}X}\otimes X)\).</li>
+</ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The structure has no field for the monad laws or the opmonoidal laws. They are consequences of the equations on the legs.</p><p class="src"><a href="../index.html#B5decb46f">Open Definition HG 1.17 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>CategoryTheory.Centralizer.Structure</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad.lean:45–77</span></summary><pre><code>/-- The structure maps `(μ, η, Z₂, Z₀)` of the **central Hopf monad** (the double of the identity
+Hopf monad) on the endofunctor `Z` of a centralizer: they are characterised on the legs by
+`μ_V i^{ZV}_Y (∨Y ⊗ i^V_X ⊗ Y) = i^V_{X⊗Y} (φ_{X,Y} ⊗ V ⊗ X ⊗ Y)`, `η_V = i^V_𝟙`,
+`Z₂(V,W) i^{V⊗W}_X = (i^V_X ⊗ i^W_X)(∨X ⊗ V ⊗ coev_X ⊗ W ⊗ X)` and `Z₀ i^𝟙_X = ev_X`.
+
+See more: shimizu-non-degeneracy-conditions p.8
+See more: bruguieres-virelizier-quantum-double-hopf p.28
+Convention: the four maps are fixed by their equations on the legs, for any left duals and any coends, `φ_{X,Y}`, `∨𝟙 ≅ 𝟙` being the canonical comparisons of duals; exactly one exists (`Centralizer.uniqueStructure`), and the laws of a monad and of an opmonoidal functor follow, so they are not fields. -/
+structure Structure where
+  /-- The multiplication. -/
+  μ : Z.functor ⋙ Z.functor ⟶ Z.functor
+  /-- The unit. -/
+  η : 𝟭 C ⟶ Z.functor
+  /-- The comultiplication `Z₂`. -/
+  δ : ∀ V W : C, Z.functor.obj (V ⊗ W) ⟶ Z.functor.obj V ⊗ Z.functor.obj W
+  /-- The counit `Z₀`. -/
+  ε : Z.functor.obj (𝟙_ C) ⟶ 𝟙_ C
+  /-- Naturality of `Z₂`. -/
+  δ_natural : ∀ {V V' W W' : C} (f : V ⟶ V') (g : W ⟶ W'),
+    Z.functor.map (f ⊗ₘ g) ≫ δ V' W' = δ V W ≫ (Z.functor.map f ⊗ₘ Z.functor.map g)
+  /-- The multiplication on the legs. -/
+  ι_μ : ∀ V X Y : C,
+    (Yᘁ ◁ Z.ι V X) ▷ Y ≫ Z.ι (Z.functor.obj V) Y ≫ μ.app V =
+      𝟙 _ ⊗≫ (rightDualTensorIso X Y).inv ▷ V ▷ (X ⊗ Y) ≫ Z.ι V (X ⊗ Y)
+  /-- The unit is the leg at the unit object. -/
+  η_eq : ∀ V : C,
+    η.app V = (ρ_ V).inv ≫ ((λ_ V).inv ≫ (rightDualUnitIso C).inv ▷ V) ▷ 𝟙_ C ≫ Z.ι V (𝟙_ C)
+  /-- The comultiplication on the legs. -/
+  ι_δ : ∀ V W X : C,
+    Z.ι (V ⊗ W) X ≫ δ V W =
+      𝟙 _ ⊗≫ ((Xᘁ : C) ⊗ V) ◁ η_ X Xᘁ ▷ (W ⊗ X) ⊗≫ (Z.ι V X ⊗ₘ Z.ι W X)
+  /-- The counit on the legs is the evaluation. -/
+  ι_ε : ∀ X : C, Z.ι (𝟙_ C) X ≫ ε = (ρ_ (Xᘁ : C)).hom ▷ X ≫ ε_ X Xᘁ</code></pre></details>
+<p>Informally, the multiplication conjugates first by \(X\) and then by \(Y\), and regards the outcome as conjugation by \(X\otimes Y\). The comultiplication uses the same \(X\) on both factors. That exactly one structure exists when \(\mathcal C\) is rigid is the second part of <a class="own" href="#r-B090912f1">Theorem HG 3.5</a>.</p>
+<div class="res definition" id="r-Ba878f237"><p class="rhead"><b>Definition HG 1.18.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a monoidal category with left duals, \(Z\) a centralizer of \(\mathcal C\), and \((\mu,\eta,Z_2,Z_0)\) a structure of the central Hopf monad on \(Z\). The <em>central monad</em> is the monad on \(\mathcal C\) with functor \(Z\), unit \(\eta\) and multiplication \(\mu\).</p></div></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-shimizu-non-degeneracy-conditions">Shimizu (2016)</a>, p. 8; <a class="lit" href="#lit-bruguieres-virelizier-quantum-double-hopf">Bruguières and Virelizier (2012)</a>, p. 28.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object \(X\) of \(\mathcal C\) has a left dual \({}^{\vee}X\). Its evaluation is \(\mathrm{ev}_X\colon {}^{\vee}X\otimes X\to\mathbf 1\) and its coevaluation is \(\mathrm{coev}_X\colon \mathbf 1\to X\otimes {}^{\vee}X\). Let \(Z\) be a centralizer of \(\mathcal C\), with object \(Z(V)\) and legs \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\) for every object \(V\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>).</p>
+<p>The <em>central monad</em> is the monad on \(\mathcal C\) whose functor is the endofunctor \(Z\) <a class="ext" href="../index.html#Bd9fc938e">[1, Definition HG 1.15]</a>, whose unit is \(\eta\) and whose multiplication is \(\mu\), both taken from \(s\).</p>
+<p>The associativity law and the two unit laws are verified, by the three monad laws that the structure \(s\) satisfies.</p></div><p class="src"><a href="../index.html#Ba878f237">Open Definition HG 1.18 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.Centralizer.Structure.toMonad</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Monad.lean:29–43</span></summary><pre><code>/-- The monad `(Z, μ, η)` of a centralizer of a monoidal category with left duals: `η_V` is the
+leg `i^V_𝟙`, and `μ_V i^{ZV}_Y (∨Y ⊗ i^V_X ⊗ Y) = i^V_{X⊗Y} (φ_{X,Y} ⊗ V ⊗ X ⊗ Y)` for the
+canonical isomorphisms `φ_{X,Y} : ∨Y ⊗ ∨X ≅ ∨(X ⊗ Y)`.
+
+See more: shimizu-non-degeneracy-conditions p.8
+See more: bruguieres-virelizier-quantum-double-hopf p.28
+Convention: `μ` and `η` are the morphisms that the equations on the legs define, carried by `s`; as there is exactly one `s` for every centralizer (`Centralizer.uniqueStructure`) this is the monad of the central Hopf monad; in the setting of the more general `Z_T` it is the case of `T` the identity. -/
+@[simps]
+noncomputable def toMonad : Monad C where
+  toFunctor := Z.functor
+  η := s.η
+  μ := s.μ
+  assoc := s.μ_assoc
+  left_unit := s.η_μ
+  right_unit := s.map_η_μ</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The functor is <a class="ext" href="../index.html#Bd9fc938e">[1, Definition HG 1.15]</a>. The associativity law and the two unit laws are consequences of the equations in <a class="own" href="#r-B5decb46f">Definition HG 1.17</a>. The verification of the three laws is not set out here. <span class="qed">□</span></p></div>
+<p>The same objects have a second description, which the later stages use. A <em>conjugation coend</em> of \(V\) is an object \(T(V)\) with a universal natural family \(u^V_Y\colon V\otimes Y\to Y\otimes T(V)\) <a class="ext" href="../index.html#Bac5dcd84">[1, Definition HG 1.8]</a>. The universal property has a parameter \(A\): every family \((V\otimes Y)\otimes A\to Y\otimes W\) natural in \(Y\) factors through \(u^V_Y\otimes A\) by exactly one morphism \(T(V)\otimes A\to W\). Bruguières and Virelizier (2012) derive this form from left duals in their Lemma 5.4, whereas the definition here assumes it. It has an inclusion \(\iota_V\colon V\to T(V)\) <a class="ext" href="../index.html#B6852858e">[1, Definition HG 1.9]</a>. When right duals exist it also has a central object <a class="ext" href="../index.html#B5450e346">[1, Definition HG 1.10]</a>, which we call the free central object. A morphism out of the free central object is determined by its restriction to the inclusion <a class="ext" href="../index.html#B12a77f40">[1, Lemma HG 1.22]</a>. This determines the counit <a class="ext" href="../index.html#B118a4912">[1, Definition HG 1.24]</a> and the tensor comparison <a class="ext" href="../index.html#B033bdf69">[1, Definition HG 1.25]</a>, whose underlying morphism is the comultiplication <a class="ext" href="../index.html#Bfadea060">[1, Definition HG 1.26]</a>. The multiplication in this form is <a class="ext" href="../index.html#B0846f5a4">[1, Definition HG 1.21]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> The Hopf property and the R-matrix</h2>
+<p>The previous stage gives a monad with an opmonoidal structure, and it remains to show that it is a Hopf monad and that it is quasitriangular. The constructions are in <a class="ext" href="../index.html#paper-hg-central-monad">[1]</a>, and the conclusions are drawn in <a class="ext" href="../index.html#paper-hg-double">[2]</a>. We first state the condition to be verified.</p>
+<div class="res definition" id="r-B853e2fe8"><p class="rhead"><b>Definition HG 1.2.</b></p><div class="stmt"><p>Let \(T\) be a monad on \(\mathcal C\) with unit \(\eta\), multiplication \(\mu\) and an opmonoidal structure \((T_2,T_0)\) on its functor. Its <em>left</em> and <em>right fusion operators</em> at \(X,Y\) are \[(T(X)\otimes\mu_Y)\circ T_2(X,T(Y))\colon T(X\otimes T(Y))\to T(X)\otimes T(Y),\] \[(\mu_X\otimes T(Y))\circ T_2(T(X),Y)\colon T(T(X)\otimes Y)\to T(X)\otimes T(Y).\] The monad \(T\) is a <em>Hopf monad</em> if it is a bimonad and both fusion operators are invertible for all \(X,Y\).</p></div></div><p class="note">No duals are assumed in this definition, which is that of Bruguières, Lack and Virelizier (2010). On a rigid category the condition is equivalent to the existence of both antipodes.</p><p class="srcl"><span class="lead">See more.</span> Bruguières–Lack–Virelizier, Hopf monads on monoidal categories, §2.7.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(T\) be a monad on \(\mathcal C\) with unit \(\eta\) and multiplication \(\mu\). Suppose the functor \(T\) carries an opmonoidal structure. Write \(T_2(X,Y)\colon T(X\otimes Y)\to T(X)\otimes T(Y)\) for its comultiplication and \(T_0\colon T(\mathbf 1)\to\mathbf 1\) for its counit. The <em>left fusion operator</em> at \(X,Y\) is \((T(X)\otimes\mu_Y)\circ T_2(X,T(Y))\colon T(X\otimes T(Y))\to T(X)\otimes T(Y)\). The <em>right fusion operator</em> at \(X,Y\) is \((\mu_X\otimes T(Y))\circ T_2(T(X),Y)\colon T(T(X)\otimes Y)\to T(X)\otimes T(Y)\).</p>
+<p>The monad \(T\) is a <em>Hopf monad</em> if it is a bimonad <a class="ext" href="../index.html#Bef32e869">[1, Definition HG 1.1]</a> and both fusion operators are invertible for all objects \(X,Y\). No duals are assumed in \(\mathcal C\).</p></div><p class="src"><a href="../index.html#B853e2fe8">Open Definition HG 1.2 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean class · <code>CategoryTheory.Monad.IsHopfMonad</code> <span class="loc">Canon/CategoryTheory/Monad/HopfMonad.lean:123–132</span></summary><pre><code>/-- A **Hopf monad** on a monoidal category: a bimonad whose left and right fusion operators are
+invertible.
+
+See more: Bruguières–Lack–Virelizier, Hopf monads on monoidal categories, §2.7
+Convention: invertibility of the fusion operators is the definition; no duals are asked of the category, and on a rigid category it is equivalent to the existence of both antipodes. -/
+class IsHopfMonad : Prop extends T.IsBimonad where
+  /-- The left fusion operators are invertible. -/
+  isIso_leftFusion : ∀ X Y : C, IsIso (T.leftFusion X Y)
+  /-- The right fusion operators are invertible. -/
+  isIso_rightFusion : ∀ X Y : C, IsIso (T.rightFusion X Y)</code></pre></details>
+<p>For conjugation coends there are left and right fusion morphisms <a class="ext" href="../index.html#B8ef3eb0f">[1, Definition HG 1.28]</a>, <a class="ext" href="../index.html#B69537536">[1, Definition HG 1.29]</a>. The right one is the left one conjugated by the half-braiding <a class="ext" href="../index.html#B52b56b20">[1, Lemma HG 1.31]</a>, and its underlying morphism is an isomorphism <a class="ext" href="../index.html#B5d9c9e9b">[1, Lemma HG 1.32]</a>. For the central monad of a centralizer, the Hopf property is <a class="ext" href="../index.html#B2bf0617b">[2, Proposition HG 3.4]</a>, which is what the proofs of the main theorems cite. Its proof identifies the two fusion operators with composites of the comultiplication and the multiplication of conjugation coends, and uses that these composites are invertible.</p>
+<div class="res definition" id="r-B18985f5a"><p class="rhead"><b>Definition HG 1.33.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a monoidal category with a chosen conjugation coend \(T(V)\) for every object \(V\), with universal families \(u^V\) and inclusions \(\iota_V\). The <em>R-matrix</em> at objects \(X,Y\) is \[R_{X,Y}=(\iota_Y\otimes T(X))\circ u^X_Y\colon X\otimes Y\to T(Y)\otimes T(X).\]</p></div></div><p class="note">The definition assumes no duals. The R-matrix conditions proved for it assume right duals.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Let \(K\) be a choice, for every object \(V\) of \(\mathcal C\), of a conjugation coend \(T(V)\) of \(V\) <a class="ext" href="../index.html#Bac5dcd84">[1, Definition HG 1.8]</a>, with universal family \(u^V_Z\colon V\otimes Z\to Z\otimes T(V)\). Let \(X\) and \(Y\) be objects.</p>
+<p>The <em>R-matrix</em> is the morphism \(R_{X,Y}\colon X\otimes Y\to T(Y)\otimes T(X)\) given by \(R_{X,Y}=(\iota_Y\otimes T(X))\circ u^X_Y\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> This R-matrix is defined with no duality assumption. The axioms stated afterwards assume right duals.</p><p class="src"><a href="../index.html#B18985f5a">Open Definition HG 1.33 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.CentralMonad.rMatrix</code> <span class="loc">Canon/Lemmas/CategoryTheory/CentralMonad/RMatrix.lean:32–34</span></summary><pre><code>/-- The R-matrix `X ⊗ Y ⟶ T Y ⊗ T X`. -/
+def rMatrix (X Y : C) : X ⊗ Y ⟶ (K Y).T ⊗ (K X).T :=
+  (K X).u Y ≫ (K Y).ι ▷ (K X).T</code></pre></details>
+<p>This R-matrix satisfies three of the R-matrix conditions by <a class="ext" href="../index.html#B1fec37c0">[1, Proposition HG 1.34]</a>, <a class="ext" href="../index.html#B48396a9b">[1, Proposition HG 1.35]</a> and <a class="ext" href="../index.html#Bdb28cb13">[1, Proposition HG 1.36]</a>. The canonical R-matrix <a class="ext" href="../index.html#Bf122f471">[1, Definition HG 1.19]</a> equals this one for the conjugation coends that \(Z\) provides. So these propositions give three of the five equations used in the proof of <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a>. The identification of the two R-matrices and the two equations at \(\mathbf 1\) are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> The centre as a category of modules</h2>
+<p>The previous stage gives a braided category of modules, and it remains to compare it with the Drinfeld centre. The passage between half-braidings and actions is made in <a class="ext" href="../index.html#paper-hg-central-monad">[1]</a>, and the two functors are defined in <a class="ext" href="../index.html#paper-hg-double">[2]</a>.</p>
+<div class="res definition" id="r-B152fa01e"><p class="rhead"><b>Definition HG 1.40.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a monoidal category with a chosen conjugation coend \(T(V)\), with universal family \(u^V\), for every object \(V\). Let \(\sigma\) be a half-braiding on an object \(M\). The <em>action of the half-braiding</em> is the morphism \(r_\sigma\colon T(M)\to M\) determined by \((Y\otimes r_\sigma)\circ u^M_Y=\sigma_Y\) for every object \(Y\).</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Let \(K\) be a choice, for every object \(V\) of \(\mathcal C\), of a conjugation coend \(T(V)\) of \(V\) <a class="ext" href="../index.html#Bac5dcd84">[1, Definition HG 1.8]</a>, with universal family \(u^V_Z\colon V\otimes Z\to Z\otimes T(V)\). Let \(M\) be an object and let \(\sigma\) be a half-braiding \(\sigma\) on \(M\), that is, an invertible, natural and multiplicative family of morphisms \(\sigma_Z\colon M\otimes Z\to Z\otimes M\).</p>
+<p>The <em>action of a half-braiding</em> is the morphism \(T(M)\to M\) induced by the universal property of \(T(M)\) from the family \(\sigma_Z\), which is natural in \(Z\).</p>
+<p>So \((Z\otimes r_\sigma)\circ u^M_Z=\sigma_Z\) for every object \(Z\), where \(r_\sigma\) denotes this morphism.</p></div><p class="src"><a href="../index.html#B152fa01e">Open Definition HG 1.40 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.CentralMonad.actionOfBraiding</code> <span class="loc">Canon/Lemmas/CategoryTheory/CentralMonad/Modules.lean:77–79</span></summary><pre><code>/-- The morphism `T M ⟶ M` of a half-braiding. -/
+noncomputable def actionOfBraiding (b : HalfBraiding M) : (K M).T ⟶ M :=
+  (K M).desc₀ (fun Z =&gt; (b.β Z).hom) fun f =&gt; b.naturality f</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The family \(\sigma_Y\) is natural in \(Y\), so the universal property of the conjugation coend <a class="ext" href="../index.html#Bac5dcd84">[1, Definition HG 1.8]</a> gives the morphism. The resulting action is associative by <a class="ext" href="../index.html#B46145bc1">[1, Lemma HG 1.41]</a>. <span class="qed">□</span></p></div>
+<p>In the other direction, a unital and associative action \(T(M)\to M\) gives a lax half-braiding <a class="ext" href="../index.html#Bdf4590f6">[1, Definition HG 1.39]</a>, that is, a half-braiding without the invertibility condition <a class="ext" href="../index.html#Bfa1cffc7">[1, Definition HG 1.37]</a>. If every object has a right dual, the half-braiding obtained is invertible <a class="ext" href="../index.html#B63f05955">[1, Definition HG 1.42]</a>. Both directions are then functorial.</p>
+<div class="res definition" id="r-Bfa84b872"><p class="rhead"><b>Definition HG 3.7.</b></p><div class="stmt"><p>Let \(\mathcal C\) be a rigid monoidal category, \(Z\) a centralizer of \(\mathcal C\), and fix a structure of the central Hopf monad on \(Z\). The <em>functor from the centre to the modules</em> sends \((M_1,\sigma)\) to the module \((M_1,r_\sigma)\) of the central monad, and a morphism to its underlying morphism.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object has a left dual \({}^{\vee}X\) and a right dual \(X^{\vee}\). Let \(Z\) be a centralizer of \(\mathcal C\) <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a>. Its legs are \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>).</p>
+<p>The <em>functor from the centre to the modules</em> sends an object \(M=(M_1,\sigma)\) of the Drinfeld centre to the module \((M_1,r_\sigma)\) of the central monad (<a class="own" href="#r-Ba878f237">Definition HG 1.18</a>), where \(r_\sigma\) is the action of the half-braiding <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a>. It sends a morphism of the centre to its underlying morphism.</p>
+<p>The unit law and the associativity law of the actions \(r_\sigma\), and the compatibility of morphisms of the centre with these actions, are verified.</p></div><p class="src"><a href="../index.html#Bfa84b872">Open Definition HG 3.7 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.Centralizer.Structure.toModules</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/CentreIso.lean:52–55</span></summary><pre><code>/-- The functor from the centre to the modules of the central Hopf monad. -/
+noncomputable abbrev toModules : Center C ⥤ s.toMonad.Algebra :=
+  s.toMonad.liftToAlgebra (Center.forget C) (s.centerActionNatTrans)
+    (s.centerActionNatTrans_unit) (s.centerActionNatTrans_assoc)</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The action \(r_\sigma\) is that of <a class="ext" href="../index.html#Bb758c2dd">[1, Definition HG 1.13]</a>. One verifies its unit and associativity laws, and that morphisms of the centre are compatible with the actions. <span class="qed">□</span></p></div>
+<div class="res definition" id="r-B8f650d4e"><p class="rhead"><b>Definition HG 3.8.</b></p><div class="stmt"><p>Under the same hypotheses, the <em>functor from the modules to the centre</em> sends a module \((|P|,a_P)\) of the central monad to \((|P|,\sigma)\), where \(\sigma\) is the half-braiding of the action \(a_P\), and a morphism of modules to its underlying morphism.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal C\) be a monoidal category with objects in universe \(u\) and morphisms in universe \(v\). Assume that every object has a left dual \({}^{\vee}X\) and a right dual \(X^{\vee}\). Let \(Z\) be a centralizer of \(\mathcal C\) <a class="ext" href="../index.html#B0d1a2f1b">[1, Definition HG 1.12]</a>. Its legs are \(i^V_X\colon({}^{\vee}X\otimes V)\otimes X\to Z(V)\). Let \(s\) be a structure of the central Hopf monad on \(Z\) (<a class="own" href="#r-B5decb46f">Definition HG 1.17</a>).</p>
+<p>The <em>functor from the modules to the centre</em> sends a module \((|P|,a_P)\) of the central monad (<a class="own" href="#r-Ba878f237">Definition HG 1.18</a>) to the object \((|P|,\sigma)\) of the Drinfeld centre. Here \(\sigma\) is the half-braiding of the action \(a_P\) <a class="ext" href="../index.html#B63f05955">[1, Definition HG 1.42]</a>, taken for the conjugation coends that the centralizer \(Z\) provides. The functor sends a morphism of modules to its underlying morphism.</p>
+<p>The unit law and the associativity law of modules are the conditions that this half-braiding needs. The compatibility of morphisms of modules with the half-braidings is verified.</p></div><p class="src"><a href="../index.html#B8f650d4e">Open Definition HG 3.8 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>CategoryTheory.Centralizer.Structure.toCenter</code> <span class="loc">Canon/CategoryTheory/Monad/CentralHopfMonad/Proofs/CentreIso.lean:57–62</span></summary><pre><code>/-- The functor from modules of the central Hopf monad to the centre. -/
+noncomputable def toCenter : s.toMonad.Algebra ⥤ Center C where
+  obj M := ⟨M.A, halfBraidingOfAction Z.conjCoend M.a (s.algebra_unit M) (s.algebra_assoc M)⟩
+  map {M N} f :=
+    { f := f.f
+      comm := (map_comp_action_iff Z.conjCoend M.a N.a f.f).1 (s.algebra_hom f) }</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The half-braiding is that of <a class="ext" href="../index.html#B63f05955">[1, Definition HG 1.42]</a>, for the conjugation coends that the centralizer provides. The unit and associativity laws of a module are the conditions it needs. One verifies that morphisms of modules respect the half-braidings. <span class="qed">□</span></p></div>
+<p>The two composites are identity functors by <a class="ext" href="../index.html#Bc7ee5dd8">[2, Lemma HG 3.9]</a> and <a class="ext" href="../index.html#B1e6f9b19">[2, Lemma HG 3.10]</a>. With the braiding of <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a> on the modules, the first functor is braided, and this completes <a class="own" href="#r-B07ef309e">Theorem HG 3.11</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> Hopf algebras and the Drinfeld double</h2>
+<p>The previous stages describe the centre once a centralizer is given, and it remains to find the centralizer and its monad for the modules of a Hopf algebra. This stage is carried out in <a class="ext" href="../index.html#paper-hg-double">[2]</a>, with the conjugation coends of <a class="ext" href="../index.html#paper-hg-central-monad">[1]</a>. We use the Hopf algebra setting of Section 2.</p>
+<div class="res definition" id="r-Bb9f22463"><p class="rhead"><b>Definition HG 2.5.</b></p><div class="stmt"><p>Let \(H\) be a finite-dimensional Hopf algebra over a field \(k\). The <em>Drinfeld double</em> \(D(H)\) is the Hopf algebra on \(H^{*}\otimes_kH\) with unit \(1\otimes1\) and product \[(f\otimes h)(g\otimes x)=\sum\bigl(f\cdot g(S^{-1}(h_3)\,\cdot\,h_1)\bigr)\otimes h_2x,\] where \(\sum h_1\otimes h_2\otimes h_3\) is the iterated coproduct of \(h\) and \(g(S^{-1}(h_3)\,\cdot\,h_1)\) is the form \(y\mapsto g(S^{-1}(h_3)\,y\,h_1)\). Its coproduct is \(\Delta(f\otimes h)=\sum(f_2\otimes h_1)\otimes(f_1\otimes h_2)\), where \(\sum f_1\otimes f_2\) is the coproduct of \(f\) in \(H^{*}\) and \(\sum h_1\otimes h_2\) is the coproduct of \(h\). Its counit is \(f\otimes h\mapsto f(1)\,\varepsilon(h)\), and its antipode is \(S(f\otimes h)=(1\otimes S(h))(f\circ S^{-1}\otimes1)\).</p></div></div><p class="note">Forms are written before elements. Etingof, Gelaki, Nikshych and Ostrik (2015) write elements before forms. The inverse of the antipode exists by the Larson–Sweedler theorem.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 182.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) be a field and let \(H\) be a finite-dimensional Hopf algebra over \(k\), with dual algebra \(H^{*}\) <a class="ext" href="../index.html#B259c07ec">[2, Definition HG 2.1]</a>.</p>
+<p>The <em>Drinfeld double</em> \(D(H)\) is the Hopf algebra over \(k\) whose underlying space is \(H^{*}\otimes_kH\). Its unit is \(1\otimes1\).</p>
+<p>The element \(f\otimes h\) is the product of the form \(f\) and the element \(h\). Forms multiply among themselves as in \(H^{*}\), and elements multiply among themselves as in \(H\).</p>
+<p>The remaining products are given by
+\[(f\otimes h)(g\otimes x)=\sum\bigl(f\cdot g(S^{-1}(h_3)\,\cdot\,h_1)\bigr)\otimes h_2x,\]
+where \(\sum h_1\otimes h_2\otimes h_3\) is the iterated coproduct of \(h\), \(S^{-1}\) is the inverse of the antipode of \(H\), and \(g(S^{-1}(h_3)\,\cdot\,h_1)\) is the form \(y\mapsto g(S^{-1}(h_3)\,y\,h_1)\).</p>
+<p>The coproduct is \(\Delta(f\otimes h)=\sum(f_2\otimes h_1)\otimes(f_1\otimes h_2)\), where \(\sum f_1\otimes f_2\) is the coproduct of \(H^{*}\). The counit is \(f\otimes h\mapsto f(1)\,\varepsilon(h)\). The antipode is \(S(f\otimes h)=(1\otimes S(h))(f\circ S^{-1}\otimes1)\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Notation.</b> Elements are written form before element on \(H^{*}\otimes H\), where the source writes \(hf\) on \(H\otimes H^{*}\). The product formula uses \(S^{-1}\), which exists by the Larson–Sweedler theorem.</p><p class="src"><a href="../index.html#Bb9f22463">Open Definition HG 2.5 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble</code> <span class="loc">Canon/Hopf/DrinfeldDoubleHopfAlgebra.lean:61–73</span></summary><pre><code>/-- The Drinfeld double (quantum double) `D(H)` of a finite-dimensional Hopf algebra `H` over a
+field `k`: the Hopf algebra on `H* ⊗ H`, for the dual `H* = Hopf.Dual k H`, in which `f ⊗ h` is
+the product of the form `f` and the element `h`, forms and elements multiply among themselves
+as in `H*` and in `H`, and `h f = ∑ ⟨f₁, h₁⟩ ⟨f₃, S⁻¹ h₃⟩ f₂ h₂`. Its product is
+`Hopf.DrinfeldDouble.mul`, with unit `1 ⊗ 1`; its coproduct, counit and antipode are
+`Hopf.DrinfeldDouble.comul`, `Hopf.DrinfeldDouble.counit` and `Hopf.DrinfeldDouble.antipode`,
+those of `H` and of the dual with the opposite coproduct.
+
+See more: egno-tensor-categories p.182
+Convention: elements are written in the order `f h`, form before element, on `H* ⊗ H`; the source writes them in the order `h f`, on `H ⊗ H*`, and presents the same algebra by generators and relations. -/
+noncomputable abbrev DrinfeldDouble (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
+    [FiniteDimensional k H] : HopfAlgCat k :=
+  HopfAlgCat.of k (DrinfeldDouble.Carrier k H)</code></pre></details>
+<div class="res definition" id="r-B219bb6e7"><p class="rhead"><b>Definition HG 2.27.</b></p><div class="stmt"><p>Let \(\varphi\colon A\to B\) be a morphism of bialgebras over a field \(k\), with \(B\) finite-dimensional. The <em>induction monad</em> \(B\otimes_A-\) is the monad on finite-dimensional representations of \(A\) defined by the adjunction \(\mathrm{Ind}_\varphi\dashv\mathrm{Res}_\varphi\). Its functor is \(\mathrm{Res}_\varphi\mathrm{Ind}_\varphi\), its unit is the unit of the adjunction, and its multiplication is \(\mathrm{Res}_\varphi\) applied to the counit.</p></div></div><p class="note">Only the algebra map underlying \(\varphi\) is used, and the opmonoidal structure is a separate construction. The exact statement also records that \(k\) and \(B\) lie in the same universe.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) be a field in universe \(u\). Let \(A\) be a bialgebra over \(k\) in universe \(v\). Let \(B\) be a bialgebra over \(k\) in universe \(u\) that is finite-dimensional over \(k\). Let \(\varphi\colon A\to B\) be a morphism of \(k\)-bialgebras.</p>
+<p>The <em>induction monad</em> \(T=B\otimes_A-\) is the monad on the finite-dimensional representations of \(A\) that the adjunction \(\mathrm{Ind}_\varphi\dashv\mathrm{Res}_\varphi\) <a class="ext" href="../index.html#B5c6c4580">[2, Definition HG 2.26]</a> defines, for the underlying algebra map of \(\varphi\). Its functor is \(\mathrm{Res}_\varphi\mathrm{Ind}_\varphi\). Its unit is the unit of the adjunction and its multiplication is \(\mathrm{Res}_\varphi\) applied to the counit of the adjunction.</p>
+<p>Only the algebra map of \(\varphi\) is used.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The opmonoidal structure of the induction monad is given elsewhere.</p><p class="src"><a href="../index.html#B219bb6e7">Open Definition HG 2.27 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Hopf.FDRep.inductionMonad</code> <span class="loc">Canon/Hopf/FDRep/Induction.lean:86–93</span></summary><pre><code>/-- The monad `T = B ⊗_A -` on finite-dimensional representations of `A` of a morphism of
+bialgebras `φ : A → B`: its functor is restriction after induction, its multiplication and unit
+come from those of `B`.
+
+See more: standard textbooks
+Convention: the setting is the one of Hopf monads, φ a morphism of bialgebras; the monad uses only its algebra map, and its opmonoidal structure is given separately. As for the adjunction, k is a field and B and all representations are finite-dimensional. -/
+noncomputable def inductionMonad : Monad (FDRep k A) :=
+  (induceAdjunction (φ : A →ₐ[k] B)).toMonad</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Restriction <a class="ext" href="../index.html#B94a80f4b">[2, Definition HG 2.24]</a> and induction <a class="ext" href="../index.html#Bcd5817ee">[2, Definition HG 2.23]</a> along an algebra map are adjoint <a class="ext" href="../index.html#B5c6c4580">[2, Definition HG 2.26]</a>, and an adjunction defines a monad. <span class="qed">□</span></p></div>
+<p>We next relate \(D(H)\)-modules to half-braidings. On a representation \(M\) of \(D(H)\) the linear forms on \(H\) act. The map \(x\otimes v\mapsto\sum_ie^iv\otimes e_ix\) is a linear equivalence <a class="ext" href="../index.html#Bbe21f42e">[2, Definition HG 2.35]</a>, and its inverse gives a half-braiding of the restriction \(M|_H\) <a class="ext" href="../index.html#Bab473358">[2, Definition HG 2.39]</a>.</p>
+<div class="res definition" id="r-Bb5f1a41a"><p class="rhead"><b>Definition HG 2.53.</b></p><div class="stmt"><p>Let \(M\) be a finite-dimensional representation of \(D(H)\). The <em>right half-braiding of the restriction</em> is the half-braiding of \(M|_H\), viewed in \(\mathcal C^{\mathrm{mop}}\), that is obtained from the half-braiding of \(M|_H\) in \(\mathcal C\) by passing to the inverse.</p></div></div><p class="note">For a basis \(e_i\) of \(H\) with dual basis \(e^i\), it sends \(x\otimes v\) to \(\sum_ie^iv\otimes e_ix\). The exact statement allows \(k\) and \(H\) to lie in different universes.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) be a field in universe \(u\) and let \(H\) be a finite-dimensional Hopf algebra over \(k\) in universe \(v\). Let \(M\) be a finite-dimensional representation of \(D(H)\). The <em>right half-braiding of the restriction</em> is a half-braiding of the object \(M|_H\), viewed in the monoidal opposite of the category of finite-dimensional \(H\)-representations <a class="ext" href="../index.html#Ba37f8ec3">[2, Definition HG 2.36]</a> <a class="ext" href="../index.html#Bdc1ed466">[2, Definition HG 2.13]</a>. It is obtained from the half-braiding of \(M|_H\) <a class="ext" href="../index.html#Bab473358">[2, Definition HG 2.39]</a> by the conversion <code>toRight</code>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Notation.</b> <code>Hopf.DoubleCenter.rightHalfBraiding</code> takes a representation \(M\) of the Drinfeld double and gives a half-braiding on the monoidal-opposite object built from the restriction of \(M\) to \(H\). It is defined by inverting the half-braiding already built on that restriction. For a basis \(e_i\) of \(H\) with dual basis \(e^i\), it sends \(x\otimes v\mapsto\sum e^i v\otimes e_i x\).</p><p class="src"><a href="../index.html#Bb5f1a41a">Open Definition HG 2.53 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Hopf.DoubleCenter.rightHalfBraiding</code> <span class="loc">Canon/Lemmas/Hopf/DoubleCenter/RightCenter.lean:38–40</span></summary><pre><code>/-- The right half-braiding `x ⊗ v ↦ ∑ eⁱ v ⊗ eᵢ x` of the restriction of `M`. -/
+def rightHalfBraiding (M : FDRep k (DrinfeldDouble k H)) : HalfBraiding (mop (restrictObj M)) :=
+  (halfBraiding M).toRight</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The half-braiding in \(\mathcal C\) is <a class="ext" href="../index.html#Bab473358">[2, Definition HG 2.39]</a>. Its inverse has the direction required of a half-braiding for the reversed tensor product. <span class="qed">□</span></p></div>
+<div class="res definition" id="r-B967c7ebc"><p class="rhead"><b>Definition HG 2.52.</b></p><div class="stmt"><p>The <em>family of conjugation coends</em> of \(\mathcal C^{\mathrm{mop}}\) assigns to every object \(V\) the conjugation coend given by the induced representation \(D(H)\otimes_HV^{\circ}\).</p></div></div><p class="note">The exact statement allows \(k\) and \(H\) to lie in different universes.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) be a field in universe \(u\) and let \(H\) be a finite-dimensional Hopf algebra over \(k\) in universe \(v\). Let \(V\) be an object of the monoidal opposite of the category of finite-dimensional \(H\)-representations <a class="ext" href="../index.html#Bdc1ed466">[2, Definition HG 2.13]</a>. The <em>family of conjugation coends</em> assigns to \(V\) the conjugation coend of \(V\) <a class="ext" href="../index.html#Bac5dcd84">[1, Definition HG 1.8]</a> given by the coend structure on the induced representation <a class="ext" href="../index.html#B95050b1c">[2, Definition HG 2.51]</a> at the object of \(\mathcal C\) underlying \(V\).</p></div><p class="src"><a href="../index.html#B967c7ebc">Open Definition HG 2.52 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Hopf.DoubleCenter.freeCoends</code> <span class="loc">Canon/Lemmas/Hopf/DoubleCenter/FreeStructure.lean:63–66</span></summary><pre><code>variable (k H) in
+/-- The conjugation coends `D(H) ⊗_H X` as a family over the monoidal opposite. -/
+def freeCoends (V : (FDRep k H)ᴹᵒᵖ) : ConjCoend V :=
+  freeConjCoend V.unmop</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>That the induced representation is a conjugation coend for the reversed tensor product is <a class="ext" href="../index.html#B95050b1c">[2, Definition HG 2.51]</a>. The family applies this to each object of \(\mathcal C^{\mathrm{mop}}\). <span class="qed">□</span></p></div>
+<p>This family uses the induced module written in coordinates. The isomorphism of coends <a class="ext" href="../index.html#Bd47d6452">[2, Definition HG 2.62]</a> identifies it with \(P^{\mathrm{mop}}\), compatibly with multiplication <a class="ext" href="../index.html#Bbe2598e4">[2, Lemma HG 2.63]</a>. A general comparison of coends, not set out here, then passes to any centralizer of \(\mathcal C^{\mathrm{mop}}\). The outcome is <a class="ext" href="../index.html#Bf73b550c">[2, Theorem HG 2.64]</a>: when \(\mathcal C^{\mathrm{mop}}\) is rigid, the central monad is isomorphic to the opposite of the induction monad, by a morphism of bimonads that matches the R-matrices and the actions. Together with <a class="own" href="#r-B090912f1">Theorem HG 3.5</a> and <a class="own" href="#r-B644ecfd3">Theorem HG 3.6</a> this gives the comparison of monads in <a class="own" href="#r-Ba4ac0a07">Theorem HG 3.13</a>. The functor from \(D(H)\)-modules to the centre is built from the half-braidings of <a class="own" href="#r-Bb5f1a41a">Definition HG 2.53</a>. The construction of its inverse is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-hg-central-monad">[1]</a> defines bimonads, Hopf monads, antipodes and R-matrices, and builds the central monad both from a centralizer and from conjugation coends. It supplies the structure maps of Section 4, the fusion morphisms and the R-matrix of Section 5, and the passage between half-braidings and actions in Section 6. Its conjugation coends are used again in Section 7.</p>
+<p><a class="ext" href="../index.html#paper-hg-double">[2]</a> sets up the dual of a Hopf algebra, the Drinfeld double, universal R-matrices, and induction and restriction of representations. It identifies the central monad of \(H\)-modules, taken with the reversed tensor product, with induction to the double, which is the content of Section 7. It also outlines the formal proofs of the four main theorems, and contains the Hopf property cited in Section 5 and the two functors of Section 6.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>The central Hopf monad and the Drinfeld double</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-hg-central-monad"><em>Centralizers, conjugation coends and the central monad</em></a></li><li value="2"><a href="../index.html#paper-hg-double"><em>The Drinfeld double and the central Hopf monad of a rigid category</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bruguieres-virelizier-quantum-double-hopf">Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers. <a href="https://arxiv.org/abs/0812.2443">https://arxiv.org/abs/0812.2443</a></li><li id="lit-egno-tensor-categories">Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories. <a href="https://math.mit.edu/~etingof/egnobookfinal.pdf">https://math.mit.edu/~etingof/egnobookfinal.pdf</a></li><li id="lit-shimizu-non-degeneracy-conditions">Shimizu (2016), Non-degeneracy conditions for braided finite tensor categories. <a href="https://arxiv.org/abs/1602.06534">https://arxiv.org/abs/1602.06534</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Day, Street (2007), Centres of monoidal categories of functors (the monad)</li><li>Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers (Hopf monad structure)</li><li>Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers</li><li>Day, Street (2007), Centres of monoidal categories of functors</li><li>Drinfeld (1986), Quantum groups, and Majid (1991), Representations, duals and quantum doubles of monoidal categories (centre as D(H)-mod)</li><li>Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers (Hopf monad form)</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

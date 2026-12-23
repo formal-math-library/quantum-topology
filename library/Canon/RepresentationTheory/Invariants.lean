@@ -1,0 +1,10 @@
+import Canon.CategoryTheory.Action.OrbitCategory
+import Canon.GroupTheory.CoprodI
+import Canon.Algebra.MonoidAlgebra.GroupRing
+import Canon.RingTheory.MvPolynomial.Symmetric.Partition
+import Mathlib.Algebra.Group.Action.Opposite
+import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RepresentationTheory.Coinvariants
+import Mathlib.GroupTheory.Commutator.Basic
+import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs

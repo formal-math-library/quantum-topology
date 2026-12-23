@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Almost normal spheres and the algorithmic recognition of the 3-sphere</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Almost normal spheres and the algorithmic recognition of the 3-sphere</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="three-sphere-recognition-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We give an account of the recognition of the 3-sphere by almost normal surfaces, and we outline the formal proofs. The first result is the criterion of Rubinstein and Thompson. Let a connected, orientable closed 3-manifold be glued from tetrahedra in such a way that every normal 2-sphere is a vertex link. Then the manifold is the 3-sphere if and only if it contains an almost normal 2-sphere with no tube between parallel discs. Any number of vertices is allowed. The second result makes the search for such spheres finite in the octagonal case. Under the same condition on normal spheres, there is a computable bound on the weight of some octagonal almost normal sphere, if there is one, and a decision procedure for existence. Without that condition, there is a computable listing of the octagonal almost normal surfaces of each weight up to normal isotopy. The third result is an algorithm that decides whether a triangulated closed 3-manifold is the 3-sphere. The fourth places the recognition problem, for codes of tetrahedra with face pairings, in NP. The proofs combine shrinking, sweeps, matching equations, and crushing along normal spheres.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>Given a closed 3-manifold assembled from finitely many tetrahedra, can one decide whether it is the 3-sphere? The positive answer is due to Rubinstein, who presented it in lectures in 1992 and published it in 1995. Thompson (1994) gave a different proof, by thin position. The answer replaces a question about the whole manifold by a search for one surface, a 2-sphere that meets the tetrahedra in a prescribed way. Schleimer (2004) showed that the recognition problem lies in NP, which Ivanov (2001) had proved for zero-efficient triangulations, and Ivanov (2008) gave a different proof. This paper gives a connected account of these theorems, with precise inputs and hypotheses, and outlines their formal proofs. For further reading we refer to Lackenby (2020) and to Scharlemann (2003).</p>
+<p><em>The criterion.</em> Theorem A, <a class="own" href="#r-B9f18a318">Theorem OW 3.32</a>, concerns a connected, oriented closed 3-manifold glued from tetrahedra in which every normal 2-sphere is a vertex link. Such a manifold is homeomorphic to \(S^3\) exactly when it contains an almost normal 2-sphere with no tube between parallel discs.</p>
+<p><em>The finite search.</em> Theorem B, <a class="own" href="#r-B461e2966">Theorem OW 2.36</a>, concerns almost normal spheres whose exceptional piece is an octagon. Under the same condition on normal spheres, it decides whether such a sphere exists, and if one exists, it bounds the weight of some such sphere by a computable function of the number of tetrahedra. It also lists the octagonal almost normal surfaces of any given weight, up to normal isotopy. The listing does not need the condition on normal spheres.</p>
+<p><em>Recognition and its complexity.</em> Theorem C, <a class="own" href="#r-Be3473ad0">Theorem OW 3.43</a>, gives an algorithm that decides, for every finite list of tetrahedra encoding a triangulated closed 3-manifold, whether that manifold is the 3-sphere. Theorem D, <a class="own" href="#r-Ba3256be3">Theorem OW 3.44</a>, states that recognition of the 3-sphere lies in NP when the input is the code of a collection of tetrahedra with face pairings.</p>
+<p><em>Differences from the literature.</em> Our setting departs from that of the works named above in several respects. In Theorem A, <a class="own" href="#r-B9f18a318">Theorem OW 3.32</a>, we allow any number of vertices, whereas the treatment in Lackenby (2020) assumes a triangulation with one vertex. We also exclude tubes between parallel normal discs. The definition in that treatment does not exclude them, and our literal reading of the criterion that admits them is contradicted by an example: two parallel copies of a vertex-linking sphere, joined by such a tube, form an almost normal sphere in every triangulation. Orientability is kept as a hypothesis, although the proofs do not use it.</p>
+<p>Theorem B, <a class="own" href="#r-B461e2966">Theorem OW 2.36</a>, is narrower in one respect and differently set up in another. It treats octagons only, as Thompson does, while Rubinstein admits more general pieces. It concerns the whole manifold, under the assumption that normal spheres are vertex links, instead of one component of the complement of a family of spheres. Theorem C, <a class="own" href="#r-Be3473ad0">Theorem OW 3.43</a>, takes finite simplicial complexes as inputs. Face pairings form a broader class, but the second barycentric subdivision turns a face pairing of a manifold into a simplicial complex, so that decidability is unaffected. The algorithm is required to work only when the input is promised to be a closed 3-manifold. Theorem D, <a class="own" href="#r-Ba3256be3">Theorem OW 3.44</a>, takes tetrahedra with face pairings as inputs, as Schleimer (2004) does, including singular gluings and gluings that give no manifold. It differs only in fixing the encoding and in taking all words as instances.</p>
+<p>The proofs also differ. Surfaces are replaced by combinatorial states, and thin position by a sweep through growing sets of vertices. The search for octagonal spheres uses no exchange of surfaces and does not need orientability. In the algorithm, crushing takes the place of a maximal family of disjoint normal spheres, as in Casson's version (1997), which Schleimer (2004) records, and conditions on edge cocycles modulo \(2\) and \(3\) take the place of homology. In the proof of Theorem D, the octagonal sphere is not normalised, as it is in Schleimer (2004), but made normal by a subdivision and then crushed; Ivanov (2008) also crushes along almost normal spheres.</p>
+<p><em>Strategy.</em> The proof has three stages. The first relates almost normal spheres to the topology of the manifold. Given an almost normal sphere, its two sides are shrunk until they are seen to be balls, which yields <a class="own" href="#r-B258a3922">Theorem OW 1.48</a>. Given a one-vertex gluing of the 3-sphere, a sweep leads to an octagonal almost normal sphere, <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>. This settles the one-vertex case of <a class="own" href="#r-B53aa949f">Theorem OW 1.67</a>, and the case of several vertices is treated separately. The second stage supplies the finite tools. Surfaces are translated into integer solutions of the matching equations, <a class="own" href="#r-B698d64ec">Proposition OW 2.35</a>, and a gluing that has a normal sphere other than a vertex link is simplified by crushing, <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>. The third stage assembles these tools into an algorithm and into a system of certificates.</p>
+<p><em>Organisation.</em> Section 2 fixes the conventions. Section 3 states the main results. Sections 4, 5 and 6 describe the three stages of the proof. Section 7 is a guide to the two papers that carry out the details, <a class="ext" href="../index.html#paper-ow-almost-normal">[1]</a> and <a class="ext" href="../index.html#paper-ow-recognition">[2]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Natural numbers include \(0\). A <em>sphere</em> in a space is a subset homeomorphic to \(S^2\), and the 3-sphere is always written \(S^3\). The standard tetrahedron \(\Delta^3\) has corners \(0,1,2,3\), and \((t,a)\) denotes the face of the tetrahedron \(t\) opposite the corner \(a\). We begin with the spaces.</p>
+<div class="recall"><p>A <em>gluing</em> \(g\) of \(n\) tetrahedra, numbered \(0,\dots,n-1\), pairs every face \((t,a)\) with a different face \(g(t,a)=(t',a')\) by a permutation \(\sigma_{t,a}\) of the corners with \(\sigma_{t,a}(a)=a'\), consistently in both directions. Two faces of one tetrahedron may be paired. The space \(|g|\) is the quotient of the disjoint union of the tetrahedra by these identifications.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0841b2d7">[2, Definition OW 3.1]</a></summary><div class="stmt exact"><p>Let \(\tau\) be a type. A <em>gluing of tetrahedra</em> \(g\) indexed by \(\tau\) consists of the following data and conditions. Each \(t\in\tau\) stands for a copy of the standard tetrahedron \(\Delta^3\) with corners \(0,1,2,3\). The pair \((t,a)\) stands for the face of \(t\) opposite the corner \(a\).</p>
+<ol><li>A map assigning to each face \((t,a)\in\tau\times\{0,1,2,3\}\) a face \(g(t,a)\in\tau\times\{0,1,2,3\}\), the <em>partner</em> of \((t,a)\).</li>
+<li>A permutation \(\sigma_{t,a}\) of \(\{0,1,2,3\}\) for each face \((t,a)\), by which the face is glued to its partner.</li>
+<li>The partner of the partner of a face is that face. That is, \(g(g(t,a))=(t,a)\).</li>
+<li>No face is its own partner. That is, \(g(t,a)\neq(t,a)\).</li>
+<li>For \(g(t,a)=(t',a')\) the permutation \(\sigma_{t,a}\) sends \(a\) to \(a'\).</li>
+<li>The partner of a face is glued back by the inverse permutation. That is, \(\sigma_{g(t,a)}=\sigma_{t,a}^{-1}\).</li></ol>
+<p>A point \(x\) of the tetrahedron \(t\) is <em>glued</em> to a point \(y\) of the tetrahedron \(t'\) when there is a corner \(a\) such that \(x\) lies on the face \((t,a)\), that is, its barycentric coordinate at \(a\) is \(0\); the partner \(g(t,a)\) has the form \((t',a')\); and, for every corner \(c\), the coordinate of \(y\) at \(\sigma_{t,a}(c)\) equals the coordinate of \(x\) at \(c\). The space \(|g|\) of the gluing is the quotient of the disjoint union of the tetrahedra by the equivalence relation that these identifications generate.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>TetrahedralGluing</code> <span class="loc">Canon/Topology/PiecewiseLinear/Pachner.lean:76–97</span></summary><pre><code>/-- A gluing of tetrahedra indexed by `τ`: the tetrahedra of a triangulation and the
+identifications of their faces, the first two of its three data. Each `t : τ` stands for a copy
+of the standard tetrahedron with vertices `0, 1, 2, 3`, and the pair `(t, a)` for its face
+opposite the vertex `a`. Every face is glued to exactly one other face, its `partner`, by the
+affine homeomorphism that the bijection `vertexMap` of the vertex labels induces; the partner is
+glued back by the inverse. The quotient is `TetrahedralGluing.space`. A triangulation of a space
+(`SingularTriangulation`) consists of such a gluing of finitely many tetrahedra, a homeomorphism
+from its quotient onto the space, and the condition on the singular points. -/
+structure TetrahedralGluing (τ : Type u) where
+  /-- The face to which a face is glued. -/
+  partner : τ × Fin 4 → τ × Fin 4
+  /-- The bijection of the vertex labels by which a face is glued to its partner. -/
+  vertexMap : τ × Fin 4 → Equiv.Perm (Fin 4)
+  /-- The partner of the partner of a face is that face. -/
+  partner_partner : ∀ f, partner (partner f) = f
+  /-- No face is glued to itself. -/
+  partner_ne : ∀ f, partner f ≠ f
+  /-- The vertex map of a face carries the vertex opposite the face to the vertex opposite its
+  partner, and so the three vertices of the face to those of the partner. -/
+  vertexMap_self : ∀ f, vertexMap f f.2 = (partner f).2
+  /-- The partner of a face is glued back by the inverse bijection. -/
+  vertexMap_partner : ∀ f, vertexMap (partner f) = (vertexMap f)⁻¹</code></pre></details></div>
+<div class="recall"><p>A <em>closed 3-manifold</em> is a compact, Hausdorff, second countable space that is locally Euclidean of dimension 3, without boundary. It need not be connected, and it may be empty.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb7beac20">[1, Definition OW 1.9]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number and let \(X\) be a topological space. The space \(X\) is a <em>closed manifold</em> of dimension \(n\) when the following four conditions hold.</p>
+<ol><li>The space \(X\) is compact.</li><li>The space \(X\) is Hausdorff.</li><li>The space \(X\) is second countable.</li>
+<li>For every \(x\in X\) there are an open subset \(U\) of \(X\) containing \(x\) and a homeomorphism \(\Phi\) from \(U\) onto an open subset of the closed half-space of dimension \(n\). The last coordinate of \(\Phi(x)\) is positive.</li></ol>
+<p>For \(n=0\) the condition on the last coordinate is empty. The space need not be connected, and the empty space is a closed manifold of every dimension.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TopManifold.IsClosedManifold</code> <span class="loc">Canon/TopManifold/Closed.lean:25–42</span></summary><pre><code>/-- The topological space `X` is a **closed manifold** of dimension `n`: it is compact, Hausdorff
+and second countable, and every point `x` of `X` is an interior point of `X` as a manifold with
+boundary, that is, there is a homeomorphism `Φ` from an open neighbourhood of `x` onto an open
+subset of the closed upper half-space `Hⁿ = {y ∈ ℝⁿ | 0 ≤ yₙ}` such that `Φ x` lies in the open
+half-space `0 &lt; yₙ`.  For `n = 0` the half-space is all of `ℝ⁰`, a point, and the condition on
+`Φ x` is empty.
+
+So `X` is a compact manifold with boundary whose boundary is empty.  The open half-space is
+homeomorphic to `ℝⁿ`, so that the points of `X` are those with a neighbourhood homeomorphic to an
+open subset of `ℝⁿ`.  The space need not be connected, and the empty space is a closed manifold
+of every dimension; the closed manifolds of dimension `0` are the finite discrete spaces.
+
+See more: standard textbooks -/
+def IsClosedManifold (n : ℕ) (X : Type*) [TopologicalSpace X] : Prop :=
+  CompactSpace X ∧ T2Space X ∧ SecondCountableTopology X ∧
+    ∀ x : X, ∃ Φ : OpenPartialHomeomorph X
+        {y : EuclideanSpace ℝ (Fin n) // ∀ i : Fin n, (i : ℕ) + 1 = n → 0 ≤ y i},
+      x ∈ Φ.source ∧ ∀ i : Fin n, (i : ℕ) + 1 = n → 0 &lt; (Φ x).1 i</code></pre></details></div>
+<div class="recall"><p>An <em>orientation</em> is a locally consistent choice of local orientations with integer coefficients at the interior points of the space. We use it in dimension 3.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B48f40210">[1, Definition OW 1.12]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number and let \(M\) be a topological space. Write \(M^\circ\) for the interior of \(M\) in dimension \(n\) from <a class="ext" href="../index.html#Bafb6f886">[1, Definition OW 1.11]</a>, with the subspace topology. An <em>orientation</em> of \(M\) in dimension \(n\) consists of the following data and condition.</p>
+<ol><li>For each point \(x\in M^\circ\), a local orientation of \(M^\circ\) at \(x\) in dimension \(n\) with coefficients in \(\mathbb Z\), as in <a class="ext" href="../index.html#B53c08d17">[1, Definition OW 1.10]</a>. Write \(\mu_x\) for its class in \(H_n(M^\circ\mid x;\mathbb Z)\).</li>
+<li>Local consistency, as follows. Let \(x\in M^\circ\). Then there are an open subset \(U\) of \(M^\circ\) containing \(x\) and a homeomorphism \(e\) from \(U\) onto \(\mathbb R^n\). There is also a real number \(r&gt;0\) with the following property.</li></ol>
+<p>Let \(B\) be the preimage under \(e\) of the open ball of radius \(r\) about \(e(x)\). Then there is a class \(\mu_B\) in \(H_n(M^\circ\mid B;\mathbb Z)\) such that the following two conditions hold.</p>
+<ol><li>The \(\mathbb Z\)-submodule spanned by \(\mu_B\) is the whole group.</li>
+<li>For every \(y\in B\), the map \(H_n(M^\circ\mid B;\mathbb Z)\to H_n(M^\circ\mid y;\mathbb Z)\) sends \(\mu_B\) to \(\mu_y\). This map is induced by the inclusion of the pair \((M^\circ,M^\circ\setminus B)\) into the pair \((M^\circ,M^\circ\setminus\{y\})\).</li></ol>
+<p>No manifold hypothesis is imposed on \(M\). A space in which some interior point has no neighbourhood homeomorphic to \(\mathbb R^n\) has no orientation.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>TopManifold.Orientation</code> <span class="loc">Canon/TopManifold/Orientation.lean:44–68</span></summary><pre><code>/-- An **orientation** of the space `M`, seen as a manifold of dimension `n` with boundary
+`∂M`: an orientation of the interior `M ∖ ∂M`, which is all of `M` when `M` has no boundary.
+It is a function `μ` which assigns to each point `x` of the interior a local orientation `μ_x`
+of the interior at `x`, that is, a generator of the infinite cyclic group
+`H_n(M ∖ ∂M | x) = H_n(M ∖ ∂M, M ∖ ∂M ∖ {x})`, and which is locally consistent.  Local
+consistency asks, for every point `x` of the interior, for a homeomorphism `e` from an open
+subset of the interior containing `x` onto `ℝⁿ`, an open ball `B` of radius `r &gt; 0` about `x` in
+this copy of `ℝⁿ`, and a generator `μ_B` of the group `H_n(M ∖ ∂M | B)` whose image in
+`H_n(M ∖ ∂M | y)` is `μ_y` for every point `y` of `B`.  The maps
+`H_n(M ∖ ∂M | B) → H_n(M ∖ ∂M | y)` are induced by the inclusion of the pair
+`(M ∖ ∂M, M ∖ ∂M ∖ B)` into the pair `(M ∖ ∂M, M ∖ ∂M ∖ {y})`.
+
+See more: standard textbooks
+Convention: M may be any topological space and n any natural number; the boundary is TopManifold.boundary in positive dimension and is empty in dimension 0, where there is no half-space. No manifold hypothesis is imposed, and a space in which some point off the boundary has no neighbourhood homeomorphic to ℝⁿ has no orientation. -/
+structure Orientation (n : ℕ) (M : Type u) [TopologicalSpace M] where
+  /-- The local orientation `μ_x` at each point `x` of the interior `M ∖ ∂M`. -/
+  toFun : ∀ x : ↥(manifoldInterior n M), LocalOrientation ℤ n ↥(manifoldInterior n M) x
+  /-- Local consistency: about each point of the interior, the local orientations at the points
+  of an open ball `B` of a chart onto `ℝⁿ` are the images of one generator of `H_n(M ∖ ∂M | B)`. -/
+  locally_consistent : ∀ x : ↥(manifoldInterior n M),
+    ∃ e : OpenPartialHomeomorph ↥(manifoldInterior n M) (EuclideanSpace ℝ (Fin n)),
+      x ∈ e.source ∧ e.target = Set.univ ∧ ∃ r : ℝ, 0 &lt; r ∧
+        ∃ μB : homologyAlong ℤ (e.symm '' Metric.ball (e x) r) n,
+          Submodule.span ℤ {μB} = ⊤ ∧ ∀ y (hy : y ∈ e.symm '' Metric.ball (e x) r),
+            (homologyAlong.restrict ℤ (Set.singleton_subset_iff.2 hy) n).hom μB = (toFun y).val</code></pre></details></div>
+<p>For \(S\subseteq|g|\) we write \(S_t\) for the part of \(S\) seen in the tetrahedron \(t\). Informally, a <em>normal disc</em> is a triangle that cuts off one corner of a tetrahedron, or a square that separates two corners from the other two. A <em>normal surface</em>, <a class="ext" href="../index.html#B21df49f3">[2, Definition OW 3.21]</a>, meets every tetrahedron in finitely many pairwise disjoint normal discs. An <em>almost normal surface</em>, <a class="ext" href="../index.html#Bb2b05549">[2, Definition OW 3.22]</a>, does so except in one tetrahedron, where there is in addition one exceptional piece, disjoint from the discs. This piece is either an octagon or a tubed piece, that is, informally, two normal discs joined by a tube. The surface has a <em>tube between parallel discs</em>, <a class="ext" href="../index.html#Bc2f5e447">[2, Definition OW 3.23]</a>, when the two discs so joined are of the same type.</p>
+<div class="recall"><p>A surface is <em>octagonal almost normal</em> when it is almost normal and its exceptional piece is an octagon. Thus exactly one tetrahedron contains the distinguished octagon, and everything else consists of finitely many disjoint normal discs.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-scharlemann-thin-position">Scharlemann (2003)</a>, p. 34.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Be1186ce2">[2, Definition OW 3.24]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\tau\), and let \(S\subseteq|g|\). The set \(S\) is <em>octagonal almost normal</em> when there are a tetrahedron \(t_0\in\tau\) and subsets \(A,\mathcal B\subseteq\Delta^3\) with the following properties.</p>
+<ol><li>The set \(A\) is an octagon as in <a class="ext" href="../index.html#B78aeba59">[2, Definition OW 3.13]</a>.</li>
+<li>The set \(\mathcal B\) is a finite union of pairwise disjoint normal discs.</li>
+<li>The sets \(A\) and \(\mathcal B\) are disjoint.</li>
+<li>We have \(S_{t_0}=A\cup\mathcal B\).</li>
+<li>For every \(t\neq t_0\), the set \(S_t\) is a finite union of pairwise disjoint normal discs.</li></ol>
+<p>This is the definition of <a class="ext" href="../index.html#Bb2b05549">[2, Definition OW 3.22]</a> with tubed pieces excluded.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TetrahedralGluing.IsOctagonalAlmostNormalSurface</code> <span class="loc">Canon/NormalSurface/Gluing.lean:181–190</span></summary><pre><code>/-- `S` is almost normal in the octagon-only sense: it meets each tetrahedron in pairwise disjoint
+triangles and squares, except that in exactly one tetrahedron there is, besides such discs,
+exactly one octagon.
+
+See more: scharlemann-thin-position p.34
+Convention: tubed pieces are not allowed; as for normal surfaces, a condition on a subset read in the tetrahedra before gluing. -/
+def IsOctagonalAlmostNormalSurface (S : Set g.space) : Prop :=
+  ∃ (t₀ : τ) (A B : Set (stdSimplex ℝ (Fin 4))),
+    IsOctagon A ∧ IsNormalPieces B ∧ Disjoint A B ∧
+      g.tetrahedronPart t₀ S = A ∪ B ∧ ∀ t, t ≠ t₀ → IsNormalPieces (g.tetrahedronPart t S)</code></pre></details></div>
+<div class="recall"><p>The <em>vertex link</em> of a vertex \(v\) of \(|g|\) is a surface made of one triangle for each corner of a tetrahedron that lies at \(v\), and of nothing else. Several corners of one tetrahedron may lie at \(v\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lackenby-algorithms-3-manifold-theory">Lackenby (2020)</a>, p. 34.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B66c994b4">[2, Definition OW 3.25]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\tau\), let \(v\in|g|\), and let \(S\subseteq|g|\). The set \(S\) is the <em>vertex link</em> of \(v\) when the following two conditions hold.</p>
+<ol><li>There are a tetrahedron \(t\) and a corner \(a\) with \(v_{t,a}=v\), where \(v_{t,a}\) is as in <a class="ext" href="../index.html#B14df675d">[2, Definition OW 3.2]</a>.</li>
+<li>For every tetrahedron \(t\) there are subsets \(D_a\subseteq\Delta^3\), one for each corner \(a\), with the following properties. If \(v_{t,a}=v\), then \(D_a\) separates the corner \(a\) from the other corners, as in <a class="ext" href="../index.html#B1a655ad5">[2, Definition OW 3.10]</a>. If \(v_{t,a}\neq v\), then \(D_a\) is empty. The sets \(D_a\) and \(D_b\) are disjoint for \(a\neq b\). Finally \(S_t\) is the union of the sets \(D_a\).</li></ol>
+<p>Several corners of one tetrahedron may lie at \(v\), and each gets its own triangle.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TetrahedralGluing.IsVertexLink</code> <span class="loc">Canon/NormalSurface/Gluing.lean:192–203</span></summary><pre><code>/-- `S` is the vertex-linking surface of the vertex `v`: it is made up of one normal triangle
+cutting off each corner of a tetrahedron that lies at `v`, and of nothing else.  In a closed
+3-manifold it is, up to normal isotopy, the boundary sphere of a small regular neighbourhood
+of `v`.
+
+See more: lackenby-algorithms-3-manifold-theory p.34
+Convention: determined up to normal isotopy; several corners of one tetrahedron may lie at `v`, and each gets its own triangle, pairwise disjoint. -/
+def IsVertexLink (v : g.space) (S : Set g.space) : Prop :=
+  (∃ t a, g.vertex t a = v) ∧ ∀ t, ∃ D : Fin 4 → Set (stdSimplex ℝ (Fin 4)),
+    (∀ a, g.vertex t a = v → IsDiscSeparating {a} (D a)) ∧
+      (∀ a, g.vertex t a ≠ v → D a = ∅) ∧ Pairwise (fun a b =&gt; Disjoint (D a) (D b)) ∧
+        g.tetrahedronPart t S = ⋃ a, D a</code></pre></details></div>
+<p>The following condition on a gluing \(g\) occurs throughout, with normal surfaces as in <a class="ext" href="../index.html#B21df49f3">[2, Definition OW 3.21]</a> and vertex links as in <a class="ext" href="../index.html#B66c994b4">[2, Definition OW 3.25]</a>. <em>Condition (V): every normal surface in \(|g|\) that is a sphere is the vertex link of some vertex.</em> The next notions serve to turn surfaces into finite data.</p>
+<div class="recall"><p>The <em>weight</em> \(\mathrm{wt}(S)\) is the number of points of \(S\) on the images of the edges of the tetrahedra. It is infinite when there are infinitely many such points, which does not happen for normal or almost normal surfaces of finitely many tetrahedra.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-scharlemann-thin-position">Scharlemann (2003)</a>, p. 34.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bdf059760">[2, Definition OW 3.26]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\tau\), and let \(S\subseteq|g|\). The <em>weight</em> \(\mathrm{wt}(S)\) is the cardinality of the set of points of \(S\) that lie on the image in \(|g|\) of an edge of some tetrahedron. Its value lies in \(\mathbb N\cup\{\infty\}\) and is \(\infty\) when this set is infinite.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TetrahedralGluing.surfaceWeight</code> <span class="loc">Canon/NormalSurface/Gluing.lean:210–216</span></summary><pre><code>/-- The weight of a surface: the number of its points on the 1-skeleton of the triangulation, the
+union of the edges.
+
+See more: scharlemann-thin-position p.34
+Convention: a cardinality in `ℕ∞`, infinite when the points are infinitely many, which happens for no normal or almost normal surface of finitely many tetrahedra. -/
+noncomputable def surfaceWeight (S : Set g.space) : ℕ∞ :=
+  (S ∩ ⋃ (t : τ) (F : Finset (Fin 4)) (_ : F.card = 2), g.simplexSet t F).encard</code></pre></details></div>
+<div class="recall"><p>There are ten types of pieces in a tetrahedron: four triangles, three squares and three octagons. A surface has the <em>piece coordinates</em> \(x\) when each \(S_t\) is a disjoint union of pieces, with exactly \(x(t,k)\) of type \(k\). Tubed pieces have no coordinate. The <em>list of</em> \(x\) consists of the values \(x(t,k)\), tetrahedron after tetrahedron, with ten entries each.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B08cac9bb">[2, Definition OW 3.27]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\tau\), let \(S\subseteq|g|\), and let \(x\colon\tau\times\{0,\dots,9\}\to\mathbb N\). The set \(S\) <em>has the piece coordinates</em> \(x\) when the following holds for every tetrahedron \(t\). There are subsets \(D_{k,j}\subseteq\Delta^3\), one for each \(k\in\{0,\dots,9\}\) and each \(j&lt;x(t,k)\), with the following properties.</p>
+<ol><li>Each \(D_{k,j}\) is a piece of type \(k\), as in <a class="ext" href="../index.html#B9b66ce9c">[2, Definition OW 3.20]</a>.</li>
+<li>Any two of the sets \(D_{k,j}\) with different index pairs are disjoint.</li>
+<li>The set \(S_t\) is the union of all the sets \(D_{k,j}\).</li></ol>
+<p>Thus \(x(t,k)\) is the number of pieces of type \(k\) in \(S_t\). No tubed piece has a coordinate.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TetrahedralGluing.HasPieceCoordinates</code> <span class="loc">Canon/NormalSurface/Gluing.lean:218–229</span></summary><pre><code>/-- `S` has the piece coordinates `x`: in every tetrahedron `t` it consists of pairwise disjoint
+pieces, `x (t, k)` of them of the type `k`.  The types are the triangles at the corners 0 to 3,
+the squares separating the corners 0 and 1, 0 and 2, 0 and 3 from the others, and the octagons
+that meet twice the edge 01, 02, 03.  These are the standard coordinates of octagonal almost
+normal surfaces.
+
+See more: standard textbooks
+Convention: normal coordinates with three octagon coordinates added; tubed pieces have no coordinate. -/
+def HasPieceCoordinates (S : Set g.space) (x : τ × Fin 10 → ℕ) : Prop :=
+  ∀ t, ∃ D : (Σ k : Fin 10, Fin (x (t, k))) → Set (stdSimplex ℝ (Fin 4)),
+    (∀ p, IsPieceOfType p.1 (D p)) ∧ Pairwise (fun p q =&gt; Disjoint (D p) (D q)) ∧
+      g.tetrahedronPart t S = ⋃ p, D p</code></pre></details></div>
+<div class="recall"><p>Two subsets of \(|g|\) are <em>normally isotopic</em> when an isotopy of \(|g|\), starting at the identity, carries one to the other and maps the image of every face, of every dimension, of every tetrahedron onto itself at all times.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lackenby-algorithms-3-manifold-theory">Lackenby (2020)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B8d5e026e">[2, Definition OW 3.28]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\tau\), and let \(S,S'\subseteq|g|\). The sets \(S\) and \(S'\) are <em>normally isotopic</em> when there is a family \((H_s)_{s\in[0,1]}\) of self-homeomorphisms of \(|g|\) with the following properties.</p>
+<ol><li>The map \((s,p)\mapsto H_s(p)\) is continuous on \([0,1]\times|g|\).</li>
+<li>The map \(H_0\) is the identity.</li>
+<li>The image \(H_1(S)\) equals \(S'\).</li>
+<li>For every \(s\), every tetrahedron \(t\) and every set \(F\) of corners, \(H_s\) maps the image in \(|g|\) of the face of \(t\) spanned by \(F\) onto itself.</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TetrahedralGluing.IsNormallyIsotopic</code> <span class="loc">Canon/NormalSurface/Gluing.lean:231–240</span></summary><pre><code>/-- `S` and `S'` are normally isotopic: an ambient isotopy that preserves each simplex of the
+triangulation throughout starts at the identity and carries `S` to `S'`.
+
+See more: lackenby-algorithms-3-manifold-theory p.11
+Convention: an isotopy is a continuous family of self-homeomorphisms of the glued space, and each closed simplex is mapped onto itself. -/
+def IsNormallyIsotopic (S S' : Set g.space) : Prop :=
+  ∃ H : unitInterval → g.space ≃ₜ g.space,
+    Continuous (fun p : unitInterval × g.space =&gt; H p.1 p.2) ∧
+      (∀ p, H 0 p = p) ∧ H 1 '' S = S' ∧
+        ∀ s t F, H s '' g.simplexSet t F = g.simplexSet t F</code></pre></details></div>
+<div class="recall"><p>The <em>list of numbers</em> \(\ell(g)\) begins with the number of tetrahedra and then records, face by face, the partner face and the permutation of corners. It is the form in which an algorithm receives \(g\).</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B93355d49">[2, Definition OW 3.29]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\mathrm{Fin}\,n=\{0,\dots,n-1\}\). Regard \(g\) as gluing data with no free face, in the sense of <a class="ext" href="../index.html#Bd2a4c269">[2, Definition OW 3.3]</a>. The <em>list of numbers</em> \(\ell(g)\) of \(g\) is the list that begins with \(n\). It continues, for \(t=0,\dots,n-1\) and for each \(t\) the faces \(a=0,\dots,3\), with the entry of the face \((t,a)\) as in <a class="ext" href="../index.html#Bdfff2d8b">[2, Definition OW 3.5]</a>. This entry is the list \([1,\,t',\,a',\,\sigma(0),\dots,\sigma(3)]\), where \(g(t,a)=(t',a')\) and \(\sigma=\sigma_{t,a}\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TetrahedralGluing.numberList</code> <span class="loc">Canon/NormalSurface/Gluing.lean:244–252</span></summary><pre><code>/-- The numbers that write a gluing of all faces of the tetrahedra numbered from 0: the number of
+tetrahedra and then, face by face in increasing order, a one, the partner tetrahedron, the
+partner face and the images of the four corner labels.
+
+See more: standard textbooks
+Convention: the list of numbers whose numerals form `PartialGluing.code` of the gluing read as a partial gluing with no free face. -/
+def TetrahedralGluing.numberList {n : ℕ} (g : TetrahedralGluing (Fin n)) : List ℕ :=
+  n :: (List.finRange n).flatMap fun t =&gt;
+    (List.finRange 4).flatMap fun a =&gt; PartialGluing.faceEntry (g.toPartialGluing.pairing (t, a))</code></pre></details></div>
+<p>Theorems C and D use two kinds of input. The first consists of tetrahedra on labelled vertices, the second of words that write down face pairings.</p>
+<div class="recall"><p>A pair \((n,L)\) of a natural number and a list of lists of natural numbers <em>encodes a triangulated closed 3-manifold</em> when it has the form of an input, <a class="ext" href="../index.html#B4b72c908">[2, Definition OW 3.34]</a>, and its realisation \(|(n,L)|\) is a closed 3-manifold. The realisation, <a class="ext" href="../index.html#B3303335c">[2, Definition OW 3.35]</a>, is the union in \(\mathbb R^{n+1}\) of the closed faces spanned by the members of \(L\). Neither connectedness nor orientability is asked, and the empty list is allowed.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-scharlemann-thin-position">Scharlemann (2003)</a>, p. 35.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bcc49030d">[2, Definition OW 3.36]</a></summary><div class="stmt exact"><p>Let \(c=(n,L)\) be as above. The pair \(c\) <em>encodes a triangulated closed 3-manifold</em> when two conditions hold. The pair \(c\) has the form of an input (see <a class="ext" href="../index.html#B4b72c908">[2, Definition OW 3.34]</a>. The realisation \(|c|\) (see <a class="ext" href="../index.html#B3303335c">[2, Definition OW 3.35]</a> is a closed 3-manifold. Connectedness and orientability are not asked, and the empty list is allowed.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Manifold3.IsTriangulatedClosedManifold</code> <span class="loc">Canon/Manifold3/SphereRecognition.lean:41–48</span></summary><pre><code>/-- The pair `c` encodes a triangulated closed 3-manifold: its tetrahedra are 4-element sets of
+labels among `1, …, c.1` and the realisation is a compact 3-manifold without boundary.  Neither
+connectedness nor orientability is asked.
+
+See more: scharlemann-thin-position p.35
+Convention: manifolds are topological; the empty list encodes the empty manifold. -/
+def IsTriangulatedClosedManifold (c : ℕ × List (List ℕ)) : Prop :=
+  IsTetrahedronList c ∧ TopManifold.IsClosedManifold 3 (tetrahedraSpace c)</code></pre></details></div>
+<div class="recall"><p><em>Gluing data</em> \(G\) on \(n\) tetrahedra are defined like a gluing, except that faces may be left free. The space \(|G|\), <a class="ext" href="../index.html#B8715a27b">[2, Definition OW 3.4]</a>, is the quotient by the identifications of the matched faces.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bd2a4c269">[2, Definition OW 3.3]</a></summary><div class="stmt exact"><p>Let \(n\) be a natural number. <em>Gluing data</em> \(G\) on \(n\) tetrahedra consists of the following data and conditions. The tetrahedra are numbered \(0,\dots,n-1\) and have corners \(0,1,2,3\). The pair \((t,a)\) is the face of \(t\) opposite \(a\).</p>
+<ol><li>For each face \((t,a)\), either the value <em>none</em>, when the face is free, or a pair \(((t',a'),\sigma)\). Here \((t',a')\) is another face and \(\sigma\) is a permutation of \(\{0,1,2,3\}\).</li>
+<li>If the face \((t,a)\) has the value \(((t',a'),\sigma)\), then the face \((t',a')\) has the value \(((t,a),\sigma^{-1})\).</li>
+<li>No face has itself as its partner. That is, \((t',a')\neq(t,a)\) in the situation of the previous condition.</li>
+<li>In the same situation, \(\sigma(a)=a'\).</li></ol>
+<p>Two faces of one tetrahedron may be matched.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>PartialGluing</code> <span class="loc">Canon/Topology/PiecewiseLinear/PartialGluing.lean:29–45</span></summary><pre><code>/-- Finite gluing data on `n` tetrahedra with corners labelled `0, 1, 2, 3`.  The face `(t, a)` is
+the face of the tetrahedron `t` opposite the corner `a`.  It is either free (`pairing (t, a) = none`)
+or matched with another face, together with the bijection of the corners by which the two are
+glued; the bijection is kept as a permutation of the four labels that carries the corner opposite
+the one face to the corner opposite the other.  The partner is glued back by the inverse.
+
+See more: standard textbooks
+Convention: faces may stay free and two faces of one tetrahedron may be glued; no face is glued to itself; tetrahedra are numbered from 0. -/
+structure PartialGluing (n : ℕ) where
+  /-- The partner of a face with the bijection of the labels, or `none` for a free face. -/
+  pairing : Fin n × Fin 4 → Option ((Fin n × Fin 4) × Equiv.Perm (Fin 4))
+  /-- The partner of a face is matched with that face by the inverse bijection. -/
+  pairing_symm : ∀ f g σ, pairing f = some (g, σ) → pairing g = some (f, σ⁻¹)
+  /-- No face is matched with itself. -/
+  pairing_ne : ∀ f g σ, pairing f = some (g, σ) → g ≠ f
+  /-- The bijection carries the corner opposite a face to the corner opposite its partner. -/
+  pairing_opposite : ∀ f g σ, pairing f = some (g, σ) → σ f.2 = g.2</code></pre></details></div>
+<div class="recall"><p>The <em>code</em> of gluing data is a word over a finite alphabet \(\Gamma'\). It lists the number of tetrahedra and the entries of all faces, each number being written as a binary numeral followed by a comma.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B354cb749">[2, Definition OW 3.6]</a></summary><div class="stmt exact"><p>Let \(G\) be gluing data on \(n\) tetrahedra. Let \(\ell(G)\) be the list of natural numbers that begins with \(n\). It continues with the entries of <a class="ext" href="../index.html#Bdfff2d8b">[2, Definition OW 3.5]</a> of all faces \((t,a)\), for \(t=0,\dots,n-1\) in increasing order and for each \(t\) the faces \(a=0,\dots,3\) in increasing order.</p>
+<p>The <em>code</em> \(\mathrm{code}(G)\) of \(G\) is the word over the alphabet \(\Gamma'\) obtained from \(\ell(G)\) by writing each number as a binary numeral followed by a comma.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>PartialGluing.code</code> <span class="loc">Canon/Topology/PiecewiseLinear/PartialGluing.lean:74–83</span></summary><pre><code>/-- The word that writes gluing data: the binary numeral of the number `n` of tetrahedra and then,
+for the tetrahedra in increasing order and for each its faces in increasing order, the numbers of
+`PartialGluing.faceEntry`, every numeral followed by a comma.
+
+See more: standard textbooks
+Convention: numerals are binary as in `Complexity.natListCode`; a matched pair is written at both of its faces. -/
+def code : List Γ' :=
+  Complexity.natListCode
+    (n :: (List.finRange n).flatMap fun t =&gt;
+      (List.finRange 4).flatMap fun a =&gt; faceEntry (G.pairing (t, a)))</code></pre></details></div>
+<div class="recall"><p>A problem <em>lies in NP</em> when the size of an instance and the length of its encoding bound each other polynomially, and there is a verifier with the following property. It halts within polynomially many steps for every certificate, and an instance is positive exactly when some certificate makes the verifier accept within that bound.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lackenby-algorithms-3-manifold-theory">Lackenby (2020)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B508a1ad4">[2, Definition OW 3.40]</a></summary><div class="stmt exact"><p>Let \(\alpha\) and \(\Gamma\) be types, \(\mathrm{enc}\) a function from \(\alpha\) to words over \(\Gamma\), \(\mathrm{size}\) a function from \(\alpha\) to the natural numbers and \(Y\) a subset of \(\alpha\). The problem with positive instances \(Y\) <em>lies in NP</em> when the following three conditions hold.
+<ol>
+<li>There is a polynomial \(q\) with natural coefficients such that \(\mathrm{size}(a)\le q(|\mathrm{enc}(a)|)\) for every \(a\).</li>
+<li>There is a polynomial \(q\) with natural coefficients such that \(|\mathrm{enc}(a)|\le q(\mathrm{size}(a))\) for every \(a\).</li>
+<li>There are a computable machine \(V\) from \(\Gamma\oplus\{\mathrm{false},\mathrm{true}\}\) to the booleans and a polynomial \(p\) with natural coefficients with the following property for every \(a\). For every certificate \(c\), the machine \(V\) halts within \(p(\mathrm{size}(a))\) steps on \(\mathrm{enc}(a)\) with certificate \(c\). Moreover \(a\in Y\) if and only if some certificate \(c\) makes \(V\) output the single letter true within \(p(\mathrm{size}(a))\) steps on \(\mathrm{enc}(a)\) with certificate \(c\).</li>
+</ol>
+See <a class="ext" href="../index.html#Bf9f6a4db">[2, Definition OW 3.38]</a>, <a class="ext" href="../index.html#Ba75cf587">[2, Definition OW 3.39]</a> and <a class="ext" href="../index.html#B336b2bf5">[2, Definition OW 3.37]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Complexity.InNP</code> <span class="loc">Canon/Complexity/Decision.lean:51–68</span></summary><pre><code>/-- The decision problem with instances `a : α`, written as the words `enc a` and of sizes
+`size a`, whose positive instances form the set `Y`, lies in NP: the size of an instance and the
+length of its code are each at most a polynomial in the other, and one verifying machine and one
+polynomial `p` exist such that, for every instance `a`, the machine started on `a` together with
+any certificate (a finite word of bits) stops within `p (size a)` steps, and `a` is positive
+exactly when for some certificate it stops within that time with the single letter `true` as its
+output, every other stack empty and its internal state back at the initial one (Mathlib's
+halting configuration `Turing.haltList`).
+
+See more: lackenby-algorithms-3-manifold-theory p.4
+Convention: an algorithm is one of Mathlib's multi-stack machines `Turing.FinTM2`, its running time the number of steps; a certificate is a word of bits after the code; the size is an argument, polynomially equivalent to the length of the code. -/
+def InNP {α Γ : Type} (enc : α → List Γ) (size : α → ℕ) (Y : Set α) : Prop :=
+  (∃ q : Polynomial ℕ, ∀ a, size a ≤ q.eval (enc a).length) ∧
+    (∃ q : Polynomial ℕ, ∀ a, (enc a).length ≤ q.eval (size a)) ∧
+    ∃ (V : Turing.TM2ComputableAux (Γ ⊕ Bool) Bool) (p : Polynomial ℕ), ∀ a : α,
+      (∀ c : List Bool, HaltsWithin V (withCertificate (enc a) c) (p.eval (size a))) ∧
+      (a ∈ Y ↔
+        ∃ c : List Bool, OutputsWithin V (withCertificate (enc a) c) [true] (p.eval (size a)))</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We first state the two theorems on almost normal spheres. The criterion in Theorem A and the finite search in Theorem B are due to Rubinstein (1995) and Thompson (1994). The search modifies Haken's algorithm (1961) for normal surfaces, and its restriction to octagons is Thompson's.</p>
+<div class="res theorem" id="r-B9f18a318"><p class="rhead"><b>Theorem A <span class="alt">(Theorem OW 3.32)</span>.</b></p><div class="stmt"><p>Let \(g\) be a gluing of \(n\) tetrahedra such that \(|g|\) is a connected closed 3-manifold that has an orientation. Suppose that \(g\) satisfies condition (V). Then \(|g|\) is homeomorphic to \(S^3\) if and only if \(|g|\) contains an almost normal sphere with no tube between parallel discs.</p></div></div><p class="note"><p>The orientation is assumed, but the proofs of the two directions do not use it. The treatment in Lackenby (2020) assumes one vertex. By work of Jaco and Rubinstein, a manifold as in the theorem whose triangulation has several vertices must be \(S^3\). The exclusion of tubes between parallel discs is needed: two parallel vertex links joined by such a tube form an almost normal sphere in every triangulation, which contradicts our literal reading of the criterion without the exclusion. The same statement appears as <a class="ext" href="../index.html#B449a70ac">[2, Theorem OW 3.30]</a>.</p></p><p class="srcl"><span class="lead">See more.</span> Lackenby (2020), Algorithms in 3-manifold theory, pdf p. 34.</p><p class="firstp"><b>Remark.</b> As best we can tell, this criterion is due to Rubinstein (1995) and Thompson (1994). The statement here explicitly excludes almost normal spheres with a tube between parallel discs.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number and \(g\) a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\). Suppose that \(|g|\) is connected. Suppose that \(|g|\) is a closed 3-manifold. Suppose that there is an orientation of \(|g|\) in dimension 3. Suppose that every normal surface \(S\) in \(|g|\) that is homeomorphic to \(S^2\) is the vertex link of some vertex \(v\). Then \(|g|\) is homeomorphic to \(S^3\) if and only if there is a subset \(S\subseteq|g|\) that is an almost normal surface, has no tube between parallel discs, and is homeomorphic to \(S^2\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The hypothesis that \(|g|\) has an orientation is assumed, although the proofs of the two directions do not use it.</p><p class="src"><a href="../index.html#B9f18a318">Open Theorem OW 3.32 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>TetrahedralGluing.homeomorph_sphere_iff_exists_almostNormal_sphere_proved</code> <span class="loc">Canon/NormalSurface/Gluing/Proofs/Criterion.lean:20–41</span></summary><pre><code>/-- **The criterion of Rubinstein and Thompson for the 3-sphere.**
+
+Route: the two directions, as in the cited proof. An almost normal sphere gives the 3-sphere by
+shrinking its two sides to balls (`NormalSurfaces.homeomorph_sphere_of_almostNormal_sphere_proved`);
+that each side shrinks to a normal or a small sphere, which the source quotes, is
+`NormalSurfaces.exists_state_shrinks` with `NormalSurfaces.State.Shrinks.hasBallSide`. The 3-sphere
+contains an almost normal sphere
+(`NormalSurfaces.exists_almostNormal_sphere_of_homeomorph_sphere_proved`). Departures: states of
+coloured points on the edges stand for surfaces, and for Gabai's thin position stands a sweep of a
+subdivision (`NormalSurfaces.exists_linked_top`), reduced by confluence of fills
+(`NormalSurfaces.exists_not_linkedBelow`). -/
+theorem homeomorph_sphere_iff_exists_almostNormal_sphere_proved {n : ℕ}
+    (g : TetrahedralGluing (Fin n)) [ConnectedSpace g.space]
+    (hM : TopManifold.IsClosedManifold 3 g.space)
+    (hO : Nonempty (TopManifold.Orientation 3 g.space))
+    (hN : ∀ S : Set g.space, g.IsNormalSurface S →
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → ∃ v, g.IsVertexLink v S) :
+    Nonempty (g.space ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ↔
+      ∃ S : Set g.space, g.IsAlmostNormalSurface S ∧ ¬ g.HasParallelTube S ∧
+        Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The two implications are the two halves of the first stage, in Section 4. If \(|g|\) is the 3-sphere, then <a class="own" href="#r-B53aa949f">Theorem OW 1.67</a> gives the almost normal sphere. If there is such a sphere, then <a class="own" href="#r-B258a3922">Theorem OW 1.48</a> shows that \(|g|\) is the 3-sphere. Connectedness is used only through these two results.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the two implications.</p>
+<p>Suppose first that the space of \(g\) is homeomorphic to the 3-sphere.</p>
+<p>Then <a class="own" href="#r-B53aa949f">Theorem OW 1.67</a>, applied to the closed manifold \(g\), its orientation and the hypothesis on normal spheres, gives an almost normal 2-sphere without a tube between parallel discs.</p>
+<p>Suppose conversely that such a 2-sphere exists.</p>
+<p>Then <a class="own" href="#r-B258a3922">Theorem OW 1.48</a>, applied to the same data, shows that the space of \(g\) is homeomorphic to the 3-sphere.</p>
+<p>Here the connectedness of \(|g|\) is used only through these two results.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/NormalSurface/Gluing/Proofs/Criterion.lean:20–41</span></summary><pre><code>  ⟨NormalSurfaces.exists_almostNormal_sphere_of_homeomorph_sphere_proved g hM hO hN,
+    NormalSurfaces.homeomorph_sphere_of_almostNormal_sphere_proved g hM hO hN⟩</code></pre></details>
+<div class="res theorem" id="r-B461e2966"><p class="rhead"><b>Theorem B <span class="alt">(Theorem OW 2.36)</span>.</b></p><div class="stmt"><p>In each part the function is chosen first. The property then holds for every \(n\) and every gluing \(g\) of \(n\) tetrahedra such that \(|g|\) is a closed 3-manifold.</p><ol><li>There is a computable function \(\beta\colon\mathbb N\to\mathbb N\) such that, if \(g\) satisfies condition (V) and \(|g|\) contains an octagonal almost normal sphere, then it contains one of weight at most \(\beta(n)\).</li><li>There is a partial recursive function \(f\) from lists of natural numbers to truth values such that, if \(g\) satisfies condition (V), then \(f\) is defined at \(\ell(g)\), and its value is true if and only if \(|g|\) contains an octagonal almost normal sphere.</li><li>There is a computable function \(L\), from pairs of a list of natural numbers and a natural number to lists of lists of natural numbers, such that the following holds for every \(w\in\mathbb N\). Every octagonal almost normal surface \(S\) of weight \(w\) has piece coordinates \(x\) whose list lies in \(L(\ell(g),w)\), and every octagonal almost normal surface with the piece coordinates \(x\) is normally isotopic to \(S\). Conversely, every member of \(L(\ell(g),w)\) is the list of the piece coordinates of some octagonal almost normal surface of weight \(w\).</li></ol></div></div><p class="note"><p>Only octagons are admitted as exceptional pieces here, as in Thompson (1994), whereas Rubinstein admits more general pieces. The theorem concerns the whole manifold under condition (V), not one component of the complement of a family of spheres. The third part assumes that \(|g|\) is a closed 3-manifold, but not condition (V). The same statement is recorded as <a class="ext" href="../index.html#B7ac093eb">[2, Theorem OW 3.31]</a>.</p></p><p class="srcl"><span class="lead">See more.</span> Scharlemann (2003), Thin position in the theory of classical knots, pdf p. 34.</p><p class="firstp"><b>Remark.</b> As best we can tell, this is due to Rubinstein (1995) and Thompson (1994), who modify Haken's algorithm (1961) for normal surfaces. The statement here admits only octagons, as Thompson does, and differs in spelling out the computable weight bound and the search as separate claims.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>The following three statements hold. In each of them the function is chosen first, and the stated property then holds for every natural number \(t\) and every gluing \(g\) of tetrahedra indexed by \(\{0,\dots,t-1\}\). A <em>sphere</em> is a subset homeomorphic to \(S^2\), the unit sphere of \(\mathbb R^3\). The list \(\ell(g)\) is as in <a class="ext" href="../index.html#B93355d49">[2, Definition OW 3.29]</a>. The weight \(\mathrm{wt}(S)\) is as in <a class="ext" href="../index.html#Bdf059760">[2, Definition OW 3.26]</a>. Piece coordinates are as in <a class="ext" href="../index.html#B08cac9bb">[2, Definition OW 3.27]</a>.</p>
+<ol>
+<li>There is a computable function \(\beta\colon\mathbb N\to\mathbb N\) with the following property. Suppose \(|g|\) is a closed \(3\)-manifold, as in <a class="ext" href="../index.html#Bb7beac20">[1, Definition OW 1.9]</a>. Suppose every normal surface of \(|g|\) that is a sphere is the vertex link of some vertex. Suppose some octagonal almost normal surface of \(|g|\) is a sphere. Then some octagonal almost normal surface of \(|g|\) that is a sphere has weight at most \(\beta(t)\).</li>
+<li>There is a partial recursive function \(f\) from lists of natural numbers to \(\{\mathrm{true},\mathrm{false}\}\) with the following property. Suppose \(|g|\) is a closed \(3\)-manifold. Suppose every normal surface of \(|g|\) that is a sphere is a vertex link. Then \(f\) has a value \(b\) at \(\ell(g)\) such that the following holds. The value \(b\) is \(\mathrm{true}\) if and only if some octagonal almost normal surface of \(|g|\) is a sphere.</li>
+<li>There is a computable function \(L\) from pairs of a list of natural numbers and a natural number to lists of lists of natural numbers with the following property. Let \(w\) be a natural number and suppose \(|g|\) is a closed \(3\)-manifold. Then the following two conditions hold.
+<ol><li>Let \(S\) be an octagonal almost normal surface of weight \(w\). Then there is \(x\colon\{0,\dots,t-1\}\times\{0,\dots,9\}\to\mathbb N\) such that the list of the values \(x(i,k)\), taken tetrahedron after tetrahedron with ten entries each, lies in \(L(\ell(g),w)\). Moreover \(S\) has the piece coordinates \(x\). Moreover every octagonal almost normal surface \(S'\) with the piece coordinates \(x\) is normally isotopic to \(S\).</li>
+<li>Every list \(l\) in \(L(\ell(g),w)\) has the following form. There are \(x\) as above and an octagonal almost normal surface \(S\) of weight \(w\) with the piece coordinates \(x\), such that \(l\) is the list of the values of \(x\) as above.</li></ol></li></ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The statement is the same as that of <a class="ext" href="../index.html#B7ac093eb">[2, Theorem OW 3.31]</a>, which is in the file of statements. This file carries the proof.</p><p class="src"><a href="../index.html#B461e2966">Open Theorem OW 2.36 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>TetrahedralGluing.exists_weight_bound_almostNormal_sphere_proved</code> <span class="loc">Canon/NormalSurface/Gluing/Proofs.lean:17–75</span></summary><pre><code>/-- Octagonal almost normal 2-spheres are detectable by a bounded search.
+
+Route: surfaces are read through their piece coordinates. These solve the matching equations
+(`solvesAll_of_hasPieceCoordinates`), every admissible solution is realised
+(`exists_hasPieceCoordinates`) and determines the surface up to normal isotopy
+(`HasPieceCoordinates.isNormallyIsotopic`). A surface is a sphere exactly when its cells are
+connected of Euler characteristic two (`HasPieceCoordinates.nonempty_homeomorph_sphere_iff`, by the
+classification of surfaces from polygons). An octagonal sphere of least coordinate sum is an
+indecomposable solution (`exists_indecomposable_sphereCoordinates`, by the additivity
+`HasEulerCharacteristic.add`), and these are bounded (`sum_le_of_indecomposable`, Hilbert bases of
+linear systems). Departure: no regular exchange of surfaces is made; summands are handled on the
+cells of the coordinates, and a summand of Euler characteristic one is excluded by doubling and by
+the orientation parity of the tetrahedra (`not_hasEulerCharacteristic_one`), so orientability is
+not needed. The searches are `sphereSearch` and `coordinateSearch`. -/
+theorem exists_weight_bound_almostNormal_sphere_proved :
+    (∃ B : ℕ → ℕ, Computable B ∧
+      ∀ (t : ℕ) (g : TetrahedralGluing (Fin t)), TopManifold.IsClosedManifold 3 g.space →
+        (∀ S : Set g.space, g.IsNormalSurface S →
+          Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → ∃ v, g.IsVertexLink v S) →
+        (∃ S : Set g.space, g.IsOctagonalAlmostNormalSurface S ∧
+          Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) →
+        ∃ S : Set g.space, g.IsOctagonalAlmostNormalSurface S ∧
+          Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∧
+            g.surfaceWeight S ≤ B t) ∧
+    (∃ f : List ℕ →. Bool, Partrec f ∧
+      ∀ (t : ℕ) (g : TetrahedralGluing (Fin t)), TopManifold.IsClosedManifold 3 g.space →
+        (∀ S : Set g.space, g.IsNormalSurface S →
+          Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → ∃ v, g.IsVertexLink v S) →
+        ∃ b : Bool, b ∈ f g.numberList ∧
+          (b = true ↔ ∃ S : Set g.space, g.IsOctagonalAlmostNormalSurface S ∧
+            Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))) ∧
+    ∃ L : List ℕ × ℕ → List (List ℕ), Computable L ∧
+      ∀ (t : ℕ) (g : TetrahedralGluing (Fin t)) (w : ℕ),
+        TopManifold.IsClosedManifold 3 g.space →
+        (∀ S : Set g.space, g.IsOctagonalAlmostNormalSurface S → g.surfaceWeight S = w →
+          ∃ x : Fin t × Fin 10 → ℕ,
+            ((List.finRange t).flatMap fun i =&gt; List.ofFn fun k =&gt; x (i, k)) ∈ L (g.numberList, w) ∧
+              g.HasPieceCoordinates S x ∧
+              ∀ S' : Set g.space, g.IsOctagonalAlmostNormalSurface S' →
+                g.HasPieceCoordinates S' x → g.IsNormallyIsotopic S S') ∧
+        ∀ l ∈ L (g.numberList, w), ∃ (x : Fin t × Fin 10 → ℕ) (S : Set g.space),
+          ((List.finRange t).flatMap fun i =&gt; List.ofFn fun k =&gt; x (i, k)) = l ∧
+            g.IsOctagonalAlmostNormalSurface S ∧ g.surfaceWeight S = w ∧
+              g.HasPieceCoordinates S x :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A gluing of a closed 3-manifold reverses no edge, and a gluing that reverses no edge has the dictionary <a class="ext" href="../index.html#B0efeb131">[2, Definition OW 2.34]</a> between surfaces and coordinates. Under condition (V), the dictionary turns the existence of an octagonal almost normal sphere into the existence of one whose coordinates are an indecomposable solution of the matching equations. A computable bound on such solutions gives \(\beta\), and a computable search gives \(f\). The function \(L\) is the coordinate search <a class="ext" href="../index.html#B756c9698">[2, Definition OW 2.23]</a>, whose two properties are <a class="own" href="#r-B698d64ec">Proposition OW 2.35</a>. Section 5 says more about these steps.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\{0,\dots,t-1\}\) whose space is a closed 3-manifold, as in <a class="ext" href="../index.html#Bb7beac20">[1, Definition OW 1.9]</a>.</p>
+<p>First we note that \(g\) has the cell dictionary, the package of facts tying surfaces to their coordinates.</p>
+<p>This holds because <a class="ref leanonly">TetrahedralGluing.hasNoReversedEdge_of_isClosedManifold</a> shows that a gluing of a closed 3-manifold reverses no edge, and <a class="ref leanonly">TetrahedralGluing.isCellDictionary</a> gives the dictionary for such gluings.</p>
+<p>We prove the three parts of the statement in turn, choosing for each the object that the statement asks for.</p>
+<p>For the first part we take the bound \(\beta(t)=12\cdot\)the solution bound applied to \(1\) and \(16t\), where the function <a class="ref leanonly">NormalSurface.solutionBound</a> bounds the size of an indecomposable solution.</p>
+<p>This bound is computable, by the computability lemma for the bound.</p>
+<p>Now suppose that every normal 2-sphere is a vertex link, as in <a class="ext" href="../index.html#B66c994b4">[2, Definition OW 3.25]</a>, and that some octagonal almost normal 2-sphere exists.</p>
+<p>The dictionary then gives coordinates \(x\) that are an indecomposable solution, in the sense of <a class="ref leanonly">NormalSurface.IsIndecomposableSolution</a>, and that come from an octagonal sphere.</p>
+<p>Here we use the hypothesis on normal spheres and the existence of a sphere.</p>
+<p>The dictionary also turns such an indecomposable solution into an octagonal almost normal sphere, as in <a class="ext" href="../index.html#Be1186ce2">[2, Definition OW 3.24]</a>.</p>
+<p>The proof of the bound on indecomposable solutions shows that this sphere has weight at most \(\beta(t)\), the weight being as in <a class="ext" href="../index.html#Bdf059760">[2, Definition OW 3.26]</a>.</p>
+<p>For the second part we take the function that sends the list of numbers of \(g\), as in <a class="ext" href="../index.html#B93355d49">[2, Definition OW 3.29]</a>, to the output of the search <a class="ref leanonly">NormalSurface.sphereSearch</a>.</p>
+<p>It is partial recursive, since <a class="ref leanonly">NormalSurface.computable_sphereSearch</a> shows that the search is computable.</p>
+<p>For a gluing with the stated hypotheses, the search gives an answer \(b\), and this answer lies in the set of values by construction.</p>
+<p>The dictionary shows that the search answers true exactly when an octagonal almost normal 2-sphere exists.</p>
+<p>For the third part we take the listing <a class="ext" href="../index.html#B756c9698">[2, Definition OW 2.23]</a>, which is computable by <a class="ref leanonly">NormalSurface.computable_coordinateSearch</a>.</p>
+<p>The two required properties of the listing follow from <a class="own" href="#r-B698d64ec">Proposition OW 2.35</a> applied to the dictionary of \(g\), the closed manifold \(g\) and the weight \(w\).</p>
+<p>That result gives, for every octagonal almost normal surface of weight \(w\), coordinates in the list, and any two such surfaces with the same coordinates are normally isotopic, as in <a class="ext" href="../index.html#B8d5e026e">[2, Definition OW 3.28]</a>.</p>
+<p>It also shows that every list in the listing comes from coordinates \(x\) and some octagonal almost normal surface of weight \(w\) with piece coordinates \(x\), as in <a class="ext" href="../index.html#B08cac9bb">[2, Definition OW 3.27]</a>.</p>
+<p>This completes the three parts.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/NormalSurface/Gluing/Proofs.lean:17–75</span></summary><pre><code> by
+  have hD : ∀ (t : ℕ) (g : TetrahedralGluing (Fin t)), TopManifold.IsClosedManifold 3 g.space →
+      g.IsCellDictionary := fun t g hM =&gt;
+    g.isCellDictionary (g.hasNoReversedEdge_of_isClosedManifold hM)
+  refine ⟨⟨fun t =&gt; 12 * solutionBound 1 (16 * t), computable_weightBound, ?_⟩,
+    ⟨fun c =&gt; Part.some (sphereSearch c), computable_sphereSearch.partrec, ?_⟩,
+    ⟨coordinateSearch, computable_coordinateSearch, ?_⟩⟩
+  · intro t g hM hN h
+    obtain ⟨x, hx, hi⟩ := (hD t g hM).exists_indecomposable_of_sphere
+      (g.hasNoReversedEdge_of_isClosedManifold hM) hN h
+    exact (hD t g hM).exists_sphere_of_indecomposable hx hi
+  · intro t g hM hN
+    exact ⟨_, Part.mem_some _, (hD t g hM).sphereSearch_eq_true_iff
+      (g.hasNoReversedEdge_of_isClosedManifold hM) hN⟩
+  · intro t g w hM
+    exact (hD t g hM).coordinateSearch_spec hM w</code></pre></details>
+<p>The next two theorems concern the recognition problem itself. Decidability is due to Rubinstein (1995) and Thompson (1994), and membership in NP to Schleimer (2004), after Ivanov (2001) for zero-efficient triangulations.</p>
+<div class="res theorem" id="r-Be3473ad0"><p class="rhead"><b>Theorem C <span class="alt">(Theorem OW 3.43)</span>.</b></p><div class="stmt"><p>There is a partial recursive function \(f\), from pairs \((n,L)\) of a natural number and a list of lists of natural numbers to truth values, with the following property. For every \((n,L)\) that encodes a triangulated closed 3-manifold, \(f(n,L)\) is defined, and it is true if and only if \(|(n,L)|\) is homeomorphic to \(S^3\).</p></div></div><p class="note"><p>Nothing is claimed about inputs that do not encode a triangulated closed 3-manifold. The inputs are finite simplicial complexes. Face pairings form a broader class, and the second barycentric subdivision turns a face pairing of a manifold into a simplicial complex. The same statement appears as <a class="ext" href="../index.html#B38f10666">[2, Theorem OW 3.41]</a>.</p></p><p class="srcl"><span class="lead">See more.</span> Scharlemann (2003), Thin position in the theory of classical knots, pdf p. 35.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Rubinstein, in lectures in 1992 published in 1995; Thompson (1994) gave a different proof, using thin position. The statement here expresses the algorithm as a partial recursive function on encoded triangulations.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>This is the same statement as <a class="ext" href="../index.html#B38f10666">[2, Theorem OW 3.41]</a>. There is a partial function \(f\) from pairs \((n,L)\) of a natural number and a list of lists of natural numbers to booleans that is partial recursive. For every \((n,L)\) that encodes a triangulated closed 3-manifold, there is a boolean \(b\) with two properties. The value \(f(n,L)\) is defined and equals \(b\). The value \(b\) is true if and only if the realisation \(|(n,L)|\) is homeomorphic to \(S^3\).</p></div><p class="src"><a href="../index.html#Be3473ad0">Open Theorem OW 3.43 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement and proof · <code>Manifold3.exists_algorithm_sphere_recognition_proved</code> <span class="loc">Canon/Manifold3/SphereRecognition/Proofs.lean:25–51</span></summary><pre><code>/-- Rubinstein–Thompson: the 3-sphere is recognised by an algorithm.
+
+Route: the listed tetrahedra are glued to a gluing with homeomorphic space
+(`NormalSurfaces.exists_gluing_of_isTriangulatedClosedManifold`), which is crushed along normal
+spheres that are no vertex links until none is left (`NormalSurfaces.crushLoop_spec`, from the
+theorem of Jaco and Rubinstein on one step, `NormalSurfaces.isSoundStep`).  A piece left over is a
+sphere exactly when it has an almost normal sphere: one direction is
+`NormalSurfaces.homeomorph_sphere_of_almostNormal_sphere_proved`, the other, Thompson's theorem, is
+`NormalSurfaces.exists_octagonal_sphere_of_homeomorph_sphere`.  Such a sphere is found among the
+bounded coordinates
+(`TetrahedralGluing.IsCellDictionary.sphereSearch_eq_true_iff`).  Departures: crushing takes the
+place of a maximal family of disjoint normal spheres (Kneser, Haken) and of the description of the
+pieces between them, a sweep by growing sets of vertices (`NormalSurfaces.exists_linked_top`) that
+of thin position and its incompressible thin spheres; the homology is replaced by the exactness of
+the edge cocycles modulo two and three, the orientability by signs of the tetrahedra, and a piece
+with two vertices has a tubed sphere (`NormalSurfaces.exists_almostNormal_sphere_of_two_vertices`),
+so that the search is for octagons alone. -/
+theorem exists_algorithm_sphere_recognition_proved :
+    ∃ f : ℕ × List (List ℕ) →. Bool, Partrec f ∧
+      ∀ c : ℕ × List (List ℕ), IsTriangulatedClosedManifold c →
+        ∃ b : Bool, b ∈ f c ∧
+          (b = true ↔
+            Nonempty (tetrahedraSpace c ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :=
+  NormalSurfaces.exists_algorithm_sphere_recognition_of NormalSurfaces.isSoundStep
+    ⟨@NormalSurfaces.homeomorph_sphere_of_almostNormal_sphere_proved,
+      fun g _ hM _ hN hv h =&gt;
+        NormalSurfaces.exists_octagonal_sphere_of_homeomorph_sphere g hM hN hv h⟩</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The algorithm crushes the gluing of the listed tetrahedra along normal spheres that are not vertex links until none is left. Crushing is sound by <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>. It then searches what remains for octagonal almost normal spheres. Such a sphere detects the 3-sphere by <a class="own" href="#r-B258a3922">Theorem OW 1.48</a>, and a one-vertex gluing of the 3-sphere that satisfies condition (V) contains one by <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>. The general construction that combines these inputs is described in Section 6 and is not set out here in full.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The statement follows from the general construction of the algorithm <a class="ref leanonly">NormalSurfaces.exists_algorithm_sphere_recognition_of</a>, which takes two inputs.</p>
+<p>The first input says that a crushing step is sound, as in <a class="ext" href="../index.html#B63b0ae8e">[2, Definition OW 2.59]</a>, and this is <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>.</p>
+<p>The second input is a pair of statements on gluings without normal spheres other than vertex links, as in <a class="ref leanonly">NormalSurfaces.HasZeroEfficientTheory</a>.</p>
+<p>The first says that an almost normal 2-sphere gives the 3-sphere, and this is <a class="own" href="#r-B258a3922">Theorem OW 1.48</a>.</p>
+<p>The second says that the 3-sphere, for such a gluing with one vertex, contains an octagonal almost normal 2-sphere.</p>
+<p>This is <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>, applied to the closed manifold, the hypothesis on normal spheres, the one vertex and the homeomorphism.</p>
+<p>The construction crushes the gluing of the listed tetrahedra along normal spheres that are not vertex links until none is left.</p>
+<p>Then it searches for octagonal almost normal spheres in the bounded coordinates of what remains.</p>
+<p>It applies to encodings of triangulated closed 3-manifolds, as in <a class="ext" href="../index.html#Bcc49030d">[2, Definition OW 3.36]</a>, whose realisation is as in <a class="ext" href="../index.html#B3303335c">[2, Definition OW 3.35]</a>.</p>
+<p>Its output is true exactly when that realisation is homeomorphic to the 3-sphere.</p><span class="qed">∎</span></div></details>
+<div class="res theorem" id="r-Ba3256be3"><p class="rhead"><b>Theorem D <span class="alt">(Theorem OW 3.44)</span>.</b></p><div class="stmt"><p>The following problem lies in NP. The instances are all words over \(\Gamma'\), encoded by themselves, and the size of a word is its length. A word is a positive instance when it is the code of gluing data \(G\) on some number of tetrahedra such that \(|G|\) is homeomorphic to \(S^3\).</p></div></div><p class="note"><p>Words that do not write gluing data are negative instances, and so are codes of gluing data whose space is not a closed manifold. Singular gluings are permitted as inputs, which makes simplicial complexes a special case. The same statement is recorded as <a class="ext" href="../index.html#B8cf5ca59">[2, Theorem OW 3.42]</a>.</p></p><p class="srcl"><span class="lead">See more.</span> Lackenby (2020), Algorithms in 3-manifold theory, pdf p. 35.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Schleimer (2004), in a paper formally published in 2011; Ivanov (2001) had proved it for zero-efficient triangulations, and Ivanov (2008) gave a different proof. The statement here spells out the encoding, taking all words over a fixed alphabet as instances and measuring size by word length.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>This is the same statement as <a class="ext" href="../index.html#B8cf5ca59">[2, Theorem OW 3.42]</a>. Let \(\Gamma'\) be the alphabet of the codes of gluing data. The problem of recognising the 3-sphere lies in NP for the following data. The instances are all words over \(\Gamma'\), with the identity as the encoding and the length of a word as its size. The positive instances are the words \(w\) for which there are a natural number \(n\) and gluing data \(G\) on \(n\) tetrahedra with code \(w\) whose space \(|G|\) is homeomorphic to \(S^3\). See <a class="ext" href="../index.html#B508a1ad4">[2, Definition OW 3.40]</a>, <a class="ext" href="../index.html#Bd2a4c269">[2, Definition OW 3.3]</a> and <a class="ext" href="../index.html#B8715a27b">[2, Definition OW 3.4]</a>.</p></div><p class="src"><a href="../index.html#Ba3256be3">Open Theorem OW 3.44 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Manifold3.inNP_sphere_recognition_proved</code> <span class="loc">Canon/Manifold3/SphereRecognition/Proofs.lean:53–85</span></summary><pre><code>/-- **Schleimer, Ivanov: recognising the 3-sphere lies in NP.**
+
+Route: Schleimer's proof guesses short normal and almost normal spheres, crushes along the former
+and follows the normalisation of the latter.  Here too a certificate is a chain of crushings
+(`NormalSurfaces.exists_sphereChain`), which is read in polynomial time
+(`NormalSurfaces.inNP_sphere_of_chains`).  For the results that the cited proof takes from others:
+
+* where normal spheres other than the vertex links exist, one of them is short: a union of spheres
+  that does not close has an extreme crushing sphere, or a component with one vertex whose only
+  normal sphere is the link (`NormalSurfaces.exists_extreme_crushingSphere_or_component`), and
+  extreme solutions have coordinates of short binary length
+  (`NormalSurfaces.IsExtremeSolution.apply_le_factorial`);
+* a crushing step keeps being a union of spheres both ways (`NormalSurfaces.isSoundStep`);
+* a 3-sphere with one vertex and no normal sphere but the link has an almost normal sphere, which
+  is Thompson's theorem (`NormalSurfaces.exists_octagonal_sphere_of_homeomorph_sphere`).
+
+Departures: the octagonal sphere is not normalised.  The tetrahedron with the octagon is subdivided,
+which makes the sphere normal, and is crushed in turn (`NormalSurfaces.exists_octagon_descent`).
+The chain ends at gluings that close: a growth of spent faces reaches every edge, so that each
+component is two balls with one sphere (`NormalSurfaces.isSphereUnion_of_closes`).  Where the cited
+proof counts the components of a surface by counting orbits of pairings, a step here carries a
+witness modulo a number that its solution is extreme, which gives connectedness
+(`NormalSurfaces.isExtremeSolution_of_certificate`, `NormalSurfaces.exists_isStepList`).  Where it
+computes the homology, a step carries witnesses that the edge cocycles modulo two and three are
+exact (`NormalSurfaces.exists_exactnessCertificate`). -/
+theorem inNP_sphere_recognition_proved :
+    Complexity.InNP (id : List Γ' → List Γ') List.length
+      {w | ∃ (n : ℕ) (G : PartialGluing n), G.code = w ∧
+        Nonempty (G.space ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)} :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A certificate describes a chain of crushings along short normal spheres. The proof uses the soundness of crushing, <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>, and the existence of an octagonal almost normal sphere in a one-vertex gluing of the 3-sphere that satisfies condition (V), <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>. It also uses a step, not set out here, which shows that a closed manifold whose gluing meets a certain closing condition is a union of 3-spheres. Section 6 describes how the inputs fit together.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The statement follows from the general construction <a class="ref leanonly">NormalSurfaces.inNP_sphere_recognition_of</a>, which takes three inputs.</p>
+<p>The first input is the soundness of a crushing step, <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>, as in <a class="ext" href="../index.html#B63b0ae8e">[2, Definition OW 2.59]</a>.</p>
+<p>The second input says that a closed manifold glued from tetrahedra that closes is a union of 3-spheres, and this is <a class="ref leanonly">NormalSurfaces.isSphereUnion_of_closes</a>.</p>
+<p>The third input says that the 3-sphere, for a gluing with one vertex whose normal spheres are all vertex links, contains an octagonal almost normal 2-sphere.</p>
+<p>This is <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>.</p>
+<p>The construction certifies that gluing data <a class="ext" href="../index.html#Bd2a4c269">[2, Definition OW 3.3]</a> has a space homeomorphic to the 3-sphere, by a chain of crushings along short normal spheres.</p>
+<p>The resulting problem lies in NP, as in <a class="ext" href="../index.html#B508a1ad4">[2, Definition OW 3.40]</a>, for the codes of <a class="ext" href="../index.html#B354cb749">[2, Definition OW 3.6]</a> and the spaces of <a class="ext" href="../index.html#B8715a27b">[2, Definition OW 3.4]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/SphereRecognition/Proofs.lean:53–85</span></summary><pre><code>  NormalSurfaces.inNP_sphere_recognition_of NormalSurfaces.isSoundStep
+    (fun _ h hM hC =&gt; NormalSurfaces.isSphereUnion_of_closes h hM hC)
+    fun g _ hM _ hN hv h =&gt;
+      NormalSurfaces.exists_octagonal_sphere_of_homeomorph_sphere g hM hN hv h</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Almost normal spheres and the 3-sphere</h2>
+<p>The statements of Section 3 leave us to connect a single surface with the topology of the whole manifold, and this is the first stage. It is carried out in <a class="ext" href="../index.html#paper-ow-almost-normal">[1]</a>. Both directions use a combinatorial model of a surface in a gluing. A <em>state</em>, <a class="ext" href="../index.html#Bc90d3d56">[1, Definition OW 1.20]</a>, colours points on the edges of the tetrahedra and divides the coloured points of each face into regions. A <em>band</em>, <a class="ext" href="../index.html#B6b89a952">[1, Definition OW 1.26]</a>, joins two regions of a face.</p>
+<p>We begin with the passage from a surface to the manifold. A state <em>shrinks</em> to another by shrinking bands and vanishing steps, <a class="ext" href="../index.html#Bf9891a19">[1, Definition OW 1.43]</a>. The aim is to reach a state with zones at corners, <a class="ext" href="../index.html#Bdee2b723">[1, Definition OW 1.44]</a>. In that situation <a class="ext" href="../index.html#Bf4c6a1ef">[1, Proposition OW 1.47]</a> shows that the division has a ball side.</p>
+<div class="res theorem" id="r-B258a3922"><p class="rhead"><b>Theorem OW 1.48.</b></p><div class="stmt"><p>Let \(g\) be a gluing of \(n\) tetrahedra such that \(|g|\) is a connected closed 3-manifold that has an orientation. Suppose that \(g\) satisfies condition (V) and that \(|g|\) contains an almost normal sphere with no tube between parallel discs. Then \(|g|\) is homeomorphic to \(S^3\).</p></div></div><p class="note"><p>The hypothesis that \(|g|\) has an orientation is not used in the proof.</p></p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by J. H. Rubinstein, who presented it in lectures in 1992 and published it in <em>An algorithm to recognize the 3-sphere</em> (1995); A. Thompson gave another proof, for octagonal almost normal spheres, in <em>Thin position and the recognition problem for \(S^3\)</em> (1994).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number and \(g\) a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\). Suppose that \(|g|\) is connected. Suppose that \(|g|\) is a closed 3-manifold. Suppose that there is an orientation of \(|g|\) in dimension 3. Suppose that every normal surface \(S\) in \(|g|\) that is homeomorphic to \(S^2\) is the vertex link of some vertex \(v\). Suppose that there is a subset \(S\subseteq|g|\) that is an almost normal surface, has no tube between parallel discs, and is homeomorphic to \(S^2\). Then \(|g|\) is homeomorphic to \(S^3\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The hypothesis that \(|g|\) has an orientation is unused.</p><p class="src"><a href="../index.html#B258a3922">Open Theorem OW 1.48 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>NormalSurfaces.homeomorph_sphere_of_almostNormal_sphere_proved</code> <span class="loc">Canon/NormalSurfaces/ZeroEfficient/Proofs/AlmostNormalGivesSphere.lean:32–56</span></summary><pre><code>/-- **An almost normal sphere gives the 3-sphere.**
+
+Route: the cited proof pushes the sphere off itself by isotopies that lower its weight, always
+in one direction, until it is normal, hence a vertex link, or small, so the manifold is the product
+of the sphere with an interval and small balls.  Departures: the sphere is read as a state of
+coloured points on the edges with regions in the faces, or, when it has a tube, whose discs are
+of two types by hypothesis, replaced by the
+sphere round an edge with two vertices (`NormalSurfaces.exists_state_shrinks`); each side shrinks
+by bands in the faces and by vanishing steps, and a band removes a ball met in one or two discs,
+a vanishing step a ball apart from the rest (`NormalSurfaces.State.IsShrinkingBand.hasBallSide`,
+`NormalSurfaces.State.IsVanishing.hasBallSide`), down to zones at corners, which make balls round
+vertices (`NormalSurfaces.State.HasCornerZones.hasBallSide`); two connected sides of balls make
+the 3-sphere (`NormalSurfaces.State.nonempty_homeomorph_sphere`).  Orientability is not used. -/
+theorem homeomorph_sphere_of_almostNormal_sphere_proved {n : ℕ}
+    (g : TetrahedralGluing (Fin n)) [ConnectedSpace g.space]
+    (hM : TopManifold.IsClosedManifold 3 g.space)
+    (_hO : Nonempty (TopManifold.Orientation 3 g.space))
+    (hN : ∀ S : Set g.space, g.IsNormalSurface S →
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → ∃ v, g.IsVertexLink v S)
+    (hS : ∃ S : Set g.space, g.IsAlmostNormalSurface S ∧ ¬ g.HasParallelTube S ∧
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
+    Nonempty (g.space ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The almost normal sphere is read as a state. A step not set out here shows that this state and its dual, which exchanges the two sides, are connected with nonempty sides, and that each of them shrinks to a state with zones at corners, <a class="ext" href="../index.html#Bdee2b723">[1, Definition OW 1.44]</a>. If the sphere has a tube, its two discs are of different types by hypothesis, and the state is replaced by that of a sphere round an edge with two vertices. Then <a class="ext" href="../index.html#Bf4c6a1ef">[1, Proposition OW 1.47]</a> is applied to each of the two sides. Informally, the manifold is seen to consist of two balls that meet along a sphere.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(S\) be an almost normal 2-sphere without a tube between parallel discs, as in <a class="ext" href="../index.html#Bb2b05549">[2, Definition OW 3.22]</a> and <a class="ext" href="../index.html#Bc2f5e447">[2, Definition OW 3.23]</a>.</p>
+<p>The idea is to read \(S\) as a state and to shrink the two sides of it to small balls.</p>
+<p>By <a class="ref leanonly">NormalSurfaces.exists_state_shrinks</a>, applied to the hypotheses on \(g\) and to \(S\), there are an order \(N\), a state \(Z\) and two states \(W\) and \(W'\).</p>
+<p>The state \(Z\) and its dual <a class="ref leanonly">NormalSurfaces.State.dual</a> are connected, with nonempty sides.</p>
+<p>The state \(Z\) shrinks to \(W\), and its dual shrinks to \(W'\), where both \(W\) and \(W'\) have zones at corners, as in <a class="ext" href="../index.html#Bf9891a19">[1, Definition OW 1.43]</a> and <a class="ext" href="../index.html#Bdee2b723">[1, Definition OW 1.44]</a>.</p>
+<p>If the sphere has a tube, then by hypothesis its discs are of two types, and the lemma replaces the state by the sphere round an edge with two vertices.</p>
+<p>By <a class="ext" href="../index.html#Bf4c6a1ef">[1, Proposition OW 1.47]</a>, applied once to each side, each side of \(Z\) consists of balls.</p>
+<p>Then <a class="ref leanonly">NormalSurfaces.State.nonempty_homeomorph_sphere</a>, which says that a state with two connected ball sides makes the 3-sphere, gives the homeomorphism of \(|g|\) with the 3-sphere.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/NormalSurfaces/ZeroEfficient/Proofs/AlmostNormalGivesSphere.lean:32–56</span></summary><pre><code> by
+  obtain ⟨N, Z, W, W', hc, hc', hne, hne', hW, hz, hW', hz'⟩ := exists_state_shrinks hM hN hS
+  exact State.nonempty_homeomorph_sphere hM hc hc' hne hne'
+    (State.Shrinks.hasBallSide hM hW hz) (State.Shrinks.hasBallSide hM hW' hz')</code></pre></details>
+<p>For the converse, suppose that \(|g|\) is the 3-sphere. The argument sweeps the space by a subdivision with an injective height function, <a class="ext" href="../index.html#B163f47a8">[1, Proposition OW 1.62]</a>. For a gluing with one vertex, a sweep of a swept skeleton exists by <a class="ext" href="../index.html#B86253d66">[1, Proposition OW 1.63]</a>. A spherical state at the top of the sweep is linked to the empty state by steps and similarities, <a class="ext" href="../index.html#Bd7c9812a">[1, Proposition OW 1.64]</a>.</p>
+<p>A <em>reduction</em> of a state is a bigon fill after at most one flip, <a class="ext" href="../index.html#B46eb90b0">[1, Definition OW 1.34]</a>. One may ask whether two reductions of the same spherical state can always be linked through states of smaller weight. In the setting of <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>, this fails for some spherical state, by <a class="ext" href="../index.html#B63c014c8">[1, Proposition OW 1.65]</a>. Informally, reductions are not confluent, and the obstruction to confluence is what produces an octagon.</p>
+<div class="res proposition" id="r-Bfb84d605"><p class="rhead"><b>Proposition OW 1.66.</b></p><div class="stmt"><p>Let \(g\) be a gluing of \(n\) tetrahedra such that \(|g|\) is a closed 3-manifold. Suppose that \(g\) satisfies condition (V), that all corners of all tetrahedra give one vertex of \(|g|\), and that \(|g|\) is homeomorphic to \(S^3\). Then \(|g|\) contains an octagonal almost normal sphere.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a case of a theorem of A. Thompson, in <em>Thin position and the recognition problem for \(S^3\)</em> (1994), who reduced to octagons the almost normal spheres of J. H. Rubinstein's algorithm (lectures 1992, published 1995); here the triangulation has only one vertex.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number and \(g\) a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\). Suppose that \(|g|\) is a closed 3-manifold. Suppose that every normal surface \(S\) in \(|g|\) that is homeomorphic to \(S^2\) is the vertex link of some vertex \(v\). Suppose that all corners of all tetrahedra give one vertex, so \(v_{t,a}=v_{t',a'}\) for all \((t,a)\) and \((t',a')\). Suppose that \(|g|\) is homeomorphic to \(S^3\). Then there is a subset \(S\subseteq|g|\) that is an octagonal almost normal surface and is homeomorphic to \(S^2\).</p></div><p class="src"><a href="../index.html#Bfb84d605">Open Proposition OW 1.66 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>NormalSurfaces.exists_octagonal_sphere_of_homeomorph_sphere</code> <span class="loc">Canon/NormalSurfaces/ZeroEfficient/Proofs/SphereContainsAlmostNormal.lean:27–55</span></summary><pre><code>/-- **A 3-sphere with one vertex and no normal sphere but the link contains an octagonal almost
+normal sphere.** -/
+theorem exists_octagonal_sphere_of_homeomorph_sphere {n : ℕ} (g : TetrahedralGluing (Fin n))
+    (hM : TopManifold.IsClosedManifold 3 g.space)
+    (hN : ∀ S : Set g.space, g.IsNormalSurface S →
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → ∃ v, g.IsVertexLink v S)
+    (hv : ∀ p q : Fin n × Fin 4, g.vertex p.1 p.2 = g.vertex q.1 q.2)
+    (h : Nonempty (g.space ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
+    ∃ S : Set g.space, g.IsOctagonalAlmostNormalSurface S ∧
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By <a class="ext" href="../index.html#B63c014c8">[1, Proposition OW 1.65]</a> there is a spherical state with two reductions that are not linked below its weight. If the state has a bigon fill, <a class="ext" href="../index.html#B12528258">[1, Definition OW 1.33]</a>, then any two of its reductions are linked below its weight, so this case does not occur. The argument here uses two facts: two bigon fills of the same spherical state are linked, and so are a bigon fill of a state and a bigon fill reached after one flip, <a class="ext" href="../index.html#Bb85dcdfe">[1, Definition OW 1.32]</a>. Suppose now that the state has no bigon fill. If no step starts at it, its reductions are again linked, by condition (V) and the one-vertex hypothesis, so this does not occur either. In the remaining case, since the two reductions are not linked, some curve meets an edge at two places, and all such meetings are those of one curve. Such a spherical state gives an octagonal almost normal sphere. The proofs of the linking facts and of this last step are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The gluing reverses no edge, by <a class="ref leanonly">TetrahedralGluing.hasNoReversedEdge_of_isClosedManifold</a>.</p>
+<p>By <a class="ext" href="../index.html#B63c014c8">[1, Proposition OW 1.65]</a>, there are an order \(N\), a spherical state \(x\) and two reductions \(a\) and \(b\) of \(x\) that are not linked below the weight of \(x\).</p>
+<p>The 3-sphere is nonempty, so \(g\) has a tetrahedron \(t\).</p>
+<p>We first note two facts on fills of bigons, as in <a class="ext" href="../index.html#B12528258">[1, Definition OW 1.33]</a>.</p>
+<p>For any spherical state \(y\), two fills of bigons of \(y\) are linked below the weight of \(y\), by <a class="ref leanonly">NormalSurfaces.State.linkedBelow_bigonFills</a>.</p>
+<p>If \(y\) has a flip to \(z\), a bigon fill of \(y\) and a bigon fill of \(z\) are linked below the weight of \(y\), by <a class="ref leanonly">NormalSurfaces.State.linkedBelow_of_flip_bigonFill</a>, as in <a class="ext" href="../index.html#Bb85dcdfe">[1, Definition OW 1.32]</a>.</p>
+<p>We now split into two cases.</p>
+<p>In the first case, the state \(x\) has a bigon fill.</p>
+<p>Then <a class="ref leanonly">NormalSurfaces.State.linkedBelow_of_bigonFill</a> shows that any two reductions of \(x\) are linked below its weight.</p>
+<p>This contradicts the choice of \(a\) and \(b\), so this case does not occur.</p>
+<p>In the second case, \(x\) has no bigon fill.</p>
+<p>By <a class="ref leanonly">NormalSurfaces.State.linkedBelow_or_crossesTwice</a>, either \(a\) and \(b\) are linked below the weight, or the state has four properties, which we use below.</p>
+<p>The first alternative is excluded by the choice of \(a\) and \(b\).</p>
+<p>To apply the lemma we must treat the case where no step starts at \(x\), that is, where \(x\) is both a closed state and an open state.</p>
+<p>By <a class="ref leanonly">NormalSurfaces.State.forall_not_step_iff</a>, this is the case exactly when no step starts at \(x\).</p>
+<p>In this case, <a class="ref leanonly">NormalSurfaces.State.linkedBelow_of_isClosed_of_isOpen</a> shows that two reductions of the closed open spherical state are linked below its weight.</p>
+<p>It uses that normal 2-spheres are vertex links and that \(g\) has one vertex.</p>
+<p>So the second alternative holds.</p>
+<p>The second alternative says that some curve meets an edge at two places, and that all such meetings are those of one curve.</p>
+<p>By <a class="ref leanonly">NormalSurfaces.State.exists_octagonal_sphere_of_crossesTwice</a>, such a spherical state gives an octagonal almost normal 2-sphere, as in <a class="ext" href="../index.html#Be1186ce2">[2, Definition OW 3.24]</a>.</p>
+<p>This is the sphere we were to find.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/NormalSurfaces/ZeroEfficient/Proofs/SphereContainsAlmostNormal.lean:27–55</span></summary><pre><code> by
+  have hrev := g.hasNoReversedEdge_of_isClosedManifold hM
+  obtain ⟨N, x, a, b, hx, ha, hb, hne⟩ := exists_not_linkedBelow g hM hN hv h
+  obtain ⟨t, -⟩ : ∃ t : Fin n, True := by
+    obtain ⟨⟨⟨t, -⟩⟩⟩ : Nonempty g.space :=
+      ((NormedSpace.sphere_nonempty.2 zero_le_one).to_subtype).map h.some.symm
+    exact ⟨t, trivial⟩
+  have hone : ∀ {y a b : State g N}, y.IsSpherical → y.BigonFill a → y.BigonFill b →
+      State.LinkedBelow y.weight a b := fun hy =&gt; State.linkedBelow_bigonFills hrev hy
+  have hflip : ∀ {y z a b : State g N}, y.Flip z → y.BigonFill a → z.BigonFill b →
+      State.LinkedBelow y.weight a b := fun hf ha hb =&gt;
+    State.linkedBelow_of_flip_bigonFill hone hrev hf ha hb
+  by_cases hbig : ∃ c, x.BigonFill c
+  · obtain ⟨c, hc⟩ := hbig
+    exact absurd (State.linkedBelow_of_bigonFill hone hflip hx hc ha hb) hne
+  obtain ⟨hn, h3, hex, ho⟩ := (State.linkedBelow_or_crossesTwice hrev hx (not_exists.1 hbig) hone
+    hflip (fun hs A B =&gt; State.linkedBelow_of_isClosed_of_isOpen hrev hN
+      (fun s a =&gt; hv (s, a) (t, 0)) hone (State.forall_not_step_iff.1 hs).1
+      (State.forall_not_step_iff.1 hs).2 hx) ha hb).resolve_left hne
+  exact State.exists_octagonal_sphere_of_crossesTwice hrev hx hn h3 hex ho</code></pre></details>
+<p>The one-vertex condition is removed at the cost of allowing a tube in the conclusion.</p>
+<div class="res theorem" id="r-B53aa949f"><p class="rhead"><b>Theorem OW 1.67.</b></p><div class="stmt"><p>Let \(g\) be a gluing of \(n\) tetrahedra such that \(|g|\) is a connected closed 3-manifold that has an orientation. Suppose that \(g\) satisfies condition (V) and that \(|g|\) is homeomorphic to \(S^3\). Then \(|g|\) contains an almost normal sphere with no tube between parallel discs.</p></div></div><p class="note"><p>The hypothesis that \(|g|\) has an orientation is not used in the proof.</p></p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by J. H. Rubinstein, who presented it in lectures in 1992 and published it in <em>An algorithm to recognize the 3-sphere</em> (1995); A. Thompson gave another proof, by thin position, in <em>Thin position and the recognition problem for \(S^3\)</em> (1994).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number and \(g\) a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\). Suppose that \(|g|\) is connected. Suppose that \(|g|\) is a closed 3-manifold. Suppose that there is an orientation of \(|g|\) in dimension 3. Suppose that every normal surface \(S\) in \(|g|\) that is homeomorphic to \(S^2\) is the vertex link of some vertex \(v\). Suppose that \(|g|\) is homeomorphic to \(S^3\). Then there is a subset \(S\subseteq|g|\) that is an almost normal surface, has no tube between parallel discs, and is homeomorphic to \(S^2\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The hypothesis that \(|g|\) has an orientation is unused.</p><p class="src"><a href="../index.html#B53aa949f">Open Theorem OW 1.67 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>NormalSurfaces.exists_almostNormal_sphere_of_homeomorph_sphere_proved</code> <span class="loc">Canon/NormalSurfaces/ZeroEfficient/Proofs/SphereContainsAlmostNormal.lean:57–88</span></summary><pre><code>/-- **The 3-sphere contains an almost normal sphere.**
+
+Route: the cited proof puts the edges in thin position for the distance from the vertex and
+compresses a widest level sphere.  Departures: instead of a height function and thin position, a
+subdivision is swept by growing sets of its vertices, each stage read as a state of coloured points
+on the edges with regions in the faces (`NormalSurfaces.exists_linked_top`).  The states are
+reduced by filling bigons after at most one flip; were this confluent modulo flips and moved ends,
+the first and the last stage would reduce alike (`NormalSurfaces.exists_not_linkedBelow`).  Bigons
+always give confluence (`NormalSurfaces.State.linkedBelow_bigonFills`,
+`NormalSurfaces.State.linkedBelow_of_flip_bigonFill`), and so do parallel vertex links
+(`NormalSurfaces.State.linkedBelow_of_isClosed_of_isOpen`); the state left has a curve that crosses
+an edge twice and gives an octagonal sphere
+(`NormalSurfaces.State.exists_octagonal_sphere_of_crossesTwice`).  With several vertices the tube
+between two links is the sphere (`NormalSurfaces.exists_almostNormal_sphere_of_two_vertices`).
+Orientability is not used. -/
+theorem exists_almostNormal_sphere_of_homeomorph_sphere_proved {n : ℕ}
+    (g : TetrahedralGluing (Fin n)) [ConnectedSpace g.space]
+    (hM : TopManifold.IsClosedManifold 3 g.space)
+    (_hO : Nonempty (TopManifold.Orientation 3 g.space))
+    (hN : ∀ S : Set g.space, g.IsNormalSurface S →
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → ∃ v, g.IsVertexLink v S)
+    (h : Nonempty (g.space ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
+    ∃ S : Set g.space, g.IsAlmostNormalSurface S ∧ ¬ g.HasParallelTube S ∧
+      Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Suppose first that all corners lie at one vertex, in the sense of <a class="ext" href="../index.html#B14df675d">[2, Definition OW 3.2]</a>. Then <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a> gives an octagonal almost normal sphere. An octagon is a permitted exceptional piece, so the sphere is almost normal, and it has no tube between parallel discs. If two corners lie at different vertices, then some tetrahedron has corners at two vertices, and the links of these vertices, joined by a tube, give the sphere. The details of this case are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We split into two cases according to whether all corners of all tetrahedra lie at one vertex, as in <a class="ext" href="../index.html#B14df675d">[2, Definition OW 3.2]</a>.</p>
+<p>Suppose first that all corners lie at one vertex.</p>
+<p>By <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>, there is an octagonal almost normal 2-sphere \(S\).</p>
+<p>By <a class="ref leanonly">NormalSurfaces.not_hasParallelTube_of_isOctagonalAlmostNormalSurface</a>, such a surface has no tube between parallel discs, as in <a class="ext" href="../index.html#Bc2f5e447">[2, Definition OW 3.23]</a>.</p>
+<p>Unfolding the definition <a class="ext" href="../index.html#Be1186ce2">[2, Definition OW 3.24]</a>, we obtain a tetrahedron \(t_0\), an octagon \(A\) and a union \(B\) of normal discs with \(S_{t_0}=A\cup B\).</p>
+<p>The other tetrahedra have parts that are unions of normal discs.</p>
+<p>Since an octagon is a permitted first piece in <a class="ext" href="../index.html#Bb2b05549">[2, Definition OW 3.22]</a>, the same data show that \(S\) is almost normal.</p>
+<p>So \(S\) is an almost normal 2-sphere without a tube between parallel discs.</p>
+<p>Suppose now that two corners lie at different vertices.</p>
+<p>Then <a class="ref leanonly">NormalSurfaces.exists_almostNormal_sphere_of_two_vertices</a>, which applies to the connected closed gluing, gives an almost normal 2-sphere without a tube between parallel discs.</p>
+<p>The orientation hypothesis is not used.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/NormalSurfaces/ZeroEfficient/Proofs/SphereContainsAlmostNormal.lean:57–88</span></summary><pre><code> by
+  by_cases hv : ∀ p q : Fin n × Fin 4, g.vertex p.1 p.2 = g.vertex q.1 q.2
+  · obtain ⟨S, hoct, hsphere⟩ := exists_octagonal_sphere_of_homeomorph_sphere g hM hN hv h
+    have hnpar := not_hasParallelTube_of_isOctagonalAlmostNormalSurface hoct
+    obtain ⟨t₀, A, B, hA, hS⟩ := hoct
+    exact ⟨S, ⟨t₀, A, B, Or.inl hA, hS⟩, hnpar, hsphere⟩
+  · simp only [not_forall] at hv
+    obtain ⟨p, q, hpq⟩ := hv
+    exact exists_almostNormal_sphere_of_two_vertices g hM hpq</code></pre></details>
+<p>Together, <a class="own" href="#r-B258a3922">Theorem OW 1.48</a> and <a class="own" href="#r-B53aa949f">Theorem OW 1.67</a> prove Theorem A, <a class="own" href="#r-B9f18a318">Theorem OW 3.32</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Finite search and crushing</h2>
+<p>The first stage leaves two problems on the way to an algorithm: an almost normal sphere must be found by a finite search, and condition (V) must be arranged. Both are solved in <a class="ext" href="../index.html#paper-ow-recognition">[2]</a>.</p>
+<p><em>From surfaces to integers.</em> A piece of a given type leaves a definite number of arcs around each corner of each face, <a class="ext" href="../index.html#B1172e95a">[2, Definition OW 2.2]</a>. Summing over the pieces gives the arc sum, <a class="ext" href="../index.html#B53cc07b2">[2, Definition OW 2.3]</a>. The matching equations require that glued faces carry equally many arcs around glued corners; they are linear equations in the piece coordinates, solved in the sense of <a class="ext" href="../index.html#B01debf8f">[2, Definition OW 2.1]</a>. Conversely, coordinates that solve these equations, are compatible and contain at most one octagon are realised by a surface, <a class="ext" href="../index.html#B3084d36a">[2, Proposition OW 2.33]</a>. Surfaces with the same such coordinates are normally isotopic, <a class="ext" href="../index.html#Be3bcadc7">[2, Proposition OW 2.32]</a>. Under suitable conditions, being a sphere can be read off from the coordinates: their cells must be connected and have Euler characteristic two, <a class="ext" href="../index.html#Ba782519b">[2, Proposition OW 2.30]</a>.</p>
+<div class="recall"><p>The <em>dictionary between surfaces and coordinates</em> for \(g\) is a package of nine facts. They include the realisation, isotopy and sphere statements just described. They also concern splitting disconnected coordinates into two nonzero solutions, the bound two on the Euler characteristic, and the way vertex links sit inside connected solutions. The last fact, which excludes certain connected summands of Euler characteristic one, is conditional: it has a vertex-link hypothesis as a premise.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0efeb131">[2, Definition OW 2.34]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\). The <em>dictionary between surfaces and coordinates</em> for \(g\) consists of the following nine conditions, where \(x\), \(c\), \(y\) and \(z\) range over functions \(\{0,\dots,n-1\}\times\{0,\dots,9\}\to\mathbb N\). The matching equations are those of \(g\), and solving them is as in <a class="ext" href="../index.html#B01debf8f">[2, Definition OW 2.1]</a>. Compatibility is as in <a class="ext" href="../index.html#Be68af463">[2, Definition OW 2.26]</a> and \(\omega\) is as in <a class="ext" href="../index.html#B029be04f">[2, Definition OW 2.24]</a>. Inequalities between coordinates hold entry by entry.</p>
+<ol>
+<li>Let \(x\) solve the matching equations, be compatible, and satisfy \(\omega(x)\le1\). Then some \(S\subseteq|g|\) has the piece coordinates \(x\).</li>
+<li>Let \(\omega(x)\le1\) and let \(S,S'\subseteq|g|\) both have the piece coordinates \(x\). Then \(S\) and \(S'\) are normally isotopic.</li>
+<li>Let \(\omega(x)=0\) and let \(S\) have the piece coordinates \(x\). Then \(S\) is a normal surface.</li>
+<li>Let \(\omega(x)=1\) and let \(S\) have the piece coordinates \(x\). Then \(S\) is octagonal almost normal.</li>
+<li>Let \(\omega(x)\le1\) and \(x\neq0\), and let \(S\) have the piece coordinates \(x\). Then \(S\) is homeomorphic to \(S^2\) if and only if the cells of \(x\) are connected and have Euler characteristic \(2\).</li>
+<li>Let \(x\) solve the matching equations, be compatible, satisfy \(\omega(x)\le1\) and \(x\neq0\), and suppose the cells of \(x\) are not connected. Then there are nonzero \(y\) and \(z\) that both solve the matching equations and satisfy \(y+z=x\).</li>
+<li>Let \(c\) solve the matching equations, be compatible, satisfy \(\omega(c)\le1\), have connected cells, and have cells with Euler characteristic \(\chi\). Then \(\chi\le2\).</li>
+<li>Let \(x\) solve the matching equations and have connected cells. Let \(v\in|g|\), let the coordinates \(\mathrm{link}(v)\) of the vertex link at \(v\) be nonzero, and let \(\mathrm{link}(v)\le x\). Then \(\mathrm{link}(v)=x\).</li>
+<li>Suppose the following. Every \(d\) that solves the matching equations, is compatible, has \(\omega(d)=0\), has connected cells, and has cells with Euler characteristic \(2\), equals \(\mathrm{link}(v)\) for some vertex \(v\). Then the following holds. Let \(x\) be a sphere candidate with connected cells. Let \(c\) solve the matching equations, have connected cells, satisfy \(\omega(c)=0\) and \(c\le x\). Then the cells of \(c\) do not have Euler characteristic \(1\).</li></ol>
+<p>A <em>sphere candidate</em> \(x\) solves the matching equations, is compatible, has \(\omega(x)=1\), and has cells with Euler characteristic \(2\). The coordinates \(\mathrm{link}(v)\) are given by <code>linkCoordinates</code> of the library. Normal, octagonal almost normal and normally isotopic are as in <a class="ext" href="../index.html#B21df49f3">[2, Definition OW 3.21]</a>, <a class="ext" href="../index.html#Be1186ce2">[2, Definition OW 3.24]</a> and <a class="ext" href="../index.html#B8d5e026e">[2, Definition OW 3.28]</a>. Piece coordinates, connectedness and Euler characteristic are as in <a class="ext" href="../index.html#B08cac9bb">[2, Definition OW 3.27]</a>, <a class="ext" href="../index.html#B0e2cf73a">[2, Definition OW 2.27]</a> and <a class="ext" href="../index.html#B678c9aef">[2, Definition OW 2.29]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>TetrahedralGluing.IsCellDictionary</code> <span class="loc">Canon/Lemmas/NormalSurface/Gluing/WeightBound.lean:28–67</span></summary><pre><code>/-- The facts on surfaces and cells of coordinates that the weight bound uses. -/
+structure IsCellDictionary : Prop where
+  /-- Admissible coordinates are realised. -/
+  exists_surface : ∀ x : Fin n × Fin 10 → ℕ, SolvesAll g.matchingEquations x → IsCompatible x →
+    octagonCount x ≤ 1 → ∃ S, g.HasPieceCoordinates S x
+  /-- Surfaces with equal admissible coordinates are normally isotopic. -/
+  isotopic : ∀ (x : Fin n × Fin 10 → ℕ) (S S' : Set g.space), octagonCount x ≤ 1 →
+    g.HasPieceCoordinates S x → g.HasPieceCoordinates S' x → g.IsNormallyIsotopic S S'
+  /-- Without an octagon they give normal surfaces. -/
+  isNormal : ∀ (x : Fin n × Fin 10 → ℕ) (S : Set g.space), octagonCount x = 0 →
+    g.HasPieceCoordinates S x → g.IsNormalSurface S
+  /-- With one octagon they give octagonal almost normal surfaces. -/
+  isOctagonal : ∀ (x : Fin n × Fin 10 → ℕ) (S : Set g.space), octagonCount x = 1 →
+    g.HasPieceCoordinates S x → g.IsOctagonalAlmostNormalSurface S
+  /-- A surface is a sphere exactly when its cells are connected with Euler characteristic two. -/
+  sphere_iff : ∀ (x : Fin n × Fin 10 → ℕ) (S : Set g.space), octagonCount x ≤ 1 → x ≠ 0 →
+    g.HasPieceCoordinates S x →
+      (Nonempty (S ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ↔
+        g.IsConnectedCoordinates x ∧ g.HasEulerCharacteristic x 2)
+  /-- Disconnected coordinates split. -/
+  split : ∀ x : Fin n × Fin 10 → ℕ, SolvesAll g.matchingEquations x → IsCompatible x →
+    octagonCount x ≤ 1 → x ≠ 0 → ¬ g.IsConnectedCoordinates x →
+      ∃ y z, y ≠ 0 ∧ z ≠ 0 ∧ SolvesAll g.matchingEquations y ∧
+        SolvesAll g.matchingEquations z ∧ y + z = x
+  /-- Connected cells have Euler characteristic at most two. -/
+  euler_le_two : ∀ (c : Fin n × Fin 10 → ℕ) (χ : ℤ), SolvesAll g.matchingEquations c →
+    IsCompatible c → octagonCount c ≤ 1 → g.IsConnectedCoordinates c →
+      g.HasEulerCharacteristic c χ → χ ≤ 2
+  /-- A vertex link below connected coordinates is all of them. -/
+  eq_of_link_le : ∀ (x : Fin n × Fin 10 → ℕ) (v : g.space), SolvesAll g.matchingEquations x →
+    g.IsConnectedCoordinates x → g.linkCoordinates v ≠ 0 → g.linkCoordinates v ≤ x →
+      g.linkCoordinates v = x
+  /-- When normal spheres are vertex links, the coordinates of an octagonal sphere have no
+  connected summand without octagon of Euler characteristic one. -/
+  euler_ne_one : (∀ d : Fin n × Fin 10 → ℕ, SolvesAll g.matchingEquations d → IsCompatible d →
+      octagonCount d = 0 → g.IsConnectedCoordinates d → g.HasEulerCharacteristic d 2 →
+        ∃ v, d = g.linkCoordinates v) →
+    ∀ x c : Fin n × Fin 10 → ℕ, g.IsSphereCandidate x → g.IsConnectedCoordinates x →
+      SolvesAll g.matchingEquations c → g.IsConnectedCoordinates c → octagonCount c = 0 → c ≤ x →
+        ¬ g.HasEulerCharacteristic c 1</code></pre></details></div>
+<div class="recall"><p>The <em>coordinate search</em> for \((\ell(g),w)\) runs through the lists of \(10n\) natural numbers with entries at most \(24w\), where \(n\) is the number of tetrahedra. It keeps those that pass the matching test and the octagon test and whose doubled weight is \(2w\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B756c9698">[2, Definition OW 2.23]</a></summary><div class="stmt exact"><p>Let \(c\) be a list of natural numbers, the list of numbers of a gluing. Let \(m\) be its first entry, taken to be \(0\) for an empty list. Let \(w\) be a natural number. The <em>coordinate search</em> for \((c,w)\) is the list of those lists \(\ell\) in the box list of \(10m\) and \(24w\), as in <a class="ext" href="../index.html#B45f354d7">[2, Definition OW 2.8]</a>, for which the following three tests are true.</p>
+<ol><li>The matching test of <a class="ext" href="../index.html#B17775ea2">[2, Definition OW 2.14]</a> is true for \(c\) and \(\ell\).</li>
+<li>The octagon test of <a class="ext" href="../index.html#B85f7cf1d">[2, Definition OW 2.15]</a> is true for \(c\) and \(\ell\).</li>
+<li>The doubled weight of \(\ell\) for \(c\), as in <a class="ext" href="../index.html#B135f00ae">[2, Definition OW 2.22]</a>, equals \(2w\).</li></ol>
+<p>The order of the box list is kept. Entries of the lists are at most \(24w\), by the choice of the box.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>NormalSurface.coordinateSearch</code> <span class="loc">Canon/Lemmas/NormalSurface/Gluing/CoordinateSearch.lean:103–106</span></summary><pre><code>/-- The lists that can be the coordinates of an octagonal almost normal surface of weight `w`. -/
+def coordinateSearch (p : List ℕ × ℕ) : List (List ℕ) :=
+  (boxList (10 * p.1.headI) (24 * p.2)).filter fun l =&gt;
+    isMatchingList p.1 l &amp;&amp; (isOctagonalList p.1 l &amp;&amp; (doubleWeightList p.1 l == 2 * p.2))</code></pre></details></div>
+<div class="res proposition" id="r-B698d64ec"><p class="rhead"><b>Proposition OW 2.35.</b></p><div class="stmt"><p>Let \(g\) be a gluing of \(n\) tetrahedra that has the dictionary between surfaces and coordinates, and suppose that \(|g|\) is a closed 3-manifold. Let \(w\in\mathbb N\).</p><ol><li>Every octagonal almost normal surface \(S\) of weight \(w\) has piece coordinates \(x\) whose list lies in the coordinate search for \((\ell(g),w)\). Every octagonal almost normal surface with the piece coordinates \(x\) is normally isotopic to \(S\).</li><li>Every member of the coordinate search for \((\ell(g),w)\) is the list of the piece coordinates of some octagonal almost normal surface of weight \(w\).</li></ol></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\). Suppose \(g\) has the dictionary between surfaces and coordinates of <a class="ext" href="../index.html#B0efeb131">[2, Definition OW 2.34]</a>. Suppose \(|g|\) is a closed \(3\)-manifold, as in <a class="ext" href="../index.html#Bb7beac20">[1, Definition OW 1.9]</a>. Let \(w\) be a natural number. Then the following two statements hold.</p>
+<ol><li>Let \(S\subseteq|g|\) be an octagonal almost normal surface of weight \(w\). Then there is \(x\) such that the list of the coordinates of \(x\), as in <a class="ext" href="../index.html#Be11a1eb8">[2, Definition OW 2.7]</a>, lies in the coordinate search for \((\ell(g),w)\), as in <a class="ext" href="../index.html#B756c9698">[2, Definition OW 2.23]</a>. Moreover \(S\) has the piece coordinates \(x\). Moreover every octagonal almost normal surface \(S'\) with the piece coordinates \(x\) is normally isotopic to \(S\).</li>
+<li>Let \(\ell\) lie in the coordinate search for \((\ell(g),w)\). Then there are \(x\) and an octagonal almost normal surface \(S\) of weight \(w\) with the piece coordinates \(x\) such that \(\ell\) is the list of the coordinates of \(x\).</li></ol></div><p class="src"><a href="../index.html#B698d64ec">Open Proposition OW 2.35 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>TetrahedralGluing.IsCellDictionary.coordinateSearch_spec</code> <span class="loc">Canon/Lemmas/NormalSurface/Gluing/WeightBound.lean:151–177</span></summary><pre><code>/-- **The listed coordinates are those of the octagonal surfaces of a weight.** -/
+theorem IsCellDictionary.coordinateSearch_spec (D : g.IsCellDictionary)
+    (hM : TopManifold.IsClosedManifold 3 g.space) (w : ℕ) :
+    (∀ S : Set g.space, g.IsOctagonalAlmostNormalSurface S → g.surfaceWeight S = w →
+      ∃ x, coordinateList x ∈ coordinateSearch (g.numberList, w) ∧ g.HasPieceCoordinates S x ∧
+        ∀ S' : Set g.space, g.IsOctagonalAlmostNormalSurface S' →
+          g.HasPieceCoordinates S' x → g.IsNormallyIsotopic S S') ∧
+    ∀ l ∈ coordinateSearch (g.numberList, w), ∃ (x : Fin n × Fin 10 → ℕ) (S : Set g.space),
+      coordinateList x = l ∧ g.IsOctagonalAlmostNormalSurface S ∧ g.surfaceWeight S = w ∧
+        g.HasPieceCoordinates S x :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>For the first part, one shows that the search finds the coordinates of every octagonal almost normal surface of its weight; this step is not set out here. The coordinates of a surface are unique and contain at most one octagon, so the isotopy statement in the dictionary <a class="ext" href="../index.html#B0efeb131">[2, Definition OW 2.34]</a> applies to any two surfaces with the coordinates \(x\). The second part is the converse: a list that passes the tests of <a class="ext" href="../index.html#B756c9698">[2, Definition OW 2.23]</a> comes from a surface of the required kind and weight.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the two parts of the conjunction separately.</p>
+<p>For the first part, let \(S\) be an octagonal almost normal surface of weight \(w\), as in <a class="ext" href="../index.html#Be1186ce2">[2, Definition OW 3.24]</a> and <a class="ext" href="../index.html#Bdf059760">[2, Definition OW 3.26]</a>.</p>
+<p>By the lemma that the search finds every octagonal surface of its weight, there are coordinates \(x\) that are in the list of the search <a class="ext" href="../index.html#B756c9698">[2, Definition OW 2.23]</a>.</p>
+<p>The same lemma shows that \(S\) has these piece coordinates \(x\), as in <a class="ext" href="../index.html#B08cac9bb">[2, Definition OW 3.27]</a>.</p>
+<p>The surface \(S\) also has some coordinates \(y\), and an octagon at most once, by the lemma on coordinates of octagonal almost normal surfaces.</p>
+<p>By <a class="ref leanonly">TetrahedralGluing.HasPieceCoordinates.unique</a> the coordinates of a surface are unique, so \(y=x\).</p>
+<p>Now let \(S'\) be another octagonal almost normal surface with the piece coordinates \(x\).</p>
+<p>The dictionary gives that two such surfaces are normally isotopic, as in <a class="ext" href="../index.html#B8d5e026e">[2, Definition OW 3.28]</a>, and this is the second property of the first part.</p>
+<p>For the second part, let \(l\) be a list in the search.</p>
+<p>By <a class="ref leanonly">TetrahedralGluing.mem_coordinateSearch_iff</a>, the search lists exactly the admissible coordinates, so \(l\) is the list of coordinates \(x\) that solve the matching equations.</p>
+<p>The same lemma shows that \(x\) is compatible, has one octagon in all, and has the weight \(w\) in the sense of the doubled weight <a class="ext" href="../index.html#B135f00ae">[2, Definition OW 2.22]</a>.</p>
+<p>The dictionary provides a surface \(S\) with piece coordinates \(x\), because \(x\) solves the equations, is compatible and has at most one octagon in each tetrahedron.</p>
+<p>The dictionary also shows that \(S\) is octagonal almost normal, because \(x\) has exactly one octagon.</p>
+<p>It remains to show that \(S\) has weight \(w\).</p>
+<p>By <a class="ref leanonly">TetrahedralGluing.HasPieceCoordinates.two_mul_surfaceWeight_eq_list</a>, and since \(g\) has no reversed edge, twice the weight of \(S\) is the doubled weight of the list of \(x\).</p>
+<p>Since the doubled weight of \(l\) is \(2w\), we find that twice the weight of \(S\) is \(2w\).</p>
+<p>By <a class="ref leanonly">TetrahedralGluing.surfaceWeight_le_of_hasPieceCoordinates</a> the weight of \(S\) is at most \(12\) times the sum of \(x\), so it is finite.</p>
+<p>Hence the weight is a natural number \(m\), and the equation reads \(2m=2w\) in the natural numbers.</p>
+<p>A direct computation gives \(m=w\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/NormalSurface/Gluing/WeightBound.lean:151–177</span></summary><pre><code> by
+  constructor
+  · intro S hS hw
+    obtain ⟨x, hl, hx⟩ := IsOctagonalAlmostNormalSurface.exists_mem_coordinateSearch g hS hM hw
+    obtain ⟨y, hy, -, -, hoct⟩ := hS.exists_coordinates
+    obtain rfl := HasPieceCoordinates.unique g hx hy
+    exact ⟨x, hl, hx, fun S' _ hS' =&gt; D.isotopic x S S' hoct.le hx hS'⟩
+  · intro l hl
+    obtain ⟨x, rfl, hsol, hoct, hc, -, hw⟩ := (g.mem_coordinateSearch_iff w l).1 hl
+    obtain ⟨S, hS⟩ := D.exists_surface x hsol hc hoct.le
+    refine ⟨x, S, rfl, D.isOctagonal x S hoct hS, ?_, hS⟩
+    have h := hS.two_mul_surfaceWeight_eq_list g (g.hasNoReversedEdge_of_isClosedManifold hM)
+    rw [hw, Nat.cast_mul] at h
+    obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (ne_top_of_le_ne_top (ENat.natCast_ne_top _)
+      (g.surfaceWeight_le_of_hasPieceCoordinates hS))
+    rw [← hm] at h ⊢
+    norm_cast at h ⊢
+    omega</code></pre></details>
+<p>This gives the third part of Theorem B, <a class="own" href="#r-B461e2966">Theorem OW 2.36</a>. For the first part, the weight bound \(\beta(n)\) is twelve times a computable bound on the size of indecomposable solutions, taken with the parameters \(1\) and \(16n\). Under condition (V), the existence of an octagonal almost normal sphere implies the existence of one with indecomposable coordinates, and that sphere obeys the bound. The second part uses a computable search for such spheres. These steps belong to the proof of <a class="own" href="#r-B461e2966">Theorem OW 2.36</a>.</p>
+<p><em>Crushing.</em> When condition (V) fails, the gluing is simplified along a normal sphere that is not a vertex link. The idea of crushing along normal spheres is credited to Casson by Schleimer, and it was developed by Jaco and Rubinstein (2003). The operation deletes the tetrahedra that carry a square and glues the remaining faces along chains of deleted tetrahedra, as described in <a class="ext" href="../index.html#paper-ow-recognition">[2]</a>.</p>
+<div class="recall"><p>A <em>crushing sphere</em> for \(g\) is a compatible solution \(x\) of the matching equations without octagons, whose cells are connected and have Euler characteristic two, and which has a square in some tetrahedron.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb002eba3">[2, Definition OW 2.52]</a></summary><div class="stmt exact"><p>Let \(g\) be a gluing of tetrahedra indexed by \(\{0,\dots,n-1\}\) and \(x\) coordinates on \(\{0,\dots,n-1\}\times\{0,\dots,9\}\). The coordinates \(x\) form a <em>crushing sphere</em> for \(g\) when the following six conditions hold.
+<ol>
+<li>The coordinates \(x\) solve the matching equations of \(g\) (see <a class="ext" href="../index.html#B01debf8f">[2, Definition OW 2.1]</a>.</li>
+<li>The coordinates \(x\) are compatible (see <a class="ext" href="../index.html#Be68af463">[2, Definition OW 2.26]</a>.</li>
+<li>The number of octagons of \(x\) is \(0\) (see <a class="ext" href="../index.html#B029be04f">[2, Definition OW 2.24]</a>.</li>
+<li>The cells of \(x\) are connected.</li>
+<li>The cells of \(x\) have Euler characteristic \(2\).</li>
+<li>There is a tetrahedron \(t\) whose square type for \(x\) is not nothing (see <a class="ext" href="../index.html#Bd1fb07fc">[2, Definition OW 2.51]</a>.</li>
+</ol></p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>NormalSurfaces.IsCrushingSphere</code> <span class="loc">Canon/Lemmas/NormalSurfaces/Crushing/Basic.lean:45–58</span></summary><pre><code>/-- Connected solutions of Euler characteristic two without octagon and with some square. -/
+structure IsCrushingSphere (g : TetrahedralGluing (Fin n)) (x : Fin n × Fin 10 → ℕ) : Prop where
+  /-- The matching equations hold. -/
+  solves : SolvesAll g.matchingEquations x
+  /-- One type of square at most occurs in a tetrahedron. -/
+  compatible : IsCompatible x
+  /-- No octagon occurs. -/
+  octagon : octagonCount x = 0
+  /-- The cells are connected. -/
+  connected : g.IsConnectedCoordinates x
+  /-- The Euler characteristic is two. -/
+  euler : g.HasEulerCharacteristic x 2
+  /-- Some tetrahedron carries a square. -/
+  exists_square : ∃ t, squareTypes x t ≠ none</code></pre></details></div>
+<p>Since a crushing sphere has a square somewhere, at least one tetrahedron is deleted at each step. What must be shown is that the operation does not lose the information we need. The relevant property is that every component is a 3-sphere; we then call the space a <em>union of 3-spheres</em>, <a class="ext" href="../index.html#Bb7ce0089">[2, Definition OW 2.57]</a>. Two auxiliary conditions enter: the tetrahedra can be signed, <a class="ext" href="../index.html#B437e9d4e">[2, Definition OW 2.58]</a>, and edge cocycles modulo \(2\) and modulo \(3\) are exact, <a class="ext" href="../index.html#B29dbc268">[2, Definition OW 2.56]</a>.</p>
+<div class="res theorem" id="r-Ba3b46955"><p class="rhead"><b>Theorem OW 2.61.</b></p><div class="stmt"><p>Let \(g\) be a gluing of \(n\) tetrahedra such that \(|g|\) is a closed 3-manifold. Suppose that the tetrahedra of \(g\) can be signed and that every edge cocycle of \(g\) modulo \(2\) and modulo \(3\) is exact. Let \(x\) be a crushing sphere for \(g\), and let \(g'\) be the crushing of \(g\) along \(x\), as in <a class="ext" href="../index.html#B45849f2e">[2, Definition OW 2.55]</a>. Then \(|g'|\) is a closed 3-manifold, the tetrahedra of \(g'\) can be signed, and \(|g|\) is a union of 3-spheres if and only if \(|g'|\) is.</p></div></div><p class="note"><p>The exact statement is that a crushing step is sound; we have written out the definition of soundness, <a class="ext" href="../index.html#B63b0ae8e">[2, Definition OW 2.59]</a>. The exactness of edge cocycles is a hypothesis on \(g\) and is not among the conclusions for \(g'\).</p></p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>A crushing step is sound (see <a class="ext" href="../index.html#B63b0ae8e">[2, Definition OW 2.59]</a>.</p></div><p class="src"><a href="../index.html#Ba3b46955">Open Theorem OW 2.61 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>NormalSurfaces.isSoundStep</code> <span class="loc">Canon/NormalSurfaces/Crushing/Proofs/Step.lean:161–168</span></summary><pre><code>/-- **A step of crushing is sound.** -/
+theorem isSoundStep : IsSoundStep :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The space of \(g'\) is homeomorphic to the space obtained by crushing \(g\) along the choice of squares that \(x\) determines. By <a class="ext" href="../index.html#Bba234f3c">[2, Proposition OW 2.60]</a>, the latter is a closed 3-manifold, and it is a union of 3-spheres exactly when \(|g|\) is. Both properties are carried over by the homeomorphism. That the tetrahedra of \(g'\) can be signed is a separate step. This step and the homeomorphism are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(g\), \(x\), a closed 3-manifold \(|g|\), signs \(\varepsilon\) and exact small cocycles be given, and let \(x\) be a crushing sphere.</p>
+<p>We must prove the three conclusions of soundness, as in <a class="ext" href="../index.html#B63b0ae8e">[2, Definition OW 2.59]</a>.</p>
+<p>By <a class="ref leanonly">NormalSurfaces.nonempty_homeomorph_crush_crushed</a>, the space of the crushed gluing <a class="ext" href="../index.html#B45849f2e">[2, Definition OW 2.55]</a> is homeomorphic to the space of the crushing of \(g\) along the square choice, written \(e\).</p>
+<p>By <a class="ext" href="../index.html#Bba234f3c">[2, Proposition OW 2.60]</a>, the crushing along the choice is a closed manifold, and it is a union of 3-spheres exactly when \(g\) is.</p>
+<p>The crushed gluing is a closed manifold, by <a class="ref leanonly">TopManifold.IsClosedManifold.of_homeomorph</a>, since a space homeomorphic to a closed manifold is one.</p>
+<p>Its tetrahedra can be signed, by <a class="ref leanonly">NormalSurfaces.hasSigns_crushed</a>.</p>
+<p>For the last conclusion, we transport the property of being a union of 3-spheres along the homeomorphism \(e\) by <a class="ref leanonly">NormalSurfaces.IsSphereUnion.of_homeomorph</a>.</p>
+<p>Given that \(g\) is a union of 3-spheres, the crushing is one, and so is the crushed space, through \(e\).</p>
+<p>Given that the crushed space is one, so is the crushing through the inverse of \(e\), and so is \(g\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/NormalSurfaces/Crushing/Proofs/Step.lean:161–168</span></summary><pre><code> by
+  intro n g x hM hs hchk h
+  obtain ⟨μ, hμ⟩ := id hs
+  obtain ⟨e⟩ := nonempty_homeomorph_crush_crushed g x
+  obtain ⟨hM', hiff⟩ := h.isClosedManifold_crush_and_iff hM hμ hchk
+  exact ⟨hM'.of_homeomorph e, hasSigns_crushed hs x,
+    hiff.trans ⟨fun H =&gt; H.of_homeomorph e, fun H =&gt; H.of_homeomorph e.symm⟩⟩</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">6.</span> The algorithm and the certificates</h2>
+<p>The second stage leaves us with a search that is finite and a simplification that is sound, and it remains to combine them for an arbitrary input. This last stage is carried out in <a class="ext" href="../index.html#paper-ow-recognition">[2]</a>. It proves Theorems C and D from the results above together with steps that are not set out here, and we display no further statements.</p>
+<p><em>Decidability.</em> Let \((n,L)\) encode a triangulated closed 3-manifold. The procedure behind <a class="own" href="#r-Be3473ad0">Theorem OW 3.43</a> forms the gluing of the listed tetrahedra and then follows the outline of Casson's version (1997) of the algorithm.</p>
+<ol><li>As long as there is a normal sphere that is not a vertex link, crush along such a sphere. By <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>, under its sign and cocycle hypotheses, each step preserves whether the space is a union of 3-spheres.</li><li>When no such sphere is left, search for octagonal almost normal spheres in the bounded coordinates of what remains.</li><li>Interpret the outcome by the first stage. For a connected piece that satisfies the hypotheses of <a class="own" href="#r-B258a3922">Theorem OW 1.48</a>, an octagonal almost normal sphere forces the 3-sphere, and a one-vertex gluing of the 3-sphere that satisfies condition (V) must contain one by <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>. A connected piece with several vertices contains an almost normal sphere with a tube, so the search can be restricted to octagons.</li></ol>
+<p>The general construction that turns these inputs into a partial recursive function is not set out here. It includes the treatment of the sign and cocycle hypotheses of <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a> at successive steps, and the passage between a union of 3-spheres and a single one. We also note how the main results depend on one another. The proof of <a class="own" href="#r-Be3473ad0">Theorem OW 3.43</a> cites <a class="own" href="#r-B258a3922">Theorem OW 1.48</a>, <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a> and the soundness of crushing directly, without passing through Theorem A. It also uses the bounded search for octagonal almost normal spheres that serves in the second part of Theorem B.</p>
+<p><em>Membership in NP.</em> For <a class="own" href="#r-Ba3256be3">Theorem OW 3.44</a> the sequence of crushings need not be found, since it can be supplied with the input. The certificate records a chain of crushings along short normal spheres, and the verifier has to run in polynomial time for every proposed certificate, by the definition <a class="ext" href="../index.html#B508a1ad4">[2, Definition OW 3.40]</a>. Two implications are needed. An accepted certificate must guarantee the 3-sphere; this uses the soundness of crushing, <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>, together with the step that turns the closing condition into the conclusion that the manifold is a union of 3-spheres. Conversely, every gluing of the 3-sphere must have a certificate, and here the existence result <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a> enters. The tetrahedron with the octagon is subdivided, which makes the sphere normal, and the chain continues by crushing along it. Ivanov (2008) also crushes along almost normal spheres. The construction of the verifier, the closing condition and the bounds on the normal spheres are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-ow-almost-normal">[1]</a> supplies the first stage. It develops closed manifolds and orientations, states on a gluing, their reductions and shrinkings, and sweeps of a subdivided gluing of the 3-sphere. Its principal results are the two directions of the criterion, <a class="own" href="#r-B258a3922">Theorem OW 1.48</a> and <a class="own" href="#r-B53aa949f">Theorem OW 1.67</a>, and the octagonal existence result <a class="own" href="#r-Bfb84d605">Proposition OW 1.66</a>, which is also used for Theorems C and D.</p>
+<p><a class="ext" href="../index.html#paper-ow-recognition">[2]</a> supplies the second and third stages. It contains the definitions of gluings, of normal and almost normal surfaces, and of the inputs and the class NP. It proves the correctness of the coordinate search, <a class="own" href="#r-B698d64ec">Proposition OW 2.35</a>, and the soundness of crushing, <a class="own" href="#r-Ba3b46955">Theorem OW 2.61</a>, and it assembles the four main results. The two papers refer to each other: the first takes its notions of gluing and normal surface from the second, and the second takes closed manifolds and the results on almost normal spheres from the first.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Recognition of the 3-sphere by almost normal spheres</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-ow-almost-normal"><em>Almost normal spheres and the 3-sphere</em></a></li><li value="2"><a href="../index.html#paper-ow-recognition"><em>Bounded search, crushing and the decidability of 3-sphere recognition</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-lackenby-algorithms-3-manifold-theory">Lackenby (2020), Algorithms in 3-manifold theory. <a href="https://arxiv.org/abs/2002.02179">https://arxiv.org/abs/2002.02179</a></li><li id="lit-scharlemann-thin-position">Scharlemann (2003), Thin position in the theory of classical knots. <a href="https://arxiv.org/abs/math/0308155">https://arxiv.org/abs/math/0308155</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Rubinstein (1995), An algorithm to recognize the 3-sphere</li><li>Thompson (1994), Thin position and the recognition problem for S^3</li><li>Thompson (1994), Thin position and the recognition problem for S^3 [octagons, modifying Haken's algorithm]</li><li>Haken (1961), Theorie der Normalflächen [search for normal surfaces]</li><li>Rubinstein (1995), An algorithm to recognize the 3-sphere [first proof, in lectures in 1992]</li><li>Thompson (1994), Thin position and the recognition problem for S^3 [different proof]</li><li>Schleimer (2004), Sphere recognition lies in NP [first proof]</li><li>Ivanov (2008), The computational complexity of basic decision problems in 3-dimensional topology [different proof]</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

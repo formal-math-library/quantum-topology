@@ -1,0 +1,8 @@
+/-
+The proof has the type of its statement; its axioms are printed.
+-/
+import Canon.FurtherTheorems.ExoticSurfaces.Statements
+import Canon.FurtherTheorems.ExoticSurfaces.Proofs.TrivialSymmetry
+
+example : type_of% @FurtherTheorems.ExoticSurfaces.exists_infinite_asymmetric_knots_ballSurfaces_not_smoothlyIsotopic := @FurtherTheorems.ExoticSurfaces.exists_infinite_asymmetric_knots_ballSurfaces_not_smoothlyIsotopic_proved
+#print axioms FurtherTheorems.ExoticSurfaces.exists_infinite_asymmetric_knots_ballSurfaces_not_smoothlyIsotopic_proved

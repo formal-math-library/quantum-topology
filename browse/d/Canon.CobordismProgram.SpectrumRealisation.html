@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CobordismProgram.SpectrumRealisation</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CobordismProgram.SpectrumRealisation</h1><p class="quiet">2 declarations. <a href="../../library/Canon/CobordismProgram/SpectrumRealisation.lean">Lean file</a></p><section id="CobordismProgram.spectrumRealisation"><h2>Levelwise geometric realisation of a simplicial spectrum</h2><p class="lean">definition <code>CobordismProgram.spectrumRealisation</code></p><p>The <b>geometric realisation of a spectrum</b> of pointed simplicial sets: its <code>n</code>-th space is <code>|E<sub>n</sub>|</code>, and its structure map is the realisation of that of <code>E</code> after the identification <code>|E<sub>n</sub>| × [0, 1] ≅ |E<sub>n</sub> × Δ[1]|</code>.  It is functorial in maps of spectra.</p><dl><dt>See more</dt><dd><a href="../s/mmss-diagram-spectra.html">Mandell, May, Schwede, Shipley (2001)</a> p.11; <a href="../s/mmss-diagram-spectra.html">Mandell, May, Schwede, Shipley (2001)</a> p.54; <a href="../s/mmss-diagram-spectra.html">Mandell, May, Schwede, Shipley (2001)</a> p.55</dd><dt>Convention</dt><dd>the diagram category is ℕ, whose diagram spectra are the sequential spectra; having no smash product they carry no monoidal structure; |Δ[1]/∂Δ[1]| is the circle I/{0, 1} by the affine identification, the suspension coordinate being the second simplicial factor and the first topological one; no compactly generated replacement, the interval being compact.</dd></dl><details><summary>Lean code <span class="count">46 lines</span></summary><pre><code>noncomputable def spectrumRealisation : SSet.Spectrum.{u} ⥤ SequentialSpectrum.{u} where
+  obj E :=
+    { space := fun n =&gt; |E.X n|
+      base := realisedBase E
+      structMap := fun n =&gt; ((SSet.toTop.map (E.σ n)).hom).comp
+        (((Realization.prodInterval (E.X n)).symm : C(_, _)).comp
+          ⟨Prod.swap, continuous_swap⟩)
+      structMap_zero := fun n x =&gt; by
+        change SSet.toTop.map (E.σ n) ((Realization.prodInterval (E.X n)).symm (x, 0)) = _
+        rw [Realization.prodInterval_symm_zero, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
+        exact (congrArg (fun φ =&gt; SSet.toTop.map φ x) (lift_const_σ E n 0)).trans
+          (toTop_map_toUnit_base E (n + 1) x)
+      structMap_one := fun n x =&gt; by
+        change SSet.toTop.map (E.σ n) ((Realization.prodInterval (E.X n)).symm (x, 1)) = _
+        rw [Realization.prodInterval_symm_one, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
+        exact (congrArg (fun φ =&gt; SSet.toTop.map φ x) (lift_const_σ E n 1)).trans
+          (toTop_map_toUnit_base E (n + 1) x)
+      structMap_base := fun n t =&gt; by
+        let p : |𝟙_ SSet.{u}| := SSet.toTopSimplexMap
+          (show (𝟙_ SSet.{u}).obj (op ⦋0⦌) from PUnit.unit) (_root_.stdSimplex.vertex (0 : Fin 1))
+        have hp : realisedBase E n = SSet.toTop.map (E.base n) p :=
+          (SSet.toTop_map_toTopSimplexMap _ _ _).symm
+        change SSet.toTop.map (E.σ n) ((Realization.prodInterval (E.X n)).symm
+          (realisedBase E n, t)) = _
+        rw [hp, Realization.prodInterval_symm_naturality, ← ConcreteCategory.comp_apply,
+          ← Functor.map_comp]
+        exact (congrArg (fun φ =&gt; SSet.toTop.map φ _) (E.σ_base n)).trans
+          (toTop_map_toUnit_base E (n + 1) _) }
+  map {E E'} f :=
+    { app := fun n =&gt; (SSet.toTop.map (f.app n)).hom
+      app_base := fun n =&gt; by
+        change SSet.toTop.map (f.app n) (SSet.toTopSimplexMap ((E.base n).app (op ⦋0⦌) PUnit.unit)
+          _) = realisedBase E' n
+        rw [SSet.toTop_map_toTopSimplexMap, realisedBase, ← f.base n]
+        rfl
+      app_structMap := fun n t x =&gt; by
+        change SSet.toTop.map (f.app (n + 1)) (SSet.toTop.map (E.σ n)
+          ((Realization.prodInterval (E.X n)).symm (x, t))) = SSet.toTop.map (E'.σ n)
+          ((Realization.prodInterval (E'.X n)).symm (SSet.toTop.map (f.app n) x, t))
+        rw [Realization.prodInterval_symm_naturality, ← ConcreteCategory.comp_apply,
+          ← Functor.map_comp, f.σ, Functor.map_comp]
+        rfl }
+  map_id E := SequentialSpectrum.hom_ext fun n x =&gt;
+    ConcreteCategory.congr_hom (SSet.toTop.map_id (E.X n)) x
+  map_comp f g := SequentialSpectrum.hom_ext fun n x =&gt;
+    ConcreteCategory.congr_hom (SSet.toTop.map_comp (f.app n) (g.app n)) x</code></pre></details><details><summary>In English</summary><p>There are no arguments apart from a universe level u. The declaration is a functor from <a href="../d/Canon.AlgebraicTopology.Spectrum.Symmetric.LevelEquivalence.html#SSet.Spectrum"><code>SSet.Spectrum</code></a> to <a href="../d/Canon.AlgebraicTopology.StableHomotopy.Spectrum.html#SequentialSpectrum"><code>SequentialSpectrum</code></a>. The category instances are as in the entry for <code>singularSpectrum</code>. Objects. Let E be an <a href="../d/Canon.AlgebraicTopology.Spectrum.Symmetric.LevelEquivalence.html#SSet.Spectrum"><code>SSet.Spectrum</code></a> with levels E<sub>n</sub>, base maps β<sub>n</sub> from the point to E<sub>n</sub>, and structure maps σ<sub>n</sub> : E<sub>n</sub> × Δ[1] → E<sub>n+1</sub>. The image of E is the <a href="../d/Canon.AlgebraicTopology.StableHomotopy.Spectrum.html#SequentialSpectrum"><code>SequentialSpectrum</code></a> built from the following data.</p><ul><li>The space at level n is the geometric realisation |E<sub>n</sub>|, with its topology.</li><li>The base point at level n is defined as follows. Let v be the 0-simplex β<sub>n</sub>(*) of E<sub>n</sub>. Its characteristic map Δ<sup>0</sup> → |E<sub>n</sub>| is obtained from the unit of the adjunction |−| ⊣ Sing, by viewing v as a singular simplex of |E<sub>n</sub>|. The base point is the image of the unique vertex of Δ<sup>0</sup> under this map.</li></ul><ul><li>The structure map at level n goes from I × |E<sub>n</sub>| to |E<sub>n+1</sub>|, with I = [0,1]. It sends (t, x) to |σ<sub>n</sub>|(Φ⁻¹(x, t)). Note the swap of the interval coordinate.</li></ul><ul><li>Φ : |E<sub>n</sub> × Δ[1]| → |E<sub>n</sub>| × I is the helper homeomorphism <code>prodInterval</code>.</li><li>Its forward map has first coordinate the realisation of the first projection.</li><li>Its second coordinate is the realisation of the second projection |E<sub>n</sub> × Δ[1]| → |Δ[1]|, followed by Mathlib's isomorphism |Δ[1]| ≅ I.</li></ul><ul><li>The inverse Φ⁻¹ is obtained by uncurrying the adjoint transpose of a simplicial map.</li><li>That simplicial map sends a k-simplex y of E<sub>n</sub> to a path-valued singular simplex of |E<sub>n</sub> × Δ[1]|: (z, t) ↦ |ŷ × Δ[1]|(h<sub>k</sub>⁻¹(z, t)).</li><li>Here ŷ : Δ[k] → E<sub>n</sub> is the map classifying y.</li><li>h<sub>k</sub> : |Δ[k] × Δ[1]| → Δ<sup>k</sup> × I is the homeomorphism given by the realised first projection, composed with |Δ[k]| ≅ Δ<sup>k</sup>, together with the height coordinate. It is a homeomorphism because it is a continuous bijection from a compact space to a Hausdorff space.</li><li>The two maps of Φ are proved mutually inverse.</li></ul><p>The three laws of <code>SequentialSpectrum.mk</code> are proved: - the structure map sends (0, x) to the base point of level n+1; - it sends (1, x) to the base point of level n+1; - it sends (t, base point) to the base point of level n+1. Morphisms. A morphism f : E → E' with components f<sub>n</sub> is sent to the <a href="../d/Canon.AlgebraicTopology.StableHomotopy.Spectrum.html#SequentialSpectrum.Hom"><code>SequentialSpectrum.Hom</code></a> with components |f<sub>n</sub>|. Preservation of base points and compatibility with structure maps are proved. Preservation of identities and composition is proved levelwise from functoriality of realisation. Not asserted: - that this functor is adjoint or inverse, in any sense, to <code>singularSpectrum</code>; - any homotopy invariance; - any use of a compactly generated or other convenient product. The product |E<sub>n</sub>| × I is the ordinary product topology, and Φ is an honest homeomorphism here.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CobordismProgram.DeloopingSpectrum.html#CobordismProgram.deloopingSpectrum">The spectrum functor from Γ-simplicial sets to sequential spectra</a> <code>CobordismProgram.deloopingSpectrum</code></li></ul></details></section><section id="CobordismProgram.singularSpectrum"><h2>singular complex functor from sequential spectra to simplicial spectra</h2><p class="lean">definition <code>CobordismProgram.singularSpectrum</code></p><p>The <b>singular complex of a sequential spectrum</b>: its <code>n</code>-th simplicial set is the singular complex of the <code>n</code>-th space, and its structure map sends a singular simplex <code>x</code> and a simplex <code>e</code> of <code>Δ[1]</code> to the singular simplex <code>z ↦ s<sub>n</sub> (e(z), x(z))</code>.  It is functorial in maps of spectra.</p><dl><dt>See more</dt><dd><a href="../s/mmss-diagram-spectra.html">Mandell, May, Schwede, Shipley (2001)</a> p.11; <a href="../s/mmss-diagram-spectra.html">Mandell, May, Schwede, Shipley (2001)</a> p.54; <a href="../s/mmss-diagram-spectra.html">Mandell, May, Schwede, Shipley (2001)</a> p.55</dd><dt>Convention</dt><dd>the diagram category is ℕ, whose diagram spectra are the sequential spectra; having no smash product they carry no monoidal structure; the circle is I/{0, 1}, identified affinely with the realisation of Δ[1]/∂Δ[1], so that the interval coordinate of a point is its weight on the vertices sent to <code>1</code>.</dd></dl><details><summary>Lean code <span class="count">44 lines</span></summary><pre><code>noncomputable def singularSpectrum : SequentialSpectrum.{u} ⥤ SSet.Spectrum.{u} where
+  obj X :=
+    SSet.Spectrum.mk (fun n =&gt; TopCat.toSSet.obj (TopCat.of (X.space n)))
+      (fun n =&gt; SSet.const (TopCat.toSSetObj₀Equiv.symm (X.base n)))
+      (fun n =&gt;
+        { app := fun k =&gt; ↾fun p =&gt; (TopCat.toSSetObjEquiv _ k).symm
+            ⟨fun z =&gt; X.structMap n (intervalWeight p.2 z, TopCat.toSSetObjEquiv _ k p.1 z),
+              (X.structMap n).continuous.comp ((intervalWeight p.2).continuous.prodMk
+                (TopCat.toSSetObjEquiv _ k p.1).continuous)⟩
+          naturality := fun k l θ =&gt; ConcreteCategory.hom_ext _ _ fun p =&gt; by
+            apply (TopCat.toSSetObjEquiv _ l).injective
+            ext z
+            exact congrArg (fun t =&gt; X.structMap n (t, _)) (intervalWeight_map θ p.2 z) })
+      (fun n =&gt; by
+        ext k p
+        apply (TopCat.toSSetObjEquiv _ k).injective
+        ext z
+        exact X.structMap_base n _)
+      (fun n =&gt; by
+        ext k p
+        apply (TopCat.toSSetObjEquiv _ k).injective
+        ext z
+        change X.structMap n (intervalWeight p.2.1 z, _) = X.base (n + 1)
+        rcases intervalWeight_boundary p.2.1 p.2.2 z with h | h
+        · rw [h]
+          exact X.structMap_zero n _
+        · rw [h]
+          exact X.structMap_one n _)
+  map {X Y} f :=
+    SSet.Spectrum.Hom.mk (fun n =&gt; TopCat.toSSet.map (TopCat.ofHom (f.app n)))
+      (fun n =&gt; by
+        ext k p
+        apply (TopCat.toSSetObjEquiv _ k).injective
+        ext z
+        exact f.app_base n)
+      (fun n =&gt; by
+        ext k p
+        apply (TopCat.toSSetObjEquiv _ k).injective
+        ext z
+        exact f.app_structMap n _ _)
+  map_id X := SSet.Spectrum.Hom.ext (funext fun n =&gt;
+    TopCat.toSSet.map_id (TopCat.of (X.space n)))
+  map_comp f g := SSet.Spectrum.Hom.ext (funext fun n =&gt;
+    TopCat.toSSet.map_comp (TopCat.ofHom (f.app n)) (TopCat.ofHom (g.app n)))</code></pre></details><details><summary>In English</summary><p>This defines a functor from <a href="../d/Canon.AlgebraicTopology.StableHomotopy.Spectrum.html#SequentialSpectrum"><code>SequentialSpectrum</code></a> to <a href="../d/Canon.AlgebraicTopology.Spectrum.Symmetric.LevelEquivalence.html#SSet.Spectrum"><code>SSet.Spectrum</code></a>, both in the same universe u. Let X be a sequential spectrum. For each natural number n, the n-th simplicial set of the image of X is the singular simplicial set of the n-th space of X. Its base point is the constant map at the 0-simplex corresponding to the base point of the n-th space of X. The n-th structure map goes from the product of the n-th simplicial set with the standard 1-simplex to the (n+1)-st simplicial set. It sends a pair (x, e), where x is a singular simplex of the n-th space and e is a simplex of the standard 1-simplex of the same dimension, to a singular simplex of the (n+1)-st space. That singular simplex sends a point z of the topological simplex to the value of the n-th structure map of X at the pair (<code>intervalWeight</code> e z, x(z)). Here <code>intervalWeight</code> e z is the number in [0, 1] given by the total weight in z of the vertices that e sends to 1. On morphisms, the functor sends a map f of sequential spectra to the map of spectra whose n-th component is the singular simplicial map induced by the n-th component of f.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CobordismProgram.SpectrumStabilisation.html#CobordismProgram.simplicialStabilisation">Simplicial stabilisation of a sequential spectrum: the singular simplicial spectrum followed by the colimit of iterated simplicial loop spaces.</a> <code>CobordismProgram.simplicialStabilisation</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

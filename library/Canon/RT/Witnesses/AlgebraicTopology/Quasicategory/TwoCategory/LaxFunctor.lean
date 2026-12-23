@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.Quasicategory.TwoCategory.LaxFunctor
+import Canon.AlgebraicTopology.Quasicategory.TwoCategory.LaxFunctor.Sanity
+
+namespace RT.Witnesses.AlgebraicTopology.Quasicategory.TwoCategory.LaxFunctor
+
+end RT.Witnesses.AlgebraicTopology.Quasicategory.TwoCategory.LaxFunctor

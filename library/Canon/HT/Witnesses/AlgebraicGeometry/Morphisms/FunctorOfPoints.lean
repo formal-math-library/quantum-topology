@@ -1,0 +1,6 @@
+import Canon.AlgebraicGeometry.Morphisms.FunctorOfPoints
+import Canon.AlgebraicGeometry.Morphisms.FunctorOfPoints.Sanity
+
+namespace HT.Witnesses.AlgebraicGeometry.Morphisms.FunctorOfPoints
+
+end HT.Witnesses.AlgebraicGeometry.Morphisms.FunctorOfPoints

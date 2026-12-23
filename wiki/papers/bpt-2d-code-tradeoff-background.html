@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bounds for Two-Dimensional Local Stabilizer Codes: The Background</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-bw-1">BW 1. Pauli groups, stabilizer codes and correctable sets</a></summary><ol><li><a href="#art-bw-1-1">1.1 Registers of qubits and supports of operators</a> <span class="n">3</span></li><li><a href="#art-bw-1-2">1.2 Pauli strings, the Pauli group and stabilizer codes</a> <span class="n">8</span></li><li><a href="#art-bw-1-3">1.3 The symplectic picture and cleaning</a> <span class="n">7</span></li></ol></details><details><summary><a href="#ch-bw-2">BW 2. The two bounds on two-dimensional local stabilizer codes</a></summary><ol><li><a href="#art-bw-2-1">2.1 Energy cost and energy barrier</a> <span class="n">3</span></li><li><a href="#art-bw-2-2">2.2 The two statements</a> <span class="n">2</span></li><li><a href="#art-bw-2-3">2.3 Cutting the lattice into correctable squares and strips</a> <span class="n">3</span></li><li><a href="#art-bw-2-4">2.4 A logical vector in a strip, built row by row</a> <span class="n">2</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>Bounds for Two-Dimensional Local Stabilizer Codes: The Background</h1><p class="by">The background for <em>Bravyi–Poulin–Terhal tradeoff bound for two-dimensional stabilizer codes</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="bpt-2d-code-tradeoff.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>A stabilizer code protects quantum information by encoding it in the joint eigenspace of a commuting group of Pauli operators. This book concerns codes whose generators are local on the square lattice, and it leads to two limits on what such codes can do.</p><p>The first main result is the tradeoff of Bravyi, Poulin and Terhal (2010), <a href="#B4f7162e1">Theorem BW 2.8</a>. It bounds \(k\,d^2\), where \(k\) is the number of encoded qubits and \(d\) is the distance, by a constant times the number of physical qubits. The second is the energy barrier bound of Bravyi and Terhal (2009), <a href="#B9a62a8c0">Theorem BW 2.10</a>. It bounds the barrier by a constant that does not depend on the side of the lattice.</p><p>The reader is assumed to know linear algebra over the complex numbers and over \(\mathbb Z/2\), unitary operators on finite-dimensional Hilbert spaces, and the elementary language of groups. Registers of qubits, Pauli operators and stabilizer codes are defined from the beginning.</p><p>There are two chapters, to be read in order. <a href="#ch-bw-1">Chapter BW 1</a> is background. It defines the codes and their distance, and then passes to the symplectic picture, where Pauli operators become vectors over \(\mathbb Z/2\) and correctable sets of qubits can be cleaned and joined. <a href="#ch-bw-2">Chapter BW 2</a> holds both main results and relies on the first chapter throughout. The first chapter uses nothing from the second.</p><p>Both proofs work with symplectic vectors. The tradeoff comes from dividing the qubits into two correctable sets and a small remainder, and the barrier bound from building a logical vector inside a single strip, row by row. A reader who wants to see the goal first may begin with the statements <a href="#Bdfddcb82">Theorem BW 2.4</a> and <a href="#B2104f2f3">Theorem BW 2.5</a>, and return to the background for the terms they use. Each is restated where its proof is given, as <a href="#B4f7162e1">Theorem BW 2.8</a> and <a href="#B9a62a8c0">Theorem BW 2.10</a> respectively.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>The qubits of a register are indexed by a finite set \(\iota\), and \(\mathcal H_\iota\) is the space of complex functions on the bit strings \(\iota\to\mathbb Z/2\). The basis state of a bit string \(x\) is written \(|x\rangle\). For \(n\) qubits indexed by \(0,\dots,n-1\) the space is written \(\mathcal H_n\).</p> <span class="at">(<a href="#B80fd4d0b">Definition BW 1.1</a>)</span></li><li><p>The support \(\operatorname{supp}(O)\) of an operator \(O\) consists of the sites that belong to every finite set \(R\) for which \(O\) acts by a matrix on \(R\) and as the identity elsewhere.</p> <span class="at">(<a href="#Bd1fd417e">Definition BW 1.3</a>)</span></li><li><p>The weight \(\operatorname{wt}(O)\) is the number of qubits in the support of \(O\). It is defined for every operator on \(\mathcal H_\iota\), and scalars have weight \(0\).</p> <span class="at">(<a href="#B6d3af0cf">Definition BW 1.7</a>)</span></li><li><p>The group of unitary operators on \(\mathcal H_\iota\) is written \(\mathcal U_\iota\). The Pauli group \(\mathcal P_\iota\) is its subgroup of operators \(\mathrm i^{\alpha}X(x)Z(z)\), so it includes the phases \(\pm1,\pm\mathrm i\). In the product, \(Z(z)\) acts first.</p> <span class="at">(<a href="#Bdd342ddf">Definition BW 1.6</a>)</span></li><li><p>A stabilizer group is a subgroup of the Pauli group whose elements commute with one another and which does not contain \(-I\).</p> <span class="at">(<a href="#B0b4f0b21">Definition BW 1.8</a>)</span></li><li><p>The code space \(\mathcal C(S)\) is the set of vectors fixed by every element of \(S\). The notation is used for every subgroup \(S\) of \(\mathcal U_\iota\), not only for stabilizer groups.</p> <span class="at">(<a href="#B7f7c05cc">Definition BW 1.9</a>)</span></li><li><p>A non-trivial logical operator for \(S\) is a Pauli operator that commutes with every element of \(S\) and is not a phase \(\pm1,\pm\mathrm i\) times an element of \(S\).</p> <span class="at">(<a href="#Bef2edf2f">Definition BW 1.10</a>)</span></li><li><p>The distance \(d(S)\) is the least weight of a non-trivial logical operator for \(S\). It is \(\infty\) when there is no such operator.</p> <span class="at">(<a href="#B7d1a0743">Definition BW 1.11</a>)</span></li><li><p>In the symplectic picture a vector \(u\) has two coordinates \(u_i^x,u_i^z\in\mathbb Z/2\) at each qubit \(i\). The symplectic pairing is \(\langle u,v\rangle=\sum_i(u_i^xv_i^z+u_i^zv_i^x)\), and it detects whether the corresponding Pauli operators commute.</p> <span class="at">(<a href="#Bfba489ee">Definition BW 1.12</a>)</span></li><li><p>For a subspace \(W\) of symplectic vectors, \(W^\perp\) is the set of vectors that have pairing \(0\) with all of \(W\). A set \(M\) of qubits is correctable for \(W\) when every vector of \(W^\perp\) that vanishes outside \(M\) lies in \(W\).</p> <span class="at">(<a href="#B71bebab9">Definition BW 1.13</a>)</span></li><li><p>The energy cost \(\varepsilon_g(P)\) is twice the number of indices \(i\) for which \(g_i\) anticommutes with \(P\). It refers to the chosen family \(g\) of generators, not only to the group they generate.</p> <span class="at">(<a href="#B00373a09">Definition BW 2.1</a>)</span></li><li><p>A walk in the Pauli group is a finite sequence of Pauli operators in which each is obtained from the one before by multiplication by an operator of weight at most \(1\).</p> <span class="at">(<a href="#Bbfa5c691">Definition BW 2.2</a>)</span></li><li><p>The energy barrier \(\mathcal E(g)\) is the least \(E\) for which some walk from the identity to a non-trivial logical operator has energy cost at most \(E\) at every point. It is \(\infty\) when there is no such \(E\).</p> <span class="at">(<a href="#B3232f5e0">Definition BW 2.3</a>)</span></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-bw-1">Chapter BW 1. Pauli groups, stabilizer codes and correctable sets</a><ol><li><a href="#art-bw-1-1">1.1 Registers of qubits and supports of operators</a> <span class="n">3</span></li><li><a href="#art-bw-1-2">1.2 Pauli strings, the Pauli group and stabilizer codes</a> <span class="n">8</span></li><li><a href="#art-bw-1-3">1.3 The symplectic picture and cleaning</a> <span class="n">7</span></li></ol></li><li><a href="#ch-bw-2">Chapter BW 2. The two bounds on two-dimensional local stabilizer codes</a> <span class="role">main results</span><ol><li><a href="#art-bw-2-1">2.1 Energy cost and energy barrier</a> <span class="n">3</span></li><li><a href="#art-bw-2-2">2.2 The two statements</a> <span class="n">2</span></li><li><a href="#art-bw-2-3">2.3 Cutting the lattice into correctable squares and strips</a> <span class="n">3</span></li><li><a href="#art-bw-2-4">2.4 A logical vector in a strip, built row by row</a> <span class="n">2</span></li></ol></li></ol></section><section class="chap" id="ch-bw-1"><h2 class="mj"><span class="no">Chapter BW 1.</span> Pauli groups, stabilizer codes and correctable sets</h2><div class="mj"><div class="glue"><p>This chapter is the background for both main results of the book, the tradeoff bound <a href="#B4f7162e1">Theorem BW 2.8</a> and the energy barrier bound <a href="#B9a62a8c0">Theorem BW 2.10</a>. It relies on no other chapter and is read first; <a href="#ch-bw-2">Chapter BW 2</a> draws on it throughout.</p><p>The material has two sides. <a href="#art-bw-1-1">Section 1.1</a> and <a href="#art-bw-1-2">Section 1.2</a> speak of operators on a register of qubits and supply the language of stabilizer codes. <a href="#art-bw-1-3">Section 1.3</a> speaks of vectors and subspaces over \(\mathbb Z/2\) and supplies tools for the proofs. The two sides meet in <a href="#ch-bw-2">Chapter BW 2</a>, where both bounds are proved by passing from operators to symplectic vectors.</p><p>Four items deserve attention on a first reading. On the operator side they are the stabilizer group, <a href="#B0b4f0b21">Definition BW 1.8</a>, and the non-trivial logical operator, <a href="#Bef2edf2f">Definition BW 1.10</a>, from which the distance of a code is defined. On the symplectic side they are the notion of a correctable set, <a href="#B71bebab9">Definition BW 1.13</a>, and the criterion <a href="#B85605fe2">Lemma BW 1.15</a> for assembling such a set from separate parts. Correctable sets return in the proof of the tradeoff, where the lattice is cut into correctable squares and strips.</p></div><div class="intro"><p>This chapter sets up the objects on which the two bounds of Chapter <a href="#ch-bw-2">BW 2</a> are stated. It defines registers of qubits, supports and weights of operators, Pauli strings, the Pauli group and stabilizer codes. It then turns to the symplectic picture, in which a stabilizer group becomes a subspace. Chapter <a href="#ch-bw-2">BW 2</a> uses all of it.</p>
+<p>The Hilbert space of a register of qubits <a href="#B80fd4d0b">Definition BW 1.1</a> consists of the complex functions on bit strings. The operator that acts by a matrix on a finite set of sites and as the identity elsewhere <a href="#Bea2832b7">Definition BW 1.2</a> defines the support of an operator <a href="#Bd1fd417e">Definition BW 1.3</a>. The weight <a href="#B6d3af0cf">Definition BW 1.7</a> is the size of the support. The strings of \(\sigma^x\) and \(\sigma^z\) operators, the \(X\)-strings <a href="#Bcb11020c">Definition BW 1.4</a> and the \(Z\)-strings <a href="#B645e3a93">Definition BW 1.5</a>, generate the Pauli group <a href="#Bdd342ddf">Definition BW 1.6</a>.</p>
+<p>A stabilizer group <a href="#B0b4f0b21">Definition BW 1.8</a> is a commuting subgroup of the Pauli group that omits \(-I\). Its code space <a href="#B7f7c05cc">Definition BW 1.9</a> is the joint eigenspace of eigenvalue \(1\). A non-trivial logical operator <a href="#Bef2edf2f">Definition BW 1.10</a> is a Pauli operator that commutes with the group and is not a phase times one of its elements. The distance <a href="#B7d1a0743">Definition BW 1.11</a> is the least weight of such an operator.</p>
+<p>In the symplectic picture, Pauli operators correspond to vectors over \(\mathbb Z/2\), and the symplectic pairing <a href="#Bfba489ee">Definition BW 1.12</a> detects commutation. A set of qubits is correctable for a subspace <a href="#B71bebab9">Definition BW 1.13</a> when every vector orthogonal to the subspace and vanishing outside the set lies in the subspace. Cleaning of such a set <a href="#B662aba0b">Lemma BW 1.14</a> replaces a vector orthogonal to the subspace by a vector from generators that meet the set. A set is correctable when it splits into parts that are each correctable and that no generator joins <a href="#B85605fe2">Lemma BW 1.15</a>. When the subspace lies in its orthogonal space, two correctable sets have a correctable union when every generator that meets the first lies inside the union <a href="#B73e1f301">Lemma BW 1.16</a>.</p>
+<p>Two dimension statements complete the chapter. Suppose that the subspace lies in its orthogonal space and that every qubit lies in one of two correctable sets or in a third set. Then the dimension of the orthogonal space exceeds that of the subspace by at most twice the size of the third set <a href="#Bd41e8ad0">Proposition BW 1.17</a>. If the third set is empty, every orthogonal vector already lies in the subspace <a href="#B70d81c1b">Proposition BW 1.18</a>.</p>
+<p>The standing notation is as follows. The group \(\mathcal U_\iota\) is the unitary operators on \(\mathcal H_\iota\), and \(\mathcal P_\iota\) is the Pauli group. The letter \(\alpha\) is the exponent of the phase \(\mathrm i^{\alpha}\), and \(u\) is the label of a string. The group \(S\) is a stabilizer group and \(R\) a finite set of qubits. The symbol \(W^{\perp}\) is the orthogonal space of a subspace \(W\). Products of operators are compositions, so the right factor acts first.</p>
+</div></div><section class="sec" id="art-bw-1-1"><h3 class="mj"><span class="no">1.1</span> Registers of qubits and supports of operators</h3><div class="mj"><div class="glue"><p>Before codes can be discussed, one needs a space for the operators to act on and a way to say where an operator acts. This section supplies both and needs nothing earlier. The first subsection fixes the space for qubits; the second turns to systems of sites and makes precise which sites an operator involves. <a href="#art-bw-1-2">Section 1.2</a> builds on this material, and so do <a href="#art-bw-2-2">Section 2.2</a> and the sections of the two main results, <a href="#art-bw-2-3">Section 2.3</a> and <a href="#art-bw-2-4">Section 2.4</a>.</p></div></div><section class="sub mj"><h4>The Hilbert space of a register of qubits</h4><p class="pre">This section defines the Hilbert space of a register of qubits indexed by a finite type. Later files use it as the space on which stabilizer codes act.</p><div class="item definition"><div class="env definition" id="B80fd4d0b"><span class="env-head">Definition BW 1.1.</span> <p>Let \(\iota\) be a finite type. The <em>Hilbert space of the register of qubits</em> indexed by \(\iota\) is the Euclidean space \(\mathcal H_\iota\) of complex functions on the bit strings \(\iota\to\mathbb Z/2\).</p>
+<p>The basis state \(|x\rangle\) of a bit string \(x\) is the function with value \(1\) at \(x\) and \(0\) at every other bit string. The basis states are orthonormal. The dimension of \(\mathcal H_\iota\) is \(2^{|\iota|}\).</p>
+<p>For \(n\) qubits one takes \(\iota=\{0,\dots,n-1\}\) and writes \(\mathcal H_n\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 21; <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 2; <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 26.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.QubitSpace</code> <span class="loc">Canon/Quantum/QubitSpace.lean:19–30</span></summary><pre><code>/-- The Hilbert space of a register of qubits indexed by a finite type `ι`, one qubit for each
+`i : ι`: the tensor product of one copy of `ℂ²` for each `i`, written in its product basis. A bit
+string `x : ι → ZMod 2` is a basis state, and a vector is the function of its coefficients on the
+bit strings, with the inner product for which the basis states are orthonormal. For `n` qubits
+the dimension is `2 ^ n`. When the qubits sit on the edges of a graph or of a cell decomposition
+of a surface, `ι` is the set of edges and the basis states are the labellings of the edges by
+`0` and `1`.
+
+See more: rowell-wang-math-tqc p.21 ; rowell-wang-math-tqc p.2 ; rowell-wang-math-tqc p.26
+Convention: the qubits are indexed by any finite type, `n` qubits being the case `Fin n`; the factor of each qubit has its preferred basis labelled by `ZMod 2`; a vector is given by its coefficients in the basis of bit strings. -/
+abbrev QubitSpace (ι : Type*) [Fintype ι] : Type _ :=
+  EuclideanSpace ℂ (ι → ZMod 2)</code></pre></details></div></section><section class="sub mj"><h4>The support of an operator on a system of sites</h4><p class="pre">This section defines the operator that acts by a given matrix on a finite set of sites and as the identity on the other sites. It then defines the support of an operator on such a system.</p><div class="item definition"><div class="env definition" id="Bea2832b7"><span class="env-head">Definition BW 1.2.</span> <p>Let \(V\) be a finite type of sites with decidable equality. Suppose that each site \(v\) has a finite set \(B_v\) of local basis states with decidable equality. Let \(\mathcal H\) be the Euclidean space of complex functions on the configurations \(\prod_{v\in V}B_v\).</p>
+<p>Let \(R\) be a finite set of sites. Let \(A\) be a complex matrix whose rows and columns are indexed by the configurations on \(R\). The <em>operator \(A\otimes\mathrm{id}_{R^c}\)</em> is the bounded linear operator on \(\mathcal H\) given by a matrix in the basis of configurations.</p>
+<p>For configurations \(\xi\) and \(\eta\), the entry of this matrix at \((\xi,\eta)\) is defined by cases. It is the entry of \(A\) at the restrictions \((\xi|_R,\eta|_R)\) when \(\xi\) and \(\eta\) agree at every site outside \(R\). Otherwise it is \(0\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.localOpOn</code> <span class="loc">Canon/Quantum/SiteOperator.lean:25–35</span></summary><pre><code>/-- The operator `A ⊗ Id` on a system with sites `X` and basis states `L x` at the site `x`, for
+a finite set `S` of sites and a matrix `A` indexed by the configurations on `S`: it acts by `A`
+on the tensor factors in `S` and as the identity on the others. Its matrix entry at the
+configurations `(x, y)` is the entry of `A` at the restrictions of `x` and `y` to `S` when `x`
+and `y` agree outside `S`, and `0` otherwise. The operators of this form are the operators that
+act only on the tensor factors in `S`. -/
+noncomputable def localOpOn (S : Finset X) (A : Matrix (∀ i : S, L i) (∀ i : S, L i) ℂ) :
+    EuclideanSpace ℂ (∀ x, L x) →L[ℂ] EuclideanSpace ℂ (∀ x, L x) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ)
+    (Matrix.of fun x y : ∀ x, L x =&gt;
+      if ∀ i, i ∉ S → x i = y i then A (fun i =&gt; x i) (fun i =&gt; y i) else 0)</code></pre></details><p class="used">Used in <a href="#Bd1fd417e">Definition BW 1.3</a>.</p></div><div class="item definition"><div class="env definition" id="Bd1fd417e"><span class="env-head">Definition BW 1.3.</span> <p>Let \(\mathcal H\) be as in <a href="#Bea2832b7">Definition BW 1.2</a>. The <em>support</em> \(\operatorname{supp}(O)\) of a bounded linear operator \(O\) on \(\mathcal H\) is a set of sites. A site \(v\) belongs to it when \(v\in R\) for every finite set \(R\) of sites with the following property.</p>
+<p>The property is that \(O=A\otimes\mathrm{id}_{R^c}\) for some complex matrix \(A\) indexed by the configurations on \(R\). Here \(A\otimes\mathrm{id}_{R^c}\) is the operator of <a href="#Bea2832b7">Definition BW 1.2</a>.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 30.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.support</code> <span class="loc">Canon/Quantum/SiteOperator.lean:37–47</span></summary><pre><code>/-- The support of an operator `O` on a system with sites `X` and basis states `L x` at the site
+`x`: the set of the sites that belong to every set `S` of sites for which `O` is of the form
+`A ⊗ Id`, with an operator `A` on the tensor factors in `S` and the identity on the others. It is
+the smallest such set: the operator acts only on the tensor factors in its support, and it is
+of the form `A ⊗ Id` for a set `S` of sites exactly when `S` contains its support. A multiple of
+the identity has empty support.
+
+See more: rowell-wang-math-tqc p.30
+Convention: an operator is supported on a set S of sites when it is A ⊗ Id for an operator A on the tensor factors in S; its support is the smallest such set. -/
+def support (O : EuclideanSpace ℂ (∀ x, L x) →L[ℂ] EuclideanSpace ℂ (∀ x, L x)) : Set X :=
+  {x | ∀ S : Finset X, (∃ A : Matrix (∀ i : S, L i) (∀ i : S, L i) ℂ, O = localOpOn S A) → x ∈ S}</code></pre></details><p class="used">Used in <a href="#B6d3af0cf">Definition BW 1.7</a>, <a href="#Bdfddcb82">Theorem BW 2.4</a>, <a href="#B2104f2f3">Theorem BW 2.5</a>, <a href="#B4f7162e1">Theorem BW 2.8</a>, <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p></div></section></section><section class="sec" id="art-bw-1-2"><h3 class="mj"><span class="no">1.2</span> Pauli strings, the Pauli group and stabilizer codes</h3><div class="mj"><div class="glue"><p>The vocabulary of codes used in the main results is fixed here, on the basis of <a href="#art-bw-1-1">Section 1.1</a>. The first subsection provides two families of strings, and the second starts from the group they generate together with the phase \(\mathrm i\). From there the definitions build on one another: a stabilizer group determines its code space and its non-trivial logical operators, and the weights of these operators give the distance. Every section of <a href="#ch-bw-2">Chapter BW 2</a> from <a href="#art-bw-2-1">Section 2.1</a> to <a href="#art-bw-2-4">Section 2.4</a> refers back to this one.</p></div></div><section class="sub mj"><h4>Products of Pauli operators on a register of qubits</h4><p class="pre">This section defines the strings of Pauli operators \(\sigma^x\) and \(\sigma^z\) on a register of qubits. They are labelled by bit strings and are the building blocks of the Pauli group.</p><div class="item definition"><div class="env definition" id="Bcb11020c"><span class="env-head">Definition BW 1.4.</span> <p>Let \(\iota\) be a finite type with decidable equality, and let \(u\in(\mathbb Z/2)^\iota\). The <em>\(X\)-string</em> \(X(u)\) is the operator on \(\mathcal H_\iota\) whose matrix in the basis of bit strings has a specified entry at each pair \((x,y)\).</p>
+<p>The entry at \((x,y)\) is \(1\) when \(x=y+u\) and \(0\) otherwise. Hence \(X(u)|y\rangle=|y+u\rangle\), which flips the bits of \(y\) at the qubits where \(u_i=1\). Sums of bit strings are computed modulo \(2\).</p></div><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliXString</code> <span class="loc">Canon/Quantum/PauliString.lean:18–27</span></summary><pre><code>/-- The product `X(c)` of the Pauli operators `σˣ` over the qubits `i` with `c i = 1`, in a
+register of qubits indexed by `ι`: it sends the basis vector of a bit string `y` to the basis
+vector of `y + c`, flipping the bits at which `c` is `1`. Its matrix in the basis of bit strings
+has the entry `1` at `(x, y)` when `x = y + c` and `0` elsewhere.
+
+See more: standard textbooks -/
+noncomputable def pauliXString (c : ι → ZMod 2) :
+    EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ)
+    (Matrix.of fun x y : ι → ZMod 2 =&gt; if x = y + c then 1 else 0)</code></pre></details><p class="used">Used in <a href="#Bdd342ddf">Definition BW 1.6</a>.</p></div><div class="item definition"><div class="env definition" id="B645e3a93"><span class="env-head">Definition BW 1.5.</span> <p>Let \(\iota\) be a finite type with decidable equality, and let \(u\in(\mathbb Z/2)^\iota\). The <em>\(Z\)-string</em> \(Z(u)\) is the diagonal operator on \(\mathcal H_\iota\) whose entry at the bit string \(x\) is \(1\) if \(u\cdot x=0\) and \(-1\) otherwise.</p>
+<p>Here \(u\cdot x=\sum_i u_ix_i\) is computed in \(\mathbb Z/2\). Hence \(Z(u)|x\rangle=(-1)^{u\cdot x}|x\rangle\).</p></div><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliZString</code> <span class="loc">Canon/Quantum/PauliString.lean:29–38</span></summary><pre><code>/-- The product `Z(c)` of the Pauli operators `σᶻ` over the qubits `i` with `c i = 1`, in a
+register of qubits indexed by `ι`: it is diagonal in the basis of bit strings, with eigenvalue `1`
+on the bit strings `x` that have an even number of bits `1` among the qubits where `c` is `1`, and
+`-1` on the others: the sign is given by the dot product of `c` and `x` modulo 2.
+
+See more: standard textbooks -/
+noncomputable def pauliZString (c : ι → ZMod 2) :
+    EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ)
+    (Matrix.diagonal fun x : ι → ZMod 2 =&gt; if c ⬝ᵥ x = 0 then 1 else -1)</code></pre></details><p class="used">Used in <a href="#Bdd342ddf">Definition BW 1.6</a>.</p></div></section><section class="sub mj"><h4>The Pauli group and stabilizer codes</h4><p class="pre">This section defines the Pauli group of a register of qubits and the weight of an operator. It then defines stabilizer groups, their code spaces, their non-trivial logical operators and their distance.</p><div class="item definition"><div class="env definition" id="Bdd342ddf"><span class="env-head">Definition BW 1.6.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(\mathcal U_\iota\) be the group of unitary operators on \(\mathcal H_\iota\). The <em>Pauli group</em> \(\mathcal P_\iota\) is the subgroup of \(\mathcal U_\iota\) consisting of the operators \(P\) of the following form.</p>
+<p>There are \(\alpha\in\mathbb N\) and \(x,z\in(\mathbb Z/2)^\iota\) with \(P=\mathrm i^{\alpha}X(x)Z(z)\). Here \(X(x)\) is as in <a href="#Bcb11020c">Definition BW 1.4</a> and \(Z(z)\) is as in <a href="#B645e3a93">Definition BW 1.5</a>. The product is a composition, so \(Z(z)\) acts first.</p>
+<p>The proofs that this set contains the identity and is closed under products and inverses are part of the definition.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliGroup</code> <span class="loc">Canon/Quantum/Stabilizer.lean:32–51</span></summary><pre><code>variable (ι) in
+/-- The Pauli group of the register of qubits indexed by `ι`: the group of the unitary operators
+`i ^ a • X(x) Z(z)`, where `X(x)` is the product of the `σˣ` on the qubits `j` with `x j = 1` and
+`Z(z)` that of the `σᶻ` on the qubits with `z j = 1`. Since `σʸ = i σˣ σᶻ`, these are the operators
+`λ P₁ ⊗ … ⊗ Pₙ` with `λ ∈ {1, i, -1, -i}` and each `Pⱼ` one of `I, σˣ, σʸ, σᶻ`: the subgroup
+generated by `i I` and all `σˣ` and `σᶻ` on single qubits.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+def pauliGroup : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) where
+  carrier := {P | ∃ (a : ℕ) (x z : ι → ZMod 2),
+    (P : QubitSpace ι →L[ℂ] QubitSpace ι) = Complex.I ^ a • (pauliXString x * pauliZString z)}
+  one_mem' := ⟨0, 0, 0, by simp [pauliXString_zero, pauliZString_zero]⟩
+  mul_mem' := by
+    rintro P P' ⟨a, x, z, hP⟩ ⟨a', x', z', hP'⟩
+    obtain ⟨b, hb⟩ := exists_I_pow_smul_pauliString_mul a a' x z x' z'
+    exact ⟨b, x + x', z + z', by rw [Submonoid.coe_mul, hP, hP', hb]⟩
+  inv_mem' := by
+    rintro P ⟨a, x, z, hP⟩
+    obtain ⟨b, hb⟩ := exists_star_I_pow_smul_pauliString a x z
+    exact ⟨b, x, z, by rw [← Unitary.star_eq_inv, Unitary.coe_star, hP, hb]⟩</code></pre></details><p class="used">Used in <a href="#B0b4f0b21">Definition BW 1.8</a>, <a href="#Bef2edf2f">Definition BW 1.10</a>, <a href="#Bbfa5c691">Definition BW 2.2</a>.</p></div><div class="item definition"><div class="env definition" id="B6d3af0cf"><span class="env-head">Definition BW 1.7.</span> <p>Let \(\iota\) be a finite type with decidable equality. The <em>weight</em> \(\operatorname{wt}(O)\) of an operator \(O\) on \(\mathcal H_\iota\) is the number of elements of its support \(\operatorname{supp}(O)\), a natural number.</p>
+<p>The support is taken as in <a href="#Bd1fd417e">Definition BW 1.3</a>. The sites are the qubits, and the local basis states at each qubit are the two elements of \(\mathbb Z/2\). The weight is defined for every operator, and a scalar has weight \(0\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.weight</code> <span class="loc">Canon/Quantum/Stabilizer.lean:53–60</span></summary><pre><code>/-- The weight of an operator on a register of qubits: the number of qubits in its support, that
+is, the number of qubits on which it does not act as the identity. For a Pauli operator
+`λ P₁ ⊗ … ⊗ Pₙ` it is the number of indices `j` with `Pⱼ ≠ I`.
+
+See more: bravyi-terhal-no-go-theorem p.4
+Convention: the weight is taken of any operator, as the number of sites of its support; a scalar has weight 0. -/
+noncomputable def weight (O : QubitSpace ι →L[ℂ] QubitSpace ι) : ℕ :=
+  (support O).ncard</code></pre></details><p class="used">Used in <a href="#B7d1a0743">Definition BW 1.11</a>, <a href="#Bbfa5c691">Definition BW 2.2</a>.</p></div><div class="item definition"><div class="env definition" id="B0b4f0b21"><span class="env-head">Definition BW 1.8.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(S\) be a subgroup of \(\mathcal U_\iota\). Then \(S\) is a <em>stabilizer group</em> when it has the following three properties.</p>
+<ol>
+<li>The group \(S\) is contained in the Pauli group \(\mathcal P_\iota\) of <a href="#Bdd342ddf">Definition BW 1.6</a>.</li>
+<li>Any two elements of \(S\) commute.</li>
+<li>The operator \(-I\), minus the identity of \(\mathcal H_\iota\), is not an element of \(S\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="lean tex2jax_ignore"><summary>Lean structure · <code>Quantum.IsStabilizerGroup</code> <span class="loc">Canon/Quantum/Stabilizer.lean:62–72</span></summary><pre><code>/-- A stabilizer group on a register of qubits: a group of Pauli operators that is abelian and does
+not contain `-I`.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+structure IsStabilizerGroup (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) : Prop where
+  /-- The elements are Pauli operators. -/
+  le_pauliGroup : S ≤ pauliGroup ι
+  /-- Any two elements commute. -/
+  commute : ∀ s ∈ S, ∀ t ∈ S, Commute s t
+  /-- The operator `-I` is not an element. -/
+  neg_one_notMem : (-1 : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) ∉ S</code></pre></details><p class="used">Used in <a href="#Bdfddcb82">Theorem BW 2.4</a>, <a href="#B2104f2f3">Theorem BW 2.5</a>, <a href="#B4f7162e1">Theorem BW 2.8</a>, <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p></div><div class="item definition"><div class="env definition" id="B7f7c05cc"><span class="env-head">Definition BW 1.9.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(S\) be any subgroup of \(\mathcal U_\iota\). The <em>code space</em> \(\mathcal C(S)\) of \(S\) is the set of vectors \(\psi\in\mathcal H_\iota\) with \(s\psi=\psi\) for every \(s\in S\).</p>
+<p>It is the intersection over \(s\in S\) of the eigenspaces of \(s\) for the eigenvalue \(1\). It is defined for every subgroup of \(\mathcal U_\iota\), not only for stabilizer groups.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.stabilizerCodeSpace</code> <span class="loc">Canon/Quantum/Stabilizer.lean:74–82</span></summary><pre><code>/-- The code space of a stabilizer group `S`: the subspace of the vectors `ψ` with `s ψ = ψ` for
+every `s` in `S`, the joint eigenspace of eigenvalue `1`. The formula is kept for every group of
+unitary operators.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+noncomputable def stabilizerCodeSpace (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) :
+    Submodule ℂ (QubitSpace ι) :=
+  ⨅ s ∈ S, Module.End.eigenspace
+    ((s : QubitSpace ι →L[ℂ] QubitSpace ι) : QubitSpace ι →ₗ[ℂ] QubitSpace ι) 1</code></pre></details><p class="used">Used in <a href="#Bdfddcb82">Theorem BW 2.4</a>, <a href="#B4f7162e1">Theorem BW 2.8</a>.</p></div><div class="item definition"><div class="env definition" id="Bef2edf2f"><span class="env-head">Definition BW 1.10.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(S\) be a subgroup of \(\mathcal U_\iota\), and let \(P\in\mathcal U_\iota\). Then \(P\) is a <em>non-trivial logical operator</em> for \(S\) when the following three conditions hold.</p>
+<ol>
+<li>The operator \(P\) lies in the Pauli group \(\mathcal P_\iota\) of <a href="#Bdd342ddf">Definition BW 1.6</a>.</li>
+<li>The operator \(P\) commutes with every \(s\in S\).</li>
+<li>There are no \(\alpha\in\mathbb N\) and \(s\in S\) with \(P=\mathrm i^{\alpha}s\).</li>
+</ol>
+<p>Thus the trivial operators are the phases \(\pm1,\pm\mathrm i\) times elements of \(S\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsNontrivialLogical</code> <span class="loc">Canon/Quantum/Stabilizer.lean:84–94</span></summary><pre><code>/-- A nontrivial logical operator of the stabilizer group `S`: a Pauli operator that commutes with
+every element of `S` and is not a phase `±1`, `±i` times an element of `S`. It preserves the code
+space and acts on it by an operator that is not a scalar.
+
+See more: bravyi-terhal-no-go-theorem p.4
+Convention: elements of the centralizer that differ from an element of S by a phase are trivial, so the set 𝒞(S) ∖ S of the source is read as the centralizer minus the phases times S. -/
+def IsNontrivialLogical (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)))
+    (P : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : Prop :=
+  P ∈ pauliGroup ι ∧ (∀ s ∈ S, Commute P s) ∧
+    ¬∃ (a : ℕ), ∃ s ∈ S, (P : QubitSpace ι →L[ℂ] QubitSpace ι) =
+      Complex.I ^ a • (s : QubitSpace ι →L[ℂ] QubitSpace ι)</code></pre></details><p class="used">Used in <a href="#B7d1a0743">Definition BW 1.11</a>, <a href="#B3232f5e0">Definition BW 2.3</a>, <a href="#B2104f2f3">Theorem BW 2.5</a>, <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p></div><div class="item definition"><div class="env definition" id="B7d1a0743"><span class="env-head">Definition BW 1.11.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(S\) be a subgroup of \(\mathcal U_\iota\). The <em>distance</em> \(d(S)\) of the code of \(S\) is an element of \(\mathbb N\cup\{\infty\}\).</p>
+<p>It is the infimum of \(\operatorname{wt}(P)\), taken over all non-trivial logical operators \(P\) for \(S\) in the sense of <a href="#Bef2edf2f">Definition BW 1.10</a>. The weight is that of <a href="#B6d3af0cf">Definition BW 1.7</a>. The distance is \(\infty\) when there is no such operator.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.stabilizerDistance</code> <span class="loc">Canon/Quantum/Stabilizer.lean:96–103</span></summary><pre><code>/-- The distance of the stabilizer code of `S`: the least weight of a nontrivial logical operator.
+
+See more: bravyi-terhal-no-go-theorem p.4
+Convention: the distance is `⊤` when there is no nontrivial logical operator, that is, when the code encodes no qubit. -/
+noncomputable def stabilizerDistance
+    (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) : ℕ∞ :=
+  ⨅ (P : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) (_ : IsNontrivialLogical S P),
+    (weight (P : QubitSpace ι →L[ℂ] QubitSpace ι) : ℕ∞)</code></pre></details><p class="used">Used in <a href="#Bdfddcb82">Theorem BW 2.4</a>, <a href="#B4f7162e1">Theorem BW 2.8</a>.</p></div></section></section><section class="sec" id="art-bw-1-3"><h3 class="mj"><span class="no">1.3</span> The symplectic picture and cleaning</h3><div class="mj"><div class="glue"><p>Here the operators give way to linear algebra over \(\mathbb Z/2\). The section cites neither <a href="#art-bw-1-1">Section 1.1</a> nor <a href="#art-bw-1-2">Section 1.2</a>, so it can be read on its own. Its single subsection moves from two definitions to three lemmas on correctable sets, and ends with <a href="#Bd41e8ad0">Proposition BW 1.17</a> and <a href="#B70d81c1b">Proposition BW 1.18</a>, which compare a subspace with its orthogonal space. The results serve the sections of both main results: <a href="#art-bw-2-3">Section 2.3</a> for the tradeoff and <a href="#art-bw-2-4">Section 2.4</a> for the energy barrier.</p></div></div><section class="sub mj"><h4>The symplectic picture of stabilizer codes: cleaning, unions and expansion</h4><p class="pre">This section defines the symplectic pairing on Pauli vectors and the notion of a correctable set of qubits for a subspace. It proves the cleaning, union and expansion lemmas and two dimension bounds for correctable sets.</p><div class="item definition"><div class="env definition" id="Bfba489ee"><span class="env-head">Definition BW 1.12.</span> <p>Let \(\iota\) be a finite type. The <em>symplectic pairing</em> is the bilinear form over \(\mathbb Z/2\) on \((\mathbb Z/2\times\mathbb Z/2)^\iota\) given by a sum over the qubits. For vectors \(u,v\) it is \(\langle u,v\rangle=\sum_i(u_i^{x}v_i^{z}+u_i^{z}v_i^{x})\in\mathbb Z/2\).</p>
+<p>Here the first coordinate of \(u_i\) is \(u_i^x\) and the second is \(u_i^z\). The definition includes the verification that the map is additive and homogeneous in each argument.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.SymplecticCode.pairing</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:23–41</span></summary><pre><code>/-- The symplectic pairing of two Pauli vectors: it vanishes exactly when the operators commute. -/
+def pairing : LinearMap.BilinForm (ZMod 2) (ι → ZMod 2 × ZMod 2) :=
+  LinearMap.mk₂ (ZMod 2) (fun u v =&gt; ∑ i, ((u i).1 * (v i).2 + (u i).2 * (v i).1))
+    (fun u u' v =&gt; by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ =&gt; by
+        simp only [Pi.add_apply, Prod.fst_add, Prod.snd_add]; ring)
+    (fun c u v =&gt; by
+      rw [Finset.smul_sum]
+      exact Finset.sum_congr rfl fun i _ =&gt; by
+        simp only [Pi.smul_apply, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)
+    (fun u v v' =&gt; by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ =&gt; by
+        simp only [Pi.add_apply, Prod.fst_add, Prod.snd_add]; ring)
+    (fun c u v =&gt; by
+      rw [Finset.smul_sum]
+      exact Finset.sum_congr rfl fun i _ =&gt; by
+        simp only [Pi.smul_apply, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)</code></pre></details><p class="used">Used in <a href="#B71bebab9">Definition BW 1.13</a>.</p></div><div class="item definition"><div class="env definition" id="B71bebab9"><span class="env-head">Definition BW 1.13.</span> <p>Let \(\iota\) be a finite type. Let \(W\) be a subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) over \(\mathbb Z/2\), and let \(M\) be a set of qubits. Write \(W^{\perp}\) for the set of vectors that have pairing \(0\) with every element of \(W\), as in <a href="#Bfba489ee">Definition BW 1.12</a>.</p>
+<p>The set \(M\) is <em>correctable for \(W\)</em> when every \(v\in W^{\perp}\) with \(v_i=0\) for all \(i\notin M\) lies in \(W\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.SymplecticCode.Correctable</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:118–121</span></summary><pre><code>/-- A set of qubits is correctable for `W` when each vector orthogonal to `W` that vanishes
+outside the set lies in `W`. -/
+abbrev Correctable (W : Submodule (ZMod 2) (ι → ZMod 2 × ZMod 2)) (M : Set ι) : Prop :=
+  ∀ v ∈ (pairing ι).orthogonal W, (∀ i ∉ M, v i = 0) → v ∈ W</code></pre></details><p class="used">Used in <a href="#B662aba0b">Lemma BW 1.14</a>, <a href="#B85605fe2">Lemma BW 1.15</a>, <a href="#B73e1f301">Lemma BW 1.16</a>, <a href="#Bd41e8ad0">Proposition BW 1.17</a>, <a href="#B70d81c1b">Proposition BW 1.18</a>, <a href="#B71664cd3">Proposition BW 2.6</a>.</p></div><div class="item lemma"><div class="env lemma" id="B662aba0b"><span class="env-head">Lemma BW 1.14.</span> <p>Let \(\iota\) be a finite type. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Let \(M\) be a set of qubits that is correctable for \(W\) in the sense of <a href="#B71bebab9">Definition BW 1.13</a>.</p>
+<p>Let \(v\in W^{\perp}\). Then there is a vector \(w\) in the span of those \(g_a\) for which \(g_a\) has a non-zero coordinate at some qubit of \(M\). For this \(w\), we have \(w_i=v_i\) for all \(i\in M\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a form of the cleaning lemma, first proved by Bravyi and Terhal in <em>A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes</em> (2008, published 2009). The library states it for binary vectors instead of Pauli operators.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.exists_eqOn_of_correctable</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:159–187</span></summary><pre><code>/-- Cleaning lemma: a vector orthogonal to the span of `g` agrees on a correctable set with a
+combination of the members of `g` that meet the set. -/
+theorem exists_eqOn_of_correctable (g : α → ι → ZMod 2 × ZMod 2) {M : Set ι}
+    (hM : Correctable (Submodule.span (ZMod 2) (Set.range g)) M) {v : ι → ZMod 2 × ZMod 2}
+    (hv : v ∈ (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) :
+    ∃ w ∈ Submodule.span (ZMod 2) (g '' {a | ∃ i ∈ M, g a i ≠ 0}), ∀ i ∈ M, w i = v i :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(J\) be the set of indices \(a\) for which \(g_a\) is non-zero at some qubit of \(M\). Let \(U\) be the image of the span of the \(g_a\) with \(a\in J\) under restriction to \(M\), as in <code class="lo">Quantum.SymplecticCode.restrict</code>.</p>
+<p>The first claim is that \(v|_M\) lies in \(U\). The pairing is non-degenerate by <code class="lo">Quantum.SymplecticCode.pairing_nondegenerate</code> and reflexive by <code class="lo">Quantum.SymplecticCode.pairing_isRefl</code>. So Mathlib's <code>LinearMap.BilinForm.orthogonal_orthogonal</code> says that \(U\) equals its double orthogonal space.</p>
+<p>It therefore suffices to take \(u\in U^{\perp}\) and to show that \(u\) and \(v|_M\) pair to \(0\). By <code class="lo">Quantum.SymplecticCode.pairing_restrict</code>, restriction is self-adjoint for the pairing. So the pairing of \(u\) with \(v|_M\) equals the pairing of \(u|_M\) with \(v\).</p>
+<p>We show that \(u|_M\) lies in \(W\). Since \(M\) is correctable for \(W\), it is enough to check two things about \(u|_M\). It must lie in \(W^{\perp}\), and it must vanish outside \(M\). The second holds by <code class="lo">Quantum.SymplecticCode.restrict_of_notMem</code>.</p>
+<p>For the first, <code class="lo">Quantum.SymplecticCode.mem_orthogonal_span_range</code> reduces the claim to a condition on each generator. We must show that \(\langle g_a,u|_M\rangle=0\) for every \(a\). By <code class="lo">Quantum.SymplecticCode.pairing_restrict</code> this pairing equals \(\langle g_a|_M,u\rangle\).</p>
+<p>Suppose first that \(a\in J\). Then \(g_a|_M\) is an element of \(U\), and \(u\) is orthogonal to \(U\). So the pairing is \(0\).</p>
+<p>Suppose next that \(a\notin J\). Then \(g_a\) is zero at every qubit of \(M\). By <code class="lo">Quantum.SymplecticCode.restrict_of_mem</code>, the restriction \(g_a|_M\) agrees with \(g_a\) on \(M\), so it is zero there. By <code class="lo">Quantum.SymplecticCode.restrict_of_notMem</code>, it is also zero outside \(M\).</p>
+<p>Hence \(g_a|_M\) and \(u\) have a zero coordinate at every qubit, one or the other. By <code class="lo">Quantum.SymplecticCode.pairing_eq_zero_of_disjoint</code>, vectors with this property pair to \(0\). This proves that \(u|_M\) lies in \(W^{\perp}\), and so in \(W\).</p>
+<p>Now \(v\) lies in \(W^{\perp}\), so it pairs to \(0\) with \(u|_M\in W\). This is the required vanishing of the pairing of \(u\) with \(v|_M\). Hence \(v|_M\in U\).</p>
+<p>By the definition of an image, which is Mathlib's <code>Submodule.mem_map</code>, there is a vector \(w\) in the span of the \(g_a\) with \(a\in J\) and \(w|_M=v|_M\). For \(i\in M\), <code class="lo">Quantum.SymplecticCode.restrict_of_mem</code> gives \(w_i=v_i\). This is the required vector.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:159–187</span></summary><pre><code> by
+  set J : Set α := {a | ∃ i ∈ M, g a i ≠ 0}
+  set U : Submodule (ZMod 2) (ι → ZMod 2 × ZMod 2) :=
+    (Submodule.span (ZMod 2) (g '' J)).map (restrict M)
+  have hU : restrict M v ∈ U := by
+    rw [← LinearMap.BilinForm.orthogonal_orthogonal pairing_nondegenerate pairing_isRefl U]
+    intro u hu
+    rw [pairing_restrict]
+    have hmem : restrict M u ∈ Submodule.span (ZMod 2) (Set.range g) := by
+      refine hM (restrict M u) (mem_orthogonal_span_range fun a =&gt; ?_) fun i hi =&gt;
+        restrict_of_notMem hi u
+      rw [pairing_restrict]
+      by_cases ha : a ∈ J
+      · exact hu _ (Submodule.mem_map_of_mem (Submodule.subset_span ⟨a, ha, rfl⟩))
+      · refine pairing_eq_zero_of_disjoint fun i =&gt; Or.inl ?_
+        by_cases hi : i ∈ M
+        · rw [restrict_of_mem hi]
+          exact by_contra fun h =&gt; ha ⟨i, hi, h⟩
+        · exact restrict_of_notMem hi _
+    exact hv _ hmem
+  obtain ⟨w, hw, hwv⟩ := Submodule.mem_map.mp hU
+  refine ⟨w, hw, fun i hi =&gt; ?_⟩
+  have := congrFun hwv i
+  rwa [restrict_of_mem hi, restrict_of_mem hi] at this</code></pre></details><p class="used">Used in <a href="#B73e1f301">Lemma BW 1.16</a>, <a href="#Bd41e8ad0">Proposition BW 1.17</a>.</p></div><div class="item lemma"><div class="env lemma" id="B85605fe2"><span class="env-head">Lemma BW 1.15.</span> <p>Let \(\iota\) be a finite type. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Let \(M\) be a set of qubits. Let \(\kappa\) be a type and let \(\mathrm{key}\colon\iota\to\kappa\) be a map.</p>
+<p>Suppose that, for every \(a\) and all \(i,j\in M\) with \(g_a\) non-zero at \(i\) and at \(j\), we have \(\mathrm{key}(i)=\mathrm{key}(j)\). Suppose that, for every \(x\in\kappa\), the set \(\{i\in M:\mathrm{key}(i)=x\}\) is correctable for \(W\).</p>
+<p>Then \(M\) is correctable for \(W\), in the sense of <a href="#B71bebab9">Definition BW 1.13</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the argument for stabilizer codes is due to Bravyi and Terhal, inside a proof in <em>A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes</em> (2008, published 2009). Bravyi, Poulin and Terhal proved a union lemma for commuting-projector codes in <em>Tradeoffs for reliable quantum information storage in 2D systems</em> (2009, published 2010), with an extra hypothesis on the boundary. Haah and Preskill removed that hypothesis in <em>Logical operator tradeoff for local quantum codes</em> (2010, published 2012). The library's version is for binary vectors.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.correctable_of_separated</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:189–221</span></summary><pre><code>/-- Union lemma: a set is correctable when it is cut into correctable parts, labelled by `key`,
+such that the qubits where a single generator meets the set all lie in one part. -/
+theorem correctable_of_separated {κ : Type*} (g : α → ι → ZMod 2 × ZMod 2) {M : Set ι}
+    (key : ι → κ)
+    (hsep : ∀ a, ∀ i ∈ M, ∀ j ∈ M, g a i ≠ 0 → g a j ≠ 0 → key i = key j)
+    (hpart : ∀ x, Correctable (Submodule.span (ZMod 2) (Set.range g)) {i ∈ M | key i = x}) :
+    Correctable (Submodule.span (ZMod 2) (Set.range g)) M :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(v\in W^{\perp}\) vanish outside \(M\). For each \(x\in\kappa\), write \(M_x=\{i\in M:\mathrm{key}(i)=x\}\). We must show that \(v\in W\).</p>
+<p>First we decompose \(v\). We claim that \(v\) is the sum of the restrictions \(v|_{M_x}\), taken over the values \(x\) of \(\mathrm{key}\). We check this at each qubit \(i\).</p>
+<p>For \(x\neq\mathrm{key}(i)\), the qubit \(i\) is not in \(M_x\). So <code class="lo">Quantum.SymplecticCode.restrict_of_notMem</code> shows that \(v|_{M_x}\) is zero at \(i\). Only the term for \(x=\mathrm{key}(i)\) can therefore contribute to the sum at \(i\).</p>
+<p>If \(i\in M\), then \(i\in M_{\mathrm{key}(i)}\), and <code class="lo">Quantum.SymplecticCode.restrict_of_mem</code> shows that this term equals \(v_i\). If \(i\notin M\), then the term is zero by <code class="lo">Quantum.SymplecticCode.restrict_of_notMem</code>, and \(v_i=0\) because \(v\) vanishes outside \(M\). So both sides agree at \(i\).</p>
+<p>Since \(W\) is closed under finite sums, it suffices to show that each \(v|_{M_x}\) lies in \(W\). By hypothesis \(M_x\) is correctable for \(W\). So it remains to show that \(v|_{M_x}\) lies in \(W^{\perp}\), since it vanishes outside \(M_x\) by <code class="lo">Quantum.SymplecticCode.restrict_of_notMem</code>.</p>
+<p>By <code class="lo">Quantum.SymplecticCode.mem_orthogonal_span_range</code>, we must show that \(\langle g_a,v|_{M_x}\rangle=0\) for every \(a\). We split into two cases.</p>
+<p>Suppose first that \(g_a\) is non-zero at some \(j\in M_x\). Since \(g_a\in W\) and \(v\in W^{\perp}\), we have \(\langle g_a,v\rangle=0\). We show that \(\langle g_a,v\rangle=\langle g_a,v|_{M_x}\rangle\). By <code class="lo">Quantum.SymplecticCode.pairing_apply</code>, both pairings are sums over the qubits, so we compare them term by term.</p>
+<p>Take a qubit \(i\). If \(g_a\) is zero at \(i\), both terms are zero. Suppose that \(g_a\) is non-zero at \(i\). If \(i\notin M\), then \(v_i=0\) and the restriction is also zero, so the terms agree.</p>
+<p>If \(i\in M\), then \(g_a\) is non-zero at \(i\) and at \(j\), both in \(M\). The separation hypothesis gives \(\mathrm{key}(i)=\mathrm{key}(j)=x\). So \(i\in M_x\), and <code class="lo">Quantum.SymplecticCode.restrict_of_mem</code> shows that \(v|_{M_x}\) equals \(v\) at \(i\). The terms agree again.</p>
+<p>Suppose now that \(g_a\) is zero at every qubit of \(M_x\). Then at each qubit either \(g_a\) is zero, or the qubit is outside \(M_x\) and \(v|_{M_x}\) is zero there by <code class="lo">Quantum.SymplecticCode.restrict_of_notMem</code>. By <code class="lo">Quantum.SymplecticCode.pairing_eq_zero_of_disjoint</code>, the pairing is \(0\).</p>
+<p>Hence \(v|_{M_x}\in W^{\perp}\) for every \(x\). Each such restriction lies in \(W\), and so does their sum \(v\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:189–221</span></summary><pre><code> by
+  classical
+  intro v hv hvM
+  have hdec : v = ∑ x ∈ Finset.univ.image key, restrict {i ∈ M | key i = x} v := by
+    funext i
+    rw [Finset.sum_apply,
+      Finset.sum_eq_single (key i) (fun x _ hx =&gt; restrict_of_notMem (fun h =&gt; hx h.2.symm) v)
+        (by simp)]
+    by_cases hi : i ∈ M
+    · exact (restrict_of_mem (M := {j ∈ M | key j = key i}) ⟨hi, rfl⟩ v).symm
+    · rw [restrict_of_notMem (fun h =&gt; hi h.1), hvM i hi]
+  rw [hdec]
+  refine sum_mem fun x _ =&gt; hpart x _ (mem_orthogonal_span_range fun a =&gt; ?_) fun i hi =&gt;
+    restrict_of_notMem hi v
+  by_cases hax : ∃ i ∈ M, key i = x ∧ g a i ≠ 0
+  · obtain ⟨j, hjM, hjx, hj⟩ := hax
+    rw [← hv _ (Submodule.subset_span (Set.mem_range_self a)), pairing_apply, pairing_apply]
+    refine Finset.sum_congr rfl fun i _ =&gt; ?_
+    by_cases hgi : g a i = 0
+    · simp [hgi]
+    · by_cases hi : i ∈ M
+      · rw [restrict_of_mem (M := {k ∈ M | key k = x}) ⟨hi, (hsep a i hi j hjM hgi hj).trans hjx⟩]
+      · rw [restrict_of_notMem (fun h =&gt; hi h.1), hvM i hi]
+  · refine pairing_eq_zero_of_disjoint fun i =&gt; ?_
+    by_cases hi : i ∈ {i ∈ M | key i = x}
+    · exact Or.inl (by_contra fun h =&gt; hax ⟨i, hi.1, hi.2, h⟩)
+    · exact Or.inr (restrict_of_notMem hi v)</code></pre></details><p class="used">Used in <a href="#Bad460d3a">Proposition BW 2.7</a>, <a href="#B25312c60">Lemma BW 2.9</a>.</p></div><div class="item lemma"><div class="env lemma" id="B73e1f301"><span class="env-head">Lemma BW 1.16.</span> <p>Let \(\iota\) be a finite type. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Suppose that \(W\subseteq W^{\perp}\).</p>
+<p>Let \(M\) and \(C\) be sets of qubits that are both correctable for \(W\) in the sense of <a href="#B71bebab9">Definition BW 1.13</a>. Suppose that, for every \(a\) such that \(g_a\) is non-zero at some qubit of \(M\), every \(j\) at which \(g_a\) is non-zero lies in \(M\cup C\).</p>
+<p>Then \(M\cup C\) is correctable for \(W\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a form, for stabilizer codes, of a corollary proved by Bravyi, Poulin and Terhal in <em>Tradeoffs for reliable quantum information storage in 2D systems</em> (2009, published 2010). Haah and Preskill call it the expansion lemma in <em>Logical operator tradeoff for local quantum codes</em> (2010, published 2012). Their versions ask for a correctable set that contains both the inner and the outer boundary of the region. For stabilizer codes, cleaning makes the outer boundary enough, and that is the form here, stated for binary vectors.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.Correctable.union_of_boundary</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:223–252</span></summary><pre><code>/-- Expansion lemma: a correctable set `M` grows to `M ∪ C` when `C` is correctable and every
+generator that meets `M` is carried by `M ∪ C`. -/
+theorem Correctable.union_of_boundary (g : α → ι → ZMod 2 × ZMod 2)
+    (hg : Submodule.span (ZMod 2) (Set.range g) ≤
+      (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) {M C : Set ι}
+    (hM : Correctable (Submodule.span (ZMod 2) (Set.range g)) M)
+    (hC : Correctable (Submodule.span (ZMod 2) (Set.range g)) C)
+    (hbd : ∀ a, (∃ i ∈ M, g a i ≠ 0) → ∀ j, g a j ≠ 0 → j ∈ M ∪ C) :
+    Correctable (Submodule.span (ZMod 2) (Set.range g)) (M ∪ C) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(v\in W^{\perp}\) vanish outside \(M\cup C\). We must show that \(v\in W\).</p>
+<p>Apply <a href="#B662aba0b">Lemma BW 1.14</a> to \(M\) and \(v\). It gives a vector \(w\) in the span of those \(g_a\) that are non-zero at some qubit of \(M\), with \(w_i=v_i\) for all \(i\in M\). This span lies in the span of all the \(g_a\), by Mathlib's <code>Submodule.span_mono</code>. So \(w\in W\).</p>
+<p>Next we show that \(w\) vanishes outside \(M\cup C\). We use induction on membership in the span, which is Mathlib's <code>Submodule.span_induction</code>.</p>
+<p>For a generator \(g_a\) meeting \(M\), the hypothesis on boundaries says that every qubit where \(g_a\) is non-zero lies in \(M\cup C\). So \(g_a\) is zero outside \(M\cup C\). The zero vector has this property. Sums and scalar multiples of vectors with this property keep it.</p>
+<p>Now consider \(v-w\). Since \(W\subseteq W^{\perp}\), the vector \(w\) lies in \(W^{\perp}\), and so \(v-w\) lies in \(W^{\perp}\).</p>
+<p>We claim that \(v-w\) vanishes outside \(C\). Take a qubit \(i\notin C\). If \(i\in M\), then \(w_i=v_i\), so the difference is zero. If \(i\notin M\), then \(i\notin M\cup C\), and both \(v_i\) and \(w_i\) are zero.</p>
+<p>Since \(C\) is correctable for \(W\), we obtain \(v-w\in W\). Therefore \(v=(v-w)+w\) is a sum of two elements of \(W\), and \(v\in W\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:223–252</span></summary><pre><code> by
+  intro v hv hvMC
+  obtain ⟨w, hw, hwv⟩ := exists_eqOn_of_correctable g hM hv
+  have hwS : w ∈ Submodule.span (ZMod 2) (Set.range g) :=
+    Submodule.span_mono (Set.image_subset_range g _) hw
+  have hwsupp : ∀ i ∉ M ∪ C, w i = 0 := fun i hi =&gt; by
+    clear hwv hwS
+    induction hw using Submodule.span_induction with
+    | mem x hx =&gt;
+      obtain ⟨a, ha, rfl⟩ := hx
+      exact by_contra fun h =&gt; hi (hbd a ha i h)
+    | zero =&gt; rfl
+    | add x y _ _ hx hy =&gt; simp [hx, hy]
+    | smul c x _ hx =&gt; simp [hx]
+  have hdiff : v - w ∈ Submodule.span (ZMod 2) (Set.range g) := by
+    refine hC _ (sub_mem hv (hg hwS)) fun i hi =&gt; ?_
+    by_cases hiM : i ∈ M
+    · simp [hwv i hiM]
+    · have hi' : i ∉ M ∪ C := by simp [hi, hiM]
+      simp [hvMC i hi', hwsupp i hi']
+  have := add_mem hdiff hwS
+  rwa [sub_add_cancel] at this</code></pre></details><p class="used">Used in <a href="#B71664cd3">Proposition BW 2.6</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bd41e8ad0"><span class="env-head">Proposition BW 1.17.</span> <p>Let \(\iota\) be a finite type. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Suppose that \(W\subseteq W^{\perp}\).</p>
+<p>Let \(A\) and \(B\) be sets of qubits that are correctable for \(W\) in the sense of <a href="#B71bebab9">Definition BW 1.13</a>. Let \(C\) be a set of qubits. Suppose that every qubit lies in \(A\), in \(B\) or in \(C\).</p>
+<p>Then \(\dim_{\mathbb Z/2}W^{\perp}\le\dim_{\mathbb Z/2}W+2\,|C|\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bravyi, Poulin and Terhal in <em>Tradeoffs for reliable quantum information storage in 2D systems</em> (2009, published 2010), as the bound \(k\le|C|\) when the other qubits split into two correctable sets. The library states it for stabilizer codes, through dimensions of binary spaces.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.finrank_orthogonal_le_add</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:254–301</span></summary><pre><code>/-- If the qubits are covered by two correctable sets `A`, `B` and a set `C`, then the dimension of
+the space orthogonal to the stabilizers exceeds theirs by at most `2 |C|`. -/
+theorem finrank_orthogonal_le_add (g : α → ι → ZMod 2 × ZMod 2)
+    (hg : Submodule.span (ZMod 2) (Set.range g) ≤
+      (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) {A B C : Set ι}
+    (hA : Correctable (Submodule.span (ZMod 2) (Set.range g)) A)
+    (hB : Correctable (Submodule.span (ZMod 2) (Set.range g)) B)
+    (hcover : ∀ i, i ∈ A ∨ i ∈ B ∨ i ∈ C) :
+    Module.finrank (ZMod 2) ((pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) ≤
+      Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range g)) + 2 * C.ncard :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(X\) be the set of vectors in \(W^{\perp}\) that vanish at every qubit of \(A\). This is a subspace, the intersection of \(W^{\perp}\) with the kernel of restriction to \(A\).</p>
+<p>The first claim is that \(W^{\perp}\subseteq W+X\). Take \(v\in W^{\perp}\). Apply <a href="#B662aba0b">Lemma BW 1.14</a> to the correctable set \(A\). It gives \(w\in W\) with \(w_i=v_i\) for all \(i\in A\).</p>
+<p>Since \(W\subseteq W^{\perp}\), the difference \(v-w\) lies in \(W^{\perp}\). It vanishes at every qubit of \(A\), so \(v-w\in X\). Hence \(v=w+(v-w)\) lies in \(W+X\).</p>
+<p>Next let \(p\colon X\to(\mathbb Z/2\times\mathbb Z/2)^C\) be the linear map that keeps the coordinates at the qubits of \(C\). This is Mathlib's <code>LinearMap.funLeft</code> along the inclusion of \(C\), restricted to \(X\).</p>
+<p>We claim that the kernel of \(p\) lies in \(W\). Let \(v\in X\) have \(p(v)=0\). We show that \(v\) vanishes outside \(B\). A qubit outside \(B\) lies in \(A\) or in \(C\), by the covering hypothesis.</p>
+<p>If the qubit lies in \(A\), then \(v\) is zero there because \(v\in X\). If it lies in \(C\), then \(v\) is zero there because \(p(v)=0\). Since \(B\) is correctable for \(W\) and \(v\in W^{\perp}\), we get \(v\in W\).</p>
+<p>So the kernel of \(p\) lies in \(W\cap X\), and its dimension is at most \(\dim(W\cap X)\). We use Mathlib's <code>Submodule.finrank_mono</code> for this comparison.</p>
+<p>The range of \(p\) sits inside a space of dimension \(2|C|\). By <code class="lo">Quantum.SymplecticCode.finrank_vectors</code> applied to the index set \(C\), that dimension is twice the number of qubits in \(C\). So the range of \(p\) has dimension at most \(2|C|\).</p>
+<p>By Mathlib's <code>LinearMap.finrank_range_add_finrank_ker</code>, the dimension of \(X\) is the dimension of the range plus that of the kernel. Hence \(\dim X\le 2|C|+\dim(W\cap X)\).</p>
+<p>By Mathlib's <code>Submodule.finrank_sup_add_finrank_inf_eq</code>, we have \(\dim(W+X)+\dim(W\cap X)=\dim W+\dim X\). The inclusion \(W^{\perp}\subseteq W+X\) gives \(\dim W^{\perp}\le\dim(W+X)\).</p>
+<p>Combining these, \(\dim W^{\perp}\le\dim W+\dim X-\dim(W\cap X)\). The previous bound on \(\dim X\) then gives \(\dim W^{\perp}\le\dim W+2|C|\), as claimed.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:254–301</span></summary><pre><code> by
+  classical
+  set W := Submodule.span (ZMod 2) (Set.range g)
+  set X : Submodule (ZMod 2) (ι → ZMod 2 × ZMod 2) :=
+    (pairing ι).orthogonal W ⊓ LinearMap.ker (restrict A)
+  have hXA : ∀ v ∈ X, ∀ i ∈ A, v i = 0 := fun v hv i hi =&gt; by
+    have := congrFun (show restrict A v = 0 from (Submodule.mem_inf.mp hv).2) i
+    rwa [restrict_of_mem hi] at this
+  have hsplit : (pairing ι).orthogonal W ≤ W ⊔ X := by
+    intro v hv
+    obtain ⟨w, hw, hwv⟩ := exists_eqOn_of_correctable g hA hv
+    have hwW : w ∈ W := Submodule.span_mono (Set.image_subset_range g _) hw
+    refine Submodule.mem_sup.mpr ⟨w, hwW, v - w, Submodule.mem_inf.mpr ⟨sub_mem hv (hg hwW), ?_⟩,
+      add_sub_cancel w v⟩
+    rw [LinearMap.mem_ker]
+    funext i
+    by_cases hi : i ∈ A
+    · simp [restrict_of_mem hi, hwv i hi]
+    · simp [restrict_of_notMem hi]
+  let p : (ι → ZMod 2 × ZMod 2) →ₗ[ZMod 2] (C → ZMod 2 × ZMod 2) :=
+    LinearMap.funLeft (ZMod 2) (ZMod 2 × ZMod 2) ((↑) : C → ι)
+  have hker : LinearMap.ker (p.domRestrict X) ≤ W.comap X.subtype := by
+    rintro ⟨v, hv⟩ hpv
+    refine hB v (Submodule.mem_inf.mp hv).1 fun i hi =&gt; ?_
+    rcases hcover i with h | h | h
+    · exact hXA v hv i h
+    · exact absurd h hi
+    · exact congrFun (show p v = 0 from hpv) ⟨i, h⟩
+  have h1 : Module.finrank (ZMod 2) (LinearMap.range (p.domRestrict X)) ≤ 2 * C.ncard := by
+    refine (Submodule.finrank_le _).trans_eq ?_
+    rw [finrank_vectors, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
+  have h2 := LinearMap.finrank_range_add_finrank_ker (p.domRestrict X)
+  have h3 : Module.finrank (ZMod 2) (LinearMap.ker (p.domRestrict X)) ≤
+      Module.finrank (ZMod 2) (W ⊓ X : Submodule (ZMod 2) (ι → ZMod 2 × ZMod 2)) := by
+    refine (Submodule.finrank_mono hker).trans_eq ?_
+    rw [← Submodule.finrank_map_subtype_eq, Submodule.map_comap_subtype, inf_comm]
+  have h4 := Submodule.finrank_sup_add_finrank_inf_eq W X
+  have h5 := Submodule.finrank_mono hsplit
+  lia</code></pre></details><p class="used">Used in <a href="#B70d81c1b">Proposition BW 1.18</a>, <a href="#Bad460d3a">Proposition BW 2.7</a>.</p></div><div class="item proposition"><div class="env proposition" id="B70d81c1b"><aside class="flag"><b>Statement.</b> The conclusion is that \(v\in W\), although the name in the Lean file suggests a statement about non-correctability. The number \(k\) is not mentioned.</aside><span class="env-head">Proposition BW 1.18.</span> <p>Let \(\iota\) be a finite type. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Suppose that \(W\subseteq W^{\perp}\).</p>
+<p>Let \(A\) and \(B\) be sets of qubits that are correctable for \(W\) in the sense of <a href="#B71bebab9">Definition BW 1.13</a>. Suppose that every qubit lies in \(A\) or in \(B\). Let \(v\in W^{\perp}\). Then \(v\in W\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.not_correctable_of_cover</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:303–316</span></summary><pre><code>/-- A stabilizer code with `k ≥ 1` is not covered by two correctable sets. -/
+theorem not_correctable_of_cover (g : α → ι → ZMod 2 × ZMod 2)
+    (hg : Submodule.span (ZMod 2) (Set.range g) ≤
+      (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) {A B : Set ι}
+    (hA : Correctable (Submodule.span (ZMod 2) (Set.range g)) A)
+    (hB : Correctable (Submodule.span (ZMod 2) (Set.range g)) B)
+    (hcover : ∀ i, i ∈ A ∨ i ∈ B) {v : ι → ZMod 2 × ZMod 2}
+    (hv : v ∈ (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) :
+    v ∈ Submodule.span (ZMod 2) (Set.range g) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Apply <a href="#Bd41e8ad0">Proposition BW 1.17</a> with \(C=\emptyset\). The covering hypothesis holds, because every qubit lies in \(A\) or in \(B\). Since \(|C|=0\), it gives \(\dim W^{\perp}\le\dim W\).</p>
+<p>Now \(W\subseteq W^{\perp}\), and these spaces are finite-dimensional. So Mathlib's <code>Submodule.eq_of_le_of_finrank_le</code> says that \(W=W^{\perp}\). Hence \(v\in W^{\perp}\) lies in \(W\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/Cleaning.lean:303–316</span></summary><pre><code> by
+  have h := finrank_orthogonal_le_add g hg hA hB (C := ∅)
+    fun i =&gt; (hcover i).imp_right Or.inl
+  rw [Set.ncard_empty, mul_zero, add_zero] at h
+  rw [Submodule.eq_of_le_of_finrank_le hg h]
+  exact hv</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["Quantum.energyCost", "B00373a09", "Definition 1.1"], ["Quantum.IsPauliWalk", "Bbfa5c691", "Definition 1.2"], ["Quantum.energyBarrier", "B3232f5e0", "Definition 1.3"], ["Quantum.bravyiPoulinTerhal_tradeoff", "Bdfddcb82", "Theorem 1.4"], ["Quantum.bravyiTerhal_energyBarrier_le", "B2104f2f3", "Theorem 1.5"], ["Quantum.SymplecticCode.correctable_square", "B71664cd3", "Proposition 1.6"], ["Quantum.SymplecticCode.mul_sq_le_mul_card", "Bad460d3a", "Proposition 1.7"], ["Quantum.bravyiPoulinTerhal_tradeoff_proved", "B4f7162e1", "Theorem 1.8"], ["Quantum.SymplecticCode.exists_logical_in_strip", "B25312c60", "Lemma 1.9"], ["Quantum.bravyiTerhal_energyBarrier_le_proved", "B9a62a8c0", "Theorem 1.10"], ["Quantum.QubitSpace", "B80fd4d0b", "Definition 2.1"], ["Quantum.localOpOn", "Bea2832b7", "Definition 2.2"], ["Quantum.support", "Bd1fd417e", "Definition 2.3"], ["Quantum.pauliXString", "Bcb11020c", "Definition 2.4"], ["Quantum.pauliZString", "B645e3a93", "Definition 2.5"], ["Quantum.pauliGroup", "Bdd342ddf", "Definition 2.6"], ["Quantum.weight", "B6d3af0cf", "Definition 2.7"], ["Quantum.IsStabilizerGroup", "B0b4f0b21", "Definition 2.8"], ["Quantum.stabilizerCodeSpace", "B7f7c05cc", "Definition 2.9"], ["Quantum.IsNontrivialLogical", "Bef2edf2f", "Definition 2.10"], ["Quantum.stabilizerDistance", "B7d1a0743", "Definition 2.11"], ["Quantum.SymplecticCode.pairing", "Bfba489ee", "Definition 2.12"], ["Quantum.SymplecticCode.Correctable", "B71bebab9", "Definition 2.13"], ["Quantum.SymplecticCode.exists_eqOn_of_correctable", "B662aba0b", "Lemma 2.14"], ["Quantum.SymplecticCode.correctable_of_separated", "B85605fe2", "Lemma 2.15"], ["Quantum.SymplecticCode.Correctable.union_of_boundary", "B73e1f301", "Lemma 2.16"], ["Quantum.SymplecticCode.finrank_orthogonal_le_add", "Bd41e8ad0", "Proposition 2.17"], ["Quantum.SymplecticCode.not_correctable_of_cover", "B70d81c1b", "Proposition 2.18"]]</script><p class="used">Used in <a href="#B25312c60">Lemma BW 2.9</a>.</p></div></section></section></section><section class="chap" id="ch-bw-2"><h2 class="mj"><span class="no">Chapter BW 2.</span> The two bounds on two-dimensional local stabilizer codes <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>Both main results of the book are proved here: the tradeoff of Bravyi, Poulin and Terhal (2010), <a href="#B4f7162e1">Theorem BW 2.8</a>, and the energy barrier bound of Bravyi and Terhal (2009), <a href="#B9a62a8c0">Theorem BW 2.10</a>. The chapter closes the book, and no other chapter draws on it.</p><p>Everything it needs from outside comes from <a href="#ch-bw-1">Chapter BW 1</a>, which supplies the language of stabilizer codes for the statements and the symplectic picture for the proofs. A reader who knows that material can begin here and turn back when a term is cited.</p><p>The two proofs can be read independently. For the tradeoff, go to <a href="#art-bw-2-3">Section 2.3</a> and look first for <a href="#B71664cd3">Proposition BW 2.6</a>, the source of the correctable squares. For the barrier, read <a href="#art-bw-2-1">Section 2.1</a> up to <a href="#B3232f5e0">Definition BW 2.3</a>, then go to <a href="#art-bw-2-4">Section 2.4</a>, where <a href="#B25312c60">Lemma BW 2.9</a> provides the strip in which the argument takes place. The statements are placed together in <a href="#art-bw-2-2">Section 2.2</a>, ahead of their proofs, so that section refers forward to the two that follow it.</p></div><div class="intro"><p>This chapter gives two bounds for stabilizer codes whose generators are local on the square lattice. The first is the Bravyi–Poulin–Terhal tradeoff between the number \(k\) of encoded qubits and the distance \(d\). The second is the Bravyi–Terhal bound on the energy barrier. Nothing else in the paper uses the chapter.</p>
+<p>The chapter first defines the energy cost <a href="#B00373a09">Definition BW 2.1</a> of a Pauli operator for a family of generators. It counts the generators that anticommute with the operator, and doubles the count. It then defines walks in the Pauli group <a href="#Bbfa5c691">Definition BW 2.2</a>, whose steps change one qubit at most. The energy barrier <a href="#B3232f5e0">Definition BW 2.3</a> is the least bound \(E\) for which some walk from the identity to a non-trivial logical operator keeps the energy cost at most \(E\) at every point.</p>
+<p>The first principal result is the tradeoff <a href="#Bdfddcb82">Theorem BW 2.4</a>. For generators supported in \(r\times r\) boxes it gives a constant \(c\), depending only on \(r\), with \(k\,d^2\le c\,|\Lambda|\). The second is the energy barrier bound <a href="#B2104f2f3">Theorem BW 2.5</a>. It gives a constant bound on the barrier, depending only on the box size, the number of qubits per site and the number of generators per site, and not on the side of the lattice. Each statement is restated in the files of its proof, as <a href="#B4f7162e1">Theorem BW 2.8</a> and <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p>
+<p>Both bounds are reduced to statements about symplectic vectors. For the tradeoff, the argument cuts the lattice into squares and strips. Squares that are small compared with the distance are correctable <a href="#B71664cd3">Proposition BW 2.6</a>. The symplectic form of the tradeoff then carries the constant \(2304\,r^4\) <a href="#Bad460d3a">Proposition BW 2.7</a>. For the barrier, the argument builds a logical vector inside a single strip. This works when generators join strips of equal parity only within one strip <a href="#B25312c60">Lemma BW 2.9</a>.</p>
+<p>The statements rest on Chapter <a href="#ch-bw-1">BW 1</a>. The register of qubits <a href="#B80fd4d0b">Definition BW 1.1</a>, the support <a href="#Bd1fd417e">Definition BW 1.3</a> and the weight <a href="#B6d3af0cf">Definition BW 1.7</a> fix the locality hypotheses. The Pauli group <a href="#Bdd342ddf">Definition BW 1.6</a>, stabilizer groups <a href="#B0b4f0b21">Definition BW 1.8</a>, code spaces <a href="#B7f7c05cc">Definition BW 1.9</a>, non-trivial logical operators <a href="#Bef2edf2f">Definition BW 1.10</a> and the distance <a href="#B7d1a0743">Definition BW 1.11</a> supply the objects that are bounded. The symplectic pairing <a href="#Bfba489ee">Definition BW 1.12</a> and correctable sets <a href="#B71bebab9">Definition BW 1.13</a> carry the reduction.</p>
+<p>The standing notation is as follows. The quantity \(\mathcal E(g)\) is the energy barrier and \(\varepsilon_g(P)\) the energy cost. In the tradeoff, \(\Lambda\subseteq\mathbb Z^2\) is the set of sites and \(m\) the number of generators. In the barrier bound, \(N\) is the number of generators, \(L\) the side of the torus and \(Q\) the set of qubits. The value \(L=0\) stands for the lattice \(\mathbb Z^2\). The letter \(P'\) is the end of a walk, and the letters \(s',t'\) are box offsets.</p>
+</div></div><section class="sec" id="art-bw-2-1"><h3 class="mj"><span class="no">2.1</span> Energy cost and energy barrier</h3><div class="mj"><div class="glue"><p>The distance of a code is already available from <a href="#ch-bw-1">Chapter BW 1</a>; the quantity bounded in the second main result is not, and this section supplies it. The definitions build on <a href="#art-bw-1-2">Section 1.2</a> and are best read in order, since <a href="#B3232f5e0">Definition BW 2.3</a> combines the two notions before it. They are needed for the barrier statement in <a href="#art-bw-2-2">Section 2.2</a> and throughout <a href="#art-bw-2-4">Section 2.4</a>. The proof of the tradeoff in <a href="#art-bw-2-3">Section 2.3</a> does not refer to them, so a reader interested only in that result may pass over this section.</p></div></div><section class="sub mj"><h4>The energy barrier of a stabilizer code</h4><p class="pre">This section defines the energy cost of a Pauli operator for a family of generators. It defines walks in the Pauli group and the energy barrier of a family of generators.</p><div class="item definition"><div class="env definition" id="B00373a09"><span class="env-head">Definition BW 2.1.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(N\) be a natural number and let \(g_0,\dots,g_{N-1}\) be unitary operators on \(\mathcal H_\iota\). Let \(P\in\mathcal U_\iota\).</p>
+<p>The <em>energy cost</em> \(\varepsilon_g(P)\) of \(P\) for \(g\) is the natural number \(2\,|\{i : g_iP=-Pg_i\}|\). It is twice the number of indices \(i\) for which \(g_i\) anticommutes with \(P\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 6.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.energyCost</code> <span class="loc">Canon/Quantum/Stabilizer/EnergyBarrier.lean:25–34</span></summary><pre><code>/-- The energy cost `ε(P)` of an operator `P` for the family `g`: twice the number of indices `i`
+with `g i P = -P g i`. For a family of Hermitian Pauli operators, a Pauli operator `P` and a code
+state `ψ` it is the energy of `P ψ` above that of `ψ` for the Hamiltonian `-∑ g i`.
+
+See more: bravyi-terhal-no-go-theorem p.6 -/
+noncomputable def energyCost {N : ℕ}
+    (g : Fin N → unitary (QubitSpace ι →L[ℂ] QubitSpace ι))
+    (P : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : ℕ :=
+  2 * {i | (g i : QubitSpace ι →L[ℂ] QubitSpace ι) * P =
+    -((P : QubitSpace ι →L[ℂ] QubitSpace ι) * g i)}.ncard</code></pre></details><p class="used">Used in <a href="#B3232f5e0">Definition BW 2.3</a>, <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p></div><div class="item definition"><div class="env definition" id="Bbfa5c691"><span class="env-head">Definition BW 2.2.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(T\) be a natural number, and let \(\gamma\) assign an element \(\gamma_t\in\mathcal U_\iota\) to each \(t\in\{0,\dots,T\}\). Let \(P,P'\in\mathcal U_\iota\).</p>
+<p>Then \(\gamma\) is a <em>walk of \(T\) steps in the Pauli group</em> from \(P\) to \(P'\) when four conditions hold. First, \(\gamma_0=P\). Second, \(\gamma_T=P'\). Third, every \(\gamma_t\) lies in \(\mathcal P_\iota\).</p>
+<p>Fourth, for every \(t\) with \(0\le t&lt;T\), the operator \(\gamma_t^{-1}\gamma_{t+1}\) has weight at most \(1\). The Pauli group is that of <a href="#Bdd342ddf">Definition BW 1.6</a> and the weight is that of <a href="#B6d3af0cf">Definition BW 1.7</a>.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 6.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsPauliWalk</code> <span class="loc">Canon/Quantum/Stabilizer/EnergyBarrier.lean:36–45</span></summary><pre><code>/-- A walk of `T` steps on the Pauli group starting at `P` and arriving at `Q`: a sequence of
+Pauli operators `γ 0 = P, …, γ T = Q` in which each quotient `(γ t)⁻¹ γ (t + 1)` acts nontrivially
+on at most one qubit, so that neighbours differ on at most one qubit.
+
+See more: bravyi-terhal-no-go-theorem p.6 -/
+def IsPauliWalk {T : ℕ} (γ : Fin (T + 1) → unitary (QubitSpace ι →L[ℂ] QubitSpace ι))
+    (P Q : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : Prop :=
+  γ 0 = P ∧ γ (Fin.last T) = Q ∧ (∀ t, γ t ∈ pauliGroup ι) ∧
+    ∀ t : Fin T, weight (((γ t.castSucc)⁻¹ * γ t.succ :
+      unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : QubitSpace ι →L[ℂ] QubitSpace ι) ≤ 1</code></pre></details><p class="used">Used in <a href="#B3232f5e0">Definition BW 2.3</a>, <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p></div><div class="item definition"><div class="env definition" id="B3232f5e0"><aside class="flag"><b>Statement.</b> The walk must end at exactly \(P\), not at a phase multiple of \(P\). The nontrivial logical operators are closed under the phases \(\pm1\), \(\pm i\), so allowing arrival up to a phase would give the same barrier.</aside><span class="env-head">Definition BW 2.3.</span> <p>Let \(\iota\) be a finite type with decidable equality. Let \(N\) be a natural number and let \(g_0,\dots,g_{N-1}\) be unitary operators on \(\mathcal H_\iota\). Let \(S\) be the subgroup of \(\mathcal U_\iota\) generated by them.</p>
+<p>The <em>energy barrier</em> \(\mathcal E(g)\in\mathbb N\cup\{\infty\}\) is the infimum of the natural numbers \(E\) with the following property. There are \(P\in\mathcal U_\iota\), a natural number \(T\) and \(\gamma_0,\dots,\gamma_T\in\mathcal U_\iota\) such that three conditions hold.</p>
+<ol>
+<li>The operator \(P\) is a non-trivial logical operator for \(S\) in the sense of <a href="#Bef2edf2f">Definition BW 1.10</a>.</li>
+<li>The sequence \(\gamma\) is a walk of \(T\) steps in the Pauli group from \(1\) to \(P\) in the sense of <a href="#Bbfa5c691">Definition BW 2.2</a>.</li>
+<li>For every \(t\), the energy cost satisfies \(\varepsilon_g(\gamma_t)\le E\), as in <a href="#B00373a09">Definition BW 2.1</a>.</li>
+</ol>
+<p>The walk ends at exactly \(P\) and not at a phase multiple of \(P\). The barrier is \(\infty\) when no such \(E\) exists.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 6.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Quantum.energyBarrier</code> <span class="loc">Canon/Quantum/Stabilizer/EnergyBarrier.lean:47–61</span></summary><pre><code>/-- The energy barrier of a family `g` of generators of a stabilizer code: the least `E` such that
+some walk from the identity to a nontrivial logical operator of the group generated by the family
+has energy cost at most `E` at each of its points, that is, the minimum over these walks of the
+largest energy cost along the walk. The nontrivial logical operators are closed under the phases
+`±1`, `±i`, so arriving at one up to a phase gives the same barrier.
+
+See more: bravyi-terhal-no-go-theorem p.6
+Convention: the barrier is `⊤` when there is no nontrivial logical operator. -/
+noncomputable def energyBarrier {N : ℕ}
+    (g : Fin N → unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : ℕ∞ :=
+  ⨅ (E : ℕ) (_ : ∃ (P : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) (T : ℕ)
+      (γ : Fin (T + 1) → unitary (QubitSpace ι →L[ℂ] QubitSpace ι)),
+      IsNontrivialLogical (Subgroup.closure (Set.range g)) P ∧ IsPauliWalk γ 1 P ∧
+        ∀ t, energyCost g (γ t) ≤ E),
+    (E : ℕ∞)</code></pre></details><p class="used">Used in <a href="#B2104f2f3">Theorem BW 2.5</a>, <a href="#B9a62a8c0">Theorem BW 2.10</a>.</p></div></section></section><section class="sec" id="art-bw-2-2"><h3 class="mj"><span class="no">2.2</span> The two statements</h3><div class="mj"><div class="glue"><p>Here the reader can compare the hypotheses and conclusions of the two main results before meeting any of the geometry behind them. The codes and their locality are expressed in the terms of <a href="#art-bw-1-1">Section 1.1</a> and <a href="#art-bw-1-2">Section 1.2</a>, and the barrier comes from <a href="#art-bw-2-1">Section 2.1</a>. The proofs lie ahead: <a href="#Bdfddcb82">Theorem BW 2.4</a> is taken up again as <a href="#B4f7162e1">Theorem BW 2.8</a> in <a href="#art-bw-2-3">Section 2.3</a>, and <a href="#B2104f2f3">Theorem BW 2.5</a> as <a href="#B9a62a8c0">Theorem BW 2.10</a> in <a href="#art-bw-2-4">Section 2.4</a>. Nothing in those later sections depends on this one.</p></div></div><section class="sub mj"><h4>Bounds for two-dimensional local stabilizer codes</h4><p class="pre">This section states two bounds for two-dimensional local stabilizer codes. The first is the Bravyi–Poulin–Terhal tradeoff between the number of encoded qubits and the distance. The second is the Bravyi–Terhal bound on the energy barrier.</p><div class="item theorem"><div class="env theorem" id="Bdfddcb82"><aside class="flag"><b>Statement.</b> The constant \(c\) is only asserted to exist.</aside><span class="env-head">Theorem BW 2.4.</span> <p>Let \(r\ge1\) be a natural number. Then there is a real number \(c>0\) such that the following holds for every finite non-empty set \(\Lambda\subseteq\mathbb Z^2\). Let \(\mathcal H_\Lambda\) be the register with one qubit at each point of \(\Lambda\).</p>
+<p>Let \(m\) be a natural number and let \(g_0,\dots,g_{m-1}\) be unitary operators on \(\mathcal H_\Lambda\). Suppose that the subgroup \(S\) generated by them is a stabilizer group in the sense of <a href="#B0b4f0b21">Definition BW 1.8</a>.</p>
+<p>Suppose that, for every \(i\), there are integers \(a,b\) such that every point \(p=(p_1,p_2)\) in the support of \(g_i\) satisfies \(a\le p_1&lt;a+r\) and \(b\le p_2&lt;b+r\). The support is that of <a href="#Bd1fd417e">Definition BW 1.3</a>, and the box need not lie in \(\Lambda\).</p>
+<p>Let \(k\ge1\) be a natural number with \(\dim_{\mathbb C}\mathcal C(S)=2^k\), where \(\mathcal C(S)\) is the code space of <a href="#B7f7c05cc">Definition BW 1.9</a>. Then there is a natural number \(d\) with \(d(S)=d\) and \(k\,d^2\le c\,|\Lambda|\). Here \(d(S)\) is the distance of <a href="#B7d1a0743">Definition BW 1.11</a>.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bpt-tradeoffs-reliable-quantum">Bravyi, Poulin and Terhal (2010)</a>, p. 2.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bravyi, Poulin and Terhal in <em>Tradeoffs for reliable quantum information storage in 2D systems</em> (2009, published 2010). The library treats stabilizer codes with qubits on any finite non-empty subset of the square lattice.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.bravyiPoulinTerhal_tradeoff</code> <span class="loc">Canon/Quantum/LocalCode/Tradeoff/Statements.lean:16–33</span></summary><pre><code>/-- **Bravyi–Poulin–Terhal bound** `k d² = O(n)` for two-dimensional local stabilizer codes: for
+every `r ≥ 1` there is `c &gt; 0` such that a stabilizer code with one qubit at each point of a finite
+nonempty `Λ ⊆ ℤ²`, generated by operators supported in `r × r` boxes and with code space of
+dimension `2 ^ k`, `k ≥ 1`, has a finite distance `d`, and `k d² ≤ c |Λ|`.
+
+Catalogue: qt-thm-w-bravyipoulinterhal-bound-kd2-o-n-for-2d-local-st
+
+First proved or stated (we believe): Bravyi, Poulin, Terhal (2010), Tradeoffs for reliable quantum information storage in 2D systems.
+See more: bpt-tradeoffs-reliable-quantum p.2 -/
+theorem bravyiPoulinTerhal_tradeoff (r : ℕ) (hr : 1 ≤ r) :
+    ∃ c : ℝ, 0 &lt; c ∧ ∀ Λ : Finset (ℤ × ℤ), Λ.Nonempty →
+      ∀ (m : ℕ) (g : Fin m → unitary (QubitSpace Λ →L[ℂ] QubitSpace Λ)),
+        IsStabilizerGroup (Subgroup.closure (Set.range g)) →
+        (∀ i, ∃ a b : ℤ, ∀ p ∈ support (g i : QubitSpace Λ →L[ℂ] QubitSpace Λ),
+          (p : ℤ × ℤ).1 ∈ Set.Ico a (a + r) ∧ (p : ℤ × ℤ).2 ∈ Set.Ico b (b + r)) →
+        ∀ k : ℕ, 1 ≤ k →
+          Module.finrank ℂ (stabilizerCodeSpace (Subgroup.closure (Set.range g))) = 2 ^ k →
+          ∃ d : ℕ, stabilizerDistance (Subgroup.closure (Set.range g)) = d ∧
+            (k : ℝ) * (d : ℝ) ^ 2 ≤ c * Λ.card :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B4f7162e1">Theorem BW 2.8</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B2104f2f3"><span class="env-head">Theorem BW 2.5.</span> <p>Let \(r,q,m\ge1\) be natural numbers. Then there is a natural number \(c\) such that the following holds for every natural number \(L\). For \(L=0\) the sites \(\mathbb Z/L\times\mathbb Z/L\) form the lattice \(\mathbb Z^2\), and for \(L\ge1\) they form the \(L\times L\) torus.</p>
+<p>Let \(Q\) be a finite type with decidable equality, and let \(\mathrm{pos}\colon Q\to\mathbb Z/L\times\mathbb Z/L\) be a map. Suppose that, for every site \(x\), at most \(q\) qubits \(e\in Q\) satisfy \(\mathrm{pos}(e)=x\). The positions need not be distinct.</p>
+<p>Let \(N\) be a natural number and let \(g_0,\dots,g_{N-1}\) be unitary operators on \(\mathcal H_Q\). Suppose that each \(g_i\) is self-adjoint. Suppose that the subgroup \(S\) generated by them is a stabilizer group in the sense of <a href="#B0b4f0b21">Definition BW 1.8</a>.</p>
+<p>Suppose that, for every \(i\), there are \(a,b\in\mathbb Z/L\) such that every qubit \(e\) in the support of \(g_i\) has natural numbers \(s',t'\) with \(s'&lt;r\), \(t'&lt;r\) and \(\mathrm{pos}(e)=(a+s',b+t')\). The support is that of <a href="#Bd1fd417e">Definition BW 1.3</a>.</p>
+<p>Suppose that, for every site \(x\), at most \(m\) indices \(i\) have a qubit \(e\) in the support of \(g_i\) with \(\mathrm{pos}(e)=x\). Suppose that some non-trivial logical operator for \(S\) exists, in the sense of <a href="#Bef2edf2f">Definition BW 1.10</a>. Then \(\mathcal E(g)\le 2c\), where \(\mathcal E(g)\) is the energy barrier of <a href="#B3232f5e0">Definition BW 2.3</a>.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 7.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bravyi and Terhal in <em>A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes</em> (2008, published 2009). Kay and Colbeck independently reached a similar conclusion in <em>Quantum Self-Correcting Stabilizer Codes</em> (2008). The library's version allows several qubits at a site and covers both the plane and the torus.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.bravyiTerhal_energyBarrier_le</code> <span class="loc">Canon/Quantum/LocalCode/Tradeoff/Statements.lean:35–56</span></summary><pre><code>/-- **Bravyi–Terhal bound** on the energy barrier of two-dimensional local stabilizer codes: for
+all `r, q, m ≥ 1` there is a constant that bounds the energy barrier of every code with at most `q`
+qubits at each site, Hermitian generators acting inside `r × r` boxes of sites, at most `m` of them
+at each site, and at least one nontrivial logical operator; so in no family of such codes does the
+barrier grow with the system size. The sites form `ZMod L × ZMod L`: the square lattice `ℤ²` for
+`L = 0`, since `ZMod 0 = ℤ`, and the `L × L` torus, with boxes taken cyclically, for `L ≥ 1`. The
+barrier is an energy, twice a number of violated generators, so `c` bounds that number.
+
+Catalogue: qt-thm-w-bravyiterhal-bound-on-the-energy-barrier-of-two
+
+First proved or stated (we believe): Bravyi, Terhal (2009), A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes.
+See more: bravyi-terhal-no-go-theorem p.7 -/
+theorem bravyiTerhal_energyBarrier_le (r q m : ℕ) (hr : 1 ≤ r) (hq : 1 ≤ q) (hm : 1 ≤ m) :
+    ∃ c : ℕ, ∀ (L : ℕ) (Q : Type) [Fintype Q] [DecidableEq Q] (pos : Q → ZMod L × ZMod L),
+      (∀ x, {e | pos e = x}.ncard ≤ q) →
+      ∀ (N : ℕ) (g : Fin N → unitary (QubitSpace Q →L[ℂ] QubitSpace Q)),
+        (∀ i, IsSelfAdjoint (g i : QubitSpace Q →L[ℂ] QubitSpace Q)) →
+        IsStabilizerGroup (Subgroup.closure (Set.range g)) →
+        (∀ i, ∃ a b : ZMod L, ∀ e ∈ support (g i : QubitSpace Q →L[ℂ] QubitSpace Q),
+          ∃ s t : ℕ, s &lt; r ∧ t &lt; r ∧ pos e = (a + s, b + t)) →
+        (∀ x, {i | ∃ e ∈ support (g i : QubitSpace Q →L[ℂ] QubitSpace Q), pos e = x}.ncard ≤ m) →
+        (∃ P, IsNontrivialLogical (Subgroup.closure (Set.range g)) P) →
+        energyBarrier g ≤ 2 * c :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B9a62a8c0">Theorem BW 2.10</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section></section><section class="sec" id="art-bw-2-3"><h3 class="mj"><span class="no">2.3</span> Cutting the lattice into correctable squares and strips</h3><div class="mj"><div class="glue"><p>This section proves the first main result, <a href="#B4f7162e1">Theorem BW 2.8</a>. It relies on all three sections of <a href="#ch-bw-1">Chapter BW 1</a>, most heavily on <a href="#art-bw-1-3">Section 1.3</a>, and on no other section of the present chapter. The first subsection works entirely with symplectic vectors: <a href="#B71664cd3">Proposition BW 2.6</a> prepares the pieces into which the lattice is cut, and <a href="#Bad460d3a">Proposition BW 2.7</a> gives the resulting inequality with an explicit constant. The second subsection returns from symplectic vectors to stabilizer codes and their generators, which is the form announced in <a href="#art-bw-2-2">Section 2.2</a>.</p></div></div><section class="sub mj"><h4>The tradeoff k d² ≤ c n for symplectic codes on a subset of the square lattice</h4><p class="pre">This section states the geometric part of the Bravyi–Poulin–Terhal argument for symplectic codes on the square lattice. Squares that are small compared with the distance are correctable, and this gives a bound on the product of the number of logical qubits and the squared distance.</p><div class="item proposition"><div class="env proposition" id="B71664cd3"><span class="env-head">Proposition BW 2.6.</span> <p>Let \(\iota\) be a finite type and let \(\mathrm{pos}\colon\iota\to\mathbb Z^2\) be an injective map. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Suppose that \(W\subseteq W^{\perp}\).</p>
+<p>Let \(r,d\) be natural numbers. Suppose that \(1\le r\). Suppose that, for all \(a\) and all qubits \(i,j\) with \(g_a\) non-zero at \(i\) and at \(j\), we have \(|\mathrm{pos}(i)_1-\mathrm{pos}(j)_1|&lt;r\) and \(|\mathrm{pos}(i)_2-\mathrm{pos}(j)_2|&lt;r\).</p>
+<p>Suppose that every \(v\in W^{\perp}\) with \(v\notin W\) has at least \(d\) qubits \(i\) with \(v_i\ne0\).</p>
+<p>Then, for every natural number \(T\) with \(4r(T+r)&lt;d\) and all integers \(a_0,b_0\), the following set is correctable for \(W\) in the sense of <a href="#B71bebab9">Definition BW 1.13</a>. It is the set of qubits \(i\) with \(\mathrm{pos}(i)\in[a_0,a_0+T)\times[b_0,b_0+T)\), where the intervals contain integers only.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the argument is due to Bravyi, Poulin and Terhal, as a step of their proof of the bound \(kd^2=O(n)\) in <em>Tradeoffs for reliable quantum information storage in 2D systems</em> (2009, published 2010). Haah and Preskill state a version with an explicit constant in <em>Logical operator tradeoff for local quantum codes</em> (2010, published 2012). The constant here is different.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.correctable_square</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/PlaneTradeoff.lean:19–65</span></summary><pre><code>/-- A correctable square grows by `r` on each side while its frame has fewer than `d` sites, so
+every square of side `T` with `4 r (T + r) &lt; d` is correctable. -/
+theorem correctable_square (pos : ι → ℤ × ℤ) (hpos : Function.Injective pos)
+    (g : α → ι → ZMod 2 × ZMod 2)
+    (hg : Submodule.span (ZMod 2) (Set.range g) ≤
+      (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) {r d : ℕ} (hr : 1 ≤ r)
+    (hloc : ∀ a i j, g a i ≠ 0 → g a j ≠ 0 →
+      |(pos i).1 - (pos j).1| &lt; r ∧ |(pos i).2 - (pos j).2| &lt; r)
+    (hd : ∀ v ∈ (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g)),
+      v ∉ Submodule.span (ZMod 2) (Set.range g) → d ≤ {i | v i ≠ 0}.ncard) :
+    ∀ T : ℕ, 4 * r * (T + r) &lt; d → ∀ a b : ℤ,
+      Correctable (Submodule.span (ZMod 2) (Set.range g))
+        (pos ⁻¹' ↑(Finset.Ico a (a + T) ×ˢ Finset.Ico b (b + T))) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We fix \(r\), \(d\) and the hypotheses, and we prove the claim by induction on \(T\), for all \(a_0\) and \(b_0\) at once. For \(T=0\), the square \([a_0,a_0)\times[b_0,b_0)\) is empty, and its preimage is the empty set of qubits. The empty set is correctable by <code class="lo">Quantum.SymplecticCode.correctable_empty</code>.</p>
+<p>For the induction step, let \(T=R+1\) satisfy \(4r(R+1+r)&lt;d\). Then \(4r(R+r)&lt;d\) as well, so the induction hypothesis applies to the side \(R\).</p>
+<p>Let \(\mathrm{small}=[a_0,a_0+R)\times[b_0,b_0+R)\). Let \(\mathrm{big}=[a_0-r,a_0+R+r)\times[b_0-r,b_0+R+r)\). Both are sets of integer points. Since \(r\) is non-negative, we have \(\mathrm{small}\subseteq\mathrm{big}\).</p>
+<p>Write \(M\) for the set of qubits whose position lies in \(\mathrm{small}\). By the induction hypothesis, \(M\) is correctable for \(W\). Write \(C\) for the set of qubits whose position lies in the frame \(\mathrm{big}\setminus\mathrm{small}\).</p>
+<p>We bound the size of \(C\). The map \(\mathrm{pos}\) is injective, so \(|C|\) is at most the number of points of the frame. The frame has \((R+2r)^2-R^2=4r(R+r)\) points, by counting the two squares.</p>
+<p>Since \(4r(R+r)&lt;d\), we get \(|C|&lt;d\). By <code class="lo">Quantum.SymplecticCode.correctable_of_card_lt</code>, a set with fewer than \(d\) qubits is correctable, because every vector of \(W^{\perp}\) outside \(W\) has at least \(d\) non-zero qubits. So \(C\) is correctable for \(W\).</p>
+<p>Next we check the boundary condition of <a href="#B73e1f301">Lemma BW 1.16</a>. Let \(g_a\) be non-zero at a qubit \(i\in M\), and let \(g_a\) be non-zero at a qubit \(j\). By the locality hypothesis, each coordinate of \(\mathrm{pos}(j)\) differs from that of \(\mathrm{pos}(i)\) by less than \(r\).</p>
+<p>Since \(\mathrm{pos}(i)\) lies in \(\mathrm{small}\), the point \(\mathrm{pos}(j)\) lies in \(\mathrm{big}\). Either it lies in \(\mathrm{small}\), so that \(j\in M\), or it lies in the frame, so that \(j\in C\). Hence \(j\in M\cup C\).</p>
+<p>By <a href="#B73e1f301">Lemma BW 1.16</a>, the set \(M\cup C\) is correctable for \(W\). It is the set of qubits with position in \(\mathrm{big}\).</p>
+<p>The square \([a_0,a_0+R+1)\times[b_0,b_0+R+1)\) lies in \(\mathrm{big}\), since \(r\ge1\). So the set of qubits positioned in it is a subset of \(M\cup C\). By <code class="lo">Quantum.SymplecticCode.Correctable.mono</code>, a subset of a correctable set is correctable, and the claim follows for \(T=R+1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/PlaneTradeoff.lean:19–65</span></summary><pre><code> by
+  intro T
+  induction T with
+  | zero =&gt;
+    intro _ a b
+    simpa using correctable_empty _
+  | succ R ih =&gt;
+    intro hR a b
+    have hR' : 4 * r * (R + r) &lt; d := by nlinarith
+    set small := Finset.Ico a (a + (R : ℤ)) ×ˢ Finset.Ico b (b + (R : ℤ)) with hsmall
+    set big := Finset.Ico (a - r) (a + (R : ℤ) + r) ×ˢ Finset.Ico (b - r) (b + (R : ℤ) + r)
+      with hbig
+    have hsub : small ⊆ big := Finset.product_subset_product
+      (Finset.Ico_subset_Ico (by lia) (by lia)) (Finset.Ico_subset_Ico (by lia) (by lia))
+    have hcard : (pos ⁻¹' ↑(big \ small)).ncard &lt; d := by
+      refine lt_of_le_of_lt (Set.ncard_le_ncard_of_injOn (t := ↑(big \ small)) pos (fun i hi =&gt; hi)
+        hpos.injOn) ?_
+      rw [Set.ncard_coe_finset, Finset.card_sdiff_of_subset hsub, hbig, hsmall,
+        Finset.card_product, Finset.card_product, Int.card_Ico, Int.card_Ico, Int.card_Ico,
+        Int.card_Ico, show (a + (R : ℤ) + r - (a - r)).toNat = R + 2 * r by lia,
+        show (a + (R : ℤ) - a).toNat = R by lia, show (b + (R : ℤ) - b).toNat = R by lia,
+        show (b + (R : ℤ) + r - (b - r)).toNat = R + 2 * r by lia]
+      rw [show (R + 2 * r) * (R + 2 * r) = R * R + 4 * r * (R + r) by ring]
+      lia
+    have hgrow := (ih hR' a b).union_of_boundary g hg (correctable_of_card_lt hd hcard) ?_
+    · refine hgrow.mono fun i hi =&gt; ?_
+      simp only [Set.mem_union, Set.mem_preimage, Finset.coe_sdiff, Set.mem_sdiff, Finset.mem_coe,
+        hbig, hsmall, Finset.mem_product, Finset.mem_Ico, Nat.cast_add, Nat.cast_one] at hi ⊢
+      grind
+    · rintro x ⟨i, hi, hxi⟩ j hxj
+      have h := hloc x i j hxi hxj
+      rw [abs_lt, abs_lt] at h
+      simp only [Set.mem_union, Set.mem_preimage, Finset.coe_sdiff, Set.mem_sdiff, Finset.mem_coe,
+        hbig, hsmall, Finset.mem_product, Finset.mem_Ico] at hi ⊢
+      lia</code></pre></details><p class="used">Used in <a href="#Bad460d3a">Proposition BW 2.7</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bad460d3a"><span class="env-head">Proposition BW 2.7.</span> <p>Let \(\iota\) be a finite type and let \(\mathrm{pos}\colon\iota\to\mathbb Z^2\) be an injective map. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Suppose that \(W\subseteq W^{\perp}\).</p>
+<p>Let \(r,d,k\) be natural numbers. Suppose that \(1\le r\). Suppose that, for all \(a\) and all qubits \(i,j\) with \(g_a\) non-zero at \(i\) and at \(j\), we have \(|\mathrm{pos}(i)_1-\mathrm{pos}(j)_1|&lt;r\) and \(|\mathrm{pos}(i)_2-\mathrm{pos}(j)_2|&lt;r\).</p>
+<p>Suppose that every \(v\in W^{\perp}\) with \(v\notin W\) has at least \(d\) qubits \(i\) with \(v_i\ne0\).</p>
+<p>Suppose that \(\dim_{\mathbb Z/2}W+k=|\iota|\). Then \(k\,d^2\le 2304\,r^4\,|\iota|\), an inequality of natural numbers.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, the bound \(kd^2=O(n)\) was first proved by Bravyi, Poulin and Terhal in <em>Tradeoffs for reliable quantum information storage in 2D systems</em> (2009, published 2010). The library's version is for stabilizer codes written as binary vectors, and gives an explicit constant.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.mul_sq_le_mul_card</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/PlaneTradeoff.lean:125–257</span></summary><pre><code>/-- The tradeoff for symplectic codes: on a finite subset of the square lattice with generators
+confined to boxes of side `r`, if the code has `k` logical qubits and every nontrivial logical
+vector has support at least `d`, then `k d² ≤ 2304 r⁴ n`. -/
+theorem mul_sq_le_mul_card (pos : ι → ℤ × ℤ) (hpos : Function.Injective pos)
+    (g : α → ι → ZMod 2 × ZMod 2)
+    (hg : Submodule.span (ZMod 2) (Set.range g) ≤
+      (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) {r d k : ℕ} (hr : 1 ≤ r)
+    (hloc : ∀ a i j, g a i ≠ 0 → g a j ≠ 0 →
+      |(pos i).1 - (pos j).1| &lt; r ∧ |(pos i).2 - (pos j).2| &lt; r)
+    (hd : ∀ v ∈ (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g)),
+      v ∉ Submodule.span (ZMod 2) (Set.range g) → d ≤ {i | v i ≠ 0}.ncard)
+    (hk : Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range g)) + k = Fintype.card ι) :
+    k * d ^ 2 ≤ 2304 * r ^ 4 * Fintype.card ι :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(n=|\iota|\). The hypothesis \(\dim W+k=n\) gives \(k\le n\). We split into two cases according to the size of \(d\).</p>
+<p>Suppose first that \(d\le16r^2\). Then \(kd^2\le n(16r^2)^2=256\,r^4n\). This is at most \(2304\,r^4n\), so the claim holds.</p>
+<p>Suppose now that \(d&gt;16r^2\). Let \(T=\lfloor d/(8r)\rfloor\). Then \(8rT\le d\) and \(d&lt;8r(T+1)\), by Mathlib's <code>Nat.mul_div_le</code> and <code>Nat.lt_mul_div_succ</code>.</p>
+<p>From \(16r^2&lt;d&lt;8r(T+1)\) we get \(2r&lt;T+1\), so \(2r\le T\). In particular \(T\ge2\). Moreover \(4r(T+r)\le 4rT+2rT&lt;8rT\le d\). So <a href="#B71664cd3">Proposition BW 2.6</a> shows that every square of side \(T\) has a correctable set of qubits.</p>
+<p>Next we choose a shift of the square pattern. For a pair \(\mathrm{st}=(s_1,s_2)\) with \(0\le s_1,s_2&lt;T\), put \(X_i=\mathrm{pos}(i)_1+s_1\) and \(Y_i=\mathrm{pos}(i)_2+s_2\). Call an integer \(x\) <em>near</em> when \(x\bmod T&lt;2r\) or \(x\bmod T\ge T-r\).</p>
+<p>Let \(C_{\mathrm{st}}\) be the set of qubits \(i\) for which both \(X_i\) and \(Y_i\) are near. We claim that some shift has \(T^2|C_{\mathrm{st}}|\le 9r^2n\).</p>
+<p>Summing \(|C_{\mathrm{st}}|\) over all \(T^2\) shifts, we count pairs of a shift and a qubit in its corner set. A fixed qubit \(i\) lies in at most \(3r\) values of \(s_1\) that make \(X_i\) near, by <code class="lo">Quantum.SymplecticCode.card_filter_shift_le</code>. Likewise for \(s_2\).</p>
+<p>So each qubit is counted for at most \(9r^2\) shifts, and the total is at most \(9r^2n\). Some shift has at most the average value, by Mathlib's <code>Finset.exists_le_of_sum_le</code>. We fix such a shift, and write \(C=C_{\mathrm{st}}\).</p>
+<p>Let \(A\) be the set of qubits with \(X_i\bmod T\ge r\) and \(Y_i\bmod T\ge r\). Let \(B\) be the set of qubits outside \(A\) and outside \(C\). Every qubit lies in \(A\), in \(B\) or in \(C\).</p>
+<p>We first prove a statement about blocks. Let \(P\) be a property of qubits, and let \(p,q\) be integers. Suppose that every qubit \(i\) with \(P(i)\) has \(\lfloor X_i/T\rfloor=p\) and \(\lfloor Y_i/T\rfloor=q\). Then the set of such qubits is correctable for \(W\).</p>
+<p>To see this, write \(X_i=T\lfloor X_i/T\rfloor+(X_i\bmod T)\), and likewise for \(Y_i\). The residues lie in \([0,T)\). So \(\mathrm{pos}(i)\) lies in the square of side \(T\) with corner \((pT-s_1,\,qT-s_2)\).</p>
+<p>That square has a correctable set of qubits by <a href="#B71664cd3">Proposition BW 2.6</a>. Its subset given by the property \(P\) is correctable by <code class="lo">Quantum.SymplecticCode.Correctable.mono</code>.</p>
+<p>Next, generators are local after the shift. If \(g_a\) is non-zero at \(i\) and at \(j\), then \(|X_i-X_j|&lt;r\) and \(|Y_i-Y_j|&lt;r\), by the locality hypothesis, since a shift changes both positions equally.</p>
+<p>We now show that \(A\) is correctable. Take as key the pair \((\lfloor X_i/T\rfloor,\lfloor Y_i/T\rfloor)\). Let \(g_a\) be non-zero at \(i,j\in A\). The residues of \(X_i\) and \(X_j\) lie in \([r,T)\), and they differ by less than \(r\).</p>
+<p>Here the window \([r,T)\) has length \(T-r\), and \(T-r+r\le T+1\). So <code class="lo">Quantum.SymplecticCode.ediv_eq_of_abs_sub_lt</code> gives \(\lfloor X_i/T\rfloor=\lfloor X_j/T\rfloor\). The same argument works for \(Y\). So the keys of \(i\) and \(j\) agree.</p>
+<p>Each set of qubits of \(A\) with a given key is correctable by the block statement. Therefore <a href="#B85605fe2">Lemma BW 1.15</a> shows that \(A\) is correctable.</p>
+<p>Now we describe the qubits of \(B\). Take \(i\in B\). As \(i\notin A\), we have \(X_i\bmod T&lt;r\) or \(Y_i\bmod T&lt;r\). As \(i\notin C\), one of \(X_i\), \(Y_i\) is not near.</p>
+<p>A residue below \(r\) is below \(2r\), so it is near. So either \(X_i\bmod T&lt;r\) and \(Y_i\) is not near, or \(Y_i\bmod T&lt;r\) and \(X_i\) is not near. Call these the first and the second kind.</p>
+<p>We show that \(B\) is correctable. Take as key the pair consisting of the block \((\lfloor X_i/T\rfloor,\lfloor Y_i/T\rfloor)\) and the truth value of \(X_i\bmod T&lt;r\). Let \(g_a\) be non-zero at \(i,j\in B\). Then the coordinate differences are below \(r\).</p>
+<p>Suppose that \(i\) is of the first kind and \(j\) is of the second kind. Then \(X_i\bmod T&lt;r\) and \(X_j\bmod T\) lies in \([2r,T-r)\). By <code class="lo">Quantum.SymplecticCode.le_abs_sub_of_emod</code>, the integers \(X_i\) and \(X_j\) differ by at least \(r\). This contradicts \(|X_i-X_j|&lt;r\). The case with \(i\) and \(j\) exchanged is the same.</p>
+<p>Suppose that \(i\) and \(j\) are both of the first kind. The residues of \(X_i\) and \(X_j\) lie in \([0,r)\), a window of length \(r\), and \(r+r\le T+1\). So <code class="lo">Quantum.SymplecticCode.ediv_eq_of_abs_sub_lt</code> gives equal quotients in the first coordinate.</p>
+<p>The residues of \(Y_i\) and \(Y_j\) lie in \([2r,T-r)\), a window of length \(T-3r\). Since \(T-3r+r\le T+1\), <code class="lo">Quantum.SymplecticCode.ediv_eq_of_abs_sub_lt</code> gives equal quotients in the second coordinate. The truth values agree, since both are true.</p>
+<p>Suppose that both are of the second kind. The same two applications of <code class="lo">Quantum.SymplecticCode.ediv_eq_of_abs_sub_lt</code>, with the roles of the coordinates exchanged, give equal blocks. Both truth values are false, because a residue in \([2r,T-r)\) is not below \(r\). So the keys agree.</p>
+<p>Each set of qubits of \(B\) with a given key is correctable by the block statement. So <a href="#B85605fe2">Lemma BW 1.15</a> shows that \(B\) is correctable.</p>
+<p>Now apply <a href="#Bd41e8ad0">Proposition BW 1.17</a> to \(A\), \(B\) and \(C\). It gives \(\dim W^{\perp}\le\dim W+2|C|\).</p>
+<p>By <code class="lo">Quantum.SymplecticCode.finrank_add_finrank_orthogonal</code>, \(\dim W+\dim W^{\perp}=2n\). With \(\dim W=n-k\) this gives \(\dim W^{\perp}=n+k\). Hence \(n+k\le n-k+2|C|\), and so \(k\le|C|\).</p>
+<p>Finally \(d&lt;8r(T+1)=8rT+8r\le 16rT\), since \(T\ge1\). Therefore \(kd^2\le|C|(16rT)^2=256\,r^2\,T^2|C|\). By the choice of the shift, \(T^2|C|\le9r^2n\).</p>
+<p>Hence \(kd^2\le256\,r^2\cdot9r^2n=2304\,r^4n\), which is the claim.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/PlaneTradeoff.lean:125–257</span></summary><pre><code> by
+  classical
+  set n := Fintype.card ι
+  by_cases hsmall : d ≤ 16 * r ^ 2
+  · calc k * d ^ 2 ≤ n * (16 * r ^ 2) ^ 2 :=
+          Nat.mul_le_mul (by lia) (Nat.pow_le_pow_left hsmall 2)
+      _ ≤ 2304 * r ^ 4 * n := by
+          rw [show n * (16 * r ^ 2) ^ 2 = 256 * r ^ 4 * n by ring]
+          exact Nat.mul_le_mul_right n (Nat.mul_le_mul_right _ (by lia))
+  rw [not_le] at hsmall
+  set T := d / (8 * r)
+  have hTlo : 8 * r * T ≤ d := Nat.mul_div_le d (8 * r)
+  have hThi : d &lt; 8 * r * (T + 1) := Nat.lt_mul_div_succ d (by lia)
+  have h2r : 2 * r ≤ T := by
+    have : 8 * r * (2 * r) &lt; 8 * r * (T + 1) := by nlinarith
+    have := Nat.lt_of_mul_lt_mul_left this
+    lia
+  have hTcond : 4 * r * (T + r) &lt; d := by nlinarith
+  have hsq := correctable_square pos hpos g hg hr hloc hd T hTcond
+  let near : ℤ → Prop := fun x =&gt; x % (T : ℤ) &lt; 2 * r ∨ (T : ℤ) - r ≤ x % (T : ℤ)
+  let X : ℕ × ℕ → ι → ℤ := fun st i =&gt; (pos i).1 + st.1
+  let Y : ℕ × ℕ → ι → ℤ := fun st i =&gt; (pos i).2 + st.2
+  let corner : ℕ × ℕ → Finset ι := fun st =&gt;
+    Finset.univ.filter fun i =&gt; near (X st i) ∧ near (Y st i)
+  set box : Finset (ℕ × ℕ) := Finset.range T ×ˢ Finset.range T
+  -- a shift of the pattern with few qubits in the corners
+  obtain ⟨st, hst, hstC⟩ : ∃ st ∈ box, T ^ 2 * (corner st).card ≤ 9 * r ^ 2 * n := by
+    refine Finset.exists_le_of_sum_le (by simp [box]; lia) ?_
+    rw [← Finset.mul_sum, Finset.sum_const, smul_eq_mul,
+      show box.card = T ^ 2 by simp [box, sq]]
+    refine Nat.mul_le_mul_left _ ?_
+    simp only [corner, Finset.card_filter]
+    rw [Finset.sum_comm]
+    refine (Finset.sum_le_card_nsmul _ _ (9 * r ^ 2) fun i _ =&gt; ?_).trans_eq ?_
+    · rw [← Finset.card_filter]
+      refine (Finset.card_le_card (t :=
+        ((Finset.range T).filter fun s : ℕ =&gt; near ((pos i).1 + s)) ×ˢ
+          ((Finset.range T).filter fun t : ℕ =&gt; near ((pos i).2 + t))) ?_).trans ?_
+      · intro p hp
+        simp only [box, X, Y, Finset.mem_filter, Finset.mem_product] at hp ⊢
+        exact ⟨⟨hp.1.1, hp.2.1⟩, hp.1.2, hp.2.2⟩
+      · rw [Finset.card_product, show 9 * r ^ 2 = 3 * r * (3 * r) by ring]
+        exact Nat.mul_le_mul (card_filter_shift_le (by lia) _) (card_filter_shift_le (by lia) _)
+    · rw [Finset.card_univ, smul_eq_mul, mul_comm]
+  set A : Set ι := {i | (r : ℤ) ≤ X st i % (T : ℤ) ∧ (r : ℤ) ≤ Y st i % (T : ℤ)}
+  set B : Set ι := {i | i ∉ A ∧ i ∉ corner st}
+  have hT0 : (0 : ℤ) &lt; T := by lia
+  have hXlt : ∀ i, X st i % (T : ℤ) &lt; T := fun i =&gt; Int.emod_lt_of_pos _ hT0
+  have hYlt : ∀ i, Y st i % (T : ℤ) &lt; T := fun i =&gt; Int.emod_lt_of_pos _ hT0
+  have hpart : ∀ (P : ι → Prop) (p q : ℤ), (∀ i, P i → X st i / (T : ℤ) = p ∧
+      Y st i / (T : ℤ) = q) → Correctable (Submodule.span (ZMod 2) (Set.range g)) {i | P i} := by
+    intro P p q hP
+    refine (hsq (p * T - st.1) (q * T - st.2)).mono fun i hi =&gt; ?_
+    obtain ⟨h1, h2⟩ := hP i hi
+    have e1 := Int.mul_ediv_add_emod (X st i) T
+    have e2 := Int.mul_ediv_add_emod (Y st i) T
+    rw [h1] at e1
+    rw [h2] at e2
+    have := Int.emod_nonneg (X st i) hT0.ne'
+    have := Int.emod_nonneg (Y st i) hT0.ne'
+    have := hXlt i
+    have := hYlt i
+    simp only [X, Y] at *
+    simp only [Set.mem_preimage, Finset.mem_coe, Finset.mem_product, Finset.mem_Ico]
+    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ &lt;;&gt; linarith
+  have hclose : ∀ a i j, g a i ≠ 0 → g a j ≠ 0 →
+      |X st i - X st j| &lt; r ∧ |Y st i - Y st j| &lt; r := fun a i j hi hj =&gt; by
+    simpa [X, Y] using hloc a i j hi hj
+  have hA : Correctable (Submodule.span (ZMod 2) (Set.range g)) A := by
+    refine correctable_of_separated g (fun i =&gt; (X st i / (T : ℤ), Y st i / (T : ℤ)))
+      (fun a i hi j hj hai haj =&gt; ?_) fun p =&gt; hpart _ p.1 p.2 fun i hi =&gt; ?_
+    · exact Prod.ext (ediv_eq_of_abs_sub_lt hT0 (hclose a i j hai haj).1 ⟨hi.1, hXlt i⟩
+          ⟨hj.1, hXlt j⟩ (by lia))
+        (ediv_eq_of_abs_sub_lt hT0 (hclose a i j hai haj).2 ⟨hi.2, hYlt i⟩
+          ⟨hj.2, hYlt j⟩ (by lia))
+    · exact ⟨congrArg Prod.fst hi.2, congrArg Prod.snd hi.2⟩
+  have hBmem : ∀ i ∈ B, (X st i % (T : ℤ) &lt; r ∧ ¬near (Y st i)) ∨
+      (Y st i % (T : ℤ) &lt; r ∧ ¬near (X st i)) := by
+    intro i hi
+    have hnA : ¬((r : ℤ) ≤ X st i % (T : ℤ) ∧ (r : ℤ) ≤ Y st i % (T : ℤ)) := hi.1
+    have hnC : ¬(near (X st i) ∧ near (Y st i)) := fun h =&gt; hi.2 (by simpa [corner] using h)
+    simp only [near] at hnC ⊢
+    lia
+  have hB : Correctable (Submodule.span (ZMod 2) (Set.range g)) B := by
+    refine correctable_of_separated g (fun i =&gt; ((X st i / (T : ℤ), Y st i / (T : ℤ)),
+      decide (X st i % (T : ℤ) &lt; r))) (fun a i hi j hj hai haj =&gt; ?_) fun p =&gt; hpart _ p.1.1 p.1.2
+        fun i hi =&gt; ?_
+    · obtain ⟨hx, hy⟩ := hclose a i j hai haj
+      have := Int.emod_nonneg (X st i) hT0.ne'
+      have := Int.emod_nonneg (X st j) hT0.ne'
+      have := Int.emod_nonneg (Y st i) hT0.ne'
+      have := Int.emod_nonneg (Y st j) hT0.ne'
+      rcases hBmem i hi with ⟨hi1, hi2⟩ | ⟨hi1, hi2⟩ &lt;;&gt;
+        rcases hBmem j hj with ⟨hj1, hj2⟩ | ⟨hj1, hj2⟩ &lt;;&gt;
+          simp only [near, not_or, not_lt, not_le] at hi2 hj2
+      · refine Prod.ext (Prod.ext ?_ ?_) (by simp [hi1, hj1])
+        · exact ediv_eq_of_abs_sub_lt hT0 hx ⟨by assumption, hi1⟩ ⟨by assumption, hj1⟩ (by lia)
+        · exact ediv_eq_of_abs_sub_lt hT0 hy hi2 hj2 (by lia)
+      · exact absurd hx (not_lt.mpr (le_abs_sub_of_emod hT0 hi1 hj2))
+      · exact absurd hx (not_lt.mpr ((le_abs_sub_of_emod hT0 hj1 hi2).trans_eq (abs_sub_comm _ _)))
+      · refine Prod.ext (Prod.ext ?_ ?_) ?_
+        · exact ediv_eq_of_abs_sub_lt hT0 hx hi2 hj2 (by lia)
+        · exact ediv_eq_of_abs_sub_lt hT0 hy ⟨by assumption, hi1⟩ ⟨by assumption, hj1⟩ (by lia)
+        · simp only [decide_eq_decide]
+          lia
+    · exact ⟨congrArg (fun q =&gt; q.1.1) hi.2, congrArg (fun q =&gt; q.1.2) hi.2⟩
+  have hrank := finrank_orthogonal_le_add g hg hA hB (C := ↑(corner st)) fun i =&gt; by
+    by_cases h1 : i ∈ A
+    · exact Or.inl h1
+    · by_cases h2 : i ∈ corner st
+      · exact Or.inr (Or.inr h2)
+      · exact Or.inr (Or.inl ⟨h1, h2⟩)
+  rw [Set.ncard_coe_finset] at hrank
+  have hsum := finrank_add_finrank_orthogonal (Submodule.span (ZMod 2) (Set.range g))
+  have hkC : k ≤ (corner st).card := by lia
+  have hd16 : d ≤ 16 * r * T := by nlinarith
+  calc k * d ^ 2 ≤ (corner st).card * (16 * r * T) ^ 2 :=
+        Nat.mul_le_mul hkC (Nat.pow_le_pow_left hd16 2)
+    _ = 256 * r ^ 2 * (T ^ 2 * (corner st).card) := by ring
+    _ ≤ 256 * r ^ 2 * (9 * r ^ 2 * n) := Nat.mul_le_mul_left _ hstC
+    _ = 2304 * r ^ 4 * n := by ring</code></pre></details><p class="used">Used in <a href="#B4f7162e1">Theorem BW 2.8</a>.</p></div></section><section class="sub mj"><h4>The Bravyi–Poulin–Terhal bound k d² = O(n)</h4><p class="pre">This section states the Bravyi–Poulin–Terhal tradeoff for two-dimensional local stabilizer codes. The statement is the same as the one of the Statements file.</p><div class="item theorem"><div class="env theorem" id="B4f7162e1"><span class="env-head">Theorem BW 2.8.</span> <p>Let \(r\ge1\) be a natural number. Then there is a real number \(c>0\) such that the following holds for every finite non-empty set \(\Lambda\subseteq\mathbb Z^2\). Let \(\mathcal H_\Lambda\) be the register with one qubit at each point of \(\Lambda\).</p>
+<p>Let \(m\) be a natural number and let \(g_0,\dots,g_{m-1}\) be unitary operators on \(\mathcal H_\Lambda\). Suppose that the subgroup \(S\) generated by them is a stabilizer group in the sense of <a href="#B0b4f0b21">Definition BW 1.8</a>.</p>
+<p>Suppose that, for every \(i\), there are integers \(a,b\) such that every point \(p=(p_1,p_2)\) in the support of \(g_i\) satisfies \(a\le p_1&lt;a+r\) and \(b\le p_2&lt;b+r\). The support is that of <a href="#Bd1fd417e">Definition BW 1.3</a>, and the box need not lie in \(\Lambda\).</p>
+<p>Let \(k\ge1\) be a natural number with \(\dim_{\mathbb C}\mathcal C(S)=2^k\), where \(\mathcal C(S)\) is the code space of <a href="#B7f7c05cc">Definition BW 1.9</a>. Then there is a natural number \(d\) with \(d(S)=d\) and \(k\,d^2\le c\,|\Lambda|\). Here \(d(S)\) is the distance of <a href="#B7d1a0743">Definition BW 1.11</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Bravyi, Poulin, Terhal (2010), Tradeoffs for reliable quantum information storage in 2D systems, p. 2 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bravyi, Poulin and Terhal (2010) in <em>Tradeoffs for reliable quantum information storage in 2D systems</em>, which appeared as a preprint in 2009. The library treats stabilizer codes with qubits on any finite non-empty subset of the square lattice. The source also covers more general codes, periodic boundary conditions and higher dimensions.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.bravyiPoulinTerhal_tradeoff_proved</code> <span class="loc">Canon/Quantum/LocalCode/Tradeoff/Proofs/Tradeoff.lean:15–86</span></summary><pre><code>open SymplecticCode in
+/-- The Bravyi–Poulin–Terhal tradeoff for two-dimensional local stabilizer codes, with the constant
+`2304 r ^ 4`.
+
+Route: the geometric part of the source is followed: squares of side of order `d / r` are
+correctable by repeated expansion (`SymplecticCode.correctable_square`), and the lattice splits
+into two correctable unions of blocks and a set `C` of corners
+(`SymplecticCode.mul_sq_le_mul_card`). Departure: for stabilizer codes the entropic error
+correction identities and the Disentangling Lemma, with the decomposition for two commuting
+projectors that it rests on, are replaced by linear algebra on bit patterns: the cleaning lemma
+(`SymplecticCode.exists_eqOn_of_correctable`) of Bravyi and Terhal, the union lemma
+(`SymplecticCode.correctable_of_separated`), the expansion lemma
+(`SymplecticCode.Correctable.union_of_boundary`) and the pairing bound `k ≤ |C|`
+(`SymplecticCode.finrank_orthogonal_le_add`). A shift of the pattern with few qubits in `C` is
+chosen by averaging, as the set of qubits is arbitrary. -/
+theorem bravyiPoulinTerhal_tradeoff_proved (r : ℕ) (hr : 1 ≤ r) :
+    ∃ c : ℝ, 0 &lt; c ∧ ∀ Λ : Finset (ℤ × ℤ), Λ.Nonempty →
+      ∀ (m : ℕ) (g : Fin m → unitary (QubitSpace Λ →L[ℂ] QubitSpace Λ)),
+        IsStabilizerGroup (Subgroup.closure (Set.range g)) →
+        (∀ i, ∃ a b : ℤ, ∀ p ∈ support (g i : QubitSpace Λ →L[ℂ] QubitSpace Λ),
+          (p : ℤ × ℤ).1 ∈ Set.Ico a (a + r) ∧ (p : ℤ × ℤ).2 ∈ Set.Ico b (b + r)) →
+        ∀ k : ℕ, 1 ≤ k →
+          Module.finrank ℂ (stabilizerCodeSpace (Subgroup.closure (Set.range g))) = 2 ^ k →
+          ∃ d : ℕ, stabilizerDistance (Subgroup.closure (Set.range g)) = d ∧
+            (k : ℝ) * (d : ℝ) ^ 2 ≤ c * Λ.card :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We take \(c=2304\,r^4\), which is positive. Let \(\Lambda\), the generators \(g_i\) and \(k\ge1\) be as in the statement, with \(S\) the subgroup they generate. Each \(g_i\) lies in \(S\), since it is one of the generators.</p>
+<p>First we pass to bit vectors. Let \(W\) be the space of bit vectors of the elements of \(S\), as in <code class="lo">Quantum.bitsSubmodule</code>. Here \(S\subseteq\mathcal P_\Lambda\) because \(S\) is a stabilizer group, by <a href="#B0b4f0b21">Definition BW 1.8</a>. By <code class="lo">Quantum.bitsSubmodule_closure_eq_span</code>, \(W\) is the span of the bit vectors <code class="lo">Quantum.pauliBits</code> of the generators \(g_i\).</p>
+<p>Next we show that \(W\subseteq W^{\perp}\). Take bit vectors of two elements \(s,t\in S\). These elements commute, since \(S\) is a stabilizer group. By <code class="lo">Quantum.commute_iff_pauliBits</code>, commuting Pauli operators have bit vectors with pairing \(0\). So \(W\) is orthogonal to itself.</p>
+<p>Since \(\dim_{\mathbb C}\mathcal C(S)=2^k\), <code class="lo">Quantum.IsStabilizerGroup.finrank_bitsSubmodule_add</code> gives \(k+\dim W=|\Lambda|\). We write \(n=|\Lambda|\).</p>
+<p>We show that a non-trivial logical bit vector exists, meaning a vector \(v\in W^{\perp}\) with \(v\notin W\). Suppose not. Then \(W^{\perp}\subseteq W\), so \(\dim W^{\perp}\le\dim W\), by Mathlib's <code>Submodule.finrank_mono</code>.</p>
+<p>By <code class="lo">Quantum.SymplecticCode.finrank_add_finrank_orthogonal</code>, \(\dim W+\dim W^{\perp}=2n\). With \(\dim W=n-k\) this gives \(\dim W^{\perp}=n+k\), which exceeds \(n-k\) because \(k\ge1\). This is a contradiction, so such a \(v\) exists.</p>
+<p>The Pauli operator of \(v\) is a non-trivial logical operator for \(S\). Indeed it lies in the Pauli group by <code class="lo">Quantum.pauliOfBits_mem</code>. Its bit vector is \(v\), by <code class="lo">Quantum.pauliBits_pauliOfBits</code>. So <code class="lo">Quantum.isNontrivialLogical_iff_pauliBits</code> applies, and it turns the conditions \(v\in W^{\perp}\) and \(v\notin W\) into non-triviality.</p>
+<p>It follows that the distance of \(S\) is finite. The distance <a href="#B7d1a0743">Definition BW 1.11</a> is an infimum of weights over non-trivial logical operators. It is at most the weight of this operator, which is a natural number.</p>
+<p>Let \(d\) be the distance, as a natural number. Then \(d(S)=d\). It remains to show that \(kd^2\le c\,n\). We first show that every vector of \(W^{\perp}\setminus W\) has at least \(d\) non-zero qubits.</p>
+<p>Let \(w\in W^{\perp}\setminus W\). As for \(v\), the Pauli operator of \(w\) is a non-trivial logical operator. So \(d(S)\) is at most its weight, by the definition of an infimum.</p>
+<p>By <code class="lo">Quantum.support_eq_pauliBits</code>, the support of a Pauli operator is the set of qubits at which its bit vector is non-zero. With <code class="lo">Quantum.pauliBits_pauliOfBits</code>, the support of the Pauli operator of \(w\) is the set of \(i\) with \(w_i\neq0\). So its weight is the number of such \(i\), and \(d\) is at most this number.</p>
+<p>Now we apply <a href="#Bad460d3a">Proposition BW 2.7</a>. We take the index set \(\Lambda\) and the position map that sends a point to itself, which is injective. The family is \(i\mapsto\) the bit vector of \(g_i\). Its span is \(W\).</p>
+<p>The hypotheses of that result hold, as follows. First, \(W\subseteq W^{\perp}\) and \(1\le r\) are established. Second, the count \(\dim W+k=n\) and the bound on supports of vectors of \(W^{\perp}\setminus W\) are established above.</p>
+<p>It remains to check locality. Suppose that the bit vector of \(g_a\) is non-zero at \(i\) and at \(j\). By <code class="lo">Quantum.support_eq_pauliBits</code>, both \(i\) and \(j\) lie in the support of \(g_a\). By hypothesis the support of \(g_a\) lies in a box \([a_0,a_0+r)\times[b_0,b_0+r)\).</p>
+<p>Thus the coordinates of \(i\) and \(j\) lie in intervals of length \(r\). So each coordinate of \(i\) differs from that of \(j\) by less than \(r\).</p>
+<p><a href="#Bad460d3a">Proposition BW 2.7</a> now gives \(kd^2\le2304\,r^4n\) as natural numbers. Casting to the real numbers, this is \(kd^2\le c\,|\Lambda|\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/LocalCode/Tradeoff/Proofs/Tradeoff.lean:15–86</span></summary><pre><code> by
+  refine ⟨2304 * (r : ℝ) ^ 4, by positivity, fun Λ _ m g hS hloc k hk hdim =&gt; ?_⟩
+  set S := Subgroup.closure (Set.range g)
+  have hgS : ∀ i, g i ∈ S := fun i =&gt; Subgroup.subset_closure ⟨i, rfl⟩
+  set W := bitsSubmodule S hS.le_pauliGroup with hWdef
+  have hWspan : W = Submodule.span (ZMod 2)
+      (Set.range fun i =&gt; pauliBits (g i : QubitSpace Λ →L[ℂ] QubitSpace Λ)) :=
+    bitsSubmodule_closure_eq_span g hS.le_pauliGroup
+  have hiso : W ≤ (pairing Λ).orthogonal W := by
+    rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩
+    exact (commute_iff_pauliBits (hS.le_pauliGroup ht) (hS.le_pauliGroup hs)).mp
+      (hS.commute t ht s hs)
+  have hrank := hS.finrank_bitsSubmodule_add hdim
+  rw [← hWdef] at hrank
+  -- a logical operator exists
+  obtain ⟨v, hv, hvW⟩ : ∃ v ∈ (pairing Λ).orthogonal W, v ∉ W := by
+    by_contra h
+    have hle : (pairing Λ).orthogonal W ≤ W := fun v hv =&gt; by_contra fun h' =&gt; h ⟨v, hv, h'⟩
+    have := Submodule.finrank_mono hle
+    have := finrank_add_finrank_orthogonal W
+    lia
+  have hP : IsNontrivialLogical S (pauliOfBits v) :=
+    (isNontrivialLogical_iff_pauliBits hS.le_pauliGroup (pauliOfBits_mem v)).mpr
+      (by rw [pauliBits_pauliOfBits]; exact ⟨hv, hvW⟩)
+  -- hence the distance is finite
+  have htop : stabilizerDistance S ≠ ⊤ :=
+    ne_top_of_le_ne_top (ENat.natCast_ne_top _) (iInf₂_le (pauliOfBits v) hP)
+  refine ⟨(stabilizerDistance S).toNat, (ENat.natCast_toNat htop).symm, ?_⟩
+  have hd : ∀ w ∈ (pairing Λ).orthogonal W, w ∉ W →
+      (stabilizerDistance S).toNat ≤ {i | w i ≠ 0}.ncard := by
+    intro w hw hwW
+    have hlog : IsNontrivialLogical S (pauliOfBits w) :=
+      (isNontrivialLogical_iff_pauliBits hS.le_pauliGroup (pauliOfBits_mem w)).mpr
+        (by rw [pauliBits_pauliOfBits]; exact ⟨hw, hwW⟩)
+    have hle : stabilizerDistance S ≤
+        (weight (pauliOfBits w : QubitSpace Λ →L[ℂ] QubitSpace Λ) : ℕ∞) := iInf₂_le _ hlog
+    rw [weight, support_eq_pauliBits (pauliOfBits_mem w), pauliBits_pauliOfBits] at hle
+    exact (ENat.toNat_le_toNat hle (ENat.natCast_ne_top _)).trans_eq (ENat.toNat_natCast _)
+  rw [hWspan] at hiso hd hrank
+  have key := mul_sq_le_mul_card (ι := Λ) Subtype.val Subtype.val_injective _ hiso hr
+    (fun a i j hi hj =&gt; ?_) hd (k := k) ((add_comm _ _).trans hrank)
+  · rw [Fintype.card_coe] at key
+    exact_mod_cast key
+  · have hsupp := support_eq_pauliBits (hS.le_pauliGroup (hgS a))
+    obtain ⟨a0, b0, hab⟩ := hloc a
+    obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hab i (hsupp.symm ▸ hi)
+    obtain ⟨⟨h5, h6⟩, h7, h8⟩ := hab j (hsupp.symm ▸ hj)
+    constructor &lt;;&gt; rw [abs_sub_lt_iff] &lt;;&gt; constructor &lt;;&gt; linarith</code></pre></details><p class="used">Used in <a href="#Bdfddcb82">Theorem BW 2.4</a>.</p></div></section></section><section class="sec" id="art-bw-2-4"><h3 class="mj"><span class="no">2.4</span> A logical vector in a strip, built row by row</h3><div class="mj"><div class="glue"><p>The second main result, <a href="#B9a62a8c0">Theorem BW 2.10</a>, is proved here. The energy cost, walks and barrier come from <a href="#art-bw-2-1">Section 2.1</a>, and the background on codes and symplectic vectors from <a href="#ch-bw-1">Chapter BW 1</a>; the argument for the tradeoff in <a href="#art-bw-2-3">Section 2.3</a> is not needed. The first subsection finds, in <a href="#B25312c60">Lemma BW 2.9</a>, a suitable vector confined to one strip. The second turns to the barrier itself: building such a vector row by row keeps the energy under control along the way, and this gives the bound announced in <a href="#art-bw-2-2">Section 2.2</a>.</p></div></div><section class="sub mj"><h4>A logical vector in a strip and the energy of building it row by row</h4><p class="pre">This section states a lemma on symplectic codes whose generators are confined to strips. It shows that a single strip carries a vector that is orthogonal to the stabilizers and outside them.</p><div class="item lemma"><div class="env lemma" id="B25312c60"><span class="env-head">Lemma BW 2.9.</span> <p>Let \(\iota\) be a finite type. Let \(g=(g_a)_{a\in\alpha}\) be a family of vectors in \((\mathbb Z/2\times\mathbb Z/2)^\iota\), and let \(W\) be the subspace of \((\mathbb Z/2\times\mathbb Z/2)^\iota\) spanned by the \(g_a\). Suppose that \(W\subseteq W^{\perp}\). Let \(\mathrm{strip}\colon\iota\to\mathbb Z\) be a map.</p>
+<p>Suppose that, for all \(a\) and all qubits \(i,j\) with \(g_a\) non-zero at \(i\) and at \(j\), if \(\mathrm{strip}(i)\) is even exactly when \(\mathrm{strip}(j)\) is even, then \(\mathrm{strip}(i)=\mathrm{strip}(j)\). Let \(v\in W^{\perp}\) with \(v\notin W\).</p>
+<p>Then there are an integer \(j_0\) and a vector \(w\in W^{\perp}\) with \(w\notin W\) such that \(\mathrm{strip}(i)=j_0\) for every \(i\) with \(w_i\ne0\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a form of a result of Bravyi and Terhal in <em>A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes</em> (2008, published 2009), who found a logical operator in a strip of the lattice. It is put abstractly here, with a labelling of the qubits by strips in place of a lattice.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.SymplecticCode.exists_logical_in_strip</code> <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/StripBarrier.lean:19–43</span></summary><pre><code>/-- When generators connect two qubits of equal strip parity only within a single strip, and some
+vector orthogonal to the stabilizers lies outside them, a single strip carries such a vector. -/
+theorem exists_logical_in_strip (g : α → ι → ZMod 2 × ZMod 2)
+    (hg : Submodule.span (ZMod 2) (Set.range g) ≤
+      (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g))) (strip : ι → ℤ)
+    (hsep : ∀ a i j, g a i ≠ 0 → g a j ≠ 0 → (Even (strip i) ↔ Even (strip j)) →
+      strip i = strip j)
+    {v : ι → ZMod 2 × ZMod 2}
+    (hv : v ∈ (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g)))
+    (hvW : v ∉ Submodule.span (ZMod 2) (Set.range g)) :
+    ∃ j : ℤ, ∃ w ∈ (pairing ι).orthogonal (Submodule.span (ZMod 2) (Set.range g)),
+      w ∉ Submodule.span (ZMod 2) (Set.range g) ∧ ∀ i, w i ≠ 0 → strip i = j :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Suppose, for a contradiction, that no integer \(j_0\) and no such vector \(w\) exist. We show that this forces \(v\) into \(W\).</p>
+<p>First, for every integer \(j\), the set of qubits \(i\) with \(\mathrm{strip}(i)=j\) is correctable for \(W\). Let \(w\in W^{\perp}\) vanish outside this set. If \(w\) were not in \(W\), then \(j\) and \(w\) would satisfy the conclusion, since \(w_i\neq0\) forces \(\mathrm{strip}(i)=j\). That is impossible, so \(w\in W\).</p>
+<p>Next let \(A\) be the set of qubits with \(\mathrm{strip}(i)\) even. We show that \(A\) is correctable by <a href="#B85605fe2">Lemma BW 1.15</a>, with \(\mathrm{strip}\) as the key. Let \(g_a\) be non-zero at \(i,j\in A\).</p>
+<p>Both \(\mathrm{strip}(i)\) and \(\mathrm{strip}(j)\) are even, so the hypothesis gives \(\mathrm{strip}(i)=\mathrm{strip}(j)\). The set of qubits of \(A\) with a given strip value is a subset of the correctable strip, so it is correctable by <code class="lo">Quantum.SymplecticCode.Correctable.mono</code>.</p>
+<p>The same argument applies to the set \(B\) of qubits with \(\mathrm{strip}(i)\) odd. If \(g_a\) is non-zero at \(i,j\in B\), then both strip values are odd. So the two values are even together, and the hypothesis gives equal strips. Hence \(B\) is correctable by <a href="#B85605fe2">Lemma BW 1.15</a>.</p>
+<p>Every qubit lies in \(A\) or in \(B\), because every integer is even or odd. By <a href="#B70d81c1b">Proposition BW 1.18</a>, every vector of \(W^{\perp}\) then lies in \(W\). In particular \(v\in W\), which contradicts \(v\notin W\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/SymplecticCode/StripBarrier.lean:19–43</span></summary><pre><code> by
+  by_contra hc
+  have hpart : ∀ j, Correctable (Submodule.span (ZMod 2) (Set.range g)) {i | strip i = j} :=
+    fun j w hw hwj =&gt; by_contra fun hwW =&gt;
+      hc ⟨j, w, hw, hwW, fun i hi =&gt; by_contra fun hij =&gt; hi (hwj i hij)⟩
+  have hA : Correctable (Submodule.span (ZMod 2) (Set.range g)) {i | Even (strip i)} :=
+    correctable_of_separated g strip
+      (fun a i hi j hj hai haj =&gt; hsep a i j hai haj (iff_of_true hi hj))
+      fun x =&gt; (hpart x).mono fun i hi =&gt; hi.2
+  have hB : Correctable (Submodule.span (ZMod 2) (Set.range g)) {i | ¬Even (strip i)} :=
+    correctable_of_separated g strip
+      (fun a i hi j hj hai haj =&gt; hsep a i j hai haj (iff_of_false hi hj))
+      fun x =&gt; (hpart x).mono fun i hi =&gt; hi.2
+  exact hvW (not_correctable_of_cover g hg hA hB (fun i =&gt; em (Even (strip i))) hv)</code></pre></details></div></section><section class="sub mj"><h4>The Bravyi–Terhal bound on the energy barrier</h4><p class="pre">This section states the Bravyi–Terhal bound on the energy barrier of two-dimensional local stabilizer codes. The statement is the same as the one of the Statements file.</p><div class="item theorem"><div class="env theorem" id="B9a62a8c0"><aside class="flag"><b>Hypotheses.</b> The hypotheses \(q\ge1\) and \(m\ge1\) are stated but not used in the proof. The proof takes \(c=6\,r^2m\), which the statement does not mention.</aside><span class="env-head">Theorem BW 2.10.</span> <p>Let \(r,q,m\ge1\) be natural numbers. Then there is a natural number \(c\) such that the following holds for every natural number \(L\). For \(L=0\) the sites \(\mathbb Z/L\times\mathbb Z/L\) form the lattice \(\mathbb Z^2\), and for \(L\ge1\) they form the \(L\times L\) torus.</p>
+<p>Let \(Q\) be a finite type with decidable equality, and let \(\mathrm{pos}\colon Q\to\mathbb Z/L\times\mathbb Z/L\) be a map. Suppose that, for every site \(x\), at most \(q\) qubits \(e\in Q\) satisfy \(\mathrm{pos}(e)=x\). The positions need not be distinct.</p>
+<p>Let \(N\) be a natural number and let \(g_0,\dots,g_{N-1}\) be unitary operators on \(\mathcal H_Q\). Suppose that each \(g_i\) is self-adjoint. Suppose that the subgroup \(S\) generated by them is a stabilizer group in the sense of <a href="#B0b4f0b21">Definition BW 1.8</a>.</p>
+<p>Suppose that, for every \(i\), there are \(a,b\in\mathbb Z/L\) such that every qubit \(e\) in the support of \(g_i\) has natural numbers \(s',t'\) with \(s'&lt;r\), \(t'&lt;r\) and \(\mathrm{pos}(e)=(a+s',b+t')\). The support is that of <a href="#Bd1fd417e">Definition BW 1.3</a>.</p>
+<p>Suppose that, for every site \(x\), at most \(m\) indices \(i\) have a qubit \(e\) in the support of \(g_i\) with \(\mathrm{pos}(e)=x\). Suppose that some non-trivial logical operator for \(S\) exists, in the sense of <a href="#Bef2edf2f">Definition BW 1.10</a>. Then \(\mathcal E(g)\le 2c\), where \(\mathcal E(g)\) is the energy barrier of <a href="#B3232f5e0">Definition BW 2.3</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Bravyi, Terhal (2009), A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes, p. 7 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bravyi and Terhal (2009) in <em>A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes</em>, which appeared as a preprint in 2008. Kay and Colbeck independently reached a similar conclusion in <em>Quantum Self-Correcting Stabilizer Codes</em> (2008). The statement here spells out the locality conditions on the qubits and generators.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Quantum.bravyiTerhal_energyBarrier_le_proved</code> <span class="loc">Canon/Quantum/LocalCode/Tradeoff/Proofs/EnergyBarrier.lean:53–126</span></summary><pre><code>open SymplecticCode in
+/-- The Bravyi–Terhal bound on the energy barrier of two-dimensional local stabilizer codes, with
+the constant `6 r ^ 2 m`.
+
+Route: the source's proof of Theorem 2 is followed. Its Lemma 1 (cleaning) is
+`SymplecticCode.exists_eqOn_of_correctable`, and the double centralizer used there is
+`LinearMap.BilinForm.orthogonal_orthogonal`; its Proposition 1 (a logical operator in a strip) is
+`SymplecticCode.exists_logical_in_strip`, applied to strips of width `r` on the plane and to
+strips of width from `r` to below `3 r` on a torus; the row-by-row walk is
+`SymplecticCode.exists_walk_of_height`, with the energy counted in `exists_walk_zmod`. Departures:
+the strips of one parity form a correctable set by `SymplecticCode.correctable_of_separated`, so
+the contradiction is the dimension count `SymplecticCode.not_correctable_of_cover` and not a
+cleaned representative; a torus of side below `2 r` is bounded by counting all its generators. -/
+theorem bravyiTerhal_energyBarrier_le_proved (r q m : ℕ) (hr : 1 ≤ r) (_hq : 1 ≤ q) (_hm : 1 ≤ m) :
+    ∃ c : ℕ, ∀ (L : ℕ) (Q : Type) [Fintype Q] [DecidableEq Q] (pos : Q → ZMod L × ZMod L),
+      (∀ x, {e | pos e = x}.ncard ≤ q) →
+      ∀ (N : ℕ) (g : Fin N → unitary (QubitSpace Q →L[ℂ] QubitSpace Q)),
+        (∀ i, IsSelfAdjoint (g i : QubitSpace Q →L[ℂ] QubitSpace Q)) →
+        IsStabilizerGroup (Subgroup.closure (Set.range g)) →
+        (∀ i, ∃ a b : ZMod L, ∀ e ∈ support (g i : QubitSpace Q →L[ℂ] QubitSpace Q),
+          ∃ s t : ℕ, s &lt; r ∧ t &lt; r ∧ pos e = (a + s, b + t)) →
+        (∀ x, {i | ∃ e ∈ support (g i : QubitSpace Q →L[ℂ] QubitSpace Q), pos e = x}.ncard ≤ m) →
+        (∃ P, IsNontrivialLogical (Subgroup.closure (Set.range g)) P) →
+        energyBarrier g ≤ 2 * c :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We take \(c=6r^2m\). Let \(L\), \(Q\), \(\mathrm{pos}\), the generators \(g_i\) and the non-trivial logical operator \(P\) be as in the statement. Let \(S\) be the subgroup generated by the \(g_i\). Each \(g_i\) lies in \(S\), and hence in the Pauli group, because \(S\) is a stabilizer group.</p>
+<p>Let \(v_i\) be the bit vector <code class="lo">Quantum.pauliBits</code> of \(g_i\), and let \(W\) be the space of bit vectors of the elements of \(S\). By <code class="lo">Quantum.bitsSubmodule_closure_eq_span</code>, \(W\) is the span of the \(v_i\).</p>
+<p>The first claim is that \(W\subseteq W^{\perp}\). By <code class="lo">Quantum.SymplecticCode.mem_orthogonal_span_range</code>, it is enough to show that \(v_i\) and \(v_j\) pair to \(0\) for all \(i,j\). The generators \(g_i\) and \(g_j\) commute, because \(S\) is abelian. So <code class="lo">Quantum.commute_iff_pauliBits</code> gives the pairing \(0\).</p>
+<p>Next we apply <code class="lo">Quantum.isNontrivialLogical_iff_pauliBits</code> to the given logical operator \(P\). It shows that the bit vector of \(P\) lies in \(W^{\perp}\) and not in \(W\).</p>
+<p>Now we apply the lemma that, on the sites \(\mathbb Z/L\times\mathbb Z/L\), a symplectic code with generators in boxes of side \(r\) has a non-trivial logical vector reached by single-qubit steps exciting few generators, <code class="lo">Quantum.SymplecticCode.exists_walk_zmod</code>. It requires the box condition and the bound \(m\) on generators per site.</p>
+<p>The box condition holds because, by <code class="lo">Quantum.support_eq_pauliBits</code>, the support of \(g_i\) is the set of qubits at which \(v_i\) is non-zero. The bound on generators per site holds for the same reason, since the sets of indices agree.</p>
+<p>The lemma gives a vector \(w\in W^{\perp}\) with \(w\notin W\) and a sequence \(p_0,p_1,\dots\) of bit vectors. It has \(p_0=0\) and \(p_{|Q|}=w\). Consecutive vectors differ at most one qubit. For every \(t\), at most \(6r^2m\) indices \(i\) have \(\langle v_i,p_t\rangle\neq0\).</p>
+<p>Put \(\gamma_t\) equal to the Pauli operator of \(p_t\), for \(t=0,\dots,|Q|\). Put \(P'\) equal to the Pauli operator of \(w\). We show that \(P'\) and \(\gamma\) witness that the energy barrier is at most \(E=2\cdot6r^2m\).</p>
+<p>By the definition <a href="#B3232f5e0">Definition BW 2.3</a> of the barrier, it is an infimum, so it is at most any admissible \(E\). We check the three conditions on \(P'\) and \(\gamma\).</p>
+<p>First, \(P'\) is a non-trivial logical operator for \(S\). It lies in the Pauli group by <code class="lo">Quantum.pauliOfBits_mem</code>, and its bit vector is \(w\) by <code class="lo">Quantum.pauliBits_pauliOfBits</code>. Since \(w\in W^{\perp}\setminus W\), <code class="lo">Quantum.isNontrivialLogical_iff_pauliBits</code> gives the claim.</p>
+<p>Second, \(\gamma\) is a walk from \(1\) to \(P'\) in the sense of <a href="#Bbfa5c691">Definition BW 2.2</a>. We check the four conditions in turn.</p>
+<p>The operator \(\gamma_0\) is the Pauli operator of the bit vector \(0\). By <code class="lo">Quantum.pauliString_zero</code>, this is the identity. The operator \(\gamma_{|Q|}\) is the Pauli operator of \(w\), which is \(P'\). Each \(\gamma_t\) lies in the Pauli group by <code class="lo">Quantum.pauliOfBits_mem</code>.</p>
+<p>For the weights, fix \(t\). The product \(\gamma_t^{-1}\gamma_{t+1}\) lies in the Pauli group, since that group is closed under inverses and products. By <code class="lo">Quantum.support_eq_pauliBits</code>, its weight is the number of qubits where its bit vector is non-zero.</p>
+<p>By <code class="lo">Quantum.pauliBits_mul</code>, the bit vector of a product is the sum of the bit vectors. By <code class="lo">Quantum.pauliBits_inv</code>, an operator and its inverse have the same bit vector. By <code class="lo">Quantum.pauliBits_pauliOfBits</code>, the bit vector of \(\gamma_t\) is \(p_t\).</p>
+<p>So the bit vector of \(\gamma_t^{-1}\gamma_{t+1}\) is \(p_t+p_{t+1}\). Bits are computed modulo \(2\), so this sum is non-zero at a qubit exactly when \(p_t\) and \(p_{t+1}\) differ there. At most one qubit has this property, so the weight is at most \(1\).</p>
+<p>Third, we bound the energy cost <a href="#B00373a09">Definition BW 2.1</a> of each \(\gamma_t\). It is twice the number of indices \(i\) with \(g_i\gamma_t=-\gamma_tg_i\). By <code class="lo">Quantum.anticommute_iff_not_commute</code>, two Pauli operators anticommute exactly when they do not commute.</p>
+<p>By <code class="lo">Quantum.commute_iff_pauliBits</code>, they fail to commute exactly when the pairing of their bit vectors is non-zero. Here the pairing is \(\langle v_i,p_t\rangle\). So the number of such indices is at most \(6r^2m\), and the cost is at most \(2\cdot6r^2m\).</p>
+<p>All three conditions hold for \(E=2\cdot6r^2m\). Hence the energy barrier is at most \(2c\) with \(c=6r^2m\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/LocalCode/Tradeoff/Proofs/EnergyBarrier.lean:53–126</span></summary><pre><code> by
+  refine ⟨6 * r ^ 2 * m, fun L Q _ _ pos _ N g _ hS hbox hcount ⟨P, hP⟩ =&gt; ?_⟩
+  set S := Subgroup.closure (Set.range g)
+  have hgS : ∀ i, g i ∈ S := fun i =&gt; Subgroup.subset_closure ⟨i, rfl⟩
+  have hgP : ∀ i, g i ∈ pauliGroup Q := fun i =&gt; hS.le_pauliGroup (hgS i)
+  set v : Fin N → Q → ZMod 2 × ZMod 2 := fun i =&gt;
+    pauliBits (g i : QubitSpace Q →L[ℂ] QubitSpace Q) with hvdef
+  have hW : bitsSubmodule S hS.le_pauliGroup = Submodule.span (ZMod 2) (Set.range v) :=
+    bitsSubmodule_closure_eq_span g hS.le_pauliGroup
+  have hiso : Submodule.span (ZMod 2) (Set.range v) ≤
+      (pairing Q).orthogonal (Submodule.span (ZMod 2) (Set.range v)) := by
+    rw [Submodule.span_le]
+    rintro _ ⟨j, rfl⟩
+    exact mem_orthogonal_span_range fun i =&gt;
+      (commute_iff_pauliBits (hgP i) (hgP j)).mp (hS.commute _ (hgS i) _ (hgS j))
+  obtain ⟨hP1, hP2⟩ := (isNontrivialLogical_iff_pauliBits hS.le_pauliGroup hP.1).mp hP
+  rw [hW] at hP1 hP2
+  obtain ⟨w, hw, hwW, p, hp0, hpn, hstep, hexc⟩ := exists_walk_zmod L pos v hiso hr
+    (m := m) (fun i =&gt; by
+      obtain ⟨a, b, hab⟩ := hbox i
+      exact ⟨a, b, fun e he =&gt; hab e (by rw [support_eq_pauliBits (hgP i)]; exact he)⟩)
+    (fun x =&gt; by
+      refine le_of_eq_of_le (congrArg Set.ncard (Set.ext fun i =&gt; ?_)) (hcount x)
+      simp only [Set.mem_ofPred_eq, support_eq_pauliBits (hgP i), hvdef]
+      exact exists_congr fun e =&gt; and_comm)
+    hP1 hP2
+  -- the walk in the Pauli group, starting from the identity
+  set γ : Fin (Fintype.card Q + 1) → unitary (QubitSpace Q →L[ℂ] QubitSpace Q) :=
+    fun t =&gt; pauliOfBits (p t)
+  refine le_trans (iInf₂_le (2 * (6 * r ^ 2 * m)) ⟨pauliOfBits w, Fintype.card Q, γ, ?_,
+    ⟨?_, ?_, fun t =&gt; pauliOfBits_mem _, fun t =&gt; ?_⟩, fun t =&gt; ?_⟩) (by push_cast; rfl)
+  · refine (isNontrivialLogical_iff_pauliBits hS.le_pauliGroup (pauliOfBits_mem w)).mpr ?_
+    rw [pauliBits_pauliOfBits, hW]
+    exact ⟨hw, hwW⟩
+  · apply Subtype.ext
+    simp only [γ, Fin.val_zero, hp0]
+    exact pauliString_zero
+  · simp [γ, hpn]
+  · have hinv : (γ t.castSucc)⁻¹ ∈ pauliGroup Q :=
+      (pauliGroup Q).inv_mem (pauliOfBits_mem _)
+    rw [weight, support_eq_pauliBits ((pauliGroup Q).mul_mem hinv (pauliOfBits_mem (p t.succ))),
+      pauliBits_mul hinv (pauliOfBits_mem _), pauliBits_inv (pauliOfBits_mem _),
+      pauliBits_pauliOfBits, pauliBits_pauliOfBits]
+    refine le_of_eq_of_le (congrArg Set.ncard (Set.ext fun i =&gt; ?_)) (hstep t)
+    simp only [Set.mem_ofPred_eq, Pi.add_apply, Fin.val_succ, Fin.val_castSucc]
+    rw [← ZModModule.sub_eq_add, sub_ne_zero, ne_comm]
+  · refine Nat.mul_le_mul_left 2
+      (le_of_eq_of_le (congrArg Set.ncard (Set.ext fun i =&gt; ?_)) (hexc t))
+    simp only [Set.mem_ofPred_eq, γ,
+      anticommute_iff_not_commute (hgP i) (pauliOfBits_mem (p t)),
+      commute_iff_pauliBits (hgP i) (pauliOfBits_mem (p t)), pauliBits_pauliOfBits, hvdef]</code></pre></details><p class="used">Used in <a href="#B2104f2f3">Theorem BW 2.5</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>17 of the 28 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-bravyi-terhal-no-go-theorem">Bravyi, Terhal (2009), A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes. <a href="https://arxiv.org/abs/0810.1983">https://arxiv.org/abs/0810.1983</a></li><li id="lit-bpt-tradeoffs-reliable-quantum">Bravyi, Poulin, Terhal (2010), Tradeoffs for reliable quantum information storage in 2D systems. <a href="https://arxiv.org/abs/0909.5200">https://arxiv.org/abs/0909.5200</a></li><li id="lit-rowell-wang-math-tqc">Rowell, Wang (2018), Mathematics of topological quantum computing. <a href="https://arxiv.org/abs/1705.06206">https://arxiv.org/abs/1705.06206</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>code space <a href="#B7f7c05cc">BW 1.9</a></li><li>correctable for \(W\) <a href="#B71bebab9">BW 1.13</a></li><li>distance <a href="#B7d1a0743">BW 1.11</a></li><li>energy barrier <a href="#B3232f5e0">BW 2.3</a></li><li>energy cost <a href="#B00373a09">BW 2.1</a></li><li>Hilbert space of the register of qubits <a href="#B80fd4d0b">BW 1.1</a></li><li>non-trivial logical operator <a href="#Bef2edf2f">BW 1.10</a></li><li>operator \(A\otimes\mathrm{id}_{R^c}\) <a href="#Bea2832b7">BW 1.2</a></li><li>Pauli group <a href="#Bdd342ddf">BW 1.6</a></li><li>stabilizer group <a href="#B0b4f0b21">BW 1.8</a></li><li>support <a href="#Bd1fd417e">BW 1.3</a></li><li>symplectic pairing <a href="#Bfba489ee">BW 1.12</a></li><li>walk of \(T\) steps in the Pauli group <a href="#Bbfa5c691">BW 2.2</a></li><li>weight <a href="#B6d3af0cf">BW 1.7</a></li><li>\(X\)-string <a href="#Bcb11020c">BW 1.4</a></li><li>\(Z\)-string <a href="#B645e3a93">BW 1.5</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.CharacteristicClass.Chern</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.CharacteristicClass.Chern</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicTopology/CharacteristicClass/Chern.lean">Lean file</a></p><section id="Bundle.ChernClasses"><h2>A system of Thom classes and Chern classes for complex vector bundles, with values in a given integral cohomology theory with cup product</h2><p class="lean">definition <code>Bundle.ChernClasses</code></p><p>Chern classes <code>c<sub>i</sub>(E)</code> of complex vector bundles in an ordinary cohomology theory with integral coefficients, as a system: <code>c<sub>n</sub>(E)</code> of an <code>n</code>-plane bundle is the Euler class of its realification with the canonical complex orientation, the lower classes are those that pull back to the classes of the canonical <code>(n-1)</code>-plane bundle over the nonzero vectors, and the higher ones vanish. The fibre orientation classes are products of the class of the complex line, which <code>IsComplexOrientationClass</code> fixes.</p><p>Not proved here: that the theory <code>T</code> has such a system, and that it has only one. A standard treatment proves both from the Thom class and the Gysin sequence of singular cohomology; here the Thom classes are part of the system, and the pullback to the nonzero vectors is not shown to be bijective.</p><dl><dt>See more</dt><dd>Miller, Lectures on Algebraic Topology; Robbin–Salamon, Introduction to Differential Topology; Salamon, Spin Geometry and Seiberg-Witten Invariants, Theorem 1.28; May, A Concise Course in Algebraic Topology</dd><dt>Original citation</dt><dd>Davis, Kirk (2001), Lecture Notes in Algebraic Topology, p.331.</dd><dt>Original citation</dt><dd>Davis, Kirk (2001), Lecture Notes in Algebraic Topology, p.332.</dd><dt>Convention</dt><dd>a system with the defining properties, as the bijectivity from the Gysin sequence is a theorem; <code>ω</code> is positive for the real basis <code>1, i</code>; the Euler class of a Whitney sum is the product, which fixes the orientation in higher rank.</dd></dl><details><summary>Lean code <span class="count">78 lines</span></summary><pre><code>structure ChernClasses (T : OrdinaryCohomologyWithCup.{0} ℤ) where
+  orientationClass (n : ℕ) :
+    (T.A ((2 * n : ℕ) : ℤ)).obj (op (TopPair.ofSubset (X := TopCat.of ℂ^n) {v | v ≠ 0}))
+  orientationClass_generates (n : ℕ) : AddSubgroup.zmultiples (orientationClass n) = ⊤
+  orientationClass_one : IsComplexOrientationClass T (orientationClass 1)
+  thomClass (n : ℕ) {B : Type} [TopologicalSpace B] (E : B → Type) [∀ b, AddCommGroup (E b)]
+    [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)] [∀ b, TopologicalSpace (E b)]
+    [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E] :
+    (T.A ((2 * n : ℕ) : ℤ)).obj (op (thomPair ℂ^n E))
+  chernClass (i n : ℕ) {B : Type} [TopologicalSpace B] (E : B → Type) [∀ b, AddCommGroup (E b)]
+    [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)] [∀ b, TopologicalSpace (E b)]
+    [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E] :
+    (incl.op ⋙ T.A ((2 * i : ℕ) : ℤ)).obj (op (TopCat.of B))
+  thomClass_fiber_generates (n : ℕ) {B : Type} [TopologicalSpace B] (E : B → Type)
+    [∀ b, AddCommGroup (E b)] [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E] (b : B) :
+    AddSubgroup.zmultiples (((T.A _).map (fiberPairIncl ℂ^n E b).op).hom (thomClass n E)) = ⊤
+  thomClass_fiber_eq (n : ℕ) {B : Type} [TopologicalSpace B] (E : B → Type)
+    [∀ b, AddCommGroup (E b)] [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E] (b : B)
+    (e : Trivialization ℂ^n (π ℂ^n E)) [e.IsLinear ℂ] (hb : b ∈ e.baseSet) :
+    ((T.A _).map (fiberPairIncl ℂ^n E b).op).hom (thomClass n E) =
+      ((T.A _).map (TopPair.ofHom (Y := TopPair.ofSubset (X := TopCat.of ℂ^n) {v | v ≠ 0})
+        (TopCat.ofHom ⟨fun x : (fiberPair ℂ^n E b).fst =&gt; (e x.1).2,
+          (e.continuousOn.comp_continuous continuous_subtype_val fun x =&gt;
+            e.mem_source.2 ((Set.mem_singleton_iff.1 x.2).symm ▸ hb)).snd⟩)
+        (TopCat.ofHom ⟨fun x =&gt; ⟨(e x.1.1).2, by
+            obtain ⟨a, ha⟩ := x.2
+            have hx : a.1.proj ∈ e.baseSet := by
+              have h : x.1.1.proj = b := x.1.2
+              rw [← ha] at h
+              exact (show a.1.proj = b from h) ▸ hb
+            rw [← ha]
+            exact (e.continuousLinearEquivAt ℂ _ hx).map_ne_zero_iff.2 a.2⟩,
+          continuous_induced_rng.2 (e.continuousOn.comp_continuous
+            (continuous_subtype_val.comp continuous_subtype_val) fun x =&gt;
+              e.mem_source.2 ((Set.mem_singleton_iff.1 x.1.2).symm ▸ hb)).snd⟩)
+        (by ext; rfl)).op).hom (orientationClass n)
+  thomClass_zero {B : Type} [TopologicalSpace B] (E : B → Type) [∀ b, AddCommGroup (E b)]
+    [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^0 E)] [∀ b, TopologicalSpace (E b)]
+    [FiberBundle ℂ^0 E] [VectorBundle ℂ ℂ^0 E] :
+    ((T.A ((2 * 0 : ℕ) : ℤ)).map (j (thomPair ℂ^0 E)).op).hom (thomClass 0 E) =
+      T.one (TopCat.of (TotalSpace ℂ^0 E))
+  chernClass_self (n : ℕ) {B : Type} [TopologicalSpace B] (E : B → Type)
+    [∀ b, AddCommGroup (E b)] [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E] :
+    chernClass n n E =
+      ((T.A _).map (TopPair.incl.map (TopCat.ofHom
+        ⟨zeroSection ℂ^n E,
+          Trivialization.continuous_zeroSection ℂ⟩)).op).hom
+        (((T.A _).map (TopPair.j (thomPair ℂ^n E)).op).hom (thomClass n E))
+  chernClass_of_lt (i n : ℕ) (h : n &lt; i) {B : Type} [TopologicalSpace B] (E : B → Type)
+    [∀ b, AddCommGroup (E b)] [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E] :
+    chernClass i n E = 0
+  comap_chernClass (i n : ℕ) (h : i ≤ n) {B : Type} [TopologicalSpace B] (E : B → Type)
+    [∀ b, AddCommGroup (E b)] [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^(n + 1) E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ^(n + 1) E] [VectorBundle ℂ ℂ^(n + 1) E]
+    [TopologicalSpace (TotalSpace ℂ^n (canonicalQuotient.Fiber ℂ^(n + 1) E))]
+    [FiberBundle ℂ^n (canonicalQuotient.Fiber ℂ^(n + 1) E)]
+    [VectorBundle ℂ ℂ^n (canonicalQuotient.Fiber ℂ^(n + 1) E)]
+    (hq : Topology.IsQuotientMap fun p : TotalSpace ℂ^(n + 1)
+        ((fun v : nonzeroVectors ℂ^(n + 1) E =&gt; v.1.proj) *ᵖ E) =&gt;
+      (⟨p.proj, canonicalQuotient.mkQ p.proj p.snd⟩ :
+        TotalSpace ℂ^n (canonicalQuotient.Fiber ℂ^(n + 1) E))) :
+    ((incl.op ⋙ T.A ((2 * i : ℕ) : ℤ)).map (TopCat.ofHom
+        ⟨fun v : nonzeroVectors ℂ^(n + 1) E =&gt; v.1.proj,
+          (FiberBundle.continuous_proj ℂ^(n + 1) E).comp continuous_subtype_val⟩).op).hom
+        (chernClass i (n + 1) E) =
+      chernClass i n (canonicalQuotient.Fiber ℂ^(n + 1) E)
+  chernClass_self_prod (n m : ℕ) {B : Type} [TopologicalSpace B] (E E' : B → Type)
+    [∀ b, AddCommGroup (E b)] [∀ b, Module ℂ (E b)] [TopologicalSpace (TotalSpace ℂ^n E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle ℂ^n E] [VectorBundle ℂ ℂ^n E]
+    [∀ b, AddCommGroup (E' b)] [∀ b, Module ℂ (E' b)] [TopologicalSpace (TotalSpace ℂ^m E')]
+    [∀ b, TopologicalSpace (E' b)] [FiberBundle ℂ^m E'] [VectorBundle ℂ ℂ^m E']
+    [FiberBundle ℂ^(n + m) (E ×ᵇ E')] [VectorBundle ℂ ℂ^(n + m) (E ×ᵇ E')] :
+    chernClass (n + m) (n + m) (E ×ᵇ E') =
+      T.mul (TopCat.of B) (by omega) (chernClass n n E) (chernClass m m E')</code></pre></details><details><summary>In English</summary><p>Parameter. T is an <a href="../d/Canon.AlgebraicTopology.CharacteristicClass.Euler.html#OrdinaryCohomologyWithCup"><code>OrdinaryCohomologyWithCup</code></a> with coefficients in the integers ℤ, in the lowest universe. Write H<sup>k</sup>(P) for the value of the degree-k functor <code>CohomologyTheory.A</code> of T on a pair of spaces P. Write H<sup>k</sup>(X) for absolute cohomology of a space X, that is the value on the pair obtained from X by <code>TopPair.incl</code>. For a map f, write f<sup>*</sup> for the induced homomorphism on cohomology. Every degree written 2n is the natural number 2·n viewed as an integer. ℂ<sup>n</sup> means <code>EuclideanSpace</code> over ℂ indexed by Fin n. The structure is a type in universe 1 whose elements consist of the following data and laws. Standing hypotheses on a bundle ("a rank-n bundle E over B"). B is a type in the lowest universe with a topology. E is a family of types over B, and each fibre E b is an additive commutative group and a ℂ-module. The total space <code>Bundle.TotalSpace</code> ℂ<sup>n</sup> E carries an arbitrary given topology, and each fibre carries a topology. Arbitrary instances of <code>FiberBundle</code> with model fibre ℂ<sup>n</sup> and <code>VectorBundle</code> over ℂ with model fibre ℂ<sup>n</sup> are given. All of these are arguments, so every datum below may depend on the particular instances chosen. Data: (1) orientationClass: for every natural number n, an element u<sub>n</sub> of H<sup>2n</sup>(ℂ<sup>n</sup>, ℂ<sup>n</sup> ∖ {0}). This is the pair given by <code>TopPair.ofSubset</code> of the subset of nonzero vectors. (2) thomClass: for every n and every rank-n bundle E over B, an element th(E) of H<sup>2n</sup>(<a href="../d/Canon.AlgebraicTopology.CharacteristicClass.Euler.html#Bundle.thomPair"><code>Bundle.thomPair</code></a> ℂ<sup>n</sup> E). (3) chernClass: for every pair of natural numbers i, n and every rank-n bundle E over B, an element c<sub>i</sub>(E) of the absolute group H<sup>2i</sup>(B). Laws: (a) For every n, the cyclic subgroup generated by u<sub>n</sub> is the whole of H<sup>2n</sup>(ℂ<sup>n</sup>, ℂ<sup>n</sup> ∖ {0}). This includes n = 0. (b) u<sub>1</sub> satisfies the following condition. Let χ be the map from ℂ<sup>1</sup> to Circle × Circle sending z to (Circle.exp(2·arctan Re z<sub>0</sub>), Circle.exp(2·arctan Im z<sub>0</sub>)). Here Circle.exp is Mathlib's map from ℝ to the unit circle, t ↦ e<sup>it</sup>. χ is taken as the map of pairs from (ℂ<sup>1</sup>, ℂ<sup>1</sup> ∖ {0}) to (Circle × Circle, Circle × Circle ∖ {1}), where 1 is the point (1,1). The condition reads as follows. For every a in H<sup>1</sup>(Circle) whose cyclic subgroup is all of H<sup>1</sup>(Circle), and every v in H<sup>2</sup>(Circle × Circle, Circle × Circle ∖ {1}) with χ<sup>*</sup> v = u<sub>1</sub>, the image of v in absolute H<sup>2</sup>(Circle × Circle) equals T.mul(pr<sub>1</sub><sup>*</sup> a, pr<sub>2</sub><sup>*</sup> a). The map used for that image is the one induced by <code>TopPair.j</code>. T.mul is the cup product of T on Circle × Circle with degrees 1 + 1 = 2, and pr<sub>1</sub>, pr<sub>2</sub> are the two projections. The same a is used in both factors. (c) For every rank-n bundle E and every b in B, the restriction of th(E) along <a href="../d/Canon.AlgebraicTopology.CharacteristicClass.Euler.html#Bundle.fiberPairIncl"><code>Bundle.fiberPairIncl</code></a> at b generates the whole group H<sup>2n</sup>(<a href="../d/Canon.AlgebraicTopology.CharacteristicClass.Euler.html#Bundle.fiberPair"><code>Bundle.fiberPair</code></a> at b). That map goes from the fibre pair at b to the Thom pair. (d) Take a rank-n bundle E, a point b, and a trivialization e of the projection of E with model fibre ℂ<sup>n</sup>. Assume e is ℂ-linear and b lies in its base set. Then the restriction of th(E) to the fibre pair at b equals the pullback of u<sub>n</sub> along a map of pairs into (ℂ<sup>n</sup>, ℂ<sup>n</sup> ∖ {0}). That map sends a point x of the first space of the fibre pair (the preimage of {b}) to the second coordinate of e(x). It sends a point of the second space of the fibre pair to the same vector, which is nonzero. (e) For every rank-0 bundle E, the image of th(E) in absolute H<sup>0</sup>(total space of E) under j of the Thom pair equals T's unit <code>OrdinaryCohomologyWithCup.one</code> of the total space. (f) For every n and rank-n bundle E, c<sub>n</sub>(E) = s<sup>*</sup>(j<sup>*</sup> th(E)). Here j is the map from the total space, as a pair with empty subspace, to the Thom pair, and s is the zero section from B to the total space. (g) If n &lt; i, then c<sub>i</sub>(E) = 0 for every rank-n bundle E. (h) Let i ≤ n and let E be a rank-(n+1) bundle. Write N for <a href="../d/Canon.AlgebraicTopology.CharacteristicClass.Euler.html#Bundle.nonzeroVectors"><code>Bundle.nonzeroVectors</code></a> of E (a subset of the total space, with the subspace topology) and p for the map from N to B given by v ↦ proj v. Over N, form the family Q(v) = E<sub>proj v</sub> ⧸ (ℂ·v), the quotient of the fibre by the complex line spanned by the vector v. Q(v) carries the quotient additive group, the quotient ℂ-module structure, and the quotient topology of the fibre. Assume further given a topology on the total space of Q, rank-n <code>FiberBundle</code> and <code>VectorBundle</code> instances for Q, and the hypothesis that the following map is a quotient map. The map goes from the total space of the Mathlib pullback bundle p<sup>*</sup>E (with its standard topology) to the total space of Q, and sends (v, x) to (v, class of x). Under these assumptions, p<sup>*</sup> c<sub>i</sub>(E) = c<sub>i</sub>(Q) in H<sup>2i</sup>(N). (i) Let E be a rank-n bundle and E' a rank-m bundle over the same B. Give the fibrewise product family x ↦ E x × E' x the product group, module and topology on fibres. Give its total space the topology induced by p ↦ ((proj p, first component), (proj p, second component)) into the product of the two total spaces. Assume arbitrary given rank (n+m) <code>FiberBundle</code> and <code>VectorBundle</code> instances on it. Then c<sub>n+m</sub>(E ×ᵇ E') is the cup product T.mul on B of c<sub>n</sub>(E) and c<sub>m</sub>(E'), with degrees 2n + 2m = 2(n+m), in that order. Not required. There is no naturality of th or c<sub>i</sub> under pullback of bundles. There is no invariance under bundle isomorphism or under a change of the instance data. c<sub>0</sub> = 1 is not stated except as it follows from (e) and (f) in rank 0. The Whitney formula is stated only for top classes and not for lower ones. There is no relation between u<sub>n</sub> for different n beyond (a). There is no uniqueness. Bases and fibres are only in the lowest universe, and fibres are modelled on ℂ<sup>n</sup>. Law (b) is vacuous when no v pulls back to u<sub>1</sub>. Law (h) is conditional on the quotient-map hypothesis and the supplied instances, and says nothing for i = n+1.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

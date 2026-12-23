@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.BraidedDualizability.RigidBrTens.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.BraidedDualizability.RigidBrTens.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/BraidedDualizability/RigidBrTens/Statements.lean">Lean file</a></p><section id="BraidedDualizability.rigidBrTens_threeDualizable"><h2>3-dualizability of the Morita 4-category of cp-rigid braided tensor categories</h2><p class="lean">statement <code>BraidedDualizability.rigidBrTens_threeDualizable</code></p><p>Let <code>k</code> be a field. The Morita 4-category <code>BrTens</code> of braided tensor categories over <code>k</code> has a sub-4-category <code>RigidBrTens</code>, closed under the monoidal product and under composition at every level, whose objects are the cp-rigid braided tensor categories, whose 1-morphisms are the cp-rigid central algebras, whose 2-morphisms are the centered bimodule categories with enough compact projectives, and which has all 3- and 4-morphisms between these. In it</p><ul><li>two objects have a Deligne–Kelly product, and so have two 1-morphisms and two 2-morphisms;</li><li>two composable 1-morphisms have a composite, and so have two 2-morphisms composable along a 1-morphism or along an object;</li><li>two 3-morphisms <code>F</code> and <code>G</code> have a product, and they induce a 3-morphism on composites along a 1-morphism and on composites along an object; likewise, for two 4-morphisms <code>α : F ⟶ F&#x27;</code> and <code>β : G ⟶ G&#x27;</code> there are 3-morphisms <code>H</code> and <code>H&#x27;</code> of <code>RigidBrTens</code> and a 4-morphism <code>γ : H ⟶ H&#x27;</code> between them that are the products, or the composites, of the sources, the targets and <code>α</code> and <code>β</code>. Along higher cells 3- and 4-morphisms compose as functors and natural transformations, in the bicategories of centered bimodule categories;</li><li>every object has a dual: the dual object, the evaluation, the coevaluation and all the cells that witness the zigzag identities are cells of <code>RigidBrTens</code>;</li><li>every 1-morphism and every 2-morphism has a left adjoint and a right adjoint, with units, counits and all the cells that witness the zigzag identities in <code>RigidBrTens</code>.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-step-rigidbrtens-is-3-dualizable</dd></dl><details><summary>Lean code <span class="count">86 lines</span></summary><pre><code>theorem rigidBrTens_threeDualizable (k : Type u) [Field k] :
+    ∃ S : SubBrTens k, S.IsRigidBrTens ∧
+      (∀ X Y : BrTensCat k, S.obj X → S.obj Y →
+        ∃ P, S.obj P ∧ Nonempty (BrTensCat.Product X Y P)) ∧
+      (∀ {X Y X' Y' XX YY : BrTensCat k} (PX : BrTensCat.Product X X' XX)
+          (PY : BrTensCat.Product Y Y' YY) (C : CentralAlg X Y) (C' : CentralAlg X' Y'),
+        S.one C → S.one C' →
+          ∃ E : CentralAlg XX YY, S.one E ∧ Nonempty (CentralAlg.Product C C' PX PY E)) ∧
+      (∀ {X Y X' Y' XX YY : BrTensCat k} {C D : CentralAlg X Y} {C' D' : CentralAlg X' Y'}
+          {CC DD : CentralAlg XX YY} {PX : BrTensCat.Product X X' XX}
+          {PY : BrTensCat.Product Y Y' YY} (PC : CentralAlg.Product C C' PX PY CC)
+          (PD : CentralAlg.Product D D' PX PY DD) (M : CenteredBimod C D)
+          (M' : CenteredBimod C' D'), S.two M → S.two M' →
+        ∃ Q : CenteredBimod CC DD, S.two Q ∧
+          Nonempty (CenteredBimod.Product M M' PC PD Q)) ∧
+      (∀ {X Y X' Y' XX YY : BrTensCat k} {C D : CentralAlg X Y} {C' D' : CentralAlg X' Y'}
+          {CC DD : CentralAlg XX YY} {PX : BrTensCat.Product X X' XX}
+          {PY : BrTensCat.Product Y Y' YY} {PC : CentralAlg.Product C C' PX PY CC}
+          {PD : CentralAlg.Product D D' PX PY DD} {M N : CenteredBimod C D}
+          {M' N' : CenteredBimod C' D'} {Q R : CenteredBimod CC DD}
+          (E : CenteredBimod.Product M M' PC PD Q) (E' : CenteredBimod.Product N N' PC PD R),
+        (∀ (F : M ⟶ N) (G : M' ⟶ N'), S.three F → S.three G →
+          ∃ H : Q ⟶ R, S.three H ∧
+            BimodCatB.IsProductFunctor E.toExternalProduct E'.toExternalProduct F.toHom G.toHom
+              H.toHom) ∧
+        ∀ {F F' : M ⟶ N} {G G' : M' ⟶ N'}, S.three F → S.three F' → S.three G → S.three G' →
+          ∀ (α : F ⟶ F') (β : G ⟶ G'), ∃ (H H' : Q ⟶ R) (γ : H ⟶ H'),
+            S.three H ∧ S.three H' ∧ IsProductDiagram E.toExternalProduct E'.toExternalProduct
+              (ComposableArrows.mk₁ (X₀ := F.toHom) (X₁ := F'.toHom) α)
+              (ComposableArrows.mk₁ (X₀ := G.toHom) (X₁ := G'.toHom) β)
+              (ComposableArrows.mk₁ (X₀ := H.toHom) (X₁ := H'.toHom) γ)) ∧
+      (∀ {X Y Z : BrTensCat k} (C : CentralAlg X Y) (D : CentralAlg Y Z), S.one C → S.one D →
+        ∃ E : CentralAlg X Z, S.one E ∧ Nonempty (CentralAlg.Composite C D E)) ∧
+      (∀ {X Y : BrTensCat k} {C D E : CentralAlg X Y} (M : CenteredBimod C D)
+          (N : CenteredBimod D E), S.two M → S.two N →
+        ∃ Q : CenteredBimod C E, S.two Q ∧ Nonempty (CenteredBimod.Composite M N Q)) ∧
+      (∀ {X Y Z : BrTensCat k} {C₁ D₁ : CentralAlg X Y} {C₂ D₂ : CentralAlg Y Z}
+          {CC DD : CentralAlg X Z} (cC : CentralAlg.Composite C₁ C₂ CC)
+          (cD : CentralAlg.Composite D₁ D₂ DD) (M : CenteredBimod C₁ D₁)
+          (N : CenteredBimod C₂ D₂), S.two M → S.two N →
+        ∃ Q : CenteredBimod CC DD, S.two Q ∧
+          Nonempty (CenteredBimod.HComposite M N cC cD Q)) ∧
+      (∀ {X Y : BrTensCat k} {C D E : CentralAlg X Y} {M M' : CenteredBimod C D}
+          {N N' : CenteredBimod D E} {Q Q' : CenteredBimod C E}
+          (c : CenteredBimod.Composite M N Q) (c' : CenteredBimod.Composite M' N' Q'),
+        (∀ (F : M ⟶ M') (G : N ⟶ N'), S.three F → S.three G →
+          ∃ H : Q ⟶ Q', S.three H ∧
+            BimodCatB.IsInducedFunctor c.toComposite c'.toComposite F.toHom G.toHom H.toHom) ∧
+        ∀ {F F' : M ⟶ M'} {G G' : N ⟶ N'}, S.three F → S.three F' → S.three G → S.three G' →
+          ∀ (α : F ⟶ F') (β : G ⟶ G'), ∃ (H H' : Q ⟶ Q') (γ : H ⟶ H'),
+            S.three H ∧ S.three H' ∧
+              BimodCatB.IsInducedDiagram c.toComposite c'.toComposite
+                (ComposableArrows.mk₁ (X₀ := F.toHom) (X₁ := F'.toHom) α)
+                (ComposableArrows.mk₁ (X₀ := G.toHom) (X₁ := G'.toHom) β)
+                (ComposableArrows.mk₁ (X₀ := H.toHom) (X₁ := H'.toHom) γ)) ∧
+      (∀ {X Y Z : BrTensCat k} {C₁ D₁ : CentralAlg X Y} {C₂ D₂ : CentralAlg Y Z}
+          {CC DD : CentralAlg X Z} {cC : CentralAlg.Composite C₁ C₂ CC}
+          {cD : CentralAlg.Composite D₁ D₂ DD} {M M' : CenteredBimod C₁ D₁}
+          {N N' : CenteredBimod C₂ D₂} {Q Q' : CenteredBimod CC DD}
+          (c : CenteredBimod.HComposite M N cC cD Q)
+          (c' : CenteredBimod.HComposite M' N' cC cD Q'),
+        (∀ (F : M ⟶ M') (G : N ⟶ N'), S.three F → S.three G →
+          ∃ H : Q ⟶ Q', S.three H ∧ CenteredBimod.IsHInducedFunctor c c' F G H) ∧
+        ∀ {F F' : M ⟶ M'} {G G' : N ⟶ N'}, S.three F → S.three F' → S.three G → S.three G' →
+          ∀ (α : F ⟶ F') (β : G ⟶ G'), ∃ (H H' : Q ⟶ Q') (γ : H ⟶ H'),
+            S.three H ∧ S.three H' ∧ CenteredBimod.IsHInducedDiagram c c'
+              (ComposableArrows.mk₁ α) (ComposableArrows.mk₁ β) (ComposableArrows.mk₁ γ)) ∧
+      (∀ (A : BrTensCat k) (hA : S.obj A),
+        ∃ (D : BrTensCat k) (hD : S.obj D), Nonempty (BrTensDuality S ⟨A, hA⟩ ⟨D, hD⟩)) ∧
+      (∀ {X Y : BrTensCat k} (C : CentralAlg X Y) (hC : S.one C),
+        (∃ (L : CentralAlg Y X) (hL : S.one L),
+            Nonempty (CentralAdjunction S (X := ⟨Y, S.obj_target hC⟩)
+              (Y := ⟨X, S.obj_source hC⟩) ⟨L, hL⟩ ⟨C, hC⟩)) ∧
+          ∃ (R : CentralAlg Y X) (hR : S.one R),
+            Nonempty (CentralAdjunction S (X := ⟨X, S.obj_source hC⟩)
+              (Y := ⟨Y, S.obj_target hC⟩) ⟨C, hC⟩ ⟨R, hR⟩)) ∧
+      ∀ {X Y : BrTensCat k} {C D : CentralAlg X Y} (M : CenteredBimod C D) (hM : S.two M),
+        (∃ (L : CenteredBimod D C) (hL : S.two L),
+            Nonempty (BimoduleAdjunction S (X := ⟨X, S.obj_source (S.one_source hM)⟩)
+              (Y := ⟨Y, S.obj_target (S.one_source hM)⟩) (C := ⟨D, S.one_target hM⟩)
+              (D := ⟨C, S.one_source hM⟩) ⟨L, hL⟩ ⟨M, hM⟩)) ∧
+          ∃ (R : CenteredBimod D C) (hR : S.two R),
+            Nonempty (BimoduleAdjunction S (X := ⟨X, S.obj_source (S.one_source hM)⟩)
+              (Y := ⟨Y, S.obj_target (S.one_source hM)⟩) (C := ⟨C, S.one_source hM⟩)
+              (D := ⟨D, S.one_target hM⟩) ⟨M, hM⟩ ⟨R, hR⟩) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be a field. Then there is a sub-4-category S of the Morita 4-category of braided tensor categories over k (a <code>SubBrTens k</code>) that satisfies <code>SubBrTens.IsRigidBrTens</code> and has all of the following properties. Here objects are terms of <code>BrTensCat k</code>, 1-morphisms are central algebras (<code>CentralAlg</code>), 2-morphisms are centered bimodule categories (<code>CenteredBimod</code>), 3-morphisms are morphisms between these, and 4-morphisms are morphisms between 3-morphisms.</p><ul><li class="n">(1) Products of objects: any two objects X and Y in S have a product P in S, in the sense of <code>BrTensCat.Product</code>.</li></ul><ul><li class="n">(2) Products of 1-morphisms: let C : X to Y and C' : X' to Y' be 1-morphisms in S. For any given product XX of X and X' and any given product YY of Y and Y', there is a 1-morphism from XX to YY in S that is a product of C and C' over these given products.</li></ul><ul><li class="n">(3) Products of 2-morphisms: let M : C to D and M' : C' to D' be 2-morphisms in S, where C, D : X to Y and C', D' : X' to Y'. Let CC be a given product of C and C', and DD a given product of D and D', over the same products of objects. Then there is a 2-morphism from CC to DD in S that is a product of M and M' over these given products.</li></ul><ul><li class="n">(4) Products of 3- and 4-morphisms: let M, N : C to D and M', N' : C' to D' be 2-morphisms. Let Q be a given product of M and M', and R a given product of N and N', over the same products of 1-morphisms. For all 3-morphisms F : M to N and G : M' to N' in S, there is a 3-morphism H : Q to R in S whose underlying functor is a product of those of F and G, in the sense of <code>BimodCatB.IsProductFunctor</code>. Moreover, for all F, F' : M to N and G, G' : M' to N' in S and all 4-morphisms α : F to F' and β : G to G', there are 3-morphisms H, H' : Q to R in S and a 4-morphism γ : H to H' such that the one-arrow diagrams given by α, β and γ satisfy <code>IsProductDiagram</code>.</li></ul><ul><li class="n">(5) Composites of 1-morphisms: any 1-morphisms C : X to Y and D : Y to Z in S have a composite from X to Z in S, in the sense of <code>CentralAlg.Composite</code>.</li></ul><ul><li class="n">(6) Composites of 2-morphisms along a 1-morphism: any 2-morphisms M : C to D and N : D to E in S, with C, D, E : X to Y, have a composite from C to E in S, in the sense of <code>CenteredBimod.Composite</code>.</li></ul><ul><li class="n">(7) Composites of 2-morphisms along an object: let M : C₁ to D₁ and N : C₂ to D₂ be 2-morphisms in S, where C₁, D₁ : X to Y and C₂, D₂ : Y to Z. For any given composite CC of C₁ and C₂ and any given composite DD of D₁ and D₂, there is a 2-morphism from CC to DD in S that is a composite of M and N over these given composites, in the sense of <code>CenteredBimod.HComposite</code>.</li></ul><ul><li class="n">(8) Induced 3- and 4-morphisms on composites along a 1-morphism: let M, M' : C to D and N, N' : D to E be 2-morphisms, let Q be a given composite of M and N, and let Q' be a given composite of M' and N'. For all 3-morphisms F : M to M' and G : N to N' in S, there is a 3-morphism H : Q to Q' in S whose underlying functor is induced by those of F and G, in the sense of <code>BimodCatB.IsInducedFunctor</code>. Moreover, for all F, F' : M to M' and G, G' : N to N' in S and all 4-morphisms α : F to F' and β : G to G', there are 3-morphisms H, H' : Q to Q' in S and a 4-morphism γ : H to H' such that the one-arrow diagrams given by α, β and γ satisfy <code>BimodCatB.IsInducedDiagram</code>.</li></ul><ul><li class="n">(9) Induced 3- and 4-morphisms on composites along an object: let M, M' : C₁ to D₁ and N, N' : C₂ to D₂ be 2-morphisms, where C₁, D₁ : X to Y and C₂, D₂ : Y to Z. Let Q be a given composite of M and N, and Q' a given composite of M' and N', in the sense of <code>CenteredBimod.HComposite</code> and over the same composites of 1-morphisms. For all 3-morphisms F : M to M' and G : N to N' in S, there is a 3-morphism H : Q to Q' in S that satisfies <code>CenteredBimod.IsHInducedFunctor</code> with F and G. Moreover, for all F, F' : M to M' and G, G' : N to N' in S and all 4-morphisms α : F to F' and β : G to G', there are 3-morphisms H, H' : Q to Q' in S and a 4-morphism γ : H to H' such that the one-arrow diagrams given by α, β and γ satisfy <code>CenteredBimod.IsHInducedDiagram</code>.</li></ul><ul><li class="n">(10) Duals of objects: for every object A in S there is an object D in S with a duality between A and D in S, in the sense of <code>BrTensDuality</code>.</li></ul><ul><li class="n">(11) Adjoints of 1-morphisms: every 1-morphism C : X to Y in S has a left adjoint L : Y to X in S and a right adjoint R : Y to X in S. Both adjunctions are in S, in the sense of <code>CentralAdjunction</code>.</li></ul><ul><li class="n">(12) Adjoints of 2-morphisms: every 2-morphism M : C to D in S, with C, D : X to Y, has a left adjoint L : D to C in S and a right adjoint R : D to C in S. Both adjunctions are in S, in the sense of <code>BimoduleAdjunction</code>.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe</h1><p class="quiet">9 declarations. <a href="../../library/Canon/AlgebraicTopology/Spectrum/Equivariant/Diagram/Universe.lean">Lean file</a></p><section id="CoordinateFree.GUniverse.reps"><h2>Representations realised in a G-universe</h2><p class="lean">definition <code>CoordinateFree.GUniverse.reps</code></p><pre><code>def reps : Set (GInnerProductSpace.{w, v} G) :=
+  {V | ∃ W ∈ 𝒰.indexingSet.carrier, ∃ e : V ≃ₗᵢ[ℝ] W, ∀ g x, (e (V.act g x) : U) = 𝒰.act g (e x)}</code></pre><details><summary>In English</summary><p>Parameters: G with a group structure and a topology; U with a real normed additive commutative group structure and a real inner product space structure; and a <a href="../d/Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.html#CoordinateFree.GUniverse"><code>CoordinateFree.GUniverse</code></a> 𝒰 for G on U.</p><p>The value is a set of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a>s V for G, at an arbitrary universe level v. V belongs to the set exactly when there exist: - a submodule W of U that lies in the carrier of <a href="../d/Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.html#CoordinateFree.GUniverse.indexingSet"><code>CoordinateFree.GUniverse.indexingSet</code></a> 𝒰;</p><ul><li>a real linear isometric equivalence e from the underlying space of V onto W, with W carrying the norm and inner product inherited from U;</li></ul><p>such that for every g in G and every x in V, e applied to (V's action of g on x), viewed as an element of U, equals 𝒰's action of g applied to e(x). In words, V is isometrically and G-equivariantly isomorphic to some member of the indexing set, with the action given by restricting 𝒰's action.</p><p>The helper instances give the norm and inner product stored in V. They have their usual meaning. Not required: e is not required to be unique, and W is not required to be unique. The universe level v of V is unrelated to that of U.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#CoordinateFree.GUniverse.CofinalSubcollection">Cofinal subcollection of the representations of a G-universe</a> <code>CoordinateFree.GUniverse.CofinalSubcollection</code></li></ul></details></section><section id="CoordinateFree.GUniverse.CofinalSubcollection"><h2>Cofinal subcollection of the representations of a G-universe</h2><p class="lean">definition <code>CoordinateFree.GUniverse.CofinalSubcollection</code></p><pre><code>structure CofinalSubcollection where
+  carrier : Set (GInnerProductSpace.{w, v} G)
+  subset_reps : carrier ⊆ 𝒰.reps
+  exists_zero : ∃ Z ∈ carrier, Module.finrank ℝ Z = 0
+  exists_sum : ∀ V ∈ carrier, ∀ W ∈ carrier, ∃ X ∈ carrier, ∃ (i : V →ₗᵢ[ℝ] X) (j : W →ₗᵢ[ℝ] X),
+    IsEquivariant V X i ∧ IsEquivariant W X j ∧ (∀ x y, inner ℝ (i x) (j y) = 0) ∧
+      LinearMap.range i.toLinearMap ⊔ LinearMap.range j.toLinearMap = ⊤
+  cofinal : ∀ V ∈ 𝒰.reps, ∃ W ∈ carrier, ∃ f : V →ₗᵢ[ℝ] W, IsEquivariant V W f</code></pre><details><summary>In English</summary><p>Parameters (all implicit or instance arguments): a type G carrying a group structure and a topology. No compatibility between the group and the topology is assumed. Also a type U carrying a real normed additive commutative group structure and a real inner product space structure. Finally, a <a href="../d/Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.html#CoordinateFree.GUniverse"><code>CoordinateFree.GUniverse</code></a> 𝒰 for G on U. The result is a type in universe max(v+1, w), where v is a free universe level for the representations considered. This level is independent of the level u of U.</p><p>An element is a structure with the following fields.</p><ul><li class="n">(1) carrier: a set of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a>s for G whose underlying spaces lie in universe v.</li><li class="n">(2) subset_reps: carrier is contained in <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#CoordinateFree.GUniverse.reps"><code>CoordinateFree.GUniverse.reps</code></a> 𝒰, taken at universe level v.</li><li class="n">(3) exists_zero: some Z in carrier has an underlying real vector space of dimension (<code>Module.finrank</code> over ℝ) equal to 0.</li><li class="n">(4) exists_sum: for all V and W in carrier (possibly equal) there exist X in carrier and real linear isometries i from V to X and j from W to X such that: - i and j are each <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace.IsEquivariant"><code>GInnerProductSpace.IsEquivariant</code></a>; - the inner product of i x with j y is 0 for all x in V and y in W; - the span (supremum) of the range of i and the range of j is the whole of X.</li></ul><ul><li class="n">(5) cofinal: for every V in <code>reps</code> 𝒰 (at level v) there exist W in carrier and a real linear isometry f from V to W that is <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace.IsEquivariant"><code>GInnerProductSpace.IsEquivariant</code></a>. The map f need not be surjective.</li></ul><p>The norms and inner products on the underlying spaces are the ones stored in each <a href="../d/Canon.Analysis.InnerProductSpace.EuclideanSpaceCat.html#EuclideanSpaceCat"><code>EuclideanSpaceCat</code></a>, through the helper instances. They have their usual meaning. All fields except carrier are propositions, so an element is in effect a set of representations satisfying (2) to (5).</p><p>Not required: - carrier need not be closed under isomorphism; - carrier need not contain all of <code>reps</code>; - the X in (4) need not be unique or chosen; - the zero member need not be unique; - the isometry in (5) need not be unique or an isomorphism.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#GIsoCat.symmetricCategory">Symmetric monoidal structure by orthogonal sum on a cofinal subcollection</a> <code>GIsoCat.symmetricCategory</code></li></ul></details></section><section id="CoordinateFree.GUniverse.subRep"><h2>The G-representation on an indexing-set subspace of a universe</h2><p class="lean">definition <code>CoordinateFree.GUniverse.subRep</code></p><pre><code>def subRep (S : Submodule ℝ U) (hS : S ∈ 𝒰.indexingSet.carrier) : GInnerProductSpace.{w, u} G :=
+  haveI := hS.1
+  { carrier := S
+    act :=
+      { toFun g :=
+          { toFun v := ⟨𝒰.act g v, hS.2 g v v.2⟩
+            invFun v := ⟨𝒰.act g⁻¹ v, hS.2 g⁻¹ v v.2⟩
+            map_add' _ _ := Subtype.ext (map_add _ _ _)
+            map_smul' _ _ := Subtype.ext (map_smul _ _ _)
+            left_inv v := Subtype.ext (show (𝒰.act g⁻¹ * 𝒰.act g) v = v by
+              rw [← map_mul, inv_mul_cancel, map_one]; rfl)
+            right_inv v := Subtype.ext (show (𝒰.act g * 𝒰.act g⁻¹) v = v by
+              rw [← map_mul, mul_inv_cancel, map_one]; rfl)
+            norm_map' v := (𝒰.act g).norm_map v }
+        map_one' := LinearIsometryEquiv.ext fun v =&gt; Subtype.ext (show 𝒰.act 1 v = v by
+          rw [map_one]; rfl)
+        map_mul' g h := LinearIsometryEquiv.ext fun v =&gt; Subtype.ext
+          (show 𝒰.act (g * h) v = 𝒰.act g (𝒰.act h v) by rw [map_mul]; rfl) }
+    continuous_act v := (𝒰.continuous_act v).subtype_mk _ }</code></pre><details><summary>In English</summary><p>Parameters: G with a group structure and a topology; U with a real normed additive commutative group structure and a real inner product space structure; a <a href="../d/Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.html#CoordinateFree.GUniverse"><code>CoordinateFree.GUniverse</code></a> 𝒰 for G on U; a real submodule S of U; and a proof hS that S lies in the carrier of <a href="../d/Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.html#CoordinateFree.GUniverse.indexingSet"><code>CoordinateFree.GUniverse.indexingSet</code></a> 𝒰.</p><p>The value is a <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a> for G at universe level u, built as follows. Underlying <a href="../d/Canon.Analysis.InnerProductSpace.EuclideanSpaceCat.html#EuclideanSpaceCat"><code>EuclideanSpaceCat</code></a>: - the underlying type is S; - S has the subspace norm and inner product inherited from U; - finite-dimensionality is taken from the first component of hS. Action: a group homomorphism from G to linear isometric equivalences of S. For g in G: - g sends v in S to 𝒰's action of g on v; this lies in S by the second component of hS, which gives stability of S under each g;</p><ul><li>the inverse map sends v to the action of g⁻¹ on v. The following are derived from 𝒰's action being a homomorphism: - linearity; - the inverse laws; - norm preservation; - the action of 1 is the identity; - the action of g·h is the composite of the action of g after the action of h.</li></ul><p>Continuity: for each v in S, the map g ↦ g·v into S is continuous. This is inherited from continuity of g ↦ 𝒰's action of g on v in U.</p><p>The value depends on hS only through proofs. The construction is the restriction of 𝒰's action to S.</p></details></section><section id="CoordinateFree.GUniverse.repsCofinal"><h2>cofinal subcollection of all representations isomorphic to indexing spaces</h2><p class="lean">definition <code>CoordinateFree.GUniverse.repsCofinal</code></p><p>The collection <code>V(U)</code> of all representations isomorphic to indexing spaces of the universe <code>U</code> is itself a <b>cofinal subcollection</b>: it has a zero member, is closed under orthogonal sums (<code>U</code> contains a copy of each indexing space orthogonal to any other) and contains a space around each of its members. It is the case <code>W = V(U)</code> of Variant 2.2, so what is said of the category <code>I<sub>G</sub><sup>W</sup></code> for a cofinal subcollection <code>W</code> holds of <code>I<sub>G</sub><sup>V</sup></code>.</p><dl><dt>See more</dt><dd><a href="../s/mandell-may-equivariant-orthogonal.html">Mandell, May (2002)</a> p.36</dd><dt>Convention</dt><dd>this is only the object collection of <code>I<sub>G</sub><sup>V</sup></code>, with the closure that its direct sum needs (the case <code>W = V(U)</code> of Variant 2.2); the arrows, their conjugation action and composition are those of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.IsoCat.html#GIsoCat"><code>GIsoCat</code></a>, and the monoidal structure is <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#GIsoCat.symmetricCategory"><code>GIsoCat.symmetricCategory</code></a>.</dd></dl><details><summary>Lean code <span class="count">50 lines</span></summary><pre><code>def repsCofinal : 𝒰.CofinalSubcollection.{w, u, u} where
+  carrier := 𝒰.reps
+  subset_reps := subset_rfl
+  exists_zero :=
+    have hbot : (⊥ : Submodule ℝ U) ∈ 𝒰.indexingSet.carrier :=
+      ⟨inferInstance, fun g x hx =&gt; by rw [(Submodule.mem_bot ℝ).1 hx, map_zero]; exact zero_mem _⟩
+    ⟨𝒰.subRep ⊥ hbot, ⟨⊥, hbot, LinearIsometryEquiv.refl ℝ _, fun _ _ =&gt; rfl⟩,
+      finrank_bot (R := ℝ) (M := U)⟩
+  exists_sum V hV W hW := by
+    obtain ⟨A, hA, e₁, he₁⟩ := hV
+    obtain ⟨B, hB, e₂, he₂⟩ := hW
+    have := hA.1
+    have := hB.1
+    obtain ⟨f, hf, hfo⟩ := 𝒰.exists_copy B A hB.1 hA.1 hB.2
+    have hS : A ⊔ LinearMap.range f.toLinearMap ∈ 𝒰.indexingSet.carrier := by
+      refine ⟨inferInstance, fun g u hu =&gt; ?_⟩
+      obtain ⟨a, ha, c, hc, rfl⟩ := Submodule.mem_sup.1 hu
+      obtain ⟨b, rfl⟩ := LinearMap.mem_range.1 hc
+      rw [map_add]
+      refine Submodule.add_mem_sup (hA.2 g a ha) ?_
+      exact ⟨⟨𝒰.act g b, hB.2 g b b.2⟩, hf g b _ rfl⟩
+    let i : V →ₗᵢ[ℝ] 𝒰.subRep _ hS :=
+      { toFun v := ⟨e₁ v, Submodule.mem_sup_left (e₁ v).2⟩
+        map_add' x y := Subtype.ext (show ((e₁ (x + y) : A) : U) = e₁ x + e₁ y by
+          rw [map_add]; rfl)
+        map_smul' c x := Subtype.ext (show ((e₁ (c • x) : A) : U) = c • (e₁ x : U) by
+          rw [map_smul]; rfl)
+        norm_map' v := e₁.norm_map v }
+    let j : W →ₗᵢ[ℝ] 𝒰.subRep _ hS :=
+      { toFun w := ⟨f (e₂ w), Submodule.mem_sup_right (LinearMap.mem_range_self _ _)⟩
+        map_add' x y := Subtype.ext (show f (e₂ (x + y)) = f (e₂ x) + f (e₂ y) by
+          rw [map_add, map_add])
+        map_smul' c x := Subtype.ext (show f (e₂ (c • x)) = c • f (e₂ x) by
+          rw [map_smul, map_smul])
+        norm_map' w := (f.norm_map _).trans (e₂.norm_map w) }
+    refine ⟨𝒰.subRep _ hS, ⟨_, hS, LinearIsometryEquiv.refl ℝ _, fun _ _ =&gt; rfl⟩, i, j,
+      fun g x =&gt; Subtype.ext (he₁ g x),
+      fun g y =&gt; Subtype.ext (hf g (e₂ y) (e₂ (W.act g y)) (he₂ g y)),
+      fun x y =&gt; show inner ℝ ((e₁ x : A) : U) (f (e₂ y)) = 0 from
+        Submodule.inner_right_of_mem_orthogonal (e₁ x).2 (hfo _), ?_⟩
+    refine eq_top_iff.2 fun ⟨u, hu⟩ _ =&gt; ?_
+    obtain ⟨a, ha, c, hc, hac⟩ := Submodule.mem_sup.1 hu
+    obtain ⟨b, rfl⟩ := LinearMap.mem_range.1 hc
+    have : (⟨u, hu⟩ : 𝒰.subRep _ hS) = i (e₁.symm ⟨a, ha⟩) + j (e₂.symm b) :=
+      Subtype.ext (show u = ((e₁ (e₁.symm ⟨a, ha⟩) : A) : U) + f (e₂ (e₂.symm b)) by
+        rw [LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.apply_symm_apply, ← hac]
+        rfl)
+    rw [this]
+    exact Submodule.add_mem_sup (LinearMap.mem_range_self _ _) (LinearMap.mem_range_self _ _)
+  cofinal V hV := ⟨V, hV, LinearIsometry.id, fun _ _ =&gt; rfl⟩</code></pre></details><details><summary>In English</summary><p>Let G be a group with a topology, let U be a real inner product space, and let <code>𝒰</code> be a <code>GUniverse</code> structure for G on U. This defines a <code>CofinalSubcollection</code> of <code>𝒰</code> whose carrier is the whole set <code>𝒰.reps</code>, taken with representations in the same type universe as U. A G-inner product space V belongs to <code>𝒰.reps</code> when there is a G-equivariant linear isometric equivalence from V onto some subspace of U in the carrier of <code>𝒰.indexingSet</code>. Being a <code>CofinalSubcollection</code> means the following for this carrier. It is contained in <code>𝒰.reps</code>. It has a member of real dimension (<code>Module.finrank</code>) zero. For any two members V and W, there are a member X and equivariant linear isometries from V and W into X whose ranges are orthogonal and together span X. Every member of <code>𝒰.reps</code> has an equivariant linear isometry into some member of the carrier.</p></details></section><section id="LinearIsometry.IsOrthSum"><h2>Internal orthogonal direct sum decomposition via two isometric embeddings</h2><p class="lean">definition <code>LinearIsometry.IsOrthSum</code></p><pre><code>structure LinearIsometry.IsOrthSum (i : V →ₗᵢ[ℝ] X) (j : W →ₗᵢ[ℝ] X) : Prop where
+  inner_eq_zero : ∀ v w, inner ℝ (i v) (j w) = 0
+  range_sup : LinearMap.range i.toLinearMap ⊔ LinearMap.range j.toLinearMap = ⊤</code></pre><details><summary>In English</summary><p>Arguments. Three implicit real inner product spaces X, V and W. Each is a normed additive commutative group with a real inner product space structure. No completeness or finite-dimensionality is assumed. The explicit arguments are linear isometries i: V → X and j: W → X. These are norm-preserving real-linear maps and need not be surjective. Definition. The statement that (i, j) exhibits X as an orthogonal sum is a proposition with two fields:</p><ul><li class="n">(1) the inner product ⟨i(v), j(w)⟩ is 0 for every v in V and every w in W;</li><li class="n">(2) the join of the ranges of i and j, as submodules of X, is all of X. This means the algebraic sum range(i) + range(j) equals X, with no closure taken. Not required. Nothing beyond these two fields. In an infinite-dimensional space a reader might expect only the closure of the sum to equal X; here the algebraic sum must be everything.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#GInnerProductSpace.OrthSum">Orthogonal sum of two G-inner product spaces inside a collection</a> <code>GInnerProductSpace.OrthSum</code></li><li><a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#GIsoCat.symmetricCategory">Symmetric monoidal structure by orthogonal sum on a cofinal subcollection</a> <code>GIsoCat.symmetricCategory</code></li></ul></details></section><section id="GIsoCat.sphereFunctor"><h2>One-point-compactification (representation sphere) functor</h2><p class="lean">definition <code>GIsoCat.sphereFunctor</code></p><pre><code>def GIsoCat.sphereFunctor {G : Type v} [Group G] [TopologicalSpace G]
+    (𝒱 : Set (GInnerProductSpace.{v, v} G)) :
+    ContinuousGFunctor G (GIsoCat 𝒱) (ContAction.Based.Arrows G) where
+  obj V := ⟨V.obj.sphere⟩
+  map {V W} f := ⟨GInnerProductSpace.sphereMap (show V.obj ≃ₗᵢ[ℝ] W.obj from f), rfl⟩
+  map_id _ := ContAction.Based.Arrows.hom_ext fun x =&gt; by
+    induction x using OnePoint.rec &lt;;&gt; rfl
+  map_comp _ _ := ContAction.Based.Arrows.hom_ext fun x =&gt; by
+    induction x using OnePoint.rec &lt;;&gt; rfl
+  continuous_map V W := by
+    have h : Continuous fun f : V ⟶ W =&gt;
+        (show V.obj ≃ₗᵢ[ℝ] W.obj from f).toLinearIsometry.toContinuousLinearMap :=
+      continuous_induced_dom
+    have hu : Continuous fun q : (V ⟶ W) × OnePoint V.obj.carrier =&gt;
+        OnePoint.map (show V.obj ≃ₗᵢ[ℝ] W.obj from q.1) q.2 :=
+      OnePoint.continuous_map_uncurry_of_norm_eq
+        (fun (f : V ⟶ W) x =&gt; (show V.obj ≃ₗᵢ[ℝ] W.obj from f) x)
+        (isBoundedBilinearMap_apply.continuous.comp (h.prodMap continuous_id))
+        fun f =&gt; (show V.obj ≃ₗᵢ[ℝ] W.obj from f).norm_map
+    exact continuous_induced_rng.2 (ContinuousMap.continuous_of_continuous_uncurry
+      (fun f : V ⟶ W =&gt; GInnerProductSpace.sphereMap (show V.obj ≃ₗᵢ[ℝ] W.obj from f)) hu)
+  map_smul _ _ := ContAction.Based.Arrows.hom_ext fun x =&gt; by
+    induction x using OnePoint.rec &lt;;&gt; rfl</code></pre><details><summary>In English</summary><p>Arguments: a type G in the same universe v as the spaces, with a group structure and a topology (implicit), and a set 𝒱 of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a> G (spaces in universe v). Output: a <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GSpace.html#CategoryTheory.ContinuousGFunctor"><code>CategoryTheory.ContinuousGFunctor</code></a> G from GIsoCat 𝒱 to <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GSpace.html#ContAction.Based.Arrows"><code>ContAction.Based.Arrows</code></a> G. The hom-sets on both sides carry the following structures. Source, GIsoCat 𝒱: - Hom V W is the set of ℝ-linear isometric equivalences between the underlying spaces. - The identity is the identity equivalence, and composing f then g gives g ∘ f. - Hom V W has the topology induced by sending f to its underlying continuous linear map. The space of continuous linear maps carries its usual (operator-norm) topology.</p><ul><li>G acts on Hom V W by g • f = ρ<sub>W</sub>(g) ∘ f ∘ ρ<sub>V</sub>(g⁻¹). Target, <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GSpace.html#ContAction.Based.Arrows"><code>ContAction.Based.Arrows</code></a> G: - Objects are wrappers of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GSpace.html#ContAction.Based"><code>ContAction.Based</code></a> G. - A morphism X → Y is a continuous map between the underlying spaces that sends the basepoint of X to the basepoint of Y. The basepoint is the value at the unique point of the structure morphism from the one-point space with trivial G-action.</li><li>Identity and composition are the usual ones for maps. - The topology on morphisms is the subspace topology from the usual topology on the space of continuous maps.</li><li>G acts on morphisms by g • f = act<sub>Y</sub>(g) ∘ f ∘ act<sub>X</sub>(g⁻¹), where act is <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GSpace.html#ContAction.Based.act"><code>ContAction.Based.act</code></a>.</li></ul><p>On objects: V is sent to the wrapped based G-space built from the one-point compactification V⁺ of the underlying space of V.obj. - G acts on V⁺ by applying ρ(g) on points of the space and fixing the added point ∞. This action is shown to be jointly continuous.</p><ul><li>The basepoint is ∞, given by the constant map from the one-point space to ∞. On morphisms: an isometric equivalence f is sent to the extension of f to V⁺ → W⁺. On points of V it is f, and it sends ∞ to ∞. This map is continuous and preserves the basepoint. Laws proved: - The identity goes to the identity, and composites go to composites. - For all V, W the map Hom V W → Hom(V⁺, W⁺) is continuous for the topologies above. - For every g and f, the image of g • f equals g • (image of f). Not required: morphisms in the source are not equivariant, so the image maps need not be G-equivariant either. The spaces are not required to lie in any universe or subcollection beyond the arbitrary set 𝒱.</li></ul></details></section><section id="GInnerProductSpace.OrthSum"><h2>Orthogonal sum of two G-inner product spaces inside a collection</h2><p class="lean">definition <code>GInnerProductSpace.OrthSum</code></p><pre><code>structure OrthSum (𝒱 : Set (GInnerProductSpace.{w, v} G)) (V W : GInnerProductSpace.{w, v} G) where
+  obj : GInnerProductSpace.{w, v} G
+  mem : obj ∈ 𝒱
+  inl : V →ₗᵢ[ℝ] obj
+  inr : W →ₗᵢ[ℝ] obj
+  inl_isEquivariant : IsEquivariant V obj inl
+  inr_isEquivariant : IsEquivariant W obj inr
+  isOrthSum : inl.IsOrthSum inr</code></pre><details><summary>In English</summary><p>Parameters: G with a group structure and a topology; a set 𝒱 of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a>s for G at universe level v; and two such spaces V and W (not required to lie in 𝒱). The result is a type in universe max(v+1, w). It is data, not a proposition.</p><p>An element consists of the following fields.</p><ul><li class="n">(1) obj: a <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a> for G at level v.</li><li class="n">(2) mem: obj belongs to 𝒱.</li><li class="n">(3) inl: a real linear isometry from V to obj.</li><li class="n">(4) inr: a real linear isometry from W to obj.</li><li class="n">(5) Both inl and inr are <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace.IsEquivariant"><code>GInnerProductSpace.IsEquivariant</code></a>, from V to obj and from W to obj respectively.</li><li class="n">(6) inl and inr satisfy <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#LinearIsometry.IsOrthSum"><code>LinearIsometry.IsOrthSum</code></a>.</li></ul><p>The norms and inner products are those stored in the underlying <a href="../d/Canon.Analysis.InnerProductSpace.EuclideanSpaceCat.html#EuclideanSpaceCat"><code>EuclideanSpaceCat</code></a>s, through the helper instances. They have their usual meaning. Not required: obj is not unique, and the structure carries a choice of obj and maps, not merely their existence. V and W need not belong to 𝒱.</p></details></section><section id="GInnerProductSpace.ZeroMember"><h2>Zero-dimensional member of a collection of G-inner product spaces</h2><p class="lean">definition <code>GInnerProductSpace.ZeroMember</code></p><pre><code>structure ZeroMember (𝒱 : Set (GInnerProductSpace.{w, v} G)) where
+  obj : GInnerProductSpace.{w, v} G
+  mem : obj ∈ 𝒱
+  finrank_eq_zero : Module.finrank ℝ obj = 0</code></pre><details><summary>In English</summary><p>Parameters: G with a group structure and a topology, and a set 𝒱 of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a>s for G at universe level v. The result is a type in universe max(v+1, w). It is data, not a proposition.</p><p>An element consists of three fields: - obj: a <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a> for G at level v; - mem: a proof that obj belongs to 𝒱; - finrank_eq_zero: a proof that the real dimension (<code>Module.finrank</code> over ℝ) of obj's underlying space is 0.</p><p>Not required: there is no uniqueness, so different zero-dimensional members of 𝒱 give different elements. Nothing is said about the action on obj.</p></details></section><section id="GIsoCat.symmetricCategory"><h2>Symmetric monoidal structure by orthogonal sum on a cofinal subcollection</h2><p class="lean">definition <code>GIsoCat.symmetricCategory</code></p><p>The symmetric monoidal structure of <code>I<sub>G</sub><sup>W</sup></code> under direct sum of <code>G</code>-inner product spaces, for a cofinal subcollection <code>W</code>: the product of two objects is an orthogonal sum of them in <code>W</code>, and the symmetry exchanges the summands.</p><dl><dt>See more</dt><dd><a href="../s/mandell-may-equivariant-orthogonal.html">Mandell, May (2002)</a> p.36</dd><dt>Convention</dt><dd>the structure is carried by the underlying category, for a chosen sum of each pair (unique up to a unique equivariant isometry); it is one of the topological <code>G</code>-category, as the sum of arrows is continuous and commutes with conjugation and the structure maps are equivariant.</dd></dl><details><summary>Lean code <span class="count">68 lines</span></summary><pre><code>@[instance_reducible] def symmetricCategory :
+    letI := monoidalCategory 𝒲
+    SymmetricCategory (GIsoCat 𝒲.carrier) :=
+  letI := monoidalCategory 𝒲
+  { braiding A B := isoOfEquiv (braidingEquiv A B)
+    braiding_naturality_right _ _ _ _ := hom_ext &lt;| by
+      intro x
+      induction x using ((𝒲.chosenSum _ _).isOrthSum).induction
+      case add x y hx hy =&gt; simp only [map_add, hx, hy]
+      all_goals simp only [CategoryStruct.comp, MonoidalCategoryStruct.whiskerLeft,
+        MonoidalCategoryStruct.whiskerRight, LinearIsometryEquiv.coe_trans, Function.comp_apply,
+        LinearIsometryEquiv.coe_refl, id_eq, LinearIsometry.coe_comp,
+        LinearIsometryEquiv.coe_toLinearIsometry, LinearIsometry.IsOrthSum.equiv_inl,
+        LinearIsometry.IsOrthSum.equiv_inr, GIsoCat.toLinearIsometry_apply, tensorEquiv, isoOfEquiv,
+        braidingEquiv]
+    braiding_naturality_left _ _ := hom_ext &lt;| by
+      intro x
+      induction x using ((𝒲.chosenSum _ _).isOrthSum).induction
+      case add x y hx hy =&gt; simp only [map_add, hx, hy]
+      all_goals simp only [CategoryStruct.comp, MonoidalCategoryStruct.whiskerLeft,
+        MonoidalCategoryStruct.whiskerRight, LinearIsometryEquiv.coe_trans, Function.comp_apply,
+        LinearIsometryEquiv.coe_refl, id_eq, LinearIsometry.coe_comp,
+        LinearIsometryEquiv.coe_toLinearIsometry, LinearIsometry.IsOrthSum.equiv_inl,
+        LinearIsometry.IsOrthSum.equiv_inr, GIsoCat.toLinearIsometry_apply, tensorEquiv, isoOfEquiv,
+        braidingEquiv]
+    hexagon_forward A B C :=
+      show (assocEquiv A B C).trans ((braidingEquiv A (𝒲.sum B C)).trans (assocEquiv B C A)) =
+        (tensorEquiv (braidingEquiv A B) (LinearIsometryEquiv.refl ℝ C.obj)).trans
+          ((assocEquiv B A C).trans
+            (tensorEquiv (LinearIsometryEquiv.refl ℝ B.obj) (braidingEquiv A C))) from
+      LinearIsometryEquiv.ext &lt;| by
+        repeat' (
+          intro x
+          induction x using ((𝒲.chosenSum _ _).isOrthSum).induction
+          case add x y hx hy =&gt; simp only [map_add, hx, hy]
+          all_goals (
+            (try simp only [LinearIsometryEquiv.coe_trans, Function.comp_apply,
+              LinearIsometryEquiv.coe_refl, id_eq, LinearIsometry.coe_comp,
+              LinearIsometryEquiv.coe_toLinearIsometry, LinearIsometry.IsOrthSum.equiv_inl,
+              LinearIsometry.IsOrthSum.equiv_inr, LinearIsometry.IsOrthSum.isometry_inl,
+              LinearIsometry.IsOrthSum.isometry_inr, tensorEquiv, braidingEquiv, assocEquiv])
+            try (rename_i x; revert x)))
+    hexagon_reverse A B C :=
+      show (assocInvEquiv A B C).trans
+          ((braidingEquiv (𝒲.sum A B) C).trans (assocInvEquiv C A B)) =
+        (tensorEquiv (LinearIsometryEquiv.refl ℝ A.obj) (braidingEquiv B C)).trans
+          ((assocInvEquiv A C B).trans
+            (tensorEquiv (braidingEquiv A C) (LinearIsometryEquiv.refl ℝ B.obj))) from
+      LinearIsometryEquiv.ext &lt;| by
+        repeat' (
+          intro x
+          induction x using ((𝒲.chosenSum _ _).isOrthSum).induction
+          case add x y hx hy =&gt; simp only [map_add, hx, hy]
+          all_goals (
+            (try simp only [LinearIsometryEquiv.coe_trans, Function.comp_apply,
+              LinearIsometryEquiv.coe_refl, id_eq, LinearIsometry.coe_comp,
+              LinearIsometryEquiv.coe_toLinearIsometry, LinearIsometry.IsOrthSum.equiv_inl,
+              LinearIsometry.IsOrthSum.equiv_inr, LinearIsometry.IsOrthSum.isometry_inl,
+              LinearIsometry.IsOrthSum.isometry_inr, tensorEquiv, braidingEquiv, assocInvEquiv])
+            try (rename_i x; revert x)))
+    symmetry _ _ := hom_ext &lt;| by
+      intro x
+      induction x using ((𝒲.chosenSum _ _).isOrthSum).induction
+      case add x y hx hy =&gt; simp only [map_add, hx, hy]
+      all_goals simp only [CategoryStruct.comp, CategoryStruct.id, LinearIsometryEquiv.coe_trans,
+        Function.comp_apply, LinearIsometryEquiv.coe_refl, id_eq,
+        LinearIsometry.IsOrthSum.equiv_inl, LinearIsometry.IsOrthSum.equiv_inr, isoOfEquiv,
+        braidingEquiv] }</code></pre></details><details><summary>In English</summary><p>Arguments: - G with a group structure and a topology (implicit). - A type U with a normed additive group structure and a real inner product space structure (implicit).</p><ul><li>A <a href="../d/Canon.AlgebraicTopology.Spectrum.ChangeOfUniverse.Equivariant.html#CoordinateFree.GUniverse"><code>CoordinateFree.GUniverse</code></a> 𝒰 over G and U (implicit). - 𝒲, a <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#CoordinateFree.GUniverse.CofinalSubcollection"><code>CoordinateFree.GUniverse.CofinalSubcollection</code></a> of 𝒰. Its carrier is a set of <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a> G.</li></ul><p>Output: a symmetric category structure on GIsoCat (carrier of 𝒲), relative to the monoidal structure monoidalCategory 𝒲. It is a named definition, not a global instance. That monoidal structure is as follows. Choices: - For objects A, B a datum chosenSum A B is picked by the axiom of choice. Its existence comes from the sum axiom of 𝒲. The datum is a <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace"><code>GInnerProductSpace</code></a> X in the carrier, together with ℝ-linear isometries inl : A → X and inr : B → X. Both are <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.GInnerProductSpace.html#GInnerProductSpace.IsEquivariant"><code>GInnerProductSpace.IsEquivariant</code></a>, and (inl, inr) satisfies <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#LinearIsometry.IsOrthSum"><code>LinearIsometry.IsOrthSum</code></a>.</p><ul><li>The tensor product A ⊗ B is this X. - The unit is a member of the carrier of finite rank 0, again chosen by choice. Canonical maps: if (i, j) into X and (a, b) into Y both satisfy <a href="../d/Canon.AlgebraicTopology.Spectrum.Equivariant.Diagram.Universe.html#LinearIsometry.IsOrthSum"><code>LinearIsometry.IsOrthSum</code></a>, the induced equivalence X → Y is</li></ul><p>x ↦ a(i*(x)) + b(j*(x)),</p><p>where * denotes the adjoint. This map is an isometry and is surjective. Monoidal data: - Tensor of f : A → A' and g : B → B': the canonical map from (inl, inr) of A ⊗ B to (inl'∘f, inr'∘g) of A' ⊗ B'.</p><ul><li>Whiskerings use an identity map in one slot. - The associator and its inverse are the canonical maps matching the two iterated sums. - The unitors are the canonical maps using the zero map out of the unit. Braiding: β<sub>A,B</sub> : A ⊗ B → B ⊗ A has forward map x ↦ inr<sub>BA</sub>(inl<sub>AB</sub>*(x)) + inl<sub>BA</sub>(inr<sub>AB</sub>*(x)), and its inverse is the inverse equivalence. Laws proved: - naturality of the braiding in each variable; - both hexagon identities; - symmetry: β<sub>B,A</sub> ∘ β<sub>A,B</sub> = identity. Not required: - Morphisms, and hence the braiding as a morphism, are not required to be G-equivariant; only the chosen inclusions inl, inr are equivariant.</li><li>The tensor product is only a chosen orthogonal sum inside the subcollection, so the structure depends on non-canonical choices.</li><li>The universe levels of U and of the spaces are independent.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

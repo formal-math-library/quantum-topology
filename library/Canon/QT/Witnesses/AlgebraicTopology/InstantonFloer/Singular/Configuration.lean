@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.InstantonFloer.Singular.Configuration
+import Canon.AlgebraicTopology.InstantonFloer.Singular.Configuration.Sanity
+
+namespace QT.Witnesses.AlgebraicTopology.InstantonFloer.Singular.Configuration
+
+end QT.Witnesses.AlgebraicTopology.InstantonFloer.Singular.Configuration

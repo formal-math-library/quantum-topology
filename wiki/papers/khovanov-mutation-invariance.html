@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khovanov homology and Conway mutation: the theorems of Wehrli and Bloom</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Khovanov homology and Conway mutation: the theorems of Wehrli and Bloom</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="khovanov-mutation-invariance-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We give an account of the invariance of two link homologies under Conway mutation. Khovanov homology over the field with two elements takes isomorphic values on a knot and on any of its mutants, whichever way the mutant is directed. For component-preserving mutants of links, the dimensions in every bidegree agree, the formal brackets of closed diagrams are homotopy equivalent, and the homologies for the Lee algebra over the same field are isomorphic. Odd Khovanov homology with integer coefficients is unchanged by every Conway mutation of links. These are theorems of Wehrli and Bloom. Links are taken in the 3-sphere up to isotopy, a mutation is one half turn of a ball, and diagrams are planar codes. The proof replaces a mutant pair by two links that differ by a half turn inside a cylinder, and these by two codes that differ by turning a disc with the signs of the crossings kept. Odd homology is shown to be unchanged by this operation and to be independent of the diagram. The statements over the field with two elements follow because odd and even homology agree where 2 = 0.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>A Conway mutation cuts a ball out of the 3-sphere along a sphere that meets a link in four points, gives the ball a half turn, and puts it back. The question treated here is whether Khovanov homology can tell a link from its mutants. Over the field \(\mathbb F_2\) it was answered for component-preserving mutations by Wehrli (2009) and independently by Bloom (2009), whose result covers all mutations of links. Wehrli's argument follows an outline by Bar-Natan. For odd Khovanov homology it was answered by Bloom (2009). We state these theorems together and outline their formal proofs, which share a common route.</p>
+<p><em>Homology over \(\mathbb F_2\).</em> Theorem A <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a> has three parts. The homology of a link is finite-dimensional in each bidegree, and its dimension does not depend on the diagram. A knot and a mutant have isomorphic homology, and either knot may be reversed. For component-preserving mutants with any number of components, the dimensions agree, the formal brackets are homotopy equivalent, and the homologies for the Lee algebra are isomorphic. Theorem B <a class="own" href="#r-Baf4d07f0">Corollary IM 3.6</a> isolates the isomorphism for knots.</p>
+<p><em>Odd homology.</em> Theorem C <a class="own" href="#r-B7bcb0d6f">Theorem IM 3.7</a> says that odd Khovanov homology over \(\mathbb Z\) is unchanged by Conway mutation of links. Here the half turn may exchange arcs of different components. The sign assignments on the two sides may each be of type X or of type Y.</p>
+<p><em>Relation to the literature.</em> Khovanov homology and its invariance are due to Khovanov (1999). Odd homology, its invariance and its agreement with even homology modulo 2 are due to Ozsváth, Rasmussen and Szabó (2007). The formal bracket is a variant, used by Wehrli (2009), of one due to Bar-Natan. The argument of Ozsváth, Rasmussen and Szabó that signs of type X and of type Y give the same theory was completed later, on homology by Beier (2012). Our statements allow any signs that make every face anticommute <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a>. Bloom uses signs of type X, so the mixed case of Theorem C also needs the agreement of the two types. Some of the results are narrower than their sources. Theorem B treats knots and unreduced homology, while the corollary in Bloom (2009) also includes links <a class="own" href="#r-Baf4d07f0">Corollary IM 3.6</a>. Theorem C gives an isomorphism of homology groups. The stronger assertion in the same work, that connected mutant diagrams have isomorphic odd Khovanov complexes, is not part of it <a class="own" href="#r-B7bcb0d6f">Theorem IM 3.7</a>. The bracket statement in Theorem A is one about links, as in Wehrli (2009), but it is deduced here from an equality of dimensions <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a>. The grading shift in our formal bracket is the number of one-smoothings plus \(n_+-2n_-\), as in Bar-Natan's work; it differs from the shift printed in Wehrli (2009) <a class="own" href="#r-Be671968c">Definition IM 1.26</a>. Our cobordisms are not embedded in space <a class="ext" href="../index.html#Bc4c89ccd">[1, Definition IM 1.23]</a>. Finally, the notion of mutation is written out in full: a mutant arises by one half turn, up to isotopy before and after it <a class="ext" href="../index.html#Bd80d0692">[2, Definition IM 3.16]</a>.</p>
+<p><em>Strategy.</em> The argument moves from space to the plane and then to algebra. A link and its mutant are first replaced by a turned pair, that is, two links in \(\mathbb R^3\) that agree outside a cylinder and differ inside it by a half turn <a class="ext" href="../index.html#B974f1b93">[2, Definition IM 3.26]</a>. Links isotopic to a turned pair have codes that differ by a disc mutation with equal crossing signs <a class="ext" href="../index.html#B33ebb7e4">[2, Theorem IM 3.27]</a>. Such a disc mutation leaves odd homology unchanged <a class="ext" href="../index.html#Bf4737b27">[3, Theorem IM 2.2]</a>. Since odd homology does not depend on the diagram <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a>, the comparison holds for all diagrams of the two links <a class="own" href="#r-Bd55c3118">Theorem IM 2.3</a>. Where \(2=0\), it passes to even homology <a class="own" href="#r-B8e64cdc2">Theorem IM 2.4</a>. Thus the odd theory carries the proof even of the statements that do not mention it. As in Bloom (2009), odd homology is recovered from the relations between the arrows in every state. Bloom does this for the reduced complex of a connected diagram, and computes the relations from the linking matrix of a resolution with one circle. Here they are compared directly, for the unreduced complex and for codes that may be disconnected <a class="ext" href="../index.html#B55abb58e">[3, Theorem IM 2.57]</a>.</p>
+<p><em>Organisation.</em> Section 2 fixes the setting and Section 3 states the main results. Section 4 describes the complexes attached to a diagram. Section 5 treats odd homology, its independence of the diagram, and the turning of a disc. Section 6 passes from mutants to discs and completes the proof. Section 7 is a guide to the three papers on which this account rests. Several steps of the proof are used without being set out here. We say so where they occur, and describe what each one gives.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p><em>Links.</em> A link has numbered and directed components <a class="ext" href="../index.html#B6c8f349b">[2, Definition IM 3.8]</a>, and links are compared by isotopy <a class="ext" href="../index.html#B0299f4e2">[2, Definition IM 3.10]</a>. Unless \(\mathbb R^3\) is mentioned, links lie in the unit sphere \(S^3\) of \(\mathbb R^4\), modelled on \(\mathbb R^3\). A knot is a link with one component. We write \(\overline L\) for the reverse of \(L\), and \(\iota(L)\) for a link \(L\) of \(\mathbb R^3\) seen in \(S^3\) <a class="ext" href="../index.html#Bac9fd200">[2, Definition IM 3.13]</a>. Throughout, \(R\) is a commutative ring, and \(i\) and \(j\) are integers, the homological and the quantum degree.</p>
+<div class="recall"><p>A link \(L'\) is a <em>Conway mutant</em> of a link \(L\) with the same number of components, written \(L\to L'\), if \(L\) is isotopic to some \(L_1\), \(L'\) is isotopic to some \(L_1'\), and \(L_1'\) arises from \(L_1\) by a half turn, about one of three axes, of an embedded closed ball whose boundary sphere \(L_1\) meets transversally in four points. Near this sphere the link consists of four radial segments, in the coordinates of the ball. Outside the ball, points and directions are kept. Inside, the turned part carries either the turned directions or all of them reversed, whichever fits the outside. The directions of the components are part of the notion, and only one half turn is allowed. The numbering of the components of the mutant is not constrained by that of the original.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-przytycki-search-different-links">Przytycki (2004)</a>, p. 4; <a class="lit" href="#lit-bloom-odd-khovanov-homology">Bloom (2009)</a>, p. 1; <a class="lit" href="#lit-wehrli-mutation-invariance-khovanov">Wehrli (2009)</a>, p. 1.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bd80d0692">[2, Definition IM 3.16]</a></summary><div class="stmt exact"><p>Let \(M\) be a topological space with a charted structure over \(\mathbb R^3\). Let \(n\) be a natural number, and let \(L\) and \(L'\) be links with \(n\) components in \(M\), modelled on \(\mathbb R^3\) in the sense of <a class="ext" href="../index.html#B6c8f349b">[2, Definition IM 3.8]</a>.</p>
+<p>The link \(L'\) is a <em>Conway mutant</em> of \(L\), written \(L\to L'\), under the following condition. There are links \(L_1\) and \(L_1'\) with \(n\) components in \(M\).</p>
+<p>There are also a map \(\varphi\colon\mathbb R^3\to M\) and an axis \(\alpha\in\mathrm{Fin}\,3\). They satisfy three properties together with \(L_1\) and \(L_1'\).</p>
+<ol>
+<li>\(L\) is isotopic to \(L_1\).</li>
+<li>The relation <code>Knot.Link.IsMutationAlong</code> holds for \(L_1\), \(L_1'\), \(\varphi\) and \(\alpha\). It says that \(L_1'\) arises from \(L_1\) by the half turn \(\rho_\alpha\) of the ball \(\varphi(\overline B)\), where \(\overline B\) is the closed unit ball, which \(L_1\) meets in four points.</li>
+<li>\(L_1'\) is isotopic to \(L'\).</li>
+</ol>
+<p>The isotopies are those of <a class="ext" href="../index.html#B0299f4e2">[2, Definition IM 3.10]</a>. The directions of the components are part of the notion. The relation allows one half turn only.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.IsMutant</code> <span class="loc">Canon/Knot/ConwayMutation.lean:92–103</span></summary><pre><code>/-- The oriented link `L'` is a Conway mutant of the oriented link `L`: some link isotopic to `L`
+becomes a link isotopic to `L'` when its part in a ball that it meets in four points is turned by
+a half turn about one of the three axes (`Knot.Link.IsMutationAlong`).  An orientation of a mutant
+is part of the notion; for knots the mutant with the other orientation is `L'.reverse`.
+
+See more: przytycki-search-different-links p.4
+See more: bloom-odd-khovanov-homology p.1
+See more: wehrli-mutation-invariance-khovanov p.1
+Convention: one half turn (no chains, and the identity is not among the turns), up to smooth isotopy of oriented links; numbering and parametrization are forgotten; ambient any 3-manifold, the source's case being S³. -/
+def IsMutant (L L' : Link (𝓡 3) M n) : Prop :=
+  ∃ (L₁ L₁' : Link (𝓡 3) M n) (φ : EuclideanSpace ℝ (Fin 3) → M) (a : Fin 3),
+    L.IsotopicB L₁ ∧ L₁.IsMutationAlong L₁' φ a ∧ L₁'.IsotopicB L'</code></pre></details></div>
+<div class="recall"><p>The half turn <em>keeps the components</em> of a link if each of the four mutation points lies on the same component as its image under the half turn. In this definition the coordinates may be any map from \(\mathbb R^3\), since only the images of these points matter.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-wehrli-mutation-invariance-khovanov">Wehrli (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Baa75fd7d">[2, Definition IM 3.17]</a></summary><div class="stmt exact"><p>Let \(M\) be a topological space with a charted structure modelled on \(\mathbb R^3\), and let \(n\) be a natural number. Let \(L\) be a link with \(n\) components in \(M\) as in <a class="ext" href="../index.html#B6c8f349b">[2, Definition IM 3.8]</a>. Let \(\varphi\colon\mathbb R^3\to M\) be a map and let \(\alpha\) be an axis in \(\mathrm{Fin}\,3\).</p>
+<p>The half turn \(\rho_\alpha\) of <a class="ext" href="../index.html#B2d633c18">[2, Definition IM 3.14]</a> <em>keeps the components</em> of \(L\) in the coordinates \(\varphi\) when the following holds. For each of the four mutation points \(p\) of <a class="ext" href="../index.html#Bf92f780b">[2, Definition IM 3.15]</a>, there is a component index \(c\) in \(\mathrm{Fin}\,n\) with two properties. The point \(\varphi(p)\) lies in the image of the \(c\)-th component of \(L\). The point \(\varphi(\rho_\alpha p)\) also lies in the image of the \(c\)-th component of \(L\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.Wehrli.TurnKeepsComponents</code> <span class="loc">Canon/Khovanov/Mutation/ComponentPreserving.lean:33–43</span></summary><pre><code>/-- In the coordinates `φ` the half turn about the `a`-th axis keeps the components of the link
+`L`: for each of the four points of the sphere at which a mutation cuts a link, some component of
+`L` passes through that point and through the turned one. Equivalently, a turned inner arc and an
+outer arc make up a component of the turned link exactly when the inner arc and the outer arc make
+up one of the link (`KhovanovB.Wehrli.turnKeepsComponents_iff_arcs`).
+
+See more: wehrli-mutation-invariance-khovanov p.3
+Convention: the source's condition on the pairs of arcs is stated at the four end points: two arcs form a component just when they have both ends in common, and a half turn permutes the ends. -/
+def TurnKeepsComponents (L : Link (𝓡 3) M n) (φ : EuclideanSpace ℝ (Fin 3) → M) (a : Fin 3) :
+    Prop :=
+  ∀ p ∈ mutationPoints, ∃ i, φ p ∈ Set.range (L i) ∧ φ (halfTurn a p) ∈ Set.range (L i)</code></pre></details></div>
+<div class="recall"><p>A <em>component-preserving mutant</em> is a Conway mutant obtained through a half turn that keeps the components of the intermediate link \(L_1\). The coordinate map of the ball is smooth and injective with injective differential, by the mutation condition; it is not required to be a chart.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-wehrli-mutation-invariance-khovanov">Wehrli (2009)</a>, p. 3; <a class="lit" href="#lit-wehrli-mutation-invariance-khovanov">Wehrli (2009)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bd2180cf3">[2, Definition IM 3.18]</a></summary><div class="stmt exact"><p>Let \(M\) and \(n\) be as in <a class="ext" href="../index.html#Baa75fd7d">[2, Definition IM 3.17]</a>. Let \(L\) and \(L'\) be links with \(n\) components in \(M\).</p>
+<p>The link \(L'\) is a <em>component-preserving mutant</em> of \(L\) when the following data exist. There are links \(L_1\) and \(L_1'\) with \(n\) components in \(M\), a map \(\varphi\colon\mathbb R^3\to M\), and an axis \(\alpha\in\mathrm{Fin}\,3\). The link \(L\) is isotopic to \(L_1\). The link \(L_1'\) is obtained from \(L_1\) by a mutation along \(\varphi\) and \(\alpha\), in the sense of <code>Knot.Link.IsMutationAlong</code>. The half turn about \(\alpha\) keeps the components of \(L_1\) in the coordinates \(\varphi\), as in <a class="ext" href="../index.html#Baa75fd7d">[2, Definition IM 3.17]</a>. Finally \(L_1'\) is isotopic to \(L'\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.Wehrli.IsComponentPreservingMutant</code> <span class="loc">Canon/Khovanov/Mutation/ComponentPreserving.lean:45–57</span></summary><pre><code>/-- The oriented link `L'` is a component-preserving mutant of the oriented link `L`: some link
+isotopic to `L` becomes a link isotopic to `L'` by a Conway mutation whose half turn keeps the
+components.  Equivalently, a turned inner arc and an outer arc make up a component of the turned
+link exactly when the inner and the outer arc make up one of the link
+(`KhovanovB.Wehrli.isComponentPreservingMutant_iff_arcs`).
+
+See more: wehrli-mutation-invariance-khovanov p.3
+See more: wehrli-mutation-invariance-khovanov p.2
+Convention: one half turn about any of the three axes, up to smooth isotopy; orientations as in `Knot.Link.IsMutant`; the ambient space is any 3-manifold, the source's case being the 3-sphere. -/
+def IsComponentPreservingMutant (L L' : Link (𝓡 3) M n) : Prop :=
+  ∃ (L₁ L₁' : Link (𝓡 3) M n) (φ : EuclideanSpace ℝ (Fin 3) → M) (a : Fin 3),
+    L.IsotopicB L₁ ∧ (L₁.IsMutationAlong L₁' φ a ∧ TurnKeepsComponents L₁ φ a) ∧
+      L₁'.IsotopicB L'</code></pre></details></div>
+<p><em>Diagrams.</em> Link diagrams are treated as finite combinatorial objects. This makes the cube of resolutions explicit and leaves the geometry to a single definition, that of a diagram of a link <a class="ext" href="../index.html#Bc1d475a2">[2, Definition IM 3.23]</a>.</p>
+<div class="recall"><p>A <em>code</em> \(D\) has finitely many crossings, each with four darts \((c,k)\), \(k\in\mathbb Z/4\). It records how the darts are joined in pairs by arcs, which darts lie on the over strand, and the number of components without crossings. The pairing is required to be planar, and the empty code is allowed.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B56a8dba5">[1, Definition IM 1.46]</a></summary><div class="stmt exact"><p>A <em>link diagram given by its planar code</em> \(D\) consists of the following data.</p>
+<ol>
+<li>A natural number \(n\), the number of crossings. The crossings are \(\mathrm{Fin}\,n\).</li>
+<li>A map \(\mathrm{edge}\) from \(\mathrm{Fin}\,n\times\mathbb Z/4\) to itself. The pairs \((c,i)\) are the darts, and \(\mathrm{edge}(d)\) is the dart at the other end of the arc leaving \(d\).</li>
+<li>For every dart \(d\), \(\mathrm{edge}(\mathrm{edge}(d))=d\).</li>
+<li>For every dart \(d\), \(\mathrm{edge}(d)\ne d\).</li>
+<li>A map \(\mathrm{isOver}\) from darts to Booleans, which says whether a dart lies on the over strand.</li>
+<li>For every crossing \(c\) and \(i\in\mathbb Z/4\), \(\mathrm{isOver}(c,i+1)\) is the negation of \(\mathrm{isOver}(c,i)\).</li>
+<li>A natural number \(\mathrm{loops}\), the number of components without crossings.</li>
+<li>A proof that \(\mathrm{edge}\) is a planar pairing in the sense of <a class="ext" href="../index.html#Bc2286a9d">[1, Definition IM 1.45]</a>.</li>
+</ol>
+<p>The code may be empty, with no crossings and no loops.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD</code> <span class="loc">Canon/Diagram/Basic.lean:84–118</span></summary><pre><code>/-- A link diagram with `numCrossings` crossings, in combinatorial terms: a labelled planar graph
+with vertices of degree four, together with a number of loops.  The pairs `(c, 0)`, `(c, 1)`,
+`(c, 2)`, `(c, 3)` are the four ends of strands at the crossing `c`, in their cyclic order,
+counterclockwise, and are called darts.  Every arc between two consecutive crossings joins two
+darts, and `edge` exchanges them.  The label `isOver` tells whether a dart lies on the
+overcrossing or on the undercrossing strand of its crossing; the labels alternate around the
+crossing, so the darts `(c, 0)` and `(c, 2)` lie on one strand through `c` and `(c, 1)` and
+`(c, 3)` on the other.  The number `loops` counts the components without crossings.  Finally
+`planar` says that the graph is drawn in the plane, or on the sphere, with these cyclic orders at
+its crossings (`Diagram.IsPlanarPairing`, Euler's formula for each connected piece).  The diagram
+may be empty (no crossings, no loops).
+
+Every link diagram in the plane has such a code (`Diagram.PD.exists_presents` in
+`Canon/Lemmas/Diagram/Presents.lean`).
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: purcell-hyperbolic-knot-theory p.15
+Convention: the planar graph is given by its code, up to isotopy of the sphere and the places of its pieces: four ends at each crossing counterclockwise, `edge` pairing the ends of each edge, Euler's formula V - E + F = 2 for each connected piece; `isOver` is true on the overcrossing ends, `loops` counts loops. -/
+structure PD where
+  /-- The number of crossings. -/
+  numCrossings : ℕ
+  /-- The arc leaving a crossing at the dart `d` ends at the dart `edge d`. -/
+  edge : Fin numCrossings × ZMod 4 → Fin numCrossings × ZMod 4
+  /-- Following an arc from its second end returns to its first end. -/
+  edge_edge : ∀ d, edge (edge d) = d := by decide
+  /-- The two ends of an arc are different darts. -/
+  edge_ne : ∀ d, edge d ≠ d := by decide
+  /-- Whether a dart lies on the overcrossing strand of its crossing. -/
+  isOver : Fin numCrossings × ZMod 4 → Bool
+  /-- Around a crossing, overcrossing and undercrossing darts alternate. -/
+  isOver_rot : ∀ c i, isOver (c, i + 1) = !isOver (c, i) := by decide
+  /-- The number of components without crossings. -/
+  loops : ℕ
+  /-- The diagram is drawn on the sphere: Euler's formula for each connected piece. -/
+  [planar : Fact (IsPlanarPairing edge)]</code></pre></details></div>
+<div class="recall"><p>An <em>orientation</em> \(o\) of \(D\) says at each dart whether the strand leaves the crossing there, consistently along arcs and through crossings. It also gives a direction to each component without crossings. We call \((D,o)\) an oriented code.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 20.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Babca23fe">[1, Definition IM 1.48]</a></summary><div class="stmt exact"><p>Let \(D\) be a code. An <em>orientation</em> \(o\) of \(D\) consists of the following data.</p>
+<ol>
+<li>A map \(\mathrm{out}\) from the darts of \(D\) to Booleans. The value \(\mathrm{out}(d)\) says whether the strand leaves its crossing at \(d\).</li>
+<li>For every dart \(d\), \(\mathrm{out}(\mathrm{edge}(d))\) is the negation of \(\mathrm{out}(d)\).</li>
+<li>For every dart \((c,i)\), \(\mathrm{out}(c,i+2)\) is the negation of \(\mathrm{out}(c,i)\).</li>
+<li>A map \(\mathrm{loopDir}\) from \(\mathrm{Fin}\,\mathrm{loops}\) to Booleans, the direction of each component without crossings.</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD.Orientation</code> <span class="loc">Canon/Diagram/Basic.lean:280–295</span></summary><pre><code>/-- An orientation of a diagram: `out d` tells whether the strand leaves its crossing at the dart
+`d`.  An arc leaves one of its ends and arrives at the other, a strand arrives at a crossing on
+one side and leaves it on the opposite side, and each component without crossings carries one of
+its two directions.
+
+See more: cdm-vassiliev-book p.21
+See more: cdm-vassiliev-book p.20 -/
+structure Orientation (D : PD) where
+  /-- Whether the strand leaves the crossing at this dart. -/
+  out : D.Dart → Bool
+  /-- An arc leaves exactly one of its two ends. -/
+  out_edge : ∀ d, out (D.edge d) = !out d
+  /-- A strand leaves a crossing opposite to where it arrives. -/
+  out_opp : ∀ d, out (D.opp d) = !out d
+  /-- The direction of each component without crossings. -/
+  loopDir : Fin D.loops → Bool</code></pre></details></div>
+<div class="recall"><p>The <em>sign</em> \(\varepsilon_c(D,o)\in\{1,-1\}\) of a crossing \(c\) is \(1\) when exactly one of two conditions holds: the strands at \((c,0)\) and \((c,1)\) both leave or both enter the crossing; the dart \((c,1)\) lies on the over strand. We write \(n_+\) and \(n_-\) for the numbers of crossings of sign \(1\) and \(-1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 22.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0eb02093">[1, Definition IM 1.49]</a></summary><div class="stmt exact"><p>Let \(D\) be a code with an orientation \(o\), and let \(c\) be a crossing. The <em>sign</em> \(\varepsilon_c(D,o)\) of \(c\) is an integer equal to \(1\) or \(-1\).</p>
+<p>Let \(P\) be the statement that \(\mathrm{out}(c,0)=\mathrm{out}(c,1)\). Let \(Q\) be the statement that \(\mathrm{isOver}(c,1)\) is true. Then \(\varepsilon_c(D,o)=1\) if exactly one of \(P\) and \(Q\) holds.</p>
+<p>Otherwise \(\varepsilon_c(D,o)=-1\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.sign</code> <span class="loc">Canon/Diagram/Basic.lean:297–304</span></summary><pre><code>/-- The local writhe of a crossing of an oriented diagram: `+1` at a positive crossing, where the
+direction of the under strand is obtained from that of the over strand by a counterclockwise
+quarter turn, and `-1` at a negative crossing.
+
+See more: cdm-vassiliev-book p.22
+Convention: a crossing is positive when the over strand turns counterclockwise onto the under strand, directions taken into account (the right-handed rule); the left-handed trefoil has writhe -3. -/
+def sign (D : PD) (o : D.Orientation) (c : D.Crossing) : ℤ :=
+  if (o.out (c, 0) == o.out (c, 1)) != D.oddOver c then 1 else -1</code></pre></details></div>
+<div class="recall"><p>An oriented code is a <em>diagram</em> of a link \(K\) of \(S^3\) if it is a diagram of some link \(L\) of \(\mathbb R^3\), with the same number of components, such that \(K\) is isotopic to \(\iota(L)\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc1d475a2">[2, Definition IM 3.23]</a></summary><div class="stmt exact"><p>Let \(k\) be a natural number, let \(P\) be a code with an orientation \(o\), and let \(K\) be a link with \(k\) components in \(S^3\).</p>
+<p>The pair \((P,o)\) is a <em>diagram of the link \(K\) of \(S^3\)</em> if there is a link \(L\) with \(k\) components in \(\mathbb R^3\) with two properties. First, \(K\) is isotopic in \(S^3\) to \(\iota(L)\), as in <a class="ext" href="../index.html#Bac9fd200">[2, Definition IM 3.13]</a>. Second, \((P,o)\) is a diagram of \(L\) in the sense of <a class="ext" href="../index.html#B476300f0">[2, Definition IM 3.22]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsDiagramOfSphere</code> <span class="loc">Canon/Diagram/Presents.lean:98–107</span></summary><pre><code>/-- The oriented code `(P, o)` is a diagram of the link `K` in the 3-sphere: `K` is isotopic in
+the sphere to the image, under the inverse stereographic projection, of a link in `ℝ³` of which
+`(P, o)` is a diagram.
+
+See more: purcell-hyperbolic-knot-theory p.15
+Convention: the 3-sphere is `ℝ³` with one point added, through `Knot.stereoInv`; a link of the sphere stands for its isotopy class; it is projected to the first two coordinates of `ℝ³`, seen from above; `o` records its direction, a diagram of the undirected link being a code with some such `o`. -/
+def IsDiagramOfSphere (P : PD) (o : P.Orientation)
+    (K : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) k) : Prop :=
+  ∃ L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k,
+    K.IsotopicB L.toSphere ∧ P.IsDiagramOf o L</code></pre></details></div>
+<p><em>Even homology.</em> The following notions are used in Theorems A and B. Two further complexes appear in the third part of Theorem A: the complex for a rank two algebra <a class="own" href="#r-B05caa58c">Definition IM 1.15</a> and the formal bracket <a class="own" href="#r-Be671968c">Definition IM 1.26</a>. Both are built on the cube of smoothings of a diagram, and both are stated in full in Section 4. For an oriented code \((D,o)\) and a sign assignment \(\sigma\), we write \(C(D,o,\sigma)\) for the first of them over \(\mathbb F_2\) with \(h=0\) and \(t=1\). It is the complex for the Lee algebra \(\mathbb F_2[X]/(X^2-1)\).</p>
+<div class="recall"><p>The <em>Khovanov homology</em> \(\mathrm{Kh}^{i,j}(D,o;R)\) is the homology of the Khovanov bracket of \(D\) in height \(i+n_-\) and degree \(j-n_++2n_-\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 9; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.homology</code> <span class="loc">Canon/Khovanov/Homology.lean:63–74</span></summary><pre><code>/-- The Khovanov homology `H^{i,j}` of the diagram `D` with the orientation `o`, over the ring
+`R`: the homology of the bracket shifted by `[-n₋]{n₊ - 2 n₋}`, where `n₊` and `n₋` are the numbers
+of positive and negative crossings, that is, the homology of the bracket in height `i + n₋` and
+degree `j - n₊ + 2 n₋`.
+
+See more: bar-natan-khovanov-2002 p.9
+See more: bar-natan-khovanov-2002 p.4 -/
+def homology (R : Type u) [CommRing R] (D : PD) (o : D.Orientation) (i j : ℤ) : Type u :=
+  bracketHomology R D (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+    (j - (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card +
+      2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+deriving AddCommGroup, Module R</code></pre></details></div>
+<div class="recall"><p>A <em>sign assignment</em> \(\sigma\) of \(D\) gives a sign \(\sigma(s,c)=\pm1\) to every state \(s\) and crossing \(c\), such that the two ways around each square of the cube have opposite products of signs.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lipshitz-sarkar-khovanov-homotopy-type">Lipshitz and Sarkar (2011)</a>, p. 31; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 7.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb770413e">[1, Definition IM 1.10]</a></summary><div class="stmt exact"><p>Let \(D\) be a code, and let \(\sigma\) be a function that assigns an integer \(\sigma(s,c)\) to every state \(s\) and crossing \(c\). The function \(\sigma\) is a <em>sign assignment</em> if two conditions hold.</p>
+<ol>
+<li>For every \(s\) and \(c\), \(\sigma(s,c)=1\) or \(\sigma(s,c)=-1\).</li>
+<li>Suppose \(c\ne c'\) and \(s\) has the 0-smoothing at \(c\) and at \(c'\). Write \(s^{c}\) for \(s\) with \(c\) changed to the 1-smoothing. Then \(\sigma(s,c)\,\sigma(s^{c},c')=-\sigma(s,c')\,\sigma(s^{c'},c)\).</li>
+</ol>
+<p>The value of \(\sigma\) is also recorded at pairs \((s,c)\) with the 1-smoothing at \(c\), where there is no edge.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.IsSignAssignment</code> <span class="loc">Canon/Khovanov/SignAssignment.lean:23–36</span></summary><pre><code>/-- A sign assignment of the cube of smoothings of the diagram `D`: a number `σ s c`, equal to `1`
+or `-1`, for every state `s` and crossing `c`, thought of as the sign of the edge that leaves `s`
+and changes `c` from the 0-smoothing to the 1-smoothing, such that on every square of the cube the
+product of the two signs along one side is minus the product along the other side.  Commuting
+squares of edge maps then become anticommuting squares.  The standard one is
+`KhovanovB.edgeSign`, which depends on the order of the crossings.
+
+See more: lipshitz-sarkar-khovanov-homotopy-type p.31
+See more: bar-natan-khovanov-2002 p.7
+Convention: the sign `(-1)^ξ` is the assignment `edgeSign`; the predicate is a 1-cochain with coboundary `1`, written as `±1`; a sign is recorded also at a pair `(s, c)` with the 1-smoothing at `c` in `s`, where there is no edge; these values enter no map. -/
+def IsSignAssignment (D : PD) (σ : D.State → D.Crossing → ℤ) : Prop :=
+  (∀ s c, σ s c = 1 ∨ σ s c = -1) ∧
+    ∀ s c c', c ≠ c' → s c = false → s c' = false →
+      σ s c * σ (Function.update s c true) c' = -(σ s c' * σ (Function.update s c' true) c)</code></pre></details></div>
+<div class="recall"><p>An oriented tangle diagram \(X\) without ends has an <em>oriented code</em>. The direction recorded for each closed curve without crossings is a fixed one, whatever direction \(X\) gives to that curve.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-tangles-cobordisms">Bar-Natan (2005)</a>, p. 22; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba2e1f869">[1, Definition IM 1.39]</a></summary><div class="stmt exact"><p>Let \(T\) be an oriented tangle diagram with no ends. Its <em>oriented link diagram</em> is the pair consisting of the code of <a class="ext" href="../index.html#B6b8ecdb1">[1, Definition IM 1.37]</a> and its orientation <a class="ext" href="../index.html#Bc577e7d7">[1, Definition IM 1.38]</a>. The pair is an element of the sum type of codes with their orientations.</p>
+<p>The direction bit of every closed curve without crossings is \(\mathrm{false}\), whatever direction \(T\) gives to that curve.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BarNatan.OrientedTangleDiagram.toCode</code> <span class="loc">Canon/BarNatan/LinkCode.lean:80–90</span></summary><pre><code>/-- The **oriented link diagram** drawn by an oriented tangle diagram without ends, as a code of
+a link diagram together with an orientation: a tangle diagram in a disk that has no ends on the
+boundary is a link diagram.  The crossings keep their numbers and their four darts, in the same
+counterclockwise order; the arcs between the darts, the over strands, the directions of the
+strands through the crossings and the number of closed curves without crossings are the same.
+
+See more: bar-natan-tangles-cobordisms p.22
+See more: cdm-vassiliev-book p.21
+Convention: the direction bit of every closed curve without crossings is `false`, as the code of a link diagram, which has no regions, cannot record the direction that the tangle diagram gives to such a curve; the choice is harmless: the links of which the code is a diagram do not depend on these bits. -/
+def toCode (T : OrientedTangleDiagram []) : Σ P : Diagram.PD, P.Orientation :=
+  ⟨toPD T, toOrientation T⟩</code></pre></details></div>
+<p><em>Odd homology.</em> The odd theory needs two auxiliary choices, a choice of arrows and a sign on each edge of the cube. These edge signs should not be confused with the signs of crossings.</p>
+<div class="recall"><p>A <em>choice of arrows</em> \(a\) for \(D\) selects, at each crossing, one of the two directions for the arrow that joins the two strands of the 0-resolution.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B60499621">[3, Definition IM 2.17]</a></summary><div class="stmt exact"><p>Let \(D\) be a code. A <em>choice of arrows</em> \(a\) for \(D\) is a function from the crossings of \(D\) to Booleans.</p>
+<p>The value \(a(c)\) is the arrow at \(c\), which joins the two strands of the 0-resolution of \(c\). These are the strand through the dart \((c,0)\) and the strand through \((c,2)\). If \(a(c)\) is false, the tail lies on the strand through \((c,0)\) and the head on the strand through \((c,2)\). If \(a(c)\) is true, the arrow is the opposite one.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>OddKhovanov.Arrows</code> <span class="loc">Canon/Khovanov/Odd/EdgeMap.lean:59–66</span></summary><pre><code>/-- A choice of arrow at every crossing of a diagram: an oriented segment that joins the two
+strands of the 0-resolution of the crossing.  These two strands are the one through the dart
+`(c, 0)` and the one through the dart `(c, 2)`, so an arrow at `c` is recorded by saying which of
+them is its tail.
+
+See more: ors-odd-khovanov-homology p.5
+Convention: `false` means that the tail of the arrow at `c` is on the strand through the dart `(c, 0)` and the head on the strand through `(c, 2)`; `true` means the opposite arrow. -/
+abbrev Arrows (D : PD) : Type := D.Crossing → Bool</code></pre></details></div>
+<div class="recall"><p>An <em>edge of the cube of resolutions</em> is a pair of a state and a crossing that has the 0-smoothing in it. The edge leads to the state in which that crossing has the 1-smoothing.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba1687091">[3, Definition IM 2.16]</a></summary><div class="stmt exact"><p>Let \(D\) be a code. An <em>edge of the cube of resolutions</em> of \(D\) is a pair \(e=(s,c)\) of a state \(s\) of \(D\) and a crossing \(c\) with \(s(c)\) false.</p>
+<p>The edge goes from its source \(s\) to its target, the state \(s\) with \(c\) changed to the 1-smoothing. The crossing \(c\) is the crossing of the edge.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>OddKhovanov.Edge</code> <span class="loc">Canon/Khovanov/Odd/EdgeMap.lean:36–43</span></summary><pre><code>/-- The edges of the cube of resolutions of `D`: a state together with a crossing that has the
+0-smoothing in it.  The edge goes from the state to the state in which that crossing has the
+1-smoothing and the others are kept.
+
+See more: ors-odd-khovanov-homology p.5
+Convention: an edge is given by its initial state `e.1.1` and the crossing `e.1.2` that changes along it. -/
+abbrev Edge (D : PD) : Type :=
+  {p : (Fin D.numCrossings → Bool) × Fin D.numCrossings // p.1 p.2 = false}</code></pre></details></div>
+<div class="recall"><p>A function \(\varepsilon\) from the edges to \(\{1,-1\}\) <em>makes every face anticommute</em> for \(a\) if, on every square face, the two composites of edge maps over \(\mathbb Z\), each multiplied by its two signs, have sum zero. We then call \((a,\varepsilon)\) an <em>anticommuting pair</em> for \(D\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bdb8b9fd2">[3, Definition IM 2.36]</a></summary><div class="stmt exact"><p>Let \(D\) be a code, let \(a\) be a choice of arrows and let \(\varepsilon\) assign a unit of \(\mathbb Z\) to each edge of the cube. The assignment \(\varepsilon\) <em>makes every face anticommute</em> if the following holds for every face \(f\) with edges \(f_1,f_2,f_3,f_4\).</p>
+<p>The composites \(p\) and \(p'\) of \(f\) over \(\mathbb Z\), as in <a class="ext" href="../index.html#Bd9784c7a">[3, Definition IM 2.30]</a>, satisfy \(\varepsilon(f_1)\varepsilon(f_2)\,p+\varepsilon(f_3)\varepsilon(f_4)\,p'=0\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>OddKhovanov.IsAnticommuting</code> <span class="loc">Canon/Khovanov/Odd/SignAssignment.lean:151–157</span></summary><pre><code>/-- The signs `ε` make every square face of the cube anticommute: the sum of the two signed
+composites around each face is zero.  This is what makes the differential square to zero.
+
+See more: ors-odd-khovanov-homology p.6 -/
+def IsAnticommuting {D : PD} (a : Arrows D) (ε : Edge D → ℤˣ) : Prop :=
+  ∀ f : Face D, ((ε f.edge₁ * ε f.edge₂ : ℤˣ) : ℤ) • f.path ℤ a +
+    ((ε f.edge₃ * ε f.edge₄ : ℤˣ) : ℤ) • f.path' ℤ a = 0</code></pre></details></div>
+<div class="recall"><p>Faces have types A, C, X and Y. The function \(\varepsilon\) is a <em>sign assignment of type X</em> for \(a\) if the product of the four signs around a face is \(1\) for faces of type A or X, and \(-1\) for faces of type C or Y.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B57bda936">[3, Definition IM 2.34]</a></summary><div class="stmt exact"><p>Let \(D\) be a code, let \(a\) be a choice of arrows and let \(\varepsilon\) assign a unit of \(\mathbb Z\) to each edge of the cube. For a face \(f\) with edges \(f_1,f_2,f_3,f_4\) as in <a class="ext" href="../index.html#Bd9784c7a">[3, Definition IM 2.30]</a>, let \(\mathrm{sgn}(f)=\varepsilon(f_1)\varepsilon(f_2)\varepsilon(f_3)\varepsilon(f_4)\).</p>
+<p>The assignment \(\varepsilon\) is a <em>sign assignment of type X</em> if two conditions hold for every face \(f\).</p>
+<ol>
+<li>If \(f\) is of type A or of type X, then \(\mathrm{sgn}(f)=1\).</li>
+<li>If \(f\) is of type C or of type Y, then \(\mathrm{sgn}(f)=-1\).</li>
+</ol>
+<p>The types are those of <a class="ext" href="../index.html#Bd9784c7a">[3, Definition IM 2.30]</a>, <a class="ext" href="../index.html#Bb33d0c7b">[3, Definition IM 2.31]</a>, <a class="ext" href="../index.html#Ba641a57b">[3, Definition IM 2.32]</a> and <a class="ext" href="../index.html#Bfa0e859b">[3, Definition IM 2.33]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>OddKhovanov.IsTypeXAssignment</code> <span class="loc">Canon/Khovanov/Odd/SignAssignment.lean:135–141</span></summary><pre><code>/-- A sign assignment of type X: an assignment of `1` or `-1` to the edges for which the faces
+of types `A` and `X` are even and those of types `C` and `Y` are odd.
+
+See more: ors-odd-khovanov-homology p.6 -/
+def IsTypeXAssignment {D : PD} (a : Arrows D) (ε : Edge D → ℤˣ) : Prop :=
+  ∀ f : Face D, (IsTypeA a f ∨ IsTypeX a f → f.sign ε = 1) ∧
+    (IsTypeC a f ∨ IsTypeY a f → f.sign ε = -1)</code></pre></details></div>
+<div class="recall"><p>It is a <em>sign assignment of type Y</em> if the product is \(1\) for faces of type A or Y, and \(-1\) for faces of type C or X.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7930b811">[3, Definition IM 2.35]</a></summary><div class="stmt exact"><p>Let \(D\) be a code, let \(a\) be a choice of arrows and let \(\varepsilon\) assign a unit of \(\mathbb Z\) to each edge of the cube. Let \(\mathrm{sgn}(f)\) be the product of the four signs around a face \(f\), as in <a class="ext" href="../index.html#B57bda936">[3, Definition IM 2.34]</a>.</p>
+<p>The assignment \(\varepsilon\) is a <em>sign assignment of type Y</em> if two conditions hold for every face \(f\).</p>
+<ol>
+<li>If \(f\) is of type A or of type Y, then \(\mathrm{sgn}(f)=1\).</li>
+<li>If \(f\) is of type C or of type X, then \(\mathrm{sgn}(f)=-1\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>OddKhovanov.IsTypeYAssignment</code> <span class="loc">Canon/Khovanov/Odd/SignAssignment.lean:143–149</span></summary><pre><code>/-- A sign assignment of type Y: an assignment of `1` or `-1` to the edges for which the faces
+of types `A` and `Y` are even and those of types `C` and `X` are odd.
+
+See more: ors-odd-khovanov-homology p.6 -/
+def IsTypeYAssignment {D : PD} (a : Arrows D) (ε : Edge D → ℤˣ) : Prop :=
+  ∀ f : Face D, (IsTypeA a f ∨ IsTypeY a f → f.sign ε = 1) ∧
+    (IsTypeC a f ∨ IsTypeX a f → f.sign ε = -1)</code></pre></details></div>
+<div class="recall"><p>The <em>odd Khovanov homology</em> \(\mathrm{Kh}'^{i,j}(D,o;R)\), defined with \((a,\varepsilon)\), is the quotient of the cycles of bidegree \((i,j)\) by those that are boundaries of chains of bidegree \((i-1,j)\). The quotient is formed for every \(\varepsilon\), and it is a homology when \((a,\varepsilon)\) is an anticommuting pair; over \(\mathbb Z\), only then.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 6; <a class="lit" href="#lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen and Szabó (2013)</a>, p. 7.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7ea11cfd">[3, Definition IM 2.28]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring, let \(D\) be a code with an orientation \(o\), and let \(a\) be a choice of arrows. Let \(\varepsilon\) assign a unit of \(\mathbb Z\) to each edge of the cube, and let \(i,j\in\mathbb Z\).</p>
+<p>Let \(Z\) be the intersection of the kernel of \(\partial_\varepsilon\) with the chains of bidegree \((i,j)\).</p>
+<p>Let \(B\) be the submodule of \(Z\) of elements that are images under \(\partial_\varepsilon\) of chains of bidegree \((i-1,j)\).</p>
+<p>The <em>odd Khovanov homology</em> \(\mathrm{Kh}'^{i,j}(D;R)\) is the quotient \(Z/B\). Here \(\partial_\varepsilon\) is as in <a class="ext" href="../index.html#B0c895920">[3, Definition IM 2.26]</a> and the chains are as in <a class="ext" href="../index.html#B789f221e">[3, Definition IM 2.27]</a>.</p>
+<p>The quotient is taken for every \(\varepsilon\). It is a homology only when the signs make every square face anticommute. Over \(\mathbb Z\) it is the odd Khovanov homology \(\mathrm{Kh}'\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>OddKhovanov.homology</code> <span class="loc">Canon/Khovanov/Odd/Homology.lean:67–81</span></summary><pre><code>/-- The cycles of bidegree `(i, j)` of the complex of the oriented diagram `(D, o)` with the
+arrows `a` and the signs `ε`, with coefficients in `R`, modulo those that are boundaries of chains
+of bidegree `(i - 1, j)`.  For signs that make every square face anticommute, in particular for
+an edge assignment of type X or Y, this is the homology of the complex: over `ℤ` it is the odd
+Khovanov homology `Kh'`, and over another ring the one with coefficients in it.
+
+See more: ors-odd-khovanov-homology p.6
+See more: ors-odd-khovanov-homology p.7
+Convention: with coefficients in a commutative ring `R`, the homology of the source's complex tensored with `R` (`R = ℤ`: `Kh'`); total in `ε`, and for signs without all square faces anticommuting, outside the source's domain, the value is this subquotient by default, not a homology. -/
+def homology (R : Type u) [CommRing R] (D : PD) (o : D.Orientation) (a : Arrows D)
+    (ε : Edge D → ℤˣ) (i j : ℤ) : Type u :=
+  ↥(LinearMap.ker (differential R a ε) ⊓ chainPiece R D o i j) ⧸
+    ((chainPiece R D o (i - 1) j).map (differential R a ε)).comap
+      (LinearMap.ker (differential R a ε) ⊓ chainPiece R D o i j).subtype
+deriving AddCommGroup, Module R</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with homology over \(\mathbb F_2\). The invariance of Khovanov homology over \(\mathbb F_2\) under component-preserving mutation was proved by Wehrli (2009) and independently by Bloom (2009). The invariance of the formal bracket and of Lee homology over \(\mathbb F_2\) under such mutations was stated and proved by Wehrli (2009). That the bracket does not depend on the diagram is due to Bar-Natan (2005).</p>
+<div class="res theorem" id="r-Be8b7de29"><p class="rhead"><b>Theorem A <span class="alt">(Theorem IM 3.5)</span>.</b></p><div class="stmt"><ol><li>Let \((D,o)\) and \((D',o')\) be diagrams of one link \(L\). Then, for all \(i\) and \(j\), the space \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) is finite-dimensional and has the same dimension as \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\).</li><li>Let \(K\) and \(K'\) be knots such that \(K\to K'\), or \(K\to\overline{K'}\), or \(K'\to K\), or \(K'\to\overline K\). Let \((D,o)\) be a diagram of \(K\) and \((D',o')\) a diagram of \(K'\). Then, for all \(i\) and \(j\), the spaces \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) and \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\) have the same dimension and are isomorphic over \(\mathbb F_2\).</li><li>Let \(L\) and \(L'\) be links with the same number of components, and let \(L'\) be a component-preserving mutant of \(L\).<ul><li>If \(X\) and \(X'\) are oriented tangle diagrams without ends whose oriented codes are diagrams of \(L\) and \(L'\), then the formal brackets \(\mathrm{Kh}(X)\) and \(\mathrm{Kh}(X')\) are homotopy equivalent.</li><li>If \((D,o)\) and \((D',o')\) are diagrams of \(L\) and \(L'\), then \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) and \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\) have the same dimension for all \(i\) and \(j\). Moreover, for all sign assignments \(\sigma\) of \(D\) and \(\sigma'\) of \(D'\) and every \(i\), the \(i\)-th cohomologies of \(C(D,o,\sigma)\) and \(C(D',o',\sigma')\) are isomorphic over \(\mathbb F_2\).</li></ul></li></ol></div></div><p class="note">The same statement also appears as <a class="ext" href="../index.html#B87e1fbf7">[2, Theorem IM 3.1]</a>.</p><p class="srcl"><span class="lead">See more.</span> Wehrli (2009), Mutation invariance of Khovanov homology over 𝔽₂, p. 1 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the mutation invariance was first proved by Wehrli, who presented a proof in 2007 and wrote it up in <em>Mutation invariance of Khovanov homology over \(\mathbb F_2\)</em> (2009, published 2010), and independently by Bloom in <em>Odd Khovanov homology is mutation invariant</em> (2009, published 2010). The parts on the formal bracket and on Lee homology were stated and proved by Wehrli; that the bracket does not depend on the diagram is due to Bar-Natan (2005). Over \(\mathbb F_2\), Lee homology without its filtration is Khovanov homology with the quantum degree forgotten (Khovanov 2004; Mackaay, Turner and Vaz 2005), and that part is deduced here in this way. The statement here also includes independence of the diagram for Khovanov homology, which goes back to Khovanov (1999).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Write \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) for the Khovanov homology <a class="ext" href="../index.html#Bf8ace1ba">[1, Definition IM 1.9]</a> of the oriented code \((D,o)\) over \(\mathbb F_2\). All links lie in the unit sphere \(S^3\) of \(\mathbb R^4\), modelled on \(\mathbb R^3\). The statement has three parts.</p>
+<ol>
+<li><p>Let \(n\) be a natural number and let \(L\) be a link with \(n\) components. Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) and \((D',o')\) are both diagrams of \(L\).</p>
+<p>Then for all integers \(i\) and \(j\) the space \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) is finite-dimensional over \(\mathbb F_2\). Also \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) and \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\) have the same dimension.</p></li>
+<li><p>Let \(K\) and \(K'\) be links with one component. Write \(K\to K'\) when \(K'\) is a Conway mutant of \(K\). Suppose that \(K\to K'\), or \(K\to\overline{K'}\), or \(K'\to K\), or \(K'\to\overline K\).</p>
+<p>Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(K\) and \((D',o')\) is a diagram of \(K'\). Then for all integers \(i\) and \(j\) the two homologies above have the same dimension. There is also an \(\mathbb F_2\)-linear isomorphism from \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) to \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\).</p></li>
+<li><p>Let \(n\) be a natural number and let \(L\) and \(L'\) be links with \(n\) components. Suppose \(L'\) is a component-preserving mutant of \(L\), as in <a class="ext" href="../index.html#Bd2180cf3">[2, Definition IM 3.18]</a>. Then the following two statements hold.</p>
+<ol>
+<li>Let \(X\) and \(X'\) be oriented tangle diagrams with no ends. Suppose the oriented code \(X.\mathrm{toCode}\) of <a class="ext" href="../index.html#Ba2e1f869">[1, Definition IM 1.39]</a> is a diagram of \(L\), and \(X'.\mathrm{toCode}\) is a diagram of \(L'\). Then the formal brackets \(\mathrm{Kh}(X)\) and \(\mathrm{Kh}(X')\) are homotopy equivalent. Here the formal bracket is <code>KhovanovB.Wehrli.formalBracket</code>.</li>
+<li>Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(L\) and \((D',o')\) is a diagram of \(L'\). Then two statements hold.
+<ol>
+<li>For all integers \(i\) and \(j\), the spaces \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) and \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\) have the same dimension over \(\mathbb F_2\).</li>
+<li>Let \(\sigma\) be a sign assignment of \(D\) and let \(\sigma'\) be a sign assignment of \(D'\), as in <a class="ext" href="../index.html#Bb770413e">[1, Definition IM 1.10]</a>. Here \(\sigma\) and \(\sigma'\) are functions from a state and a crossing to an integer. Let \(i\) be an integer. Then the \(i\)-th cohomology of the complex \(C(D,o,\sigma)\) is isomorphic to the \(i\)-th cohomology of \(C(D',o',\sigma')\) as an \(\mathbb F_2\)-module.</li>
+</ol></li>
+</ol>
+<p>Here \(C(D,o,\sigma)\) is the complex of <a class="own" href="#r-B05caa58c">Definition IM 1.15</a> over \(\mathbb F_2\) with \(h=0\) and \(t=1\). It is the complex for the Lee algebra \(\mathbb F_2[X]/(X^2-1)\).</p></li>
+</ol></div><p class="src"><a href="../index.html#Be8b7de29">Open Theorem IM 3.5 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.finrank_homology_eq_of_isMutant_proved</code> <span class="loc">Canon/Khovanov/Mutation/Proofs.lean:67–138</span></summary><pre><code>/-- **Wehrli's mutation theorem**, proved.
+
+Route: homology over `𝔽₂` is compared as odd homology modulo 2: it does not depend on the
+diagram (`KhovanovOdd.nonempty_homologyEquiv_of_isDiagramOfSphere`), a mutant is isotopic to a
+turned pair (`Knot.Link.IsMutant.exists_turnedPair`), and such a pair has diagrams that differ by
+turning a disc with equal signs (`Knot.TurnedPair.nonempty_evenHomologyEquiv`).  By delooping, with
+powers of the sphere with three dots as coefficients, the formal bracket of a link diagram is the
+constant complex of the code (`KhovanovB.Wehrli.nonempty_bracketIso`), and it and the Lee homology
+are then fixed by the dimensions of the homology
+(`KhovanovB.Wehrli.nonempty_homotopyEquiv_formalBracket`,
+`KhovanovB.nonempty_leeHomologyIso_of_finrank_homology_eq`).  Departure: the source reduces all
+mutations to crossed half turns about one axis and shows on the brackets of tangles, by their
+invariance, their tensor products (both Bar-Natan's) and dots that migrate along an arc, that such a
+turn changes nothing.  No tangle is taken here: the comparison of the odd complexes takes the place
+of these results, and the bracket of the link is recovered from its homology. -/
+theorem finrank_homology_eq_of_isMutant_proved :
+    (∀ (n : ℕ) (L : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+      (D D' : Diagram.PD) (o : D.Orientation) (o' : D'.Orientation),
+      D.IsDiagramOfSphere o L → D'.IsDiagramOfSphere o' L → ∀ i j : ℤ,
+        Module.Finite (ZMod 2) (homology (ZMod 2) D o i j) ∧
+          Module.finrank (ZMod 2) (homology (ZMod 2) D o i j) =
+            Module.finrank (ZMod 2) (homology (ZMod 2) D' o' i j)) ∧
+    (∀ (K K' : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1),
+      K.IsMutant K' ∨ K.IsMutant K'.reverse ∨ K'.IsMutant K ∨ K'.IsMutant K.reverse →
+      ∀ (D D' : Diagram.PD) (o : D.Orientation) (o' : D'.Orientation),
+        D.IsDiagramOfSphere o K → D'.IsDiagramOfSphere o' K' → ∀ i j : ℤ,
+          Module.finrank (ZMod 2) (homology (ZMod 2) D o i j) =
+              Module.finrank (ZMod 2) (homology (ZMod 2) D' o' i j) ∧
+            Nonempty (homology (ZMod 2) D o i j ≃ₗ[ZMod 2] homology (ZMod 2) D' o' i j)) ∧
+    ∀ (n : ℕ) (L L' : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n),
+      Wehrli.IsComponentPreservingMutant L L' →
+      (∀ X X' : BarNatan.OrientedTangleDiagram [],
+        X.toCode.1.IsDiagramOfSphere X.toCode.2 L → X'.toCode.1.IsDiagramOfSphere X'.toCode.2 L' →
+          Nonempty (HomotopyEquiv (Wehrli.formalBracket X) (Wehrli.formalBracket X'))) ∧
+      ∀ (D D' : Diagram.PD) (o : D.Orientation) (o' : D'.Orientation),
+        D.IsDiagramOfSphere o L → D'.IsDiagramOfSphere o' L' →
+          (∀ i j : ℤ, Module.finrank (ZMod 2) (homology (ZMod 2) D o i j) =
+            Module.finrank (ZMod 2) (homology (ZMod 2) D' o' i j)) ∧
+          ∀ (σ : (Fin D.numCrossings → Bool) → Fin D.numCrossings → ℤ)
+            (hσ : IsSignAssignment D σ)
+            (σ' : (Fin D'.numCrossings → Bool) → Fin D'.numCrossings → ℤ)
+            (hσ' : IsSignAssignment D' σ') (i : ℤ),
+            Nonempty ((rankTwoComplex (0 : ZMod 2) 1 D o σ hσ).homology i ≅
+              (rankTwoComplex (0 : ZMod 2) 1 D' o' σ' hσ').homology i) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The first part combines independence of the diagram for odd homology <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a> with the agreement of odd and even homology where \(2=0\). The second part follows from the comparison of a knot with its mutants <a class="ext" href="../index.html#B0083a363">[2, Proposition IM 3.4]</a>, used in both directions. For the third part, the mutant pair is replaced by a turned pair <a class="ext" href="../index.html#B974f1b93">[2, Definition IM 3.26]</a>, and the comparison for turned pairs where \(2=0\) <a class="ext" href="../index.html#Bce1cb421">[2, Theorem IM 3.29]</a> gives equal dimensions. Two further steps deduce the statements on formal brackets and on the Lee algebra from this equality. Those two steps, finite-dimensionality, the agreement of the two theories, and the passage to turned pairs are not set out here. Details are in Section 6. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the three parts in turn.</p>
+<p><strong>Part 1.</strong> Every Khovanov homology group of a code over a field is finite-dimensional <a class="ref leanonly">KhovanovB.finiteDimensional_homology</a>. This gives the finiteness of \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\).</p>
+<p>For the equality of dimensions, take the default choices of arrows for \(D\) and for \(D'\) <a class="ext" href="../index.html#B60499621">[3, Definition IM 2.17]</a>. Signs that make every face anticommute exist for any choice of arrows <a class="ref leanonly">OddKhovanov.exists_isAnticommuting</a>. So we obtain signs \(\varepsilon\) for \(D\) and \(\varepsilon'\) for \(D'\), each making every face anticommute <a class="ext" href="../index.html#Bdb8b9fd2">[3, Definition IM 2.36]</a>.</p>
+<p>We have \(2=0\) in \(\mathbb F_2\), by a direct computation. So odd and even Khovanov homology agree in every bidegree where \(2=0\) <a class="ref leanonly">KhovanovOdd.nonempty_homology_linearEquiv_of_two_eq_zero</a>. This gives isomorphisms from \(\mathrm{Kh}'^{i,j}(D,o;\mathbb F_2)\) to \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\), and likewise for \(D'\).</p>
+<p>A link is isotopic to itself <a class="ref leanonly">Knot.Link.IsotopicB.refl</a>. Hence independence of the diagram for odd homology <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a> applies to \(L\), \(L\), \((D,o)\) and \((D',o')\). It gives an isomorphism between the two odd homologies.</p>
+<p>Composing the three isomorphisms gives an \(\mathbb F_2\)-linear isomorphism from \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) to \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\). Mathlib's <code>LinearEquiv.finrank_eq</code> says that linearly isomorphic modules have the same dimension. This is the equality we want.</p>
+<p><strong>Part 2.</strong> First we show that the two spaces are finite-dimensional and have equal dimension. Both are finite-dimensional by the finiteness result used in Part 1 <a class="ref leanonly">KhovanovB.finiteDimensional_homology</a>.</p>
+<p>There are four cases for the hypothesis. If \(K\to K'\), or if \(K\to\overline{K'}\), the isomorphism of the corollary for mutants <a class="ext" href="../index.html#B0083a363">[2, Proposition IM 3.4]</a> applies to \((D,o)\) and \((D',o')\). Mathlib's <code>LinearEquiv.finrank_eq</code> then gives equal dimensions.</p>
+<p>If \(K'\to K\), or if \(K'\to\overline K\), we use the same corollary <a class="ext" href="../index.html#B0083a363">[2, Proposition IM 3.4]</a> with the roles of the two knots exchanged. It gives an isomorphism from the homology of \((D',o')\) to that of \((D,o)\). Equal dimensions follow, read in the other direction.</p>
+<p>Now both spaces are finite-dimensional over the field \(\mathbb F_2\), with equal dimension. Mathlib's <code>LinearEquiv.ofFinrankEq</code> says that such spaces are linearly isomorphic. This gives the isomorphism of the statement.</p>
+<p><strong>Part 3.</strong> Suppose \(L'\) is a component-preserving mutant of \(L\) <a class="ext" href="../index.html#Bd2180cf3">[2, Definition IM 3.18]</a>. We unpack the hypothesis. It gives links \(L_1\) and \(L_1'\), a map \(\varphi\), and an axis \(\alpha\).</p>
+<p>It also gives three facts. The link \(L\) is isotopic to \(L_1\). The link \(L_1'\) is the mutation of \(L_1\) along \(\varphi\) and \(\alpha\) <a class="ref leanonly">Knot.Link.IsMutationAlong</a>. The link \(L_1'\) is isotopic to \(L'\). The further condition, that the half turn keeps the components <a class="ext" href="../index.html#Baa75fd7d">[2, Definition IM 3.17]</a>, is not needed below.</p>
+<p>The same data show that \(L'\) is a Conway mutant of \(L\) <a class="ext" href="../index.html#Bd80d0692">[2, Definition IM 3.16]</a>. By the result that mutants are turned pairs <a class="ref leanonly">Knot.Link.IsMutant.exists_turnedPair</a>, there is a turned pair \((M,M')\) with \(L\) isotopic to \(\iota(M)\) and \(L'\) isotopic to \(\iota(M')\).</p>
+<p>Next we prove a claim. For all codes \(D\) and \(D'\) with orientations \(o\) and \(o'\), if \((D,o)\) is a diagram of \(L\) and \((D',o')\) is a diagram of \(L'\), then the dimensions of \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) and \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\) agree.</p>
+<p>Indeed, we have \(2=0\) in \(\mathbb F_2\). So the result on turned pairs for rings with \(2=0\) <a class="ext" href="../index.html#Bce1cb421">[2, Theorem IM 3.29]</a> gives an isomorphism between the two homologies. Mathlib's <code>LinearEquiv.finrank_eq</code> turns it into equal dimensions.</p>
+<p>For the first statement of this part, let \(X\) and \(X'\) be as there. The codes \(X.\mathrm{toCode}\) and \(X'.\mathrm{toCode}\) are diagrams of \(L\) and \(L'\). By the claim, their homologies have equal dimensions in every bidegree.</p>
+<p>Equal dimensions of Khovanov homology give homotopy equivalent formal brackets <a class="ref leanonly">KhovanovB.Wehrli.nonempty_homotopyEquiv_formalBracket</a>. Applied to \(X\) and \(X'\), this gives the homotopy equivalence of \(\mathrm{Kh}(X)\) and \(\mathrm{Kh}(X')\).</p>
+<p>For the second statement, let \((D,o)\) and \((D',o')\) be diagrams of \(L\) and \(L'\). The equality of dimensions is the claim itself.</p>
+<p>Now let \(\sigma\) and \(\sigma'\) be sign assignments <a class="ext" href="../index.html#Bb770413e">[1, Definition IM 1.10]</a>. Equal dimensions of Khovanov homology give isomorphic Lee homologies over \(\mathbb F_2\) <a class="ref leanonly">KhovanovB.nonempty_leeHomologyIso_of_finrank_homology_eq</a>. Applied with the claim, this gives the isomorphism of the \(i\)-th cohomologies of the two complexes.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/Mutation/Proofs.lean:67–138</span></summary><pre><code> by
+  refine ⟨fun n L D D' o o' hD hD' i j =&gt; ⟨finiteDimensional_homology (ZMod 2) o i j, ?_⟩,
+    fun K K' h D D' o o' hD hD' i j =&gt; ?_, fun n L L' h =&gt; ?_⟩
+  · obtain ⟨ε, hε⟩ := OddKhovanov.exists_isAnticommuting (default : OddKhovanov.Arrows D)
+    obtain ⟨ε', hε'⟩ := OddKhovanov.exists_isAnticommuting (default : OddKhovanov.Arrows D')
+    obtain ⟨e⟩ := KhovanovOdd.nonempty_homology_linearEquiv_of_two_eq_zero
+      (R := ZMod 2) (by decide) o default ε i j
+    obtain ⟨e'⟩ := KhovanovOdd.nonempty_homology_linearEquiv_of_two_eq_zero
+      (R := ZMod 2) (by decide) o' default ε' i j
+    obtain ⟨f⟩ := KhovanovOdd.nonempty_homologyEquiv_of_isDiagramOfSphere (ZMod 2)
+      (Knot.Link.IsotopicB.refl L) hD hD' hε hε' i j
+    exact (e.symm.trans (f.trans e')).finrank_eq
+  · obtain ⟨_, _, he⟩ := finrank_homology_eq_of_knot_mutant K K' h D D' o o' hD hD' i j
+    exact ⟨he, ⟨LinearEquiv.ofFinrankEq _ _ he⟩⟩
+  · obtain ⟨L₁, L₁', φ, a, h₁, ⟨hm, -⟩, h₂⟩ := h
+    have hmut : L.IsMutant L' := ⟨L₁, L₁', φ, a, h₁, hm, h₂⟩
+    obtain ⟨M, M', hK, hK', ⟨T⟩⟩ := hmut.exists_turnedPair
+    have hrank : ∀ (D D' : Diagram.PD) (o : D.Orientation) (o' : D'.Orientation),
+        D.IsDiagramOfSphere o L → D'.IsDiagramOfSphere o' L' → ∀ i j : ℤ,
+          Module.finrank (ZMod 2) (homology (ZMod 2) D o i j) =
+            Module.finrank (ZMod 2) (homology (ZMod 2) D' o' i j) := by
+      intro D D' o o' hD hD' i j
+      obtain ⟨e⟩ := T.nonempty_evenHomologyEquiv hK hK' (ZMod 2) (by decide) hD hD' i j
+      exact e.finrank_eq
+    refine ⟨fun X X' hX hX' =&gt; ?_, fun D D' o o' hD hD' =&gt; ⟨hrank D D' o o' hD hD',
+      fun σ hσ σ' hσ' i =&gt; ?_⟩⟩
+    · exact Wehrli.nonempty_homotopyEquiv_formalBracket X X'
+        (hrank _ _ _ _ hX hX')
+    · exact nonempty_leeHomologyIso_of_finrank_homology_eq o o' (hrank D D' o o' hD hD') hσ hσ' i</code></pre></details>
+<p>The third part assumes that the half turn keeps the components, but the proof does not use this condition <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a>. The next result isolates the isomorphism for knots. It was first proved by Wehrli (2009), who had presented a proof in 2007, and independently by Bloom (2009), whose result covers all mutations of links.</p>
+<div class="res corollary" id="r-Baf4d07f0"><p class="rhead"><b>Theorem B <span class="alt">(Corollary IM 3.6)</span>.</b></p><div class="stmt"><p>Let \(K\) and \(K'\) be knots such that \(K\to K'\) or \(K\to\overline{K'}\). Let \((D,o)\) be a diagram of \(K\) and \((D',o')\) a diagram of \(K'\). Then, for all \(i\) and \(j\), there is an \(\mathbb F_2\)-linear isomorphism \[\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\cong\mathrm{Kh}^{i,j}(D',o';\mathbb F_2).\]</p></div></div><p class="note">Only knots and unreduced homology are treated; the corollary in Bloom (2009) also includes links. Either direction of the mutant may be allowed because the Khovanov homology of a knot is independent of its orientation. The same statement also appears as <a class="ext" href="../index.html#B6aebc2b1">[2, Corollary IM 3.2]</a>.</p><p class="srcl"><span class="lead">See more.</span> Bloom (2009), Odd Khovanov homology is mutation invariant, p. 1 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Wehrli, who presented a proof in 2007 and wrote it up in <em>Mutation invariance of Khovanov homology over \(\mathbb F_2\)</em> (2009, published 2010), following an outline by Bar-Natan (2005). It was proved independently by Bloom in <em>Odd Khovanov homology is mutation invariant</em> (2009, published 2010), for all mutations of links. The statement here is the case of knots, with reversal of the mutant also allowed.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Write \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) for the Khovanov homology <a class="ext" href="../index.html#Bf8ace1ba">[1, Definition IM 1.9]</a> of the oriented code \((D,o)\) over \(\mathbb F_2\). Let \(K\) and \(K'\) be links with one component in the unit sphere \(S^3\) of \(\mathbb R^4\), that is, knots in \(S^3\). Write \(K\to K'\) when \(K'\) is a Conway mutant of \(K\), and write \(\overline{K'}\) for the reverse of \(K'\).</p>
+<p>Suppose that \(K\to K'\) or \(K\to\overline{K'}\). Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(K\) and \((D',o')\) is a diagram of \(K'\). Let \(i\) and \(j\) be integers.</p>
+<p>Then there is an \(\mathbb F_2\)-linear isomorphism from \(\mathrm{Kh}^{i,j}(D,o;\mathbb F_2)\) to \(\mathrm{Kh}^{i,j}(D',o';\mathbb F_2)\).</p></div><p class="src"><a href="../index.html#Baf4d07f0">Open Corollary IM 3.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.nonempty_homology_linearEquiv_of_isMutant_proved</code> <span class="loc">Canon/Khovanov/Mutation/Proofs.lean:140–160</span></summary><pre><code>/-- **Bloom's corollary for knots**, proved.
+
+Route: as in the source this is the theorem on odd homology, read modulo 2.  A mutant is isotopic
+to a turned pair (`Knot.Link.IsMutant.exists_turnedPair`), which has codes that differ by turning a
+disc with equal signs (`Knot.TurnedPair.exists_codes`), and the odd homologies of these are
+isomorphic (`Diagram.PD.DiscMutation.nonempty_homologyEquiv`).  From Ozsváth, Rasmussen and Szabó:
+signs for the cube exist (`OddKhovanov.exists_isAnticommuting`), the odd homology does not depend on
+the diagram (`KhovanovOdd.nonempty_homologyEquiv_of_isDiagramOfSphere`), and modulo 2 it is the even
+one (`KhovanovOdd.nonempty_homology_linearEquiv_of_two_eq_zero`).
+
+Departures: the source's propositions that the linking matrix of a resolution with one circle
+determines the reduced complex are replaced by
+`KhovanovOdd.nonempty_homologyEquiv_of_arrowKernel`, where the kernels of the arrows, compared
+through the colours of the regions, determine the homology; reduced homology is not used. -/
+theorem nonempty_homology_linearEquiv_of_isMutant_proved
+    (K K' : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 1)
+    (h : K.IsMutant K' ∨ K.IsMutant K'.reverse)
+    (D D' : Diagram.PD) (o : D.Orientation) (o' : D'.Orientation)
+    (hD : D.IsDiagramOfSphere o K) (hD' : D'.IsDiagramOfSphere o' K') (i j : ℤ) :
+    Nonempty (homology (ZMod 2) D o i j ≃ₗ[ZMod 2] homology (ZMod 2) D' o' i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>This is the comparison of a knot with its mutants, reversed or not <a class="ext" href="../index.html#B0083a363">[2, Proposition IM 3.4]</a>. The route is through odd homology, read modulo 2: a mutant is replaced by a turned pair, which has codes that differ by turning a disc with equal crossing signs. These stages are described in Sections 5 and 6. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The statement is the isomorphism for knots and their mutants, whether or not the second knot is reversed, proved in the preceding proposition <a class="ext" href="../index.html#B0083a363">[2, Proposition IM 3.4]</a>. So the result follows at once from it.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/Mutation/Proofs.lean:140–160</span></summary><pre><code>  nonempty_linearEquiv_of_mutant_or_reverse h hD hD' i j</code></pre></details>
+<p>The last main result is due to Bloom (2009). It concerns links with any number of components and integer coefficients.</p>
+<div class="res theorem" id="r-B7bcb0d6f"><p class="rhead"><b>Theorem C <span class="alt">(Theorem IM 3.7)</span>.</b></p><div class="stmt"><p>Let \(L\) and \(L'\) be links with the same number of components and let \(L\to L'\). Let \((D,o)\) be a diagram of \(L\) and \((D',o')\) a diagram of \(L'\), with choices of arrows \(a\) and \(a'\). Let \(\varepsilon\) be a sign assignment of type X or of type Y for \(a\), and let \(\varepsilon'\) be one of type X or of type Y for \(a'\). Then, for all \(i\) and \(j\), there is an isomorphism of additive groups \[\mathrm{Kh}'^{i,j}(D,o;\mathbb Z)\cong\mathrm{Kh}'^{i,j}(D',o';\mathbb Z),\] where the two sides are defined with \((a,\varepsilon)\) and \((a',\varepsilon')\).</p></div></div><p class="note">The stronger assertion in Bloom (2009), that connected mutant diagrams have isomorphic odd Khovanov complexes, is not part of this theorem. The same statement also appears as <a class="ext" href="../index.html#B652e6fed">[2, Theorem IM 3.3]</a>.</p><p class="srcl"><span class="lead">See more.</span> Bloom (2009), Odd Khovanov homology is mutation invariant, p. 1 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bloom in <em>Odd Khovanov homology is mutation invariant</em> (2009, published 2010), with signs of type X. The statement here allows signs of type X or of type Y on each side; the mixed case also uses the agreement of the two types, proved on homology by Beier (2012).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number. Let \(L\) and \(L'\) be links with \(n\) components in the unit sphere \(S^3\) of \(\mathbb R^4\), modelled on \(\mathbb R^3\). Suppose \(L\to L'\), that is, \(L'\) is a Conway mutant of \(L\).</p>
+<p>Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(L\) and \((D',o')\) is a diagram of \(L'\). Let \(a\) be a choice of arrows for \(D\) <a class="ext" href="../index.html#B60499621">[3, Definition IM 2.17]</a> and \(a'\) a choice of arrows for \(D'\).</p>
+<p>Let \(\varepsilon\) and \(\varepsilon'\) be functions from the edges of the cube of \(D\), respectively of \(D'\), to the units \(\{1,-1\}\) of \(\mathbb Z\). Here an edge of the cube is as in <a class="ext" href="../index.html#Ba1687091">[3, Definition IM 2.16]</a>. Suppose \(\varepsilon\) is a sign assignment of type X <a class="ext" href="../index.html#B57bda936">[3, Definition IM 2.34]</a> or of type Y <a class="ext" href="../index.html#B7930b811">[3, Definition IM 2.35]</a> for \(a\). Suppose the same for \(\varepsilon'\) and \(a'\). Let \(i\) and \(j\) be integers.</p>
+<p>Then there is an additive group isomorphism from \(\mathrm{Kh}'^{i,j}(D,o;\mathbb Z)\) to \(\mathrm{Kh}'^{i,j}(D',o';\mathbb Z)\). Here these are the odd Khovanov homologies <a class="ext" href="../index.html#B7ea11cfd">[3, Definition IM 2.28]</a> defined with \((a,\varepsilon)\) and \((a',\varepsilon')\).</p></div><p class="src"><a href="../index.html#B7bcb0d6f">Open Theorem IM 3.7 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>OddKhovanov.nonempty_homology_addEquiv_of_isMutant_proved</code> <span class="loc">Canon/Khovanov/Mutation/Proofs.lean:166–193</span></summary><pre><code>/-- **Odd Khovanov homology is mutation invariant**, proved.
+
+Route: a mutant is isotopic to a turned pair in space (`Knot.Link.IsMutant.exists_turnedPair`),
+which in general position gives codes that differ by turning a disc with equal signs
+(`Knot.TurnedPair.exists_codes`); their complexes are isomorphic
+(`Diagram.PD.DiscMutation.nonempty_homologyEquiv`).  From the paper of Ozsváth, Rasmussen and
+Szabó: signs of types X and Y make the faces anticommute
+(`OddKhovanov.isAnticommuting_of_isTypeXAssignment_or_isTypeYAssignment`), and neither they nor the
+arrows nor the diagram change the homology
+(`KhovanovOdd.nonempty_homologyEquiv_of_isDiagramOfSphere`).
+
+Departures: Propositions 4 and 5 with Lemma 6 (the linking matrix of a one-circle resolution of a
+connected diagram determines the reduced complex) and the splitting (1) of the unreduced homology
+are not used; instead the relations between the arrows of every state are compared through a
+checkerboard colouring (`KhovanovOdd.nonempty_homologyEquiv_of_arrowKernel`). -/
+theorem nonempty_homology_addEquiv_of_isMutant_proved {n : ℕ}
+    (L L' : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+    (h : L.IsMutant L') (D D' : Diagram.PD) (o : D.Orientation) (o' : D'.Orientation)
+    (hD : D.IsDiagramOfSphere o L) (hD' : D'.IsDiagramOfSphere o' L')
+    (a : Arrows D) (a' : Arrows D') (ε : Edge D → ℤˣ) (ε' : Edge D' → ℤˣ)
+    (hε : IsTypeXAssignment a ε ∨ IsTypeYAssignment a ε)
+    (hε' : IsTypeXAssignment a' ε' ∨ IsTypeYAssignment a' ε') (i j : ℤ) :
+    Nonempty (homology ℤ D o a ε i j ≃+ homology ℤ D' o' a' ε' i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Mutants are replaced by a turned pair <a class="ext" href="../index.html#B974f1b93">[2, Definition IM 3.26]</a>, a step not set out here. Sign assignments of type X and of type Y make every face anticommute, which is also not set out here. The comparison of odd homology for turned pairs <a class="ext" href="../index.html#Bd8134d4e">[2, Theorem IM 3.28]</a>, applied over \(\mathbb Z\), then gives a \(\mathbb Z\)-linear isomorphism. That comparison rests on turning a disc of a diagram, which is the subject of Section 5. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(L'\) is a Conway mutant of \(L\) <a class="ext" href="../index.html#Bd80d0692">[2, Definition IM 3.16]</a>, the result that mutants are turned pairs <a class="ref leanonly">Knot.Link.IsMutant.exists_turnedPair</a> gives a turned pair \((M,M')\). The link \(L\) is isotopic to \(\iota(M)\), and \(L'\) is isotopic to \(\iota(M')\).</p>
+<p>Signs of type X, or of type Y, make every face anticommute <a class="ref leanonly">OddKhovanov.isAnticommuting_of_isTypeXAssignment_or_isTypeYAssignment</a>. So \(\varepsilon\) makes every face anticommute for \(a\), and \(\varepsilon'\) does so for \(a'\).</p>
+<p>The comparison for turned pairs <a class="ext" href="../index.html#Bd8134d4e">[2, Theorem IM 3.28]</a> applies over \(R=\mathbb Z\). It is applied to the diagrams \((D,o)\) of \(L\) and \((D',o')\) of \(L'\). It gives a \(\mathbb Z\)-linear isomorphism between the two odd homologies.</p>
+<p>Mathlib's <code>LinearEquiv.toAddEquiv</code> forgets the linearity of an isomorphism and keeps the additive group isomorphism. This is the isomorphism of the statement.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/Mutation/Proofs.lean:166–193</span></summary><pre><code> by
+  obtain ⟨M, M', hK, hK', ⟨T⟩⟩ := h.exists_turnedPair
+  obtain ⟨e⟩ := T.nonempty_oddHomologyEquiv hK hK' ℤ hD hD'
+    (isAnticommuting_of_isTypeXAssignment_or_isTypeYAssignment hε)
+    (isAnticommuting_of_isTypeXAssignment_or_isTypeYAssignment hε') i j
+  exact ⟨e.toAddEquiv⟩</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> The complexes of a diagram</h2>
+<p>The main results leave us first to say exactly which complexes are compared. This stage is carried out in <a class="ext" href="../index.html#paper-im-diagrams">[1]</a>. It consists of constructions, and no invariance is proved in it.</p>
+<p>The Khovanov complex is built on the cube of smoothings. An enhanced state is a state of the crossings together with a label on every circle <a class="ext" href="../index.html#B7aaf21a4">[1, Definition IM 1.1]</a>, and chains are functions on the enhanced states of a given height and degree <a class="ext" href="../index.html#Bcf47ae77">[1, Definition IM 1.2]</a>. The edges of the cube carry the multiplication and comultiplication of \(\mathbb Z[x]/(x^2)\) <a class="ext" href="../index.html#Bfa67f001">[1, Definition IM 1.3]</a>, <a class="ext" href="../index.html#Bd5a9333e">[1, Definition IM 1.4]</a>. With the signs of the edges <a class="ext" href="../index.html#B32c27005">[1, Definition IM 1.5]</a> they form the differential <a class="ext" href="../index.html#B34e26232">[1, Definition IM 1.7]</a>. The homology of this bracket <a class="ext" href="../index.html#B8bc23790">[1, Definition IM 1.8]</a>, shifted by the numbers of positive and negative crossings, is Khovanov homology <a class="ext" href="../index.html#Bf8ace1ba">[1, Definition IM 1.9]</a>.</p>
+<p>The same cube serves for other algebras of rank two. The resulting complex keeps only the homological degree, so the shift involves \(n_-\) alone.</p>
+<div class="res definition" id="r-B05caa58c"><p class="rhead"><b>Definition IM 1.15.</b></p><div class="stmt"><p>Let \(h,t\in R\), let \((D,o)\) be an oriented code and let \(\sigma\) be a sign assignment of \(D\). The <em>complex for \(A=R[X]/(X^2-hX-t)\)</em> is the cochain complex of \(R\)-modules, indexed by \(\mathbb Z\), whose module in place \(i\) consists of the functions to \(R\) from the enhanced states of \(D\) of height \(i+n_-\). Its differential sends \(f\) to the function \(y\mapsto\sum_x f(x)\,m(x,y)\), where \(m\) is the incidence matrix of <a class="ext" href="../index.html#B475fbe2f">[1, Definition IM 1.14]</a> for \(h\), \(t\), \(D\) and \(\sigma\), \(x\) runs over the enhanced states of height \(i+n_-\), and \(y\) has height \(i+1+n_-\).</p></div></div><p class="note">The height of a state is the number of crossings with the 1-smoothing. The exact statement also records that two consecutive differentials compose to zero.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-link-homology-frobenius">Khovanov (2006)</a>, p. 3; <a class="lit" href="#lit-lawson-lipshitz-sarkar-burnside">Lawson, Lipshitz and Sarkar (2015)</a>, p. 80.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring and let \(h,t\in R\). Let \(D\) be a code with an orientation \(o\). Let \(n_-\) be the number of crossings of sign \(-1\) in the sense of <a class="ext" href="../index.html#B0eb02093">[1, Definition IM 1.49]</a>. Let \(\sigma\) be a sign assignment of \(D\) as in <a class="ext" href="../index.html#Bb770413e">[1, Definition IM 1.10]</a>.</p>
+<p>The <em>complex for \(A=R[X]/(X^2-hX-t)\)</em> \(C(D;A)\) is a cochain complex of \(R\)-modules indexed by \(\mathbb Z\).</p>
+<ol>
+<li>The module in place \(i\) is the \(R\)-module of functions to \(R\) from the set of enhanced states \(x\) of \(D\) of height \(i+n_-\). Here the height is the number of crossings with the 1-smoothing.</li>
+<li>The differential from place \(i\) to place \(i+1\) sends a function \(f\) to \(y\mapsto\sum_x f(x)\,\mathrm{rankTwoIncidence}(h,t,D,\sigma)(x,y)\). The state \(x\) has height \(i+n_-\) and \(y\) has height \(i+1+n_-\).</li>
+</ol>
+<p>The matrix is that of <a class="ext" href="../index.html#B475fbe2f">[1, Definition IM 1.14]</a>. The definition verifies that two consecutive differentials compose to zero.</p></div><p class="src"><a href="../index.html#B05caa58c">Open Definition IM 1.15 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.rankTwoComplex</code> <span class="loc">Canon/Khovanov/RankTwoComplex.lean:94–115</span></summary><pre><code>/-- The complex of the oriented diagram `D` for the algebra `A = R[X]/(X² - hX - t)` and a sign
+assignment `σ` of its cube, a cochain complex of `R`-modules.  The module in place `i` is free on
+the enhanced states with the 1-smoothing at `i + n₋` crossings, for the number `n₋` of negative
+crossings, that is, it is the direct sum over these smoothings of the tensor powers of `A` over
+their circles; the differential is the signed sum of the edge maps `m` and `Δ`.
+
+See more: khovanov-link-homology-frobenius p.3
+See more: lawson-lipshitz-sarkar-burnside p.80
+Convention: a tensor power of `A` is given by its basis, the labellings of the circles by `1` (`false`) and `X` (`true`); the parameters are any two elements of any commutative ring, the universal ones being those of `ℤ[h, t]`; the orientation only shifts the place. -/
+noncomputable def rankTwoComplex (D : PD) (o : D.Orientation) (σ : D.State → D.Crossing → ℤ)
+    (hσ : IsSignAssignment D σ) : CochainComplex (ModuleCat.{u} R) ℤ :=
+  CochainComplex.of
+    (fun i =&gt; ModuleCat.of R ({x : EnhancedState D // x.height =
+      i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card} → R))
+    (fun i =&gt; ModuleCat.ofHom (Matrix.vecMulLinear (Matrix.of
+      fun (x : {x : EnhancedState D // x.height =
+          i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card})
+        (y : {y : EnhancedState D // y.height =
+          i + 1 + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card}) =&gt;
+        rankTwoIncidence h t D σ hσ x.1 y.1)))
+    fun i =&gt; ModuleCat.hom_ext (LinearMap.ext fun f =&gt;
+      vecMul_vecMul_rankTwoIncidence h t hσ (by ring) f)</code></pre></details>
+<p>The formal bracket replaces modules by pictures. Its objects are smoothings <a class="ext" href="../index.html#B019c17f9">[1, Definition IM 1.30]</a> and its morphisms are made of dotted cobordisms <a class="ext" href="../index.html#Baea15b89">[1, Definition IM 1.33]</a>. They are taken over \(\mathbb F_2\) and divided by the sphere, dot and neck-cutting relations <a class="ext" href="../index.html#Bc4c89ccd">[1, Definition IM 1.23]</a>. Quantum gradings are then added <a class="ext" href="../index.html#Bcae55ebf">[1, Definition IM 1.24]</a>.</p>
+<div class="res definition" id="r-Be671968c"><p class="rhead"><b>Definition IM 1.26.</b></p><div class="stmt"><p>Let \(T\) be an oriented tangle diagram with \(n_+\) positive and \(n_-\) negative crossings. The <em>formal Khovanov bracket</em> \(\mathrm{Kh}(T)\) is the following cochain complex, indexed by \(\mathbb Z\), in the category of formal direct sums of the graded objects of <a class="ext" href="../index.html#Bcae55ebf">[1, Definition IM 1.24]</a> over the disc with as many marked points as \(T\) has ends. In degree \(r\) it is \[\bigoplus_{|e|=r+n_-}T_e\{r+n_+-n_-\},\] where \(e\) runs over the states of \(T\) of height \(r+n_-\) and \(T_e\) is the smoothing of \(T\) at \(e\). The entry of the differential from \(e\) to \(e'\) is the saddle of <a class="ext" href="../index.html#B491b6928">[1, Definition IM 1.25]</a>, which is zero unless \(e\) and \(e'\) form an edge of the cube.</p></div></div><p class="note">The shift \(r+n_+-n_-\) is the number of one-smoothings plus \(n_+-2n_-\). The summands carry no order, the saddles have degree zero, and two consecutive differentials compose to zero.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-tangles-cobordisms">Bar-Natan (2005)</a>, p. 26; <a class="lit" href="#lit-wehrli-mutation-invariance-khovanov">Wehrli (2009)</a>, p. 7.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(s\) be a list of Booleans, and let \(T\) be an oriented tangle diagram with ends given by \(s\). Let \(n_+\) and \(n_-\) be the numbers of positive and negative crossings of \(T\).</p>
+<p>The <em>formal Khovanov bracket</em> \(\mathrm{Kh}(T)\) is a cochain complex indexed by \(\mathbb Z\). It lies in the additive category of formal direct sums of objects of <a class="ext" href="../index.html#Bcae55ebf">[1, Definition IM 1.24]</a>. These objects are taken over the disc with as many points as \(s\) has entries.</p>
+<ol>
+<li>In degree \(r\), it is the formal direct sum indexed by the states \(e\) of \(T\) of height \(r+n_-\). The summand at \(e\) is the object \(\mathrm{smoothing}(e)\{r+n_+-n_-\}\). Height is as in <a class="ext" href="../index.html#B87f85e76">[1, Definition IM 1.16]</a>.</li>
+<li>The entry of the differential from the summand at \(e\) to the summand at \(e'\) is the saddle \(\mathrm{edgeMor}(T,e,e')\) of <a class="ext" href="../index.html#B491b6928">[1, Definition IM 1.25]</a>, which is zero unless \(e,e'\) form an edge.</li>
+</ol>
+<p>The definition verifies that these saddles have degree zero and that two consecutive differentials compose to zero.</p>
+<p>The summands are indexed by the states with no order. The shift \(r+n_+-n_-\) is the number of one-smoothings plus \(n_+-2n_-\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Notation.</b> The shift of the bracket objects is \(r+n_+-n_-\), which is the shift of Bar-Natan. It differs from the one printed in Wehrli's source.</p><p class="src"><a href="../index.html#Be671968c">Open Definition IM 1.26 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.Wehrli.formalBracket</code> <span class="loc">Canon/Khovanov/Mutation.lean:398–430</span></summary><pre><code>/-- Wehrli's formal Khovanov bracket `Kh(T)` of an oriented tangle diagram, in particular of a
+link diagram: in homological degree `r` the formal direct sum of the smoothings with
+`r + n₋` one-smoothings, each shifted by the number of one-smoothings plus `n₊ - 2 n₋`, that is
+by `r + n₊ - n₋`; the entries of the differential are the saddles without dots between the
+states that differ at one crossing, and zero otherwise. The diagram is drawn in a disc, which is
+the region `U` here. Two link diagrams have homotopy equivalent brackets if and only if their
+Khovanov homologies over `𝔽₂` have equal dimensions in every homological and quantum degree
+(`KhovanovB.Wehrli.nonempty_homotopyEquiv_formalBracket_iff`).
+
+See more: bar-natan-tangles-cobordisms p.26
+See more: wehrli-mutation-invariance-khovanov p.7
+Convention: the shift is the one of Bar-Natan, whom the source follows, `|ε| + n₊ - 2n₋`; the source prints `i` for `|ε| = i + n₋` there, which is not invariant under the second Reidemeister move; the summands are indexed by the states, with no order. -/
+def formalBracket (T : OrientedTangleDiagram s) :
+    CochainComplex (Mat_ (ShiftedEll s.length)) ℤ :=
+  CochainComplex.of
+    (fun r =&gt; ⟨{e : T.State // (cubeHeight e : ℤ) = r + T.numNegative}, fun e =&gt;
+      ⟨T.smoothing e.1, r + T.numPositive - T.numNegative⟩⟩)
+    (fun r e e' =&gt; ⟨edgeMor T e.1 e'.1, by
+      convert edgeMor_mem_homogeneous T e.1 e'.1 using 2
+      ring⟩)
+    (fun r =&gt; by
+      funext e e''
+      refine Subtype.ext (((ShiftedEll.forget _).map_sum _ _).trans ?_)
+      refine Eq.trans ?_ (sum_edgeMor_comp T e.1 e''.1)
+      refine Eq.trans ?_ (Finset.sum_subset
+        (Finset.filter_subset (fun u =&gt; (cubeHeight u : ℤ) = r + 1 + T.numNegative) Finset.univ)
+        fun u _ hu =&gt; ?_)
+      · exact (Finset.sum_subtype _ (by simp)
+          fun u =&gt; edgeMor T e.1 u ≫ edgeMor T u e''.1).symm
+      · have hne : ¬ IsCubeEdge e.1 u := fun h =&gt; hu (Finset.mem_filter.2
+          ⟨Finset.mem_univ u, by rw [h.2]; push_cast; linarith [e.2]⟩)
+        simp [edgeMor, hne]
+        rfl)</code></pre></details>
+<p>Tangle diagrams and codes are two descriptions of a diagram. They meet in the oriented code of a tangle diagram without ends <a class="ext" href="../index.html#Ba2e1f869">[1, Definition IM 1.39]</a>. This is what allows the third part of Theorem A to speak of the formal bracket and of Khovanov homology for the same link.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Odd homology and the turning of a disc</h2>
+<p>The previous stage attached complexes to diagrams, but left open how their homology behaves when the diagram changes. Two changes matter: passing to another diagram of the same link, and turning over a disc. Both are treated in <a class="ext" href="../index.html#paper-im-odd">[3]</a>, and both are treated first for odd homology.</p>
+<p>The odd complex places an exterior algebra on the circles of each state <a class="ext" href="../index.html#B3ff72e54">[3, Definition IM 2.19]</a>. Each edge of the cube carries a map determined by the choice of arrows <a class="ext" href="../index.html#B84fc1ba0">[3, Definition IM 2.23]</a>; for a split, it multiplies by the difference of two circles <a class="ext" href="../index.html#B5322ed15">[3, Definition IM 2.22]</a>. The chain groups <a class="ext" href="../index.html#B2ddb7d88">[3, Definition IM 2.24]</a> and the signed differential <a class="ext" href="../index.html#B0c895920">[3, Definition IM 2.26]</a> then give odd homology <a class="ext" href="../index.html#B7ea11cfd">[3, Definition IM 2.28]</a>.</p>
+<p><em>Changing the diagram.</em> Any two diagrams of one link of \(\mathbb R^3\) are joined by a planar chain <a class="ext" href="../index.html#Bacfaab65">[3, Definition IM 2.14]</a>, made of relabellings and of moves between planar codes. This is Reidemeister's theorem for codes <a class="ext" href="../index.html#B573c6ade">[3, Theorem IM 2.15]</a>. For links of \(S^3\) one also uses that links of \(\mathbb R^3\) which are isotopic in \(S^3\) are isotopic in \(\mathbb R^3\), a step not set out here. An oriented move adds a curl, adds a bigon or flips a triangle <a class="ext" href="../index.html#Bd2f2d453">[3, Definition IM 2.12]</a>. To follow odd homology along a chain, each exterior algebra is replaced by its point space <a class="ext" href="../index.html#Bd355ffb9">[3, Definition IM 2.43]</a>, and the resulting cube has a point homology <a class="ext" href="../index.html#B62a63dbd">[3, Definition IM 2.49]</a>. Informally, this is a second model of the odd theory in which the moves are easier to compare.</p>
+<div class="res theorem" id="r-B2133ef90"><p class="rhead"><b>Theorem IM 2.6.</b></p><div class="stmt"><p>Let \(L\) and \(L'\) be isotopic links with the same number of components. Let \((D,o)\) be a diagram of \(L\) and \((D',o')\) a diagram of \(L'\), with anticommuting pairs \((a,\varepsilon)\) and \((a',\varepsilon')\). Then, for all \(i\) and \(j\), there is an \(R\)-linear isomorphism \(\mathrm{Kh}'^{i,j}(D,o;R)\cong\mathrm{Kh}'^{i,j}(D',o';R)\), where the two sides are defined with these pairs.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, the invariance of odd Khovanov homology was first proved by Ozsváth, Rasmussen and Szabó in <em>Odd Khovanov homology</em> (2007, published 2013), for signs of one type. Their argument that types X and Y agree was completed later, on homology by Beier (2012); see also Putyra (2013) and Migdail and Wehrli (2024). The statement here is for diagrams given by codes, with coefficients in any commutative ring and any signs that make every face anticommute.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring in a universe \(u\) and let \(n\) be a natural number. Let \(L\) and \(L'\) be links with \(n\) components in the unit sphere \(S^3\) of \(\mathbb R^4\), modelled on \(\mathbb R^3\). Suppose \(L\) is isotopic to \(L'\). Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(L\) and \((D',o')\) is a diagram of \(L'\).</p>
+<p>Let \(a\) and \(a'\) be choices of arrows for \(D\) and \(D'\) <a class="ext" href="../index.html#B60499621">[3, Definition IM 2.17]</a>. Let \(\varepsilon\) and \(\varepsilon'\) be functions from the edges of the cube of \(D\), respectively \(D'\), to \(\{1,-1\}\). Suppose \(\varepsilon\) makes every face anticommute for \(a\), and likewise \(\varepsilon'\) for \(a'\), as in <a class="ext" href="../index.html#Bdb8b9fd2">[3, Definition IM 2.36]</a>. Let \(i\) and \(j\) be integers.</p>
+<p>Then there is an \(R\)-linear isomorphism from \(\mathrm{Kh}'^{i,j}(D,o;R)\) to \(\mathrm{Kh}'^{i,j}(D',o';R)\). Here these are the odd Khovanov homologies <a class="ext" href="../index.html#B7ea11cfd">[3, Definition IM 2.28]</a> defined with \((a,\varepsilon)\) and \((a',\varepsilon')\).</p></div><p class="src"><a href="../index.html#B2133ef90">Open Theorem IM 2.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovOdd.nonempty_homologyEquiv_of_isDiagramOfSphere</code> <span class="loc">Canon/Lemmas/Khovanov/Odd/LinkInvariance.lean:31–53</span></summary><pre><code>/-- **Odd Khovanov homology does not depend on the diagram**, over any commutative ring, for any
+anticommuting signs. -/
+theorem nonempty_homologyEquiv_of_isDiagramOfSphere (R : Type u) [CommRing R] {n : ℕ}
+    {L L' : Knot.Link (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n}
+    (h : L.IsotopicB L') {D D' : PD} {o : D.Orientation} {o' : D'.Orientation}
+    (hD : D.IsDiagramOfSphere o L) (hD' : D'.IsDiagramOfSphere o' L')
+    {a : Arrows D} {a' : Arrows D'} {ε : OddKhovanov.Edge D → ℤˣ}
+    {ε' : OddKhovanov.Edge D' → ℤˣ} (hε : IsAnticommuting a ε) (hε' : IsAnticommuting a' ε')
+    (i j : ℤ) :
+    Nonempty (OddKhovanov.homology R D o a ε i j ≃ₗ[R]
+      OddKhovanov.homology R D' o' a' ε' i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Both odd homologies are compared with point homology, and the point homologies of the two codes are shown to agree <a class="ext" href="../index.html#B371be079">[3, Definition IM 2.53]</a>. For this one follows a planar chain between the codes, which exists because the links are isotopic. Three inputs are needed: signs with the prescribed products exist, every oriented code has the same point homology as itself, and a planar step <a class="ext" href="../index.html#B13ee602a">[3, Definition IM 2.13]</a> preserves point homology. The third input holds because a planar step relates the two codes, and related codes have the same point homology. The results behind these inputs, the principle that combines them along a chain, the existence of the chain, and the comparison of odd homology with point homology are not set out here. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The plan is to compare both odd homologies with the point homology, and to show that the point homology of the two codes agrees along a chain of moves.</p>
+<p>First we show that \((D,o)\) and \((D',o')\) have the same point homology <a class="ext" href="../index.html#B371be079">[3, Definition IM 2.53]</a>. We use the result on invariance along a chain <a class="ref leanonly">KhovanovOdd.samePointHomology_of_planarChain</a>. It has three inputs, and it concludes for any two codes joined by a planar chain.</p>
+<p>The first input is that, for every code and every choice of arrows at under darts, signs with the prescribed products exist, of type \(\mathrm{false}\) <a class="ref leanonly">KhovanovOdd.exists_isPointSign</a>.</p>
+<p>The second input is that every oriented code has the same point homology as itself <a class="ref leanonly">KhovanovOdd.samePointHomology_self</a>.</p>
+<p>The third input is that a planar step <a class="ext" href="../index.html#B13ee602a">[3, Definition IM 2.13]</a> gives the same point homology. A planar step relates the two codes, by the result on point steps for oriented moves and relabellings. Related codes have the same point homology <a class="ref leanonly">KhovanovOdd.IsPointRelated.samePointHomology</a>.</p>
+<p>The chain itself exists. Diagrams of isotopic links of \(S^3\) are joined by a chain of planar steps <a class="ref leanonly">Diagram.PD.IsDiagramOfSphere.planarChain_of_isotopic</a>. We apply this to \(h\), \((D,o)\) and \((D',o')\).</p>
+<p>Next we compare with the point homology. Some arrows at under darts and some signs of one convention give the odd homology of \(D\) <a class="ref leanonly">OddKhovanov.exists_pointHomology_of_isAnticommuting</a>. That is, there are \(k\), signs \(\eta\), and a proof \(h_\eta\) that they have the prescribed products.</p>
+<p>The result also gives that no dart \((c,k(c))\) is over. It gives an isomorphism from \(\mathrm{Kh}'^{i,j}(D,o;R)\) to the point homology at the raw height and raw degree <a class="ext" href="../index.html#B471e7a58">[3, Definition IM 2.50]</a>, <a class="ext" href="../index.html#Bd9e4dc6f">[3, Definition IM 2.51]</a>.</p>
+<p>The same result for \((D',o')\) gives \(k'\), \(\eta'\) and an isomorphism \(e'\) in the same way.</p>
+<p>The first isomorphism \(e_1\) is the one for \(D\) in bidegree \((i,j)\). The second isomorphism \(e_2\) is the one given by the same point homology of \(D\) and \(D'\), with the data above. The third isomorphism \(e_3\) is the one for \(D'\).</p>
+<p>The composite of \(e_1\), then \(e_2\), then the inverse of \(e_3\) is the required isomorphism.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/Odd/LinkInvariance.lean:31–53</span></summary><pre><code> by
+  have hchain : SamePointHomology R ⟨D, o⟩ ⟨D', o'⟩ :=
+    samePointHomology_of_planarChain
+      (fun E k hk =&gt; ⟨false, exists_isPointSign E k hk false⟩) (samePointHomology_self R)
+      (fun X Y hs =&gt;
+        (isPointRelated_of_isPlanarStep (samePointHomology_self R) hs).samePointHomology R)
+      (PD.IsDiagramOfSphere.planarChain_of_isotopic h hD hD')
+  obtain ⟨k, η, hη, hk, e⟩ := exists_pointHomology_of_isAnticommuting R o a ε hε
+  obtain ⟨k', η', hη', hk', e'⟩ := exists_pointHomology_of_isAnticommuting R o' a' ε' hε'
+  obtain ⟨e₁⟩ := e i j
+  obtain ⟨e₂⟩ := hchain k _ η hη k' _ η' hη' hk hk' i j
+  obtain ⟨e₃⟩ := e' i j
+  exact ⟨e₁.trans (e₂.trans e₃.symm)⟩</code></pre></details>
+<p>Taking \(L=L'\), we see that odd homology does not depend on the diagram, on the arrows, or on the signs, as long as the faces anticommute <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a>. In particular, signs of type X and of type Y give isomorphic homology, as Beier (2012) also proves.</p>
+<p><em>Turning a disc.</em> The planar counterpart of a mutation is an operation on codes.</p>
+<div class="recall"><p>A <em>disc mutation</em> \(\mu\) from \(P\) to \(P'\) matches the crossings and darts of the two codes, marks some crossings of \(P\) as lying inside a disc, and lists four arcs through its boundary circle. In \(P'\) these arcs are joined again after the permutation \(k\mapsto k+2\), \(k\mapsto 1-k\) or \(k\mapsto 3-k\) of \(\mathbb Z/4\). In the last two cases the turn reverses the orientation of the plane, so inside the disc the cyclic order at each crossing is reversed and over and under are exchanged. All other arcs are kept, as is the number of components without crossings, and further conditions express that the four arcs cross the circle in a planar way.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B19fce22f">[3, Definition IM 2.1]</a></summary><div class="stmt exact"><p>Let \(D\) and \(D'\) be codes. Write \(\mathrm{rot}\) for the map that takes a dart to the next dart counterclockwise at the same crossing. A <em>disc mutation</em> from \(D\) to \(D'\) consists of the following data.</p>
+<ol>
+<li>A bijection \(\mathrm{crossing}\) from the crossings of \(D\) to those of \(D'\).</li>
+<li>A bijection \(\mathrm{dart}\) from the darts of \(D\) to those of \(D'\).</li>
+<li>A function \(\mathrm{inside}\) from the crossings of \(D\) to \(\mathrm{Bool}\). It says whether a crossing lies inside the disc.</li>
+<li>Functions \(\mathrm{innerEnd}\) and \(\mathrm{outerEnd}\) from \(\mathbb Z/4\) to the darts of \(D\). They give the inner and the outer end of each of the four arcs through the circle.</li>
+<li>A function \(\mathrm{perm}\) from \(\mathbb Z/4\) to \(\mathbb Z/4\), the permutation of the four points.</li>
+<li>A Boolean \(\mathrm{reverses}\), which says whether the turn reverses the orientation of the plane.</li>
+<li>A proof that one of two cases holds. In the first, \(\mathrm{reverses}\) is false and \(\mathrm{perm}(k)=k+2\) for all \(k\). In the second, \(\mathrm{reverses}\) is true and either \(\mathrm{perm}(k)=1-k\) for all \(k\), or \(\mathrm{perm}(k)=3-k\) for all \(k\).</li>
+<li>A proof that, for every dart \(d\), the crossing of \(\mathrm{dart}(d)\) is \(\mathrm{crossing}\) applied to the crossing of \(d\).</li>
+<li>A proof that, for every dart \(d\), \(\mathrm{dart}(\mathrm{rot}\,d)\) equals \(((\mathrm{dart}\,d)_1,(\mathrm{dart}\,d)_2-1)\) if \(d\) lies inside and \(\mathrm{reverses}\) is true, and equals \(\mathrm{rot}(\mathrm{dart}\,d)\) in \(D'\) otherwise. The subscripts denote the crossing and the number of a dart.</li>
+<li>A proof about over bits. For every dart \(d\), the over bit of \(\mathrm{dart}(d)\) in \(D'\) is the exclusive or of two Booleans. The first is the over bit of \(d\) in \(D\). The second is true when \(d\) lies inside and \(\mathrm{reverses}\) is true.</li>
+<li>A proof that \(\mathrm{innerEnd}\) is injective.</li>
+<li>A proof that every inner end lies inside.</li>
+<li>A proof that every outer end lies outside.</li>
+<li>A proof that \(D\) has an arc between \(\mathrm{innerEnd}(k)\) and \(\mathrm{outerEnd}(k)\) for every \(k\).</li>
+<li>A proof that, for every dart \(d\) whose arc joins a crossing inside to a crossing outside or the reverse, there is \(k\) with \(d=\mathrm{innerEnd}(k)\) or \(d=\mathrm{outerEnd}(k)\).</li>
+<li>A proof that, for every \(k\), the arc of \(D'\) at \(\mathrm{dart}(\mathrm{innerEnd}(k))\) ends at \(\mathrm{dart}(\mathrm{outerEnd}(\mathrm{perm}(k)))\).</li>
+<li>A proof that, for every dart \(d\) whose arc keeps the same side of the disc, the arc of \(D'\) at \(\mathrm{dart}(d)\) ends at \(\mathrm{dart}\) of the end of the arc of \(d\).</li>
+<li>A proof that there is a function \(\chi\) from the darts of \(D\) to \(\mathrm{Bool}\) with three properties. First, \(\chi(\mathrm{rot}(\mathrm{edge}\,d))=\chi(d)\) for every dart \(d\). Second, \(\chi(\mathrm{edge}\,d)\) is the negation of \(\chi(d)\) for every \(d\). Third, \(\chi(\mathrm{outerEnd}(k))=\chi(\mathrm{innerEnd}(k+1))\) for every \(k\). Here \(\mathrm{edge}\) is the arc map of \(D\).</li>
+<li>A proof that, for every \(k\), one of two cases holds. Either \(\mathrm{outerEnd}(k)\) and \(\mathrm{innerEnd}(k+1)\) lie in one cycle of the permutation \(\mathrm{rotPerm}\cdot\mathrm{edgePerm}\) of the darts of \(D\). Or the crossing of \(\mathrm{innerEnd}(k)\) cannot reach the crossing of \(\mathrm{innerEnd}(k+1)\) by a finite chain of crossings, each joined to the next by an arc.</li>
+<li>A proof of the corresponding statement in \(D'\). For every \(k\), either \(\mathrm{dart}(\mathrm{outerEnd}(k))\) and \(\mathrm{dart}(\mathrm{innerEnd}(\mathrm{perm}(k+1)))\) lie in one cycle of \(\mathrm{rotPerm}\cdot\mathrm{edgePerm}\) for \(D'\). Or the crossing of \(\mathrm{dart}(\mathrm{outerEnd}(k))\) cannot reach the crossing of \(\mathrm{dart}(\mathrm{outerEnd}(k+1))\) by a finite chain of crossings joined by arcs of \(D'\).</li>
+<li>A proof that \(D'\) and \(D\) have the same number of components without crossings.</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD.DiscMutation</code> <span class="loc">Canon/Lemmas/Khovanov/Mutation/DiscMutation.lean:28–84</span></summary><pre><code>/-- The data of a change of `D` into `D'` by turning over a disc: the correspondence of crossings
+and darts, the crossings inside, the four darts at the inner and at the outer ends of the arcs
+that cross the circle, the permutation of the four points and whether the plane is reversed. -/
+structure DiscMutation (D D' : PD) where
+  /-- The correspondence of crossings. -/
+  crossing : D.Crossing ≃ D'.Crossing
+  /-- The correspondence of darts. -/
+  dart : D.Dart ≃ D'.Dart
+  /-- Whether a crossing lies inside the disc. -/
+  inside : D.Crossing → Bool
+  /-- The inner end of each of the four arcs through the circle. -/
+  innerEnd : ZMod 4 → D.Dart
+  /-- The outer end of each of the four arcs through the circle. -/
+  outerEnd : ZMod 4 → D.Dart
+  /-- The permutation of the four points. -/
+  perm : ZMod 4 → ZMod 4
+  /-- Whether the turn reverses the orientation of the plane. -/
+  reverses : Bool
+  /-- The turn is about one of the three axes. -/
+  axis : (reverses = false ∧ perm = fun k =&gt; k + 2) ∨
+    (reverses = true ∧ (perm = (fun k =&gt; 1 - k) ∨ perm = fun k =&gt; 3 - k))
+  /-- Corresponding darts are at corresponding crossings. -/
+  dart_fst : ∀ d, (dart d).1 = crossing d.1
+  /-- Cyclic orders are kept, and reversed inside the disc by a turn that reverses the plane. -/
+  dart_rot : ∀ d, dart (D.rot d) =
+    if inside d.1 &amp;&amp; reverses then ((dart d).1, (dart d).2 - 1) else D'.rot (dart d)
+  /-- Over and under are kept, and exchanged inside by a turn that reverses the plane. -/
+  isOver_dart : ∀ d, D'.isOver (dart d) = (D.isOver d != (inside d.1 &amp;&amp; reverses))
+  /-- The four inner ends are different darts. -/
+  innerEnd_injective : Function.Injective innerEnd
+  /-- The inner ends lie inside. -/
+  inside_innerEnd : ∀ k, inside (innerEnd k).1 = true
+  /-- The outer ends lie outside. -/
+  inside_outerEnd : ∀ k, inside (outerEnd k).1 = false
+  /-- The inner and the outer end are the two ends of one arc. -/
+  edge_innerEnd : ∀ k, D.edge (innerEnd k) = outerEnd k
+  /-- No other arc crosses the circle. -/
+  edge_crossing : ∀ d, inside (D.edge d).1 ≠ inside d.1 →
+    ∃ k, d = innerEnd k ∨ d = outerEnd k
+  /-- The turn joins the inner end at a point to the outer end at its image. -/
+  edge_dart_innerEnd : ∀ k, D'.edge (dart (innerEnd k)) = dart (outerEnd (perm k))
+  /-- The arcs off the circle are kept. -/
+  edge_dart : ∀ d, inside (D.edge d).1 = inside d.1 → D'.edge (dart d) = dart (D.edge d)
+  /-- Some checkerboard colouring agrees on the two sides of every segment of the circle. -/
+  exists_colouring : ∃ χ : D.Dart → Bool, (∀ d, χ (D.rot (D.edge d)) = χ d) ∧
+    (∀ d, χ (D.edge d) = !χ d) ∧ ∀ k, χ (outerEnd k) = χ (innerEnd (k + 1))
+  /-- Neighbouring points of the circle border one face, unless they lie in different pieces. -/
+  sameFace : ∀ k, (D.rotPerm * D.edgePerm).SameCycle (outerEnd k) (innerEnd (k + 1)) ∨
+    ¬Relation.ReflTransGen (fun c c' =&gt; ∃ i, (D.edge (c, i)).1 = c')
+      (innerEnd k).1 (innerEnd (k + 1)).1
+  /-- The same in the turned code, where the inner end at a point comes from its image. -/
+  sameFace_dart : ∀ k, (D'.rotPerm * D'.edgePerm).SameCycle (dart (outerEnd k))
+      (dart (innerEnd (perm (k + 1)))) ∨
+    ¬Relation.ReflTransGen (fun c c' =&gt; ∃ i, (D'.edge (c, i)).1 = c')
+      (dart (outerEnd k)).1 (dart (outerEnd (k + 1))).1
+  /-- Both codes have the same components without crossings. -/
+  loops_eq : D'.loops = D.loops</code></pre></details></div>
+<p>One detail of the planarity condition on \(P'\) deserves mention. For each \(k\) it offers two alternatives. The first concerns the outer end at \(k\) and the inner end at the image of \(k+1\), while the second compares the crossings of the outer ends at \(k\) and \(k+1\) <a class="ext" href="../index.html#B19fce22f">[3, Definition IM 2.1]</a>.</p>
+<p>If corresponding crossings have equal signs, a disc mutation gives isomorphic odd homology <a class="ext" href="../index.html#Bf4737b27">[3, Theorem IM 2.2]</a>. The proof uses a comparison theorem: two codes with corresponding crossings of equal signs, corresponding pieces, and the same relations between the arrows in every state have isomorphic odd homology <a class="ext" href="../index.html#B55abb58e">[3, Theorem IM 2.57]</a>. Together with independence of the diagram, the result on disc mutations gives a statement about links.</p>
+<div class="res theorem" id="r-Bd55c3118"><p class="rhead"><b>Theorem IM 2.3.</b></p><div class="stmt"><p>Let \(L\) and \(L'\) be links, possibly with different numbers of components. Let \((P,o_P)\) be a diagram of \(L\) and \((P',o_{P'})\) a diagram of \(L'\), and let \(\mu\) be a disc mutation from \(P\) to \(P'\) with \(\varepsilon_{\mu(c)}(P',o_{P'})=\varepsilon_c(P,o_P)\) for every crossing \(c\) of \(P\). Let \((D,o)\) and \((D',o')\) be any diagrams of \(L\) and \(L'\), with anticommuting pairs \((a,\varepsilon)\) and \((a',\varepsilon')\). Then, for all \(i\) and \(j\), there is an \(R\)-linear isomorphism \(\mathrm{Kh}'^{i,j}(D,o;R)\cong\mathrm{Kh}'^{i,j}(D',o';R)\), where the two sides are defined with these pairs.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, mutation invariance of odd Khovanov homology was first proved by Bloom in <em>Odd Khovanov homology is mutation invariant</em> (2009, published 2010). The statement here is a variant for links presented by codes that differ by a disc mutation, over any commutative ring. It allows any signs that make every face anticommute, while Bloom uses signs of type X.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring in a universe \(u\). Let \(n\) and \(n'\) be natural numbers. Let \(L\) be a link with \(n\) components and \(L'\) a link with \(n'\) components in the unit sphere \(S^3\) of \(\mathbb R^4\), modelled on \(\mathbb R^3\). Let \(P\) and \(P'\) be codes with orientations \(o_P\) and \(o_{P'}\), and let \(\mu\) be a disc mutation from \(P\) to \(P'\) <a class="ext" href="../index.html#B19fce22f">[3, Definition IM 2.1]</a>.</p>
+<p>Suppose \(\varepsilon_{\mu(c)}(P',o_{P'})=\varepsilon_c(P,o_P)\) for every crossing \(c\) of \(P\). Suppose \((P,o_P)\) is a diagram of \(L\) and \((P',o_{P'})\) is a diagram of \(L'\). Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(L\) and \((D',o')\) is a diagram of \(L'\).</p>
+<p>Let \(a\) and \(a'\) be choices of arrows for \(D\) and \(D'\). Let \(\varepsilon\) and \(\varepsilon'\) be functions from the edges of the cube of \(D\), respectively \(D'\), to \(\{1,-1\}\). Suppose \(\varepsilon\) makes every face anticommute for \(a\), and likewise \(\varepsilon'\) for \(a'\), as in <a class="ext" href="../index.html#Bdb8b9fd2">[3, Definition IM 2.36]</a>. Let \(i\) and \(j\) be integers.</p>
+<p>Then there is an \(R\)-linear isomorphism from \(\mathrm{Kh}'^{i,j}(D,o;R)\) to \(\mathrm{Kh}'^{i,j}(D',o';R)\). Here these are the odd Khovanov homologies <a class="ext" href="../index.html#B7ea11cfd">[3, Definition IM 2.28]</a> defined with \((a,\varepsilon)\) and \((a',\varepsilon')\).</p></div><p class="src"><a href="../index.html#Bd55c3118">Open Theorem IM 2.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovOdd.nonempty_homologyEquiv_of_discMutation</code> <span class="loc">Canon/Lemmas/Khovanov/Mutation/Invariance.lean:67–85</span></summary><pre><code>/-- Links presented by two codes that differ by turning a disc, with equal signs, have isomorphic
+odd Khovanov homology in every diagram, for all arrows and anticommuting signs. -/
+theorem nonempty_homologyEquiv_of_discMutation (R : Type u) [CommRing R]
+    (M : P.DiscMutation P') (hsign : ∀ c, P'.sign oP' (M.crossing c) = P.sign oP c)
+    (hP : P.IsDiagramOfSphere oP L) (hP' : P'.IsDiagramOfSphere oP' L')
+    (hD : D.IsDiagramOfSphere o L) (hD' : D'.IsDiagramOfSphere o' L')
+    {a : Arrows D} {a' : Arrows D'} {ε : OddKhovanov.Edge D → ℤˣ}
+    {ε' : OddKhovanov.Edge D' → ℤˣ} (hε : IsAnticommuting a ε) (hε' : IsAnticommuting a' ε')
+    (i j : ℤ) :
+    Nonempty (OddKhovanov.homology R D o a ε i j ≃ₗ[R]
+      OddKhovanov.homology R D' o' a' ε' i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Choose arrows for \(P\) and \(P'\), with signs that make every face anticommute. Such signs exist for any choice of arrows, a step not set out here. Independence of the diagram <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a> identifies the odd homology of \(D\) with that of \(P\). The result on disc mutations <a class="ext" href="../index.html#Bf4737b27">[3, Theorem IM 2.2]</a> identifies the odd homology of \(P\) with that of \(P'\). It remains to compare \(P'\) with \(D'\), which are diagrams of the same link, so independence of the diagram applies again. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We compare the homology in the given diagrams with the homology in the codes \(P\) and \(P'\) of the mutation. The mutation itself is handled by the result on disc mutations <a class="ext" href="../index.html#Bf4737b27">[3, Theorem IM 2.2]</a>.</p>
+<p>Signs that make every face anticommute exist for any choice of arrows <a class="ref leanonly">OddKhovanov.exists_isAnticommuting</a>. Take the default arrows for \(P\) and for \(P'\). This gives signs \(\varepsilon_P\) and \(\varepsilon_{P'}\) that make every face anticommute.</p>
+<p>The link \(L\) is isotopic to itself <a class="ref leanonly">Knot.Link.IsotopicB.refl</a>. So independence of the diagram for odd homology <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a> applies to \((D,o)\) and \((P,o_P)\). It gives an isomorphism \(e_1\) from the homology of \(D\) to that of \(P\).</p>
+<p>The result on disc mutations <a class="ext" href="../index.html#Bf4737b27">[3, Theorem IM 2.2]</a> applies to \(\mu\) with the given equality of signs. It gives an isomorphism \(e_2\) from the odd homology of \(P\) to that of \(P'\).</p>
+<p>Independence of the diagram applies again, to \(L'\) and the diagrams \((P',o_{P'})\) and \((D',o')\). It gives an isomorphism \(e_3\) from the homology of \(P'\) to that of \(D'\).</p>
+<p>The composite of \(e_1\), \(e_2\) and \(e_3\) is the required isomorphism.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/Mutation/Invariance.lean:67–85</span></summary><pre><code> by
+  obtain ⟨εP, hεP⟩ := exists_isAnticommuting (default : Arrows P)
+  obtain ⟨εP', hεP'⟩ := exists_isAnticommuting (default : Arrows P')
+  obtain ⟨e₁⟩ := nonempty_homologyEquiv_of_isDiagramOfSphere R (Knot.Link.IsotopicB.refl L)
+    hD hP hε hεP i j
+  obtain ⟨e₂⟩ := M.nonempty_homologyEquiv R oP oP' hsign hεP hεP' i j
+  obtain ⟨e₃⟩ := nonempty_homologyEquiv_of_isDiagramOfSphere R (Knot.Link.IsotopicB.refl L')
+    hP' hD' hεP' hε' i j
+  exact ⟨e₁.trans (e₂.trans e₃)⟩</code></pre></details>
+<p>The passage to even homology is now short, because the two theories agree when \(2=0\).</p>
+<div class="res theorem" id="r-B8e64cdc2"><p class="rhead"><b>Theorem IM 2.4.</b></p><div class="stmt"><p>Suppose that \(2=0\) in \(R\). Let \(L\), \(L'\), \((P,o_P)\), \((P',o_{P'})\) and \(\mu\) be as in <a class="own" href="#r-Bd55c3118">Theorem IM 2.3</a>, with the same equality of crossing signs, and let \((D,o)\) and \((D',o')\) be any diagrams of \(L\) and \(L'\). Then, for all \(i\) and \(j\), there is an \(R\)-linear isomorphism \(\mathrm{Kh}^{i,j}(D,o;R)\cong\mathrm{Kh}^{i,j}(D',o';R)\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved over \(\mathbb F_2\) by Wehrli for mutations preserving components, presented in 2007 and written up in <em>Mutation invariance of Khovanov homology over \(\mathbb F_2\)</em>, and by Bloom for all mutations in <em>Odd Khovanov homology is mutation invariant</em> (both 2009, published 2010). The statement here uses codes and allows any commutative ring in which \(2=0\).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring in a universe \(u\) with \(2=0\) in \(R\). Let \(n\) and \(n'\) be natural numbers. Let \(L\) be a link with \(n\) components and \(L'\) a link with \(n'\) components in the unit sphere \(S^3\) of \(\mathbb R^4\), modelled on \(\mathbb R^3\). Let \(P\) and \(P'\) be codes with orientations \(o_P\) and \(o_{P'}\), and let \(\mu\) be a disc mutation from \(P\) to \(P'\) <a class="ext" href="../index.html#B19fce22f">[3, Definition IM 2.1]</a>.</p>
+<p>Suppose \(\varepsilon_{\mu(c)}(P',o_{P'})=\varepsilon_c(P,o_P)\) for every crossing \(c\) of \(P\). Suppose \((P,o_P)\) is a diagram of \(L\) and \((P',o_{P'})\) is a diagram of \(L'\). Let \(D\) and \(D'\) be codes with orientations \(o\) and \(o'\). Suppose \((D,o)\) is a diagram of \(L\) and \((D',o')\) is a diagram of \(L'\). Let \(i\) and \(j\) be integers.</p>
+<p>Then there is an \(R\)-linear isomorphism from \(\mathrm{Kh}^{i,j}(D,o;R)\) to \(\mathrm{Kh}^{i,j}(D',o';R)\). Here these are the Khovanov homologies <a class="ext" href="../index.html#Bf8ace1ba">[1, Definition IM 1.9]</a> of the oriented codes \((D,o)\) and \((D',o')\).</p></div><p class="src"><a href="../index.html#B8e64cdc2">Open Theorem IM 2.4 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovOdd.nonempty_evenEquiv_of_discMutation</code> <span class="loc">Canon/Lemmas/Khovanov/Mutation/Invariance.lean:87–99</span></summary><pre><code>/-- Where `2 = 0`, links presented by two codes that differ by turning a disc, with equal signs,
+have isomorphic Khovanov homology in every diagram. -/
+theorem nonempty_evenEquiv_of_discMutation (R : Type u) [CommRing R] (h2 : (2 : R) = 0)
+    (M : P.DiscMutation P') (hsign : ∀ c, P'.sign oP' (M.crossing c) = P.sign oP c)
+    (hP : P.IsDiagramOfSphere oP L) (hP' : P'.IsDiagramOfSphere oP' L')
+    (hD : D.IsDiagramOfSphere o L) (hD' : D'.IsDiagramOfSphere o' L') (i j : ℤ) :
+    Nonempty (KhovanovB.homology R D o i j ≃ₗ[R] KhovanovB.homology R D' o' i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Choose arrows for \(D\) and \(D'\), and signs that make every face anticommute. Where \(2=0\), odd and even homology are isomorphic in every bidegree; this step and the existence of the signs are not set out here. The isomorphism of odd homologies <a class="own" href="#r-Bd55c3118">Theorem IM 2.3</a>, composed with these identifications on both sides, is the one required. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We reduce the statement to the odd case and use that odd and even homology agree where \(2=0\).</p>
+<p>Signs that make every face anticommute exist for any choice of arrows <a class="ref leanonly">OddKhovanov.exists_isAnticommuting</a>. Take the default arrows for \(D\) and for \(D'\). This gives signs \(\varepsilon\) and \(\varepsilon'\) that make every face anticommute.</p>
+<p>Since \(2=0\) in \(R\), odd and even homology agree in every bidegree <a class="ref leanonly">KhovanovOdd.nonempty_homology_linearEquiv_of_two_eq_zero</a>. This gives an isomorphism \(e\) from the odd homology of \((D,o)\) to \(\mathrm{Kh}^{i,j}(D,o;R)\). It also gives \(e'\) for \((D',o')\).</p>
+<p>The result for odd homology <a class="own" href="#r-Bd55c3118">Theorem IM 2.3</a> applies to the given disc mutation and to the signs \(\varepsilon\) and \(\varepsilon'\). It gives an isomorphism \(f\) between the two odd homologies.</p>
+<p>The composite of the inverse of \(e\), then \(f\), then \(e'\) is an isomorphism from \(\mathrm{Kh}^{i,j}(D,o;R)\) to \(\mathrm{Kh}^{i,j}(D',o';R)\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/Mutation/Invariance.lean:87–99</span></summary><pre><code> by
+  obtain ⟨ε, hε⟩ := exists_isAnticommuting (default : Arrows D)
+  obtain ⟨ε', hε'⟩ := exists_isAnticommuting (default : Arrows D')
+  obtain ⟨e⟩ := nonempty_homology_linearEquiv_of_two_eq_zero h2 o default ε i j
+  obtain ⟨e'⟩ := nonempty_homology_linearEquiv_of_two_eq_zero h2 o' default ε' i j
+  obtain ⟨f⟩ := nonempty_homologyEquiv_of_discMutation R M hsign hP hP' hD hD' hε hε' i j
+  exact ⟨e.symm.trans (f.trans e')⟩</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">6.</span> From mutants to discs, and the end of the proof</h2>
+<p>The previous stage compares links whose diagrams differ by turning a disc, and it remains to bring every Conway mutation into that form. This is done in <a class="ext" href="../index.html#paper-im-mutation">[2]</a>, which then derives the main results. The results of this stage are Theorems A, B and C themselves, shown in Section 3; here we describe the steps that lead to them.</p>
+<p><em>From a ball to a cylinder.</em> The ball in the definition of a mutation may lie in \(S^3\) in a complicated way. The first step replaces it by a standard cylinder in \(\mathbb R^3\).</p>
+<div class="recall"><p>Let \(\pi\) be the vertical projection of \(\mathbb R^3\). A <em>turned pair</em> \((M,M')\) consists of two links in \(\mathbb R^3\) and a half turn such that the point sets of \(M\) and \(M'\) agree where \(\|\pi(x)\|\ge1\) and correspond under the half turn where \(\|\pi(x)\|&lt;1\). Near the wall \(\|\pi(x)\|=1\), the link \(M\) consists exactly of the points \(\|\pi(x)\|\,w_k\) for four fixed wall points \(w_k\). Directions agree outside the cylinder; inside, the half turn either preserves all of them or reverses all of them.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B974f1b93">[2, Definition IM 3.26]</a></summary><div class="stmt exact"><p>Let \(n\) and \(n'\) be natural numbers. Let \(L\) be a link with \(n\) components and \(L'\) a link with \(n'\) components in \(\mathbb R^3\). Write \(\pi(x)\) for the vertical projection of a point \(x\), and \(|L|\) for the point set of \(L\).</p>
+<p>A <em>turned pair</em> \((L,L')\) consists of the following data.</p>
+<ol>
+<li>An axis \(\alpha\) in \(\mathrm{Fin}\,3\), the axis of the half turn.</li>
+<li>A real number \(\delta\), the half width of the neighbourhood of the wall.</li>
+<li>A proof that \(0&lt;\delta\).</li>
+<li>A proof that \(\delta&lt;1\).</li>
+<li>A proof that, for every \(x\) with \(\bigl|\|\pi(x)\|-1\bigr|\le \delta\), the point \(x\) lies in \(|L|\) if and only if there is \(k\) in \(\mathbb Z/4\) with \(x=\|\pi(x)\|\,w_k\). Here \(w_k\) is the wall point of <a class="ext" href="../index.html#Bab9f8512">[2, Definition IM 3.25]</a>.</li>
+<li>A proof that, for every \(x\) with \(\|\pi(x)\|&lt;1\), the point \(x\) lies in \(|L'|\) if and only if \(\rho_\alpha x\) lies in \(|L|\), with the half turn of <a class="ext" href="../index.html#B5118b30e">[2, Definition IM 3.24]</a>.</li>
+<li>A proof that, for every \(x\) with \(1\le\|\pi(x)\|\), the point \(x\) lies in \(|L'|\) if and only if \(x\) lies in \(|L|\).</li>
+<li>A Boolean \(\mathrm{insideReversed}\).</li>
+<li>A proof of the following. Let \(c\) be a component of \(L\), \(c'\) a component of \(L'\), and \(t\) and \(t'\) real parameters. Suppose \(\|\pi(L_c(t))\|&lt;1\) and \(L'_{c'}(t')=\rho_\alpha(L_c(t))\). Then there is a real \(e&gt;0\) with \(\dot L'_{c'}(t')=\pm e\,\rho_\alpha(\dot L_c(t))\). The sign is \(-\) if \(\mathrm{insideReversed}\) is true and \(+\) otherwise.</li>
+<li>A proof of the following. Let \(c,c',t,t'\) be as above. Suppose \(1&lt;\|\pi(L_c(t))\|\) and \(L'_{c'}(t')=L_c(t)\). Then there is a real \(e&gt;0\) with \(\dot L'_{c'}(t')=e\,\dot L_c(t)\).</li>
+</ol>
+<p>Here the dot denotes the derivative of a component with respect to its parameter.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Knot.TurnedPair</code> <span class="loc">Canon/Lemmas/Khovanov/Mutation/TurnedPair.lean:88–119</span></summary><pre><code>/-- The data of two links of which the second agrees with the first outside the cylinder
+`x² + y² = 1` and is inside its image under a half turn about a coordinate axis, the first link
+meeting a neighbourhood of the wall in four horizontal radial segments only.  The directions of
+the second link are those of the first outside and, after the turn, all equal or all opposite to
+them inside. -/
+structure TurnedPair
+    (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+    (L' : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n') where
+  /-- The axis of the half turn. -/
+  axis : Fin 3
+  /-- The half width of the neighbourhood of the wall. -/
+  width : ℝ
+  /-- The neighbourhood of the wall has positive width. -/
+  width_pos : 0 &lt; width
+  /-- The neighbourhood of the wall misses the vertical axis. -/
+  width_lt : width &lt; 1
+  /-- Near the wall the first link consists of the four radial segments. -/
+  mem_wall : ∀ x, |‖Diagram.vertProj x‖ - 1| ≤ width →
+    (x ∈ L.carrier ↔ ∃ k, x = ‖Diagram.vertProj x‖ • wallPoint k)
+  /-- Inside the cylinder the second link is the turned first link. -/
+  mem_inside : ∀ x, ‖Diagram.vertProj x‖ &lt; 1 → (x ∈ L'.carrier ↔ axisTurn axis x ∈ L.carrier)
+  /-- On the wall and outside, the two links agree. -/
+  mem_outside : ∀ x, 1 ≤ ‖Diagram.vertProj x‖ → (x ∈ L'.carrier ↔ x ∈ L.carrier)
+  /-- Whether the directions inside are opposite to the turned directions. -/
+  insideReversed : Bool
+  /-- Inside the cylinder the directions are all kept or all reversed by the turn. -/
+  deriv_inside : ∀ i s i' s', ‖Diagram.vertProj (L i s)‖ &lt; 1 → L' i' s' = axisTurn axis (L i s) →
+    ∃ c : ℝ, 0 &lt; c ∧ deriv (L' i') s' =
+      (if insideReversed then -c else c) • axisTurn axis (deriv (L i) s)
+  /-- Outside the cylinder the directions are kept. -/
+  deriv_outside : ∀ i s i' s', 1 &lt; ‖Diagram.vertProj (L i s)‖ → L' i' s' = L i s →
+    ∃ c : ℝ, 0 &lt; c ∧ deriv (L' i') s' = c • deriv (L i) s</code></pre></details></div>
+<p>Directions are compared only strictly inside and strictly outside the cylinder, and nothing is required of them on the wall itself <a class="ext" href="../index.html#B974f1b93">[2, Definition IM 3.26]</a>. If \(L\to L'\), there is a turned pair \((M,M')\) with \(L\) isotopic to \(\iota(M)\) and \(L'\) isotopic to \(\iota(M')\). The proofs of Theorems A and C use this step <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a>, <a class="own" href="#r-B7bcb0d6f">Theorem IM 3.7</a>; it is not set out here.</p>
+<p><em>From a cylinder to a disc.</em> Seen from above, the cylinder is a disc. Links isotopic to a turned pair have codes that differ by a disc mutation with equal crossing signs <a class="ext" href="../index.html#B33ebb7e4">[2, Theorem IM 3.27]</a>. Informally, the equality of signs reflects the condition on directions: reversing both strands at a crossing does not change its sign.</p>
+<p><em>Comparison of homology.</em> From such codes one obtains two comparisons for links isotopic to a turned pair. Their odd homologies are isomorphic <a class="ext" href="../index.html#Bd8134d4e">[2, Theorem IM 3.28]</a>, and where \(2=0\) their Khovanov homologies are isomorphic <a class="ext" href="../index.html#Bce1cb421">[2, Theorem IM 3.29]</a>. These comparisons draw on the turning of a disc, treated in Section 5.</p>
+<p><em>Theorem C.</em> Let \(L\to L'\), and replace the two links by a turned pair. A sign assignment of type X or of type Y makes every face anticommute, so the comparison of odd homology applies over \(\mathbb Z\) <a class="ext" href="../index.html#Bd8134d4e">[2, Theorem IM 3.28]</a>. Forgetting linearity leaves the isomorphism of additive groups in the theorem <a class="own" href="#r-B7bcb0d6f">Theorem IM 3.7</a>.</p>
+<p><em>Theorem B and the knot part of Theorem A.</em> The isomorphism for a knot and a mutant, with the mutant reversed or not, is <a class="ext" href="../index.html#B0083a363">[2, Proposition IM 3.4]</a>. This is Theorem B <a class="own" href="#r-Baf4d07f0">Corollary IM 3.6</a>. The second part of Theorem A also allows \(K'\to K\) and \(K'\to\overline K\). In these cases the proposition is applied with the two knots exchanged. It gives equal dimensions, and finite-dimensional spaces of equal dimension are isomorphic <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a>.</p>
+<p><em>The first part of Theorem A.</em> Finite-dimensionality holds for every code over a field, a step not set out here. For two diagrams of one link, one chooses anticommuting pairs and passes from even to odd homology over \(\mathbb F_2\). Independence of the diagram <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a> is then applied to the link and itself, and one passes back to even homology <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a>.</p>
+<p><em>The third part of Theorem A.</em> A component-preserving mutant is in particular a Conway mutant, so the comparison for turned pairs <a class="ext" href="../index.html#Bce1cb421">[2, Theorem IM 3.29]</a> gives equal dimensions in every bidegree. Two general steps complete the argument. Equal dimensions of Khovanov homology over \(\mathbb F_2\) imply that the formal brackets of the corresponding tangle diagrams without ends are homotopy equivalent. They also imply that the cohomologies for the Lee algebra are isomorphic, for any sign assignments. The reason is known from Khovanov (2004) and from Mackaay, Turner and Vaz (2005): over \(\mathbb F_2\), replacing \(X\) by \(X+1\) turns Lee homology without its filtration into Khovanov homology with the quantum degree forgotten. Both steps are used in the proof of <a class="own" href="#r-Be8b7de29">Theorem IM 3.5</a> and neither is set out here. The homotopy equivalence is therefore obtained from numerical information about the whole diagram. The proof does not construct it by comparing the two positions of the turned tangle, as Wehrli (2009) does.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-im-diagrams">[1]</a> supplies the language of diagrams: codes, orientations, signs of crossings and tangle diagrams. It defines Khovanov homology <a class="ext" href="../index.html#Bf8ace1ba">[1, Definition IM 1.9]</a>, the complexes for rank two algebras <a class="own" href="#r-B05caa58c">Definition IM 1.15</a> and the formal bracket over \(\mathbb F_2\) <a class="own" href="#r-Be671968c">Definition IM 1.26</a>. It is the source of Section 4, and its definitions are used at every later stage.</p>
+<p><a class="ext" href="../index.html#paper-im-odd">[3]</a> supplies the algebraic core of the formal proof, outlined in Section 5. It constructs the odd complex and its point model, proves Reidemeister's theorem for codes <a class="ext" href="../index.html#B573c6ade">[3, Theorem IM 2.15]</a>, and shows that odd homology is independent of the diagram <a class="own" href="#r-B2133ef90">Theorem IM 2.6</a>. It also proves that turning a disc with crossing signs kept preserves odd homology <a class="own" href="#r-Bd55c3118">Theorem IM 2.3</a>, and even homology where \(2=0\) <a class="own" href="#r-B8e64cdc2">Theorem IM 2.4</a>.</p>
+<p><a class="ext" href="../index.html#paper-im-mutation">[2]</a> supplies the geometry and the conclusion, outlined in Section 6. It defines links, mutation and diagrams of links in the 3-sphere, and turns links that differ by a half turn in a cylinder into codes that differ by a disc mutation <a class="ext" href="../index.html#B33ebb7e4">[2, Theorem IM 3.27]</a>. It outlines the formal proofs of Theorems A, B and C.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Khovanov homology and its invariance under Conway mutation</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-im-diagrams"><em>Khovanov homology of diagrams and Bar-Natan's cobordisms</em></a></li><li value="2"><a href="../index.html#paper-im-mutation"><em>Invariance of Khovanov homology under Conway mutation</em></a></li><li value="3"><a href="../index.html#paper-im-odd"><em>Odd Khovanov homology and mutation of codes</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bar-natan-khovanov-2002">Bar-Natan (2002), On Khovanov's categorification of the Jones polynomial. <a href="https://arxiv.org/abs/math/0201043">https://arxiv.org/abs/math/0201043</a></li><li id="lit-bar-natan-tangles-cobordisms">Bar-Natan (2005), Khovanov's homology for tangles and cobordisms. <a href="https://arxiv.org/abs/math/0410495">https://arxiv.org/abs/math/0410495</a></li><li id="lit-bloom-odd-khovanov-homology">Bloom (2009), Odd Khovanov homology is mutation invariant. <a href="https://arxiv.org/abs/0903.3746">https://arxiv.org/abs/0903.3746</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-hass-lagarias-pippenger-complexity">Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems. <a href="https://arxiv.org/abs/math/9807016">https://arxiv.org/abs/math/9807016</a></li><li id="lit-khovanov-link-homology-frobenius">Khovanov (2006), Link homology and Frobenius extensions. <a href="https://arxiv.org/abs/math/0411447">https://arxiv.org/abs/math/0411447</a></li><li id="lit-lawson-lipshitz-sarkar-burnside">Lawson, Lipshitz, Sarkar (2015), Khovanov homotopy type, Burnside category, and products. <a href="https://arxiv.org/abs/1505.00213">https://arxiv.org/abs/1505.00213</a></li><li id="lit-lipshitz-sarkar-khovanov-homotopy-type">Lipshitz, Sarkar (2011), A Khovanov stable homotopy type. <a href="https://arxiv.org/abs/1112.3932">https://arxiv.org/abs/1112.3932</a></li><li id="lit-ors-odd-khovanov-homology">Ozsváth, Rasmussen, Szabó (2013), Odd Khovanov homology. <a href="https://arxiv.org/abs/0710.4300">https://arxiv.org/abs/0710.4300</a></li><li id="lit-przytycki-search-different-links">Przytycki (2004), Search for different links with the same Jones' type polynomials: Ideas from graph theory and statistical mechanics. <a href="https://arxiv.org/abs/math/0405447">https://arxiv.org/abs/math/0405447</a></li><li id="lit-purcell-hyperbolic-knot-theory">Purcell (2020), Hyperbolic Knot Theory. <a href="https://arxiv.org/abs/2002.12652">https://arxiv.org/abs/2002.12652</a></li><li id="lit-wehrli-mutation-invariance-khovanov">Wehrli (2009), Mutation invariance of Khovanov homology over \(\mathbb{F}_2\). <a href="https://arxiv.org/abs/0904.3401">https://arxiv.org/abs/0904.3401</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Wehrli (2009), Mutation invariance of Khovanov homology over 𝔽₂ [presented 2007]</li><li>Bloom (2009), Odd Khovanov homology is mutation invariant [independently, mutation invariance]</li><li>Khovanov (1999), A categorification of the Jones polynomial [independence of the diagram]</li><li>Bloom (2009), Odd Khovanov homology is mutation invariant [independently]</li><li>Bloom (2009), Odd Khovanov homology is mutation invariant</li><li>Beier (2012), An integral lift, starting in odd Khovanov homology, of Szabó's spectral sequence [equivalence of types X and Y]</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

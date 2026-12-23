@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Quantum.Lattice.AutomorphicEquivalence.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Quantum.Lattice.AutomorphicEquivalence.Statements</h1><p class="quiet">3 declarations. <a href="../../library/Canon/Quantum/Lattice/AutomorphicEquivalence/Statements.lean">Lean file</a></p><section id="Quantum.Lattice.exists_spectralFlow_groundProjection"><h2>Spectral flow transports ground-state projections; its generator is a sum of superpolynomially decaying local terms</h2><p class="lean">statement <code>Quantum.Lattice.exists_spectralFlow_groundProjection</code></p><p>For every dimension, range, bound and gap there are an odd filter and a superpolynomially decreasing <code>f</code> such that the generator of that filter is a sum of local terms of norm at most <code>f n</code> in every finite volume with spectral gap <code>γ</code> above the ground energy. For every filter with transform <code>-i / ω</code> outside the gap, as minus the tail function of any weight is, the generator is self-adjoint and continuous, and the solution of its equation is unitary and carries the ground projection.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-finite-volume-spectral-flow-for-uniformly-gapped</dd><dt>Convention</dt><dd>a weight enters through its tail function, where this is integrable, as the single-integral form of the generator requires.</dd><dt>First proved or stated (we believe)</dt><dd>Hastings (2004), Lieb-Schultz-Mattis in higher dimensions [origin of the flow]; Osborne (2007), Simulating adiabatic evolution of gapped spin systems [exact version]; Bravyi, Hastings, Michalakis (2010), Topological quantum order: stability under local perturbations [spectral projections].</dd></dl><details><summary>Lean code <span class="count">40 lines</span></summary><pre><code>theorem exists_spectralFlow_groundProjection (ν : ℕ) (hν : 1 ≤ ν) (R C γ : ℝ) (hR : 0 ≤ R)
+    (hC : 0 &lt; C) (hγ : 0 &lt; γ) :
+    (∀ w : ℝ → ℝ, IsWeight γ w → MeasureTheory.Integrable (SpectralFlow.filter w) →
+      ∀ ω : ℝ, γ ≤ |ω| → ∫ t, ((-SpectralFlow.filter w t : ℝ) : ℂ) *
+        Complex.exp (Complex.I * ω * t) = -Complex.I / ω) ∧
+    ∃ (W : ℝ → ℝ) (f : ℕ → ℝ), (∀ t, W (-t) = -W t) ∧ MeasureTheory.Integrable W ∧
+      (∀ ω : ℝ, γ ≤ |ω| → ∫ t, (W t : ℂ) * Complex.exp (Complex.I * ω * t) = -Complex.I / ω) ∧
+      (∀ n, 0 ≤ f n) ∧
+      (∀ k : ℕ, 1 ≤ k → Tendsto (fun n : ℕ =&gt; (n : ℝ) ^ k * f n) atTop (𝓝 0)) ∧
+      ∀ (d : (Fin ν → ℤ) → ℕ), (∀ x, 1 ≤ d x) →
+      ∀ (Φ : ℝ → ∀ X : Finset (Fin ν → ℤ), VolumeOp d X),
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ X, IsSelfAdjoint (Φ s X)) →
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ X : Finset (Fin ν → ℤ),
+        (∃ x ∈ X, ∃ y ∈ X, R &lt; dist x y) → Φ s X = 0) →
+      (∀ X, ContDiffOn ℝ 1 (fun s =&gt; Φ s X) (Icc 0 1)) →
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ X,
+        ‖Φ s X‖ ≤ C ∧ ‖derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s‖ ≤ C) →
+      ∀ Λ : Finset (Fin ν → ℤ),
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ e ∈ spectrum ℝ (volumeHamiltonian (Φ s) Λ),
+        e ≠ sInf (spectrum ℝ (volumeHamiltonian (Φ s) Λ)) →
+          sInf (spectrum ℝ (volumeHamiltonian (Φ s) Λ)) + γ ≤ e) →
+      (∀ W' : ℝ → ℝ, MeasureTheory.Integrable W' →
+        (∀ ω : ℝ, γ ≤ |ω| → ∫ t, (W' t : ℂ) * Complex.exp (Complex.I * ω * t) = -Complex.I / ω) →
+        ∀ D : ℝ → VolumeOp d Λ, (∀ s, D s = generator W' (volumeHamiltonian (Φ s) Λ)
+          (volumeHamiltonian (fun X =&gt; derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s) Λ)) →
+        (∀ s ∈ Icc (0 : ℝ) 1, IsSelfAdjoint (D s)) ∧ ContinuousOn D (Icc 0 1) ∧
+        (∃ U, IsPropagator D 0 U) ∧
+        ∀ U, IsPropagator D 0 U →
+          (∀ V : ℝ → VolumeOp d Λ, V 0 = 1 → (∀ s ∈ Icc (0 : ℝ) 1,
+            HasDerivWithinAt V ((-Complex.I) • (D s * V s)) (Icc 0 1) s) → EqOn V U (Icc 0 1)) ∧
+          ∀ s ∈ Icc (0 : ℝ) 1, U s ∈ unitary (VolumeOp d Λ) ∧
+            (groundSpace (volumeHamiltonian (Φ s) Λ)).starProjection =
+              U s * (groundSpace (volumeHamiltonian (Φ 0) Λ)).starProjection * star (U s)) ∧
+      ∀ D : ℝ → VolumeOp d Λ, (∀ s, D s = generator W (volumeHamiltonian (Φ s) Λ)
+        (volumeHamiltonian (fun X =&gt; derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s) Λ)) →
+      ∀ s ∈ Icc (0 : ℝ) 1, ∃ Ψ : Λ → ℕ → VolumeOp d Λ,
+        (∀ x n, IsSelfAdjoint (Ψ x n) ∧ ‖Ψ x n‖ ≤ f n ∧
+          ∃ a, Ψ x n = includeOp (Finset.filter_subset (fun y =&gt; dist (x : Fin ν → ℤ) y ≤ n) Λ) a) ∧
+        HasSum (fun p : Λ × ℕ =&gt; Ψ p.1 p.2) (D s) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Conventions. The lattice is ℤ<sup>ν</sup>. dist on sites is the sup distance max<sub>i</sub> |x<sub>i</sub> − y<sub>i</sub>|. [0,1] is the closed interval. H(s) = <code>volumeHamiltonian</code> (Φ s) Λ. H'(s) = <code>volumeHamiltonian</code> (X ↦ Φ'(s,X)) Λ, where Φ'(s,X) is the derivative of r ↦ Φ r X within [0,1] at s. σ(·) is the real <code>spectrum</code>. inf σ is sInf, which is 0 if the set is empty or unbounded below. Here <code>VolumeOp</code> d Λ is used as the type of continuous linear endomorphisms of a finite-dimensional EuclideanSpace, because <code>groundSpace</code> is applied to its elements. P(s) is the orthogonal (star) projection onto <code>groundSpace</code> H(s). Arguments: a natural ν with 1 ≤ ν, and reals R, C, γ with R ≥ 0, C &gt; 0, γ &gt; 0. Conclusion: a conjunction of two parts. Part 1. For every w : ℝ → ℝ with <code>IsWeight</code> γ w such that <code>filter</code> w is integrable, and every real ω with γ ≤ |ω|: ∫ (−<code>filter</code> w (t)) e<sup>iωt</sup> dt = −i/ω. Part 2. There exist W : ℝ → ℝ and f : ℕ → ℝ, chosen before any d, Φ, Λ, such that: - W is odd and integrable; - ∫ W(t) e<sup>iωt</sup> dt = −i/ω whenever γ ≤ |ω|; - f n ≥ 0 for all n; - n<sup>k</sup>·f(n) → 0 as n → ∞, for every natural k ≥ 1. Furthermore, fix the following data and hypotheses: - d : ℤ<sup>ν</sup> → ℕ with d x ≥ 1 for every x (site-dependent); - Φ assigning to each real s and each finite X an element of <code>VolumeOp</code> d X;</p><ul><li>Φ s X is self-adjoint for s in [0,1]; - Φ s X = 0 whenever s is in [0,1] and X contains x, y with R &lt; dist x y;</li><li>s ↦ Φ s X is C¹ on [0,1] for every X; - ‖Φ s X‖ ≤ C and ‖Φ'(s,X)‖ ≤ C for s in [0,1] and all X; - a finite Λ such that for every s in [0,1], every e in σ(H(s)) with e ≠ inf σ(H(s)) satisfies inf σ(H(s)) + γ ≤ e. Then two statements hold. (A) Take any integrable W' : ℝ → ℝ with ∫ W'(t) e<sup>iωt</sup> dt = −i/ω for |ω| ≥ γ (W' need not be odd or decaying). Take any D : ℝ → <code>VolumeOp</code> d Λ with D s = <code>generator</code> W' (H(s)) (H'(s)) for all real s. Then: - D s is self-adjoint for s in [0,1]; - D is continuous on [0,1]; - some U satisfies <code>IsPropagator</code> D 0 U; - for every such U:</li><li>every V : ℝ → <code>VolumeOp</code> d Λ with V 0 = 1 and derivative of V within [0,1] at s equal to −i·(D s · V s) for all s in [0,1] agrees with U on [0,1];</li><li>for each s in [0,1], U s is unitary and P(s) = U s · P(0) · (U s)*.</li></ul><p>(B) Take any D with D s = <code>generator</code> W (H(s)) (H'(s)) for all real s, using the W chosen above, and any s in [0,1]. Then there is Ψ assigning to each site x of Λ and each natural n an element Ψ x n of <code>VolumeOp</code> d Λ such that: - each Ψ x n is self-adjoint; - ‖Ψ x n‖ ≤ f n; - Ψ x n equals <code>includeOp</code> of some operator on {y ∈ Λ : dist x y ≤ n}, the intersection of Λ with the sup-metric ball of radius n around x;</p><ul><li>the family (x, n) ↦ Ψ x n, indexed by Λ × ℕ, is summable with sum D s (HasSum, i.e. unconditional convergence).</li></ul><p>Not required. The decay of f is only faster than every polynomial; no stretched-exponential rate is given. The local regions are sup-metric balls. R, C, γ are fixed before W and f, so W and f may depend on them and on ν, but not on d, Φ or Λ. The W of Part 2 is not asserted to have any pointwise decay. The gap hypothesis only says that every spectral value other than the infimum is at least γ above it; the bottom value may be degenerate. The uniqueness statement in (A) is stated only for V starting at 0.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/automorphic-equivalence-gapped-phases.html">Spectral flow and automorphic equivalence of gapped phases</a></li></ul></details></section><section id="Quantum.Lattice.norm_commutator_spectralFlow_le"><h2>Lieb–Robinson bound for the finite-volume spectral flow with stretched exponential decay</h2><p class="lean">statement <code>Quantum.Lattice.norm_commutator_spectralFlow_le</code></p><p>Even weights of stretched exponential decay exist, and for each of them the spectral flow of a finite-range family obeys a Lieb–Robinson bound with the same kind of decay, uniformly in the volume and the parameter. The unitaries of the flow solve <code>U&#x27; = i D U</code>, so they are the propagators of <code>-D</code>.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-quasi-locality-of-the-spectral-flow-liebrobinson</dd><dt>First proved or stated (we believe)</dt><dd>Osborne (2007), Simulating adiabatic evolution of gapped spin systems [decay faster than any power]; Hastings (2010), Quasi-adiabatic continuation for disordered systems: applications to correlations, Lieb-Schultz-Mattis, and Hall conductance [almost exponential decay]; Bachmann, Michalakis, Nachtergaele, Sims (2011), Automorphic equivalence within gapped phases of quantum lattice systems [general form].</dd></dl><pre><code>theorem norm_commutator_spectralFlow_le (ν : ℕ) (hν : 1 ≤ ν) (N : ℕ) (hN : 2 ≤ N) (R M γ : ℝ)
+    (hR : 0 ≤ R) (hM : 0 &lt; M) (hγ : 0 &lt; γ) :
+    (∃ w : ℝ → ℝ, IsWeight γ w ∧ (∀ t, w (-t) = w t) ∧ ∃ K &gt; 0, ∃ η &gt; 0, ∀ t,
+      |w t| ≤ K * Real.exp (-η * |t| / Real.log (Real.exp 1 + |t|) ^ 2)) ∧
+    ∀ w : ℝ → ℝ, IsWeight γ w → (∀ t, w (-t) = w t) →
+      (∃ K &gt; 0, ∃ η &gt; 0, ∀ t,
+        |w t| ≤ K * Real.exp (-η * |t| / Real.log (Real.exp 1 + |t|) ^ 2)) →
+    ∃ C &gt; 0, ∃ c &gt; 0, ∀ Φ : ℝ → ∀ X : Finset (Fin ν → ℤ), VolumeOp (fun _ =&gt; N) X,
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ X, IsSelfAdjoint (Φ s X)) →
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ X : Finset (Fin ν → ℤ),
+        (∃ x ∈ X, ∃ y ∈ X, R &lt; ∑ i, |((x i - y i : ℤ) : ℝ)|) → Φ s X = 0) →
+      (∀ X, ContDiffOn ℝ 1 (fun s =&gt; Φ s X) (Icc 0 1)) →
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ X,
+        ‖Φ s X‖ ≤ M ∧ ‖derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s‖ ≤ M) →
+    ∀ Λ : Finset (Fin ν → ℤ), ∀ D : ℝ → VolumeOp (fun _ =&gt; N) Λ,
+      (∀ s, D s = generator (SpectralFlow.filter w) (volumeHamiltonian (Φ s) Λ)
+        (volumeHamiltonian (fun X =&gt; derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s) Λ)) →
+      (∀ s ∈ Icc (0 : ℝ) 1, IsSelfAdjoint (D s)) ∧ (∃ U, IsPropagator (-D) 0 U) ∧
+      (∀ U V, IsPropagator (-D) 0 U → IsPropagator (-D) 0 V → EqOn U V (Icc 0 1)) ∧
+      ∀ U, IsPropagator (-D) 0 U → ∀ s ∈ Icc (0 : ℝ) 1, U s ∈ unitary (VolumeOp (fun _ =&gt; N) Λ) ∧
+      ∀ (X Y : Finset (Fin ν → ℤ)) (hX : X ⊆ Λ) (hY : Y ⊆ Λ), Disjoint X Y →
+      ∀ (A : VolumeOp (fun _ =&gt; N) X) (B : VolumeOp (fun _ =&gt; N) Y),
+        ‖flow (SpectralFlow.filter w) (fun r =&gt; volumeHamiltonian (Φ r) Λ) 0 s (includeOp hX A) *
+              includeOp hY B - includeOp hY B *
+            flow (SpectralFlow.filter w) (fun r =&gt; volumeHamiltonian (Φ r) Λ) 0 s
+                (includeOp hX A)‖ ≤
+          C * ‖A‖ * ‖B‖ * ∑ x ∈ X, ∑ y ∈ Y,
+            Real.exp (-c * (∑ i, |((x i - y i : ℤ) : ℝ)|) /
+              Real.log (Real.exp 1 + ∑ i, |((x i - y i : ℤ) : ℝ)|) ^ 2) :=
+  sorry</code></pre><details><summary>In English</summary><p>Fix integers ν ≥ 1 and N ≥ 2, and reals R ≥ 0, M &gt; 0, γ &gt; 0. The lattice is Z<sup>ν</sup> with N-dimensional sites. Distances |x-y| are ℓ1. Put h(r) = r/(log(e+r))<sup>2</sup>.</p><p>First, there is an even real function w satisfying <a href="../d/Canon.Quantum.Lattice.SpectralFlow.html#Quantum.SpectralFlow.IsWeight"><code>Quantum.SpectralFlow.IsWeight</code></a> for γ, with |w(t)| ≤ K exp(-η h(|t|)) for some K, η &gt; 0 and all t.</p><p>Second, for every such w there are C, c &gt; 0 for which the following holds. Let Φ(s) be any family of interactions, with terms Φ(s,X) in <a href="../d/Canon.Quantum.Lattice.Interaction.html#Quantum.Lattice.VolumeOp"><code>Quantum.Lattice.VolumeOp</code></a> for finite X. For s in [0,1], the terms are self-adjoint and vanish if X contains two points at distance greater than R. Each term is C<sup>1</sup> in s on [0,1]. The terms and their derivatives within [0,1] have norm at most M. Let Λ be any finite volume, and let H(s) be its <a href="../d/Canon.Quantum.Lattice.Interaction.html#Quantum.Lattice.volumeHamiltonian"><code>Quantum.Lattice.volumeHamiltonian</code></a>. Let D(s) be the <a href="../d/Canon.Quantum.Lattice.SpectralFlow.html#Quantum.SpectralFlow.generator"><code>Quantum.SpectralFlow.generator</code></a> built from the filter <a href="../d/Canon.Quantum.Lattice.SpectralFlow.html#Quantum.SpectralFlow.filter"><code>Quantum.SpectralFlow.filter</code></a> of w, from H(s), and from the volume Hamiltonian of the differentiated terms.</p><p>Then D(s) is self-adjoint for s in [0,1]. A propagator of -D starting at 0, in the sense of <a href="../d/Canon.Quantum.Lattice.SpectralFlow.html#Quantum.SpectralFlow.IsPropagator"><code>Quantum.SpectralFlow.IsPropagator</code></a>, exists. It is unique on [0,1] and unitary there. For s in [0,1], disjoint X, Y ⊆ Λ, and operators A on X and B on Y, embed both in Λ by <a href="../d/Canon.Quantum.Lattice.Interaction.html#Quantum.Lattice.includeOp"><code>Quantum.Lattice.includeOp</code></a>. Apply to A the <a href="../d/Canon.Quantum.Lattice.SpectralFlow.html#Quantum.SpectralFlow.flow"><code>Quantum.SpectralFlow.flow</code></a> of the filter and the path H, from 0 to s. The commutator of the result with B has norm at most C ‖A‖ ‖B‖ times the sum over x in X and y in Y of exp(-c h(|x-y|)).</p><p>The constants C and c may depend on ν, N, R, M, γ and w, but not on Φ, Λ, s, X, Y, A or B. No spectral gap of H(s) is assumed; γ enters only through the weight. Translation invariance is not required. The bound is stated for the flow, without writing it as conjugation by the propagator.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/automorphic-equivalence-gapped-phases.html">Spectral flow and automorphic equivalence of gapped phases</a></li></ul></details></section><section id="Quantum.Lattice.exists_limit_spectralFlow_bijOn_limitStates"><h2>infinite-volume spectral flow and transport of limit states</h2><p class="lean">statement <code>Quantum.Lattice.exists_limit_spectralFlow_bijOn_limitStates</code></p><p>Along a uniformly gapped path the finite-volume spectral flows converge to a continuous cocycle of automorphisms of the quasi-local algebra, which carries the limits of low-energy states at the parameter <code>0</code> bijectively onto those at <code>s</code>; these limits are ground states. The text's unitaries solve <code>U&#x27; = -i D U</code>, so its flow is that of <code>-W</code>, which has transform <code>i / ω</code>.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-spectral-flow-automorphisms-in-infinite-volume-a</dd><dt>First proved or stated (we believe)</dt><dd>Bachmann, Michalakis, Nachtergaele, Sims (2011), Automorphic equivalence within gapped phases of quantum lattice systems.</dd></dl><details><summary>Lean code <span class="count">53 lines</span></summary><pre><code>theorem exists_limit_spectralFlow_bijOn_limitStates (ν : ℕ) (hν : 1 ≤ ν) (d : ℕ) (hd : 2 ≤ d)
+    (Φ : ℝ → ∀ X : Finset (Fin ν → ℤ), VolumeOp (fun _ =&gt; d) X)
+    (hsa : ∀ s ∈ Icc (0 : ℝ) 1, ∀ X, IsSelfAdjoint (Φ s X))
+    (hrange : ∃ R, ∀ s ∈ Icc (0 : ℝ) 1, ∀ X : Finset (Fin ν → ℤ),
+      (∃ x ∈ X, ∃ y ∈ X, R &lt; dist x y) → Φ s X = 0)
+    (hdiff : ∀ X, ContDiffOn ℝ 1 (fun s =&gt; Φ s X) (Icc 0 1))
+    (hbd : ∃ C, ∀ s ∈ Icc (0 : ℝ) 1, ∀ X,
+      ‖Φ s X‖ ≤ C ∧ ‖derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s‖ ≤ C)
+    (Λ : ℕ → Finset (Fin ν → ℤ)) (hΛ : Monotone Λ) (hΛ' : ∀ x, ∃ n, x ∈ Λ n)
+    (γ : ℝ) (hγ : 0 &lt; γ) (μ : ℕ → ℝ → ℝ) (ε : ℕ → ℝ)
+    (hμ : ∀ n, ContinuousOn (μ n) (Icc 0 1)) (hε : ∀ n, 0 ≤ ε n)
+    (hε' : Tendsto ε atTop (𝓝 0))
+    (hgap : ∀ n, ∀ s ∈ Icc (0 : ℝ) 1,
+      sInf (spectrum ℝ (volumeHamiltonian (Φ s) (Λ n))) ≤ μ n s ∧
+      μ n s ≤ sInf (spectrum ℝ (volumeHamiltonian (Φ s) (Λ n))) + ε n ∧
+      Disjoint (spectrum ℝ (volumeHamiltonian (Φ s) (Λ n))) (Ioo (μ n s) (μ n s + γ))) :
+    (∃ W : ℝ → ℝ, (∀ t, W (-t) = -W t) ∧ MeasureTheory.Integrable W ∧
+      (∀ ω : ℝ, γ ≤ |ω| → ∫ t, (W t : ℂ) * Complex.exp (Complex.I * ω * t) = -Complex.I / ω) ∧
+      ∃ C &gt; 0, ∃ c &gt; 0, ∀ t, |W t| ≤ C * Real.exp (-c * |t| / Real.log (2 + |t|) ^ 2)) ∧
+    (∃ (A : Type) (_ : CStarAlgebra A)
+      (ι : ∀ X : Finset (Fin ν → ℤ), VolumeOp (fun _ =&gt; d) X →⋆ₐ[ℂ] A),
+        IsQuasiLocalAlgebra (fun _ =&gt; d) ι) ∧
+    ∀ W : ℝ → ℝ, (∀ t, W (-t) = -W t) → MeasureTheory.Integrable W →
+      (∀ ω : ℝ, γ ≤ |ω| → ∫ t, (W t : ℂ) * Complex.exp (Complex.I * ω * t) = -Complex.I / ω) →
+      (∃ C &gt; 0, ∃ c &gt; 0, ∀ t, |W t| ≤ C * Real.exp (-c * |t| / Real.log (2 + |t|) ^ 2)) →
+    ∀ (A : Type) [CStarAlgebra A]
+      (ι : ∀ X : Finset (Fin ν → ℤ), VolumeOp (fun _ =&gt; d) X →⋆ₐ[ℂ] A)
+      (hι : IsQuasiLocalAlgebra (fun _ =&gt; d) ι),
+    ∀ D : ∀ n, ℝ → VolumeOp (fun _ =&gt; d) (Λ n),
+      (∀ n s, D n s = generator W (volumeHamiltonian (Φ s) (Λ n))
+        (volumeHamiltonian (fun X =&gt; derivWithin (fun r =&gt; Φ r X) (Icc 0 1) s) (Λ n))) →
+    (∃ U : ∀ n, ℝ → ℝ → VolumeOp (fun _ =&gt; d) (Λ n),
+      ∀ n, ∀ s ∈ Icc (0 : ℝ) 1, IsPropagator (D n) s (U n s)) ∧
+    (∀ n, ∀ s ∈ Icc (0 : ℝ) 1, ∀ U V, IsPropagator (D n) s U → IsPropagator (D n) s V →
+      EqOn U V (Icc 0 1)) ∧
+    ∀ U : ∀ n, ℝ → ℝ → VolumeOp (fun _ =&gt; d) (Λ n),
+      (∀ n, ∀ s ∈ Icc (0 : ℝ) 1, IsPropagator (D n) s (U n s)) →
+    (∀ n, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
+      U n s t ∈ unitary (VolumeOp (fun _ =&gt; d) (Λ n))) ∧
+    ∀ S : ℝ → Set (A →ₗ[ℂ] ℂ),
+      (∀ s, S s = limitStates hι (Φ s) Λ fun n =&gt; Iic (μ n s)) →
+    (∀ s ∈ Icc (0 : ℝ) 1, ∀ ω ∈ S s, IsGroundState ι (Φ s) ω) ∧
+    ∃ α : ℝ → ℝ → A ≃⋆ₐ[ℂ] A,
+      (∀ a : A, TendstoUniformlyOn
+        (fun n (p : ℝ × ℝ) =&gt; flow (-W) (fun r =&gt; ι (Λ n) (volumeHamiltonian (Φ r) (Λ n))) p.1 p.2 a)
+        (fun p =&gt; α p.1 p.2 a) atTop (Icc 0 1 ×ˢ Icc 0 1)) ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ a, α s s a = a) ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, ∀ r ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
+        α s t a = α s r (α r t a)) ∧
+      (∀ a : A, ContinuousOn (fun p : ℝ × ℝ =&gt; α p.1 p.2 a) (Icc 0 1 ×ˢ Icc 0 1)) ∧
+      ∀ s ∈ Icc (0 : ℝ) 1,
+        BijOn (fun ω : A →ₗ[ℂ] ℂ =&gt; ω ∘ₗ (α 0 s).toAlgEquiv.toLinearMap) (S 0) (S s) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let ν ≥ 1 and d ≥ 2 be natural numbers. For each real s, let Φ(s) assign to every finite subset X of Z<sup>ν</sup> an operator Φ(s, X) in <code>VolumeOp</code> of X, with the constant d at every site.</p><p>Assume the following about Φ.</p><ul><li>For s in [0,1], every Φ(s, X) is self-adjoint.</li><li>There is a real R such that, for all s in [0,1], Φ(s, X) = 0 whenever X contains two points at sup-distance greater than R.</li><li>For each X, the map s ↦ Φ(s, X) is continuously differentiable on [0,1].</li><li>There is a constant C that bounds the norms of Φ(s, X) and of its s-derivative within [0,1], for all s in [0,1] and all X.</li></ul><p>Let Λ<sub>n</sub> be an increasing sequence of finite subsets of Z<sup>ν</sup> such that every point lies in some Λ<sub>n</sub>. Write H<sub>n</sub>(s) for the <code>volumeHamiltonian</code> of Φ(s) on Λ<sub>n</sub>. Let γ &gt; 0, let μ<sub>n</sub> be real functions continuous on [0,1], and let ε<sub>n</sub> ≥ 0 be reals tending to 0. Assume that for every n and every s in [0,1], with E<sub>n</sub>(s) the infimum of the real spectrum of H<sub>n</sub>(s), we have E<sub>n</sub>(s) ≤ μ<sub>n</sub>(s) ≤ E<sub>n</sub>(s) + ε<sub>n</sub>, and the spectrum of H<sub>n</sub>(s) does not meet the open interval (μ<sub>n</sub>(s), μ<sub>n</sub>(s) + γ).</p><p>Call a function W from the reals to the reals admissible if it satisfies these conditions.</p><ul><li>W is odd and integrable.</li><li>The integral of W(t) exp(iωt) over t equals -i/ω for every real ω with |ω| ≥ γ.</li><li>There are C &gt; 0 and c &gt; 0 with |W(t)| ≤ C exp(-c|t| / (log(2 + |t|))<sup>2</sup>) for all t.</li></ul><p>Then an admissible W exists. There also exist a unital C*-algebra A and star-algebra homomorphisms ι<sub>X</sub> from the operators on each finite X into A that satisfy <code>IsQuasiLocalAlgebra</code>.</p><p>Moreover, take any admissible W and any such A and ι. Let D<sub>n</sub>(s) be the <code>generator</code> with filter W formed from H<sub>n</sub>(s) and the <code>volumeHamiltonian</code> on Λ<sub>n</sub> of the s-derivative of Φ within [0,1]. Then the following hold.</p><ul><li>For every n and every s in [0,1], there is a propagator of D<sub>n</sub> based at s in the sense of <code>IsPropagator</code>, and any two such propagators agree on [0,1].</li><li>For any choice of such propagators U<sub>n</sub>(s, ·), the operator U<sub>n</sub>(s, t) is unitary for all n and all s, t in [0,1].</li><li>Let S(s) be the set <code>limitStates</code> for Φ(s), the volumes Λ<sub>n</sub> and the energy sets (-∞, μ<sub>n</sub>(s)]. For s in [0,1], every element of S(s) is a ground state for Φ(s) in the sense of <code>IsGroundState</code>.</li><li>There is a family of star-algebra automorphisms α(s, t) of A, indexed by real s and t, with the four properties below.</li></ul><ul><li class="n">1. For each a in A, the <code>flow</code> with filter -W along the path r ↦ ι(H<sub>n</sub>(r)), from s to t and applied to a, converges to α(s, t)(a) as n tends to infinity, uniformly in (s, t) in [0,1] × [0,1].</li><li class="n">2. For s, r, t in [0,1], α(s, s) is the identity and α(s, t) = α(s, r) ∘ α(r, t).</li><li class="n">3. For each a in A, the map (s, t) ↦ α(s, t)(a) is continuous on [0,1] × [0,1].</li><li class="n">4. For each s in [0,1], the map ω ↦ ω ∘ α(0, s) is a bijection from S(0) onto S(s).</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/automorphic-equivalence-gapped-phases.html">Spectral flow and automorphic equivalence of gapped phases</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

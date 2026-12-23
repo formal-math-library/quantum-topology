@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.KhovanovRozansky.Rasmussen.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.KhovanovRozansky.Rasmussen.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/KhovanovRozansky/Rasmussen/Statements.lean">Lean file</a></p><section id="KhovanovRozansky.rasmussen_spectral_sequence"><h2>rasmussen's spectral sequence from triply graded to sl(n) link homology</h2><p class="lean">statement <code>KhovanovRozansky.rasmussen_spectral_sequence</code></p><p><b>Rasmussen's spectral sequence.</b> Let <code>n ≥ 1</code>. For every braid word <code>w</code> on <code>m</code> strands, with closed braid <code>D</code>, let <code>C(n, D)</code> be Rasmussen's filtered complex <code>filteredComplex n w</code>: a filtered complex of rational vector spaces with a homological degree <code>i</code> and a quantum degree <code>j</code>. Its differential is the map of <code>H⁺(D)</code> induced by <code>d₋ + d<sub>v</sub></code>, and its filtration has finite length. The page <code>E<sub>k</sub><sup>i,j</sup></code> of the spectral sequence of this filtration is the sum over the filtration degrees <code>p</code> of the terms <code>E<sub>k</sub><sup>p</sup></code> at the bidegree <code>(i, j)</code>. The differential <code>d<sub>k</sub></code> induced by the differential of <code>C(n, D)</code> raises <code>p</code> by <code>k</code> and <code>i</code> by one and preserves <code>j</code>, and at every term the kernel of the outgoing <code>d<sub>k</sub></code> modulo the image of the incoming <code>d<sub>k</sub></code> is isomorphic to the term of <code>E_(k+1)</code> in the same degrees. The page <code>E<sub>2</sub><sup>i,j</sup></code> is isomorphic to the triply graded homology of the Rouquier complex of <code>w</code> in the homological degree <code>i</code> and the quantum degree <code>j</code> of the bigrading to which its triple grading collapses. The spectral sequence converges, the limit page <code>E<sub>∞</sub><sup>i,j</sup></code> is isomorphic to the homology of <code>C(n, D)</code> in bidegree <code>(i, j)</code>, and that homology is isomorphic to the <code>sl(n)</code> homology <code>Hₙ<sup>i,j</sup></code> of the diagram <code>D</code> of the closed braid, oriented along the braid. Finally, if the braids of two braid words have closures that are equivalent as oriented links, that is, isotopic after a renumbering of the components, their pages <code>E<sub>k</sub><sup>i,j</sup></code> are isomorphic for every <code>k ≥ 2</code> and all <code>i</code>, <code>j</code>.</p><p>The filtration degree is minus the <code>a</code>-exponent, which moves in steps of two, so the pages <code>1</code> and <code>2</code> agree and the pages <code>2k - 1</code> and <code>2k</code> are the term that Rasmussen, filtering in steps of one, calls <code>E<sub>k</sub></code>.</p><dl><dt>Catalogue</dt><dd>qt-thm-newst-079</dd><dt>Convention</dt><dd><code>C(n, D)</code> is Rasmussen's <code>(H⁺(D), d₋* + d<sub>v</sub>*)</code>, filtered by minus the <code>a</code>-exponent in steps of two, so pages <code>1</code>, <code>2</code> agree.</dd><dt>First proved or stated (we believe)</dt><dd>Rasmussen (2006), Some differentials on Khovanov-Rozansky homology; Khovanov (2005), Triply-graded link homology and Hochschild homology of Soergel bimodules.</dd></dl><details><summary>Lean code <span class="count">69 lines</span></summary><pre><code>theorem rasmussen_spectral_sequence (n : ℕ) (hn : 1 ≤ n) :
+    (∀ (m : ℕ) (w : List (Fin (m - 1) × Bool)),
+      Rasmussen.IsInducedDifferential n w (Rasmussen.filteredComplex n w).differential ∧
+      (Rasmussen.filteredComplex n w).HasFiniteLength ∧
+      (∀ k i j p : ℤ,
+        Nonempty ((↥(LinearMap.ker (FilteredComplex.pageDifferential
+            (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 2, j))
+            (Rasmussen.filteredComplex n w).differential_comp_self
+            (Rasmussen.filteredComplex n w).differential_comp_self k (p + k))) ⧸
+          (LinearMap.range (FilteredComplex.pageDifferential
+            (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            ((Rasmussen.filteredComplex n w).piece (i - 2, j))
+            ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 1, j))
+            (Rasmussen.filteredComplex n w).differential_comp_self
+            (Rasmussen.filteredComplex n w).differential_comp_self k p)).submoduleOf _) ≃ₗ[ℚ]
+          FilteredComplex.page (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 1, j)) (k + 1) (p + k))) ∧
+      (∀ i j : ℤ, Nonempty ((DirectSum ℤ fun p =&gt;
+          FilteredComplex.page (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 1, j)) 2 p) ≃ₗ[ℚ]
+        Rasmussen.collapsedHHH n w i j)) ∧
+      (∀ i j : ℤ,
+        FilteredComplex.Converges (Rasmussen.filteredComplex n w).differential
+          (Rasmussen.filteredComplex n w).differential
+          ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+          ((Rasmussen.filteredComplex n w).piece (i, j))
+          ((Rasmussen.filteredComplex n w).piece (i + 1, j)) ∧
+        Nonempty ((DirectSum ℤ fun p =&gt;
+          FilteredComplex.pageInfty (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 1, j)) p) ≃ₗ[ℚ]
+          Rasmussen.homology n w i j) ∧
+        Nonempty (Rasmussen.homology n w i j ≃ₗ[ℚ]
+          linkHomology n (Braid.closureDiagram w) (Braid.closureOrientation w) i j))) ∧
+    ∀ (m m' c : ℕ) (w : List (Fin (m - 1) × Bool)) (w' : List (Fin (m' - 1) × Bool))
+      (L L' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) c),
+      Braid.IsClosure (Braid.BraidGroup.mk m (FreeGroup.mk w)) L →
+      Braid.IsClosure (Braid.BraidGroup.mk m' (FreeGroup.mk w')) L' → L.Equivalent L' →
+      ∀ k : ℤ, 2 ≤ k → ∀ i j : ℤ,
+        Nonempty ((DirectSum ℤ fun p =&gt;
+          FilteredComplex.page (Rasmussen.filteredComplex n w).differential
+            (Rasmussen.filteredComplex n w).differential
+            ((Rasmussen.filteredComplex n w).piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w).piece (i, j))
+            ((Rasmussen.filteredComplex n w).piece (i + 1, j)) k p) ≃ₗ[ℚ]
+        DirectSum ℤ fun p =&gt;
+          FilteredComplex.page (Rasmussen.filteredComplex n w').differential
+            (Rasmussen.filteredComplex n w').differential
+            ((Rasmussen.filteredComplex n w').piece (i - 1, j))
+            ((Rasmussen.filteredComplex n w').piece (i, j))
+            ((Rasmussen.filteredComplex n w').piece (i + 1, j)) k p) := sorry</code></pre></details><details><summary>In English</summary><p>Let n be a natural number with n at least 1. The statement has two parts. All isomorphisms below are rational linear isomorphisms, and only their existence is asserted.</p><p>First part. Let m be any natural number, and let w be any braid word on m strands, given as a finite list of pairs of an index in <code>Fin (m - 1)</code> and a Boolean. Let C be the filtered complex <code>Rasmussen.filteredComplex n w</code>. For integers k, i, j and p, write E<sub>k</sub><sup>p</sup>(i, j) for the term given by <a href="../d/Canon.Homology.SpectralSequence.html#FilteredComplex.page"><code>FilteredComplex.page</code></a> on page k in filtration degree p, formed from the pieces of C in bidegrees (i - 1, j), (i, j) and (i + 1, j). Then the following hold.</p><ul><li class="n">(1) The differential of C satisfies <code>Rasmussen.IsInducedDifferential</code> for n and w.</li><li class="n">(2) The filtered complex C has finite length, in the sense of <code>HasFiniteLength</code>.</li><li class="n">(3) For all integers k, i, j and p, consider the page differentials given by <a href="../d/Canon.Homology.SpectralSequence.html#FilteredComplex.pageDifferential"><code>FilteredComplex.pageDifferential</code></a>. Take the kernel of the differential from E<sub>k</sub><sup>(p+k)</sup>(i, j) to E<sub>k</sub><sup>(p+2k)</sup>(i + 1, j). Its quotient by the image of the differential from E<sub>k</sub><sup>p</sup>(i - 1, j) to E<sub>k</sub><sup>(p+k)</sup>(i, j), regarded as a submodule of that kernel, is isomorphic to E_(k+1)<sup>(p+k)</sup>(i, j).</li><li class="n">(4) For all integers i and j, the direct sum over all integers p of E<sub>2</sub><sup>p</sup>(i, j) is isomorphic to <code>Rasmussen.collapsedHHH n w i j</code>.</li><li class="n">(5) For all integers i and j, the spectral sequence at bidegree (i, j) converges in the sense of <a href="../d/Canon.Homology.SpectralSequence.html#FilteredComplex.Converges"><code>FilteredComplex.Converges</code></a>. The direct sum over all integers p of the limit terms given by <a href="../d/Canon.Homology.SpectralSequence.html#FilteredComplex.pageInfty"><code>FilteredComplex.pageInfty</code></a> at (i, j) is isomorphic to <code>Rasmussen.homology n w i j</code>. That homology is isomorphic to the link homology <code>linkHomology</code> for n, in bidegree (i, j), of the diagram <code>Braid.closureDiagram w</code> with the orientation <code>Braid.closureOrientation w</code>.</li></ul><p>Second part. Let m, m' and c be natural numbers, let w be a braid word on m strands, and let w' be a braid word on m' strands. Let L and L' be links with c components in Euclidean 3-space. Suppose that L is a closure of the braid represented by w, that L' is a closure of the braid represented by w', and that L is equivalent to L' in the sense of <code>Equivalent</code>. Then for every integer k at least 2 and all integers i and j, the direct sum over all integers p of the terms E<sub>k</sub><sup>p</sup>(i, j) for w is isomorphic to the corresponding direct sum for w'.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/khovanov-rozansky.html">Khovanov–Rozansky sl(n) and HOMFLY-PT link homologies</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

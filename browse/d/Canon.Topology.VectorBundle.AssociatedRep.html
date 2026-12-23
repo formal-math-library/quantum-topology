@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.VectorBundle.AssociatedRep</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.VectorBundle.AssociatedRep</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Topology/VectorBundle/AssociatedRep.lean">Lean file</a></p><section id="Bundle.AssociatedRep.localPretriv"><h2>Local pretrivialization of the vector bundle associated to a representation of GL<sub>n</sub>, over the chart centred at a point</h2><p class="lean">definition <code>Bundle.AssociatedRep.localPretriv</code></p><p><code>localTriv x</code> as a pretrivialisation of the family of fibres <code>associatedRep F E h ρ</code>. Off the base set its inverse sends <code>(b, v)</code> to the junk value <code>(fiberEquiv F E h ρ b).symm v</code>. An auxiliary device feeding <a href="../d/Canon.Topology.VectorBundle.AssociatedRep.html#Bundle.AssociatedRep.vectorPrebundle"><code>vectorPrebundle</code></a> (compare the usual associated-bundle construction); its forward values off the base set are <code>localTriv</code>'s and carry no meaning.</p><dl><dt>See more</dt><dd>Freed, Differential geometry; Miller, Lectures on Algebraic Topology, Construction 55.4 and following paragraph.</dd><dt>Original citation</dt><dd>Davis, Kirk (2001), Lecture Notes in Algebraic Topology, p. 89.</dd><dt>Catalogue</dt><dd>qt-con-vector-bundle-associated-to-a-representation.</dd></dl><pre><code>def localPretriv (x : B) :
+    Pretrivialization (RepSpace ρ) (π (RepSpace ρ) (associatedRep F E h ρ)) where
+  toFun q := (q.1, (localTriv F E h ρ x q.2.1).2)
+  invFun y := ⟨y.1, if hy : y.1 ∈ (localTriv F E h ρ x).baseSet then
+      ⟨(localTriv F E h ρ x).toOpenPartialHomeomorph.symm y,
+        (localTriv F E h ρ x).proj_symm_apply' hy⟩
+    else (fiberEquiv F E h ρ y.1).symm y.2⟩
+  source := π (RepSpace ρ) (associatedRep F E h ρ) ⁻¹' (localTriv F E h ρ x).baseSet
+  target := (localTriv F E h ρ x).baseSet ×ˢ univ
+  map_source' _ hq := ⟨hq, trivial⟩
+  map_target' _ hy := hy.1
+  left_inv' := by
+    rintro ⟨_, z, rfl⟩ hz
+    change Associated.proj z ∈ (localTriv F E h ρ x).baseSet at hz
+    simp only [hz, ↓reduceDIte]
+    exact congrArg (TotalSpace.mk _) (Subtype.ext ((congrArg _
+      ((localTriv F E h ρ x).mk_proj_snd' hz)).trans
+      ((localTriv F E h ρ x).left_inv ((localTriv F E h ρ x).mem_source.2 hz))))
+  right_inv' := by
+    rintro ⟨b, v⟩ ⟨hb, -⟩
+    dsimp only at hb ⊢
+    simp only [hb, ↓reduceDIte]
+    exact congrArg (fun q : B × RepSpace ρ =&gt; (b, q.2))
+      ((localTriv F E h ρ x).apply_symm_apply' hb)
+  open_target := (localTriv F E h ρ x).open_baseSet.prod isOpen_univ
+  baseSet := (localTriv F E h ρ x).baseSet
+  open_baseSet := (localTriv F E h ρ x).open_baseSet
+  source_eq := rfl
+  target_eq := rfl
+  proj_toFun _ _ := rfl</code></pre><details><summary>In English</summary><p>Arguments. A topological space B and natural numbers n, k (implicit). A real normed space F that is finite-dimensional. A family of fibres E over B, where each E x is an additive commutative group, a real module and a topological space. A topology on the total space of E. Instances <code>FiberBundle</code> F E and <code>VectorBundle</code> ℝ F E. A proof h that the real dimension of F is n. A continuous group homomorphism ρ from GL<sub>n</sub>(ℝ) to GL<sub>k</sub>(ℝ). A point x of B.</p><p>Model fibre. The model fibre RepSpace ρ is ℝ<sup>k</sup>, that is, the functions Fin k → ℝ. Its normed-group structure is the usual product one: the norm is the sup norm max<sub>i</sub> |v<sub>i</sub>|, the distance is max<sub>i</sub> |v<sub>i</sub> − w<sub>i</sub>|, and the topology is the product topology. GL<sub>n</sub>(ℝ) acts on ℝ<sup>k</sup> by g·v = ρ(g) v, a matrix–vector product. So "·" between an element of GL<sub>n</sub> and a vector of ℝ<sup>k</sup> means acting through ρ.</p><p>Fibres of the bundle. The fibre associatedRep F E h ρ b is the set of elements z of <a href="../d/Canon.Topology.FiberBundle.Associated.html#PrincipalBundle.Associated"><code>PrincipalBundle.Associated</code></a> (<a href="../d/Canon.Topology.VectorBundle.Framing.html#Bundle.frameBundle"><code>Bundle.frameBundle</code></a> F E h) (ℝ<sup>k</sup>) with proj z = b. - proj sends the class of a pair (p, v) to the base point of the frame p. - The classes come from the relation (p, v) ~ (p·g, g⁻¹·v) for g in GL<sub>n</sub>. Here p·g is the right action on frames.</p><ul><li>The topology on Associated is the quotient topology: a set is open when its preimage among pairs is open.</li></ul><p>A frame at b is a linear isomorphism f : ℝ<sup>n</sup> → E b. The fixed coordinate map. σ = modelEquiv F h is a linear isomorphism F ≅ ℝ<sup>n</sup>. It is the coordinate map of some basis of F of length n, chosen by <code>Module.finBasisOfFinrankEq</code>.</p><p>The chart on frames. Take a linear trivialization e of E and b in its base set, and write e<sub>b</sub> for the linear isomorphism E b ≅ F that e gives at b. Then chart(e, f) is the matrix in GL<sub>n</sub>(ℝ) of the map σ ∘ e<sub>b</sub> ∘ f : ℝ<sup>n</sup> → ℝ<sup>n</sup>.</p><p>The local trivialization of Associated. Let U<sub>x</sub> be the base set of the chosen trivialization <code>trivializationAt</code> F E x; U<sub>x</sub> is open and contains x. localTriv x is the trivialization obtained by <a href="../d/Canon.Topology.FiberBundle.Associated.html#PrincipalBundle.Associated.trivialization"><code>PrincipalBundle.Associated.trivialization</code></a> from the frame-bundle trivialization built from <code>trivializationAt</code> F E x. Its base set is U<sub>x</sub>. On the class of ((b, f), v) with b in U<sub>x</sub> its value is (b, ρ(chart(trivializationAt F E x, f)) v).</p><p>The fibre identification. fiberEquiv b is a bijection from the fibre over b to ℝ<sup>k</sup>. - It sends z to the second component of localTriv b applied to z. - Its inverse sends v to localTriv b inverted at (b, v). - It uses the chart centred at b itself.</p><p>Definition. localPretriv x is a <code>Bundle.Pretrivialization</code> with model fibre ℝ<sup>k</sup> for the projection of the total space of the family b ↦ associatedRep F E h ρ b onto B. A point of this total space is a pair (b, z) with z in the fibre over b. - Forward map: (b, z) goes to (b, w), where w is the second component of localTriv x applied to z. For b in U<sub>x</sub> this is ρ(chart<sub>x</sub>(f)) v when z is the class of ((b, f), v). For b outside U<sub>x</sub> the value is whatever localTriv x returns outside its source; it is not constrained.</p><ul><li>Inverse map: (b, v) goes to the point over b given as follows. If b is in U<sub>x</sub>, it is the inverse of localTriv x at (b, v); this lies over b. Otherwise it is the inverse of fiberEquiv b applied to v. That second branch is a junk default.</li><li>Source: all points over U<sub>x</sub>. - Target: U<sub>x</sub> × ℝ<sup>k</sup>. - Base set: U<sub>x</sub>, which is open; the target is open. - The forward map preserves the base point. - The two maps send source into target and target into source. They are mutually inverse there.</li></ul><p>Not required or not given. The choice of σ, and hence all matrices, depends on an arbitrary basis. ρ is only a continuous homomorphism (not smooth), and k may be any natural number, including 0. Nothing here claims that the maps are continuous. No topology on the total space of the associated bundle is used or fixed. Outside U<sub>x</sub> the forward and inverse maps carry no meaning.</p></details></section><section id="Bundle.AssociatedRep.vectorPrebundle"><h2>vector prebundle structure on the bundle associated to a representation</h2><p class="lean">definition <code>Bundle.AssociatedRep.vectorPrebundle</code></p><p>The vector prebundle structure on <code>associatedRep F E h ρ</code>: the pretrivialisations <code>localPretriv x</code> are fibrewise linear, with transition maps <code>b ↦ ρ(g<sub>xy</sub>(b))</code> for the transition maps <code>g<sub>xy</sub></code> of <code>E</code> read in <code>ℝⁿ</code>, continuous since <code>ρ</code> is. The transition maps depend on the chosen basis <code>FrameBundle.modelEquiv F h</code>, and <code>ρ</code> is taken continuous where some treatments ask only for a homomorphism.</p><dl><dt>See more</dt><dd>Freed, Differential geometry; Miller, Lectures on Algebraic Topology, Construction 55.4 and following paragraph.</dd><dt>Original citation</dt><dd>Davis, Kirk (2001), Lecture Notes in Algebraic Topology, p. 89.</dd><dt>Catalogue</dt><dd>qt-con-vector-bundle-associated-to-a-representation.</dd></dl><details><summary>Lean code <span class="count">69 lines</span></summary><pre><code>def vectorPrebundle : VectorPrebundle ℝ (RepSpace ρ) (associatedRep F E h ρ) :=
+  let eP := fun x =&gt; FrameBundle.triv (FrameBundle.modelEquiv F h) E (trivializationAt F E x)
+  let cc := fun x y b =&gt; FrameBundle.toGL n (((FrameBundle.modelEquiv F h).symm.trans
+    (Trivialization.coordChangeL ℝ (trivializationAt F E y) (trivializationAt F E x)
+      b).toLinearEquiv).trans (FrameBundle.modelEquiv F h))
+  have hmk : ∀ (x : B) (p : TotalSpace (GL (Fin n) ℝ) (FrameBundle.Frame n E))
+      (v : RepSpace ρ), p.1 ∈ (trivializationAt F E x).baseSet →
+      localTriv F E h ρ x (Quot.mk _ (p, v)) = (p.1, (eP x p).2 • v) := by
+    intro x p v hp
+    classical
+    exact if_pos hp
+  have hchart : ∀ (x b : B) (f : FrameBundle.Frame n E b)
+      (hx : b ∈ (trivializationAt F E x).baseSet),
+      (eP x ⟨b, f⟩).2 = FrameBundle.chart (FrameBundle.modelEquiv F h) _ hx f :=
+    fun x _ f hx =&gt; congrArg Prod.snd (FrameBundle.pretriv_apply _ E _ hx f)
+  have key1 : ∀ (x y b : B) (f : FrameBundle.Frame n E b)
+      (hx : b ∈ (trivializationAt F E x).baseSet) (hy : b ∈ (trivializationAt F E y).baseSet),
+      (eP x ⟨b, f⟩).2 = cc x y b * (eP y ⟨b, f⟩).2 := by
+    intro x y b f hx hy
+    rw [hchart x b f hx, hchart y b f hy]
+    simp only [cc, FrameBundle.chart]
+    rw [← map_mul, LinearEquiv.mul_eq_trans, Trivialization.coe_coordChangeL' _ _ ⟨hy, hx⟩]
+    congr 1
+    ext w
+    simp only [LinearEquiv.trans_apply, Trivialization.linearEquivAt_apply,
+      LinearEquiv.symm_apply_apply, Trivialization.linearEquivAt_symm_apply,
+      (trivializationAt F E y).symm_apply_apply_mk hy]
+  have key2 : ∀ (x y b : B) (z : associatedRep F E h ρ b),
+      b ∈ (trivializationAt F E x).baseSet → b ∈ (trivializationAt F E y).baseSet →
+      (localTriv F E h ρ x z.1).2 = cc x y b • (localTriv F E h ρ y z.1).2 := by
+    rintro x y b ⟨z, rfl⟩
+    induction z using Quot.ind with
+    | mk q =&gt;
+      obtain ⟨⟨b, f⟩, v⟩ := q
+      intro hx hy
+      exact (congrArg Prod.snd (hmk x _ v hx)).trans
+        ((congrArg (· • v) (key1 x y b f hx hy)).trans ((mul_smul _ _ v).trans
+          (congrArg (cc x y b • ·) (congrArg Prod.snd (hmk y _ v hy)).symm)))
+  { pretrivializationAtlas := range (localPretriv F E h ρ)
+    pretrivialization_linear' := by
+      rintro _ ⟨x, rfl⟩
+      refine ⟨fun b hb =&gt; ?_⟩
+      have hlin : ∀ z : associatedRep F E h ρ b, (localPretriv F E h ρ x ⟨b, z⟩).2 =
+          cc x b b • fiberEquiv F E h ρ b z :=
+        fun z =&gt; key2 x b b z hb (mem_baseSet_trivializationAt F E b)
+      refine ⟨fun z w =&gt; ?_, fun c z =&gt; ?_⟩
+      · simp only [hlin]
+        rw [← smul_add]
+        exact congrArg _ ((fiberEquiv F E h ρ b).apply_symm_apply _)
+      · simp only [hlin]
+        rw [← smul_comm]
+        exact congrArg _ ((fiberEquiv F E h ρ b).apply_symm_apply _)
+    pretrivializationAt := localPretriv F E h ρ
+    mem_base_pretrivializationAt x := mem_baseSet_trivializationAt F E x
+    pretrivialization_mem_atlas x := ⟨x, rfl⟩
+    exists_coordChange := by
+      rintro _ ⟨y, rfl⟩ _ ⟨x, rfl⟩
+      refine ⟨fun b =&gt; LinearMap.toContinuousLinearMap
+        (DistribSMul.toLinearMap ℝ (RepSpace ρ) (cc x y b)), ?_, ?_⟩
+      · exact continuousOn_clm_apply.2 fun v =&gt;
+          (FrameBundle.continuousOn_transition (FrameBundle.modelEquiv F h) E _ _).smul
+            continuousOn_const
+      · intro b hb v
+        have hs : (localTriv F E h ρ y ((localPretriv F E h ρ y).symm b v).1).2 = v :=
+          congrArg Prod.snd ((localPretriv F E h ρ y).apply_mk_symm hb.1 v)
+        have := key2 x y b ((localPretriv F E h ρ y).symm b v) hb.2 hb.1
+        exact (this.trans (congrArg (cc x y b • ·) hs)).symm
+    totalSpaceMk_isInducing b :=
+      isInducing_const_prod.2 (IsInducing.induced (fiberEquiv F E h ρ b)) }</code></pre></details><details><summary>In English</summary><p>Let B be a topological space, and let n and k be natural numbers. Let F be a finite-dimensional real normed space of dimension n. Let E be a real vector bundle over B with model fibre F. Let ρ be a continuous group homomorphism from GL<sub>n</sub>(ℝ) to GL<sub>k</sub>(ℝ). This definition gives a real vector prebundle structure, with model fibre <code>RepSpace ρ</code> (that is, ℝ<sup>k</sup>), on the family of fibres <code>associatedRep F E h ρ</code> over B. Here h is the hypothesis that F has dimension n. The pretrivialization atlas is the set of all <code>localPretriv F E h ρ x</code> for x in B, and the pretrivialization chosen at x is <code>localPretriv F E h ρ x</code>. Each of these is linear on the fibres over its base set, which contains x. For points x and y of B, and for b in both base sets, the coordinate change from the pretrivialization at y to the one at x sends v to ρ(g(b)) v. Here g(b) in GL<sub>n</sub>(ℝ) is the matrix of the coordinate change of E at b from the preferred trivialization at y to the preferred trivialization at x, read in ℝ<sup>n</sup> through <code>FrameBundle.modelEquiv F h</code>. These coordinate changes are continuous in b on the overlap, as maps into the continuous linear endomorphisms of <code>RepSpace ρ</code>. For each b, the topology on the fibre over b is the one induced by the map from that fibre to B × <code>RepSpace ρ</code> given by the pretrivialization at b.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

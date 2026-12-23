@@ -1,0 +1,195 @@
+import Canon.CategoryTheory.Presentable.LocallyFinitelyPresentable
+import Canon.Lemmas.PrOperad.CompactModules
+import Canon.Lemmas.PrOperad.DyadicLocal
+import Canon.Lemmas.PrOperad.ModuleCat
+import Mathlib.Algebra.Category.FGModuleCat.Abelian
+import Mathlib.Analysis.Complex.Basic
+
+/-!
+# Tests for linear categories and locally finitely presentable linear categories
+
+* `LinearCat k`: the modules of finite type over `k` form an object, sets do not. The 1-morphisms
+  are the linear functors, with complex conjugation of the scalars as a functor that is none, and
+  the 2-morphisms the natural transformations. The product of two categories and the category with
+  one zero object have the universal properties.
+* `LFPCat k`: the left modules over a `k`-algebra form an object. The finite-dimensional vector
+  spaces do not, nor does a certain locally presentable category of abelian groups. The tensor
+  product with a vector space is a 1-morphism exactly if the space is finite-dimensional.
+* The 2-morphisms of `LinearCatPith k` and `LFPCatPith k` are the invertible ones.
+-/
+
+namespace CategoryTheory.LinearCat.Sanity
+
+open Limits MonoidalCategory Bicategory
+
+universe w v u
+
+section General
+
+variable {k : Type w} [CommRing k] {C D E : LinearCat.{w, v, u} k}
+
+/-- Every linear functor is a 1-morphism, and composites of 1-morphisms are those of functors. -/
+theorem exists_functor_eq (F : C ⥤ D) [F.Additive] [F.Linear k] (G : D ⟶ E) :
+    ∃ H : C ⟶ D, H.functor = F ∧ (H ≫ G).functor = F ⋙ G.functor :=
+  ⟨{ functor := F }, rfl, rfl⟩
+
+/-- A family of morphisms is that of the components of a 2-morphism exactly if it is natural, and
+the 2-morphism is then unique. -/
+theorem existsUnique_app_eq_iff {F G : C ⟶ D} (t : ∀ X : C, F.functor.obj X ⟶ G.functor.obj X) :
+    (∃! α : F ⟶ G, ∀ X, NatTrans.app α X = t X) ↔
+      ∀ {X Y : C} (f : X ⟶ Y), F.functor.map f ≫ t Y = t X ≫ G.functor.map f :=
+  ⟨fun ⟨α, hα, _⟩ _ _ f => by rw [← hα, ← hα]; exact NatTrans.naturality α f,
+    fun h => ⟨{ app := t, naturality := fun _ _ f => h f }, fun _ => rfl,
+      fun _ hβ => NatTrans.ext (funext hβ)⟩⟩
+
+/-- Two 1-morphisms are isomorphic exactly if their functors are. -/
+theorem nonempty_iso_iff (F G : C ⟶ D) : Nonempty (F ≅ G) ↔ Nonempty (F.functor ≅ G.functor) :=
+  ⟨fun ⟨e⟩ => ⟨⟨e.hom, e.inv, e.hom_inv_id, e.inv_hom_id⟩⟩, fun ⟨e⟩ => ⟨Hom.isoMk e⟩⟩
+
+/-- A linear functor into the product is the same as a pair of linear functors. -/
+theorem existsUnique_lift (F : E ⟶ C) (G : E ⟶ D) :
+    ∃! H : E ⟶ prod k C D, H ≫ fst C D = F ∧ H ≫ snd C D = G := by
+  refine ⟨lift F G, ⟨rfl, rfl⟩, ?_⟩
+  rintro H ⟨rfl, rfl⟩
+  rfl
+
+/-- Every 1-morphism into the category with one object, which is zero, is isomorphic to `toPt` in
+exactly one way. -/
+theorem nonempty_unique_iso_toPt (F : C ⟶ pt.{w, v, u} k) : Nonempty (Unique (F ≅ toPt C)) := by
+  have (X Y : pt.{w, v, u} k) : Subsingleton (X ⟶ Y) :=
+    ⟨fun _ _ => InducedCategory.homEquiv.injective
+      (ModuleCat.hom_ext (LinearMap.ext fun _ => Subsingleton.elim _ _))⟩
+  exact ⟨⟨⟨Hom.isoMk (NatIso.ofComponents
+    (fun X => (Iso.refl (F.functor.obj X) : F.functor.obj X ≅ (toPt C).functor.obj X))
+    fun _ => Subsingleton.elim _ _)⟩,
+    fun _ => Iso.ext (NatTrans.ext (funext fun _ => Subsingleton.elim _ _))⟩⟩
+
+end General
+
+section Examples
+
+/-- The modules of finite type over a commutative ring. -/
+abbrev finiteModules (k : Type u) [CommRing k] : LinearCat.{u, u, u + 1} k where
+  carrier := FGModuleCat.{u} k
+
+/-- Sets do not form a linear category: there is no map from a point to the empty set. -/
+theorem not_exists_equivalence_type (k : Type w) [CommRing k] :
+    ¬ ∃ C : LinearCat.{w, 0, 1} k, Nonempty (C ≌ Type) := by
+  rintro ⟨C, ⟨e⟩⟩
+  exact ((e.inverse.preimage (0 : e.inverse.obj PUnit ⟶ e.inverse.obj PEmpty)) PUnit.unit).elim
+
+/-- Complex vector spaces with the conjugate scalars: an additive functor that is no 1-morphism. -/
+theorem not_exists_functor_eq_restrictScalars :
+    ¬ ∃ F : (⟨ModuleCat.{0} ℂ⟩ : LinearCat.{0, 0, 1} ℂ) ⟶ ⟨ModuleCat.{0} ℂ⟩,
+      F.functor = ModuleCat.restrictScalars (starRingEnd ℂ) := by
+  rintro ⟨F, hF⟩
+  have hl := F.linear
+  rw [hF] at hl
+  have h := hl.map_smul (𝟙 (ModuleCat.of ℂ ℂ)) Complex.I
+  have h1 : Complex.I * 1 = (starRingEnd ℂ) Complex.I * 1 := congrArg (fun f => f.hom (1 : ℂ)) h
+  have h2 : (1 : ℝ) = -(1 : ℝ) := by simpa using congrArg Complex.im h1
+  norm_num at h2
+
+end Examples
+
+end CategoryTheory.LinearCat.Sanity
+
+namespace CategoryTheory.LFPCat.Sanity
+
+open Limits MonoidalCategory Bicategory
+
+universe w v u
+
+section Objects
+
+/-- The left modules over an algebra. -/
+abbrev modules (k : Type u) [Field k] (A : Type u) [Ring A] [Algebra k A] :
+    LFPCat.{u, u, u + 1} k where
+  carrier := ModuleCat.{u} A
+  isLocallyFinitelyPresentable := PrTensor.isLocallyFinitelyPresentable_moduleCat A
+
+/-- A locally presentable category of abelian groups that is not generated by its compact objects is
+no object, even up to equivalence. -/
+theorem not_exists_equivalence_isLocal :
+    IsLocallyPresentable.{0} PrTensor.DyadicLocal.zeroDyadic.isLocal.FullSubcategory ∧
+      ¬ ∃ C : LFPCat.{0, 0, 1} ℤ,
+        Nonempty (C ≌ PrTensor.DyadicLocal.zeroDyadic.isLocal.FullSubcategory) := by
+  refine ⟨PrTensor.DyadicLocal.isLocallyPresentable_isLocal, ?_⟩
+  rintro ⟨C, ⟨e⟩⟩
+  have := Cardinal.fact_isRegular_aleph0.{0}
+  have h := C.isLocallyFinitelyPresentable
+  exact PrTensor.DyadicLocal.not_isLocallyFinitelyPresentable_isLocal
+    (e.isCardinalLocallyPresentable Cardinal.aleph0)
+
+/-- The finite-dimensional vector spaces form no object, even up to equivalence: they have no sum of
+infinitely many lines. -/
+theorem not_exists_equivalence_fgModuleCat (k : Type u) [Field k] :
+    ¬ ∃ C : LFPCat.{u, u, u + 1} k, Nonempty (C ≌ FGModuleCat.{u} k) := by
+  rintro ⟨C, ⟨e⟩⟩
+  have := Cardinal.fact_isRegular_aleph0.{u}
+  have : HasColimitsOfSize.{u, u} C.carrier := C.isLocallyFinitelyPresentable.toHasColimitsOfSize
+  have : HasColimitsOfShape (Discrete (ULift.{u} ℕ)) (FGModuleCat.{u} k) :=
+    Adjunction.hasColimitsOfShape_of_equivalence e.inverse
+  let L : ULift.{u} ℕ → FGModuleCat.{u} k := fun _ => FGModuleCat.of k k
+  let φ : (ULift.{u} ℕ →₀ k) →ₗ[k] (∐ L ⟶ FGModuleCat.of k k) :=
+    { toFun := fun c => Sigma.desc fun n => c n • 𝟙 (FGModuleCat.of k k)
+      map_add' := fun c d => Sigma.hom_ext _ _ fun n => by simp [add_smul]
+      map_smul' := fun r c => Sigma.hom_ext _ _ fun n => by simp [mul_smul] }
+  have hφ : Function.Injective φ := fun c d h => Finsupp.ext fun n => by
+    have h1 := Sigma.ι L n ≫= h
+    have h2 : c n • 𝟙 (FGModuleCat.of k k) = d n • 𝟙 (FGModuleCat.of k k) := by
+      simpa [φ] using h1
+    have h3 : c n * 1 = d n * 1 := congrArg (fun f => f.hom.hom (1 : k)) h2
+    simpa using h3
+  have := Module.Finite.of_injective φ hφ
+  rcases Module.finite_finsupp_self_iff.1 this with h | h
+  · exact not_subsingleton k h
+  · exact not_finite (ULift.{u} ℕ)
+
+end Objects
+
+section Morphisms
+
+/-- All vector spaces over `k`. -/
+abbrev vect (k : Type u) [Field k] : LFPCat.{u, u, u + 1} k where
+  carrier := ModuleCat.{u} k
+  isLocallyFinitelyPresentable := PrTensor.isLocallyFinitelyPresentable_moduleCat k
+
+/-- The tensor product with a vector space preserves colimits, and it is a 1-morphism exactly if the
+space is finite-dimensional. -/
+theorem exists_functor_iso_tensorLeft_iff (k : Type u) [Field k] (V : ModuleCat.{u} k) :
+    (∃ F : vect k ⟶ vect k, Nonempty (F.functor ≅ tensorLeft V)) ↔ Module.Finite k V := by
+  have := Cardinal.fact_isRegular_aleph0.{u}
+  rw [← PrTensorLemmas.isFinitelyPresentable_iff_finite V]
+  refine ⟨fun ⟨F, ⟨e⟩⟩ => ?_, fun hV => ?_⟩
+  · have h := F.isCompact (ModuleCat.of k k) (PrTensor.isFinitelyPresentable_moduleCat_self k)
+    exact isCardinalPresentable_of_iso (e.app _ ≪≫ ρ_ V) _
+  · obtain ⟨h₁, h₂, h₃⟩ := PrTensor.additive_linear_preservesColimits_curriedTensor_obj k V
+    exact ⟨{ functor := tensorLeft V, additive := h₁, linear := h₂, preservesColimits := h₃,
+             isCompact := fun W hW => PrTensor.isFinitelyPresentable_tensorObj V W hV hW },
+      ⟨Iso.refl _⟩⟩
+
+/-- The tensor product with a rational vector space of infinite dimension preserves colimits but not
+compact objects, so it is no 1-morphism. -/
+theorem not_exists_functor_eq_tensorLeft :
+    ¬ ∃ (_ : IsLocallyFinitelyPresentable.{0} (ModuleCat.{0} ℚ))
+      (F : (⟨⟨ModuleCat.{0} ℚ⟩⟩ : LFPCat.{0, 0, 1} ℚ) ⟶ ⟨⟨ModuleCat.{0} ℚ⟩⟩),
+      F.functor = tensorLeft (ModuleCat.of ℚ (ℕ →₀ ℚ)) := by
+  rintro ⟨_, F, hF⟩
+  have h := F.isCompact (ModuleCat.of ℚ ℚ) (PrTensor.isFinitelyPresentable_moduleCat_self ℚ)
+  rw [hF] at h
+  exact PrTensor.not_isFinitelyPresentable_tensorObj_finsupp_nat ℚ h
+
+variable {k : Type w} [CommRing k]
+
+/-- The 2-morphisms of the (2,1)-category are the natural isomorphisms. -/
+theorem nonempty_equiv_iso {C D : LFPCatPith.{w, v, u} k} (F G : C ⟶ D) :
+    Nonempty ((F ⟶ G) ≃ (F.of.functor ≅ G.of.functor)) :=
+  ⟨{ toFun := fun η => ⟨η.iso.hom, η.iso.inv, η.iso.hom_inv_id, η.iso.inv_hom_id⟩
+     invFun := fun e => ⟨Hom.isoMk e⟩
+     left_inv := fun _ => rfl
+     right_inv := fun _ => rfl }⟩
+
+end Morphisms
+
+end CategoryTheory.LFPCat.Sanity

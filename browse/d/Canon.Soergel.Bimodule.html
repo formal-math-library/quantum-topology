@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Soergel.Bimodule</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Soergel.Bimodule</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Soergel/Bimodule.lean">Lean file</a></p><section id="Soergel.soergel"><h2>the bimodule complex of the i-th simple transposition</h2><p class="lean">definition <code>Soergel.soergel</code></p><p>The bimodule <code>B<sub>i</sub></code>: the tensor product of two copies of the polynomial ring over the subring of polynomials invariant under the transposition of the variables <code>lo i</code> and <code>hi i</code>, graded so that <code>1 ⊗ 1</code> has internal degree <code>-1</code>, placed in homological degree zero with zero differential.</p><dl><dt>See more</dt><dd><a href="../s/elias-hogancamp-torus-link-homology.html">Elias, Hogancamp (2016)</a> p.17; <a href="../s/hogancamp-mellit-torus-link-homology.html">Hogancamp, Mellit (2019)</a> p.8</dd><dt>Convention</dt><dd><code>i : Fin (n - 1)</code> stands for the transposition of the <code>i</code>-th and <code>(i + 1)</code>-st variables, counted from zero.</dd></dl><details><summary>Lean code <span class="count">45 lines</span></summary><pre><code>def soergel (i : Fin (n - 1)) : BimoduleComplex k n where
+  carrier := MvPolynomial (Fin n) k ⊗[invariants k n i] MvPolynomial (Fin n) k
+  xl j := LinearMap.mulLeft k (MvPolynomial.X j ⊗ₜ[invariants k n i] 1)
+  xr j := LinearMap.mulLeft k (1 ⊗ₜ[invariants k n i] MvPolynomial.X j)
+  xl_comm j l := by ext t; simp [mul_left_comm]
+  xr_comm j l := by ext t; simp [mul_left_comm]
+  xl_xr_comm j l := by ext t; simp [mul_left_comm]
+  piece a b := if b = 0 then soergelPiece k n i (a + 1) else ⊥
+  isInternal := Internal.isInternal_slice (fun a =&gt; soergelPiece k n i (a + 1))
+    (Internal.isInternal_comp_equiv (soergelPiece k n i) (isInternal_soergelPiece k n i)
+      (Equiv.addRight 1)) 0
+  xl_mem j a b t ht := by
+    by_cases hb : b = 0
+    · simp only [hb, if_true] at ht ⊢
+      induction ht using Submodule.span_induction with
+      | mem t ht =&gt;
+        obtain ⟨p, f, g, hf, hg, rfl⟩ := ht
+        rw [LinearMap.mulLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+        refine Submodule.subset_span ⟨p + 2, _, g, X_mul_mem_polyPiece k n j p f hf, ?_, rfl⟩
+        rwa [show a + 2 + 1 - (p + 2) = a + 1 - p by ring]
+      | zero =&gt; simp
+      | add x y _ _ hx hy =&gt; rw [map_add]; exact add_mem hx hy
+      | smul c x _ hx =&gt; rw [map_smul]; exact Submodule.smul_mem _ c hx
+    · simp only [hb, if_false, Submodule.mem_bot] at ht ⊢
+      simp [ht]
+  xr_mem j a b t ht := by
+    by_cases hb : b = 0
+    · simp only [hb, if_true] at ht ⊢
+      induction ht using Submodule.span_induction with
+      | mem t ht =&gt;
+        obtain ⟨p, f, g, hf, hg, rfl⟩ := ht
+        rw [LinearMap.mulLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+        refine Submodule.subset_span ⟨p, f, _, hf, ?_, rfl⟩
+        rw [show a + 2 + 1 - p = a + 1 - p + 2 by ring]
+        exact X_mul_mem_polyPiece k n j _ g hg
+      | zero =&gt; simp
+      | add x y _ _ hx hy =&gt; rw [map_add]; exact add_mem hx hy
+      | smul c x _ hx =&gt; rw [map_smul]; exact Submodule.smul_mem _ c hx
+    · simp only [hb, if_false, Submodule.mem_bot] at ht ⊢
+      simp [ht]
+  d := 0
+  d_xl j := by simp
+  d_xr j := by simp
+  d_mem a b m hm := by simp
+  d_comp_d := by simp</code></pre></details><details><summary>In English</summary><p>Let <code>k</code> be a commutative ring, let <code>n</code> be a natural number, and let <code>i</code> be an element of <code>Fin (n - 1)</code>. Write R for the polynomial ring over <code>k</code> in variables indexed by <code>Fin n</code>, so the variables are numbered from 0 to n - 1. The definition <a href="../d/Canon.Soergel.Bimodule.html#Soergel.soergel"><code>Soergel.soergel</code></a> gives a <code>BimoduleComplex k n</code>, as follows. The underlying module is the tensor product of R with R over <code>invariants k n i</code>, the subalgebra of polynomials unchanged by swapping the variables numbered i and i + 1. For each j in <code>Fin n</code>, the left action of the j-th variable X<sub>j</sub> is multiplication by X<sub>j</sub> ⊗ 1, and the right action is multiplication by 1 ⊗ X<sub>j</sub>. The piece of bidegree (a, b), for integers a and b, is <code>soergelPiece k n i (a + 1)</code> if b = 0, and is zero otherwise. Here <code>soergelPiece k n i (a + 1)</code> is the <code>k</code>-span of the pure tensors f ⊗ g for which there is an integer p with f in <code>polyPiece k n p</code> and g in <code>polyPiece k n (a + 1 - p)</code>. Thus the internal degree is shifted down by one, so that 1 ⊗ 1 lies in bidegree (-1, 0). The differential is zero.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Soergel.RouquierWord.html#Soergel.rouquierComplex">Rouquier complex of a braid word (a signed word in the simple transpositions)</a> <code>Soergel.rouquierComplex</code></li><li><a href="../d/Canon.Soergel.TwistedAction.html#Soergel.rouquierAction">Twisted action on the Rouquier complex of a braid word</a> <code>Soergel.rouquierAction</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/homfly-homology-qt-symmetry.html">Gorsky–Hogancamp–Mellit q–t symmetry of HOMFLY-PT homology for knots</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

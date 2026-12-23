@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.QuantumTeichmuller.HyperbolicShadow.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.QuantumTeichmuller.HyperbolicShadow.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/QuantumTeichmuller/HyperbolicShadow/Statements.lean">Lean file</a></p><section id="QuantumTeichmuller.intertwiner_invariant"><h2>Intertwiner invariant of a homotopically aperiodic surface diffeomorphism</h2><p class="lean">statement <code>QuantumTeichmuller.intertwiner_invariant</code></p><p><b>The intertwiner invariant of a homotopically aperiodic diffeomorphism</b> (Bonahon–Liu, Theorem 40, with the construction that it refers to).  Let <code>S</code> be a surface of genus <code>g</code> with <code>k ≥ 1</code> punctures, <code>2 g - 2 + k &gt; 0</code>, <code>(g, k) ≠ (0, 3)</code>, oriented by <code>o</code>, let <code>φ</code> be an orientation-preserving, homotopically aperiodic diffeomorphism, let <code>N</code> be odd and <code>q</code> a primitive <code>N</code>-th root of unity.</p><ul><li>There are <code>n = 6 g - 6 + 3 k</code> edges, the exponents <code>σ i j</code> lie between <code>-2</code> and <code>2</code>, there is one family <code>Θ</code> of coordinate changes, and <code>P c</code> (one for each of the <code>k</code> orbits of cusps) and <code>H</code> are central, correspond under <code>Θ</code> and satisfy <code>H ^ 2 = ∏ P</code>.</li><li>An orientation-preserving diffeomorphism is homotopically aperiodic exactly when its mapping class is neither periodic nor reducible, and exactly when it is isotopic to a pseudo-Anosov homeomorphism, one that stretches a transverse pair of measured foliations of <code>Sbar</code> with the punctures as marked points.</li><li>Every orientation-preserving diffeomorphism lifts to symmetries of the Farey set, and each of these has one action on the quantum Teichmüller space; <code>Φ</code> below is such a lift of <code>φ</code>.</li><li>There is a holonomy <code>r</code> of the fibre of the hyperbolic mapping torus on the deck group, unique up to conjugation.  It is injective, is in the component of a Fuchsian homomorphism in the space of the injective homomorphisms with parabolic values at the cusps, sends the non-trivial elements fixing a cusp to parabolics, is conjugate to its composition with the automorphism of every lift <code>Φ</code>, and has one tuple of shear-bend parameters along every triangulation.</li><li>There is, up to isomorphism, one irreducible finite-dimensional representation <code>ρ</code> of the polynomial core with shadow <code>r</code> and <code>ρ P = ρ H = 1</code>.  It has dimension <code>N ^ (3 g + k - 3)</code>, and every lift <code>Φ</code> has an intertwiner <code>L</code>.</li><li>If <code>ρ&#x27;</code> is such a representation for a conjugate <code>r&#x27;</code> of <code>r</code>, and <code>L&#x27;</code> an intertwiner for it and any lift <code>Φ&#x27;</code>, then an isomorphism of the spaces carries a non-zero multiple of <code>L</code> to <code>L&#x27;</code>.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-bonahonliu-intertwiner-invariant-of-a-pseudo-ano</dd><dt>Convention</dt><dd>ideal triangulations are taken up to isotopy on the universal cover, whose cyclic order of cusps is counterclockwise for <code>o</code>; the polynomial core is the family of the Chekhov–Fock algebras, as in the source, and its representations are compatible families.</dd><dt>First proved or stated (we believe)</dt><dd>Bonahon, Liu (2007), Representations of the quantum Teichmüller space and invariants of surface diffeomorphisms [the invariant]; Chekhov, Fock (1999), Quantum Teichmüller space [construction used]; Thurston (1998), Hyperbolic structures on 3-manifolds, II: Surface groups and 3-manifolds which fiber over the circle [hyperbolic mapping tori].</dd></dl><details><summary>Lean code <span class="count">71 lines</span></summary><pre><code>theorem intertwiner_invariant {ι₀ : S → Sbar} {g k n : ℕ}
+    (hS : Surface.IsPuncturedSurface ι₀ g k) (hk : 1 ≤ k) (hgk : 2 &lt; 2 * g + k)
+    (hgk' : (g, k) ≠ (0, 3)) (o : Manifold.Orientation 𝓘(ℝ, ℂ) S)
+    (T₀ : FareySet.IdealTriangulation G π cusp (Fin n)) (ho : InducesOrientation o π cusp)
+    (φ : S ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ S) (hφ : o.Preserves o φ)
+    (hap : φ.toHomeomorph.IsHomotopicallyAperiodic) (q : ℂˣ) {N : ℕ} (hN : Odd N)
+    (hq : IsPrimitiveRoot (q : ℂ) N) :
+    (n = 6 * g + 3 * k - 6 ∧
+      (∀ (T : FareySet.IdealTriangulation G π cusp (Fin n)) (i j : Fin n),
+        T.adjacency i j ∈ Set.Icc (-2 : ℤ) 2) ∧
+      (∃! Θ : ∀ T T' : FareySet.IdealTriangulation G π cusp (Fin n),
+          T'.InnerFractionAlgebra ℂ q ≃ₐ[ℂ] T.InnerFractionAlgebra ℂ q,
+        IsCoordinateChange q Θ) ∧
+      (∀ Θ : ∀ T T' : FareySet.IdealTriangulation G π cusp (Fin n),
+          T'.InnerFractionAlgebra ℂ q ≃ₐ[ℂ] T.InnerFractionAlgebra ℂ q,
+        IsCoordinateChange q Θ → ∀ (T T' : FareySet.IdealTriangulation G π cusp (Fin n)) (c : C),
+          Θ T T' (T'.cuspFraction q c) = T.cuspFraction q c ∧
+            Θ T T' (T'.surfaceFraction q) = T.surfaceFraction q) ∧
+      ∃ v : Fin k → C, (∀ c : C, ∃! j, c ∈ MulAction.orbit G (v j)) ∧
+        ∀ T : FareySet.IdealTriangulation G π cusp (Fin n),
+          (∀ (c : C) (X : T.InnerFractionAlgebra ℂ q),
+            Commute (T.cuspFraction q c) X ∧ Commute (T.surfaceFraction q) X) ∧
+          T.surfaceFraction q * T.surfaceFraction q =
+            (List.ofFn fun j =&gt; T.cuspFraction q (v j)).prod) ∧
+    (∀ ψ : Surface.diffeoGroup o (∅ : Set S),
+      ((ψ : S ≃ₜ S).IsHomotopicallyAperiodic ↔
+        Surface.Mod.IsPseudoAnosov (QuotientGroup.mk ψ : Surface.Mod o ∅)) ∧
+      ((ψ : S ≃ₜ S).IsHomotopicallyAperiodic ↔
+        ∃ θ : S ≃ₜ S, (ψ : S ≃ₜ S).IsotopicB θ ∧ Surface.IsPseudoAnosovMap ι₀ θ)) ∧
+    (∀ ψ : S ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ S, o.Preserves o ψ →
+      (∃ Φ : orderNormalizer G C, IsSymmetryOver π cusp ψ.toHomeomorph Φ) ∧
+        ∀ Φ : orderNormalizer G C, IsSymmetryOver π cusp ψ.toHomeomorph Φ →
+          ∃! Ψ : quantumTeichmullerSpace G π cusp (Fin n) q ≃ₐ[ℂ]
+            quantumTeichmullerSpace G π cusp (Fin n) q, IsMappingClassAction q Φ Ψ) ∧
+    (∃ r, Hyperbolic.IsDeckHolonomy o φ.toHomeomorph T₀.isQuotientCoveringMap r) ∧
+    ∀ r, Hyperbolic.IsDeckHolonomy o φ.toHomeomorph T₀.isQuotientCoveringMap r →
+      ((∀ r', Hyperbolic.IsDeckHolonomy o φ.toHomeomorph T₀.isQuotientCoveringMap r' →
+          ∃ A, r' = (MulAut.conj A).toMonoidHom.comp r) ∧
+        Function.Injective r ∧ Hyperbolic.IsInFuchsianComponent T₀.isQuotientCoveringMap r ∧
+        (∀ (c : C) (a : G), a • c = c → a ≠ 1 → ∀ M : SL(2, ℂ),
+          (M : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℂ) = r a →
+            (Matrix.SpecialLinearGroup.toGL M).IsParabolic) ∧
+        (∀ Φ : orderNormalizer G C, IsSymmetryOver π cusp φ.toHomeomorph Φ → ∃ A, ∀ a a' : G,
+          (∀ c : C, (Φ : Equiv.Perm C) (a • c) = a' • (Φ : Equiv.Perm C) c) →
+            r a' = A * r a * A⁻¹) ∧
+        ∀ T : FareySet.IdealTriangulation G π cusp (Fin n),
+          ∃! x, ∃ z, T.IsShearBendCoordinates r z x) ∧
+      (∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V)
+        (ρ : CoreRepresentation G π cusp (Fin n) q V),
+        (FiniteDimensional ℂ V ∧ ρ.IsIrreducible ∧ (∃ z, ρ.IsHyperbolicShadow N r z) ∧
+          ρ.IsCusped) ∧ Module.finrank ℂ V = N ^ (3 * g + k - 3) ∧
+        (∀ (W : Type) [AddCommGroup W] [Module ℂ W]
+          (τ : CoreRepresentation G π cusp (Fin n) q W), FiniteDimensional ℂ W →
+            τ.IsIrreducible → (∃ z, τ.IsHyperbolicShadow N r z) → τ.IsCusped →
+              ρ.IsIsomorphic τ) ∧
+        ∀ Φ : orderNormalizer G C, IsSymmetryOver π cusp φ.toHomeomorph Φ →
+          ∃ L : V ≃ₗ[ℂ] V, ρ.IsIntertwiner Φ L) ∧
+      ∀ (A : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℂ)
+        (V V' : Type) [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V']
+        (ρ : CoreRepresentation G π cusp (Fin n) q V)
+        (ρ' : CoreRepresentation G π cusp (Fin n) q V'),
+        FiniteDimensional ℂ V → ρ.IsIrreducible → (∃ z, ρ.IsHyperbolicShadow N r z) →
+          ρ.IsCusped → FiniteDimensional ℂ V' → ρ'.IsIrreducible →
+          (∃ z, ρ'.IsHyperbolicShadow N ((MulAut.conj A).toMonoidHom.comp r) z) →
+          ρ'.IsCusped →
+        ∀ Φ Φ' : orderNormalizer G C, IsSymmetryOver π cusp φ.toHomeomorph Φ →
+          IsSymmetryOver π cusp φ.toHomeomorph Φ' →
+          ∀ (L : V ≃ₗ[ℂ] V) (L' : V' ≃ₗ[ℂ] V'), ρ.IsIntertwiner Φ L → ρ'.IsIntertwiner Φ' L' →
+            ∃ (B : V ≃ₗ[ℂ] V') (c : ℂ), c ≠ 0 ∧
+              (L' : V' →ₗ[ℂ] V') = c • B.conj (L : V →ₗ[ℂ] V) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let S be a smooth <a href="../d/Canon.Surface.Punctured.html#Surface.IsPuncturedSurface"><code>Surface.IsPuncturedSurface</code></a> of genus g with k ≥ 1 punctures, 2g + k &gt; 2 and (g,k) ≠ (0,3). Fix a <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation"><code>Manifold.Orientation</code></a>, a simply connected cover with deck group G and cusp set C satisfying <code>InducesOrientation</code>, and a <a href="../d/Canon.FareySet.IdealTriangulation.html#FareySet.IdealTriangulation"><code>FareySet.IdealTriangulation</code></a> with n edges. Let φ be a diffeomorphism satisfying <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation.Preserves"><code>Manifold.Orientation.Preserves</code></a> and <a href="../d/Canon.Surface.HomotopicallyAperiodic.html#Homeomorph.IsHomotopicallyAperiodic"><code>Homeomorph.IsHomotopicallyAperiodic</code></a>. Let q be a primitive N-th root of unity, N odd. Then all of the following hold. First, n = 6g + 3k - 6, and every <a href="../d/Canon.FareySet.IdealTriangulation.html#FareySet.IdealTriangulation.adjacency"><code>FareySet.IdealTriangulation.adjacency</code></a> entry lies in [-2,2]. Exactly one family of isomorphisms between the algebras <a href="../d/Canon.QuantumTeichmuller.InnerChekhovFock.html#FareySet.IdealTriangulation.InnerFractionAlgebra"><code>FareySet.IdealTriangulation.InnerFractionAlgebra</code></a> satisfies <code>IsCoordinateChange</code>. It matches the elements <a href="../d/Canon.QuantumTeichmuller.CuspElements.html#FareySet.IdealTriangulation.cuspFraction"><code>FareySet.IdealTriangulation.cuspFraction</code></a> and <a href="../d/Canon.QuantumTeichmuller.CuspElements.html#FareySet.IdealTriangulation.surfaceFraction"><code>FareySet.IdealTriangulation.surfaceFraction</code></a>, which are central. The surface element squared is the product of cusp elements over k orbit representatives. Second, for every element of <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a>, aperiodicity is equivalent to <a href="../d/Canon.Surface.NielsenThurston.html#Surface.Mod.IsPseudoAnosov"><code>Surface.Mod.IsPseudoAnosov</code></a> for its class in <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.Mod"><code>Surface.Mod</code></a>. It is also equivalent to being <a href="../d/Canon.Topology.Isotopy.html#Homeomorph.IsotopicB"><code>Homeomorph.IsotopicB</code></a> to a <a href="../d/Canon.Surface.MeasuredFoliationPair.html#Surface.IsPseudoAnosovMap"><code>Surface.IsPseudoAnosovMap</code></a>. Third, every orientation-preserving diffeomorphism has a lift in <code>orderNormalizer</code> satisfying <code>IsSymmetryOver</code>. Each lift has exactly one <code>IsMappingClassAction</code> on <code>quantumTeichmullerSpace</code>. Fourth, φ has a <a href="../d/Canon.Hyperbolic.DeckHolonomy.html#Hyperbolic.IsDeckHolonomy"><code>Hyperbolic.IsDeckHolonomy</code></a> r, unique up to conjugation in PSL(2,ℂ). Every such r is injective, satisfies <a href="../d/Canon.Hyperbolic.DeckHolonomy.html#Hyperbolic.IsInFuchsianComponent"><code>Hyperbolic.IsInFuchsianComponent</code></a>, and sends nontrivial cusp-fixing elements to parabolics. Each lift of φ changes r by conjugation. Each triangulation has exactly one x satisfying <a href="../d/Canon.QuantumTeichmuller.HyperbolicShadow.html#FareySet.IdealTriangulation.IsShearBendCoordinates"><code>FareySet.IdealTriangulation.IsShearBendCoordinates</code></a> for some z. Fifth, each r has a finite-dimensional <code>CoreRepresentation</code> satisfying <code>CoreRepresentation.IsIrreducible</code>, <code>CoreRepresentation.IsCusped</code> and, for some z, <code>CoreRepresentation.IsHyperbolicShadow</code>. It is unique up to <code>CoreRepresentation.IsIsomorphic</code> and has dimension N<sup>(3g+k-3)</sup>. Every lift of φ has an invertible <code>CoreRepresentation.IsIntertwiner</code>. Finally, take two such representations, for r and any conjugate of r, with invertible intertwiners L and L' for any lifts of φ. Then L' = c B L B⁻¹ for some linear isomorphism B and nonzero complex c. B is not required to intertwine the representations. The scalar is not normalised. N = 1 is allowed. Names whose namespace the file does not show are given as written there.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/bonahon-liu-quantum-teichmuller-reps.html">Bonahon–Liu representations of the quantum Teichmüller space</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

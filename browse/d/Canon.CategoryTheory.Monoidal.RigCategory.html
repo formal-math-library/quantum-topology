@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Monoidal.RigCategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Monoidal.RigCategory</h1><p class="quiet">2 declarations. <a href="../../library/Canon/CategoryTheory/Monoidal/RigCategory.lean">Lean file</a></p><section id="CategoryTheory.RigCategory"><h2>Rig category (bimonoidal category with symmetric additive structure), in the style of Laplaza's axioms</h2><p class="lean">definition <code>CategoryTheory.RigCategory</code></p><p>A <i>rig category</i> structure on a monoidal category <code>C</code>, whose product <code>mul</code> is the multiplicative structure <code>(⊗, 1)</code>: a second monoidal structure <code>add</code> on <code>C</code>, the additive structure <code>(⊕, 0)</code>, which is symmetric (<code>addSymm</code>); natural isomorphisms, the distributors <code>a ⊗ (b ⊕ c) ≅ (a ⊗ b) ⊕ (a ⊗ c)</code> and <code>(a ⊕ b) ⊗ c ≅ (a ⊗ c) ⊕ (b ⊗ c)</code> and the annihilators <code>0 ⊗ a ≅ 0</code> and <code>a ⊗ 0 ≅ 0</code>; and the twenty-two coherence conditions of Laplaza that do not mention a symmetry of <code>⊗</code>.  No additive inverses of objects are asked for, and <code>⊗</code> need not be symmetric.</p><dl><dt>See more</dt><dd><a href="../s/baez-dolan-higher-dimensional-algebra-tqft.html">Baez, Dolan (1995)</a> p.29; <a href="../s/baez-dolan-higher-dimensional-algebra-tqft.html">Baez, Dolan (1995)</a> p.29</dd><dt>Convention</dt><dd>the multiplicative structure is the monoidal instance <code>mul</code> of <code>C</code>, the additive one is the field <code>add</code>; after the four naturality conditions the fields are the conditions (I), (III)-(XIV) and (XVI)-(XXIV) of Laplaza's list, in that order; the two remaining ones, (II) and (XV), mention a symmetry of the product and are the further fields of <a href="../d/Canon.CategoryTheory.Monoidal.RigCategory.html#CategoryTheory.SymmetricRigCategory"><code>SymmetricRigCategory</code></a>.</dd></dl><details><summary>Lean code <span class="count">148 lines</span></summary><pre><code>structure RigCategory (C : Type u) [Category.{v} C] [mul : MonoidalCategory C] where
+  /-- The additive monoidal structure `(⊕, 0)`. -/
+  add : MonoidalCategory C
+  /-- The additive structure is symmetric. -/
+  addSymm : @SymmetricCategory C _ add
+  /-- The left distributor `a ⊗ (b ⊕ c) ≅ (a ⊗ b) ⊕ (a ⊗ c)`. -/
+  distribLeft (a b c : C) :
+    mul.tensorObj a (add.tensorObj b c) ≅ add.tensorObj (mul.tensorObj a b) (mul.tensorObj a c)
+  /-- The right distributor `(a ⊕ b) ⊗ c ≅ (a ⊗ c) ⊕ (b ⊗ c)`. -/
+  distribRight (a b c : C) :
+    mul.tensorObj (add.tensorObj a b) c ≅ add.tensorObj (mul.tensorObj a c) (mul.tensorObj b c)
+  /-- The left annihilator `0 ⊗ a ≅ 0`. -/
+  annihLeft (a : C) : mul.tensorObj add.tensorUnit a ≅ add.tensorUnit
+  /-- The right annihilator `a ⊗ 0 ≅ 0`. -/
+  annihRight (a : C) : mul.tensorObj a add.tensorUnit ≅ add.tensorUnit
+  /-- The left distributor is natural in its three arguments. -/
+  distribLeft_naturality {a a' b b' c c' : C} (f : a ⟶ a') (g : b ⟶ b') (h : c ⟶ c') :
+    mul.tensorHom f (add.tensorHom g h) ≫ (distribLeft a' b' c').hom =
+      (distribLeft a b c).hom ≫ add.tensorHom (mul.tensorHom f g) (mul.tensorHom f h)
+  /-- The right distributor is natural in its three arguments. -/
+  distribRight_naturality {a a' b b' c c' : C} (f : a ⟶ a') (g : b ⟶ b') (h : c ⟶ c') :
+    mul.tensorHom (add.tensorHom f g) h ≫ (distribRight a' b' c').hom =
+      (distribRight a b c).hom ≫ add.tensorHom (mul.tensorHom f h) (mul.tensorHom g h)
+  /-- The left annihilator is natural. -/
+  annihLeft_naturality {a a' : C} (f : a ⟶ a') :
+    mul.whiskerLeft add.tensorUnit f ≫ (annihLeft a').hom = (annihLeft a).hom
+  /-- The right annihilator is natural. -/
+  annihRight_naturality {a a' : C} (f : a ⟶ a') :
+    mul.whiskerRight f add.tensorUnit ≫ (annihRight a').hom = (annihRight a).hom
+  /-- (I) The left distributor and the additive symmetry. -/
+  distribLeft_addBraiding (a b c : C) :
+    (distribLeft a b c).hom ≫ (addSymm.braiding (mul.tensorObj a b) (mul.tensorObj a c)).hom =
+      mul.whiskerLeft a (addSymm.braiding b c).hom ≫ (distribLeft a c b).hom
+  /-- (III) The right distributor and the additive symmetry. -/
+  distribRight_addBraiding (a b c : C) :
+    (distribRight a b c).hom ≫ (addSymm.braiding (mul.tensorObj a c) (mul.tensorObj b c)).hom =
+      mul.whiskerRight (addSymm.braiding a b).hom c ≫ (distribRight b a c).hom
+  /-- (IV) The right distributor and the additive associator. -/
+  distribRight_addAssociator (a b c d : C) :
+    mul.whiskerRight (add.associator a b c).hom d ≫ (distribRight a (add.tensorObj b c) d).hom ≫
+        add.tensorHom (𝟙 (mul.tensorObj a d)) (distribRight b c d).hom =
+      (distribRight (add.tensorObj a b) c d).hom ≫
+        add.tensorHom (distribRight a b d).hom (𝟙 (mul.tensorObj c d)) ≫
+          (add.associator (mul.tensorObj a d) (mul.tensorObj b d) (mul.tensorObj c d)).hom
+  /-- (V) The left distributor and the additive associator. -/
+  distribLeft_addAssociator (a b c d : C) :
+    mul.whiskerLeft a (add.associator b c d).hom ≫ (distribLeft a b (add.tensorObj c d)).hom ≫
+        add.tensorHom (𝟙 (mul.tensorObj a b)) (distribLeft a c d).hom =
+      (distribLeft a (add.tensorObj b c) d).hom ≫
+        add.tensorHom (distribLeft a b c).hom (𝟙 (mul.tensorObj a d)) ≫
+          (add.associator (mul.tensorObj a b) (mul.tensorObj a c) (mul.tensorObj a d)).hom
+  /-- (VI) The left distributor and the multiplicative associator. -/
+  distribLeft_associator (a b c d : C) :
+    (distribLeft (mul.tensorObj a b) c d).hom ≫
+        add.tensorHom (mul.associator a b c).hom (mul.associator a b d).hom =
+      (mul.associator a b (add.tensorObj c d)).hom ≫ mul.whiskerLeft a (distribLeft b c d).hom ≫
+        (distribLeft a (mul.tensorObj b c) (mul.tensorObj b d)).hom
+  /-- (VII) The right distributor and the multiplicative associator. -/
+  distribRight_associator (a b c d : C) :
+    (mul.associator (add.tensorObj a b) c d).hom ≫ (distribRight a b (mul.tensorObj c d)).hom =
+      mul.whiskerRight (distribRight a b c).hom d ≫
+        (distribRight (mul.tensorObj a c) (mul.tensorObj b c) d).hom ≫
+          add.tensorHom (mul.associator a c d).hom (mul.associator b c d).hom
+  /-- (VIII) The two distributors and the multiplicative associator. -/
+  distribLeft_distribRight_associator (a b c d : C) :
+    (mul.associator a (add.tensorObj b c) d).hom ≫ mul.whiskerLeft a (distribRight b c d).hom ≫
+        (distribLeft a (mul.tensorObj b d) (mul.tensorObj c d)).hom =
+      mul.whiskerRight (distribLeft a b c).hom d ≫
+        (distribRight (mul.tensorObj a b) (mul.tensorObj a c) d).hom ≫
+          add.tensorHom (mul.associator a b d).hom (mul.associator a c d).hom
+  /-- (IX) The two ways of expanding `(a ⊕ b) ⊗ (c ⊕ d)` agree up to the additive exchange of
+  the two middle summands. -/
+  distribLeft_distribRight (a b c d : C) :
+    (distribLeft (add.tensorObj a b) c d).hom ≫
+        add.tensorHom (distribRight a b c).hom (distribRight a b d).hom ≫
+          @MonoidalCategory.tensorμ C _ add addSymm.toBraidedCategory
+            (mul.tensorObj a c) (mul.tensorObj b c) (mul.tensorObj a d) (mul.tensorObj b d) =
+      (distribRight a b (add.tensorObj c d)).hom ≫
+        add.tensorHom (distribLeft a c d).hom (distribLeft b c d).hom
+  /-- (X) The two annihilators agree on `0 ⊗ 0`. -/
+  annihLeft_zero :
+    (annihLeft add.tensorUnit).hom = (annihRight add.tensorUnit).hom
+  /-- (XI) The left annihilator of a sum. -/
+  annihLeft_add (a b : C) :
+    (distribLeft add.tensorUnit a b).hom ≫
+        add.tensorHom (annihLeft a).hom (annihLeft b).hom ≫ (add.leftUnitor add.tensorUnit).hom =
+      (annihLeft (add.tensorObj a b)).hom
+  /-- (XII) The right annihilator of a sum. -/
+  annihRight_add (a b : C) :
+    (distribRight a b add.tensorUnit).hom ≫
+        add.tensorHom (annihRight a).hom (annihRight b).hom ≫
+          (add.leftUnitor add.tensorUnit).hom =
+      (annihRight (add.tensorObj a b)).hom
+  /-- (XIII) The left annihilator of `1` is the multiplicative right unitor of `0`. -/
+  annihLeft_one :
+    (annihLeft mul.tensorUnit).hom = (mul.rightUnitor add.tensorUnit).hom
+  /-- (XIV) The right annihilator of `1` is the multiplicative left unitor of `0`. -/
+  annihRight_one :
+    (annihRight mul.tensorUnit).hom = (mul.leftUnitor add.tensorUnit).hom
+  /-- (XVI) The left annihilator of a product. -/
+  annihLeft_tensor (a b : C) :
+    (annihLeft (mul.tensorObj a b)).hom =
+      (mul.associator add.tensorUnit a b).inv ≫ mul.whiskerRight (annihLeft a).hom b ≫
+        (annihLeft b).hom
+  /-- (XVII) The two annihilators on `(a ⊗ 0) ⊗ b`. -/
+  annihLeft_annihRight (a b : C) :
+    (mul.associator a add.tensorUnit b).hom ≫ mul.whiskerLeft a (annihLeft b).hom ≫
+        (annihRight a).hom =
+      mul.whiskerRight (annihRight a).hom b ≫ (annihLeft b).hom
+  /-- (XVIII) The right annihilator of a product. -/
+  annihRight_tensor (a b : C) :
+    (annihRight (mul.tensorObj a b)).hom =
+      (mul.associator a b add.tensorUnit).hom ≫ mul.whiskerLeft a (annihRight b).hom ≫
+        (annihRight a).hom
+  /-- (XIX) The left distributor on `a ⊗ (0 ⊕ b)`. -/
+  distribLeft_zero_add (a b : C) :
+    (distribLeft a add.tensorUnit b).hom ≫
+        add.tensorHom (annihRight a).hom (𝟙 (mul.tensorObj a b)) ≫
+          (add.leftUnitor (mul.tensorObj a b)).hom =
+      mul.whiskerLeft a (add.leftUnitor b).hom
+  /-- (XX) The right distributor on `(0 ⊕ b) ⊗ a`. -/
+  distribRight_zero_add (a b : C) :
+    (distribRight add.tensorUnit b a).hom ≫
+        add.tensorHom (annihLeft a).hom (𝟙 (mul.tensorObj b a)) ≫
+          (add.leftUnitor (mul.tensorObj b a)).hom =
+      mul.whiskerRight (add.leftUnitor b).hom a
+  /-- (XXI) The left distributor on `a ⊗ (b ⊕ 0)`. -/
+  distribLeft_add_zero (a b : C) :
+    (distribLeft a b add.tensorUnit).hom ≫
+        add.tensorHom (𝟙 (mul.tensorObj a b)) (annihRight a).hom ≫
+          (add.rightUnitor (mul.tensorObj a b)).hom =
+      mul.whiskerLeft a (add.rightUnitor b).hom
+  /-- (XXII) The right distributor on `(a ⊕ 0) ⊗ b`. -/
+  distribRight_add_zero (a b : C) :
+    (distribRight a add.tensorUnit b).hom ≫
+        add.tensorHom (𝟙 (mul.tensorObj a b)) (annihLeft b).hom ≫
+          (add.rightUnitor (mul.tensorObj a b)).hom =
+      mul.whiskerRight (add.rightUnitor a).hom b
+  /-- (XXIII) The left distributor on `1 ⊗ (a ⊕ b)`. -/
+  distribLeft_one (a b : C) :
+    (distribLeft mul.tensorUnit a b).hom ≫
+        add.tensorHom (mul.leftUnitor a).hom (mul.leftUnitor b).hom =
+      (mul.leftUnitor (add.tensorObj a b)).hom
+  /-- (XXIV) The right distributor on `(a ⊕ b) ⊗ 1`. -/
+  distribRight_one (a b : C) :
+    (distribRight a b mul.tensorUnit).hom ≫
+        add.tensorHom (mul.rightUnitor a).hom (mul.rightUnitor b).hom =
+      (mul.rightUnitor (add.tensorObj a b)).hom</code></pre></details><details><summary>In English</summary><p>Arguments. There is a type C of objects in universe u, with a category structure on C whose hom-sets lie in universe v (an instance argument). There is also a monoidal structure on that category, the "multiplicative" one, given as an instance argument named mul. A monoidal structure consists of a tensor product on objects and morphisms, a unit object, and associator and left/right unitor natural isomorphisms satisfying the pentagon and triangle laws. Write its tensor as ⊗, its unit as 1, its associator as α<sub>x,y,z</sub> : (x⊗y)⊗z → x⊗(y⊗z), and its unitors as λ<sub>x</sub> : 1⊗x → x and ρ<sub>x</sub> : x⊗1 → x. Whiskering is a◁f : a⊗x → a⊗y for f : x → y, and f▷a likewise on the other side; these agree with 1<sub>a</sub>⊗f and f⊗1<sub>a</sub>. For composition, "f ; g" means first f, then g. A RigCategory C is a structure, that is, data and not a proposition. It lives in Type (max u v) and has the following fields. Data. (1) add: a second monoidal structure on the same category C. Write its tensor (on objects and morphisms) as ⊕, its unit as 0, its associator as α⊕<sub>x,y,z</sub> : (x⊕y)⊕z → x⊕(y⊕z), and its unitors as λ⊕<sub>x</sub> : 0⊕x → x and ρ⊕<sub>x</sub> : x⊕0 → x. (2) addSymm: a symmetric structure on (C, add). This is a braiding γ<sub>x,y</sub> : x⊕y → y⊕x, natural in x and y, satisfying the hexagon laws and γ<sub>x,y</sub> ; γ<sub>y,x</sub> = identity. (3) distribLeft: for all objects a, b, c, an isomorphism δL<sub>a,b,c</sub> : a⊗(b⊕c) → (a⊗b)⊕(a⊗c). (4) distribRight: for all a, b, c, an isomorphism δR<sub>a,b,c</sub> : (a⊕b)⊗c → (a⊗c)⊕(b⊗c). (5) annihLeft: for all a, an isomorphism nL<sub>a</sub> : 0⊗a → 0. (6) annihRight: for all a, an isomorphism nR<sub>a</sub> : a⊗0 → 0. In every law below only the forward maps of these isomorphisms appear, apart from α⁻¹ in law 18. Laws. These hold for all objects, and in the naturality laws for all morphisms f : a→a', g : b→b', h : c→c'. 1. (f⊗(g⊕h)) ; δL<sub>a',b',c'</sub> = δL<sub>a,b,c</sub> ; ((f⊗g)⊕(f⊗h)). 2. ((f⊕g)⊗h) ; δR<sub>a',b',c'</sub> = δR<sub>a,b,c</sub> ; ((f⊗h)⊕(g⊗h)). 3. (0◁f) ; nL<sub>a'</sub> = nL<sub>a</sub>. 4. (f▷0) ; nR<sub>a'</sub> = nR<sub>a</sub>. 5. δL<sub>a,b,c</sub> ; γ<sub>a⊗b,a⊗c</sub> = (a◁γ<sub>b,c</sub>) ; δL<sub>a,c,b</sub>. 6. δR<sub>a,b,c</sub> ; γ<sub>a⊗c,b⊗c</sub> = (γ<sub>a,b</sub>▷c) ; δR<sub>b,a,c</sub>. 7. (α⊕<sub>a,b,c</sub>▷d) ; δR<sub>a,b⊕c,d</sub> ; (1<sub>a⊗d</sub> ⊕ δR<sub>b,c,d</sub>) = δR<sub>a⊕b,c,d</sub> ; (δR<sub>a,b,d</sub> ⊕ 1<sub>c⊗d</sub>) ; α⊕<sub>a⊗d,b⊗d,c⊗d</sub>.</p><ul><li class="n">8. (a◁α⊕<sub>b,c,d</sub>) ; δL<sub>a,b,c⊕d</sub> ; (1<sub>a⊗b</sub> ⊕ δL<sub>a,c,d</sub>) = δL<sub>a,b⊕c,d</sub> ; (δL<sub>a,b,c</sub> ⊕ 1<sub>a⊗d</sub>) ; α⊕<sub>a⊗b,a⊗c,a⊗d</sub>.</li><li class="n">9. δL<sub>a⊗b,c,d</sub> ; (α<sub>a,b,c</sub> ⊕ α<sub>a,b,d</sub>) = α<sub>a,b,c⊕d</sub> ; (a◁δL<sub>b,c,d</sub>) ; δL<sub>a,b⊗c,b⊗d</sub>.</li><li class="n">10. α<sub>a⊕b,c,d</sub> ; δR<sub>a,b,c⊗d</sub> = (δR<sub>a,b,c</sub>▷d) ; δR<sub>a⊗c,b⊗c,d</sub> ; (α<sub>a,c,d</sub> ⊕ α<sub>b,c,d</sub>).</li><li class="n">11. α<sub>a,b⊕c,d</sub> ; (a◁δR<sub>b,c,d</sub>) ; δL<sub>a,b⊗d,c⊗d</sub> = (δL<sub>a,b,c</sub>▷d) ; δR<sub>a⊗b,a⊗c,d</sub> ; (α<sub>a,b,d</sub> ⊕ α<sub>a,c,d</sub>).</li><li class="n">12. δL<sub>a⊕b,c,d</sub> ; (δR<sub>a,b,c</sub> ⊕ δR<sub>a,b,d</sub>) ; μ = δR<sub>a,b,c⊕d</sub> ; (δL<sub>a,c,d</sub> ⊕ δL<sub>b,c,d</sub>). Here μ is the middle-interchange map (x1⊕x2)⊕(y1⊕y2) → (x1⊕y1)⊕(x2⊕y2), taken with x1=a⊗c, x2=b⊗c, y1=a⊗d, y2=b⊗d. It is built from the additive structure and the braiding γ as α⊕<sub>x1,x2,y1⊕y2</sub> ; (x1 ◁⊕ α⊕⁻¹<sub>x2,y1,y2</sub>) ; (x1 ◁⊕ (γ<sub>x2,y1</sub> ▷⊕ y2)) ; (x1 ◁⊕ α⊕<sub>y1,x2,y2</sub>) ; α⊕⁻¹<sub>x1,y1,x2⊕y2</sub>, where ◁⊕ and ▷⊕ are additive whiskering.</li><li class="n">13. nL<sub>0</sub> = nR<sub>0</sub>, as maps 0⊗0 → 0. 14. δL<sub>0,a,b</sub> ; (nL<sub>a</sub> ⊕ nL<sub>b</sub>) ; λ⊕<sub>0</sub> = nL<sub>a⊕b</sub>. 15. δR<sub>a,b,0</sub> ; (nR<sub>a</sub> ⊕ nR<sub>b</sub>) ; λ⊕<sub>0</sub> = nR<sub>a⊕b</sub>. 16. nL<sub>1</sub> = ρ<sub>0</sub>, as maps 0⊗1 → 0. 17. nR<sub>1</sub> = λ<sub>0</sub>, as maps 1⊗0 → 0. 18. nL<sub>a⊗b</sub> = α⁻¹<sub>0,a,b</sub> ; (nL<sub>a</sub>▷b) ; nL<sub>b</sub>. 19. α<sub>a,0,b</sub> ; (a◁nL<sub>b</sub>) ; nR<sub>a</sub> = (nR<sub>a</sub>▷b) ; nL<sub>b</sub>. 20. nR<sub>a⊗b</sub> = α<sub>a,b,0</sub> ; (a◁nR<sub>b</sub>) ; nR<sub>a</sub>. 21. δL<sub>a,0,b</sub> ; (nR<sub>a</sub> ⊕ 1<sub>a⊗b</sub>) ; λ⊕<sub>a⊗b</sub> = a◁λ⊕<sub>b</sub>. 22. δR<sub>0,b,a</sub> ; (nL<sub>a</sub> ⊕ 1<sub>b⊗a</sub>) ; λ⊕<sub>b⊗a</sub> = λ⊕<sub>b</sub>▷a. 23. δL<sub>a,b,0</sub> ; (1<sub>a⊗b</sub> ⊕ nR<sub>a</sub>) ; ρ⊕<sub>a⊗b</sub> = a◁ρ⊕<sub>b</sub>. 24. δR<sub>a,0,b</sub> ; (1<sub>a⊗b</sub> ⊕ nL<sub>b</sub>) ; ρ⊕<sub>a⊗b</sub> = ρ⊕<sub>a</sub>▷b. 25. δL<sub>1,a,b</sub> ; (λ<sub>a</sub> ⊕ λ<sub>b</sub>) = λ<sub>a⊕b</sub>. 26. δR<sub>a,b,1</sub> ; (ρ<sub>a</sub> ⊕ ρ<sub>b</sub>) = ρ<sub>a⊕b</sub>. What is not required. The multiplicative structure need not be braided or symmetric, and no law relates the distributors to any multiplicative braiding. Naturality is stated only for the forward maps. The list is exactly the one above and need not match any particular published axiom list, such as Laplaza's, in number, choice or convention. Nothing requires 0 and 1 to differ. Nothing requires C to have biproducts, additive enrichment, or (co)limits. The additive structure is an arbitrary second monoidal structure carried as data; it is not an instance, and it is tied to mul only by the laws listed.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CategoryTheory.Monoidal.RigCategory.html#CategoryTheory.SymmetricRigCategory">Symmetric rig (bimonoidal) category: a rig category whose multiplicative tensor is symmetric and compatible with the distributors and annihilators</a> <code>CategoryTheory.SymmetricRigCategory</code></li></ul></details></section><section id="CategoryTheory.SymmetricRigCategory"><h2>Symmetric rig (bimonoidal) category: a rig category whose multiplicative tensor is symmetric and compatible with the distributors and annihilators</h2><p class="lean">definition <code>CategoryTheory.SymmetricRigCategory</code></p><p>A <i>symmetric rig category</i> structure on a symmetric monoidal category <code>C</code>, whose product <code>mul</code> with its symmetry <code>symm</code> is the multiplicative structure: a rig category structure that satisfies in addition the two conditions of Laplaza that mention the symmetry of the product: the right distributor is the left one conjugated by the symmetry, and so is the right annihilator.</p><dl><dt>See more</dt><dd><a href="../s/baez-dolan-higher-dimensional-algebra-tqft.html">Baez, Dolan (1995)</a> p.29</dd><dt>Convention</dt><dd>the two further conditions are (II) and (XV) of Laplaza's list.</dd></dl><pre><code>structure SymmetricRigCategory (C : Type u) [Category.{v} C] [mul : MonoidalCategory C]
+    [symm : SymmetricCategory C] extends RigCategory C where
+  /-- (II) The right distributor is the left distributor conjugated by the symmetry. -/
+  distribRight_braiding (a b c : C) :
+    (distribRight a b c).hom ≫ add.tensorHom (symm.braiding a c).hom (symm.braiding b c).hom =
+      (symm.braiding (add.tensorObj a b) c).hom ≫ (distribLeft c a b).hom
+  /-- (XV) The right annihilator is the left annihilator composed with the symmetry. -/
+  annihRight_braiding (a : C) :
+    (annihRight a).hom = (symm.braiding a add.tensorUnit).hom ≫ (annihLeft a).hom</code></pre><details><summary>In English</summary><p>Arguments. The structure takes four arguments. (1) A type C of objects (universe u). (2) An instance making C a category with morphisms in universe v. (3) An instance <code>mul</code> of a monoidal structure on C. This is the "multiplicative" tensor; write its product a ⊗ b. (4) An instance <code>symm</code> of a symmetric monoidal structure on C. When this binder is elaborated, the only monoidal structure in scope is <code>mul</code>, so <code>symm</code> lives over <code>mul</code>. It supplies a braiding β<sub>x,y</sub> : x ⊗ y ≅ y ⊗ x, natural and satisfying the usual hexagon laws. Symmetry means that β<sub>y,x</sub> after β<sub>x,y</sub> is the identity. Note that <code>symm</code> is a parameter of the structure, fixed from outside, and not one of its fields. Data. A term of the structure is data, a Type-valued structure and not a proposition. It consists of a <a href="../d/Canon.CategoryTheory.Monoidal.RigCategory.html#CategoryTheory.RigCategory"><code>CategoryTheory.RigCategory</code></a> structure on C over <code>mul</code>, which it extends, together with two laws. What the rig structure provides. The <a href="../d/Canon.CategoryTheory.Monoidal.RigCategory.html#CategoryTheory.RigCategory"><code>CategoryTheory.RigCategory</code></a> structure is not unfolded here. From it we use the following. - A second, "additive" monoidal structure <code>add</code>. Write its product a ⊕ b and its unit 0.</p><ul><li>Its own additive symmetry. - A left distributor distribLeft a b c : a ⊗ (b ⊕ c) ≅ (a ⊗ b) ⊕ (a ⊗ c). - A right distributor distribRight a b c : (a ⊕ b) ⊗ c ≅ (a ⊗ c) ⊕ (b ⊗ c). - A left annihilator annihLeft a : 0 ⊗ a ≅ 0. - A right annihilator annihRight a : a ⊗ 0 ≅ 0. - All the coherence laws of that structure. These are the types that make the two laws below typecheck. Reading convention. Composites are read left to right: "f then g" means apply f first. Law distribRight_braiding. For all objects a, b, c, two morphisms (a ⊕ b) ⊗ c → (c ⊗ a) ⊕ (c ⊗ b) are equal. - First composite: the forward map of distribRight a b c, then the additive tensor product (via <code>add</code>) of the forward braidings β<sub>a,c</sub> : a ⊗ c → c ⊗ a and β<sub>b,c</sub> : b ⊗ c → c ⊗ b.</li><li>Second composite: the forward braiding β<sub>a ⊕ b, c</sub> : (a ⊕ b) ⊗ c → c ⊗ (a ⊕ b), then the forward map of distribLeft c a b.</li></ul><p>Law annihRight_braiding. For every object a, the forward map of annihRight a : a ⊗ 0 → 0 equals the forward braiding β<sub>a,0</sub> : a ⊗ 0 → 0 ⊗ a followed by the forward map of annihLeft a. All braidings in these laws are those of <code>symm</code>, that is, braidings for ⊗. None of them is the additive symmetry of the rig structure. What a reader might expect and the Lean does not require. - No further axioms relating the multiplicative braiding to the additive symmetry or to the unitors are imposed beyond these two laws. In particular, nothing beyond these two is added to what <a href="../d/Canon.CategoryTheory.Monoidal.RigCategory.html#CategoryTheory.RigCategory"><code>CategoryTheory.RigCategory</code></a> and <code>symm</code> already contain, for example Laplaza's remaining symmetric-case axioms.</p><ul><li>The right distributor and the right annihilator remain separate fields. They are not defined from the left ones, but the two laws force them to agree with the left ones up to the braiding, which is invertible.</li><li>Nothing requires <code>symm</code> to be compatible with <code>add</code> in any other way.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.QuantumRep.SUn.Prequantum.LineBundle</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.QuantumRep.SUn.Prequantum.LineBundle</h1><p class="quiet">1 declaration. <a href="../../library/Canon/QuantumRep/SUn/Prequantum/LineBundle.lean">Lean file</a></p><section id="Supplements.ModuliLineBundle"><h2>hermitian line bundle with unitary connection over the moduli space</h2><p class="lean">definition <code>Supplements.ModuliLineBundle</code></p><p><b>A Hermitian line bundle with a unitary connection</b> over the moduli space <code>M</code> of flat <code>SU(n)</code>-connections on a closed surface of genus <code>g ≥ 2</code> minus a point, with holonomy <code>exp(2πid/n)</code> around it, <code>n ≥ 1</code>.  It is the circle bundle of its unit vectors over all of <code>M</code>, with a connection form <code>θ</code> over the irreducible locus, where <code>M</code> is a manifold; the transport along smooth families of connections is continuous at reducible ones.  For <code>g ≥ 2</code> and <code>n ≥ 2</code> there is one with the Chern form <code>(2n / gcd(n, d)) ω</code>, and the integral multiples of this form are the only multiples of <code>ω</code> other than zero that occur (<code>Supplements.LineBundle.Sanity.exists_hasChernForm_iff</code>).  Over the irreducible locus the circle bundle consists of the unit vectors of a smooth Hermitian line bundle with a unitary connection, with the same sections and covariant derivatives (<code>Supplements.ModuliLineBundle.exists_lineBundle</code>); for <code>n</code> and <code>d</code> coprime, when <code>M</code> is a manifold, every such line bundle over <code>M</code> occurs (<code>Supplements.ModuliLineBundle.exists_of_lineBundle</code>).</p><dl><dt>See more</dt><dd>standard notion (the circle bundle of a Hermitian line bundle, with the connection form of a unitary connection: Andersen, Asymptotic faithfulness of the quantum SU(n) representations of the mapping class groups, arXiv:math/0204084, §2; Jeffrey, Ramras and Weitsman, The prequantum line bundle on the moduli space of flat SU(N) connections on a Riemann surface and the homotopy of the large N limit, arXiv:1411.4360, abstract and §1)</dd><dt>Convention</dt><dd>where <code>M</code> has reducible points, the connection is that of the irreducible locus, a manifold, with a transport that is continuous at the reducible points; <code>θ</code> is the connection form divided by <code>√-1</code>; any curvature is allowed: that it is a multiple of <code>ω</code> is a law of <code>PrequantumModuli</code>. The curvature may be any two-form.  The bundles whose curvature is a multiple of the symplectic form <code>ω</code> of <code>M</code> are singled out by <code>ModuliLineBundle.HasChernForm</code>, and the prequantum line bundle, for which this multiple is fixed, is <a href="../d/Canon.QuantumRep.SUn.Prequantum.html#QuantumRep.SUn.PrequantumModuli"><code>QuantumRep.SUn.PrequantumModuli</code></a>.</dd></dl><details><summary>Lean code <span class="count">60 lines</span></summary><pre><code>structure ModuliLineBundle (g n : ℕ) (d : ZMod n) extends NeZero n where
+  /-- The standing hypothesis on the surface. -/
+  two_le_genus : 2 ≤ g
+  /-- The circle bundle. -/
+  Total : Type
+  [topology : TopologicalSpace Total]
+  [t2 : T2Space Total]
+  [compact : CompactSpace Total]
+  [action : MulAction Circle Total]
+  [continuousSMul : ContinuousSMul Circle Total]
+  /-- The projection to the moduli space. -/
+  proj : Total → SpecialUnitaryModuli g n d
+  isQuotientMap_proj : Topology.IsQuotientMap proj
+  proj_eq_iff : ∀ p q, proj p = proj q ↔ ∃ c : Circle, c • p = q
+  free : ∀ (c : Circle) (p : Total), c • p = p → c = 1
+  /-- Charts on the circle bundle over the irreducible locus. -/
+  [chartedBundle : ChartedSpace (EuclideanSpace ℝ (Fin (moduliDim g n + 1)))
+    {p : Total // proj p ∈ irreducibleModuli g n d}]
+  [isManifoldBundle : IsManifold (𝓡 (moduliDim g n + 1)) ∞
+    {p : Total // proj p ∈ irreducibleModuli g n d}]
+  contMDiff_proj : letI := (moduliAtlas two_le_genus n d).1
+    ContMDiff (𝓡 (moduliDim g n + 1)) (𝓡 (moduliDim g n)) ∞
+      fun p : {p : Total // proj p ∈ irreducibleModuli g n d} =&gt;
+        (⟨proj p.1, p.2⟩ : irreducibleModuli g n d)
+  surjective_mfderiv_proj : letI := (moduliAtlas two_le_genus n d).1
+    ∀ p : {p : Total // proj p ∈ irreducibleModuli g n d},
+    Function.Surjective (mfderiv (𝓡 (moduliDim g n + 1)) (𝓡 (moduliDim g n))
+      (fun p : {p : Total // proj p ∈ irreducibleModuli g n d} =&gt;
+        (⟨proj p.1, p.2⟩ : irreducibleModuli g n d)) p)
+  contMDiff_rotation : ContMDiff (𝓘(ℝ).prod (𝓡 (moduliDim g n + 1))) (𝓡 (moduliDim g n + 1)) ∞
+    fun q : ℝ × {p : Total // proj p ∈ irreducibleModuli g n d} =&gt;
+      (⟨Circle.exp q.1 • q.2.1, ((proj_eq_iff _ _).2 ⟨_, rfl⟩) ▸ q.2.2⟩ :
+        {p : Total // proj p ∈ irreducibleModuli g n d})
+  /-- The connection form, divided by `√-1`. -/
+  θ : Π p : {p : Total // proj p ∈ irreducibleModuli g n d},
+    TangentSpace (𝓡 (moduliDim g n + 1)) p →L[ℝ] ℝ
+  contMDiff_θ : ∀ X : Π p : {p : Total // proj p ∈ irreducibleModuli g n d},
+    TangentSpace (𝓡 (moduliDim g n + 1)) p,
+    ContMDiff (𝓡 (moduliDim g n + 1)) (𝓡 (moduliDim g n + 1)).tangent ∞
+        (fun p =&gt; (⟨p, X p⟩ : TangentBundle (𝓡 (moduliDim g n + 1))
+          {p : Total // proj p ∈ irreducibleModuli g n d})) →
+      ContMDiff (𝓡 (moduliDim g n + 1)) 𝓘(ℝ) ∞ fun p =&gt; θ p (X p)
+  θ_vertical : ∀ p : {p : Total // proj p ∈ irreducibleModuli g n d},
+    θ p (mfderiv 𝓘(ℝ) (𝓡 (moduliDim g n + 1))
+      (fun t : ℝ =&gt; (⟨Circle.exp t • p.1, ((proj_eq_iff _ _).2 ⟨_, rfl⟩) ▸ p.2⟩ :
+        {p : Total // proj p ∈ irreducibleModuli g n d})) 0 (1 : ℝ) :
+      EuclideanSpace ℝ (Fin (moduliDim g n + 1))) = 1
+  θ_invariant : ∀ (t : ℝ) (p : {p : Total // proj p ∈ irreducibleModuli g n d})
+    (v : TangentSpace (𝓡 (moduliDim g n + 1)) p),
+    θ _ (mfderiv (𝓡 (moduliDim g n + 1)) (𝓡 (moduliDim g n + 1))
+      (fun q : {p : Total // proj p ∈ irreducibleModuli g n d} =&gt;
+        (⟨Circle.exp t • q.1, ((proj_eq_iff _ _).2 ⟨_, rfl⟩) ▸ q.2⟩ :
+          {p : Total // proj p ∈ irreducibleModuli g n d})) p v) = θ p v
+  /-- Along a smooth family of representations, reducible ones included, some continuous lift to
+  the bundle is horizontal over the irreducible locus. -/
+  exists_horizontal_lift : ∀ γ : ℝ → centralHolonomyVariety g _ (specialUnitaryCentre n d),
+    (∀ (x : Fin g × Fin 2) (i j : Fin n), ContDiff ℝ ∞ fun t =&gt; ((γ t).1 (some x)).1 i j) →
+    ∃ c : ℝ → Total, Continuous c ∧ (∀ t, proj (c t) = Quotient.mk'' (γ t)) ∧
+      ∀ (t : ℝ) (q : ℝ → {p : Total // proj p ∈ irreducibleModuli g n d}),
+        (∀ᶠ s in nhds t, (q s).1 = c s) → IsHorizontalAt (𝓡 (moduliDim g n + 1)) θ q t</code></pre></details><details><summary>In English</summary><p>Let g and n be natural numbers and let d be an integer modulo n. A <code>ModuliLineBundle g n d</code> is a circle bundle with a connection form over the irreducible locus, given by the following data and conditions. The number n is nonzero, and g is at least 2. There is a compact Hausdorff space <code>Total</code> with a continuous action of the unit circle. There is a quotient map <code>proj</code> from <code>Total</code> to the moduli space <code>SpecialUnitaryModuli g n d</code>. Two points of <code>Total</code> have the same image under <code>proj</code> exactly when some element of the circle takes the first to the second. The circle action is free. Let P be the subspace of points of <code>Total</code> whose image lies in the irreducible locus <code>irreducibleModuli g n d</code>. The space P is equipped with charts that make it a smooth manifold of dimension <code>moduliDim g n</code> + 1. The irreducible locus carries the smooth structure <code>moduliAtlas</code>. The restriction of <code>proj</code> to a map from P to the irreducible locus is smooth, and its derivative is surjective at every point. The map that sends a real number t and a point p of P to exp(it) acting on p is jointly smooth. There is a real-valued one-form <code>θ</code> on P, which is a continuous linear functional on each tangent space. The function obtained by applying <code>θ</code> to any smooth vector field on P is smooth. At every point p of P, <code>θ</code> takes the value 1 on the velocity at t = 0 of the curve exp(it) acting on p. The form <code>θ</code> is invariant under the action of exp(it) for every real t. The last condition concerns every curve γ from the real line to <code>centralHolonomyVariety</code> for the central element <code>specialUnitaryCentre n d</code> such that all matrix entries of its 2g components indexed by <code>Fin g × Fin 2</code> are smooth functions of time. The curve γ may pass through reducible points. For each such γ there is a continuous curve c in <code>Total</code> whose image under <code>proj</code> at each time is the class of γ at that time. Moreover, whenever a curve q in P agrees with c near a time t, q is differentiable at t and <code>θ</code> vanishes on its velocity there. No condition is imposed on the curvature of <code>θ</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

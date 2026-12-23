@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stallings' Fibration Theorem and Its Background</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-og-1">OG 1. Smooth bundles over the circle and their fibre groups</a></summary><ol><li><a href="#art-og-1-1">1.1 Assembling the bundle and its fibre group</a> <span class="n">2</span></li><li><a href="#art-og-1-2">1.2 Smoothing a bundle over the circle</a> <span class="n">3</span></li><li><a href="#art-og-1-3">1.3 Smooth two-sided surfaces</a> <span class="n">1</span></li><li><a href="#art-og-1-4">1.4 Homeomorphisms of three-manifolds homotopic to diffeomorphisms</a> <span class="n">1</span></li></ol></details><details><summary><a href="#ch-og-2">OG 2. Stallings' fibration theorem</a></summary><ol><li><a href="#art-og-2-1">2.1 The two statements of Stallings' theorem</a> <span class="n">2</span></li><li><a href="#art-og-2-2">2.2 Proof by a band over the circle</a> <span class="n">2</span></li><li><a href="#art-og-2-3">2.3 Irreducible three-manifolds</a> <span class="n">2</span></li><li><a href="#art-og-2-4">2.4 Bundles, the winding number and fibring over the circle</a> <span class="n">4</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>Stallings' Fibration Theorem and Its Background</h1><p class="by">The background for <em>Stallings fibration theorem</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="stallings-fibration.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>When does a 3-manifold fibre over the circle? Stallings' theorem answers this through the fundamental group. It concerns a compact connected irreducible smooth 3-manifold \(M\) and an epimorphism \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) whose kernel is finitely generated and not isomorphic to \(\mathbb Z/2\).</p><p>The book has two main results, both due to Stallings (1962). <a href="#B026e5ad9">Theorem OG 2.3</a> concerns the existence of a fibration inducing \(\varphi\); the theorem is also discussed by Bridson, Kielak and Kudlinska (2023), who give a homological proof. <a href="#B3b693278">Theorem OG 2.4</a> identifies the fibre group with the kernel of \(\varphi\); for this form see also the survey of Aschenbrenner, Friedl and Wilton (2012).</p><p>Both are in <a href="#ch-og-2">Chapter OG 2</a>, which also defines irreducibility, locally trivial bundles and the winding number. The argument there reduces the theorem to one step: finding a locally trivial map from \(M\) to the circle, homotopic to a map that induces \(\varphi\), whose fibres are all homeomorphic to one connected two-sided surface. That step is quoted as a lemma and is not set out in this book. <a href="#ch-og-1">Chapter OG 1</a> is the background chapter. It turns such a map into a bundle that induces \(\varphi\), and then into a smooth surface bundle whose fibre carries the kernel.</p><p>The two chapters cite each other. <a href="#ch-og-1">Chapter OG 1</a> uses the definitions of bundles and the winding number from <a href="#ch-og-2">Chapter OG 2</a>, together with the lemma that homotopic maps have the same winding number. <a href="#ch-og-2">Chapter OG 2</a> uses the bundle results of <a href="#ch-og-1">Chapter OG 1</a>, and its definitions of smooth surface bundles and two-sided surfaces. A convenient order is therefore to read <a href="#B84be78c2">Definition OG 2.7</a> and <a href="#B01a1f572">Definition OG 2.9</a> first, then <a href="#ch-og-1">Chapter OG 1</a>, and then the rest of <a href="#ch-og-2">Chapter OG 2</a>. A reader who wants the statements first can begin with <a href="#ch-og-2">Chapter OG 2</a> and turn back when its proofs call for the bundle results.</p><p>The reader is assumed to know fundamental groups, homotopies and covering spaces, and the basic language of smooth manifolds with boundary.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>In the statements of Stallings' theorem, \(M\) is a compact connected irreducible smooth 3-manifold with base point \(x_0\), and \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) is an epimorphism. That \(\ker\varphi\) is finitely generated and that it is not isomorphic to \(\mathbb Z/2\) are two separate hypotheses.</p></li><li><p>Smooth structures in dimension 3 are given by charts to the closed half-space with smooth transition maps. A smooth 3-manifold may therefore have boundary.</p></li><li><p>A subset \(S\) of \(M\) <em>bounds a 3-ball</em> if some embedding of the closed unit ball of \(\mathbb R^3\) into \(M\) takes the unit sphere onto \(S\) and the open unit ball onto an open subset of \(M\).</p> <span class="at">(<a href="#B1971f538">Definition OG 2.5</a>)</span></li><li><p>A space \(M\) is <em>irreducible</em> if every bicollared sphere in it bounds a 3-ball. A bicollared sphere is the image of \(S^2\times\{0\}\) under an open embedding of \(S^2\times\mathbb R\) into \(M\).</p> <span class="at">(<a href="#B15a2a67a">Definition OG 2.6</a>)</span></li><li><p>A <em>locally trivial bundle with fibre \(F\)</em> is a map that has, near every point of its base, a local trivialisation with model fibre \(F\). Neither smoothness nor connectedness of the fibres is part of the definition.</p> <span class="at">(<a href="#B84be78c2">Definition OG 2.7</a>)</span></li><li><p>A <em>smooth surface bundle</em> over the circle has, near every point of the circle, a trivialisation that is smooth in both directions and whose model fibre is a smooth surface, possibly with boundary. The model fibre may depend on the point, and its compactness and connectedness are stated separately where they are needed.</p> <span class="at">(<a href="#Bb238dc1a">Definition OG 1.5</a>)</span></li><li><p>A <em>properly embedded two-sided smooth surface</em> is a closed subset \(S\) of \(M\) that is the zero set, inside an open set, of a real function smooth there with non-zero derivative at every point of \(S\). At boundary points of \(M\) the derivative must be non-zero in a direction tangent to the boundary. Two-sidedness is contained in this definition.</p> <span class="at">(<a href="#B2ffd9b19">Definition OG 1.6</a>)</span></li><li><p>The <em>winding number</em> at \(z\in S^1\) is a homomorphism \(\pi_1(S^1,z)\to\mathbb Z\), defined by lifting loops through the covering \(t\mapsto\exp(it)\). Its sign is fixed by giving the loop \(t\mapsto\exp(2\pi it)z\), for \(0\le t\le 1\), the value \(+1\).</p> <span class="at">(<a href="#B01a1f572">Definition OG 2.9</a>)</span></li><li><p>Lifts of loops at \(z\in S^1\) start at the principal argument \(\arg z\), regarded as a point of the real line over \(z\).</p> <span class="at">(<a href="#Ba60a0b03">Definition OG 2.8</a>)</span></li><li><p>A map \(p\colon M\to S^1\) <em>induces</em> \(\varphi\) if the winding number of \(p_*\gamma\) equals \(\varphi(\gamma)\) for every \(\gamma\in\pi_1(M,x_0)\).</p></li><li><p>When the fibre group is compared with \(\ker\varphi\), \(F\) is the fibre of \(p\) through \(x_0\), and \(\pi_1(F,x_0)\to\pi_1(M,x_0)\) is the map induced by inclusion.</p></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-og-1">Chapter OG 1. Smooth bundles over the circle and their fibre groups</a><ol><li><a href="#art-og-1-1">1.1 Assembling the bundle and its fibre group</a> <span class="n">2</span></li><li><a href="#art-og-1-2">1.2 Smoothing a bundle over the circle</a> <span class="n">3</span></li><li><a href="#art-og-1-3">1.3 Smooth two-sided surfaces</a> <span class="n">1</span></li><li><a href="#art-og-1-4">1.4 Homeomorphisms of three-manifolds homotopic to diffeomorphisms</a> <span class="n">1</span></li></ol></li><li><a href="#ch-og-2">Chapter OG 2. Stallings' fibration theorem</a> <span class="role">main results</span><ol><li><a href="#art-og-2-1">2.1 The two statements of Stallings' theorem</a> <span class="n">2</span></li><li><a href="#art-og-2-2">2.2 Proof by a band over the circle</a> <span class="n">2</span></li><li><a href="#art-og-2-3">2.3 Irreducible three-manifolds</a> <span class="n">2</span></li><li><a href="#art-og-2-4">2.4 Bundles, the winding number and fibring over the circle</a> <span class="n">4</span></li></ol></li></ol></section><section class="chap" id="ch-og-1"><h2 class="mj"><span class="no">Chapter OG 1.</span> Smooth bundles over the circle and their fibre groups</h2><div class="mj"><div class="glue"><p>The main results of the book, <a href="#B026e5ad9">Theorem OG 2.3</a> and <a href="#B3b693278">Theorem OG 2.4</a>, are stated in <a href="#ch-og-2">Chapter OG 2</a> and deduced there from a lemma that this book quotes but does not set out. The present chapter supplies the part of their proof that begins once a locally trivial map to the circle with surface fibres is available. The existence of such a map is not treated here.</p><p>The two chapters cite each other. From <a href="#ch-og-2">Chapter OG 2</a> this chapter takes the definitions of bundles and of the winding number, together with the lemma that homotopic maps have the same winding number. It does not use the main results. A reader going through the book in order should therefore look up <a href="#B84be78c2">Definition OG 2.7</a>, <a href="#B01a1f572">Definition OG 2.9</a> and <a href="#B06f802f5">Lemma OG 2.10</a> first, and can then read this chapter as a whole.</p><p>Four items deserve particular attention. <a href="#B62caa5e6">Proposition OG 1.1</a> and <a href="#B63507c29">Proposition OG 1.2</a> are the principal results, and the sections after them provide what they need. <a href="#B6a02e569">Proposition OG 1.3</a> is the step that passes from a continuous map to a smooth bundle, and <a href="#Bb238dc1a">Definition OG 1.5</a> fixes what a smooth bundle means here.</p></div><div class="intro"><p>This chapter proves the two bundle results that the proof of Stallings' theorem in Chapter <a href="#ch-og-2">OG 2</a> uses. Both start from a continuous map \(f\colon M\to S^1\) from a compact 3-manifold. Over each point of the circle, \(f\) is locally trivial with the fibre over that point as model fibre. The map \(f\) is homotopic to a map \(g\) whose winding number on \(\pi_1(M,x_0)\) is a given homomorphism \(\varphi\). Each fibre of \(f\) is homeomorphic to one properly embedded two-sided smooth surface \(S\), as defined in <a href="#B2ffd9b19">Definition OG 1.6</a>.</p>
+<p>The first result is <a href="#B62caa5e6">Proposition OG 1.1</a>. From these data it gives a continuous map \(p\colon M\to S^1\) that is a locally trivial bundle with a compact surface \(F\) as fibre, in the sense of <a href="#B84be78c2">Definition OG 2.7</a> of Chapter <a href="#ch-og-2">OG 2</a>. The winding number of \(p_*\gamma\) equals \(\varphi(\gamma)\) for every \(\gamma\). This uses the winding number of <a href="#B01a1f572">Definition OG 2.9</a> of Chapter <a href="#ch-og-2">OG 2</a>.</p>
+<p>The second result is <a href="#B63507c29">Proposition OG 1.2</a>. It adds the assumptions that \(M\) and \(S\) are connected. It then gives a smooth surface bundle \(p\colon M\to S^1\), as defined in <a href="#Bb238dc1a">Definition OG 1.5</a>. The fibre \(F\) through \(x_0\) is compact and connected. The inclusion induces an injective map \(\pi_1(F,x_0)\to\pi_1(M,x_0)\) with image \(\ker\varphi\). Hence \(\pi_1(F,x_0)\) is isomorphic to \(\ker\varphi\).</p>
+<p>The smoothing is done in two steps. The first step is <a href="#B6a02e569">Proposition OG 1.3</a>. It shows that a locally trivial map whose fibre has a smooth compact surface as component is homotopic to a smooth surface bundle. When the fibre is connected, the fibres of the smooth bundle are homeomorphic to \(S\). The second step is <a href="#Ba10ce5ab">Proposition OG 1.4</a>. It shows that the smooth bundle has connected fibres when the fibres of \(f\) are all homeomorphic to a connected \(S\). The smoothing of bundles also uses <a href="#B76f46093">Proposition OG 1.7</a>, which says that a homeomorphism of compact smooth 3-manifolds with boundary is homotopic to a diffeomorphism. The winding number is preserved because homotopic maps to the circle induce the same winding number, by <a href="#B06f802f5">Lemma OG 2.10</a> of Chapter <a href="#ch-og-2">OG 2</a>.</p>
+<p>The standing notation is as follows. The letter \(M\) is the 3-manifold with base point \(x_0\). The maps \(f\) and \(g\) are continuous maps to the circle \(S^1\), and \(p\) is the resulting bundle map. The letter \(S\) is the surface and \(F\) the fibre. The homomorphism \(\varphi\) has values in \(\mathbb Z\), and \(\iota_*\) is induced by the inclusion of \(F\) in \(M\).</p></div></div><section class="sec" id="art-og-1-1"><h3 class="mj"><span class="no">1.1</span> Assembling the bundle and its fibre group</h3><div class="mj"><div class="glue"><p>The principal results come first, and their supporting material follows in later sections. The proofs here rely on the smoothing results of <a href="#art-og-1-2">Section 1.2</a>, on the notion of surface fixed in <a href="#art-og-1-3">Section 1.3</a>, and on material from <a href="#art-og-2-4">Section 2.4</a> in the next chapter. Of the two propositions, <a href="#B62caa5e6">Proposition OG 1.1</a> concerns the class induced by the bundle, while <a href="#B63507c29">Proposition OG 1.2</a> also identifies the fibre group. Both main results of the book are in <a href="#art-og-2-2">Section 2.2</a>, which cites this section.</p></div></div><section class="sub mj"><h4>The conclusions of Stallings' theorem from a bundle with surface fibres</h4><p class="pre">This section assembles results on bundles over the circle whose fibre is a two-sided smooth surface. Such a bundle, homotopic to a map inducing a given class, yields a bundle with compact surface fibre inducing that class. With a connected fibre one also gets a smooth bundle whose fibre carries the kernel.</p><div class="item proposition"><div class="env proposition" id="B62caa5e6"><aside class="flag"><b>Hypotheses.</b> Here \(M\) is assumed to be second countable. The next result of the file does not assume this.</aside><span class="env-head">Proposition OG 1.1.</span> <p>Let \(M\) be a Hausdorff, second countable, compact space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth. Let \(x_0\in M\). Let \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) be a group homomorphism, where the Lean group \(\mathbb Z\) is the integers written multiplicatively. Let \(f,g\colon M\to S^1\) be continuous maps. Let \(S\subseteq M\).</p>
+<p>Suppose that for every \(z\in S^1\) there is a trivialisation \(e\) of \(f\) with model fibre \(f^{-1}(z)\), the fibre carrying the subspace topology, whose base set contains \(z\). Suppose \(f\) is homotopic to \(g\).</p>
+<p>Suppose \(\mathrm{wind}_{g(x_0)}(g_*\gamma)=\varphi(\gamma)\) for every \(\gamma\in\pi_1(M,x_0)\). Suppose \(S\) is a properly embedded two-sided smooth surface, in the sense of <a href="#B2ffd9b19">Definition OG 1.6</a>.</p>
+<p>Suppose that for every \(z\in S^1\) there is a homeomorphism from \(S\) onto \(f^{-1}(z)\). Here \(S\) and the fibres carry the subspace topology.</p>
+<p>Then there exist a space \(F\) and a continuous map \(p\colon M\to S^1\) with the following properties. The space \(F\) is Hausdorff, second countable and compact, and it has an atlas of charts to the closed half-plane.</p>
+<ol>
+<li>The map \(p\) is a locally trivial bundle with fibre \(F\), in the sense of <a href="#B84be78c2">Definition OG 2.7</a>.</li>
+<li>For every \(\gamma\in\pi_1(M,x_0)\), we have \(\mathrm{wind}_{p(x_0)}(p_*\gamma)=\varphi(\gamma)\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this exact statement has not appeared in print, though the argument is standard; it serves to pass from a bundle over the circle with surface fibres, in a prescribed homotopy class, to the conclusions of the library's first form of Stallings' fibration theorem.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_isFiberBundle_of_homotopic</code> <span class="loc">Canon/Manifold3/Fibration/Proofs/Assembly.lean:38–54</span></summary><pre><code>/-- A bundle with fibre a smooth two-sided surface that is homotopic to a map inducing a class is
+a bundle with compact surface fibre inducing the class. -/
+theorem exists_isFiberBundle_of_homotopic
+    (hf : ∀ z, ∃ e : Trivialization (f ⁻¹' {z}) f, z ∈ e.baseSet) (hfF : f.Homotopic F)
+    (hF : ∀ γ, Circle.windingNumber (F x₀) (FundamentalGroup.map F x₀ γ) = φ γ)
+    (hS : IsSmoothTwoSidedSurface S) (hSf : ∀ z, Nonempty (↥S ≃ₜ ↥(f ⁻¹' {z}))) :
+    ∃ (P : Type) (_ : TopologicalSpace P) (_ : T2Space P) (_ : SecondCountableTopology P)
+      (_ : CompactSpace P) (_ : ChartedSpace (EuclideanHalfSpace 2) P) (p : C(M, Circle)),
+      Bundle.IsFiberBundle P p ∧
+      ∀ γ, Circle.windingNumber (p x₀) (FundamentalGroup.map p x₀ γ) = φ γ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The surface \(S\) has a smooth atlas of charts to the closed half-plane <code class="lo">Canon.IsSmoothTwoSidedSurface.exists_smoothAtlas</code>. Since \(S\) is closed in a compact space, it is compact. We take \(S\) as the space \(F\) of the statement.</p>
+<p>Its topology is that of a subspace of \(M\). So it is Hausdorff and second countable, because \(M\) is. Together with compactness and the atlas, these are the required properties of \(F\). We take \(f\) as the map \(p\).</p>
+<p>To show that \(f\) is a locally trivial bundle with fibre \(S\), fix a point \(z\) of the circle. The hypothesis gives a trivialisation \(e\) of \(f\) with model fibre \(f^{-1}(z)\) whose base set contains \(z\).</p>
+<p>It also gives a homeomorphism \(\theta\) from \(S\) onto \(f^{-1}(z)\). We change the model fibre of \(e\) by the inverse of \(\theta\). The result is a trivialisation with model fibre \(S\), with the same base set. This is the bundle condition of <a href="#B84be78c2">Definition OG 2.7</a>.</p>
+<p>It remains to check the winding numbers. Since \(f\) is homotopic to \(g\), the winding number of \(f_*\gamma\) at \(f(x_0)\) equals that of \(g_*\gamma\) at \(g(x_0)\) <a href="#B06f802f5">Lemma OG 2.10</a>. By hypothesis, the latter equals \(\varphi(\gamma)\), in the sense of <a href="#B01a1f572">Definition OG 2.9</a>. This proves the claim.</p>
+<p>The surface \(S\) was taken in the sense of <a href="#B2ffd9b19">Definition OG 1.6</a>.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/Fibration/Proofs/Assembly.lean:38–54</span></summary><pre><code> by
+  obtain ⟨cs, -⟩ := hS.exists_smoothAtlas
+  refine ⟨S, inferInstance, inferInstance, inferInstance,
+    isCompact_iff_compactSpace.1 hS.1.isCompact, cs, f, fun z =&gt; ?_, fun γ =&gt; ?_⟩
+  · obtain ⟨e, he⟩ := hf z
+    obtain ⟨θ⟩ := hSf z
+    exact ⟨e.transFiberHomeomorph θ.symm, he⟩
+  · rw [Circle.windingNumber_eq_of_homotopic_maps hfF, hF]</code></pre></details><p class="used">Used in <a href="#B026e5ad9">Theorem OG 2.3</a>.</p></div><div class="item proposition"><div class="env proposition" id="B63507c29"><aside class="flag"><b>Statement.</b> The statement asserts no homotopy between \(p\) and \(f\) or \(g\).</aside><span class="env-head">Proposition OG 1.2.</span> <p>Let \(M\) be a Hausdorff, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth. Let \(x_0\in M\). Let \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) be a group homomorphism, where the Lean group \(\mathbb Z\) is the integers written multiplicatively. Let \(f,g\colon M\to S^1\) be continuous maps. Let \(S\subseteq M\).</p>
+<p>Suppose that for every \(z\in S^1\) there is a trivialisation \(e\) of \(f\) with model fibre \(f^{-1}(z)\), the fibre carrying the subspace topology, whose base set contains \(z\). Suppose \(f\) is homotopic to \(g\).</p>
+<p>Suppose \(\mathrm{wind}_{g(x_0)}(g_*\gamma)=\varphi(\gamma)\) for every \(\gamma\in\pi_1(M,x_0)\). Suppose \(S\) is a properly embedded two-sided smooth surface, in the sense of <a href="#B2ffd9b19">Definition OG 1.6</a>.</p>
+<p>Suppose \(S\) is connected, that is, nonempty and preconnected.</p>
+<p>Suppose that for every \(z\in S^1\) there is a homeomorphism from \(S\) onto \(f^{-1}(z)\). Here \(S\) and the fibres carry the subspace topology.</p>
+<p>Then there is a continuous map \(p\colon M\to S^1\) with the following properties. Write \(F\) for the fibre \(p^{-1}(p(x_0))\), with the subspace topology, and \(\iota\colon F\to M\) for its inclusion. The point \(x_0\) is regarded as a point of \(F\).</p>
+<ol>
+<li>The map \(p\) is a smooth surface bundle, in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>.</li>
+<li>The space \(F\) is compact and connected, and it admits an atlas of charts to the closed half-plane.</li>
+<li>There is a group isomorphism \(e\colon\pi_1(S^1,p(x_0))\to\mathbb Z\) such that \(e(p_*\gamma)=\varphi(\gamma)\) for every \(\gamma\in\pi_1(M,x_0)\).</li>
+<li>The homomorphism \(\iota_*\colon\pi_1(F,x_0)\to\pi_1(M,x_0)\) is injective.</li>
+<li>The image of \(\iota_*\) is \(\ker\varphi\).</li>
+<li>There is a group isomorphism from \(\pi_1(F,x_0)\) to \(\ker\varphi\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this exact statement has not appeared in print, though its ingredients are standard; it serves to pass from a bundle over the circle with connected surface fibres to the conclusions of the library's stronger, smooth form of Stallings' fibration theorem.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_smoothSurfaceBundle_of_homotopic</code> <span class="loc">Canon/Manifold3/Fibration/Proofs/Assembly.lean:56–100</span></summary><pre><code>omit [SecondCountableTopology M] in
+/-- A bundle with fibre a connected smooth two-sided surface that is homotopic to a map inducing
+a class is homotopic to a smooth surface bundle that induces the class and whose fibre through
+the base point is a compact connected surface carrying the kernel. -/
+theorem exists_smoothSurfaceBundle_of_homotopic [ConnectedSpace M]
+    (hf : ∀ z, ∃ e : Trivialization (f ⁻¹' {z}) f, z ∈ e.baseSet) (hfF : f.Homotopic F)
+    (hF : ∀ γ, Circle.windingNumber (F x₀) (FundamentalGroup.map F x₀ γ) = φ γ)
+    (hS : IsSmoothTwoSidedSurface S) (hSc : IsConnected S)
+    (hSf : ∀ z, Nonempty (↥S ≃ₜ ↥(f ⁻¹' {z}))) :
+    ∃ p : C(M, Circle), IsSmoothSurfaceBundle p ∧
+      (IsCompact (p ⁻¹' {p x₀}) ∧ IsConnected (p ⁻¹' {p x₀}) ∧
+        Nonempty (ChartedSpace (EuclideanHalfSpace 2) ↥(p ⁻¹' {p x₀}))) ∧
+      (∃ e : FundamentalGroup Circle (p x₀) ≃* Multiplicative ℤ,
+        ∀ γ : FundamentalGroup M x₀, e (FundamentalGroup.map p x₀ γ) = φ γ) ∧
+      Function.Injective
+        (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(p ⁻¹' {p x₀}), M))
+          ⟨x₀, rfl⟩) ∧
+      (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(p ⁻¹' {p x₀}), M))
+          ⟨x₀, rfl⟩).range = φ.ker ∧
+      Nonempty (FundamentalGroup ↥(p ⁻¹' {p x₀}) ⟨x₀, rfl⟩ ≃* φ.ker) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>First, the surface \(S\) has a smooth atlas of charts to the closed half-plane <code class="lo">Canon.IsSmoothTwoSidedSurface.exists_smoothAtlas</code>. It is compact, since it is closed in the compact space \(M\). It is connected by hypothesis.</p>
+<p>Next we apply the connected-fibre smoothing result <a href="#Ba10ce5ab">Proposition OG 1.4</a> to \(f\) and \(S\). It gives a smooth surface bundle \(p\), in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>. The map \(p\) is homotopic to \(f\), and every fibre of \(p\) is connected.</p>
+<p>We then show that \(p\) has the required winding numbers. The map \(p\) is homotopic to \(g\), by composing the homotopies. So \(p\) and \(g\) give the same winding number <a href="#B06f802f5">Lemma OG 2.10</a>. By hypothesis this is \(\varphi(\gamma)\), in the sense of <a href="#B01a1f572">Definition OG 2.9</a>.</p>
+<p>Every fibre of \(p\) has a trivialisation with model fibre the fibre itself. Indeed, a smooth bundle gives a trivialisation with some model fibre over each point. We change its model fibre to the actual fibre by the homeomorphism between them.</p>
+<p>By the unwrapping result <code class="lo">Topology.CircleBundle.exists_isUnwrapping</code>, we obtain an unwrapping of \(p\). It is a homeomorphism from the fibre product of \(p\) with the line <code class="lo">Topology.CircleBundle.Unwrapped</code> onto the product of the line and the fibre. It comes with a monodromy homeomorphism of the fibre, in the sense of <code class="lo">Topology.CircleBundle.IsUnwrapping</code>.</p>
+<p>We next prove the statement about the kernel. Let \(A\) be a subset of \(M\) containing \(x_0\) and equal to the component of \(x_0\) in \(p^{-1}(p(x_0))\).</p>
+<p>The unwrapping gives that the inclusion of \(A\) is injective on fundamental groups <code class="lo">Topology.CircleBundle.injective_map_component_and_range_eq_ker</code>. It also gives that the image is the kernel of \(\varphi\), since the winding numbers of \(p\) agree with \(\varphi\).</p>
+<p>The fibre \(p^{-1}(p(x_0))\) is connected. So it is preconnected, and it equals the component of \(x_0\) in itself. We apply the claim above to it.</p>
+<p>This gives that \(\iota_*\) is injective and that its image is \(\ker\varphi\).</p>
+<p>Next we list the remaining properties. Take a trivialisation of the smooth bundle at \(p(x_0)\). The fibre \(p^{-1}(p(x_0))\) is homeomorphic to the model fibre through the trivialisation. Pulling back the charts of the model fibre along this homeomorphism gives an atlas of charts to the closed half-plane <code class="lo">Homeomorph.chartedSpacePullback</code>.</p>
+<p>The fibre is compact, because it is closed in the compact space \(M\). It is connected, as shown above. So the second clause holds.</p>
+<p>For the isomorphism \(e\), we take the standard isomorphism of \(\pi_1(S^1,p(x_0))\) with \(\mathbb Z\) <code class="lo">Circle.fundamentalGroupEquiv</code>. For every \(\gamma\), it agrees with the winding number by the monodromy formula <code class="lo">Circle.ofAdd_round_monodromy_exp</code>.</p>
+<p>The winding number of \(p_*\gamma\) equals \(\varphi(\gamma)\), by the first step. So \(e(p_*\gamma)=\varphi(\gamma)\).</p>
+<p>Finally, the map \(\iota_*\) is injective, so it is an isomorphism of \(\pi_1(F,x_0)\) onto its image. Since the image equals \(\ker\varphi\), composing with the identification of the two subgroups gives an isomorphism from \(\pi_1(F,x_0)\) onto \(\ker\varphi\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/Fibration/Proofs/Assembly.lean:56–100</span></summary><pre><code> by
+  obtain ⟨cs, hcs, -⟩ := hS.exists_smoothAtlas
+  have : CompactSpace S := isCompact_iff_compactSpace.1 hS.1.isCompact
+  have : ConnectedSpace S := isConnected_iff_connectedSpace.1 hSc
+  obtain ⟨p, hp, hpf, hpc⟩ := exists_isSmoothSurfaceBundle_isConnected_fiber f hf hSf
+  have hwind : ∀ γ, Circle.windingNumber (p x₀) (FundamentalGroup.map p x₀ γ) = φ γ := fun γ =&gt; by
+    rw [Circle.windingNumber_eq_of_homotopic_maps (hpf.trans hfF), hF]
+  have htriv : ∀ z, ∃ e : Trivialization (p ⁻¹' {z}) p, z ∈ e.baseSet := fun z =&gt; by
+    obtain ⟨P, _, _, _, e, he, -, -⟩ := hp z
+    exact ⟨e.transFiberHomeomorph (e.preimageSingletonHomeomorph he).symm, he⟩
+  obtain ⟨Φ, h, hΦ⟩ := Topology.CircleBundle.exists_isUnwrapping p htriv x₀
+  have hker : ∀ (A : Set M) (hA : x₀ ∈ A), A = connectedComponentIn (p ⁻¹' {p x₀}) x₀ →
+      Injective (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(A, M))
+          ⟨x₀, hA⟩) ∧
+        (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(A, M))
+          ⟨x₀, hA⟩).range = φ.ker := by
+    rintro A hA rfl
+    exact Topology.CircleBundle.injective_map_component_and_range_eq_ker p hΦ hwind
+  obtain ⟨hinj, hrange⟩ :=
+    hker (p ⁻¹' {p x₀}) rfl ((hpc _).isPreconnected.connectedComponentIn rfl).symm
+  obtain ⟨P, _, _, _, e, he, -, -⟩ := hp (p x₀)
+  refine ⟨p, hp, ⟨(isClosed_singleton.preimage p.continuous).isCompact, hpc _,
+    ⟨(e.preimageSingletonHomeomorph he).chartedSpacePullback⟩⟩, ?_, hinj, hrange, ?_⟩
+  · exact ⟨Circle.fundamentalGroupEquiv (p x₀), fun γ =&gt;
+      (Circle.ofAdd_round_monodromy_exp (p x₀) _).symm.trans (hwind γ)⟩
+  · exact ⟨(MonoidHom.ofInjective hinj).trans (MulEquiv.subgroupCongr hrange)⟩</code></pre></details><p class="used">Used in <a href="#B3b693278">Theorem OG 2.4</a>.</p></div></section></section><section class="sec" id="art-og-1-2"><h3 class="mj"><span class="no">1.2</span> Smoothing a bundle over the circle</h3><div class="mj"><div class="glue"><p>The passage from continuous to smooth maps, needed in <a href="#art-og-1-1">Section 1.1</a>, is carried out here. It depends on a result about homeomorphisms of 3-manifolds, found in <a href="#art-og-1-4">Section 1.4</a>, and on the fact that a homeomorphism of a compact surface is isotopic to a diffeomorphism, which is proved in the library but not set out in this book. The first subsection contains the two smoothing propositions, and the second gives the definition in which their conclusions are expressed, so a reader may prefer to begin with <a href="#Bb238dc1a">Definition OG 1.5</a>. The next chapter also refers to this section, in <a href="#art-og-2-1">Section 2.1</a> and in <a href="#art-og-2-2">Section 2.2</a>, where the main results are found.</p></div></div><section class="sub mj"><h4>Smoothing bundles over the circle</h4><p class="pre">This section shows that a locally trivial map from a compact 3-manifold to the circle is homotopic to a smooth surface bundle. The fibre is assumed to be homeomorphic to a compact smooth surface, or to have such a surface as a component. The smooth bundle has connected fibres when the original fibre is connected.</p><div class="item proposition"><div class="env proposition" id="B6a02e569"><aside class="flag"><b>Hypotheses.</b> The space \(N\) is not assumed to be second countable. The local triviality hypothesis uses the fibre \(f^{-1}(b)\) itself as the model fibre.</aside><span class="env-head">Proposition OG 1.3.</span> <p>Let \(N\) be a Hausdorff, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps are smooth. Let \(S\) be a Hausdorff, compact space with an atlas of charts to the closed half-plane and smooth transition maps.</p>
+<p>Let \(f\colon N\to S^1\) be a continuous map. Suppose that for every \(b\in S^1\) there is a trivialisation \(e\) of \(f\) with model fibre \(f^{-1}(b)\), the fibre carrying the subspace topology, whose base set contains \(b\).</p>
+<p>Let \(x_0\in N\). Let \(\theta\) be a homeomorphism from the connected component of \(x_0\) in \(f^{-1}(f(x_0))\) onto \(S\). Here the component carries the subspace topology.</p>
+<p>Then there is a continuous map \(p\colon N\to S^1\) such that \(p\) is a smooth surface bundle, in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>, and \(p\) is homotopic to \(f\). Moreover, if \(f^{-1}(f(x_0))\) is preconnected, then for every \(b\in S^1\) there is a homeomorphism from \(S\) onto \(p^{-1}(b)\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_isSmoothSurfaceBundle_homotopic</code> <span class="loc">Canon/Manifold3/Fibration/Proofs/SmoothBundle.lean:42–145</span></summary><pre><code>/-- **Smoothing a bundle over the circle.**  A locally trivial map to the circle, a component of
+whose fibre is homeomorphic to a smooth compact surface `S`, is homotopic to a smooth surface
+bundle; if the fibre is connected, every fibre of the smooth bundle is homeomorphic to `S`. -/
+theorem exists_isSmoothSurfaceBundle_homotopic (f : C(N, Circle))
+    (hf : ∀ b : Circle, ∃ e : Trivialization (f ⁻¹' {b}) f, b ∈ e.baseSet) (x₀ : N)
+    (θ : ↥(connectedComponent (⟨x₀, rfl⟩ : ↥(f ⁻¹' {f x₀}))) ≃ₜ S) :
+    ∃ p : C(N, Circle), IsSmoothSurfaceBundle p ∧ p.Homotopic f ∧
+      (IsPreconnected (f ⁻¹' {f x₀}) → ∀ b, Nonempty (S ≃ₜ ↥(p ⁻¹' {b}))) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The idea is to view \(f\) as a mapping torus of its monodromy, replace the monodromy by a diffeomorphism, and transport the smooth bundle of that mapping torus back to \(N\).</p>
+<p>Since \(N\) is charted over the half-space, it is locally connected. We unwrap \(f\): there is a homeomorphism identifying the fibre product of \(f\) with the line with the product of the line and the fibre \(f^{-1}(f(x_0))\) <code class="lo">Topology.CircleBundle.exists_isUnwrapping</code>. It carries the shift of the line to the monodromy \(h\) of the fibre.</p>
+<p>The bundle hypothesis gives a trivialisation at \(f(x_0)\). So the fibre \(f^{-1}(f(x_0))\) is locally connected <code class="lo">Bundle.Trivialization.locallyConnectedSpace_fiber</code>. It is also compact, because it is closed in the compact space \(N\).</p>
+<p>Let \(y_0\) be \(x_0\) regarded as a point of the fibre. The space \(S\) is nonempty, because \(\theta\) maps the component of \(y_0\) into it.</p>
+<p>The fibre has finitely many components. By the first-return lemma there is an integer \(d\neq0\) such that \(h^n\) keeps the component of \(y_0\) exactly when \(d\) divides \(n\) <code class="lo">Homeomorph.exists_ne_zero_forall_zpow_apply_mem_connectedComponent_iff_dvd</code>.</p>
+<p>The unwrapping presents \(N\) as the mapping torus of \(h\) <code class="lo">Topology.CircleBundle.IsUnwrapping.isPresentation</code>, in the sense of <code class="lo">MappingTorusB.IsPresentation</code>. Let \(\psi\) be the homeomorphism of the component induced by \(h^d\).</p>
+<p>By the first-return lemma for presentations <code class="lo">MappingTorusB.IsPresentation.exists_isPresentation_firstReturn</code>, \(N\) is also presented as the mapping torus of \(\psi\). This uses the open component, the integer \(d\), and the fact that powers of \(h\) permute the components transitively <code class="lo">MappingTorusB.IsPresentation.exists_zpow_apply_mem_connectedComponent</code>.</p>
+<p>Conjugating by \(\theta\) gives a presentation of a mapping torus of a homeomorphism of \(S\) <code class="lo">MappingTorusB.IsPresentation.conj_homeomorph</code>. Call that homeomorphism \(\theta\psi\theta^{-1}\).</p>
+<p>A homeomorphism of a compact surface is isotopic to a diffeomorphism <code class="lo">Manifold.exists_diffeomorph_isotopicB</code>, in the sense of <code class="lo">Homeomorph.IsotopicB</code>. Let \(\Phi\) be a diffeomorphism of \(S\) isotopic to \(\theta\psi\theta^{-1}\).</p>
+<p>Isotopic homeomorphisms have the same mapping torus, level by level <code class="lo">MappingTorusB.IsPresentation.exists_homeomorph_of_isotopicB</code>. So there is a homeomorphism \(e\) from \(N\) onto the mapping torus of \(\Phi\) that preserves the height in the cylinder.</p>
+<p>The mapping torus of \(\Phi\) is a smooth manifold <code class="lo">MappingTorusB.instIsManifold</code>, charted over \(S\times\mathbb R\) <code class="lo">MappingTorusB.instChartedSpace</code>, and it is compact and Hausdorff <code class="lo">MappingTorusB.instCompactSpace</code> <code class="lo">MappingTorusB.instT2Space</code>. It is a quotient presented by the quotient map <code class="lo">MappingTorusB.isPresentation_mk</code>, whose points are denoted through <code class="lo">MappingTorusB.mk</code>.</p>
+<p>We recharts it over the half-space of dimension 3 by the change of model <code class="lo">Manifold.HalfSpaceProdRealOverHalfSpace</code>. The change uses the coordinate homeomorphism of a half-plane times a line with a half-space <code class="lo">Manifold.halfSpaceProdReal</code>. Charts exist everywhere <code class="lo">Manifold.chartAt_mem_source_halfSpaceProdReal</code>, and the new charts come from <code class="lo">Manifold.ModelChange.instChartedSpace</code> on the topology of <code class="lo">Manifold.ModelChange.instTopologicalSpace</code>.</p>
+<p>Call the recharted space \(P\). The identity is a diffeomorphism \(D\) from the mapping torus onto \(P\) <code class="lo">Manifold.HalfSpaceProdRealOverHalfSpace.diffeomorph</code>, and \(P\) is a smooth manifold of dimension 3 <code class="lo">Manifold.HalfSpaceProdRealOverHalfSpace.instIsManifold</code>. It is Hausdorff and compact, because \(D\) is a homeomorphism. Its topology comes from <code class="lo">MappingTorusB.instTopologicalSpace</code>.</p>
+<p>We define \(G\colon P\to S^1\) by taking the projection of the mapping torus <code class="lo">MappingTorusB.proj</code> of \(D^{-1}(y)\) and raising it to the power \(d\). It is continuous.</p>
+<p>For every real \(t\), the \(d\)-th power of \(\exp(2\pi it)\) is \(\exp(2\pi i\,dt)\). This is the power law of the exponential.</p>
+<p>Hence \(G\) sends the class of a pair \((x,t)\) to \(\exp(2\pi i\,dt)\). We verify it by undoing \(D\) and using the power law.</p>
+<p>The map \(G\) on \(P\) is a smooth bundle, by the lemma that a smooth presentation of a mapping torus makes a multiple of the projection a smooth bundle <code class="lo">MappingTorusB.exists_smooth_trivialization</code>. Its hypotheses are that the presentation is a quotient map from the product, that it is a local diffeomorphism, that \(d\neq0\), and the formula for \(G\).</p>
+<p>The local diffeomorphism property comes from <code class="lo">MappingTorusB.isLocalDiffeomorph_mk</code> composed with \(D\), which is also a local diffeomorphism. It also uses the presentation composed with \(D\) <code class="lo">MappingTorusB.IsPresentation.homeomorph_comp</code>.</p>
+<p>We now transport to \(N\). The composite of \(e\) and \(D\) is a homeomorphism of \(N\) onto \(P\). By <a href="#B76f46093">Proposition OG 1.7</a>, it is homotopic to a diffeomorphism \(\delta\colon N\to P\).</p>
+<p>Define \(p\) as \(G\) composed with \(\delta\). We show three properties of \(p\).</p>
+<p>First, \(p\) is a smooth surface bundle. Fix a point \(b\) of the circle. The bundle result gives a surface \(Y\), with its smooth structure, and a trivialisation \(t\) of \(G\) over a set containing \(b\).</p>
+<p>We compose the trivialisation with \(\delta\). This is a trivialisation of \(p\) with the same base set and the same fibre \(Y\).</p>
+<p>The composite is smooth on its source, because \(\delta\) and \(t\) are smooth. Its inverse is smooth on the target, because \(\delta^{-1}\) and the inverse of \(t\) are. So we have a smooth surface bundle, in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>.</p>
+<p>Second, \(p\) is homotopic to \(f\). Since \(\delta\) is homotopic to \(e\) followed by \(D\), the map \(p\) is homotopic to \(G\) composed with that homeomorphism.</p>
+<p>It remains to connect this map to \(f\). We build a homotopy whose stage at time \(s\) multiplies \(G(D(e(m)))\) by \(\exp(is\arg f(x_0))\). It is continuous, and at time \(0\) it gives the map above.</p>
+<p>At time \(1\) we must get \(f\). Every point of \(N\) is \(m=q(x,t)\) with \(t\) between \(0\) and \(1\) <code class="lo">MappingTorusB.IsPresentation.exists_mem_Icc</code>. So \(e\) carries it to a point of height \(t\).</p>
+<p>Let \(z\) be the point of the unwrapped space with angle \(\arg f(x_0)+2\pi\,dt\) over the point of the fibre. Then \(f\) at \(z\) equals the exponential of that angle, which is the product of the two factors.</p>
+<p>Here \(G\) at the image of \(m\) is \(\exp(2\pi i\,dt)\), by the formula for \(G\). The product gives \(f(m)\), using the addition law and commutativity.</p>
+<p>Third, suppose the fibre \(f^{-1}(f(x_0))\) is preconnected. The component of \(y_0\) is then the whole fibre.</p>
+<p>So the first return to the component is the whole monodromy. The integer \(d\) divides \(1\), because \(h\) keeps the component. Hence \(d=1\) or \(d=-1\).</p>
+<p>Fix \(b\) and choose a real number \(s\) with \(\exp(s)\) equal to the \(d\)-th power of \(b\). The fibre \(p^{-1}(b)\) is the preimage under \(\delta\) of the slice at height \(s/2\pi\) <code class="lo">MappingTorusB.IsPresentation.preimage_singleton_exp</code>.</p>
+<p>We check that claim by comparing the two sets through \(\delta\). A point lies in the fibre exactly when its projection to the circle, raised to the power \(d\), equals \(b\). For \(d=\pm1\) this is the condition that the projection equals \(\exp(s)\), which is \(b^d\), and a direct computation handles the two cases \(d=1\) and \(d=-1\).</p>
+<p>Each slice is an embedded copy of \(S\) <code class="lo">MappingTorusB.IsPresentation.isEmbedding_slice</code>. The inverse of the diffeomorphism \(\delta\) carries it onto a subspace of \(N\), which by the equality above is the fibre. This gives a homeomorphism from \(S\) onto \(p^{-1}(b)\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/Fibration/Proofs/SmoothBundle.lean:42–145</span></summary><pre><code> by
+  have : LocallyConnectedSpace N := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) N
+  obtain ⟨U, h, hU⟩ := Topology.CircleBundle.exists_isUnwrapping f hf x₀
+  obtain ⟨T, hT⟩ := hf (f x₀)
+  have : LocallyConnectedSpace ↥(f ⁻¹' {f x₀}) := T.locallyConnectedSpace_fiber hT
+  have : CompactSpace ↥(f ⁻¹' {f x₀}) :=
+    isCompact_iff_compactSpace.1 (isClosed_singleton.preimage f.continuous).isCompact
+  let y₀ : ↥(f ⁻¹' {f x₀}) := ⟨x₀, rfl⟩
+  have : Nonempty S := ⟨θ ⟨y₀, mem_connectedComponent⟩⟩
+  obtain ⟨d, hd, hret⟩ := h.exists_ne_zero_forall_zpow_apply_mem_connectedComponent_iff_dvd y₀
+  obtain ⟨ψ, -, hψ⟩ := hU.isPresentation.exists_isPresentation_firstReturn
+    isOpen_connectedComponent hd hret
+    (hU.isPresentation.exists_zpow_apply_mem_connectedComponent y₀)
+  -- the smooth mapping torus of a diffeomorphism isotopic to the first return
+  have hq := hψ.conj_homeomorph θ
+  obtain ⟨Φ, hΦ⟩ := Manifold.exists_diffeomorph_isotopicB ((θ.symm.trans ψ).trans θ)
+  obtain ⟨e, he⟩ :=
+    hq.exists_homeomorph_of_isotopicB (MappingTorusB.isPresentation_mk Φ.toHomeomorph) hΦ
+  let P := Manifold.HalfSpaceProdRealOverHalfSpace (k := 2) (n := 3) finSumFinEquiv rfl
+    (MappingTorusB Φ.toHomeomorph)
+  let D : MappingTorusB Φ.toHomeomorph ≃ₘ⟮(𝓡∂ 2).prod 𝓘(ℝ, ℝ), 𝓡∂ 3⟯ P :=
+    Manifold.HalfSpaceProdRealOverHalfSpace.diffeomorph finSumFinEquiv rfl _ ∞
+  have : IsManifold ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) ∞ (MappingTorusB Φ.toHomeomorph) :=
+    MappingTorusB.instIsManifold Φ
+  have : IsManifold (𝓡∂ 3) ∞ P :=
+    Manifold.HalfSpaceProdRealOverHalfSpace.instIsManifold finSumFinEquiv rfl _
+  have : T2Space P := D.toHomeomorph.t2Space
+  have : CompactSpace P := D.toHomeomorph.compactSpace
+  let G : C(P, Circle) := ⟨fun y =&gt; MappingTorusB.proj Φ.toHomeomorph (D.symm y) ^ d,
+    ((MappingTorusB.proj Φ.toHomeomorph).continuous.comp D.symm.continuous).zpow d⟩
+  have hexp : ∀ t : ℝ, Circle.exp (2 * π * t) ^ d = Circle.exp (2 * π * ((d : ℝ) * t)) := fun t =&gt;
+      by
+    rw [← Circle.exp_zsmul, zsmul_eq_mul, mul_left_comm]
+  have hG : ∀ a, G (D (MappingTorusB.mk Φ.toHomeomorph a)) =
+      Circle.exp (2 * π * ((d : ℝ) * a.2)) := fun a =&gt; by
+    show MappingTorusB.proj _ (D.symm (D _)) ^ d = _
+    rw [D.symm_apply_apply, ← hexp]
+    rfl
+  have hbundle := MappingTorusB.exists_smooth_trivialization
+    ((MappingTorusB.isPresentation_mk Φ.toHomeomorph).homeomorph_comp D.toHomeomorph)
+    (fun a =&gt; (MappingTorusB.isLocalDiffeomorph_mk Φ a).comp (K := 𝓡∂ 3) (P := P)
+      (D.isLocalDiffeomorph _)) hd hG
+  -- transport to the given manifold
+  obtain ⟨δ, hδ⟩ := exists_diffeomorph_homotopic (e.trans D.toHomeomorph)
+  let F : C(N, Circle) := G.comp (δ.toHomeomorph : C(N, P))
+  refine ⟨F, fun b =&gt; ?_, ?_, fun hconn b =&gt; ?_⟩
+  · obtain ⟨Y, tY, cY, mY, t, hb, ht, ht'⟩ := hbundle b
+    let t' : Trivialization Y F :=
+      { toOpenPartialHomeomorph :=
+          δ.toHomeomorph.transOpenPartialHomeomorph t.toOpenPartialHomeomorph
+        baseSet := t.baseSet
+        open_baseSet := t.open_baseSet
+        source_eq := by
+          show δ ⁻¹' t.source = _
+          rw [t.source_eq]
+          rfl
+        target_eq := t.target_eq
+        proj_toFun := fun x hx =&gt; t.proj_toFun (δ x) hx }
+    exact ⟨Y, tY, cY, mY, t', hb, ht.comp δ.contMDiff.contMDiffOn fun x hx =&gt; hx,
+      δ.symm.contMDiff.comp_contMDiffOn ht'⟩
+  · have hFe : F.Homotopic (G.comp ((e.trans D.toHomeomorph : N ≃ₜ P) : C(N, P))) :=
+      (ContinuousMap.Homotopic.refl G).comp hδ.symm
+    refine hFe.trans ⟨{
+      toFun := fun a =&gt; G (D (e a.2)) * Circle.exp ((a.1 : ℝ) * Complex.arg (f x₀ : ℂ))
+      continuous_toFun := by fun_prop
+      map_zero_left := fun m =&gt; by simp
+      map_one_left := fun m =&gt; ?_ }⟩
+    obtain ⟨x, t, ht, rfl⟩ := hq.exists_mem_Icc m
+    obtain ⟨y, hy⟩ := he x t ht
+    set z := U.symm (Complex.arg (f x₀ : ℂ) + 2 * π * ((d : ℝ) * t), ((θ.symm x : _) : ↥(f ⁻¹' {f
+        x₀})))
+    have h1 : f z.1.1 = Circle.exp z.1.2 := z.2
+    have h2 : z.1.2 = Complex.arg (f x₀ : ℂ) + 2 * π * ((d : ℝ) * t) := by
+      rw [← hU.fst_apply, U.apply_symm_apply]
+    show G (D (e _)) * Circle.exp ((1 : ℝ) * _) = f z.1.1
+    rw [hy, hG, h1, h2, Circle.exp_add, one_mul, mul_comm]
+  · have huniv : connectedComponent y₀ = univ :=
+      eq_univ_of_univ_subset ((Subtype.preconnectedSpace hconn).isPreconnected_univ
+        |&gt;.subset_connectedComponent (mem_univ y₀))
+    have hd1 : d = 1 ∨ d = -1 := Int.isUnit_iff.1 (isUnit_of_dvd_one
+      ((hret 1 y₀ mem_connectedComponent).1 (huniv ▸ mem_univ _)))
+    let pr : P → Circle := fun y =&gt; MappingTorusB.proj Φ.toHomeomorph (D.symm y)
+    have hP := (MappingTorusB.isPresentation_mk Φ.toHomeomorph).homeomorph_comp D.toHomeomorph
+    have hpr : ∀ a, pr (D (MappingTorusB.mk Φ.toHomeomorph a)) = Circle.exp (2 * π * a.2) :=
+      fun a =&gt; by show MappingTorusB.proj _ (D.symm (D _)) = _; rw [D.symm_apply_apply]; rfl
+    obtain ⟨s, hs⟩ := Circle.exp_surjective (b ^ d)
+    have hfib : F ⁻¹' {b} = δ ⁻¹' range fun x =&gt; D (MappingTorusB.mk Φ.toHomeomorph
+        (x, s / (2 * π))) := by
+      refine Eq.trans ?_ (congrArg (δ ⁻¹' ·) (hP.preimage_singleton_exp hpr (s / (2 * π))))
+      ext m
+      show pr (δ m) ^ d = b ↔ pr (δ m) = Circle.exp _
+      rw [mul_div_cancel₀ _ Real.two_pi_pos.ne', hs]
+      rcases hd1 with rfl | rfl &lt;;&gt; simp [inv_eq_iff_eq_inv]
+    exact ⟨(((hP.isEmbedding_slice (s / (2 * π))).toHomeomorph.trans
+      (δ.symm.toHomeomorph.image _)).trans (Homeomorph.setCongr (by
+        rw [hfib]
+        exact δ.toHomeomorph.symm.toEquiv.image_eq_preimage_symm _)))⟩</code></pre></details><p class="used">Used in <a href="#Ba10ce5ab">Proposition OG 1.4</a>.</p></div><div class="item proposition"><div class="env proposition" id="Ba10ce5ab"><span class="env-head">Proposition OG 1.4.</span> <p>Let \(N\) be a Hausdorff, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps are smooth. Let \(S\) be a Hausdorff, compact space with an atlas of charts to the closed half-plane and smooth transition maps.</p>
+<p>Suppose \(S\) is connected.</p>
+<p>Let \(f\colon N\to S^1\) be a continuous map. Suppose that for every \(b\in S^1\) there is a trivialisation \(e\) of \(f\) with model fibre \(f^{-1}(b)\), the fibre carrying the subspace topology, whose base set contains \(b\).</p>
+<p>Suppose that for every \(b\in S^1\) there is a homeomorphism from \(S\) onto \(f^{-1}(b)\).</p>
+<p>Then there is a continuous map \(p\colon N\to S^1\) such that \(p\) is a smooth surface bundle, in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>, and \(p\) is homotopic to \(f\). Moreover, \(p^{-1}(b)\) is connected for every \(b\in S^1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_isSmoothSurfaceBundle_isConnected_fiber</code> <span class="loc">Canon/Manifold3/Fibration/Proofs/SmoothBundle.lean:147–163</span></summary><pre><code>/-- A locally trivial map to the circle whose fibres are homeomorphic to a connected compact smooth
+surface is homotopic to a smooth surface bundle with connected fibres. -/
+theorem exists_isSmoothSurfaceBundle_isConnected_fiber [ConnectedSpace S] (f : C(N, Circle))
+    (hf : ∀ b : Circle, ∃ e : Trivialization (f ⁻¹' {b}) f, b ∈ e.baseSet)
+    (hS : ∀ b, Nonempty (S ≃ₜ ↥(f ⁻¹' {b}))) :
+    ∃ p : C(N, Circle), IsSmoothSurfaceBundle p ∧ p.Homotopic f ∧
+      ∀ b, IsConnected (p ⁻¹' {b}) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(N\) is nonempty, we choose a point \(x_0\) of \(N\). By hypothesis there is a homeomorphism \(\varepsilon\) from \(S\) onto \(f^{-1}(f(x_0))\).</p>
+<p>The fibre \(f^{-1}(f(x_0))\) is connected, because it is the continuous image of the connected space \(S\). So its connected component is the whole fibre.</p>
+<p>Composing the identification of the component with the whole fibre and the inverse of \(\varepsilon\) gives a homeomorphism \(\theta\) from that component onto \(S\).</p>
+<p>We apply the smoothing result <a href="#B6a02e569">Proposition OG 1.3</a> to \(f\) and \(\theta\). It gives a smooth surface bundle \(p\), in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>, that is homotopic to \(f\).</p>
+<p>Since the fibre over \(f(x_0)\) is preconnected, the last part of that result gives, for every \(b\), a homeomorphism \(\iota\) from \(S\) onto \(p^{-1}(b)\).</p>
+<p>The fibre \(p^{-1}(b)\) is the continuous image of the connected space \(S\) under \(\iota\). So it is connected for every \(b\), as claimed.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/Fibration/Proofs/SmoothBundle.lean:147–163</span></summary><pre><code> by
+  obtain ⟨x₀⟩ := (inferInstance : Nonempty N)
+  obtain ⟨ε⟩ := hS (f x₀)
+  have : ConnectedSpace ↥(f ⁻¹' {f x₀}) := ε.surjective.connectedSpace ε.continuous
+  obtain ⟨p, hp, hpf, hfib⟩ := exists_isSmoothSurfaceBundle_homotopic f hf x₀
+    (((Homeomorph.setCongr (PreconnectedSpace.connectedComponent_eq_univ _)).trans
+      (Homeomorph.Set.univ _)).trans ε.symm)
+  refine ⟨p, hp, hpf, fun b =&gt; isConnected_iff_connectedSpace.2 ?_⟩
+  obtain ⟨ι⟩ := hfib
+    (isPreconnected_iff_preconnectedSpace.2 inferInstance) b
+  exact ι.surjective.connectedSpace ι.continuous</code></pre></details><p class="used">Used in <a href="#B63507c29">Proposition OG 1.2</a>.</p></div></section><section class="sub mj"><h4>Smooth surface bundles over the circle</h4><p class="pre">This section defines smooth surface bundles over the circle. The fibre is a smooth surface that may change from one neighbourhood to another.</p><div class="item definition"><div class="env definition" id="Bb238dc1a"><aside class="flag"><b>Hypotheses.</b> The map \(p\) is not asked to be continuous directly, because continuity comes from the trivialisations. Neither \(N\) nor the spaces \(F\) are asked to be second countable.</aside><span class="env-head">Definition OG 1.5.</span> <p>Let \(N\) be a topological space with an atlas of charts to the closed half-space of dimension 3 and smooth transition maps. Let \(p\colon N\to S^1\) be a map. The circle carries its standard smooth structure.</p>
+<p>Then \(p\) is a <em>smooth surface bundle</em> if the following holds. For every \(b\in S^1\) there exist a space \(F\) and a trivialisation \(e\) of \(p\) with model fibre \(F\) satisfying the conditions below.</p>
+<ol>
+<li>The space \(F\) has an atlas of charts to the closed half-plane with smooth transition maps.</li>
+<li>The base set of \(e\) contains \(b\).</li>
+<li>The map \(e\) is smooth on its source, as a map to \(S^1\times F\).</li>
+<li>The inverse of \(e\) is smooth on the target of \(e\), as a map into \(N\).</li>
+</ol>
+<p>Here smooth means smooth of every finite order and beyond. The surface \(F\) may depend on \(b\), and it need not be compact, connected or orientable.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-afw-3-manifold-groups">Aschenbrenner, Friedl and Wilton (2012)</a>, p. 73.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Manifold3.IsSmoothSurfaceBundle</code> <span class="loc">Canon/Manifold3/SmoothSurfaceBundle.lean:25–38</span></summary><pre><code>/-- The map `f` from the 3-manifold `N` to the circle is a **smooth surface bundle**: every point
+of the circle has an open neighbourhood `U` and a smooth surface `F`, possibly with boundary, such
+that `f` over `U` is the projection of `U × F`, by a trivialisation that is smooth in both
+directions.
+
+See more: afw-3-manifold-groups p.73
+Convention: a fibration with surface fibre means a smooth locally trivial bundle; fibres may be disconnected and need not be orientable, and compactness of a fibre is not asked, as it follows from that of `N`; `N` and the fibres are not asked to be Hausdorff, and the fibres are when `N` is. -/
+def IsSmoothSurfaceBundle {N : Type} [TopologicalSpace N]
+    [ChartedSpace (EuclideanHalfSpace 3) N] [IsManifold (𝓡∂ 3) ∞ N] (f : N → Circle) : Prop :=
+  ∀ b : Circle, ∃ (F : Type) (_ : TopologicalSpace F)
+    (_ : ChartedSpace (EuclideanHalfSpace 2) F) (_ : IsManifold (𝓡∂ 2) ∞ F)
+    (e : Trivialization F f), b ∈ e.baseSet ∧
+    ContMDiffOn (𝓡∂ 3) ((𝓡 1).prod (𝓡∂ 2)) ∞ e e.source ∧
+    ContMDiffOn ((𝓡 1).prod (𝓡∂ 2)) (𝓡∂ 3) ∞ e.toOpenPartialHomeomorph.symm e.target</code></pre></details><p class="used">Used in <a href="#B63507c29">Proposition OG 1.2</a>, <a href="#B6a02e569">Proposition OG 1.3</a>, <a href="#Ba10ce5ab">Proposition OG 1.4</a>, <a href="#B2bec5f69">Theorem OG 2.2</a>, <a href="#B3b693278">Theorem OG 2.4</a>.</p></div></section></section><section class="sec" id="art-og-1-3"><h3 class="mj"><span class="no">1.3</span> Smooth two-sided surfaces</h3><div class="mj"><div class="glue"><p>A single definition, <a href="#B2ffd9b19">Definition OG 1.6</a>, makes up this section. It specifies the kind of surface to which the fibres are compared in the principal propositions of <a href="#art-og-1-1">Section 1.1</a>, and <a href="#art-og-2-2">Section 2.2</a> refers to it again alongside the main results. Since it draws on no other section, it can be read before anything else in the chapter. Readers who start with the principal propositions will need it to understand their hypotheses.</p></div></div><section class="sub mj"><h4>Smooth two-sided surfaces in 3-manifolds</h4><p class="pre">This section defines a properly embedded two-sided smooth surface in a smooth 3-manifold with boundary. The surface is given as a regular zero set of a smooth function.</p><div class="item definition"><div class="env definition" id="B2ffd9b19"><aside class="flag"><b>Statement.</b> The vector \(v\) lies in the model vector space \(\mathbb R^3\), and the boundary condition is that its first coordinate is \(0\). Closedness of \(S\) is a separate condition from \(S\) being the zero set inside the open set \(U\).</aside><span class="env-head">Definition OG 1.6.</span> <p>Let \(M\) be a topological space with an atlas of charts to the closed half-space of dimension 3 and smooth transition maps. A subset \(S\subseteq M\) is a <em>properly embedded two-sided smooth surface</em> if two conditions hold.</p>
+<ol>
+<li>The set \(S\) is closed in \(M\).</li>
+<li>There are an open set \(U\subseteq M\) and a function \(f\colon M\to\mathbb R\) with the following properties.
+<ol>
+<li>The function \(f\) is smooth on \(U\).</li>
+<li>The set \(S\) equals \(\{x\in U: f(x)=0\}\).</li>
+<li>For every \(x\in S\) there is a vector \(v\in\mathbb R^3\) with \(df_x(v)\ne0\). If \(x\) lies in the boundary of \(M\), then the first coordinate of \(v\) is \(0\), so that \(v\) is tangent to the boundary.</li>
+</ol>
+</li>
+</ol>
+<p>Two-sidedness is this definition and is not a separate condition.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Canon.IsSmoothTwoSidedSurface</code> <span class="loc">Canon/Other/Proofs/Manifold/ThreeManifold/LevelSurface.lean:23–32</span></summary><pre><code>/-- A properly embedded two-sided smooth surface in a smooth 3-manifold with boundary: a closed
+set which, in some open set containing it, is the zero set of a smooth function whose differential
+vanishes at none of its points and, at those on the boundary, on no tangent plane of the boundary.
+
+-/
+def IsSmoothTwoSidedSurface [IsManifold (𝓡∂ 3) ∞ M] (S : Set M) : Prop :=
+  IsClosed S ∧ ∃ (U : Set M) (f : M → ℝ), IsOpen U ∧ ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ f U ∧
+    S = {x ∈ U | f x = 0} ∧
+    ∀ x ∈ S, ∃ v : EuclideanSpace ℝ (Fin 3), (x ∈ (𝓡∂ 3).boundary M → v 0 = 0) ∧
+      mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) f x v ≠ (0 : ℝ)</code></pre></details><p class="used">Used in <a href="#B62caa5e6">Proposition OG 1.1</a>, <a href="#B63507c29">Proposition OG 1.2</a>, <a href="#B026e5ad9">Theorem OG 2.3</a>, <a href="#B3b693278">Theorem OG 2.4</a>.</p></div></section></section><section class="sec" id="art-og-1-4"><h3 class="mj"><span class="no">1.4</span> Homeomorphisms of three-manifolds homotopic to diffeomorphisms</h3><div class="mj"><div class="glue"><p>The chapter closes with the result on which its smoothing argument rests. <a href="#B76f46093">Proposition OG 1.7</a> is used only in <a href="#art-og-1-2">Section 1.2</a>, and through that section it reaches the principal propositions of <a href="#art-og-1-1">Section 1.1</a>. It concerns 3-manifolds in general and involves neither bundles nor maps to the circle. No other section is needed to read it, and a reader willing to accept the statement can go straight on to <a href="#ch-og-2">Chapter OG 2</a>.</p></div></div><section class="sub mj"><h4>Homeomorphisms of three-manifolds with boundary are homotopic to diffeomorphisms</h4><p class="pre">This section shows that a homeomorphism between compact smooth 3-manifolds with boundary is homotopic to a diffeomorphism.</p><div class="item proposition"><div class="env proposition" id="B76f46093"><span class="env-head">Proposition OG 1.7.</span> <p>Let \(M\) be a Hausdorff, compact space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth.</p>
+<p>Let \(N\) be a Hausdorff, compact space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth.</p>
+<p>Let \(e\colon M\to N\) be a homeomorphism. Then there is a diffeomorphism \(d\colon M\to N\) such that \(e\) is homotopic to \(d\). Here \(d\) and its inverse are smooth, and both are regarded as continuous maps.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this follows from two works together: Moise (1952), <em>Affine structures in 3-manifolds V</em>, for the passage from homeomorphisms to piecewise linear ones, and Munkres (1960), <em>Obstructions to the smoothing of piecewise-differentiable homeomorphisms</em>, for the passage to diffeomorphisms. The library's statement allows boundary and asks only for a homotopy.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_diffeomorph_homotopic</code> <span class="loc">Canon/Manifold3/ThurstonNorm/Proofs/SmoothUpgrade.lean:105–164</span></summary><pre><code>/-- **A homeomorphism of smooth three-manifolds with boundary is homotopic to a
+diffeomorphism.** -/
+theorem exists_diffeomorph_homotopic (e : M ≃ₜ N) :
+    ∃ d : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ N,
+      ContinuousMap.Homotopic (e : C(M, N)) (d.toHomeomorph : C(M, N)) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The idea is to make the homeomorphism \(e\) a local diffeomorphism, first near the boundary, then on the interior, by isotopies that keep what is already good.</p>
+<p>First we use the lemma that a homeomorphism of smooth 3-manifolds can be changed near the boundary. It gives a homeomorphism \(e_1\colon M\to N\) homotopic to \(e\), and an open set \(O\) containing the boundary of \(M\). The map \(e_1\) is a local diffeomorphism at every point of \(O\).</p>
+<p>Next we describe the interiors. By the lemma that the interior of a manifold is an open image of a manifold without boundary <code class="lo">Canon.exists_interiorManifold_of_equiv</code>, we get manifolds \(X\) and \(Y\). They come with open embeddings \(\iota_M\colon X\to M\) and \(\iota_N\colon Y\to N\) that are local diffeomorphisms. Their images are the interiors.</p>
+<p>A point of \(M\) lies in the image of \(\iota_M\) exactly when it is not a boundary point. The same holds for \(N\). The image of \(e_1\circ\iota_M\) equals the image of \(\iota_N\), because \(e_1\) preserves boundary points.</p>
+<p>This equality gives a homeomorphism \(f\colon X\to Y\) with \(\iota_N(f(x))=e_1(\iota_M(x))\) for every \(x\).</p>
+<p>The boundary of \(M\) is closed. Since \(M\) is normal, we choose open sets \(O_1\) and \(O_2\) around it with \(\overline{O_2}\subseteq O_1\) and \(\overline{O_1}\subseteq O\).</p>
+<p>For every open set \(W\) containing the boundary, the preimage of its complement in \(X\) is compact. Indeed \(\iota_M\) is an embedding, and the complement is compact and misses the boundary.</p>
+<p>On the preimage of \(\overline{O_1}\) the map \(f\) is regular, in the sense of <code class="lo">Canon.Smoothing.regularSet</code>. This holds because \(\iota_N\circ f\) equals \(e_1\circ\iota_M\), which is a local diffeomorphism there, and \(\iota_N\) is a local diffeomorphism <code class="lo">IsLocalDiffeomorphAt.of_comp</code>.</p>
+<p>We now apply the smoothing lemma <code class="lo">Canon.Smoothing.exists_isIsotopicToIdRel_regular</code>. Take the compact set to be the preimage of the complement of \(O_1\), and the closed set to be the preimage of \(\overline{O_1}\). Take the open set to be the preimage of the complement of \(\overline{O_2}\). It gives a homeomorphism \(\varphi\colon X\to X\) that is isotopic to the identity, in the sense of <code class="lo">Canon.IsIsotopicToIdRel</code>, relative to the union of the closed set with the complement of the open set.</p>
+<p>The composite \(\varphi\) followed by \(f\) is regular on the compact set and on the closed set. The isotopy fixes every point of \(X\) whose image lies in \(O_2\), because such a point is outside the open set.</p>
+<p>Now we extend to all of \(M\). The extension lemma <code class="lo">Canon.IsIsotopicToIdRel.exists_extend</code> gives a homeomorphism \(T\colon M\to M\), isotopic to the identity, with \(T(\iota_M(x))=\iota_M(\varphi(x))\). Here the compact set is the preimage of the complement of \(O_2\), and \(T\) is the identity outside its image.</p>
+<p>The isotopy is relative to a larger set, so it is also an isotopy of \(T\) alone, by the monotonicity lemma <code class="lo">Canon.IsIsotopicToIdRel.mono</code>.</p>
+<p>We claim that \(e_1\circ T\) is a local diffeomorphism at every point \(x\) of \(M\). We separate the cases by whether \(x\) is a boundary point.</p>
+<p>Suppose \(x\) is a boundary point. Then \(e_1\) is a local diffeomorphism at \(x\), because \(x\) lies in \(O\). Near \(x\) the map \(T\) is the identity, since \(x\) lies outside the compact image where \(T\) may move points. So \(e_1\circ T\) agrees with \(e_1\) near \(x\), and we apply <code class="lo">IsLocalDiffeomorphAt.congr_of_eventuallyEq</code>.</p>
+<p>Suppose \(x\) is not a boundary point. Then \(x=\iota_M(y)\) for a point \(y\) of \(X\). We show that the composite with \(\iota_M\) is a local diffeomorphism, and then cancel \(\iota_M\) by <code class="lo">IsLocalDiffeomorphAt.of_comp_right</code>.</p>
+<p>The map \(\varphi\) followed by \(f\) is regular at \(y\). This holds either because \(\iota_M(y)\) lies in \(O_1\), or because it lies outside it.</p>
+<p>Composing with the local diffeomorphism \(\iota_N\), we get that \(\iota_N\circ f\circ\varphi\) is a local diffeomorphism at \(y\). This map equals \(e_1\circ T\circ\iota_M\), by the two identities above. So the claim holds.</p>
+<p>Hence \(e_1\circ T\) is a bijective local diffeomorphism. It is therefore a diffeomorphism \(d\colon M\to N\).</p>
+<p>Finally we produce the homotopy. The isotopy from the identity to \(T\) gives a homotopy from the identity of \(M\) to \(T\) <code class="lo">Canon.IsIsotopicToIdRel.exists_homotopy</code>. Composing it with \(e_1\) gives a homotopy from \(e_1\) to \(d\).</p>
+<p>Since \(e\) is homotopic to \(e_1\), transitivity shows that \(e\) is homotopic to \(d\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/ThurstonNorm/Proofs/SmoothUpgrade.lean:105–164</span></summary><pre><code> by
+  obtain ⟨e₁, O, hO, hbd, hreg, hhom⟩ := exists_homeomorph_regular_near_boundary e
+  obtain ⟨X, _, _, _, _, ιM, hιM, hιMe, hιMr⟩ := Canon.exists_interiorManifold_of_equiv (𝓡∂ 3) M
+    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)))
+  obtain ⟨Y, _, _, _, _, ιN, hιN, hιNe, hιNr⟩ := Canon.exists_interiorManifold_of_equiv (𝓡∂ 3) N
+    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)))
+  have hint : ∀ {x : M}, x ∈ range ιM ↔ x ∉ (𝓡∂ 3).boundary M := fun {x} =&gt; by
+    rw [hιMr, ← ModelWithCorners.compl_boundary, mem_compl_iff]
+  have hint' : ∀ {y : N}, y ∈ range ιN ↔ y ∉ (𝓡∂ 3).boundary N := fun {y} =&gt; by
+    rw [hιNr, ← ModelWithCorners.compl_boundary, mem_compl_iff]
+  have hrange : range (e₁ ∘ ιM) = range ιN := ext fun y =&gt; by
+    obtain ⟨x, rfl⟩ := e₁.surjective y
+    rw [range_comp, e₁.injective.mem_set_image, hint, hint', mem_boundary_iff_of_homeomorph]
+  let f : X ≃ₜ Y := (e₁.isOpenEmbedding.comp hιMe).isEmbedding.toHomeomorph.trans
+    ((Homeomorph.setCongr hrange).trans hιNe.isEmbedding.toHomeomorph.symm)
+  have hf : ∀ x, ιN (f x) = e₁ (ιM x) := fun x =&gt;
+    congrArg Subtype.val (hιNe.isEmbedding.toHomeomorph.apply_symm_apply _)
+  have hbdc : IsClosed ((𝓡∂ 3).boundary M) :=
+    ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3) (M := M) (n := ∞) (by simp)
+  obtain ⟨O₁, hO₁, hbd₁, hO₁O⟩ := normal_exists_closure_subset hbdc hO hbd
+  obtain ⟨O₂, hO₂, hbd₂, hO₂O₁⟩ := normal_exists_closure_subset hbdc hO₁ hbd₁
+  have hcpt : ∀ W : Set M, IsOpen W → (𝓡∂ 3).boundary M ⊆ W → IsCompact (ιM ⁻¹' Wᶜ) :=
+    fun W hW hbW =&gt; hιMe.isInducing.isCompact_preimage' hW.isClosed_compl.isCompact
+      fun p hp =&gt; hint.2 fun h =&gt; hp (hbW h)
+  have hK : ιM ⁻¹' closure O₁ ⊆ Canon.Smoothing.regularSet f := fun x hx =&gt;
+    (hιN (f x)).of_comp f.continuous.continuousAt
+      (((hιM x).comp (K := 𝓡∂ 3) (P := N) (hreg _ (hO₁O hx))).congr_of_eventuallyEq
+        (Eventually.of_forall hf))
+  obtain ⟨φ, hφ, -, hφreg⟩ := Canon.Smoothing.exists_isIsotopicToIdRel_regular f
+    (hcpt O₁ hO₁ hbd₁) (isClosed_closure.preimage hιMe.continuous) hK
+    (U := ιM ⁻¹' (closure O₂)ᶜ) (isClosed_closure.isOpen_compl.preimage hιMe.continuous)
+    fun x hx h =&gt; hx (hO₂O₁ h)
+  obtain ⟨T, hT, hTj, hTout⟩ := hφ.exists_extend hιMe (hcpt O₂ hO₂ hbd₂)
+    fun x hx =&gt; .inl fun h =&gt; hx fun h' =&gt; h (subset_closure h')
+  have hall : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (T.trans e₁) := fun x =&gt; by
+    by_cases hx : x ∈ (𝓡∂ 3).boundary M
+    · refine (hreg x (hbd hx)).congr_of_eventuallyEq ?_
+      have hcl : IsClosed (ιM '' (ιM ⁻¹' O₂ᶜ)) :=
+        ((hcpt O₂ hO₂ hbd₂).image hιMe.continuous).isClosed
+      filter_upwards [hcl.isOpen_compl.mem_nhds fun ⟨y, _, h⟩ =&gt; hint.1 ⟨y, h⟩ hx] with z hz
+      show e₁ (T z) = e₁ z
+      rw [hTout z hz]
+    · obtain ⟨y, rfl⟩ := hint.2 hx
+      refine (hιM y).of_comp_right ?_
+      have hy : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (φ.trans f) y := hφreg (by
+        by_cases h : ιM y ∈ O₁
+        · exact .inr (subset_closure h)
+        · exact .inl h)
+      refine (hy.comp (K := 𝓡∂ 3) (P := N) (hιN _)).congr_of_eventuallyEq
+        (Eventually.of_forall fun z =&gt; ?_)
+      show e₁ (T (ιM z)) = ιN (f (φ z))
+      rw [hTj, hf]
+  obtain ⟨K, -, -⟩ := (hT.mono (empty_subset _)).exists_homotopy
+  exact ⟨hall.diffeomorphOfBijective (T.trans e₁).bijective, hhom.trans
+    ((ContinuousMap.Homotopic.refl (e₁ : C(M, N))).comp
+      (show ContinuousMap.Homotopic (ContinuousMap.id M) (T : C(M, M)) from ⟨K⟩))⟩</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["Manifold3.exists_fiberBundle_inducing", "Bdedc7865", "Theorem 1.1"], ["Manifold3.exists_smoothSurfaceBundle_fiber_fundamentalGroup", "B2bec5f69", "Theorem 1.2"], ["Manifold3.exists_fiberBundle_inducing_proved", "B026e5ad9", "Theorem 1.3"], ["Manifold3.exists_smoothSurfaceBundle_fiber_fundamentalGroup_proved", "B3b693278", "Theorem 1.4"], ["Manifold3.BoundsBall", "B1971f538", "Definition 1.5"], ["Manifold3.IsIrreducible", "B15a2a67a", "Definition 1.6"], ["Bundle.IsFiberBundle", "B84be78c2", "Definition 1.7"], ["Circle.argLift", "Ba60a0b03", "Definition 1.8"], ["Circle.windingNumber", "B01a1f572", "Definition 1.9"], ["Circle.windingNumber_eq_of_homotopic_maps", "B06f802f5", "Lemma 1.10"], ["Manifold3.exists_isFiberBundle_of_homotopic", "B62caa5e6", "Proposition 2.1"], ["Manifold3.exists_smoothSurfaceBundle_of_homotopic", "B63507c29", "Proposition 2.2"], ["Manifold3.exists_isSmoothSurfaceBundle_homotopic", "B6a02e569", "Proposition 2.3"], ["Manifold3.exists_isSmoothSurfaceBundle_isConnected_fiber", "Ba10ce5ab", "Proposition 2.4"], ["Manifold3.IsSmoothSurfaceBundle", "Bb238dc1a", "Definition 2.5"], ["Canon.IsSmoothTwoSidedSurface", "B2ffd9b19", "Definition 2.6"], ["Manifold3.exists_diffeomorph_homotopic", "B76f46093", "Proposition 2.7"]]</script><p class="used">Used in <a href="#B6a02e569">Proposition OG 1.3</a>.</p></div></section></section></section><section class="chap" id="ch-og-2"><h2 class="mj"><span class="no">Chapter OG 2.</span> Stallings' fibration theorem <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This chapter holds the two main results of the book. Both are due to Stallings (1962). <a href="#B026e5ad9">Theorem OG 2.3</a> gives the existence of a fibration inducing the given epimorphism; see also Bridson, Kielak and Kudlinska (2023). <a href="#B3b693278">Theorem OG 2.4</a> identifies the fibre group with the kernel; see also Aschenbrenner, Friedl and Wilton (2012).</p><p>This chapter and <a href="#ch-og-1">Chapter OG 1</a> cite each other. The proofs here take their results on bundles over the circle from <a href="#ch-og-1">Chapter OG 1</a>. In return, that chapter uses the definitions of bundles and of the winding number given here, together with <a href="#B06f802f5">Lemma OG 2.10</a>. All of this borrowed material lies in <a href="#art-og-2-4">Section 2.4</a>, which depends on no other section. A reader who wants every notion defined before it is used can therefore begin with <a href="#art-og-2-3">Section 2.3</a> and <a href="#art-og-2-4">Section 2.4</a>, go on to <a href="#ch-og-1">Chapter OG 1</a>, and then return to the theorems in <a href="#art-og-2-1">Section 2.1</a> and <a href="#art-og-2-2">Section 2.2</a>.</p><p>Besides the two main results, the items to look for are <a href="#B15a2a67a">Definition OG 2.6</a>, which fixes the meaning of irreducible, and <a href="#B01a1f572">Definition OG 2.9</a>, the winding number through which a map to the circle is compared with the given epimorphism.</p></div><div class="intro"><p>This chapter states Stallings' fibration theorem in two forms. It also gives the definitions that the statements use. The theorem concerns a compact connected irreducible smooth 3-manifold \(M\) with base point \(x_0\), and an epimorphism \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\). The kernel of \(\varphi\) is assumed finitely generated. It is also assumed not isomorphic to \(\mathbb Z/2\). These are two separate hypotheses.</p>
+<p>The first form is <a href="#Bdedc7865">Theorem OG 2.1</a>. It gives a continuous map \(p\colon M\to S^1\) that is a locally trivial bundle with a compact surface as fibre \(F\). The winding number of \(p_*\gamma\) equals \(\varphi(\gamma)\) for every class \(\gamma\). The fibre is not asserted to be connected or smooth.</p>
+<p>The second form is <a href="#B2bec5f69">Theorem OG 2.2</a>. It gives a smooth surface bundle \(p\colon M\to S^1\) whose fibre \(F\) through \(x_0\) is compact and connected. The inclusion of \(F\) induces an injective map on fundamental groups with image \(\ker\varphi\). So \(\pi_1(F,x_0)\) is isomorphic to \(\ker\varphi\). The circle group \(\pi_1(S^1,p(x_0))\) is identified with \(\mathbb Z\) so that \(p_*\) becomes \(\varphi\).</p>
+<p>The argument reduces both forms to one step. One finds a locally trivial map from \(M\) to the circle whose fibre is a connected two-sided surface. The bundle results of <a href="#B62caa5e6">Proposition OG 1.1</a> and <a href="#B63507c29">Proposition OG 1.2</a> in Chapter <a href="#ch-og-1">OG 1</a> then convert such a map into the two forms. These results use a smooth surface bundle in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>. They also use a properly embedded two-sided smooth surface as in <a href="#B2ffd9b19">Definition OG 1.6</a>.</p>
+<p>The definitions of this chapter are the hypotheses and conclusions of the statements. A manifold is irreducible, as in <a href="#B15a2a67a">Definition OG 2.6</a>, when every bicollared sphere bounds a 3-ball in the sense of <a href="#B1971f538">Definition OG 2.5</a>. A locally trivial bundle with a given model fibre is as in <a href="#B84be78c2">Definition OG 2.7</a>. The winding number of <a href="#B01a1f572">Definition OG 2.9</a> is defined by lifting loops through the exponential covering of the circle, starting at the lift of \(z\) given by <a href="#Ba60a0b03">Definition OG 2.8</a>. Homotopic maps to the circle induce the same winding number, by <a href="#B06f802f5">Lemma OG 2.10</a>.</p>
+<p>The standing notation is as follows. The letter \(M\) is the 3-manifold, \(F\) the fibre, \(p\) the bundle map and \(\gamma\) a class of loops. The homomorphism \(\mathrm{wind}_z\) is the winding number at \(z\in S^1\), and \(\iota_*\) is induced by the inclusion of the fibre. Integers are written additively in the text, although the formal statements write the group \(\mathbb Z\) multiplicatively. The circle is \(S^1\), the unit complex numbers.</p></div></div><section class="sec" id="art-og-2-1"><h3 class="mj"><span class="no">2.1</span> The two statements of Stallings' theorem</h3><div class="mj"><div class="glue"><p>Read this section first to see what the book is aiming at. <a href="#Bdedc7865">Theorem OG 2.1</a> concerns the existence of the fibration, and <a href="#B2bec5f69">Theorem OG 2.2</a> adds the description of the fibre group. The terms in their hypotheses and conclusions are defined later, in <a href="#art-og-2-3">Section 2.3</a> and <a href="#art-og-2-4">Section 2.4</a>, and the smooth form also needs a notion from <a href="#art-og-1-2">Section 1.2</a>. The section relies on <a href="#art-og-2-2">Section 2.2</a> for the main results, and no other section depends on it.</p></div></div><section class="sub mj"><h4>Stallings' fibration theorem: statements</h4><p class="pre">This section states Stallings' fibration theorem for compact connected irreducible smooth 3-manifolds. The first form gives a locally trivial bundle over the circle with compact surface fibre inducing a given epimorphism to the integers. The second form gives a smooth bundle and identifies the fundamental group of the fibre with the kernel.</p><div class="item theorem"><div class="env theorem" id="Bdedc7865"><span class="env-head">Theorem OG 2.1.</span> <p>Let \(M\) be a Hausdorff, second countable, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth. Suppose \(M\) is irreducible, in the sense of <a href="#B15a2a67a">Definition OG 2.6</a>. Let \(x_0\) be a point of \(M\).</p>
+<p>Let \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) be a group homomorphism, where the Lean group \(\mathbb Z\) is the integers written multiplicatively. Suppose \(\varphi\) is surjective. Suppose \(\ker\varphi\) is finitely generated as a group. Suppose there is no group isomorphism from \(\ker\varphi\) to the cyclic group \(\mathbb Z/2\) of order 2.</p>
+<p>Then there exist a space \(F\) and a continuous map \(p\colon M\to S^1\) with the following properties. The space \(F\) is Hausdorff, second countable and compact, and it has an atlas of charts to the closed half-plane.</p>
+<ol>
+<li>The map \(p\) is a locally trivial bundle with fibre \(F\), in the sense of <a href="#B84be78c2">Definition OG 2.7</a>.</li>
+<li>For every \(\gamma\in\pi_1(M,x_0)\), the winding number \(\mathrm{wind}_{p(x_0)}(p_*\gamma)\) equals \(\varphi(\gamma)\), as in <a href="#B01a1f572">Definition OG 2.9</a>.</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Stallings in <em>On fibering certain 3-manifolds</em> (1962). The library's statement is formulated for smooth manifolds and expresses the prescribed homomorphism through winding numbers.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_fiberBundle_inducing</code> <span class="loc">Canon/Manifold3/Stallings/Statements.lean:28–46</span></summary><pre><code>/-- **Stallings' fibration theorem.**  Let `M` be a compact, connected, irreducible smooth
+3-manifold, possibly with boundary, and `φ : π₁(M, x₀) → ℤ` an epimorphism with finitely generated
+kernel not isomorphic to `ℤ/2`.  Then there are a compact surface `F`, possibly with boundary, and
+a locally trivial bundle `p : M → S¹` with fibre `F` that induces `φ`, the counterclockwise loop
+of the circle having class `1`.
+
+Catalogue: qt-thm-w-stallings-fibration-theorem-existence-of-a-fibra
+Convention: irreducibility is asked of bicollared, that is locally flat, spheres, which in a smooth 3-manifold is equivalent to asking it of smooth ones; a compact surface is a compact Hausdorff space charted over the half-plane; π₁(S¹) is identified with ℤ by the winding number.
+First proved or stated (we believe): Stallings (1962), On fibering certain 3-manifolds. -/
+theorem exists_fiberBundle_inducing
+    {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M]
+    [ConnectedSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
+    (hM : IsIrreducible M) (x₀ : M) (φ : FundamentalGroup M x₀ →* Multiplicative ℤ)
+    (hφ : Function.Surjective φ) (hfg : φ.ker.FG)
+    (h2 : ¬ Nonempty (φ.ker ≃* Multiplicative (ZMod 2))) :
+    ∃ (F : Type) (_ : TopologicalSpace F) (_ : T2Space F) (_ : SecondCountableTopology F)
+      (_ : CompactSpace F) (_ : ChartedSpace (EuclideanHalfSpace 2) F) (p : C(M, Circle)),
+      Bundle.IsFiberBundle F p ∧
+      ∀ γ : FundamentalGroup M x₀,
+        Circle.windingNumber (p x₀) (FundamentalGroup.map p x₀ γ) = φ γ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B026e5ad9">Theorem OG 2.3</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B2bec5f69"><span class="env-head">Theorem OG 2.2.</span> <p>Let \(M\) be a Hausdorff, second countable, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth. Suppose \(M\) is irreducible, in the sense of <a href="#B15a2a67a">Definition OG 2.6</a>. Let \(x_0\) be a point of \(M\).</p>
+<p>Let \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) be a group homomorphism, where the Lean group \(\mathbb Z\) is the integers written multiplicatively. Suppose \(\varphi\) is surjective. Suppose \(\ker\varphi\) is finitely generated as a group. Suppose there is no group isomorphism from \(\ker\varphi\) to the cyclic group \(\mathbb Z/2\) of order 2.</p>
+<p>Then there is a continuous map \(p\colon M\to S^1\) with the following properties. Write \(F\) for the fibre \(p^{-1}(p(x_0))\), with the subspace topology, and \(\iota\colon F\to M\) for its inclusion. The point \(x_0\) is regarded as a point of \(F\).</p>
+<ol>
+<li>The map \(p\) is a smooth surface bundle, in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>.</li>
+<li>The space \(F\) is compact and connected, and it admits an atlas of charts to the closed half-plane.</li>
+<li>There is a group isomorphism \(e\colon\pi_1(S^1,p(x_0))\to\mathbb Z\) such that \(e(p_*\gamma)=\varphi(\gamma)\) for every \(\gamma\in\pi_1(M,x_0)\).</li>
+<li>The homomorphism \(\iota_*\colon\pi_1(F,x_0)\to\pi_1(M,x_0)\) is injective.</li>
+<li>The image of \(\iota_*\) is \(\ker\varphi\).</li>
+<li>There is a group isomorphism from \(\pi_1(F,x_0)\) to \(\ker\varphi\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Stallings in <em>On fibering certain 3-manifolds</em> (1962). The library's statement asks for a smooth bundle and spells out how the fibration induces the given homomorphism.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_smoothSurfaceBundle_fiber_fundamentalGroup</code> <span class="loc">Canon/Manifold3/Stallings/Statements.lean:48–74</span></summary><pre><code>/-- **Stallings' fibration theorem, with the fibre group.**  Let `M` be a compact, connected,
+irreducible smooth 3-manifold, possibly with boundary, and `φ : π₁(M, x₀) → ℤ` an epimorphism with
+finitely generated kernel not isomorphic to `ℤ/2`.  Then there is a smooth bundle `p : M → S¹`
+such that the fibre `F` through `x₀` is a compact connected surface, possibly with boundary, such
+that for one of the two identifications of `π₁(S¹, p x₀)` with `ℤ` the map that `p` induces is
+`φ`, and such that the inclusion of `F` maps `π₁(F, x₀)` injectively onto `ker φ`; in particular
+these groups are isomorphic.
+
+Catalogue: qt-thm-w-stallings-fibration-theorem-the-fibre-group-is-t
+Convention: irreducibility is asked of bicollared, that is locally flat, spheres, which in a smooth 3-manifold is equivalent to asking it of smooth ones; a choice of generator of π₁(S¹) is an isomorphism of it with ℤ.
+First proved or stated (we believe): Stallings (1962), On fibering certain 3-manifolds. -/
+theorem exists_smoothSurfaceBundle_fiber_fundamentalGroup
+    {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M]
+    [ConnectedSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
+    (hM : IsIrreducible M) (x₀ : M) (φ : FundamentalGroup M x₀ →* Multiplicative ℤ)
+    (hφ : Function.Surjective φ) (hfg : φ.ker.FG)
+    (h2 : ¬ Nonempty (φ.ker ≃* Multiplicative (ZMod 2))) :
+    ∃ p : C(M, Circle), IsSmoothSurfaceBundle p ∧
+      (IsCompact (p ⁻¹' {p x₀}) ∧ IsConnected (p ⁻¹' {p x₀}) ∧
+        Nonempty (ChartedSpace (EuclideanHalfSpace 2) ↥(p ⁻¹' {p x₀}))) ∧
+      (∃ e : FundamentalGroup Circle (p x₀) ≃* Multiplicative ℤ,
+        ∀ γ : FundamentalGroup M x₀, e (FundamentalGroup.map p x₀ γ) = φ γ) ∧
+      Function.Injective
+        (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(p ⁻¹' {p x₀}), M))
+          ⟨x₀, rfl⟩) ∧
+      (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(p ⁻¹' {p x₀}), M))
+          ⟨x₀, rfl⟩).range = φ.ker ∧
+      Nonempty (FundamentalGroup ↥(p ⁻¹' {p x₀}) ⟨x₀, rfl⟩ ≃* φ.ker) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B3b693278">Theorem OG 2.4</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section></section><section class="sec" id="art-og-2-2"><h3 class="mj"><span class="no">2.2</span> Proof by a band over the circle</h3><div class="mj"><div class="glue"><p>Here the two main results are reached. The proofs start from a lemma that is quoted but not set out in this book. It gives a locally trivial map to the circle, homotopic to one that induces \(\varphi\), whose fibres are all homeomorphic to one connected two-sided surface. The results of <a href="#ch-og-1">Chapter OG 1</a> then turn that map into the required fibrations. The section also draws on the definitions in <a href="#art-og-2-3">Section 2.3</a> and <a href="#art-og-2-4">Section 2.4</a>. <a href="#B026e5ad9">Theorem OG 2.3</a> comes first and settles existence, and <a href="#B3b693278">Theorem OG 2.4</a> follows with the fibre group. Both are used in <a href="#art-og-2-1">Section 2.1</a>.</p></div></div><section class="sub mj"><h4>Stallings' fibration theorem: proofs</h4><p class="pre">This section gives Stallings' fibration theorem and its version with the fibre group, in the form used in the library. The hypotheses and conclusions are those of <a href="#Bdedc7865">Theorem OG 2.1</a> and <a href="#B2bec5f69">Theorem OG 2.2</a>. The group of order 2 is written through the ring structure of the integers modulo 2.</p><div class="item theorem"><div class="env theorem" id="B026e5ad9"><aside class="flag"><b>Notation.</b> In the Lean the cyclic group of order 2 in the hypothesis is written with an explicit instance path through the ring structure of \(\mathbb Z/2\). It is the same group as in the statements file.</aside><span class="env-head">Theorem OG 2.3.</span> <p>Let \(M\) be a Hausdorff, second countable, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth. Suppose \(M\) is irreducible, in the sense of <a href="#B15a2a67a">Definition OG 2.6</a>. Let \(x_0\) be a point of \(M\).</p>
+<p>Let \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) be a group homomorphism, where the Lean group \(\mathbb Z\) is the integers written multiplicatively. Suppose \(\varphi\) is surjective. Suppose \(\ker\varphi\) is finitely generated as a group. Suppose there is no group isomorphism from \(\ker\varphi\) to the cyclic group \(\mathbb Z/2\) of order 2.</p>
+<p>Then there exist a space \(F\) and a continuous map \(p\colon M\to S^1\) with the following properties. The space \(F\) is Hausdorff, second countable and compact, and it has an atlas of charts to the closed half-plane.</p>
+<ol>
+<li>The map \(p\) is a locally trivial bundle with fibre \(F\), in the sense of <a href="#B84be78c2">Definition OG 2.7</a>.</li>
+<li>For every \(\gamma\in\pi_1(M,x_0)\), the winding number \(\mathrm{wind}_{p(x_0)}(p_*\gamma)\) equals \(\varphi(\gamma)\), as in <a href="#B01a1f572">Definition OG 2.9</a>.</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Bridson, Kielak, Kudlinska (2023), Stallings's Fibring Theorem and PD³-pairs, p. 1 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Stallings (1962) in <em>On fibering certain 3-manifolds</em>. The statement here is formulated for manifolds with a smooth atlas and expresses the prescribed homomorphism to \(\mathbb Z\) through winding numbers.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_fiberBundle_inducing_proved</code> <span class="loc">Canon/Manifold3/Stallings/Proofs.lean:68–95</span></summary><pre><code>/-- **Stallings' fibration theorem.**
+
+Route: Stallings' geometric proof, not the homological one of the cited note.  The incompressible
+surface dual to the class and the step where finite generation puts the kernel on one component
+are `Manifold3.exists_fibre_surface`; the Loop Theorem that compresses the surface is
+`Canon.exists_isPLDiscIn_isEssential`, and the kernel fixes a line in the tree of the surface, in
+place of an infinite chain of amalgams.  The map winding a collar of the
+component, and the cut manifold whose two ends each carry its group, are
+`Manifold3.exists_fibre_band`.  The product theorem, where a sphere and a group of order two are
+excluded, is `Circle.exists_band_product`; departing from a citation of it, it is proved by
+cutting discs, closed ends being reduced to bordered ones along an annulus.  Reglueing is
+`Circle.exists_homotopic_locallyTrivial_of_band`, and the bundle form is
+`Manifold3.exists_isFiberBundle_of_homotopic`. -/
+theorem exists_fiberBundle_inducing_proved
+    {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M]
+    [ConnectedSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
+    (hM : IsIrreducible M) (x₀ : M) (φ : FundamentalGroup M x₀ →* Multiplicative ℤ)
+    (hφ : Function.Surjective φ) (hfg : φ.ker.FG)
+    (h2 : ¬ Nonempty (@MulEquiv φ.ker (Multiplicative (ZMod 2)) _
+      (@Multiplicative.mul _ (@Distrib.toAdd _ (@instDistribOfSemiring _
+        (@CommSemiring.toSemiring _ (@CommRing.toCommSemiring _ (ZMod.commRing 2)))))))) :
+    ∃ (F : Type) (_ : TopologicalSpace F) (_ : T2Space F) (_ : SecondCountableTopology F)
+      (_ : CompactSpace F) (_ : ChartedSpace (EuclideanHalfSpace 2) F) (p : C(M, Circle)),
+      Bundle.IsFiberBundle F p ∧
+      ∀ γ : FundamentalGroup M x₀,
+        Circle.windingNumber (p x₀) (FundamentalGroup.map p x₀ γ) = φ γ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We first produce a map to the circle that is homotopic to a bundle over the circle with a smooth surface as fibre. We do this by the lemma that, for an irreducible manifold and a surjective class with finitely generated kernel not isomorphic to \(\mathbb Z/2\), such a map exists <code class="lo">Manifold3.exists_homotopic_bundle</code>.</p>
+<p>It gives a continuous map \(f\colon M\to S^1\) and a continuous map \(g\colon M\to S^1\) with \(f\) homotopic to \(g\). It gives a set \(S\subseteq M\) as well.</p>
+<p>The map \(f\) is a locally trivial bundle in the sense that every point of the circle has a trivialisation of \(f\) with model fibre \(f^{-1}(z)\) over it. The winding number of \(g\) equals \(\varphi\) on every class \(\gamma\).</p>
+<p>The set \(S\) is a properly embedded two-sided smooth surface, in the sense of <a href="#B2ffd9b19">Definition OG 1.6</a>. Every fibre of \(f\) is homeomorphic to \(S\).</p>
+<p>The same lemma also gives that \(S\) is connected. This extra conclusion is not needed here and we discard it.</p>
+<p>We now apply the result that such a bundle, homotopic to a map inducing \(\varphi\), gives a bundle with compact surface fibre inducing \(\varphi\) <a href="#B62caa5e6">Proposition OG 1.1</a>.</p>
+<p>Its conclusion is exactly the statement, with the winding number of <a href="#B01a1f572">Definition OG 2.9</a> and the bundle notion of <a href="#B84be78c2">Definition OG 2.7</a>. The hypothesis of irreducibility, in the sense of <a href="#B15a2a67a">Definition OG 2.6</a>, was used only in the first step.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/Stallings/Proofs.lean:68–95</span></summary><pre><code> by
+  obtain ⟨f, F, S, hf, hfF, hF, hS, -, hSf⟩ := exists_homotopic_bundle hM hφ hfg h2
+  exact exists_isFiberBundle_of_homotopic hf hfF hF hS hSf</code></pre></details><p class="used">Used in <a href="#Bdedc7865">Theorem OG 2.1</a>.</p></div><div class="item theorem"><div class="env theorem" id="B3b693278"><aside class="flag"><b>Notation.</b> The group of order 2 is written with the same explicit instance path as in Theorem OG 2.3.</aside><span class="env-head">Theorem OG 2.4.</span> <p>Let \(M\) be a Hausdorff, second countable, compact and connected space with an atlas of charts to the closed half-space of dimension 3. Suppose the transition maps of the atlas are smooth. Suppose \(M\) is irreducible, in the sense of <a href="#B15a2a67a">Definition OG 2.6</a>. Let \(x_0\) be a point of \(M\).</p>
+<p>Let \(\varphi\colon\pi_1(M,x_0)\to\mathbb Z\) be a group homomorphism, where the Lean group \(\mathbb Z\) is the integers written multiplicatively. Suppose \(\varphi\) is surjective. Suppose \(\ker\varphi\) is finitely generated as a group. Suppose there is no group isomorphism from \(\ker\varphi\) to the cyclic group \(\mathbb Z/2\) of order 2.</p>
+<p>Then there is a continuous map \(p\colon M\to S^1\) with the following properties. Write \(F\) for the fibre \(p^{-1}(p(x_0))\), with the subspace topology, and \(\iota\colon F\to M\) for its inclusion. The point \(x_0\) is regarded as a point of \(F\).</p>
+<ol>
+<li>The map \(p\) is a smooth surface bundle, in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>.</li>
+<li>The space \(F\) is compact and connected, and it admits an atlas of charts to the closed half-plane.</li>
+<li>There is a group isomorphism \(e\colon\pi_1(S^1,p(x_0))\to\mathbb Z\) such that \(e(p_*\gamma)=\varphi(\gamma)\) for every \(\gamma\in\pi_1(M,x_0)\).</li>
+<li>The homomorphism \(\iota_*\colon\pi_1(F,x_0)\to\pi_1(M,x_0)\) is injective.</li>
+<li>The image of \(\iota_*\) is \(\ker\varphi\).</li>
+<li>There is a group isomorphism from \(\pi_1(F,x_0)\) to \(\ker\varphi\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Aschenbrenner, Friedl, Wilton (2012), 3-manifold groups, pdf pp. 24 (item 1), 73 and 81 (K.9).</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Stallings (1962) in <em>On fibering certain 3-manifolds</em>. The statement here asks for a smooth bundle and spells out how the map to \(S^1\) induces the given homomorphism.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Manifold3.exists_smoothSurfaceBundle_fiber_fundamentalGroup_proved</code> <span class="loc">Canon/Manifold3/Stallings/Proofs.lean:97–132</span></summary><pre><code>/-- **Stallings' fibration theorem, with the fibre group.**
+
+Route: the survey cites Stallings for this; his geometric proof is followed.  The incompressible
+surface dual to the class, and the step where finite generation puts the kernel on one component,
+are `Manifold3.exists_fibre_surface`; the Loop Theorem enters there as
+`Canon.IsSmoothTwoSidedSurface.exists_compressionChart_of_not_isPi1Injective`.  The cut manifold
+whose two ends each carry its group is `Manifold3.exists_fibre_band`.  The product theorem, where a
+sphere and a group of order two are excluded, is `Circle.exists_band_product`.  Reglueing is
+`Circle.exists_homotopic_locallyTrivial_of_band`.  Departures: the kernel fixes a line in the tree
+of the surface, in place of an infinite chain of amalgams; the product theorem is not cited but
+proved, by cutting discs.  The smoothing, implicit in a piecewise linear proof, is
+`Manifold3.exists_isSmoothSurfaceBundle_isConnected_fiber`, which isotopes the first return to a
+diffeomorphism.  The exact sequence of the bundle, giving the fibre group as the kernel, is
+`Topology.CircleBundle.injective_map_component_and_range_eq_ker`; both are assembled in
+`Manifold3.exists_smoothSurfaceBundle_of_homotopic`. -/
+theorem exists_smoothSurfaceBundle_fiber_fundamentalGroup_proved
+    {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M]
+    [ConnectedSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
+    (hM : IsIrreducible M) (x₀ : M) (φ : FundamentalGroup M x₀ →* Multiplicative ℤ)
+    (hφ : Function.Surjective φ) (hfg : φ.ker.FG)
+    (h2 : ¬ Nonempty (@MulEquiv φ.ker (Multiplicative (ZMod 2)) _
+      (@Multiplicative.mul _ (@Distrib.toAdd _ (@instDistribOfSemiring _
+        (@CommSemiring.toSemiring _ (@CommRing.toCommSemiring _ (ZMod.commRing 2)))))))) :
+    ∃ p : C(M, Circle), IsSmoothSurfaceBundle p ∧
+      (IsCompact (p ⁻¹' {p x₀}) ∧ IsConnected (p ⁻¹' {p x₀}) ∧
+        Nonempty (ChartedSpace (EuclideanHalfSpace 2) ↥(p ⁻¹' {p x₀}))) ∧
+      (∃ e : FundamentalGroup Circle (p x₀) ≃* Multiplicative ℤ,
+        ∀ γ : FundamentalGroup M x₀, e (FundamentalGroup.map p x₀ γ) = φ γ) ∧
+      Function.Injective
+        (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(p ⁻¹' {p x₀}), M))
+          ⟨x₀, rfl⟩) ∧
+      (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(p ⁻¹' {p x₀}), M))
+          ⟨x₀, rfl⟩).range = φ.ker ∧
+      Nonempty (FundamentalGroup ↥(p ⁻¹' {p x₀}) ⟨x₀, rfl⟩ ≃* φ.ker) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The proof starts as for the first theorem. We apply the lemma that an irreducible manifold with a surjective class of finitely generated kernel, not isomorphic to \(\mathbb Z/2\), has a suitable homotopic bundle <code class="lo">Manifold3.exists_homotopic_bundle</code>.</p>
+<p>It gives continuous maps \(f,g\colon M\to S^1\) with \(f\) homotopic to \(g\), and a set \(S\subseteq M\). The map \(f\) has a trivialisation with model fibre \(f^{-1}(z)\) over every point \(z\) of the circle.</p>
+<p>The winding number of \(g\) equals \(\varphi\) on every class. The set \(S\) is a properly embedded two-sided smooth surface, in the sense of <a href="#B2ffd9b19">Definition OG 1.6</a>. It is connected, and every fibre of \(f\) is homeomorphic to \(S\).</p>
+<p>This time we keep the connectedness of \(S\). We apply the assembly result that such data give a smooth surface bundle whose fibre through \(x_0\) carries the kernel <a href="#B63507c29">Proposition OG 1.2</a>.</p>
+<p>Its conclusion is the statement. The bundle in the first clause is a smooth surface bundle in the sense of <a href="#Bb238dc1a">Definition OG 1.5</a>. The hypothesis of irreducibility, in the sense of <a href="#B15a2a67a">Definition OG 2.6</a>, was used only to obtain the data.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Manifold3/Stallings/Proofs.lean:97–132</span></summary><pre><code> by
+  obtain ⟨f, F, S, hf, hfF, hF, hS, hSc, hSf⟩ := exists_homotopic_bundle hM hφ hfg h2
+  exact exists_smoothSurfaceBundle_of_homotopic hf hfF hF hS hSc hSf</code></pre></details><p class="used">Used in <a href="#B2bec5f69">Theorem OG 2.2</a>.</p></div></section></section><section class="sec" id="art-og-2-3"><h3 class="mj"><span class="no">2.3</span> Irreducible three-manifolds</h3><div class="mj"><div class="glue"><p>Stallings' theorem is stated for irreducible manifolds, and this section makes that hypothesis precise. It needs nothing from the other sections, so it can be read before the theorems. <a href="#B1971f538">Definition OG 2.5</a> comes first because <a href="#B15a2a67a">Definition OG 2.6</a> is expressed through it. Both definitions serve the statements in <a href="#art-og-2-1">Section 2.1</a> and the main results in <a href="#art-og-2-2">Section 2.2</a>; the sections of <a href="#ch-og-1">Chapter OG 1</a> do not call on them.</p></div></div><section class="sub mj"><h4>Spheres bounding balls and irreducibility</h4><p class="pre">This section defines when a subset of a space bounds a 3-ball and when a space is irreducible. Irreducibility is asked only of bicollared spheres.</p><div class="item definition"><div class="env definition" id="B1971f538"><span class="env-head">Definition OG 2.5.</span> <p>Let \(M\) be a topological space and let \(S\subseteq M\). Then \(S\) <em>bounds a 3-ball in \(M\)</em> if there is an embedding \(f\) of the closed unit ball of \(\mathbb R^3\) into \(M\) with two properties.</p>
+<ol>
+<li>The image under \(f\) of the open unit ball is an open subset of \(M\).</li>
+<li>The image under \(f\) of the unit sphere is \(S\).</li>
+</ol>
+<p>An embedding is a homeomorphism onto its image, with the subspace topology.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-afw-3-manifold-groups">Aschenbrenner, Friedl and Wilton (2012)</a>, p. 7; <a class="lit" href="#lit-thurston-gt3m-notes">Thurston (1980)</a>, p. 82.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Manifold3.BoundsBall</code> <span class="loc">Canon/Manifold3/Irreducible.lean:27–37</span></summary><pre><code>/-- The subset `S` of the space `M` bounds a 3-ball in `M`: there is an embedding `f` of the closed
+unit ball of `ℝ³` into `M` which carries the unit sphere onto `S` and the open unit ball onto an
+open subset of `M`. The image of `f` is then a 3-ball in `M` with boundary sphere `S`, and `S`
+itself is homeomorphic to the 2-sphere.
+
+See more: afw-3-manifold-groups p.7; thurston-gt3m-notes p.82
+Convention: the interior of the ball is required to be open in `M`; in a 3-manifold every embedded closed ball has this property (invariance of domain), so nothing is added there. -/
+def BoundsBall {M : Type*} [TopologicalSpace M] (S : Set M) : Prop :=
+  ∃ f : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 → M,
+    IsEmbedding f ∧ IsOpen (f '' {x | ‖(x : EuclideanSpace ℝ (Fin 3))‖ &lt; 1}) ∧
+      f '' {x | ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1} = S</code></pre></details><p class="used">Used in <a href="#B15a2a67a">Definition OG 2.6</a>.</p></div><div class="item definition"><div class="env definition" id="B15a2a67a"><span class="env-head">Definition OG 2.6.</span> <p>Let \(M\) be a topological space. Then \(M\) is <em>irreducible</em> if the following holds. Let \(c\colon S^2\times\mathbb R\to M\) be an open embedding. Then the set of points \(c(x,0)\) with \(x\in S^2\) bounds a 3-ball in \(M\), in the sense of <a href="#B1971f538">Definition OG 2.5</a>.</p>
+<p>Here \(S^2\) is the unit sphere of \(\mathbb R^3\). The image of \(S^2\times\{0\}\) under an open embedding is a bicollared, that is locally flat, sphere.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-afw-3-manifold-groups">Aschenbrenner, Friedl and Wilton (2012)</a>, p. 7; <a class="lit" href="#lit-thurston-gt3m-notes">Thurston (1980)</a>, p. 82; <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 47.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Manifold3.IsIrreducible</code> <span class="loc">Canon/Manifold3/Irreducible.lean:39–47</span></summary><pre><code>/-- The space `M` is irreducible: every embedded 2-sphere in `M` bounds a 3-ball. An embedded
+2-sphere is taken with a bicollar: it is the image of `S² × {0}` under an open embedding
+`c : S² × ℝ → M`.
+
+See more: afw-3-manifold-groups p.7; thurston-gt3m-notes p.82; clay-rolfsen-ordered-groups p.47
+Convention: embedded spheres are the bicollared ones, which is how a tame (for instance smooth or piecewise linear) 2-sphere in the interior of a 3-manifold sits; wild topological spheres are not considered. The definition is stated for every topological space. -/
+def IsIrreducible (M : Type*) [TopologicalSpace M] : Prop :=
+  ∀ c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ → M,
+    IsOpenEmbedding c → BoundsBall (Set.range fun x =&gt; c (x, 0))</code></pre></details><p class="used">Used in <a href="#Bdedc7865">Theorem OG 2.1</a>, <a href="#B2bec5f69">Theorem OG 2.2</a>, <a href="#B026e5ad9">Theorem OG 2.3</a>, <a href="#B3b693278">Theorem OG 2.4</a>.</p></div></section></section><section class="sec" id="art-og-2-4"><h3 class="mj"><span class="no">2.4</span> Bundles, the winding number and fibring over the circle</h3><div class="mj"><div class="glue"><p>This section supplies the language for the conclusion of Stallings' theorem: what a bundle is, and how a map to the circle determines a homomorphism to the integers. It depends on no other section, and it is used in <a href="#art-og-1-1">Section 1.1</a> as well as in <a href="#art-og-2-1">Section 2.1</a> and <a href="#art-og-2-2">Section 2.2</a>. Bundles come first, over a general base. The circle follows, with the winding number, and the last subsection shows that this number is unchanged when a map is replaced by a homotopic one.</p></div></div><section class="sub mj"><h4>Classical</h4><p class="pre">This section defines what it means for a map to be a locally trivial bundle with a given fibre. The definition asks only for local trivialisations over a neighbourhood of each base point.</p><div class="item definition"><div class="env definition" id="B84be78c2"><span class="env-head">Definition OG 2.7.</span> <p>Let \(F\), \(Z\) and \(B\) be topological spaces and let \(p\colon Z\to B\) be a map. Then \(p\) is a <em>locally trivial bundle with fibre \(F\)</em> if the following holds. For every \(b\in B\) there is a local trivialisation \(e\) of \(p\) with model fibre \(F\) whose base set contains \(b\). Such a trivialisation consists of an open set \(U\subseteq B\) and a homeomorphism from \(p^{-1}(U)\) onto \(U\times F\) over \(U\). The definition asks for no smoothness, no structure group and no connectedness of the fibres.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Bundle.IsFiberBundle</code> <span class="loc">Canon/Topology/FiberBundle/Classical.lean:13–15</span></summary><pre><code>def IsFiberBundle (F : Type*) [TopologicalSpace F] {Z : Type*} [TopologicalSpace Z]
+    [TopologicalSpace B] (p : Z → B) : Prop :=
+  ∀ b : B, ∃ e : Trivialization F p, b ∈ e.baseSet</code></pre></details><p class="used">Used in <a href="#B62caa5e6">Proposition OG 1.1</a>, <a href="#Bdedc7865">Theorem OG 2.1</a>, <a href="#B026e5ad9">Theorem OG 2.3</a>.</p></div></section><section class="sub mj"><h4>Fibrations over the circle</h4><p class="pre">This section defines the winding number of a loop class in the circle. It first defines the starting point of the lifted loops and then the winding number as a group homomorphism to the integers.</p><div class="item definition"><div class="env definition" id="Ba60a0b03"><span class="env-head">Definition OG 2.8.</span> <p>Let \(z\in S^1\). The <em>lift of \(z\) with angle \(\arg z\)</em> is the point \(\arg z\) of the real line, where \(\arg z\) is the principal argument of \(z\). It lies in the fibre over \(z\) of the covering \(t\mapsto\exp(it)\) of \(S^1\) by the real line, because \(\exp(i\arg z)=z\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Circle.argLift</code> <span class="loc">Canon/Topology/FibersOverCircle.lean:23–26</span></summary><pre><code>/-- The point `arg z` of the fibre over `z` of the covering map `Circle.exp : ℝ → Circle`,
+`t ↦ e ^ (t * I)`.  Lifts of loops based at `z` are started there. -/
+noncomputable def argLift (z : Circle) : Circle.exp ⁻¹' {z} :=
+  ⟨Complex.arg z, Circle.exp_arg z⟩</code></pre></details><p class="used">Used in <a href="#B01a1f572">Definition OG 2.9</a>.</p></div><div class="item definition"><div class="env definition" id="B01a1f572"><span class="env-head">Definition OG 2.9.</span> <p>Let \(z\in S^1\). The <em>winding number</em> at \(z\) is a group homomorphism \(\mathrm{wind}_z\colon\pi_1(S^1,z)\to\mathbb Z\). Here the Lean group \(\mathbb Z\) is the integers written multiplicatively.</p>
+<p>Let \(\gamma\) be a class of loops at \(z\). Lift \(\gamma\) through the covering \(t\mapsto\exp(it)\) to a path in the real line that starts at the point of <a href="#Ba60a0b03">Definition OG 2.8</a>. The end point of this path is taken from Mathlib's monodromy of the covering, and it lies over \(z\).</p>
+<p>The value \(\mathrm{wind}_z(\gamma)\) is the nearest integer to the quotient of the displacement by \(2\pi\). The displacement is the end point minus \(\arg z\). The end point is therefore \(\arg z+2\pi n\), and \(\mathrm{wind}_z(\gamma)=n\).</p>
+<p>The definition verifies two conditions. The class of the constant loop goes to \(0\), and the map takes products to sums. The loop \(t\mapsto\exp(2\pi it)z\), for \(t\) from 0 to 1, has winding number \(+1\).</p></div><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Circle.windingNumber</code> <span class="loc">Canon/Topology/FibersOverCircle.lean:28–48</span></summary><pre><code>/-- The **winding number** of a loop class in the circle, as a group homomorphism
+`π₁(S¹, z) → ℤ`.  A loop `γ` based at `z` lifts through the covering `Circle.exp : ℝ → Circle`,
+`t ↦ e ^ (t * I)`, to a path in the real line that starts at `arg z`.  Its end point lies over
+`z` again, so it equals `arg z + 2πn` for an integer `n`, and `n` is the winding number of `γ`;
+it depends only on the homotopy class of the loop.  The code takes the end point from Mathlib's
+monodromy of the covering and recovers `n` by rounding the quotient of the displacement by `2π`.
+
+See more: standard textbooks
+Convention: the loop running once counterclockwise, `t ↦ e ^ (2πit) * z` for `t` from `0` to `1`, has winding number `+1`; the integers are written multiplicatively, as `Multiplicative ℤ`. -/
+noncomputable def windingNumber (z : Circle) : FundamentalGroup Circle z →* Multiplicative ℤ where
+  toFun γ := Multiplicative.ofAdd (round
+    (((Circle.isCoveringMap_exp.monodromy γ (argLift z) : ℝ) - (argLift z : ℝ)) / (2 * π)))
+  map_one' := by
+    rw [monodromy_exp_one, sub_self, zero_div, round_zero]
+    rfl
+  map_mul' γ γ' := by
+    obtain ⟨n, hn⟩ := exists_monodromy_exp_eq γ (argLift z)
+    obtain ⟨m, hm⟩ := exists_monodromy_exp_eq γ' (argLift z)
+    rw [← ofAdd_add, monodromy_exp_mul, hn, hm, add_sub_cancel_left, add_sub_cancel_left,
+      ← add_mul, ← Int.cast_add, round_int_mul_two_pi_div, round_int_mul_two_pi_div,
+      round_int_mul_two_pi_div]</code></pre></details><p class="used">Used in <a href="#B62caa5e6">Proposition OG 1.1</a>, <a href="#B63507c29">Proposition OG 1.2</a>, <a href="#Bdedc7865">Theorem OG 2.1</a>, <a href="#B026e5ad9">Theorem OG 2.3</a>, <a href="#B06f802f5">Lemma OG 2.10</a>.</p></div></section><section class="sub mj"><h4>The class of a map to the circle</h4><p class="pre">This section shows that homotopic maps from a space to the circle induce the same winding number on loop classes. It uses the winding number of <a href="#B01a1f572">Definition OG 2.9</a>.</p><div class="item lemma"><div class="env lemma" id="B06f802f5"><span class="env-head">Lemma OG 2.10.</span> <p>Let \(N\) be a topological space and \(x_0\in N\). Let \(f,g\colon N\to S^1\) be continuous maps. Suppose \(f\) is homotopic to \(g\).</p>
+<p>Then for every \(\gamma\in\pi_1(N,x_0)\) we have \(\mathrm{wind}_{f(x_0)}(f_*\gamma)=\mathrm{wind}_{g(x_0)}(g_*\gamma)\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Circle.windingNumber_eq_of_homotopic_maps</code> <span class="loc">Canon/Lemmas/CircleFibration/WindingClass.lean:38–45</span></summary><pre><code>/-- Homotopic maps have one class. -/
+theorem windingNumber_eq_of_homotopic_maps {f g : C(N, Circle)} (hfg : f.Homotopic g)
+    (γ : FundamentalGroup N x₀) :
+    windingNumber (f x₀) (FundamentalGroup.map f x₀ γ) =
+      windingNumber (g x₀) (FundamentalGroup.map g x₀ γ) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(\gamma\in\pi_1(N,x_0)\). The winding number at a point \(z\) of the circle is computed from the monodromy of the covering \(t\mapsto\exp(it)\). By the lemma on that monodromy <code class="lo">Circle.ofAdd_round_monodromy_exp</code>, its rounded displacement is the image under the standard isomorphism <code class="lo">Circle.fundamentalGroupEquiv</code> of \(\pi_1(S^1,z)\) with \(\mathbb Z\).</p>
+<p>We apply this lemma at \(f(x_0)\) with \(f_*\gamma\), and at \(g(x_0)\) with \(g_*\gamma\). Each winding number, in the sense of <a href="#B01a1f572">Definition OG 2.9</a>, becomes the value of the standard isomorphism.</p>
+<p>It remains to compare these two values. By the lemma that the class of a map to the circle depends only on its homotopy class, they agree, since \(f\) is homotopic to \(g\) <code class="lo">Circle.fundamentalGroupEquiv_map_eq_of_homotopic</code>. This is the claim.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/CircleFibration/WindingClass.lean:38–45</span></summary><pre><code> by
+  have h : ∀ z (δ : FundamentalGroup Circle z), windingNumber z δ = fundamentalGroupEquiv z δ :=
+    ofAdd_round_monodromy_exp
+  rw [h, h, fundamentalGroupEquiv_map_eq_of_homotopic hfg]</code></pre></details><p class="used">Used in <a href="#B62caa5e6">Proposition OG 1.1</a>, <a href="#B63507c29">Proposition OG 1.2</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>6 of the 17 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-afw-3-manifold-groups">Aschenbrenner, Friedl, Wilton (2012), 3-manifold groups. <a href="https://arxiv.org/abs/1205.0202">https://arxiv.org/abs/1205.0202</a></li><li id="lit-clay-rolfsen-ordered-groups">Clay, Rolfsen (2015), Ordered groups and topology. <a href="https://arxiv.org/abs/1511.05088">https://arxiv.org/abs/1511.05088</a></li><li id="lit-thurston-gt3m-notes">Thurston (1980), The Geometry and Topology of Three-Manifolds. <a href="https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf">https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>bounds a 3-ball in \(M\) <a href="#B1971f538">OG 2.5</a></li><li>irreducible <a href="#B15a2a67a">OG 2.6</a></li><li>lift of \(z\) with angle \(\arg z\) <a href="#Ba60a0b03">OG 2.8</a></li><li>locally trivial bundle with fibre \(F\) <a href="#B84be78c2">OG 2.7</a></li><li>properly embedded two-sided smooth surface <a href="#B2ffd9b19">OG 1.6</a></li><li>smooth surface bundle <a href="#Bb238dc1a">OG 1.5</a></li><li>winding number <a href="#B01a1f572">OG 2.9</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

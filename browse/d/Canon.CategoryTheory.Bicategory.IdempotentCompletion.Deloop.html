@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Bicategory.IdempotentCompletion.Deloop</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Bicategory.IdempotentCompletion.Deloop</h1><p class="quiet">2 declarations. <a href="../../library/Canon/CategoryTheory/Bicategory/IdempotentCompletion/Deloop.lean">Lean file</a></p><section id="CategoryTheory.Bicategory.SeparableMonad.algebra"><h2>underlying algebra of a separable monad in a monoidal delooping</h2><p class="lean">definition <code>CategoryTheory.Bicategory.SeparableMonad.algebra</code></p><p>The separable algebra in <code>A</code> of an object of the idempotent completion of the delooping of <code>A</code>: the 1-morphism of the separable monad, with its unit and multiplication. It is a separable algebra by <code>isSeparableAlgebra_algebra</code>.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.25</dd><dt>Convention</dt><dd>the delooping composes X and then Y to Y ⊗ X, as in Y ∘ X; separability is a property, that some bimodule section of the multiplication exists, so a separable algebra is given by its underlying algebra, a Mon; every value is separable, by isSeparableAlgebra_algebra beside it.</dd></dl><pre><code>def algebra (P : SeparableMonad (MonoidalDelooping A)) : Mon A where
+  X := MonoidalOpposite.unmop (C := A) P.p
+  mon :=
+    { one := Quiver.Hom.unmop (C := A) η[P.p]
+      mul := Quiver.Hom.unmop (C := A) μ[P.p]
+      one_mul := congrArg Quiver.Hom.unmop (MonObj.mul_one P.p)
+      mul_one := congrArg Quiver.Hom.unmop (MonObj.one_mul P.p)
+      mul_assoc := by
+        have h := congrArg Quiver.Hom.unmop (MonObj.mul_assoc P.p)
+        exact ((Iso.inv_comp_eq _).1 h.symm) }</code></pre><details><summary>In English</summary><p>Let <code>A</code> be a monoidal category, and let <code>P</code> be a <code>SeparableMonad</code> in <code>MonoidalDelooping A</code>. This defines a monoid object in <code>A</code>, that is, a term of <code>Mon A</code>. Its underlying object is the object of <code>A</code> obtained from the 1-morphism <code>P.p</code> by passing from the monoidal opposite of <code>A</code> back to <code>A</code>. Its unit and multiplication are the morphisms of <code>A</code> obtained in the same way from the unit and multiplication of <code>P.p</code>.</p></details></section><section id="CategoryTheory.Bicategory.SeparableMonad.bimod"><h2>bimodule in a monoidal category from a bimodule between separable monads</h2><p class="lean">definition <code>CategoryTheory.Bicategory.SeparableMonad.bimod</code></p><p>The <code>Q</code>-<code>P</code>-bimodule in <code>A</code> of a 1-morphism <code>P ⟶ Q</code> of the idempotent completion of the delooping of <code>A</code>: its underlying object, the monad of <code>Q</code> acting from the left and that of <code>P</code> from the right.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.25</dd></dl><pre><code>def bimod {P Q : SeparableMonad (MonoidalDelooping A)} (M : MonadBimod P.p Q.p) :
+    Bimod Q.algebra P.algebra where
+  X := unmop (M.X : Aᴹᵒᵖ)
+  actLeft := Quiver.Hom.unmop (C := A) M.actCod
+  one_actLeft := by
+    have h := congrArg Quiver.Hom.unmop M.actCod_one
+    exact (Iso.inv_comp_eq (MonoidalCategory.leftUnitor _)).1 h |&gt;.trans (Category.comp_id _)
+  left_assoc := by
+    have h := congrArg Quiver.Hom.unmop M.actCod_assoc
+    exact h
+  actRight := Quiver.Hom.unmop (C := A) M.actDom
+  actRight_one := by
+    have h := congrArg Quiver.Hom.unmop M.one_actDom
+    exact (Iso.inv_comp_eq (MonoidalCategory.rightUnitor _)).1 h |&gt;.trans (Category.comp_id _)
+  right_assoc := by
+    have h := congrArg Quiver.Hom.unmop M.mul_actDom
+    exact h
+  middle_assoc := by
+    have h := congrArg Quiver.Hom.unmop M.middle_assoc
+    exact ((Iso.eq_inv_comp (MonoidalCategory.associator _ _ _)).1 h).symm</code></pre><details><summary>In English</summary><p>Let <code>A</code> be a monoidal category, and let <code>P</code> and <code>Q</code> be terms of <code>SeparableMonad</code> in <code>MonoidalDelooping A</code>. Let <code>M</code> be a <code>MonadBimod</code> from <code>P.p</code> to <code>Q.p</code>. This defines a bimodule in <code>A</code> with left action by the monoid object <code>Q.algebra</code> and right action by the monoid object <code>P.algebra</code>. Its underlying object is the object of <code>A</code> obtained from <code>M.X</code> by passing from the monoidal opposite of <code>A</code> back to <code>A</code>. Its left action is the morphism of <code>A</code> obtained in the same way from <code>M.actCod</code>, and its right action is the one obtained from <code>M.actDom</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ribbon concordances and the left inverse on Khovanov homology</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Ribbon concordances and the left inverse on Khovanov homology</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="levine-zemke-ribbon-khovanov-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We outline the formal proof of the theorem of Levine and Zemke that a ribbon concordance between oriented links induces an injective map on Khovanov homology. With integer coefficients, the map of the reversed concordance is a left inverse up to one overall sign, and in each bidegree the image is a direct summand. For the disoriented theory over the Gaussian integers the composite is the identity exactly, with no sign. The statements are made for movies of link diagrams that present a given cobordism, and they include the existence of such movies and the independence of the induced map, up to sign, of the movie chosen. The proof attaches to a cobordism without local maxima a finite graph of births and saddles. Polynomials in variables indexed by link components act on Khovanov chains by dots, and the graph determines how such a polynomial is pulled back when a cobordism is followed by its reverse. For a ribbon concordance the constant polynomial 1 pulls back to 1, which gives the left inverse.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>A ribbon concordance from a link \(L_0\) to a link \(L_1\) is a cobordism in \(\mathbb R^3\times[0,1]\) whose components are annuli meeting both links and whose height function has only non-degenerate critical points, none of them a local maximum <a class="ext" href="../index.html#B1b9a9ea8">[1, Definition JS 1.13]</a>. The question treated here is what such a surface does to Khovanov homology. The answer is a theorem of Levine and Zemke (2019): the induced map is injective, and the reversed surface provides a left inverse. The left inverse, the injectivity and the splitting in the main results below are theirs. The other parts are older. Uniqueness of the induced maps up to sign was proved by Jacobsson (2002), with other proofs by Khovanov (2002) and Bar-Natan (2004). That a concordance map preserves the bidegree was also known; Levine and Zemke refer to Jacobsson and Bar-Natan for it. The disoriented maps, and their agreement with Khovanov's up to sign, are due to Clark, Morrison and Walker. The existence of diagrams and movies is older as well. We outline the formal proof.</p>
+<p><em>What is proved.</em> Theorem A <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a> concerns a cobordism \(C\) that is isotopic, relative to the boundary, to a ribbon concordance. It says that the map of \(C\) on integral Khovanov homology, followed by the map of the reverse \(\bar C\), is the identity or its negative, with one sign for all homological degrees. It also says that the map of \(C\) preserves the bidegree, is injective, and has a direct summand as its image in every bidegree. Over \(\mathbb Z[i]\), in the disoriented theory, the composite is the identity itself. Theorem B <a class="own" href="#r-B6a528b8d">Theorem JS 5.4</a> extracts the statement about \(C\) alone: its map is injective, well defined up to sign, and split in each bidegree.</p>
+<p><em>Relation to the literature.</em> The main differences from the statement in the source are these. First, over \(\mathbb Z\) the left inverse is stated up to sign. The source has the sign \(+1\) under a functorial normalisation due to Clark, Morrison and Walker or to Caprau. Here the sign \(+1\) is obtained only for the Clark–Morrison–Walker maps over \(\mathbb Z[i]\); Caprau's normalisation is not covered, so in this respect the result is narrower. Secondly, our statements are over the integers, and over \(\mathbb Z[i]\) for the exact left inverse, while the source allows coefficients in any ring <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a> <a class="own" href="#r-B6a528b8d">Theorem JS 5.4</a>. Thirdly, Theorem A also allows a cobordism that is only isotopic, relative to the boundary, to a ribbon concordance. The source defines concordances in \(S^3\times[0,1]\) but works, as we do, in \(\mathbb R^3\times[0,1]\); a footnote there explains that nothing is lost by this. The proof also differs. The source uses a description, due to Zemke (2019), of the concordance followed by its reverse as a product cobordism with spheres tubed on. We do not use this description. Like the source we use relations for dotted cobordisms, but we apply them one birth and one saddle at a time.</p>
+<p><em>Strategy.</em> Assign a variable to each component of a link. Polynomials in these variables act on Khovanov chains through dots on marked circles <a class="ext" href="../index.html#B67cefc59">[2, Definition JS 5.22]</a>. Births and saddles are recorded by a graph <a class="ext" href="../index.html#B494b9e80">[2, Definition JS 5.13]</a>, and the graph defines a pullback of polynomials from the outgoing link to the incoming one <a class="own" href="#r-Bcf612fe1">Definition JS 5.16</a>. The central property of a cobordism is that doing the cobordism, acting by \(q\), and returning along the reverse has, with suitably normalised maps, the same effect on homology as acting by the pullback of \(q\) <a class="own" href="#r-B843532c9">Definition JS 5.26</a>. This property is established for elementary cobordisms other than deaths, and then for their composites <a class="ext" href="../index.html#Bcfa79bad">[2, Proposition JS 5.32]</a> <a class="ext" href="../index.html#Bf1217589">[2, Proposition JS 5.33]</a>. For a ribbon concordance the graph pulls \(1\) back to \(1\), and the left inverse follows <a class="own" href="#r-Bcb8f6a4b">Theorem JS 5.11</a> <a class="own" href="#r-Be1cc3203">Theorem JS 5.10</a>.</p>
+<p><em>Why a second theory is needed.</em> Two movies of the same cobordism are shown to induce the same map on integral Khovanov homology up to an overall sign <a class="ext" href="../index.html#B1268b902">[2, Proposition JS 5.12]</a>. The argument fixes signs in the disoriented theory of Clark, Morrison and Walker (preprint 2007, revised 2008, published 2009) over \(\mathbb Z[i]\), through the notion of a disoriented value <a class="ext" href="../index.html#B79a1dfc2">[2, Definition JS 5.25]</a>, and returns to the integers at the end. The passage between the two theories is a comparison of complexes <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a>.</p>
+<p><em>Organisation.</em> Section 2 fixes the setting and Section 3 states the main results. Section 4 describes the formal bracket and its reading on Khovanov chains. Section 5 compares it with the disoriented complex. Section 6 introduces graphs and pullbacks, Section 7 outlines how the pullback property is verified for the cobordisms needed, and Section 8 outlines how the theorems follow. Section 9 is a guide to the three papers that carry out the work: <a class="ext" href="../index.html#paper-js-chains">[1]</a>, <a class="ext" href="../index.html#paper-js-disoriented">[3]</a> and <a class="ext" href="../index.html#paper-js-ribbon">[2]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>All links are oriented links in \(\mathbb R^3\), given by finitely many smooth parametrised closed curves <a class="ext" href="../index.html#B4167426c">[1, Definition JS 1.1]</a>. A link may have no components.</p>
+<div class="recall"><p>An <em>oriented link cobordism</em> from \(L_0\) to \(L_1\) is a smooth surface, oriented by a coframe, whose part between heights \(0\) and \(1\) is compact and which is a cylinder on \(L_0\) near the bottom and on \(L_1\) near the top. By convention the cylinders continue below height \(0\) and above height \(1\). Closed components are allowed.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-rozansky-matrix-factorizations-i">Khovanov and Rozansky (2008)</a>, p. 98; <a class="lit" href="#lit-clark-morrison-walker-functoriality">Clark, Morrison and Walker (2007)</a>, p. 3.</p><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Knot.LinkCobordism</code> <span class="loc">Canon/Knot/Cobordism.lean:68–109</span></summary><pre><code>/-- An oriented link cobordism from the link `L₀` to the link `L₁` of `ℝ³`: a compact oriented
+smooth surface `S` in `ℝ³ × [0, 1]` with boundary `L₀ × {0}` and `L₁ × {1}`, oriented so that its
+boundary is `L₀` minus `L₁`: in symbols `∂S = ∂₀S ⊔ -∂₁S` with `∂₀S = L₀` and `∂₁S = L₁`.
+
+* `carrier` is the surface together with the cylinders `L₀ × (-∞, 0]` and `L₁ × [1, ∞)`.
+* `coframe` is a pair of fields of linear forms; their exterior product orients the surface.
+  It presents the orientation and is no further datum: only the sign of the product on the
+  tangent planes of the surface counts, and isotopy compares nothing else.
+* Every point of `carrier` lies in a smooth parametrized piece of `carrier` on which `coframe` is
+  positive.  So `carrier` is a smoothly embedded surface, and the parametrizations on which
+  `coframe` is positive form an orientation of it.
+* The part of `carrier` in `ℝ³ × [0, 1]` is compact.
+* Below some positive height `carrier` is the cylinder over `L₀`, and above some height less
+  than `1` it is the cylinder over `L₁`; there `coframe` is the pair (inner product with the
+  velocity of the link, height form), so that the pair (velocity of the link, upward vector) is
+  positively oriented.  The product of a link with the interval is thus oriented by the
+  velocity of the link followed by the direction of the interval.
+
+The number of components of either link may be zero, and the surface may have closed components.
+
+See more: khovanov-rozansky-matrix-factorizations-i p.98
+See more: clark-morrison-walker-functoriality p.3
+Convention: the surface is a product near both ends, prolonged by cylinders beyond them; its orientation is presented by a coframe, of which only the sign on the surface counts; (direction of the link, upward vector) is a positive frame at both ends: the boundary is `L₀` minus `L₁`, outward normal first. -/
+structure LinkCobordism {n₀ n₁ : ℕ}
+    (L₀ : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n₀)
+    (L₁ : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n₁) where
+  /-- The surface, prolonged by cylinders below height `0` and above height `1`. -/
+  carrier : Set (EuclideanSpace ℝ (Fin 3) × ℝ)
+  /-- Two fields of linear forms whose exterior product orients the surface. -/
+  coframe :
+    EuclideanSpace ℝ (Fin 3) × ℝ →
+      ((EuclideanSpace ℝ (Fin 3) × ℝ) →L[ℝ] ℝ) × ((EuclideanSpace ℝ (Fin 3) × ℝ) →L[ℝ] ℝ)
+  /-- Every point lies in a parametrized piece of the surface on which `coframe` is positive. -/
+  exists_chart' : ∀ p ∈ carrier, ∃ V φ, IsPositiveChart carrier coframe V φ ∧ p ∈ φ '' V
+  /-- The part of the surface between heights `0` and `1` is compact. -/
+  isCompact' : IsCompact (carrier ∩ {p | 0 ≤ p.2 ∧ p.2 ≤ 1})
+  /-- Near and below height `0` the surface is the cylinder over `L₀`, with its orientation. -/
+  bottom' : ∃ ε &gt; 0, ∀ t &lt; ε, (∀ x, (x, t) ∈ carrier ↔ x ∈ L₀.carrier) ∧
+    ∀ i s, coframe (L₀ i s, t) = collarCoframe (deriv (L₀ i) s)
+  /-- Near and above height `1` the surface is the cylinder over `L₁`, with its orientation. -/
+  top' : ∃ ε &gt; 0, ∀ t &gt; 1 - ε, (∀ x, (x, t) ∈ carrier ↔ x ∈ L₁.carrier) ∧
+    ∀ i s, coframe (L₁ i s, t) = collarCoframe (deriv (L₁ i) s)</code></pre></details></div>
+<div class="recall"><p>The <em>reverse</em> \(\bar C\) of a cobordism \(C\) from \(L_0\) to \(L_1\) is the cobordism from \(L_1\) to \(L_0\) obtained by replacing the height \(s\) by \(1-s\), with the coframe adjusted accordingly.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-levine-zemke-khovanov-homology-ribbon">Levine and Zemke (2019)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B90131d2f">[1, Definition JS 1.11]</a></summary><div class="stmt exact"><p>Let \(S\) be an oriented link cobordism from \(L_0\) to \(L_1\), as in <a class="ext" href="../index.html#B503b9029">[1, Definition JS 1.7]</a>. The <em>reverse</em> \(\bar S\) of \(S\) is the oriented link cobordism from \(L_1\) to \(L_0\) with the following carrier and coframe.</p>
+<ol>
+<li>The carrier of \(\bar S\) is the set of points \((x,s)\) such that \((x,1-s)\) lies in \(\operatorname{carrier}(S)\).</li>
+<li>The coframe of \(\bar S\) at a point \((x,s)\) is the rescaled coframe <a class="ext" href="../index.html#B70e016b4">[1, Definition JS 1.6]</a> by \(-1\) of the coframe of \(S\) at \((x,1-s)\).</li>
+</ol>
+<p>The definition verifies that \(\bar S\) satisfies the conditions of a cobordism: the existence of positive charts, the compactness of the part between heights \(0\) and \(1\), and the two collar conditions.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.LinkCobordism.reverse</code> <span class="loc">Canon/Knot/CobordismReverse.lean:29–70</span></summary><pre><code>/-- The **reverse** of the link cobordism `S` from `L₀` to `L₁`, a link cobordism from `L₁` to
+`L₀`: the image of `S` under the reflection `(x, t) ↦ (x, 1 - t)`, with the opposite of the
+orientation that the reflection carries over, so that both links keep their directions.
+
+See more: levine-zemke-khovanov-homology-ribbon p.2
+Convention: the source calls it the mirror, seen as a cobordism the other way; the time `t` becomes `1 - t` and the orientation of the surface is the one making both ends keep the orientations of their links. -/
+def reverse (S : LinkCobordism L₀ L₁) : LinkCobordism L₁ L₀ where
+  carrier := {p | (p.1, 1 - p.2) ∈ S.carrier}
+  coframe p := rescaleCoframe (-1) (S.coframe (p.1, 1 - p.2))
+  exists_chart' := by
+    intro p hp
+    obtain ⟨V, φ, hφ, q, hq, hqp⟩ := S.exists_chart' _ hp
+    refine ⟨Prod.swap ⁻¹' V, timeFlip ∘ φ ∘ Prod.swap, hφ.timeFlip, q.swap, ?_, ?_⟩
+    · show q.swap.swap ∈ V
+      rw [Prod.swap_swap]
+      exact hq
+    · show timeFlip (φ q.swap.swap) = p
+      rw [Prod.swap_swap, hqp, ← timeFlip_apply, timeFlip_timeFlip]
+  isCompact' := by
+    have h : {p : EuclideanSpace ℝ (Fin 3) × ℝ | (p.1, 1 - p.2) ∈ S.carrier} ∩
+        {p | 0 ≤ p.2 ∧ p.2 ≤ 1} = timeFlip '' (S.carrier ∩ {p | 0 ≤ p.2 ∧ p.2 ≤ 1}) := by
+      rw [image_timeFlip]
+      ext p
+      constructor
+      · rintro ⟨hp, h0, h1⟩
+        exact ⟨hp, by show (0 : ℝ) ≤ 1 - p.2; linarith, by show 1 - p.2 ≤ 1; linarith⟩
+      · rintro ⟨hp, h0, h1⟩
+        have h0' : (0 : ℝ) ≤ 1 - p.2 := h0
+        have h1' : 1 - p.2 ≤ 1 := h1
+        exact ⟨hp, by linarith, by linarith⟩
+    rw [h]
+    exact S.isCompact'.image timeFlip.continuous
+  bottom' := by
+    obtain ⟨ε, hε, h⟩ := S.top'
+    refine ⟨ε, hε, fun t ht =&gt; ⟨fun x =&gt; (h (1 - t) (by linarith)).1 x, fun i s =&gt; ?_⟩⟩
+    show rescaleCoframe (-1) (S.coframe (L₁ i s, 1 - t)) = _
+    rw [(h (1 - t) (by linarith)).2 i s, rescaleCoframe_collarCoframe (by norm_num)]
+  top' := by
+    obtain ⟨ε, hε, h⟩ := S.bottom'
+    refine ⟨ε, hε, fun t ht =&gt; ⟨fun x =&gt; (h (1 - t) (by linarith)).1 x, fun i s =&gt; ?_⟩⟩
+    show rescaleCoframe (-1) (S.coframe (L₀ i s, 1 - t)) = _
+    rw [(h (1 - t) (by linarith)).2 i s, rescaleCoframe_collarCoframe (by norm_num)]</code></pre></details></div>
+<div class="recall"><p>A cobordism is a <em>ribbon concordance</em> when every component of its surface is an annulus with points at height \(0\) and at height \(1\), and every critical point of the height is non-degenerate with a direction in which the second derivative is positive. The second condition excludes local maxima. It is tested in positive charts, so it is vacuous for the empty surface.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-levine-zemke-khovanov-homology-ribbon">Levine and Zemke (2019)</a>, p. 2.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.LinkCobordism.IsRibbonConcordance</code> <span class="loc">Canon/Knot/RibbonConcordance.lean:56–64</span></summary><pre><code>/-- The link cobordism `S` from `L₀` to `L₁` is a **ribbon concordance**: it is a concordance,
+and the time restricts to a Morse function on it with critical points only of index `0` and `1`,
+so without local maxima.  The relation is not symmetric: the births of a ribbon concordance from
+`L₀` to `L₁` happen on the way from `L₀`.
+
+See more: levine-zemke-khovanov-homology-ribbon p.2
+Convention: links of `ℝ³` in place of the 3-sphere, as the source's footnote allows; the index of a critical point is at most 1 when the second derivative is non-degenerate and positive on some vector; critical values may coincide. -/
+def IsRibbonConcordance (S : LinkCobordism L₀ L₁) : Prop :=
+  S.IsConcordance ∧ S.HasRibbonHeight</code></pre></details></div>
+<p>In part (1) of Theorem A the word <em>concordance</em> is used without the adjective. It means a cobordism that satisfies the first of these two conditions, the one on annuli <a class="ext" href="../index.html#B1b9a9ea8">[1, Definition JS 1.13]</a>.</p>
+<div class="recall"><p>A <em>chosen diagram</em> of a link \(L\) is an oriented link diagram together with a link in general position that has this diagram, a matching of components, and an isotopy from \(L\) to that link. Any such isotopy is allowed, not only a small one. We use one letter \(D\) for the chosen diagram and for its underlying diagram.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clark-morrison-walker-functoriality">Clark, Morrison and Walker (2007)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5d946e3c">[3, Definition JS 4.1]</a></summary><div class="stmt exact"><p>Let \(L\) be an oriented link with \(n\) components in \(\mathbb R^3\). A <em>chosen diagram</em> of \(L\) consists of the following data.</p>
+<ol>
+<li>An oriented link diagram \(D\), that is, an oriented tangle diagram with no ends <a class="ext" href="../index.html#Bf2f17501">[1, Definition JS 2.10]</a>.</li>
+<li>A frame \(F\) of the code of \(D\), which is a link in general position with the diagram \(D\). Write \(n_F\) for its number of components.</li>
+<li>The condition that the record \(D\) shows the plane diagram of the link of \(F\). The regions of \(D\), its outer region and the directions of its crossingless circles are those of that plane diagram.</li>
+<li>A bijection \(\tau\) from \(\{0,\dots,n-1\}\) to \(\{0,\dots,n_F-1\}\), which gives each component of \(L\) a component of the link of \(F\).</li>
+<li>An isotopy from \(L\) to the sublink of the link of \(F\) that \(\tau\) picks out.</li>
+</ol>
+<p>Any isotopy to a link in general position is allowed, not only a small one.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>ClarkMorrisonWalker.DiagramChoice</code> <span class="loc">Canon/ClarkMorrisonWalker/Presentation.lean:54–71</span></summary><pre><code>/-- A **chosen diagram** of an oriented link `L` of `ℝ³`: a diagram, a frame of it, that is a link in
+general position with this diagram, the record having the regions and the directions of the
+plane diagram of that link, and an isotopy from `L` to that link.
+
+See more: clark-morrison-walker-functoriality p.15
+Convention: any isotopy to a link in general position is allowed, not only a small one; the numberings of the components are matched by a bijection. -/
+structure DiagramChoice {n : ℕ} (L : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) where
+  /-- The diagram. -/
+  diagram : OrientedTangleDiagram []
+  /-- A link in general position with this diagram. -/
+  frame : Knot.Frame diagram.toCode
+  /-- The regions of the diagram, its outer region and the directions of its free circles are
+  those that the plane diagram of this link shows. -/
+  showsFrame : diagram.IsPlaneRecord frame
+  /-- The component of that link for each component of the given one. -/
+  components : Fin n ≃ Fin frame.n
+  /-- The isotopy into general position. -/
+  isotopy : Knot.Link.Isotopy L (frame.link.sublink components.toEmbedding)</code></pre></details></div>
+<div class="recall"><p>A <em>movie</em> from one link diagram to another is a finite sequence of movie steps, possibly empty, leading from the first to the second.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-tangles-cobordisms">Bar-Natan (2005)</a>, p. 30.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BarNatan.Movie</code> <span class="loc">Canon/BarNatan/Movie.lean:234–239</span></summary><pre><code>/-- A **movie** from the oriented link diagram `X` to the oriented link diagram `Y`: a finite
+sequence of steps, each an elementary string interaction inside the diagram or a relabelling of
+its record, leading from `X` to `Y`; that is, a path from `X` to `Y` in the quiver of movies.
+
+See more: bar-natan-tangles-cobordisms p.30 -/
+abbrev Movie (X Y : OrientedTangleDiagram []) : Type := @Quiver.Path _ movieQuiver X Y</code></pre></details></div>
+<div class="recall"><p>A movie \(m\) between chosen diagrams \(D\) of \(L\) and \(D'\) of \(L'\) <em>presents</em> a cobordism \(S\) from \(L\) to \(L'\) when it represents a cobordism \(S'\) between the links in general position such that the isotopy track at \(D\) followed by \(S'\) is isotopic, relative to the boundary, to \(S\) followed by the isotopy track at \(D'\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clark-morrison-walker-functoriality">Clark, Morrison and Walker (2007)</a>, p. 15.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>ClarkMorrisonWalker.IsPresentedBy</code> <span class="loc">Canon/ClarkMorrisonWalker/Presentation.lean:102–113</span></summary><pre><code>/-- The movie between the chosen diagrams **presents the cobordism** `S` of their links: with some
+frames between the two, which show the plane diagrams of the movie, it presents a cobordism that,
+after the track of the first isotopy, is isotopic relative to the boundary to `S` followed by the
+track of the second.
+
+See more: clark-morrison-walker-functoriality p.15
+Convention: the cobordism is carried to the diagrams by composing with the tracks, which are invertible up to isotopy. -/
+def IsPresentedBy (D : DiagramChoice L) (D' : DiagramChoice L') (S : Knot.LinkCobordism L L')
+    (m : Movie D.diagram D'.diagram) : Prop :=
+  ∃ (J : _) (S' : Knot.LinkCobordism D.frame.link D'.frame.link),
+    m.HasPlaneFrames J ∧ m.toKnot.Represents D.frame J D'.frame S' ∧
+      (D.track.stack S').IsotopicB (S.stack D'.track)</code></pre></details></div>
+<p><em>Khovanov homology.</em> The crossings of every diagram carry their usual order. We also fix, for every diagram, a linear order on its states; the results hold for every such choice. Write \(H^r(D)\) for the integral Khovanov homology of \(D\) in homological degree \(r\), and \(H^{r,j}(D)\subseteq H^r(D)\) for the part of bidegree \((r,j)\). For a movie \(m\) from \(D\) to \(D'\), write \(\mathrm{Kh}_r(m)\colon H^r(D)\to H^r(D')\) for the map induced by its chain map under Khovanov's functor. These are the conventions of the main results <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a>.</p>
+<p><em>Disoriented homology.</em> Write \(\mathrm{DisCob}_{R,\omega}\) for the disoriented cobordism category over a commutative ring \(R\) with a unit \(\omega\) <a class="ext" href="../index.html#B18322e95">[3, Definition JS 4.99]</a>. Unless we say otherwise, \(R=\mathbb Z[i]\) and \(\omega=i\).</p>
+<div class="recall"><p>The <em>disoriented complex</em> of a diagram \(D\) is a complex of formal sums of disoriented smoothings, with signed saddles as the entries of its differential. The quantum shifts are recorded beside the objects. We write \(K(D)\) for its class in the homotopy category over \(\mathrm{DisCob}_{\mathbb Z[i],i}\) <a class="ext" href="../index.html#B45a7381d">[3, Definition JS 4.3]</a>.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Be6316256">[3, Definition JS 4.64]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring and \(\omega\) a unit of \(R\). Let \(X\) be an oriented link diagram. The <em>disoriented complex of \(X\)</em> is a cochain complex indexed by the integers of formal sums of objects of \(\mathrm{DisCob}_{R,\omega}\) <a class="ext" href="../index.html#B18322e95">[3, Definition JS 4.99]</a>. It is the first component of the pair <code>disorientedComplex</code> of the code of \(X\) with its orientation, over \(R\) and \(\omega\).</p>
+<p>The second component of that pair gives the quantum shifts of the summands. It is not part of this definition.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>ClarkMorrisonWalker.recordComplex</code> <span class="loc">Canon/ClarkMorrisonWalker/StepEntry.lean:39–43</span></summary><pre><code>/-- The disoriented complex of a diagram of a link: that of the code of the diagram.  The quantum
+shifts of its summands are the second component of `Diagram.PD.disorientedComplex`. -/
+noncomputable abbrev recordComplex (X : OrientedTangleDiagram []) :
+    CochainComplex (Mat_ (DisCob R ω)) ℤ :=
+  (X.toCode.1.disorientedComplex X.toCode.2 R ω).1</code></pre></details></div>
+<div class="recall"><p>The functor \(P_r\) takes a class of complexes to its homology in height \(r\), and a homotopy class of chain maps to the induced map. We write \(H^{r,j}_{\mathrm{dis}}(D)\) for the part of bidegree \((r,j)\) of the disoriented homology of \(D\), formed with the quantum shifts of its complex.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-tangles-cobordisms">Bar-Natan (2005)</a>, p. 27; <a class="lit" href="#lit-bar-natan-tangles-cobordisms">Bar-Natan (2005)</a>, p. 39; <a class="lit" href="#lit-clark-morrison-walker-functoriality">Clark, Morrison and Walker (2007)</a>, p. 15.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>ClarkMorrisonWalker.khHomologyFunctor</code> <span class="loc">Canon/ClarkMorrisonWalker/MovieClass.lean:29–40</span></summary><pre><code>variable (R ω) in
+/-- The homology functor in homological degree `r` on the homotopy category of complexes over
+the disoriented cobordism category: the tautological functor of the empty smoothing, extended to
+formal direct sums, is applied to a complex, and the class of a chain map goes to the map that it
+induces on the `r`-th homology.
+
+See more: bar-natan-tangles-cobordisms p.27 ; bar-natan-tangles-cobordisms p.39 ; clark-morrison-walker-functoriality p.15
+Convention: the values are modules, the source's case of a target without grading; for complexes with shifts their parts of one quantum degree are `homologyPart`, which only homogeneous classes respect. -/
+noncomputable def khHomologyFunctor (r : ℤ) :
+    HomotopyCategory (Mat_ (DisCob R ω)) (ComplexShape.up ℤ) ⥤ ModuleCat.{1} R :=
+  CategoryTheory.Quotient.lift _ (khFunctor R ω r) fun _ _ _ _ ⟨h⟩ =&gt;
+    khFunctor_map_eq_of_homotopy h r</code></pre></details></div>
+<div class="recall"><p>A morphism \(\Phi\colon K(D)\to K(D')\) is <em>the value</em> of a movie \(m\) when \(m\) has a chain map on disoriented complexes and every chain map of \(m\) has class \(\Phi\). The same rule is used for other parameters \(\omega\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clark-morrison-walker-functoriality">Clark, Morrison and Walker (2007)</a>, p. 17.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>ClarkMorrisonWalker.IsMovieValue</code> <span class="loc">Canon/ClarkMorrisonWalker/MovieClass.lean:60–70</span></summary><pre><code>/-- The class `Φ` is **the value of a movie** of link diagrams: the movie has chain maps, and
+each of them is in the class `Φ`.
+
+See more: clark-morrison-walker-functoriality p.17
+Convention: the source has `ω = i` over the Gaussian integers; at other parameters the same rule is used, and with `ω ^ 2 ≠ -1` a movie with a Reidemeister move has no chain map, hence no value. -/
+def IsMovieValue {X Y : OrientedTangleDiagram []} (m : Movie X Y)
+    (Φ : (HomotopyCategory.quotient _ _).obj (recordComplex R ω X) ⟶
+      (HomotopyCategory.quotient _ _).obj (recordComplex R ω Y)) : Prop :=
+  (∃ φ : recordComplex R ω X ⟶ recordComplex R ω Y, IsMovieMap m φ) ∧
+    ∀ φ : recordComplex R ω X ⟶ recordComplex R ω Y,
+      IsMovieMap m φ → (HomotopyCategory.quotient _ _).map φ = Φ</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>The first theorem contains the left inverse, both up to sign over \(\mathbb Z\) and exactly over \(\mathbb Z[i]\). The left inverse, the injectivity and the splitting were first proved by Levine and Zemke (2019); the other parts are older, as the introduction explains.</p>
+<div class="res theorem" id="r-Ba10606b1"><p class="rhead"><b>Theorem A <span class="alt">(Theorem JS 5.3)</span>.</b></p><div class="stmt"><p>Let \(L_0\) and \(L_1\) be oriented links, and let \(C\) be an oriented link cobordism from \(L_0\) to \(L_1\) that is isotopic, relative to the boundary, to a ribbon concordance. Then the following hold.</p><ol><li>Let \(S\) be an oriented link cobordism between any two oriented links \(A\) and \(B\), and let \(m_1,m_2\) be movies presenting \(S\) between the same chosen diagrams \(D_A\) and \(D_B\). Then there is a sign \(\epsilon\), independent of \(r\), with \(\mathrm{Kh}_r(m_1)=\epsilon\,\mathrm{Kh}_r(m_2)\) for all \(r\). If \(S\) is a concordance, then \(\mathrm{Kh}_r(m_1)\) maps \(H^{r,j}(D_A)\) into \(H^{r,j}(D_B)\) for all \(r,j\).</li><li>Both \(L_0\) and \(L_1\) have chosen diagrams.</li><li>For all chosen diagrams \(D_0\) of \(L_0\) and \(D_1\) of \(L_1\), there are a movie from \(D_0\) to \(D_1\) presenting \(C\) and a movie from \(D_1\) to \(D_0\) presenting \(\bar C\).</li><li>For all such \(D_0\) and \(D_1\), there are \(\mathbb Z[i]\)-linear isomorphisms \(E_k(r)\colon P_r(K(D_k))\to\mathbb Z[i]\otimes_{\mathbb Z}H^r(D_k)\), for \(k=0,1\) and all \(r\), that carry \(H^{r,j}_{\mathrm{dis}}(D_k)\) onto the base change of \(H^{r,j}(D_k)\) for every \(j\), and that have the following properties for every movie \(m\) from \(D_0\) to \(D_1\) presenting \(C\) and every movie \(m'\) from \(D_1\) to \(D_0\) presenting \(\bar C\).<ul><li>The maps \(\mathrm{Kh}_r(m)\) and \(\mathrm{Kh}_r(m')\) preserve the bidegree \((r,j)\), for all \(r,j\).</li><li>There is a sign \(\epsilon\), independent of \(r\), with \(\mathrm{Kh}_r(m')\circ\mathrm{Kh}_r(m)=\epsilon\cdot\mathrm{id}\) for all \(r\).</li><li>Every \(\mathrm{Kh}_r(m)\) is injective.</li><li>For all \(r,j\) there is a submodule \(W\) of \(H^r(D_1)\) with \(H^{r,j}(D_1)=\mathrm{Kh}_r(m)(H^{r,j}(D_0))\oplus W\).</li><li>The movies \(m\) and \(m'\) have values. For all values \(\Phi\) of \(m\) and \(\Phi'\) of \(m'\), there are signs \(\epsilon_1,\epsilon_2\), independent of \(r\), with \[E_1(r)\circ P_r(\Phi)=\epsilon_1(\mathbb Z[i]\otimes\mathrm{Kh}_r(m))\circ E_0(r),\] \[E_0(r)\circ P_r(\Phi')=\epsilon_2(\mathbb Z[i]\otimes\mathrm{Kh}_r(m'))\circ E_1(r)\] for all \(r\). Moreover \(P_r(\Phi')\circ P_r(\Phi)=\mathrm{id}\) for all \(r\).</li></ul></li></ol></div></div><p class="note">The statement coincides with that of <a class="ext" href="../index.html#B76d80d3e">[2, Theorem JS 5.1]</a>. Over the integers the left inverse is given up to sign. The sign \(+1\) is asserted only for the Clark–Morrison–Walker maps over \(\mathbb Z[i]\), and Caprau's normalisation is not covered. The source defines concordances in \(S^3\times[0,1]\) but works, as we do, in \(\mathbb R^3\times[0,1]\).</p><p class="srcl"><span class="lead">See more.</span> Levine, Zemke (2019), Khovanov homology and ribbon concordances, p. 3 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Levine and Zemke (2019). Our statement also allows a cobordism that is only isotopic, relative to the boundary, to a ribbon concordance. It includes the uniqueness of the induced maps up to sign, which was first proved by Jacobsson (2002). The disoriented maps and their comparison with Khovanov homology are due to Clark, Morrison and Walker. Over the integers our left inverse is up to sign.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix a function \(\mathrm{so}\) that gives, for every link diagram \(Z\) <a class="ext" href="../index.html#Bf2f17501">[1, Definition JS 2.10]</a>, a linear order on the set of functions from the crossings of \(Z\) to \(\{\mathrm{false},\mathrm{true}\}\). These functions are the states of \(Z\). The crossings of every diagram carry their usual order.</p>
+<p>Cobordisms lie in \(\mathbb R^3\times[0,1]\) and links lie in \(\mathbb R^3\).</p>
+<p>Let \(n_0\) and \(n_1\) be natural numbers. Let \(L_0\) and \(L_1\) be oriented links in \(\mathbb R^3\) with \(n_0\) and \(n_1\) components. Let \(C\) be an oriented link cobordism from \(L_0\) to \(L_1\) <a class="ext" href="../index.html#B503b9029">[1, Definition JS 1.7]</a>. Suppose that there is an oriented link cobordism \(C'\) from \(L_0\) to \(L_1\) such that \(C\) is isotopic to \(C'\) relative to the boundary and \(C'\) is a ribbon concordance.</p>
+<p>Let \(m\) be a movie from a link diagram \(X\) to a link diagram \(Y\) <a class="ext" href="../index.html#B1e6c593e">[1, Definition JS 2.31]</a>, and let \(r\) be an integer. Write \(\mathrm{Kh}_r(m)\) for the homomorphism that the chain map of \(m\) induces on Khovanov homology over \(\mathbb Z\) in homological degree \(r\). Here the Khovanov functor <a class="ref leanonly">BarNatan.khovanovTQFT</a> is used, homology is taken as in <a class="ref leanonly">BarNatan.homology</a>, and the states are ordered by \(\mathrm{so}\).</p>
+<p>Write \(H^r(X)\) for the module of Khovanov homology of \(X\) in degree \(r\) <a class="ref leanonly">BarNatan.khovanovHomology</a>. Write \(H^{r,j}(X)\) for its submodule of bidegree \((r,j)\) <a class="ref leanonly">BarNatan.khovanovHomologyPart</a>. This is a submodule of \(H^r(X)\) in a graded module <a class="ref leanonly">BarNatan.GradedModuleCatB</a>. The map \(\mathrm{Kh}_r(m)\) goes from \(H^r(X)\) to \(H^r(Y)\).</p>
+<p>Let \(X\) be a link diagram. Write \(K(X)\) for the disoriented Khovanov complex of \(X\) over \(\mathbb Z[i]\) with \(\omega=i\), taken as an object of the homotopy category of complexes over \(\mathrm{DisCob}_{\mathbb Z[i],i}\). Write \(\sigma(X)\) for the quantum shifts of this complex. Write \(P_r\) for the functor of homology in height \(r\) over \(\mathbb Z[i]\) with \(\omega=i\).</p>
+<p>Write \(H^{r,j}_{\mathrm{dis}}(X)\) for the part of bidegree \((r,j)\) of the homology of the complex of \(X\) with the shifts \(\sigma(X)\). It is given by the function <code>homologyPart</code>.</p>
+<p>Write \(\bar C\) for the reverse of \(C\) <a class="ext" href="../index.html#B90131d2f">[1, Definition JS 1.11]</a>. Then the following hold.</p>
+<ol>
+<li><p>Let \(k\) and \(k'\) be natural numbers. Let \(A\) and \(B\) be oriented links in \(\mathbb R^3\) with \(k\) and \(k'\) components. Let \(S\) be an oriented link cobordism from \(A\) to \(B\). Let \(\Delta_A\) and \(\Delta_B\) be chosen diagrams of \(A\) and \(B\), with diagrams \(D_A\) and \(D_B\).</p>
+<p>Let \(m_1\) and \(m_2\) be movies from \(D_A\) to \(D_B\) that both present \(S\). Then \(\mathrm{Kh}_r(m_1)=\mathrm{Kh}_r(m_2)\) for all integers \(r\), or \(\mathrm{Kh}_r(m_1)=-\mathrm{Kh}_r(m_2)\) for all integers \(r\).</p>
+<p>If in addition \(S\) is a concordance, then \(\mathrm{Kh}_r(m_1)\) maps \(H^{r,j}(D_A)\) into \(H^{r,j}(D_B)\) for all integers \(r\) and \(j\).</p></li>
+<li><p>The set of chosen diagrams of \(L_0\) is non-empty.</p></li>
+<li><p>The set of chosen diagrams of \(L_1\) is non-empty.</p></li>
+<li><p>Let \(\Delta_0\) and \(\Delta_1\) be chosen diagrams of \(L_0\) and \(L_1\), with diagrams \(D_0\) and \(D_1\). Then the following hold.</p>
+<ol>
+<li><p>There is a movie from \(D_0\) to \(D_1\) that presents \(C\).</p></li>
+<li><p>There is a movie from \(D_1\) to \(D_0\) that presents \(\bar C\).</p></li>
+<li><p>There are, for every integer \(r\), \(\mathbb Z[i]\)-linear isomorphisms \(E_0(r)\colon P_r(K(D_0))\to\mathbb Z[i]\otimes_{\mathbb Z}H^r(D_0)\) and \(E_1(r)\colon P_r(K(D_1))\to\mathbb Z[i]\otimes_{\mathbb Z}H^r(D_1)\) with the following properties.</p>
+<ol>
+<li><p>For all integers \(r\) and \(j\), the image of \(H^{r,j}_{\mathrm{dis}}(D_0)\) under \(E_0(r)\) is the base change to \(\mathbb Z[i]\) of \(H^{r,j}(D_0)\).</p></li>
+<li><p>For all integers \(r\) and \(j\), the image of \(H^{r,j}_{\mathrm{dis}}(D_1)\) under \(E_1(r)\) is the base change to \(\mathbb Z[i]\) of \(H^{r,j}(D_1)\).</p></li>
+<li><p>Let \(m\) be a movie from \(D_0\) to \(D_1\) that presents \(C\), and let \(m'\) be a movie from \(D_1\) to \(D_0\) that presents \(\bar C\). Then the following hold.</p>
+<ol>
+<li><p>For all integers \(r\) and \(j\), \(\mathrm{Kh}_r(m)\) maps \(H^{r,j}(D_0)\) into \(H^{r,j}(D_1)\). Also \(\mathrm{Kh}_r(m')\) maps \(H^{r,j}(D_1)\) into \(H^{r,j}(D_0)\).</p></li>
+<li><p>Either \(\mathrm{Kh}_r(m)\) followed by \(\mathrm{Kh}_r(m')\) is the identity of \(H^r(D_0)\) for every integer \(r\). Or it is the negative of that identity for every integer \(r\).</p></li>
+<li><p>The map \(\mathrm{Kh}_r(m)\) is injective for every integer \(r\).</p></li>
+<li><p>For all integers \(r\) and \(j\), there is a submodule \(W\) of \(H^r(D_1)\) with two properties. The image of \(H^{r,j}(D_0)\) under \(\mathrm{Kh}_r(m)\) and \(W\) are disjoint. Their sum is \(H^{r,j}(D_1)\).</p></li>
+<li><p>There is a morphism \(\Phi\colon K(D_0)\to K(D_1)\) that is a value of \(m\).</p></li>
+<li><p>There is a morphism \(\Phi'\colon K(D_1)\to K(D_0)\) that is a value of \(m'\).</p></li>
+<li><p>Let \(\Phi\colon K(D_0)\to K(D_1)\) be a value of \(m\), and let \(\Phi'\colon K(D_1)\to K(D_0)\) be a value of \(m'\). Then three statements hold.</p>
+<ol>
+<li><p>There is a unit \(\epsilon\) of \(\mathbb Z\) such that \(E_1(r)(P_r(\Phi)(x))=\epsilon\cdot(\mathbb Z[i]\otimes\mathrm{Kh}_r(m))(E_0(r)(x))\) for all integers \(r\) and all \(x\in P_r(K(D_0))\).</p></li>
+<li><p>There is a unit \(\epsilon\) of \(\mathbb Z\) such that \(E_0(r)(P_r(\Phi')(x))=\epsilon\cdot(\mathbb Z[i]\otimes\mathrm{Kh}_r(m'))(E_1(r)(x))\) for all integers \(r\) and all \(x\in P_r(K(D_1))\).</p></li>
+<li><p>For every integer \(r\), \(P_r(\Phi)\) followed by \(P_r(\Phi')\) is the identity.</p></li>
+</ol></li>
+</ol></li>
+</ol></li>
+</ol></li>
+</ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The statement is identical to that of <a class="ext" href="../index.html#B76d80d3e">[2, Theorem JS 5.1]</a>.</p><p class="src"><a href="../index.html#Ba10606b1">Open Theorem JS 5.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.reverse_leftInverse_of_isRibbonConcordance_proved</code> <span class="loc">Canon/Khovanov/RibbonConcordance/Proofs.lean:35–125</span></summary><pre><code>/-- The reversed ribbon concordance gives a left inverse on Khovanov homology.
+
+Route: the source cites the functoriality of Khovanov homology, Bar-Natan's local relations of
+dotted cobordisms, from which it takes the values of spheres and handles, and Zemke's description
+of the composite of the concordance and its reverse as the identity with spheres tubed on.
+Functoriality with no sign is that of the maps of Clark, Morrison and Walker,
+`Canon.LinkCobordism.IsDisorientedValue.eq`, read on drawn diagrams through
+`Canon.ClarkMorrisonWalker.exists_drawnComparison`; the bidegree is that of the functor up to sign,
+`BarNatan.khovanovHomology_functorial_up_to_sign_proved`.  The relations are used for a birth, a
+dot and a death (`Canon.LinkHomology.deathChains_comp_pointDot_comp_birthChains`) and for a saddle
+and back (`Canon.LinkHomology.saddleChains_roundTrip`).  With them every isotopy, birth and saddle
+pulls polynomials in dots back along the graph of births and saddles
+(`Knot.isMovieClosed_isPruned`), and for a concordance this graph is rooted, so it pulls one back
+to one.  The sign over the integers comes from the agreement of disoriented homology with
+Khovanov's tensored with the Gaussian integers
+(`ClarkMorrisonWalker.exists_sign_recordHomologyEquiv`).  Departure from the source: Zemke's
+description is not used; the pull-back along the composite is computed step by step. -/
+theorem reverse_leftInverse_of_isRibbonConcordance_proved
+    (so : ∀ Z : OrientedTangleDiagram [], LinearOrder (Fin Z.numCrossings → Bool))
+    {n₀ n₁ : ℕ} {L₀ : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n₀}
+    {L₁ : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n₁}
+    (C : Knot.LinkCobordism L₀ L₁)
+    (hC : ∃ C' : Knot.LinkCobordism L₀ L₁, C.IsotopicB C' ∧ C'.IsRibbonConcordance) :
+    let Kh :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Choose comparisons between formal brackets and disoriented complexes (Section 5); their existence is a step not set out here. Saddles are pruned by <a class="ext" href="../index.html#Bf1217589">[2, Proposition JS 5.33]</a>, so being pruned is closed under movies without deaths by <a class="ext" href="../index.html#Bcfa79bad">[2, Proposition JS 5.32]</a> (Section 7). The criterion <a class="own" href="#r-Bcb8f6a4b">Theorem JS 5.11</a> then applies to \(C\) and the ribbon concordance isotopic to it. It gives the movies, the isomorphisms \(E_k(r)\), the bidegrees, the left inverse, injectivity and the statements on values (Section 8). Uniqueness up to sign is <a class="ext" href="../index.html#B1268b902">[2, Proposition JS 5.12]</a>. The bidegree statement for general concordances and the existence of chosen diagrams are further steps not set out here. The complement \(W\) comes from the left inverse by linear algebra. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Throughout, links lie in \(\mathbb R^3\) and cobordisms in \(\mathbb R^3\times[0,1]\). The proof first fixes comparisons of disoriented homology with Khovanov homology, then shows that pruning is closed under movies, and finally assembles the claims from the criterion for ribbon concordances.</p>
+<p>By <a class="ref leanonly">Canon.ClarkMorrisonWalker.exists_drawnComparison</a>, drawn diagrams have comparisons that forget marks and turn the colour cycles of the winding colours into the first colours. For every drawn diagram \(Z\), let \(\kappa_Z\) be such a formal comparison <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a> of the functor <a class="ext" href="../index.html#Bed1cbc3a">[3, Definition JS 3.64]</a> over \(\mathbb Z[i]\) with \(\omega=i\).</p>
+<p>So \(\kappa_Z\) is coloured at every state by the winding colouring of \(Z\) <a class="ext" href="../index.html#B82e18b58">[3, Definition JS 3.74]</a>. It is also twisted at the oriented state by the colouring of the winding colour cycle <a class="ext" href="../index.html#B87015ccf">[3, Definition JS 3.73]</a>.</p>
+<p>Every cobordism that is a saddle followed by a movie step is pruned <a class="ext" href="../index.html#Bf1217589">[2, Proposition JS 5.33]</a>. Hence, by <a class="ext" href="../index.html#Bcfa79bad">[2, Proposition JS 5.32]</a>, being pruned <a class="own" href="#r-B3fb8560d">Definition JS 5.28</a> is closed under movies without deaths <a class="own" href="#r-Bc69e088c">Definition JS 5.30</a>. Call this the closure statement.</p>
+<p>By hypothesis there is a cobordism \(C'\) from \(L_0\) to \(L_1\) that is isotopic to \(C\) relative to the boundary and is a ribbon concordance. Fix it.</p>
+<p>We now prove the first claim. Let \(S\) be a cobordism from \(A\) to \(B\), let \(\Delta_A\) and \(\Delta_B\) be chosen diagrams, and let \(m_1\) and \(m_2\) be movies from \(D_A\) to \(D_B\) that both present \(S\). Any two movies presenting one cobordism induce the same map up to one overall sign <a class="ext" href="../index.html#B1268b902">[2, Proposition JS 5.12]</a>. This is the first statement of the claim.</p>
+<p>Suppose in addition that \(S\) is a concordance <a class="ref leanonly">Knot.LinkCobordism.IsConcordance</a>. A companion statement for presenting movies of a concordance gives the bidegree. It rests on the functoriality of Khovanov homology in cobordisms up to sign <a class="ref leanonly">BarNatan.khovanovHomology_functorial_up_to_sign_proved</a>, and it says that \(\mathrm{Kh}_r(m_1)\) takes \(H^{r,j}(D_A)\) into \(H^{r,j}(D_B)\).</p>
+<p>The second and third claims hold because every oriented link of \(\mathbb R^3\) has a chosen diagram <a class="ref leanonly">ClarkMorrisonWalker.nonempty_diagramChoice</a>. We apply this to \(L_0\) and to \(L_1\).</p>
+<p>For the last claim, let \(\Delta_0\) and \(\Delta_1\) be chosen diagrams of \(L_0\) and \(L_1\) with diagrams \(D_0\) and \(D_1\). We apply the theorem on ribbon concordances <a class="own" href="#r-Bcb8f6a4b">Theorem JS 5.11</a> to the comparisons \(\kappa\), the closure statement, the cobordisms \(C\) and \(C'\), and the diagrams \(D_0\) and \(D_1\).</p>
+<p>Its first two conclusions give a movie from \(D_0\) to \(D_1\) presenting \(C\), and one from \(D_1\) to \(D_0\) presenting \(\bar C\). These are the first two items of the claim.</p>
+<p>It also gives the isomorphisms \(E_0(r)\) and \(E_1(r)\) of disoriented homology with Khovanov homology tensored with the Gaussian integers. It gives the two statements that \(E_0\) and \(E_1\) carry the disoriented part of bidegree \((r,j)\) onto the base change of \(H^{r,j}\). These are the third item of the claim.</p>
+<p>Now let \(m\) present \(C\) and let \(m'\) present \(\bar C\). The same theorem gives the following. The map \(\mathrm{Kh}_r(m)\) takes \(H^{r,j}(D_0)\) into \(H^{r,j}(D_1)\), and \(\mathrm{Kh}_r(m')\) takes \(H^{r,j}(D_1)\) into \(H^{r,j}(D_0)\).</p>
+<p>Also \(\mathrm{Kh}_r(m)\) followed by \(\mathrm{Kh}_r(m')\) is the identity for every \(r\), or it is minus the identity for every \(r\). Every \(\mathrm{Kh}_r(m)\) is injective. There are values \(\Phi\) of \(m\) and \(\Phi'\) of \(m'\).</p>
+<p>For any values \(\Phi\) and \(\Phi'\), there are units \(\epsilon\) as in the claim, and \(P_r(\Phi)\) followed by \(P_r(\Phi')\) is the identity. This accounts for every part of the last item except the complement.</p>
+<p>It remains to find the submodule \(W\). Fix \(r\) and \(j\). The bidegree statements say that \(\mathrm{Kh}_r(m)\) takes \(H^{r,j}(D_0)\) into \(H^{r,j}(D_1)\) and that \(\mathrm{Kh}_r(m')\) takes \(H^{r,j}(D_1)\) back into \(H^{r,j}(D_0)\).</p>
+<p>The composite of the two maps, in this order, is the identity or minus the identity, on every element. This is the identity statement at the level of elements.</p>
+<p>Now use Mathlib's <code>Submodule.exists_disjoint_sup_map_eq_of_comp</code>. It concerns a linear map that takes a submodule into another, and a second map that takes the other back. Suppose that the composite is the identity up to a sign. Then the image has a complement in the second submodule.</p>
+<p>It gives a submodule \(W\) that is disjoint from the image of \(H^{r,j}(D_0)\) under \(\mathrm{Kh}_r(m)\). The sum of the image and \(W\) is \(H^{r,j}(D_1)\). This completes the proof.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/RibbonConcordance/Proofs.lean:35–125</span></summary><pre><code> fun {X Y : OrientedTangleDiagram []} (m : Movie X Y) (i : ℤ) =&gt;
+      m.homologyMap (khovanovTQFT ⋙ inducedFunctor GradedModuleCatB.carrier) so i
+    let part := fun (X : OrientedTangleDiagram []) (i j : ℤ) =&gt;
+      khovanovHomologyPart X Fin.instLinearOrder (so X) i j
+    let disC := fun X : OrientedTangleDiagram [] =&gt;
+      (X.toCode.1.disorientedComplex X.toCode.2 GaussianInt ClarkMorrisonWalker.gaussianI).1
+    let shift := fun X : OrientedTangleDiagram [] =&gt;
+      (X.toCode.1.disorientedComplex X.toCode.2 GaussianInt ClarkMorrisonWalker.gaussianI).2
+    let K := fun X : OrientedTangleDiagram [] =&gt; (HomotopyCategory.quotient _ _).obj (disC X)
+    let P := ClarkMorrisonWalker.khHomologyFunctor GaussianInt ClarkMorrisonWalker.gaussianI
+    (∀ {k k' : ℕ} {A : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k}
+      {B : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) k'} (S : Knot.LinkCobordism A B)
+      (DA : ClarkMorrisonWalker.DiagramChoice A) (DB : ClarkMorrisonWalker.DiagramChoice B)
+      (m₁ m₂ : Movie DA.diagram DB.diagram), ClarkMorrisonWalker.IsPresentedBy DA DB S m₁ →
+      ClarkMorrisonWalker.IsPresentedBy DA DB S m₂ →
+      ((∀ i : ℤ, Kh m₁ i = Kh m₂ i) ∨ ∀ i : ℤ, Kh m₁ i = -Kh m₂ i) ∧
+        (S.IsConcordance → ∀ i j : ℤ,
+          (part DA.diagram i j).map (Kh m₁ i).hom ≤ part DB.diagram i j)) ∧
+    Nonempty (ClarkMorrisonWalker.DiagramChoice L₀) ∧
+    Nonempty (ClarkMorrisonWalker.DiagramChoice L₁) ∧
+    ∀ (D₀ : ClarkMorrisonWalker.DiagramChoice L₀) (D₁ : ClarkMorrisonWalker.DiagramChoice L₁),
+    let X₀ := D₀.diagram
+    let X₁ := D₁.diagram
+    (∃ m, ClarkMorrisonWalker.IsPresentedBy D₀ D₁ C m) ∧
+    (∃ m', ClarkMorrisonWalker.IsPresentedBy D₁ D₀ C.reverse m') ∧
+    ∃ (E₀ : ∀ r, (P r).obj (K X₀) ≃ₗ[GaussianInt] GaussianInt ⊗[ℤ]
+        (khovanovHomology X₀ Fin.instLinearOrder (so X₀) r).carrier)
+      (E₁ : ∀ r, (P r).obj (K X₁) ≃ₗ[GaussianInt] GaussianInt ⊗[ℤ]
+        (khovanovHomology X₁ Fin.instLinearOrder (so X₁) r).carrier),
+    (∀ r j : ℤ, (ClarkMorrisonWalker.homologyPart (disC X₀) (shift X₀) r j).map
+        (E₀ r).toLinearMap = (part X₀ r j).baseChange GaussianInt) ∧
+    (∀ r j : ℤ, (ClarkMorrisonWalker.homologyPart (disC X₁) (shift X₁) r j).map
+        (E₁ r).toLinearMap = (part X₁ r j).baseChange GaussianInt) ∧
+    ∀ (m : Movie X₀ X₁) (m' : Movie X₁ X₀), ClarkMorrisonWalker.IsPresentedBy D₀ D₁ C m →
+      ClarkMorrisonWalker.IsPresentedBy D₁ D₀ C.reverse m' →
+      (∀ i j : ℤ, (part X₀ i j).map (Kh m i).hom ≤ part X₁ i j ∧
+        (part X₁ i j).map (Kh m' i).hom ≤ part X₀ i j) ∧
+      ((∀ i : ℤ, Kh m i ≫ Kh m' i = 𝟙 _) ∨ ∀ i : ℤ, Kh m i ≫ Kh m' i = -𝟙 _) ∧
+      (∀ i : ℤ, Function.Injective (Kh m i).hom) ∧
+      (∀ i j : ℤ, ∃ W,
+        Disjoint ((part X₀ i j).map (Kh m i).hom) W ∧
+          (part X₀ i j).map (Kh m i).hom ⊔ W = part X₁ i j) ∧
+      (∃ Φ : K X₀ ⟶ K X₁, ClarkMorrisonWalker.IsMovieValue m Φ) ∧
+      (∃ Φ' : K X₁ ⟶ K X₀, ClarkMorrisonWalker.IsMovieValue m' Φ') ∧
+      ∀ (Φ : K X₀ ⟶ K X₁) (Φ' : K X₁ ⟶ K X₀),
+        ClarkMorrisonWalker.IsMovieValue m Φ → ClarkMorrisonWalker.IsMovieValue m' Φ' →
+        (∃ ε : ℤˣ, ∀ r x, E₁ r (((P r).map Φ).hom x) =
+          (ε : ℤ) • ((Kh m r).hom.baseChange GaussianInt) (E₀ r x)) ∧
+        (∃ ε : ℤˣ, ∀ r x, E₀ r (((P r).map Φ').hom x) =
+          (ε : ℤ) • ((Kh m' r).hom.baseChange GaussianInt) (E₁ r x)) ∧
+        ∀ r : ℤ, (P r).map Φ ≫ (P r).map Φ' = 𝟙 _ := by
+  intro Kh part disC shift K P
+  obtain ⟨κ, hκ⟩ := Canon.ClarkMorrisonWalker.exists_drawnComparison
+  have hP := Knot.isMovieClosed_isPruned hκ (fun hk h =&gt; Knot.IsSaddleStep.isPruned hκ hk h)
+  obtain ⟨C', hCC', hC'⟩ := hC
+  refine ⟨fun _ _ _ _ _ h₁ h₂ =&gt;
+      ⟨h₁.homologyMap_eq_or_neg so h₂, fun hS =&gt; h₁.map_part_le so hS⟩,
+    ClarkMorrisonWalker.nonempty_diagramChoice L₀,
+    ClarkMorrisonWalker.nonempty_diagramChoice L₁, fun D₀ D₁ =&gt; ?_⟩
+  obtain ⟨hex, hex', E₀, E₁, hE₀, hE₁, hall⟩ :=
+    Knot.LinkCobordism.IsRibbonConcordance.leftInverse_of_isMovieClosed so hκ hP hCC' hC' D₀ D₁
+  refine ⟨hex, hex', E₀, E₁, hE₀, hE₁, fun m m' hm hm' =&gt; ?_⟩
+  obtain ⟨hdeg, hid, hinj, hval⟩ := hall m m' hm hm'
+  refine ⟨hdeg, hid, hinj, fun i j =&gt; ?_, hval⟩
+  refine Submodule.exists_disjoint_sup_map_eq_of_comp (hdeg i j).1 (hdeg i j).2 ?_
+  rcases hid with h | h
+  · exact Or.inl fun a =&gt; congr($(h i).hom a)
+  · exact Or.inr fun a =&gt; congr($(h i).hom a)</code></pre></details>
+<p>In particular \(H^{r,j}(D_0)\) is isomorphic to a direct summand of \(H^{r,j}(D_1)\), for every bidegree <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a>. The second theorem records what Theorem A says about the concordance alone. Its injectivity and splitting are due to Levine and Zemke (2019).</p>
+<div class="res theorem" id="r-B6a528b8d"><p class="rhead"><b>Theorem B <span class="alt">(Theorem JS 5.4)</span>.</b></p><div class="stmt"><p>Let \(C\) be a ribbon concordance from an oriented link \(L_0\) to an oriented link \(L_1\). Then the following hold.</p><ol><li>Both \(L_0\) and \(L_1\) have chosen diagrams.</li><li>For all chosen diagrams \(D_0\) of \(L_0\) and \(D_1\) of \(L_1\), there is a movie from \(D_0\) to \(D_1\) presenting \(C\).</li><li>For any two such movies \(m\) and \(m'\), there is a sign \(\epsilon\), independent of \(r\), with \(\mathrm{Kh}_r(m')=\epsilon\,\mathrm{Kh}_r(m)\) for all \(r\).</li><li>For every such movie \(m\) and every \(r\), the map \(\mathrm{Kh}_r(m)\) is injective.</li><li>For every such movie \(m\) and all \(r,j\), the image of \(H^{r,j}(D_0)\) under \(\mathrm{Kh}_r(m)\) has a complementary submodule in \(H^{r,j}(D_1)\).</li></ol></div></div><p class="note">Besides injectivity, the statement gives the existence of diagrams and movies, uniqueness up to sign, and the splitting of the image. The coefficients are the integers and the map is defined up to sign; the source also mentions a version without the sign ambiguity. The left inverse itself is part of Theorem A and not of this statement. The result is also announced as <a class="ext" href="../index.html#B4f1d4d23">[2, Theorem JS 5.2]</a>.</p><p class="srcl"><span class="lead">See more.</span> Levine, Zemke (2019), Khovanov homology and ribbon concordances, p. 3 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Levine and Zemke (2019). Our statement also includes the existence of diagrams and movies, and the uniqueness of the induced maps up to sign, which was first proved by Jacobsson (2002).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathrm{so}\) assign to each oriented link diagram \(Z\) a linear order on the functions from the crossings of \(Z\) to Booleans. Let \(L_0\) and \(L_1\) be oriented links in \(\mathbb R^3\), and let \(C\) be a link cobordism from \(L_0\) to \(L_1\) that is a ribbon concordance <a class="ext" href="../index.html#B1b9a9ea8">[1, Definition JS 1.13]</a>. For a movie \(m\) and an integer \(i\), let \(\mathrm{Kh}_i(m)\) be the map that \(m\) induces on the homology <a class="ref leanonly">BarNatan.homology</a> of the formal bracket, in homological degree \(i\), under Khovanov's field theory <a class="ref leanonly">BarNatan.khovanovTQFT</a>. The states are ordered by \(\mathrm{so}\).</p>
+<p>Write \(H^{i,j}(D)\) for the Khovanov homology of the diagram of \(D\) in bidegree \((i,j)\) <a class="ref leanonly">BarNatan.khovanovHomologyPart</a>, with crossings ordered naturally. Then the following hold.</p>
+<ol>
+<li>There is a chosen diagram of \(L_0\), and there is one of \(L_1\) <a class="ext" href="../index.html#B5d946e3c">[3, Definition JS 4.1]</a>.</li>
+<li>For all chosen diagrams \(D_0\) of \(L_0\) and \(D_1\) of \(L_1\), there is a movie \(m\) presenting \(C\) from \(D_0\) to \(D_1\) <a class="ext" href="../index.html#Bea09eb8c">[3, Definition JS 4.2]</a>.</li>
+<li>For every such movie \(m\), and every other such movie \(m'\), either \(\mathrm{Kh}_i(m')=\mathrm{Kh}_i(m)\) for every \(i\), or \(\mathrm{Kh}_i(m')=-\mathrm{Kh}_i(m)\) for every \(i\).</li>
+<li>For every such movie \(m\) and every \(i\), the map \(\mathrm{Kh}_i(m)\) is injective.</li>
+<li>For every such movie \(m\) and all \(i,j\), there is a submodule \(W\) of \(H^{i,j}(D_1)\) that is disjoint from the image of \(H^{i,j}(D_0)\) under \(\mathrm{Kh}_i(m)\). The join of \(W\) and that image is \(H^{i,j}(D_1)\).</li>
+</ol></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> Besides injectivity of the maps, the statement also gives the existence of diagrams and movies, uniqueness up to sign, and that the images are direct summands.</p><p class="src"><a href="../index.html#B6a528b8d">Open Theorem JS 5.4 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.homologyMap_injective_of_isRibbonConcordance_proved</code> <span class="loc">Canon/Khovanov/RibbonConcordance/Proofs/Injective.lean:27–67</span></summary><pre><code>/-- Ribbon concordance maps are injective on Khovanov homology.
+
+Route: as in the source, the map of the reversed concordance is a left inverse up to sign
+(`KhovanovB.reverse_leftInverse_of_isRibbonConcordance_proved`).  That lemma uses the
+functoriality which the source cites (`Canon.LinkCobordism.IsDisorientedValue.eq`) and the local
+relations of dotted cobordisms
+(`Canon.LinkHomology.deathChains_comp_pointDot_comp_birthChains`,
+`Canon.LinkHomology.saddleChains_roundTrip`).  Departure from the source: the description of the
+concordance followed by its reverse as a product with spheres tubed on is not used; instead, dots
+are pulled back through the births and saddles of a movie (`Knot.isMovieClosed_isPruned`). -/
+theorem homologyMap_injective_of_isRibbonConcordance_proved
+    (so : ∀ Z : OrientedTangleDiagram [], LinearOrder (Fin Z.numCrossings → Bool))
+    {n₀ n₁ : ℕ} {L₀ : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n₀}
+    {L₁ : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n₁}
+    (C : Knot.LinkCobordism L₀ L₁) (hC : C.IsRibbonConcordance) :
+    Nonempty (ClarkMorrisonWalker.DiagramChoice L₀) ∧
+    Nonempty (ClarkMorrisonWalker.DiagramChoice L₁) ∧
+    ∀ (D₀ : ClarkMorrisonWalker.DiagramChoice L₀) (D₁ : ClarkMorrisonWalker.DiagramChoice L₁),
+    (∃ m, ClarkMorrisonWalker.IsPresentedBy D₀ D₁ C m) ∧
+      ∀ m, ClarkMorrisonWalker.IsPresentedBy D₀ D₁ C m →
+        let f :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A cobordism is isotopic to itself relative to the boundary, so Theorem A <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a> applies to \(C\). It supplies the chosen diagrams, a movie \(m\) presenting \(C\), and a movie presenting \(\bar C\). With the latter fixed, its last part gives injectivity and the complement for every movie presenting \(C\). Its first part gives uniqueness up to sign. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The idea is to apply the theorem that the reverse of a ribbon concordance is a left inverse up to sign <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a>, to the concordance \(C\) itself. Links lie in \(\mathbb R^3\).</p>
+<p>A cobordism is isotopic to itself relative to the boundary <a class="ref leanonly">Knot.LinkCobordism.IsotopicB.refl</a>. So the hypothesis of that theorem holds with \(C'=C\), since \(C\) is a ribbon concordance.</p>
+<p>Apply that theorem to \(\mathrm{so}\), \(C\) and this choice of \(C'\). Its first clause says that two movies presenting one cobordism induce the same map up to one overall sign. Call this the uniqueness clause.</p>
+<p>Its second and third clauses say that \(L_0\) and \(L_1\) have chosen diagrams <a class="ext" href="../index.html#B5d946e3c">[3, Definition JS 4.1]</a>. These are the first claim of the statement.</p>
+<p>Now let \(D_0\) and \(D_1\) be chosen diagrams of \(L_0\) and \(L_1\). The last clause gives a movie from \(D_0\) to \(D_1\) that presents \(C\) <a class="ext" href="../index.html#Bea09eb8c">[3, Definition JS 4.2]</a>. This is the second claim.</p>
+<p>The last clause also gives a movie \(m'\) from \(D_1\) to \(D_0\) that presents the reverse \(\bar C\). We keep \(m'\).</p>
+<p>Let \(m\) be any movie from \(D_0\) to \(D_1\) that presents \(C\). Apply the last clause to \(m\) and \(m'\). Among its conclusions are that \(\mathrm{Kh}_i(m)\) is injective for every \(i\), and that the image of \(H^{i,j}(D_0)\) has a complement in \(H^{i,j}(D_1)\).</p>
+<p>These are the fourth and fifth claims for \(m\). The complement is a submodule \(W\) disjoint from the image, whose join with the image is \(H^{i,j}(D_1)\).</p>
+<p>It remains to prove the third claim. Let \(m_2\) be another movie from \(D_0\) to \(D_1\) that presents \(C\). Apply the uniqueness clause to \(C\), \(D_0\), \(D_1\) and the pair \(m_2\), \(m\).</p>
+<p>It gives either \(\mathrm{Kh}_i(m_2)=\mathrm{Kh}_i(m)\) for every \(i\), or \(\mathrm{Kh}_i(m_2)=-\mathrm{Kh}_i(m)\) for every \(i\). This is the third claim.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/RibbonConcordance/Proofs/Injective.lean:27–67</span></summary><pre><code> fun i : ℤ =&gt;
+          m.homologyMap (khovanovTQFT ⋙ inducedFunctor GradedModuleCatB.carrier) so i
+        (∀ m', ClarkMorrisonWalker.IsPresentedBy D₀ D₁ C m' →
+          (∀ i : ℤ, m'.homologyMap (khovanovTQFT ⋙ inducedFunctor GradedModuleCatB.carrier) so i =
+              f i) ∨
+            ∀ i : ℤ, m'.homologyMap (khovanovTQFT ⋙ inducedFunctor GradedModuleCatB.carrier) so i =
+              -f i) ∧
+        (∀ i : ℤ, Function.Injective (f i).hom) ∧
+        ∀ i j : ℤ, ∃ W,
+          Disjoint ((khovanovHomologyPart D₀.diagram Fin.instLinearOrder (so D₀.diagram) i j).map
+              (f i).hom) W ∧
+            (khovanovHomologyPart D₀.diagram Fin.instLinearOrder (so D₀.diagram) i j).map
+                (f i).hom ⊔ W =
+              khovanovHomologyPart D₁.diagram Fin.instLinearOrder (so D₁.diagram) i j := by
+  obtain ⟨huniq, h₀, h₁, h⟩ := reverse_leftInverse_of_isRibbonConcordance_proved so C
+    ⟨C, Knot.LinkCobordism.IsotopicB.refl C, hC⟩
+  refine ⟨h₀, h₁, fun D₀ D₁ =&gt; ?_⟩
+  obtain ⟨hex, ⟨m', hm'⟩, _, _, _, _, hall⟩ := h D₀ D₁
+  refine ⟨hex, fun m hm =&gt; ?_⟩
+  obtain ⟨-, -, hinj, hsummand, -⟩ := hall m m' hm hm'
+  exact ⟨fun m₂ hm₂ =&gt; (huniq C D₀ D₁ m₂ m hm₂ hm).1, hinj, hsummand⟩</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> The formal bracket and Khovanov chains</h2>
+<p>The proof works with its own formal bracket and Khovanov chains, which are described here. The complexes on which \(\mathrm{Kh}_r(m)\) is defined are not set out, and the comparison with them is part of the return to the integers in Section 8. The present stage is carried out in <a class="ext" href="../index.html#paper-js-chains">[1]</a>. It supplies two descriptions of the same data: a complex of smoothings and cobordisms, on which the topology is visible, and a complex of modules, on which polynomials can act.</p>
+<p>The objects of Bar-Natan's category are smoothings <a class="ext" href="../index.html#B554707c7">[1, Definition JS 2.59]</a>. Its morphisms are combinations of abstract cobordisms modulo local relations: a sphere is zero, a torus is two, and the four-term relation holds on tubes <a class="ext" href="../index.html#paper-js-chains">[1]</a>. We write \(\mathrm{Cob}^3_{/l}\) for this category. A <em>drawn diagram</em> is a link with a numbered diagram drawn on it <a class="ext" href="../index.html#B8e380d2c">[1, Definition JS 1.19]</a>.</p>
+<div class="res definition" id="r-B33730ddc"><p class="rhead"><b>Definition JS 2.81.</b></p><div class="stmt"><p>Let \(X=(L,D)\) be a drawn diagram. The <em>formal bracket</em> of \(X\) over \(\mathbb Z\) is the formal bracket of the tangle diagram without ends given by \(D\), formed with the planarity of \(D\) that the drawing provides. It is a complex of formal sums of objects of \(\mathrm{Cob}^3_{/l}\) over \(\mathbb Z\) with no ends.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(X=(L,D)\) be a drawn diagram <a class="ext" href="../index.html#B8e380d2c">[1, Definition JS 1.19]</a>. The <em>formal bracket of \(X\)</em> over \(\mathbb Z\) is the formal bracket <a class="ref leanonly">Canon.VirtualTangleDiagram.bracket</a> of the tangle diagram with no ends that \(D\) gives. The bracket is formed with the planarity of \(D\) that the drawing provides. It is a complex of formal sums of objects of \(\mathrm{Cob}^3_{/l}\) over \(\mathbb Z\) with no ends <a class="ext" href="../index.html#B554707c7">[1, Definition JS 2.59]</a>.</p></div><p class="src"><a href="../index.html#B33730ddc">Open Definition JS 2.81 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Canon.LinkCobordism.drawnBracket</code> <span class="loc">Canon/Other/Proofs/Lemmas/LinkHomology/BarNatan/Normalised/Theory.lean:25–27</span></summary><pre><code>/-- The formal bracket of a drawn diagram over the integers. -/
+abbrev drawnBracket (X : DrawnDiagram) : CochainComplex (Mat_ (UndottedCob ℤ 0)) ℤ :=
+  (VirtualTangleDiagram.ofLinkDiagram X.diagram).bracket ℤ X.drawing.isPlanar_ofLinkDiagram</code></pre></details>
+<p>The terms of this complex are the smoothings at all states, and the entries of its differential are signed saddles <a class="ext" href="../index.html#Bcb1323ce">[1, Definition JS 2.67]</a>. On the algebraic side, a generator of the Khovanov chains is a state with a label on each of its circles <a class="ext" href="../index.html#B46f968ce">[1, Definition JS 1.54]</a>. The bracket differential depends on two parameters \(h\) and \(t\) <a class="ext" href="../index.html#Bd129a5f5">[1, Definition JS 1.58]</a>, and the Khovanov differential is the case \(h=t=0\) <a class="ext" href="../index.html#Bcd13c589">[1, Definition JS 1.59]</a>. A chain map between formal brackets is read on Khovanov chains as follows.</p>
+<div class="res definition" id="r-Bebe199d2"><p class="rhead"><b>Definition JS 1.90.</b></p><div class="stmt"><p>Let \(R\) be a commutative ring, let \(D,D'\) be planar link diagrams, and let \(\varphi\) be a chain map from the formal bracket of \(D\) over \(\mathbb Z\) to that of \(D'\). The <em>map on Khovanov chains</em> of \(\varphi\) is the map of chains of <a class="ext" href="../index.html#B64e68294">[1, Definition JS 1.89]</a> applied to the family of <a class="ext" href="../index.html#B3a46246c">[1, Definition JS 1.88]</a>.</p></div></div><p class="note">In words: each entry of the chain map is sent through Khovanov's functor and carries a sign <a class="ext" href="../index.html#Bf0226c11">[1, Definition JS 1.87]</a>.</p><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#Bebe199d2">Open Definition JS 1.90 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Canon.LinkHomology.formalChains</code> <span class="loc">Canon/Other/Proofs/Lemmas/LinkHomology/BarNatan/FormalChains.lean:350–356</span></summary><pre><code>variable (R) in
+/-- The map of Khovanov chains of a chain map of formal brackets. -/
+def formalChains (φ : (VirtualTangleDiagram.ofLinkDiagram D).bracket ℤ hD ⟶
+    (VirtualTangleDiagram.ofLinkDiagram D').bracket ℤ hD') :
+    (KhovanovGenerator D.toUnorientedDiagram → R) →ₗ[R]
+      (KhovanovGenerator D'.toUnorientedDiagram → R) :=
+  familyChains R (hD := hD) (hD' := hD') (chainFamily φ)</code></pre></details>
+<p>This reading is what allows a dot, which is an operator on chains, to be inserted between the map of a cobordism and the map of its reverse. The pullback property of Section 6 is formulated in exactly these terms <a class="own" href="#r-B843532c9">Definition JS 5.26</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Comparison with the disoriented complex</h2>
+<p>The formal bracket leaves the overall sign of the map of a cobordism undetermined, since the maps of two of its movies may differ by a sign. The next stage fixes the sign by passing to disoriented surfaces. The constructions are those of <a class="ext" href="../index.html#paper-js-disoriented">[3]</a>. A disoriented surface carries seams, regions and dots, and is taken modulo local relations <a class="ext" href="../index.html#Bb97a4a94">[3, Definition JS 3.11]</a> <a class="ext" href="../index.html#B31d4094f">[3, Definition JS 3.22]</a>. The category and the complex used for the comparison come from a second construction, in which every object carries its quantum shift <a class="ext" href="../index.html#B60f26ce5">[3, Definition JS 3.28]</a> <a class="ext" href="../index.html#B9330c68b">[3, Definition JS 3.56]</a>. We write \(\mathrm{DisCob}_{R,\omega}\) for this category too. The passage between it and the construction of Section 2 is a step not set out here.</p>
+<p>Bar-Natan's category is mapped into the disoriented one by the <em>plain functor</em>, which regards circles as circles without marks and cobordisms as surfaces without seams <a class="ext" href="../index.html#Bed1cbc3a">[3, Definition JS 3.64]</a>. The complexes of a diagram on the two sides are then related state by state.</p>
+<div class="res definition" id="r-B59fc98d7"><p class="rhead"><b>Definition JS 3.71.</b></p><div class="stmt"><p>Let \(R\) be a commutative ring with a unit \(\omega\), let \(\mathsf G\) be a functor from \(\mathrm{Cob}^3_{/l}\) over \(R\), with no ends, to \(\mathrm{DisCob}_{R,\omega}\), and let \(D\) be a planar oriented link diagram. For a state \(B\), let \(M_B\) be the smoothing, \(N_B\) the disoriented smoothing and \(s_B\) the quantum shift. A <em>formal comparison</em> of \(\mathsf G\) with \(D\) is a family of isomorphisms \(\kappa_B\colon\mathsf G(M_B)\to(N_B,s_B)\), one for each state, such that \[\kappa_{B'}\circ\mathsf G(d_{B,B'})=e_{B,B'}\circ\kappa_B\] for all states \(B,B'\), and such that every \(\kappa_B\) and every \(\kappa_B^{-1}\) has Euler characteristic zero. Here \(d_{B,B'}\) and \(e_{B,B'}\) are the entries of the signed edges of the cube and of the disoriented differential.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring, \(\omega\) a unit of \(R\), and \(\mathsf G\) a functor from \(\mathrm{Cob}^3_{/l}\) over \(R\), with no ends, to \(\mathrm{DisCob}_{R,\omega}\). Let \(D\) be a planar oriented link diagram, regarded as a tangle diagram with no ends <a class="ext" href="../index.html#Be46a6a0a">[1, Definition JS 1.50]</a>. A state of \(D\) is a set \(B\) of crossings that receive the 1-smoothing. A <em>formal comparison</em> of \(\mathsf G\) with \(D\) consists of the following data.</p>
+<ol>
+<li>For each state \(B\), an isomorphism \(\kappa_B\colon \mathsf G(M_B)\to(N_B,s_B)\) in \(\mathrm{DisCob}_{R,\omega}\). Here \(M_B\) is the smoothing of \(D\) at \(B\) <a class="ext" href="../index.html#Bae077cba">[1, Definition JS 2.47]</a>, \(N_B\) is the disoriented smoothing <a class="ext" href="../index.html#B37d9e958">[3, Definition JS 3.36]</a>, and \(s_B\) is the quantum shift <a class="ext" href="../index.html#Bd51e311f">[3, Definition JS 3.44]</a>.</li>
+<li>For all states \(B\) and \(B'\), the identity \(\kappa_{B'}\circ\mathsf G(d_{B,B'})=e_{B,B'}\circ\kappa_B\). Here \(d_{B,B'}\) is the entry of the matrix of signed edges of the cube <a class="ext" href="../index.html#Bd0d5c9d6">[1, Definition JS 2.70]</a>.</li>
+<li>Here \(e_{B,B'}\) is the entry of the disoriented differential <a class="ext" href="../index.html#B74921a89">[3, Definition JS 3.50]</a>.</li>
+<li>For each state \(B\), the morphism \(\kappa_B\) has Euler characteristic zero.</li>
+<li>For each state \(B\), the inverse of \(\kappa_B\) has Euler characteristic zero.</li>
+</ol></div><p class="src"><a href="../index.html#B59fc98d7">Open Definition JS 3.71 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Canon.ClarkMorrisonWalker.FormalComparison</code> <span class="loc">Canon/Other/Proofs/Lemmas/LinkHomology/ClarkMorrisonWalker/FormalComparison.lean:79–92</span></summary><pre><code>/-- Isomorphisms from the values of `G` at the smoothings of a diagram to its disoriented
+smoothings, of Euler characteristic zero, that carry the edges of the formal bracket to those of
+the disoriented complex. -/
+structure FormalComparison (hD : (ofLinkDiagram D).IsPlanar) where
+  /-- The isomorphism at a state. -/
+  iso (B : Finset (Fin D.numCrossings)) :
+    G.obj ⟨stateSmoothing hD B⟩ ≅
+      (⟨disorientedSmoothing D B, stateShift D B⟩ : UndottedDisorientedCob R ω)
+  map_edge (B B' : Finset (Fin D.numCrossings)) :
+    G.map (edgeMatrix R hD B B') ≫ (iso B').hom = (iso B).hom ≫ edgeMap ω D B B'
+  hom_mem (B : Finset (Fin D.numCrossings)) :
+    (iso B).hom ∈ UndottedDisorientedCob.ofEulerChar R ω 0 _ _
+  inv_mem (B : Finset (Fin D.numCrossings)) :
+    (iso B).inv ∈ UndottedDisorientedCob.ofEulerChar R ω 0 _ _</code></pre></details>
+<p>Two normalisations of a comparison are used. It is <em>coloured</em> at a state when, up to units, the isomorphism there and its inverse are undotted surfaces prescribed by a colouring of the diagram <a class="ext" href="../index.html#B82e18b58">[3, Definition JS 3.74]</a>. It is <em>twisted</em> at a state without marks when its colour values, and those of its inverse, single out one given colouring of the circles <a class="ext" href="../index.html#B87015ccf">[3, Definition JS 3.73]</a>. The proof of Theorem A uses, for every drawn diagram, a comparison coloured at every state by the winding colouring and twisted at the oriented state by the colouring of the winding colour cycle <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a>. The existence of such comparisons is a step that is not set out here.</p>
+<div class="res definition" id="r-B485cb438"><p class="rhead"><b>Definition JS 3.75.</b></p><div class="stmt"><p>Let \(\omega\) be a unit of \(\mathbb Z[i]\) and let \(\mathsf G\) be an additive functor from \(\mathrm{Cob}^3_{/l}\) over \(\mathbb Z[i]\), with no ends, to \(\mathrm{DisCob}_{\mathbb Z[i],\omega}\). Let \(D\) and \(D'\) be planar oriented link diagrams whose disoriented differentials square to zero, with formal comparisons \(\kappa\) and \(\kappa'\) of \(\mathsf G\). Let \(n\) be a morphism, in the homotopy category, from the formal bracket of \(D\) over \(\mathbb Z[i]\) to that of \(D'\). The <em>disoriented class</em> of \(n\) is the composite \[[\kappa']\circ\mathsf G(n)\circ[\kappa]^{-1}\] from the class of the disoriented complex of \(D\) to that of \(D'\), where \([\kappa]\) and \([\kappa']\) are the isomorphisms of classes given by the comparisons and \(\mathsf G\) is extended to formal sums.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\omega\) be a unit of \(\mathbb Z[i]\) and \(\mathsf G\) an additive functor from \(\mathrm{Cob}^3_{/l}\) over \(\mathbb Z[i]\), with no ends, to \(\mathrm{DisCob}_{\mathbb Z[i],\omega}\). Let \(D\) and \(D'\) be planar oriented link diagrams. Suppose that the disoriented differentials of \(D\) and \(D'\) square to zero. Let \(\kappa\) and \(\kappa'\) be formal comparisons <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a> of \(\mathsf G\) with \(D\) and \(D'\).</p>
+<p>Let \(n\) be a morphism in the homotopy category from the formal bracket of \(D\) over \(\mathbb Z[i]\) to that of \(D'\). The <em>disoriented class</em> of \(n\) is a morphism from the class of the disoriented complex <a class="ext" href="../index.html#B9330c68b">[3, Definition JS 3.56]</a> of \(D\) to that of \(D'\). It is the composite of three morphisms, in this order. The first is the inverse of the isomorphism of classes that \(\kappa\) gives. The second is the morphism that \(n\) induces under the extension of \(\mathsf G\) to formal sums <a class="ext" href="../index.html#B09970721">[3, Definition JS 3.70]</a>. The third is the isomorphism of classes that \(\kappa'\) gives.</p></div><p class="src"><a href="../index.html#B485cb438">Open Definition JS 3.75 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Canon.ClarkMorrisonWalker.FormalComparison.liftClass</code> <span class="loc">Canon/Other/Proofs/Lemmas/LinkHomology/ClarkMorrisonWalker/NormalisedLift.lean:54–58</span></summary><pre><code>/-- The disoriented class of a class of formal maps. -/
+def liftClass (n : (ofLinkDiagram D).gaussianBracket hD ⟶ (ofLinkDiagram D').gaussianBracket hD') :
+    (HomotopyCategory.quotient _ _).obj (disorientedComplex D h) ⟶
+      (HomotopyCategory.quotient _ _).obj (disorientedComplex D' h') :=
+  (κ.classIso h).inv ≫ ((mapMatrices G).mapHomotopyCategory _).map n ≫ (κ'.classIso h').hom</code></pre></details>
+<p>The same paper defines the chain maps of movies on the disoriented complexes of Section 2. A chain map of a movie is a composite of chain maps of its steps <a class="ext" href="../index.html#B599208fb">[3, Definition JS 4.8]</a>. For the third Reidemeister move the chain map is fixed only up to homotopy, which is why values are taken in the homotopy category <a class="ext" href="../index.html#paper-js-disoriented">[3]</a>. For a cobordism rather than a movie, the corresponding notion, in the second construction, is a <em>disoriented value</em>: the class of a disoriented movie map for some movie of a cobordism isotopic to the given one relative to the boundary <a class="ext" href="../index.html#B79a1dfc2">[2, Definition JS 5.25]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Pulling polynomials back along a graph</h2>
+<p>With signs under control, what remains is to compute the composite of a cobordism with its reverse. The computation is organised by dots and a graph, in <a class="ext" href="../index.html#paper-js-ribbon">[2]</a>.</p>
+<div class="recall"><p>For a drawn diagram with \(n\) link components, the ring \(\mathbb Z[z_1,\dots,z_n]\) acts on Khovanov chains: the variable \(z_p\) acts by the signed dot at a chosen point of component \(p\). Signed dots commute, so the action is well defined.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B67cefc59">[2, Definition JS 5.22]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring and \(X\) a drawn diagram with \(n\) link components. The <em>action of the polynomial ring</em> is a \(\mathbb Z\)-algebra homomorphism from \(\mathbb Z[z_1,\dots,z_n]\) to the \(R\)-linear endomorphisms of the Khovanov chains of \(X\) <a class="ext" href="../index.html#B2412646b">[2, Definition JS 5.17]</a>. It sends \(z_p\) to the signed dot <a class="ext" href="../index.html#B1342610d">[2, Definition JS 5.20]</a> at the chosen point on component \(p\) <a class="ext" href="../index.html#Befc450f5">[2, Definition JS 5.21]</a>. The proof verifies that signed dots commute.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Canon.LinkHomology.componentAction</code> <span class="loc">Canon/Bridge/Proofs/LevineZemke/PointOperator.lean:112–123</span></summary><pre><code>/-- The action of polynomials in the components by the signed dots on them. -/
+def componentAction (X : DrawnDiagram) :
+    MvPolynomial (Fin X.link.numComponents) ℤ →ₐ[ℤ] Module.End R (Chains R X.diagram) :=
+  letI s : Set (Module.End R (Chains R X.diagram)) :=
+    Set.range fun i =&gt; signedDot R X (componentPoint X i)
+  letI : CommSemiring (Algebra.adjoin ℤ s) :=
+    { (Algebra.adjoin ℤ s).toSemiring with
+      mul_comm := (Algebra.isMulCommutative_adjoin ℤ (s := s) (by
+        rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+        exact signedDot_comm R X _ _)).is_comm.comm }
+  (Algebra.adjoin ℤ s).val.comp
+    (aeval fun i =&gt; ⟨signedDot R X (componentPoint X i), Algebra.subset_adjoin ⟨i, rfl⟩⟩)</code></pre></details></div>
+<div class="recall"><p>A <em>graph of births and saddles</em> \(g\) between sets \(V_0\) and \(V_1\), also called a saddle graph, consists of a finite set \(\beta\) of births, a multiset of pairs of vertices in \(V_0\sqcup\beta\), called saddles, and a map \(\mathrm{root}\colon V_1\to V_0\sqcup\beta\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B494b9e80">[2, Definition JS 5.13]</a></summary><div class="stmt exact"><p>Let \(V_0\) and \(V_1\) be types. A <em>graph of births and saddles</em> between \(V_0\) and \(V_1\) consists of four fields.</p>
+<ol>
+<li><p>A type \(\beta\) in the lowest universe, the births.</p></li>
+<li><p>A structure making \(\beta\) a finite type.</p></li>
+<li><p>A multiset of ordered pairs of elements of \(V_0\sqcup\beta\), the saddles. Each saddle is given by the two vertices that it joins.</p></li>
+<li><p>A map \(\mathrm{root}\colon V_1\to V_0\sqcup\beta\) that gives the vertex of each element of \(V_1\).</p></li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>SaddleGraph</code> <span class="loc">Canon/Lemmas/Combinatorics/SaddleGraph.lean:26–35</span></summary><pre><code>/-- A graph of births and saddles between the lower vertices `ι` and the upper ones `κ`. -/
+structure SaddleGraph (ι κ : Type*) where
+  /-- The births. -/
+  born : Type
+  /-- The births are finitely many. -/
+  fintypeBorn : Fintype born
+  /-- The saddles, each by the vertices that it joins. -/
+  edges : Multiset ((ι ⊕ born) × (ι ⊕ born))
+  /-- The vertex of each upper circle. -/
+  root : κ → ι ⊕ born</code></pre></details></div>
+<div class="res definition" id="r-Bcf612fe1"><p class="rhead"><b>Definition JS 5.16.</b></p><div class="stmt"><p>Let \(g\) be a graph of births and saddles between \(V_0\) and \(V_1\), with set of births \(\beta\), and let \(q\in\mathbb Z[V_1]\). The <em>pullback</em> \(g^*q\in\mathbb Z[V_0]\) is the coefficient of the births in \[\Bigl(\prod_{(a,b)}(z_a+z_b)\Bigr)\cdot q\bigl(z_{\mathrm{root}(j)}\bigr)_{j\in V_1},\] where the product runs over the saddles \((a,b)\) of \(g\), with multiplicity.</p></div></div><p class="note">The coefficient of the births is defined in <a class="ext" href="../index.html#B59126c02">[2, Definition JS 5.15]</a>.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(V_0\) and \(V_1\) be types. Let \(g\) be a graph of births and saddles between \(V_0\) and \(V_1\) <a class="ext" href="../index.html#B494b9e80">[2, Definition JS 5.13]</a>, with type of births \(\beta\). Let \(q\in\mathbb Z[V_1]\) be a polynomial.</p>
+<p>The <em>pullback</em> \(g^*q\in\mathbb Z[V_0]\) of \(q\) is the coefficient of the births <a class="ext" href="../index.html#B59126c02">[2, Definition JS 5.15]</a> of the product of two polynomials in the variables \(V_0\sqcup\beta\). The first factor is the polynomial <code>poly</code> of \(g\), the product over the saddles of \(g\) of the sum of the variables of the two vertices that the saddle joins. The second factor is \(q\) with each variable of \(j\in V_1\) replaced by the variable of \(\mathrm{root}(j)\).</p></div><p class="src"><a href="../index.html#Bcf612fe1">Open Definition JS 5.16 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>SaddleGraph.pullback</code> <span class="loc">Canon/Lemmas/Combinatorics/SaddleGraph.lean:84–86</span></summary><pre><code>/-- The polynomial below of a polynomial above. -/
+def pullback (g : SaddleGraph ι κ) (q : MvPolynomial κ ℤ) : MvPolynomial ι ℤ :=
+  bornCoeff ι g.born (g.poly * rename g.root q)</code></pre></details>
+<p>An informal example shows the mechanism. Suppose that one circle \(b\) is born and then joined by one saddle to a component \(v\) of the incoming link. The product is \(z_v+z_b\), and the coefficient of \(z_b\) is \(1\); so \(1\) pulls back to \(1\). More generally, and still informally, an annulus has as many saddles as births, so its part of the graph is a tree with a single vertex from the incoming link. There is then exactly one way to pick, for each birth, a saddle that ends at it, with different saddles for different births, and the coefficient is again \(1\).</p>
+<p>The next definition links the algebra to the topology. A <em>frame</em> is a link whose vertical projection is a diagram with its code placed on it <a class="ext" href="../index.html#B1cdd51d5">[1, Definition JS 1.30]</a>. We fix, for every drawn diagram, a formal comparison of the plain functor over \(\mathbb Z[i]\) with \(\omega=i\).</p>
+<div class="res definition" id="r-B843532c9"><p class="rhead"><b>Definition JS 5.26.</b></p><div class="stmt"><p>Let \(F\) and \(G\) be frames, let \(g\) be a saddle graph from the components of \(F\) to those of \(G\), and let \(S\) be a link cobordism from the link of \(F\) to the link of \(G\). Then \(S\) <em>has the pullback</em> \(g\) if there are chain maps \(\varphi\) from the formal bracket of \(F\) to that of \(G\) and \(\varphi'\) in the other direction, and Gaussian integers \(c\) and \(c'\), such that:</p><ol><li>\(c\) times the disoriented class of \(\varphi\) is a disoriented value of \(S\);</li><li>\(c'\) times the disoriented class of \(\varphi'\) is a disoriented value of \(\bar S\);</li><li>for every polynomial \(q\) in the variables of \(G\), the maps \(cc'\,\varphi'\circ q\circ\varphi\) and \(g^*q\) on Khovanov chains over \(\mathbb Z[i]\) agree on homology.</li></ol></div></div><p class="note">In the last condition polynomials stand for their actions on chains, and \(\varphi,\varphi'\) for their maps on Khovanov chains. The disoriented classes in the first two conditions are those of the classes of \(\varphi\) and \(\varphi'\) over \(\mathbb Z[i]\) <a class="ext" href="../index.html#B487d80c6">[1, Definition JS 2.83]</a>.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\kappa_Z\) be a formal comparison <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a> of the functor <a class="ext" href="../index.html#Bed1cbc3a">[3, Definition JS 3.64]</a> over \(\mathbb Z[i]\) with \(\omega=i\), for every drawn diagram \(Z\). Let \(F\) and \(G\) be frames <a class="ext" href="../index.html#B1cdd51d5">[1, Definition JS 1.30]</a>, and let \(g\) be a saddle graph <a class="ext" href="../index.html#B494b9e80">[2, Definition JS 5.13]</a> from the components of \(F\) to those of \(G\).</p>
+<p>Let \(S\) be a link cobordism from the link of \(F\) to the link of \(G\) <a class="ext" href="../index.html#B503b9029">[1, Definition JS 1.7]</a>. Then \(S\) has the <em>pullback</em> \(g\) if there are the following data.</p>
+<ol>
+<li>Chain maps \(\varphi\) and \(\varphi'\) between the formal brackets of the drawn diagrams of \(F\) and \(G\), in both directions.</li>
+<li>Gaussian integers \(c\) and \(c'\).</li>
+</ol>
+<p>The following three conditions are required. First, \(c\) times the class of \(\varphi\) over \(\mathbb Z[i]\) <a class="ext" href="../index.html#B487d80c6">[1, Definition JS 2.83]</a>, lifted through \(\kappa\) <a class="own" href="#r-B485cb438">Definition JS 3.75</a>, is a disoriented value of \(S\) <a class="ext" href="../index.html#B79a1dfc2">[2, Definition JS 5.25]</a>. Second, \(c'\) times the class of \(\varphi'\), lifted through \(\kappa\), is a disoriented value of the reverse \(\bar S\) <a class="ext" href="../index.html#B90131d2f">[1, Definition JS 1.11]</a>.</p>
+<p>Third, for every polynomial \(q\) in the variables of \(G\), the following two maps agree on homology <a class="ext" href="../index.html#B4ab37eda">[2, Definition JS 5.18]</a>. One is \(cc'\) times the composite that applies \(\varphi\) first, then the action of \(q\) at \(G\), then \(\varphi'\), all on Khovanov chains over \(\mathbb Z[i]\) <a class="own" href="#r-Bebe199d2">Definition JS 1.90</a>. The other is the action <a class="ext" href="../index.html#B67cefc59">[2, Definition JS 5.22]</a> at \(F\) of the pullback \(g^*q\).</p></div><p class="src"><a href="../index.html#B843532c9">Open Definition JS 5.26 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.HasPullback</code> <span class="loc">Canon/Bridge/Proofs/LevineZemke/Pullback.lean:44–58</span></summary><pre><code>/-- The maps of the cobordism and of its reverse carry a polynomial at the upper frame to the
+one that the graph pulls back. -/
+def HasPullback (S : LinkCobordism F.link G.link) (g : SaddleGraph (Fin F.n) (Fin G.n)) : Prop :=
+  ∃ (φ : Canon.LinkCobordism.drawnBracket F.drawnDiagram ⟶
+        Canon.LinkCobordism.drawnBracket G.drawnDiagram)
+    (φ' : Canon.LinkCobordism.drawnBracket G.drawnDiagram ⟶
+        Canon.LinkCobordism.drawnBracket F.drawnDiagram) (c c' : GaussianInt),
+    S.toSlab.IsDisorientedValue F.toDrawing G.toDrawing
+        ((κ F.drawnDiagram).liftClass (κ G.drawnDiagram) (c • gaussianClass φ)) ∧
+      S.reverse.toSlab.IsDisorientedValue G.toDrawing F.toDrawing
+        ((κ G.drawnDiagram).liftClass (κ F.drawnDiagram) (c' • gaussianClass φ')) ∧
+      ∀ q, EqOnHomology GaussianInt
+        ((c * c') • (formalChains GaussianInt φ' ∘ₗ componentAction GaussianInt G.drawnDiagram q ∘ₗ
+          formalChains GaussianInt φ))
+        (componentAction GaussianInt F.drawnDiagram (g.pullback q))</code></pre></details>
+<div class="res definition" id="r-B4851dbeb"><p class="rhead"><b>Definition JS 5.27.</b></p><div class="stmt"><p>With \(F\), \(G\), \(g\) and \(S\) as above, \(S\) is <em>pruned by</em> \(g\) if \(S\) is labelled by \(g\), the Euler characteristic of the surface of \(S\) equals that of \(g\), and \(S\) has the pullback \(g\).</p></div></div><p class="note">The Euler characteristic of a surface is the alternating sum of its Betti numbers <a class="ext" href="../index.html#B90d6e055">[2, Definition JS 5.6]</a> <a class="ext" href="../index.html#B42545183">[2, Definition JS 5.7]</a>. The labelling condition is not unfolded here.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>With the notation of the previous definition, let \(S\) be a link cobordism from the link of \(F\) to the link of \(G\). Then \(S\) is <em>pruned by \(g\)</em> if three conditions hold. First, \(S\) is labelled by \(g\). Second, the Euler characteristic of the surface of \(S\) equals that of \(g\). Third, \(S\) has the pullback \(g\) <a class="own" href="#r-B843532c9">Definition JS 5.26</a>.</p></div><p class="src"><a href="../index.html#B4851dbeb">Open Definition JS 5.27 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.IsPrunedBy</code> <span class="loc">Canon/Bridge/Proofs/LevineZemke/Pullback.lean:60–64</span></summary><pre><code>/-- The cobordism is labelled by the graph, has its Euler characteristic and pulls back along
+it. -/
+def IsPrunedBy (S : LinkCobordism F.link G.link) (g : SaddleGraph (Fin F.n) (Fin G.n)) : Prop :=
+  S.IsLabelledBy g ∧ AlgebraicTopology.eulerCharacteristic S.surface = g.euler ∧
+    HasPullback κ F G S g</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">7.</span> From elementary cobordisms to composites</h2>
+<p>The pullback property has been defined but not yet verified for any cobordism. This stage, also in <a class="ext" href="../index.html#paper-js-ribbon">[2]</a>, verifies it for all cobordisms assembled from isotopies, births and saddles. The graph is not prescribed in advance, so the property to propagate is the following one.</p>
+<div class="res definition" id="r-B3fb8560d"><p class="rhead"><b>Definition JS 5.28.</b></p><div class="stmt"><p>A link cobordism \(S\) between the links of two frames is <em>pruned</em> if it is pruned by some saddle graph.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>A link cobordism \(S\) between the links of two frames is <em>pruned</em> if there is a saddle graph \(g\) by which \(S\) is pruned <a class="own" href="#r-B4851dbeb">Definition JS 5.27</a>.</p></div><p class="src"><a href="../index.html#B3fb8560d">Open Definition JS 5.28 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.IsPruned</code> <span class="loc">Canon/Bridge/Proofs/LevineZemke/Pullback.lean:66–68</span></summary><pre><code>/-- The cobordism is pruned by some graph. -/
+def IsPruned (S : LinkCobordism F.link G.link) : Prop :=
+  ∃ g, IsPrunedBy κ F G S g</code></pre></details>
+<div class="res definition" id="r-Bc69e088c"><p class="rhead"><b>Definition JS 5.30.</b></p><div class="stmt"><p>Let \(\mathcal P\) be a property of triples \((F,G,S)\), where \(F\) and \(G\) are frames and \(S\) is an oriented link cobordism from the link of \(F\) to that of \(G\). Then \(\mathcal P\) is <em>closed under movies</em> when three conditions hold.</p><ol><li>If \(\mathcal P(F,G,S)\) holds and \(S'\) is isotopic to \(S\) relative to the boundary, then \(\mathcal P(F,G,S')\) holds.</li><li>If \(E\) is the elementary cobordism of a movie step from \(F\) to \(G\), then \(\mathcal P(F,G,E)\) holds. For a Reidemeister move between codes with equally many crossings, this is required only if the step relates every dart of the first code to some dart of the second.</li><li>If \(\mathcal P(F,G,S)\) and \(\mathcal P(G,H,S')\) hold, then \(\mathcal P\) holds for \(F\), \(H\) and the composite of \(S\) followed by \(S'\).</li></ol><p>It is <em>closed under movies without deaths</em> when the same holds with the second condition required only for steps that are not deaths.</p></div></div><p class="note">The exact statement treats both cases at once by means of a parameter.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal P\) be a property of triples \((F,G,S)\). Here \(F\) and \(G\) are frames of movies showing oriented codes \(X\) and \(Y\) <a class="ext" href="../index.html#B1cdd51d5">[1, Definition JS 1.30]</a>. Also \(S\) is an oriented link cobordism <a class="ext" href="../index.html#B503b9029">[1, Definition JS 1.7]</a> from the link of \(F\) to the link of \(G\). Let \(\mathrm{deaths}\) be a proposition, by default true.</p>
+<p>The property \(\mathcal P\) is <em>closed under movies</em> with parameter \(\mathrm{deaths}\) when three conditions hold.</p>
+<ol>
+<li><p>Let \(S\) and \(S'\) be cobordisms from the link of \(F\) to the link of \(G\) that are isotopic relative to the boundary. If \(\mathcal P(F,G,S)\) holds, then \(\mathcal P(F,G,S')\) holds.</p></li>
+<li><p>Let \(s\) be a movie step from \(X\) to \(Y\) <a class="ext" href="../index.html#B8e21e91b">[1, Definition JS 1.32]</a>, and let \(E\) be a cobordism from the link of \(F\) to the link of \(G\) with <code>IsRealizedBy</code> \(F,G,E\) for \(s\). Suppose that \(\mathrm{deaths}\) holds if the kind of \(s\) is death. Suppose also that the dart condition holds for \(s\). Then \(\mathcal P(F,G,E)\) holds. The dart condition is the following implication. Suppose the kind of \(s\) is a Reidemeister move. Suppose \(X\) and \(Y\) have the same number of crossings. Then every dart \(d\) of \(X\) has a dart \(d'\) of \(Y\) related to it by the dart relation of \(s\) <a class="ref leanonly">Knot.MovieStep.dart</a>.</p></li>
+<li><p>Let \(F,G,H\) be frames of movies, \(S\) a cobordism from the link of \(F\) to that of \(G\), and \(S'\) one from that of \(G\) to that of \(H\). If \(\mathcal P(F,G,S)\) and \(\mathcal P(G,H,S')\) hold, then \(\mathcal P(F,H,S\text{ stacked with }S')\) holds, where the stack is the composite <a class="ext" href="../index.html#B71c6539b">[1, Definition JS 1.12]</a>.</p></li>
+</ol>
+<p>The relation <code>IsRealizedBy</code> says that \(E\) is the elementary cobordism of the step \(s\), from one frame to the other. According to the kind of \(s\), \(E\) is the trace of an isotopy of the plane or of one Reidemeister move, the birth of a circle, the death of a circle, or a saddle, and the relations of \(s\) between the darts and free loops of the two codes are those that this cobordism gives.</p></div><p class="src"><a href="../index.html#Bc69e088c">Open Definition JS 5.30 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Knot.IsMovieClosed</code> <span class="loc">Canon/Bridge/Proofs/Knot/Movie/Exist/Holds.lean:39–58</span></summary><pre><code>/-- A property of cobordisms between frames passes along isotopies, holds of the elementary
+cobordisms and passes to stacks.  Of the deaths it is asked only if `deaths` holds; with
+`deaths := False` it is closed under the movies without deaths. -/
+structure IsMovieClosed
+    (P : ∀ {X Y : Σ P : Diagram.PD, P.Orientation} (F : Frame X) (G : Frame Y),
+      LinkCobordism F.link G.link → Prop) (deaths : Prop := True) : Prop where
+  /-- It passes along isotopies. -/
+  isotopic : ∀ {X Y : Σ P : Diagram.PD, P.Orientation} {F : Frame X} {G : Frame Y}
+    {S S' : LinkCobordism F.link G.link}, S.IsotopicB S' → P F G S → P F G S'
+  /-- It holds of the elementary cobordisms, of a death only if `deaths` holds, of a Reidemeister
+  move that keeps the number of crossings only when every dart is carried. -/
+  step : ∀ {X Y : Σ P : Diagram.PD, P.Orientation} {F : Frame X} {G : Frame Y}
+    {E : LinkCobordism F.link G.link} {s : MovieStep X Y}, s.IsRealizedBy F G E →
+    (s.kind = .death → deaths) →
+    (s.kind = .reidemeister → X.1.numCrossings = Y.1.numCrossings → ∀ d, ∃ d', s.dart d d') →
+    P F G E
+  /-- It passes to stacks. -/
+  stack : ∀ {X Y Z : Σ P : Diagram.PD, P.Orientation} {F : Frame X} {G : Frame Y} {H : Frame Z}
+    {S : LinkCobordism F.link G.link} {S' : LinkCobordism G.link H.link},
+    P F G S → P G H S' → P F H (S.stack S')</code></pre></details>
+<p>From here on the comparisons fixed in Section 6 are coloured and twisted as in Section 5. Three propositions, all of which assume this, establish closure for the property of being pruned. The first treats traces of smooth families of links: such a trace is pruned when its value carries the variables to those of the linked components <a class="ext" href="../index.html#B75bec2f6">[2, Proposition JS 5.31]</a>. The second reduces the whole closure statement to saddles: once these are pruned, being pruned is closed under movies without deaths <a class="ext" href="../index.html#Bcfa79bad">[2, Proposition JS 5.32]</a>. The third supplies the missing case: the elementary cobordism of a saddle step is pruned <a class="ext" href="../index.html#Bf1217589">[2, Proposition JS 5.33]</a>.</p>
+<p>Deaths are left out because a graph of births and saddles has no place for them <a class="ext" href="../index.html#B494b9e80">[2, Definition JS 5.13]</a>. Informally, this is where the ribbon condition enters: a surface whose height has no local maximum needs no deaths. In the proof of <a class="own" href="#r-Bcb8f6a4b">Theorem JS 5.11</a> the closure property is used to show that a ribbon concordance, carried to the diagrams, is pruned by a graph of births and saddles.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> The left inverse</h2>
+<p>Closure under movies without deaths is now available, and it remains to turn the pullback property into a statement about Khovanov homology. This is done in <a class="ext" href="../index.html#paper-js-ribbon">[2]</a> in two steps. The first is a criterion for a single cobordism: if, carried to the diagrams, it has the pullback \(g\) for a graph \(g\) that pulls \(1\) back to \(1\), and its surface then has Euler characteristic \(0\), its reverse gives a left inverse. Here a cobordism between links is <em>carried to the diagrams</em>, so that it runs between the links of the chosen frames <a class="ext" href="../index.html#Ba82c9c8e">[2, Definition JS 5.8]</a>. We print the exact statement.</p>
+<div class="res theorem" id="r-Be1cc3203"><p class="rhead"><b>Theorem JS 5.10.</b></p><div class="stmt"><p>Let \(\mathrm{so}\) assign to each oriented link diagram \(Z\) a linear order on the functions from the crossings of \(Z\) to Booleans. Let \(L\) and \(L'\) be oriented links in \(\mathbb R^3\). Let \(D\) and \(D'\) be chosen diagrams of \(L\) and \(L'\) <a class="ext" href="../index.html#B5d946e3c">[3, Definition JS 4.1]</a>, and let \(C\) be a link cobordism from \(L\) to \(L'\). For every drawn diagram \(Z\), let \(\kappa_Z\) be a formal comparison <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a> of the functor <a class="ext" href="../index.html#Bed1cbc3a">[3, Definition JS 3.64]</a> over \(\mathbb Z[i]\) with \(\omega=i\) and the planar diagram of \(Z\).</p>
+<p>Suppose that for every drawn diagram \(Z\) the comparison \(\kappa_Z\) is coloured at every state by the winding colouring of \(Z\) <a class="ext" href="../index.html#B82e18b58">[3, Definition JS 3.74]</a>. Suppose also that \(\kappa_Z\) is twisted at the oriented state of \(Z\) by the colouring of the winding colour cycle of \(Z\) <a class="ext" href="../index.html#B87015ccf">[3, Definition JS 3.73]</a>.</p>
+<p>Let \(g\) be a saddle graph from the components of the frame of \(D\) to those of the frame of \(D'\). Suppose that \(C\) carried to the diagrams <a class="ext" href="../index.html#Ba82c9c8e">[2, Definition JS 5.8]</a> has the pullback \(g\) <a class="own" href="#r-B843532c9">Definition JS 5.26</a>. Suppose that \(g\) pulls \(1\) back to \(1\). Suppose that the Euler characteristic of the surface of \(C\) carried to the diagrams is \(0\).</p>
+<p>Let \(m\) be a movie from the diagram of \(D\) to that of \(D'\) <a class="ext" href="../index.html#B1e6c593e">[1, Definition JS 2.31]</a>. Let \(m'\) be a movie from the diagram of \(D'\) to that of \(D\). Suppose that \(m\) presents \(C\) <a class="ext" href="../index.html#Bea09eb8c">[3, Definition JS 4.2]</a> and that \(m'\) presents \(\bar C\). For a movie \(m\) and an integer \(i\), let \(\mathrm{Kh}_i(m)\) be the map that \(m\) induces on the homology <a class="ref leanonly">BarNatan.homology</a> of the formal bracket, in homological degree \(i\), under Khovanov's field theory <a class="ref leanonly">BarNatan.khovanovTQFT</a>. The states are ordered by \(\mathrm{so}\).</p>
+<p>Write \(H^{i,j}(D)\) for the Khovanov homology of the diagram of \(D\) in bidegree \((i,j)\) <a class="ref leanonly">BarNatan.khovanovHomologyPart</a>, with crossings ordered naturally. Write \(P_r\) for the disoriented homology functor in height \(r\) <a class="ext" href="../index.html#B2c6d76ef">[3, Definition JS 4.9]</a>. The following seven conditions hold.</p>
+<ol>
+<li>For all \(i,j\), the map \(\mathrm{Kh}_i(m)\) takes \(H^{i,j}(D)\) into \(H^{i,j}(D')\), and \(\mathrm{Kh}_i(m')\) takes \(H^{i,j}(D')\) into \(H^{i,j}(D)\).</li>
+<li>Either \(\mathrm{Kh}_i(m')\circ\mathrm{Kh}_i(m)\) is the identity for every \(i\), or it is minus the identity for every \(i\).</li>
+<li>For every \(i\), the map \(\mathrm{Kh}_i(m)\) is injective.</li>
+<li>There is a class \(\Phi\) that is a value of \(m\) <a class="ext" href="../index.html#B8b9c84ec">[3, Definition JS 4.10]</a>.</li>
+<li>There is a class \(\Phi'\) that is a value of \(m'\).</li>
+<li>For all values \(\Phi\) of \(m\) and \(\Phi'\) of \(m'\), there is a sign \(\varepsilon\in\{\pm1\}\) with the following property. For every \(r\) and every \(x\), the comparison of disoriented homology with Khovanov homology <a class="ref leanonly">ClarkMorrisonWalker.recordHomologyEquiv</a> carries \(P_r(\Phi)(x)\) to \(\varepsilon\) times \(\mathrm{Kh}_r(m)\), tensored with \(\mathbb Z[i]\), applied to the comparison of \(x\).</li>
+<li>For all such \(\Phi\) and \(\Phi'\), a sign \(\varepsilon'\) has the same property for \(m'\) in place of \(m\). Also, for every \(r\), the map \(P_r(\Phi)\) followed by \(P_r(\Phi')\) is the identity.</li>
+</ol></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print; it serves our proof of the theorem of Levine and Zemke (2019) on ribbon concordances, by carrying a conditional left inverse from disoriented homology over to Khovanov homology.</p><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#Be1cc3203">Open Theorem JS 5.10 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>ClarkMorrisonWalker.leftInverse_of_hasPullback</code> <span class="loc">Canon/Bridge/Proofs/LevineZemke/Assembly.lean:173–249</span></summary><pre><code>/-- **A cobordism that pulls the constant polynomial back to one, of Euler characteristic zero,
+has its reverse as left inverse on Khovanov homology**: up to one sign over the integers, with
+sign one on disoriented homology, whose maps are those over the integers up to sign, and both maps
+have bidegree `(0, 0)`. -/
+theorem leftInverse_of_hasPullback
+    (so : ∀ Z : OrientedTangleDiagram [], LinearOrder (Fin Z.numCrossings → Bool))
+    (hκ : ∀ D : Canon.DrawnDiagram,
+      (∀ B, (κ D).IsColouredAt (Canon.LinkHomology.windingColour D) B) ∧
+        (κ D).IsTwistedAt (Canon.VirtualTangleDiagram.ofLinkDiagram D.diagram).orientedLayer.1
+          (Canon.LinkHomology.windingCycle D).colour)
+    (hpull : Knot.HasPullback κ D.frame D'.frame (D.carried D' C) g) (hone : g.pullback 1 = 1)
+    (hχ : eulerCharacteristic (D.carried D' C).surface = 0)
+    (hm : IsPresentedBy D D' C m) (hm' : IsPresentedBy D' D C.reverse m') :
+    let Kh :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Since \(m\) presents \(C\) and \(m'\) presents \(\bar C\) <a class="ext" href="../index.html#Bea09eb8c">[3, Definition JS 4.2]</a>, the two movies represent cobordisms isotopic, relative to the boundary, to the carried cobordism and its reverse. The pullback property <a class="own" href="#r-B843532c9">Definition JS 5.26</a> with \(q=1\), together with the hypothesis that \(g\) pulls \(1\) back to \(1\), is fed into <a class="ext" href="../index.html#B0519fd5d">[2, Proposition JS 5.9]</a>. This yields values \(\Phi\) of \(m\) and \(\Phi'\) of \(m'\) whose maps on disoriented homology compose to the identity. Comparing disoriented homology with integral Khovanov homology, up to sign, gives the left inverse and injectivity over the integers. The bidegrees are preserved because the Euler characteristic is \(0\). <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Links lie in \(\mathbb R^3\). The plan is as follows. First we obtain values of the two movies whose disoriented maps compose to the identity. Then we compare them with Khovanov homology over \(\mathbb Z\), up to sign, and read off the seven claims.</p>
+<p>Unfold the hypothesis that \(C\) carried to the diagrams has the pullback \(g\) <a class="own" href="#r-B843532c9">Definition JS 5.26</a>, and the hypotheses that \(m\) presents \(C\) and \(m'\) presents \(\bar C\) <a class="ext" href="../index.html#Bea09eb8c">[3, Definition JS 4.2]</a>. This gives frames and cobordisms \(S\) and \(S'\) that the two movies represent, each isotopic relative to the boundary to the carried cobordism.</p>
+<p>By the preceding proposition <a class="ext" href="../index.html#B0519fd5d">[2, Proposition JS 5.9]</a>, applied to the pullback, to the fact that \(g\) pulls \(1\) back to \(1\), and to the two movies, there are classes \(\Phi\) and \(\Phi'\). The class \(\Phi\) is the value of \(m\). The class \(\Phi'\) is the value of \(m'\). For every \(r\), \(P_r(\Phi)\) followed by \(P_r(\Phi')\) is the identity.</p>
+<p>We now produce the comparison with Khovanov homology. Every third Reidemeister move has the maps of its reading by a move <a class="ref leanonly">ClarkMorrisonWalker.hasMoveStepReading_r3</a>. So every step has a reading <a class="ref leanonly">ClarkMorrisonWalker.hasStepReading_of_thirdMove</a>, and the steps have values <a class="ref leanonly">ClarkMorrisonWalker.stepValues_of_hasStepReading</a>. Call the resulting family of step values \(V\).</p>
+<p>By <a class="ref leanonly">ClarkMorrisonWalker.StepValues.movie</a>, a movie that presents a cobordism has chain maps, and their class is the value of the cobordism. This is the hypothesis that the result on signs <a class="ref leanonly">ClarkMorrisonWalker.exists_sign_recordHomologyEquiv</a> needs for \(m\) and for \(m'\).</p>
+<p>Apply that result to \(m\) and \(\Phi\). It gives a unit \(\epsilon\) of \(\mathbb Z\) such that the comparison <a class="ref leanonly">ClarkMorrisonWalker.recordHomologyEquiv</a> carries \(P_r(\Phi)(x)\) to \(\epsilon\) times the base change of \(\mathrm{Kh}_r(m)\) applied to the comparison of \(x\). Apply it to \(m'\) and \(\Phi'\) to obtain \(\epsilon'\).</p>
+<p>Next we compute the composite of the two Khovanov maps. Let \(a\) be an element of the Khovanov homology of \(D\) in degree \(i\). The comparison for \(D\) is surjective, so \(1\otimes a\) is the comparison of some \(y\).</p>
+<p>By the two sign statements, the comparison carries \(P_i(\Phi')(P_i(\Phi)(y))\) to \(\epsilon\epsilon'\) times the base change of \(\mathrm{Kh}_i(m')\circ\mathrm{Kh}_i(m)\) applied to the comparison of \(y\). By the identity from the first step, \(P_i(\Phi')(P_i(\Phi)(y))=y\).</p>
+<p>An auxiliary step then descends from \(\mathbb Z[i]\) to \(\mathbb Z\). Hence \(\mathrm{Kh}_i(m')(\mathrm{Kh}_i(m)(a))=(\epsilon\epsilon')\,a\) for every \(i\) and every \(a\). Call this the composite formula.</p>
+<p>We now prove the seven claims in turn. For the first claim, we use that Khovanov homology is functorial in link cobordisms up to sign, with bidegree shifted by the Euler characteristic of the surface <a class="ref leanonly">BarNatan.khovanovHomology_functorial_up_to_sign_proved</a>.</p>
+<p>The surface of \(S\) has Euler characteristic zero. Indeed the Euler characteristic of a cobordism equals that of its slab form <a class="ref leanonly">Knot.LinkCobordism.eulerCharacteristic_toSlab</a>. It is unchanged under isotopy relative to the boundary <a class="ref leanonly">Canon.LinkCobordism.eulerCharacteristic_eq_of_isotopic</a>. By hypothesis it is zero for the carried cobordism.</p>
+<p>The surface of \(S'\) also has Euler characteristic zero. The argument is the same, with the reverse of the carried cobordism. The reverse has the same Euler characteristic as the carried cobordism.</p>
+<p>So the bidegree shift of both maps is zero. Hence \(\mathrm{Kh}_i(m)\) takes \(H^{i,j}(D)\) into \(H^{i,j}(D')\), and \(\mathrm{Kh}_i(m')\) takes \(H^{i,j}(D')\) into \(H^{i,j}(D)\).</p>
+<p>For the second claim, note that \(\epsilon\epsilon'\) is a unit of \(\mathbb Z\), so it is \(1\) or \(-1\). If it is \(1\), the composite formula says that \(\mathrm{Kh}_i(m)\) followed by \(\mathrm{Kh}_i(m')\) is the identity for every \(i\). If it is \(-1\), the composite is minus the identity for every \(i\).</p>
+<p>For the third claim, suppose that \(\mathrm{Kh}_i(m)(a)=\mathrm{Kh}_i(m)(b)\). Apply \(\mathrm{Kh}_i(m')\) to both sides and use the composite formula. This gives \((\epsilon\epsilon')\,a=(\epsilon\epsilon')\,b\). A unit of \(\mathbb Z\) can be cancelled, so \(a=b\).</p>
+<p>The fourth and fifth claims are the existence of the classes \(\Phi\) and \(\Phi'\) from the first step.</p>
+<p>For the last two claims, let \(\Psi\) and \(\Psi'\) be values of \(m\) and \(m'\). A value is unique, since it is the class of every chain map of the movie <a class="ext" href="../index.html#B8b9c84ec">[3, Definition JS 4.10]</a>. So \(\Psi=\Phi\) and \(\Psi'=\Phi'\).</p>
+<p>Hence the units \(\epsilon\) and \(\epsilon'\) above satisfy the sign statements for \(\Psi\) and \(\Psi'\), in the form needed for the sixth and seventh claims. The identity for \(P_r(\Psi)\) followed by \(P_r(\Psi')\) is the identity from the first step. This completes the proof.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Bridge/Proofs/LevineZemke/Assembly.lean:173–249</span></summary><pre><code> fun {X Y : OrientedTangleDiagram []} (m : Movie X Y) (i : ℤ) =&gt;
+      m.homologyMap (khovanovTQFT ⋙ inducedFunctor GradedModuleCatB.carrier) so i
+    let P := khHomologyFunctor GaussianInt gaussianI
+    (∀ i j : ℤ,
+      (BarNatan.khovanovHomologyPart D.diagram Fin.instLinearOrder (so D.diagram) i j).map
+          (Kh m i).hom ≤
+        BarNatan.khovanovHomologyPart D'.diagram Fin.instLinearOrder (so D'.diagram) i j ∧
+      (BarNatan.khovanovHomologyPart D'.diagram Fin.instLinearOrder (so D'.diagram) i j).map
+          (Kh m' i).hom ≤
+        BarNatan.khovanovHomologyPart D.diagram Fin.instLinearOrder (so D.diagram) i j) ∧
+    ((∀ i : ℤ, Kh m i ≫ Kh m' i = 𝟙 _) ∨ ∀ i : ℤ, Kh m i ≫ Kh m' i = -𝟙 _) ∧
+    (∀ i : ℤ, Function.Injective (Kh m i).hom) ∧
+    (∃ Φ : recordClass D.diagram ⟶ recordClass D'.diagram, IsMovieValue m Φ) ∧
+    (∃ Φ' : recordClass D'.diagram ⟶ recordClass D.diagram, IsMovieValue m' Φ') ∧
+    ∀ (Φ : recordClass D.diagram ⟶ recordClass D'.diagram)
+      (Φ' : recordClass D'.diagram ⟶ recordClass D.diagram),
+      IsMovieValue m Φ → IsMovieValue m' Φ' →
+      (∃ ε : ℤˣ, ∀ r x, recordHomologyEquiv so κ D'.diagram D'.frame r (((P r).map Φ).hom x) =
+        (ε : ℤ) • ((Kh m r).hom.baseChange GaussianInt)
+          (recordHomologyEquiv so κ D.diagram D.frame r x)) ∧
+      (∃ ε : ℤˣ, ∀ r x, recordHomologyEquiv so κ D.diagram D.frame r (((P r).map Φ').hom x) =
+        (ε : ℤ) • ((Kh m' r).hom.baseChange GaussianInt)
+          (recordHomologyEquiv so κ D'.diagram D'.frame r x)) ∧
+      ∀ r, (P r).map Φ ≫ (P r).map Φ' = 𝟙 _ := by
+  intro Kh P
+  obtain ⟨Φ, Φ', hΦ, hΦ', hid⟩ := exists_movieValues_comp_eq_id hpull hone hm hm'
+  obtain ⟨J, S, -, hS, hiso⟩ := hm
+  obtain ⟨J', S', -, hS', hiso'⟩ := hm'
+  let V := stepValues_of_hasStepReading (hasStepReading_of_thirdMove hasMoveStepReading_r3)
+  obtain ⟨ε, hε⟩ := exists_sign_recordHomologyEquiv so hκ hS (V.movie m _ J _ S hS).2 hΦ
+  obtain ⟨ε', hε'⟩ := exists_sign_recordHomologyEquiv so hκ hS' (V.movie m' _ J' _ S' hS').2 hΦ'
+  have hcomp : ∀ (i : ℤ) a, (Kh m' i).hom ((Kh m i).hom a) = ((ε * ε' : ℤˣ) : ℤ) • a :=
+    fun i a =&gt; comp_eq_zsmul_of_baseChange (Kh m i).hom (Kh m' i).hom ε ε' (fun x =&gt; by
+      obtain ⟨y, rfl⟩ := (recordHomologyEquiv so κ D.diagram D.frame i).surjective x
+      rw [← hε i y, ← hε' i, show ((P i).map Φ').hom (((P i).map Φ).hom y) = y from
+        congr($(hid i).hom y)]) a
+  refine ⟨fun i j =&gt; ?_, ?_, fun i =&gt; ?_, ⟨Φ, hΦ⟩, ⟨Φ', hΦ'⟩, fun Ψ Ψ' hΨ hΨ' =&gt; ?_⟩
+  · have h := (BarNatan.khovanovHomology_functorial_up_to_sign_proved so).1
+    have hS0 : eulerCharacteristic S.surface = 0 :=
+      ((eulerCharacteristic_toSlab S).symm.trans
+        ((Canon.LinkCobordism.eulerCharacteristic_eq_of_isotopic D.frame.toDrawing
+          D'.frame.toDrawing (isIsotopicRelBoundary_carried hiso)).trans
+            (eulerCharacteristic_toSlab _))).trans hχ
+    have hS0' : eulerCharacteristic S'.surface = 0 :=
+      ((eulerCharacteristic_toSlab S').symm.trans
+        ((Canon.LinkCobordism.eulerCharacteristic_eq_of_isotopic D'.frame.toDrawing
+          D.frame.toDrawing (isIsotopicRelBoundary_reverse_carried hiso')).trans
+            (eulerCharacteristic_toSlab _))).trans ((eulerCharacteristic_reverse _).trans hχ)
+    have a := (h _ _ _ _ S).1 m J hS i j
+    have b := (h _ _ _ _ S').1 m' J' hS' i j
+    rw [hS0, add_zero] at a
+    rw [hS0', add_zero] at b
+    exact ⟨a, b⟩
+  · rcases Int.units_eq_one_or (ε * ε') with e | e
+    · refine Or.inl fun i =&gt; ModuleCat.hom_ext (LinearMap.ext fun a =&gt; ?_)
+      exact (hcomp i a).trans (by rw [e, Units.val_one, one_smul]; rfl)
+    · refine Or.inr fun i =&gt; ModuleCat.hom_ext (LinearMap.ext fun a =&gt; ?_)
+      exact (hcomp i a).trans (by rw [e, Units.val_neg, Units.val_one]; exact neg_one_zsmul a)
+  · intro a b hab
+    have h := congrArg (Kh m' i).hom hab
+    rw [hcomp, hcomp] at h
+    exact smul_left_cancel (ε * ε') h
+  · rw [hΨ.unique hΦ, hΨ'.unique hΦ']
+    exact ⟨⟨ε, hε⟩, ⟨ε', hε'⟩, hid⟩</code></pre></details>
+<p>The second step verifies the hypotheses of the criterion for ribbon concordances. Its statement takes the closure property of Section 7 as a hypothesis.</p>
+<div class="res theorem" id="r-Bcb8f6a4b"><p class="rhead"><b>Theorem JS 5.11.</b></p><div class="stmt"><p>Let \(\mathrm{so}\) assign to each oriented link diagram \(Z\) a linear order on the functions from the crossings of \(Z\) to Booleans. For every drawn diagram \(Z\), let \(\kappa_Z\) be a formal comparison <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a> of the functor <a class="ext" href="../index.html#Bed1cbc3a">[3, Definition JS 3.64]</a> over \(\mathbb Z[i]\) with \(\omega=i\) and the planar diagram of \(Z\). Suppose that for every drawn diagram \(Z\) the comparison \(\kappa_Z\) is coloured at every state by the winding colouring of \(Z\) <a class="ext" href="../index.html#B82e18b58">[3, Definition JS 3.74]</a>. Suppose also that \(\kappa_Z\) is twisted at the oriented state of \(Z\) by the colouring of the winding colour cycle of \(Z\) <a class="ext" href="../index.html#B87015ccf">[3, Definition JS 3.73]</a>.</p>
+<p>Suppose that being pruned <a class="own" href="#r-B3fb8560d">Definition JS 5.28</a> is closed under movies without deaths <a class="own" href="#r-Bc69e088c">Definition JS 5.30</a>. Let \(L_0\) and \(L_1\) be oriented links in \(\mathbb R^3\). Let \(C\) and \(C'\) be link cobordisms from \(L_0\) to \(L_1\), isotopic relative to the boundary, with \(C'\) a ribbon concordance <a class="ext" href="../index.html#B1b9a9ea8">[1, Definition JS 1.13]</a>. Let \(D_0\) and \(D_1\) be chosen diagrams of \(L_0\) and \(L_1\) <a class="ext" href="../index.html#B5d946e3c">[3, Definition JS 4.1]</a>. For a movie \(m\) and an integer \(i\), let \(\mathrm{Kh}_i(m)\) be the map that \(m\) induces on the homology <a class="ref leanonly">BarNatan.homology</a> of the formal bracket, in homological degree \(i\), under Khovanov's field theory <a class="ref leanonly">BarNatan.khovanovTQFT</a>. The states are ordered by \(\mathrm{so}\).</p>
+<p>Write \(P_r\) for the disoriented homology functor in height \(r\) <a class="ext" href="../index.html#B2c6d76ef">[3, Definition JS 4.9]</a>. Write \(H^{r}(D)\) for the Khovanov homology of the diagram of \(D\) in degree \(r\) and \(H^{r,j}(D)\) for its part in bidegree \((r,j)\) <a class="ref leanonly">BarNatan.khovanovHomologyPart</a>. Then the following hold.</p>
+<ol>
+<li>There is a movie presenting \(C\) between \(D_0\) and \(D_1\) <a class="ext" href="../index.html#Bea09eb8c">[3, Definition JS 4.2]</a>. There is also a movie presenting the reverse \(\bar C\) from \(D_1\) to \(D_0\).</li>
+<li>There are \(\mathbb Z[i]\)-linear isomorphisms \(E_k^r\), for \(k=0,1\) and every \(r\), from \(P_r\) of the disoriented complex of \(D_k\) <a class="ext" href="../index.html#B45a7381d">[3, Definition JS 4.3]</a> to \(\mathbb Z[i]\otimes_{\mathbb Z}H^r(D_k)\). The next two conditions refer to them.</li>
+<li>For all \(r\) and \(j\), \(E_k^r\) carries the part of quantum degree \(j\) of disoriented homology <a class="ref leanonly">ClarkMorrisonWalker.homologyPart</a> onto \(\mathbb Z[i]\otimes H^{r,j}(D_k)\), for \(k=0,1\). Here the shifts are those of the states <a class="ref leanonly">ClarkMorrisonWalker.recordShifts</a>.</li>
+</ol>
+<p>Moreover, for all movies \(m\) presenting \(C\) and \(m'\) presenting \(\bar C\), the following seven conditions hold, with \(E_k^r\) in place of the comparison of disoriented homology with Khovanov homology.</p>
+<ol>
+<li>\(\mathrm{Kh}_i(m)\) takes \(H^{i,j}(D_0)\) into \(H^{i,j}(D_1)\), and \(\mathrm{Kh}_i(m')\) takes \(H^{i,j}(D_1)\) into \(H^{i,j}(D_0)\), for all \(i,j\).</li>
+<li>Either \(\mathrm{Kh}_i(m')\circ\mathrm{Kh}_i(m)\) is the identity for every \(i\), or it is minus the identity for every \(i\).</li>
+<li>Every \(\mathrm{Kh}_i(m)\) is injective.</li>
+<li>Some \(\Phi\) is a value of \(m\) <a class="ext" href="../index.html#B8b9c84ec">[3, Definition JS 4.10]</a>.</li>
+<li>Some \(\Phi'\) is a value of \(m'\).</li>
+<li>For all values \(\Phi\) of \(m\) and \(\Phi'\) of \(m'\), there is a sign \(\varepsilon\) with \(E_1^r(P_r(\Phi)(x))=\varepsilon\,(\mathrm{Kh}_r(m)\otimes\mathbb Z[i])(E_0^r(x))\) for all \(r\) and \(x\).</li>
+<li>For all such \(\Phi,\Phi'\), a sign \(\varepsilon'\) gives the same identity for \(m'\) with \(E_0^r\) and \(E_1^r\) exchanged. Also \(P_r(\Phi)\) followed by \(P_r(\Phi')\) is the identity.</li>
+</ol></div></div><p class="note">That being pruned is closed under movies without deaths is assumed in this statement and not derived in it. The assumption is supplied by <a class="ext" href="../index.html#Bcfa79bad">[2, Proposition JS 5.32]</a> and <a class="ext" href="../index.html#Bf1217589">[2, Proposition JS 5.33]</a>.</p><p class="firstp"><b>Remark.</b> As best we can tell, the result behind this was first proved by Levine and Zemke in <em>Khovanov homology and ribbon concordances</em> (2019). Our statement is a conditional variant: it assumes normalised comparisons of formal brackets with disoriented complexes and a closure property of movies without deaths, and it allows cobordisms isotopic to a ribbon concordance.</p><details class="fold"><summary>Source</summary><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The statement assumes as a hypothesis that pruning is closed under movies without deaths. This is assumed and not derived in the statement.</p><p class="src"><a href="../index.html#Bcb8f6a4b">Open Theorem JS 5.11 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Knot.LinkCobordism.IsRibbonConcordance.leftInverse_of_isMovieClosed</code> <span class="loc">Canon/Bridge/Proofs/LevineZemke/RibbonAssembly.lean:43–107</span></summary><pre><code>/-- **A ribbon concordance has its reverse as left inverse on Khovanov homology**, and so has
+every cobordism isotopic to it, given that pruning is closed under movies without deaths. -/
+theorem IsRibbonConcordance.leftInverse_of_isMovieClosed
+    (so : ∀ Z : OrientedTangleDiagram [], LinearOrder (Fin Z.numCrossings → Bool))
+    {κ : ∀ D : Canon.DrawnDiagram,
+      FormalComparison (plainFunctor GaussianInt gaussianUnitI) D.drawing.isPlanar_ofLinkDiagram}
+    (hκ : ∀ D : Canon.DrawnDiagram,
+      (∀ B, (κ D).IsColouredAt (Canon.LinkHomology.windingColour D) B) ∧
+        (κ D).IsTwistedAt (Canon.VirtualTangleDiagram.ofLinkDiagram D.diagram).orientedLayer.1
+          (Canon.LinkHomology.windingCycle D).colour)
+    (hP : IsMovieClosed (fun F G S =&gt; IsPruned κ F G S) False)
+    {n₀ n₁ : ℕ} {L₀ : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n₀}
+    {L₁ : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n₁} {C : LinkCobordism L₀ L₁}
+    {C' : LinkCobordism L₀ L₁} (hCC' : C.IsotopicB C') (hC : C'.IsRibbonConcordance)
+    (D₀ : DiagramChoice L₀) (D₁ : DiagramChoice L₁) :
+    let Kh :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Every cobordism is presented by a movie between given chosen diagrams; this step is not set out here. It gives movies for \(C\) and \(\bar C\). The isomorphisms between disoriented homology and Khovanov homology tensored with \(\mathbb Z[i]\) are likewise taken from a step not set out here, and they respect the quantum degree. Movies that present \(C\) and \(\bar C\) also present the isotopic ribbon concordance and its reverse. By the closure hypothesis that concordance, carried to the diagrams, is pruned by a saddle graph. Because its components are annuli, the graph pulls \(1\) back to \(1\) and the Euler characteristic is \(0\). The criterion <a class="own" href="#r-Be1cc3203">Theorem JS 5.10</a> then gives the left inverse. <span class="qed">□</span></p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Links lie in \(\mathbb R^3\). The plan is to present the movies, to show that the saddle graph of the carried concordance pulls the constant polynomial back to one, and to apply the left-inverse criterion <a class="own" href="#r-Be1cc3203">Theorem JS 5.10</a>.</p>
+<p>First we give the data that do not depend on the movies. Every cobordism is presented by a movie between chosen diagrams <a class="ref leanonly">ClarkMorrisonWalker.DiagramChoice.exists_isPresentedBy</a>. This gives a movie presenting \(C\) from \(D_0\) to \(D_1\), and one presenting \(\bar C\) from \(D_1\) to \(D_0\).</p>
+<p>For \(k=0,1\) and every \(r\), take for \(E_k^r\) the comparison of disoriented homology with Khovanov homology tensored with the Gaussian integers <a class="ref leanonly">ClarkMorrisonWalker.recordHomologyEquiv</a>. It is a \(\mathbb Z[i]\)-linear isomorphism.</p>
+<p>The comparison carries the part of each quantum degree \(j\) onto the base change of \(H^{r,j}(D_k)\) <a class="ref leanonly">ClarkMorrisonWalker.map_recordHomologyEquiv_homologyPart</a>. This gives the two compatibility conditions with the parts.</p>
+<p>Now let \(m\) be a movie presenting \(C\) and \(m'\) a movie presenting \(\bar C\). The cobordisms \(C\) and \(C'\) are isotopic relative to the boundary. So \(m\) also presents \(C'\), by transferring the presentation along this isotopy.</p>
+<p>The reverses are isotopic as well, since an isotopy is conjugated by the reflection of time <a class="ref leanonly">Knot.LinkCobordism.IsotopicB.reverse</a>. So \(m'\) presents \(\bar C'\). We may therefore replace \(C\) by \(C'\) in what follows.</p>
+<p>Next, being pruned is closed under movies without deaths, by hypothesis. Hence it holds for the cobordism obtained from the ribbon concordance \(C'\), carried to the frames of \(D_0\) and \(D_1\) <a class="ref leanonly">Knot.LinkCobordism.IsRibbonConcordance.of_isMovieClosed</a>. That cobordism is the reverse of the track of \(D_0\), followed by \(C'\), followed by the track of \(D_1\).</p>
+<p>Being pruned gives a saddle graph \(g\) with three properties. The carried cobordism is labelled by \(g\) <a class="ref leanonly">Knot.LinkCobordism.IsLabelledBy</a>. Its Euler characteristic is that of \(g\). It has the pullback \(g\) <a class="own" href="#r-B843532c9">Definition JS 5.26</a>.</p>
+<p>The isotopies of \(D_0\) and \(D_1\) have tracks, and each track is the track of its isotopy <a class="ref leanonly">Knot.Link.Isotopy.isTrackOf_track</a>. These are the two facts about tracks that we need.</p>
+<p>The cobordism \(C'\) is a concordance, since the first condition for a ribbon concordance <a class="ext" href="../index.html#B1b9a9ea8">[1, Definition JS 1.13]</a> says that each component is an annulus with points at both heights. So, with the tracks, it is a concordance between tracks.</p>
+<p>A graph that labels a concordance between tracks and has its Euler characteristic pulls \(1\) back to \(1\) <a class="ref leanonly">Knot.LinkCobordism.IsConcordance.pullback_one_tracks</a>. So \(g\) pulls \(1\) back to \(1\).</p>
+<p>Also, a concordance between tracks has Euler characteristic zero <a class="ref leanonly">Knot.LinkCobordism.IsConcordance.eulerCharacteristic_tracks</a>. So the carried cobordism has Euler characteristic zero.</p>
+<p>Now apply the left-inverse criterion <a class="own" href="#r-Be1cc3203">Theorem JS 5.10</a> to the comparisons \(\kappa\), the pullback \(g\), the Euler characteristic, and the movies \(m\) and \(m'\) presenting \(C'\) and \(\bar C'\). Its seven conclusions are the seven claims, with the comparisons \(E_k^r\). This completes the proof.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Bridge/Proofs/LevineZemke/RibbonAssembly.lean:43–107</span></summary><pre><code> fun {X Y : OrientedTangleDiagram []} (m : BarNatan.Movie X Y) (i : ℤ) =&gt;
+      m.homologyMap (khovanovTQFT ⋙ inducedFunctor GradedModuleCatB.carrier) so i
+    let P := khHomologyFunctor GaussianInt gaussianI
+    (∃ m, IsPresentedBy D₀ D₁ C m) ∧ (∃ m', IsPresentedBy D₁ D₀ C.reverse m') ∧
+    ∃ (E₀ : ∀ r, (P r).obj (recordClass D₀.diagram) ≃ₗ[GaussianInt] GaussianInt ⊗[ℤ]
+        (BarNatan.khovanovHomology D₀.diagram Fin.instLinearOrder (so D₀.diagram) r).carrier)
+      (E₁ : ∀ r, (P r).obj (recordClass D₁.diagram) ≃ₗ[GaussianInt] GaussianInt ⊗[ℤ]
+        (BarNatan.khovanovHomology D₁.diagram Fin.instLinearOrder (so D₁.diagram) r).carrier),
+    (∀ r j : ℤ, (homologyPart (recordComplex GaussianInt gaussianI D₀.diagram)
+          (recordShifts GaussianInt gaussianI D₀.diagram) r j).map (E₀ r).toLinearMap =
+       (BarNatan.khovanovHomologyPart D₀.diagram Fin.instLinearOrder (so D₀.diagram) r j).baseChange
+          GaussianInt) ∧
+    (∀ r j : ℤ, (homologyPart (recordComplex GaussianInt gaussianI D₁.diagram)
+          (recordShifts GaussianInt gaussianI D₁.diagram) r j).map (E₁ r).toLinearMap =
+       (BarNatan.khovanovHomologyPart D₁.diagram Fin.instLinearOrder (so D₁.diagram) r j).baseChange
+          GaussianInt) ∧
+    ∀ m m', IsPresentedBy D₀ D₁ C m → IsPresentedBy D₁ D₀ C.reverse m' →
+      (∀ i j : ℤ,
+        (BarNatan.khovanovHomologyPart D₀.diagram Fin.instLinearOrder (so D₀.diagram) i j).map
+            (Kh m i).hom ≤
+          BarNatan.khovanovHomologyPart D₁.diagram Fin.instLinearOrder (so D₁.diagram) i j ∧
+        (BarNatan.khovanovHomologyPart D₁.diagram Fin.instLinearOrder (so D₁.diagram) i j).map
+            (Kh m' i).hom ≤
+          BarNatan.khovanovHomologyPart D₀.diagram Fin.instLinearOrder (so D₀.diagram) i j) ∧
+      ((∀ i : ℤ, Kh m i ≫ Kh m' i = 𝟙 _) ∨ ∀ i : ℤ, Kh m i ≫ Kh m' i = -𝟙 _) ∧
+      (∀ i : ℤ, Function.Injective (Kh m i).hom) ∧
+      (∃ Φ : recordClass D₀.diagram ⟶ recordClass D₁.diagram, IsMovieValue m Φ) ∧
+      (∃ Φ' : recordClass D₁.diagram ⟶ recordClass D₀.diagram, IsMovieValue m' Φ') ∧
+      ∀ (Φ : recordClass D₀.diagram ⟶ recordClass D₁.diagram)
+        (Φ' : recordClass D₁.diagram ⟶ recordClass D₀.diagram),
+        IsMovieValue m Φ → IsMovieValue m' Φ' →
+        (∃ ε : ℤˣ, ∀ r x, E₁ r (((P r).map Φ).hom x) =
+          (ε : ℤ) • ((Kh m r).hom.baseChange GaussianInt) (E₀ r x)) ∧
+        (∃ ε : ℤˣ, ∀ r x, E₀ r (((P r).map Φ').hom x) =
+          (ε : ℤ) • ((Kh m' r).hom.baseChange GaussianInt) (E₁ r x)) ∧
+        ∀ r, (P r).map Φ ≫ (P r).map Φ' = 𝟙 _ := by
+  intro Kh P
+  refine ⟨D₀.exists_isPresentedBy D₁ C, D₁.exists_isPresentedBy D₀ C.reverse,
+    fun r =&gt; recordHomologyEquiv so κ D₀.diagram D₀.frame r,
+    fun r =&gt; recordHomologyEquiv so κ D₁.diagram D₁.frame r,
+    fun r j =&gt; map_recordHomologyEquiv_homologyPart so κ D₀.diagram D₀.frame r j,
+    fun r j =&gt; map_recordHomologyEquiv_homologyPart so κ D₁.diagram D₁.frame r j,
+    fun m m' hm hm' =&gt; ?_⟩
+  replace hm := hm.of_isotopicB hCC'
+  replace hm' := hm'.of_isotopicB hCC'.reverse
+  obtain ⟨g, hlab, heuler, hpull⟩ := hC.of_isMovieClosed hP D₀ D₁
+  have h₀ := Link.Isotopy.isTrackOf_track D₀.isotopy D₀.components fun _ _ =&gt; rfl
+  have h₁ := Link.Isotopy.isTrackOf_track D₁.isotopy D₁.components fun _ _ =&gt; rfl
+  exact ClarkMorrisonWalker.leftInverse_of_hasPullback so hκ hpull
+    (hC.1.pullback_one_tracks h₀ h₁ hlab heuler) (hC.1.eulerCharacteristic_tracks h₀ h₁) hm hm'</code></pre></details>
+<p><em>End of the outline for Theorem A.</em> The closure statement holds by <a class="ext" href="../index.html#Bf1217589">[2, Proposition JS 5.33]</a> and <a class="ext" href="../index.html#Bcfa79bad">[2, Proposition JS 5.32]</a>, so <a class="own" href="#r-Bcb8f6a4b">Theorem JS 5.11</a> applies with the comparisons described in Section 5. Of part (4), only the complement \(W\) is still missing. Put \(f=\mathrm{Kh}_r(m)\) and \(f'=\mathrm{Kh}_r(m')\), so that \(f'f=\epsilon\cdot\mathrm{id}\), and both maps preserve the bidegree. One may take \(W\) to be the kernel of \(f'\) on \(H^{r,j}(D_1)\). Indeed, for \(y\in H^{r,j}(D_1)\) the element \(y-\epsilon f(f'(y))\) lies in \(W\), and an element \(f(x)\) of \(W\) satisfies \(\epsilon x=f'(f(x))=0\). This gives the splitting asserted in <a class="own" href="#r-Ba10606b1">Theorem JS 5.3</a>.</p>
+<p><em>End of the outline for Theorem B.</em> Apply Theorem A with \(C\) itself as the ribbon concordance to which \(C\) is isotopic. The movie presenting \(\bar C\) is used only as an auxiliary object and does not appear in the conclusion <a class="own" href="#r-B6a528b8d">Theorem JS 5.4</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-js-chains">[1]</a> sets up links, cobordisms, diagrams and movies, and then Khovanov chains and Bar-Natan's category with the formal bracket. It supplies much of the language of Sections 2 and 3 and all of Section 4. A reader who wants the exact meaning of the hypotheses should begin with the definitions of a cobordism <a class="ext" href="../index.html#B503b9029">[1, Definition JS 1.7]</a> and of a ribbon concordance <a class="ext" href="../index.html#B1b9a9ea8">[1, Definition JS 1.13]</a>.</p>
+<p><a class="ext" href="../index.html#paper-js-disoriented">[3]</a> builds the disoriented complex of a diagram, compares it with the formal bracket, and defines the chain maps and values of movies. It supplies the notions of Section 5, except the disoriented value of a cobordism, and the language in which the exact left inverse over \(\mathbb Z[i]\) is stated. The entry points are the formal comparison <a class="own" href="#r-B59fc98d7">Definition JS 3.71</a> and the value of a movie <a class="ext" href="../index.html#B8b9c84ec">[3, Definition JS 4.10]</a>.</p>
+<p><a class="ext" href="../index.html#paper-js-ribbon">[2]</a> contains the main results and the argument specific to them: graphs of births and saddles, the pullback of polynomials, and the passage from elementary cobordisms to composites. It carries out Sections 6, 7 and 8. The shortest route through it is to read the pullback property <a class="own" href="#r-B843532c9">Definition JS 5.26</a>, then the criterion <a class="own" href="#r-Be1cc3203">Theorem JS 5.10</a>, and then its application to ribbon concordances <a class="own" href="#r-Bcb8f6a4b">Theorem JS 5.11</a>.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Ribbon concordances and Khovanov homology</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-js-chains"><em>Links, cobordisms, Khovanov chains and Bar-Natan's category of cobordisms</em></a></li><li value="2"><a href="../index.html#paper-js-ribbon"><em>Ribbon concordances and the left inverse on Khovanov homology</em></a></li><li value="3"><a href="../index.html#paper-js-disoriented"><em>Disoriented Khovanov homology and chain maps of movies</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bar-natan-tangles-cobordisms">Bar-Natan (2005), Khovanov's homology for tangles and cobordisms. <a href="https://arxiv.org/abs/math/0410495">https://arxiv.org/abs/math/0410495</a></li><li id="lit-clark-morrison-walker-functoriality">Clark, Morrison, Walker (2007), Fixing the functoriality of Khovanov homology. <a href="https://arxiv.org/abs/math/0701339">https://arxiv.org/abs/math/0701339</a></li><li id="lit-khovanov-rozansky-matrix-factorizations-i">Khovanov, Rozansky (2008), Matrix factorizations and link homology. <a href="https://arxiv.org/abs/math/0401268">https://arxiv.org/abs/math/0401268</a></li><li id="lit-levine-zemke-khovanov-homology-ribbon">Levine, Zemke (2019), Khovanov homology and ribbon concordances. <a href="https://arxiv.org/abs/1903.01546">https://arxiv.org/abs/1903.01546</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Levine, Zemke (2019), Khovanov homology and ribbon concordances (left inverse, injectivity and direct summand)</li><li>Jacobsson (2002), An invariant of link cobordisms from Khovanov homology (induced maps unique up to sign)</li><li>Clark, Morrison, Walker (2007), Fixing the functoriality of Khovanov homology (disoriented maps, Khovanov's up to sign)</li><li>Levine, Zemke (2019), Khovanov homology and ribbon concordances (injectivity)</li><li>Jacobsson (2002), An invariant of link cobordisms from Khovanov homology (uniqueness of the induced maps up to sign)</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

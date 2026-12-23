@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Hopf.DrinfeldDoubleInclusion.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Hopf.DrinfeldDoubleInclusion.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Hopf/DrinfeldDoubleInclusion/Statements.lean">Lean file</a></p><section id="Hopf.DrinfeldDouble.centralHopfMonad_iso_doubleMonad"><h2>central Hopf monad of H-mod as the Drinfeld double monad</h2><p class="lean">statement <code>Hopf.DrinfeldDouble.centralHopfMonad_iso_doubleMonad</code></p><p>The central Hopf monad of <code>H</code>-mod is the Drinfeld double. Right half-braidings <code>X ⊗ V ⟶ V ⊗ X</code> are half-braidings of the monoidal opposite of <code>H</code>-mod, where the left dual of <code>Y</code> is the right dual <code>Y∨</code> of <code>H</code>-mod, so that the coends there are <code>∫<sup>Y</sup> Y ⊗ X ⊗ Y∨</code>. These exist; <code>T = D(H) ⊗<sub>H</sub> -</code> is a quasitriangular Hopf monad whose modules are isomorphic to <code>D(H)</code>-mod as a braided category; the central monad is isomorphic to <code>T</code> as a quasitriangular Hopf monad; and <code>V ↦ (V|<sub>H</sub>, γ)</code>, <code>γ<sub>X</sub> (x ⊗ v) = ∑ eⁱ v ⊗ eᵢ x</code>, is a braided isomorphism of <code>D(H)</code>-mod with the centre over vector spaces, compatible with that isomorphism.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-central-hopf-monad-of-h-mod-is-the-drinfeld-doub</dd><dt>First proved or stated (we believe)</dt><dd>Drinfeld (1986), Quantum groups, and Majid (1991), Representations, duals and quantum doubles of monoidal categories (centre as D(H)-mod); Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers (Hopf monad form).</dd></dl><details><summary>Lean code <span class="count">55 lines</span></summary><pre><code>theorem centralHopfMonad_iso_doubleMonad :
+    letI : LeftRigidCategory (FDRep k H) := FDRep.rigidCategory.toLeftRigidCategory
+    letI := MonoidalOpposite.rightRigidCategory (FDRep k H)
+    letI := fdRepBraidedCategory k H
+    Nonempty (Centralizer (FDRep k H)ᴹᵒᵖ) ∧
+    (∃ _ : (doubleMonad k H).IsHopfMonad,
+      (doubleMonad k H).IsRMatrix
+        (FDRep.inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H)) ∧
+      letI := Monad.Algebra.monoidalCategory (T := doubleMonad k H)
+      ∃ b : BraidedCategory (doubleMonad k H).Algebra,
+        (∀ M N : (doubleMonad k H).Algebra,
+          (b.braiding M N).hom.f =
+            FDRep.inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H) M.A N.A ≫
+              (N.a ⊗ₘ M.a)) ∧
+        letI := b
+        let K : FDRep k (DrinfeldDouble k H) ⥤ (doubleMonad k H).Algebra := Monad.comparison
+          (FDRep.induceAdjunction (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H))
+        (∃ G : (doubleMonad k H).Algebra ⥤ FDRep k (DrinfeldDouble k H),
+          K ⋙ G = 𝟭 _ ∧ G ⋙ K = 𝟭 _) ∧
+        ∃ _ : K.Braided,
+          FDRep.underlyingMap (Functor.LaxMonoidal.ε K).f = LinearMap.id ∧
+          ∀ U V, FDRep.underlyingMap (Functor.LaxMonoidal.μ K U V).f = LinearMap.id) ∧
+    ∀ Z : Centralizer (FDRep k H)ᴹᵒᵖ, Nonempty (Unique Z.Structure) ∧
+      ∀ s : Z.Structure, ∃ (_ : s.toMonad.IsHopfMonad)
+        (e : s.toMonad ≅ (doubleMonad k H).mop),
+        s.toMonad.IsRMatrix s.rMatrix ∧
+        Monad.IsQuasitriangularHom e.hom s.rMatrix
+          (fun X Y =&gt; (FDRep.inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H)
+            Y.unmop X.unmop).mop) ∧
+        ∃ (γ : ∀ V, HalfBraiding ((FDRep.restrict
+            (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙ mopFunctor _).obj V))
+          (hγ : ∀ {V W : FDRep k (DrinfeldDouble k H)} (f : V ⟶ W) (Y : (FDRep k H)ᴹᵒᵖ),
+            (FDRep.restrict (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙
+                mopFunctor _).map f ▷ Y ≫ ((γ W).β Y).hom =
+              ((γ V).β Y).hom ≫ Y ◁ (FDRep.restrict
+                (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙ mopFunctor _).map f),
+          (∀ (n : ℕ) (b : Module.Basis (Fin n) k H) (V : FDRep k (DrinfeldDouble k H))
+              (X : (FDRep k H)ᴹᵒᵖ) (x : X.unmop.V) (v : V.V),
+            FDRep.underlyingMap ((γ V).β X).hom.unmop (x ⊗ₜ[k] v) =
+              ∑ i, V.ρ (dualInclusion k H (b.coord i)) v ⊗ₜ[k] X.unmop.ρ (b i) x) ∧
+          (∀ V : FDRep k (DrinfeldDouble k H),
+            e.hom.app ((FDRep.restrict (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H) ⋙
+                mopFunctor _).obj V) ≫
+              ((Monad.comparison (FDRep.induceAdjunction
+                (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H))).obj V).a.mop =
+              Z.centerAction ⟨_, γ V⟩) ∧
+          let F : FDRep k (DrinfeldDouble k H) ⥤ RightCenter (FDRep k H) :=
+            MonoidalOpposite.liftToRightCenter
+              (FDRep.restrict (inrBialgHom k H : H →ₐ[k] DrinfeldDouble k H)) γ hγ
+          (∃ G : RightCenter (FDRep k H) ⥤ FDRep k (DrinfeldDouble k H),
+            F ⋙ G = 𝟭 _ ∧ G ⋙ F = 𝟭 _) ∧
+          ∃ _ : F.Braided,
+            FDRep.underlyingMap (Functor.LaxMonoidal.ε F).unmop.f.unmop = LinearMap.id ∧
+            ∀ U V,
+              FDRep.underlyingMap (Functor.LaxMonoidal.μ F U V).unmop.f.unmop = LinearMap.id := sorry</code></pre></details><details><summary>In English</summary><p>Let k be a field and let H be a finite-dimensional Hopf algebra over k, with k and H in the same universe. Write H-mod for <code>FDRep k H</code>, D(H) for <code>DrinfeldDouble k H</code>, and D(H)-mod for <code>FDRep k (DrinfeldDouble k H)</code>. Give H-mod the left rigid structure from <code>FDRep.rigidCategory</code>, give its monoidal opposite the right rigid structure <code>MonoidalOpposite.rightRigidCategory</code>, and give D(H)-mod the braiding <code>fdRepBraidedCategory</code>. Let T be the monad <code>doubleMonad k H</code> on H-mod. Let R be the family <code>FDRep.inducedRMatrix</code> obtained from <code>inrBialgHom k H</code>, the bialgebra map from H to D(H), and from the universal R-matrix of D(H) given by <code>isUniversalRMatrix_rMatrix</code>. Restriction from D(H)-mod to H-mod is along <code>inrBialgHom k H</code>. Then the following three statements hold.</p><ul><li class="n">(1) The monoidal opposite of H-mod has a <code>Centralizer</code>.</li></ul><ul><li class="n">(2) T is a Hopf monad, and R is an R-matrix for T. With the monoidal structure <code>Monad.Algebra.monoidalCategory</code> on T-algebras, there is a braiding on T-algebras with the following properties. For all T-algebras M and N, the underlying morphism of the braiding of M and N is R at the underlying objects of M and N, followed by the tensor product of the action of N with the action of M. Let K be the comparison functor from D(H)-mod to T-algebras for the adjunction <code>FDRep.induceAdjunction</code> along <code>inrBialgHom k H</code>. There is a functor G in the other direction such that both composites of K and G are equal to identity functors. Also, K has a braided monoidal structure whose unit map and tensor maps all have the identity as underlying linear map.</li></ul><ul><li class="n">(3) Let Z be any <code>Centralizer</code> of the monoidal opposite of H-mod. Then Z has exactly one <code>Structure</code>. For every such structure s, the monad <code>s.toMonad</code> is a Hopf monad, and there is an isomorphism of monads e from <code>s.toMonad</code> to the monoidal opposite <code>(doubleMonad k H).mop</code> of T, such that (a) to (c) hold.</li></ul><ul><li class="n">(a) <code>s.rMatrix</code> is an R-matrix for <code>s.toMonad</code>.</li></ul><ul><li class="n">(b) The forward map of e is a quasitriangular homomorphism (<code>Monad.IsQuasitriangularHom</code>) with respect to <code>s.rMatrix</code> and the family that sends X and Y to the monoidal opposite of R at the objects of H-mod underlying Y and X, in that order.</li></ul><ul><li class="n">(c) There is a choice, for each V in D(H)-mod, of a half-braiding gamma<sub>V</sub> on the restriction of V to H, viewed in the monoidal opposite of H-mod. This choice is natural in V: it commutes with the restrictions of all morphisms of D(H)-mod. It has the following further properties.</li></ul><ul><li>Formula: for every natural number n, every basis b<sub>i</sub> of H over k indexed by <code>Fin n</code>, every V in D(H)-mod, every X in the monoidal opposite of H-mod, every x in X and every v in V, the underlying linear map of gamma<sub>V</sub> at X sends x ⊗ v to the sum over i of (b<sup>i</sup> v) ⊗ (b<sub>i</sub> x). Here b<sup>i</sup> is the i-th coordinate functional of the basis, acting on V through <code>dualInclusion k H</code>.</li></ul><ul><li>Compatibility with e: for every V in D(H)-mod, the component of the forward map of e at the restriction of V, followed by the monoidal opposite of the action map of the T-algebra K(V), equals <code>Z.centerAction</code> of the restriction of V equipped with gamma<sub>V</sub>.</li></ul><ul><li>Isomorphism with the centre: let F be the functor from D(H)-mod to <code>RightCenter (FDRep k H)</code> that <code>MonoidalOpposite.liftToRightCenter</code> builds from restriction and gamma. There is a functor in the other direction whose composites with F, in both orders, are equal to identity functors. Also, F has a braided monoidal structure whose unit map and tensor maps all have the identity as underlying linear map.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/hopf-monad-centre.html">Bruguières–Virelizier central Hopf monad and the categorical centre</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

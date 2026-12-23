@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Surface.HandleCurves</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Surface.HandleCurves</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Surface/HandleCurves.lean">Lean file</a></p><section id="Surface.IsHandleCurves"><h2>handle curves on a closed surface of genus n + 1</h2><p class="lean">definition <code>Surface.IsHandleCurves</code></p><p>The subsets <code>a j</code>, <code>b j</code>, <code>e j</code> for the <code>n + 1</code> handles and <code>c j</code> for the <code>n</code> pairs of neighbours are <b>handle curves</b> on the closed surface <code>X</code> of genus <code>n + 1</code>: simple closed curves, the meridians <code>a j</code> and <code>e j</code> crossing the loop <code>b j</code> once, the joining curve <code>c j</code> crossing <code>b j</code> and <code>b (j + 1)</code> once, all other pairs disjoint, except that <code>e 0 = a 0</code>. Either side of the handles is a row of pants: <code>a j</code>, <code>c j</code> and <code>a (j + 1)</code>, and likewise <code>e j</code>, <code>c j</code> and <code>e (j + 1)</code>, cut off a piece that none of the meridians and joining curves meets.</p><p>The figure is drawn on a surface with a hole, at the end beyond the last handle. On the closed surface the two meridians of the last handle are one up to isotopy, the relation (G) that the source adds for closed surfaces, and so may here be two parallel curves; in particular so for two handles. At a handle between the first and the last the two rows of pants keep them apart.</p><dl><dt>See more</dt><dd><a href="../s/lyubashenko-invariants-mcg.html">Lyubashenko (1995)</a> p.45; <a href="../s/lyubashenko-invariants-mcg.html">Lyubashenko (1995)</a> p.48</dd><dt>Convention</dt><dd>read on the closed surface of 6.4.2, where relation (G) makes the last handle's meridians isotopic, so parallel for two handles; <code>a</code>, <code>b</code>, <code>c</code>, <code>e</code> are Figure 2's <code>d</code>, <code>b</code>, <code>a</code>, <code>e</code>, counted from <code>0</code>; a figure up to homeomorphism is given by crossings and pieces cut off; curves are unoriented sets.</dd></dl><details><summary>Lean code <span class="count">38 lines</span></summary><pre><code>structure IsHandleCurves (a b : Fin (n + 1) → Set X) (c : Fin n → Set X)
+    (e : Fin (n + 1) → Set X) : Prop where
+  /-- The surface is closed of genus `n + 1`. -/
+  isOfType : IsOfType X (n + 1) 0 0
+  /-- The meridians on the first side and the loops are simple closed curves. -/
+  isSimpleClosedCurve_ab : ∀ j, IsSimpleClosedCurve (a j) ∧ IsSimpleClosedCurve (b j)
+  /-- The joining curves are simple closed curves. -/
+  isSimpleClosedCurve_c : ∀ j, IsSimpleClosedCurve (c j)
+  /-- The meridians on the second side are simple closed curves. -/
+  isSimpleClosedCurve_e : ∀ j, IsSimpleClosedCurve (e j)
+  /-- The first handle has one meridian. -/
+  e_zero : e 0 = a 0
+  /-- A meridian crosses its loop once. -/
+  crossOnce_ab : ∀ j, CrossOnce (a j) (b j)
+  /-- A meridian of the second side crosses its loop once. -/
+  crossOnce_eb : ∀ j, CrossOnce (e j) (b j)
+  /-- A joining curve crosses the loops of its two handles once. -/
+  crossOnce_cb : ∀ j, CrossOnce (c j) (b j.castSucc) ∧ CrossOnce (c j) (b j.succ)
+  /-- Curves of two different handles are disjoint. -/
+  disjoint_handles : ∀ j j', j ≠ j' →
+    Disjoint (a j) (a j') ∧ Disjoint (a j) (b j') ∧ Disjoint (b j) (b j') ∧
+      Disjoint (e j) (a j') ∧ Disjoint (e j) (b j') ∧ Disjoint (e j) (e j')
+  /-- The two meridians of a later handle are disjoint. -/
+  disjoint_ae : ∀ j, j ≠ 0 → Disjoint (a j) (e j)
+  /-- A joining curve misses the meridians and the other loops. -/
+  disjoint_c : ∀ j, (∀ j', Disjoint (c j) (a j') ∧ Disjoint (c j) (e j')) ∧
+    ∀ j', j' ≠ j.castSucc → j' ≠ j.succ → Disjoint (c j) (b j')
+  /-- Two joining curves are disjoint. -/
+  disjoint_cc : ∀ j j', j ≠ j' → Disjoint (c j) (c j')
+  /-- Neighbouring meridians on the first side and their joining curve cut off a piece met by no
+  meridian and no joining curve. -/
+  pants_a : ∀ j : Fin n, ∃ x ∉ a j.castSucc ∪ c j ∪ a j.succ,
+    Disjoint (connectedComponentIn (a j.castSucc ∪ c j ∪ a j.succ)ᶜ x)
+      ((⋃ i, a i ∪ e i) ∪ ⋃ i, c i)
+  /-- The same on the second side. -/
+  pants_e : ∀ j : Fin n, ∃ x ∉ e j.castSucc ∪ c j ∪ e j.succ,
+    Disjoint (connectedComponentIn (e j.castSucc ∪ c j ∪ e j.succ)ᶜ x)
+      ((⋃ i, a i ∪ e i) ∪ ⋃ i, c i)</code></pre></details><details><summary>In English</summary><p>Let X be a topological space and n a natural number. Let <code>a j</code>, <code>b j</code> and <code>e j</code> be subsets of X for j from 0 to n, and let <code>c j</code> be subsets of X for j from 0 to n - 1. <code>IsHandleCurves a b c e</code> is the proposition that all of the following hold. X is a closed surface of genus n + 1, stated as <code>IsOfType X (n + 1) 0 0</code>. Every <code>a j</code>, <code>b j</code>, <code>c j</code> and <code>e j</code> is a simple closed curve. The sets <code>e 0</code> and <code>a 0</code> are equal. For every j from 0 to n, <code>a j</code> and <code>b j</code> cross once, and <code>e j</code> and <code>b j</code> cross once, in the sense of <code>CrossOnce</code>. For every j from 0 to n - 1, <code>c j</code> crosses each of <code>b j</code> and <code>b (j + 1)</code> once, in the same sense. For any two different indices j and j' from 0 to n, each of <code>a j</code>, <code>b j</code> and <code>e j</code> is disjoint from each of <code>a j&#x27;</code>, <code>b j&#x27;</code> and <code>e j&#x27;</code>. For every nonzero j, <code>a j</code> and <code>e j</code> are disjoint. Each <code>c j</code> is disjoint from every <code>a j&#x27;</code>, from every <code>e j&#x27;</code>, and from every <code>b j&#x27;</code> with j' different from j and j + 1. The sets <code>c j</code> and <code>c j&#x27;</code> are disjoint whenever j and j' are different. For every j from 0 to n - 1, some connected component of the complement of the union of <code>a j</code>, <code>c j</code> and <code>a (j + 1)</code> is disjoint from all the sets <code>a i</code>, <code>e i</code> and <code>c i</code>. Likewise, for every such j, some connected component of the complement of the union of <code>e j</code>, <code>c j</code> and <code>e (j + 1)</code> is disjoint from all the sets <code>a i</code>, <code>e i</code> and <code>c i</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

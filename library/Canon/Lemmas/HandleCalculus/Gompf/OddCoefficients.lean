@@ -1,0 +1,268 @@
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Localization.Submodule
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.ZMod
+
+/-!
+# Coefficients for a pair of anticommuting loops
+
+Two loops `x`, `y` around which coefficients are to change by anticommuting units need a ring that
+is not commutative. On the double cover that unwraps `y`, commutative coefficients suffice: there
+`x` acts by a unit `t`, on the other sheet by `-t`, and the square of `y` by a unit `c`. For every
+prime number `p` we construct such a ring that is a discrete valuation ring with uniformizer `p`,
+namely the Laurent polynomials in two variables localised at `p`.
+
+## Main results
+
+* `exists_ring_neg`: the ring of Laurent polynomials and its localisations, with the automorphism
+  that inverts `t` and `c`, and the automorphism `σ` that changes the sign of `t`. No `σ a * a` is
+  congruent to `c` modulo `p`.
+-/
+
+open LaurentPolynomial
+open scoped Polynomial
+
+section
+
+open Polynomial
+
+namespace LaurentPolynomial
+
+variable {k : Type*} [CommRing k]
+
+/-- Two homomorphisms of Laurent polynomials are equal if they agree on the coefficients and on the
+variable. -/
+theorem ringHom_ext {S : Type*} [CommRing S] {f g : k[T;T⁻¹] →+* S} (hC : ∀ a, f (C a) = g (C a))
+    (hT : f (T 1) = g (T 1)) : f = g := by
+  refine IsLocalization.ringHom_ext (Submonoid.powers (X : k[X]))
+    (Polynomial.ringHom_ext (fun a ↦ ?_) ?_)
+  · simpa [algebraMap_eq_toLaurent] using hC a
+  · simpa [algebraMap_eq_toLaurent] using hT
+
+/-- The variable of Laurent polynomials can change its sign. -/
+theorem exists_ringEquiv_neg (k : Type*) [CommRing k] :
+    ∃ e : k[T;T⁻¹] ≃+* k[T;T⁻¹], (∀ a, e (C a) = C a) ∧ e (T 1) = -T 1 := by
+  let u : k[T;T⁻¹]ˣ := -((isUnit_T 1).unit : k[T;T⁻¹]ˣ)
+  have hu : eval₂ C u (T 1) = -T 1 := by simp [u]
+  have h : (eval₂ C u).comp (eval₂ C u) = RingHom.id k[T;T⁻¹] :=
+    ringHom_ext (fun a ↦ by simp) (by rw [RingHom.comp_apply, hu, map_neg, hu, neg_neg]; rfl)
+  exact ⟨RingEquiv.ofRingHom (eval₂ C u) (eval₂ C u) h h, eval₂_C C u, hu⟩
+
+/-- The variable is not a quotient of values of the norm of an automorphism of the coefficients. -/
+theorem map_mul_self_ne [IsDomain k] (s : k ≃+* k) (f g : k[T;T⁻¹]) (hg : g ≠ 0) :
+    AddMonoidAlgebra.mapRingEquiv ℤ s f * f ≠
+      T 1 * (AddMonoidAlgebra.mapRingEquiv ℤ s g * g) := by
+  intro h
+  obtain ⟨m, f', hf'⟩ := exists_T_pow f
+  obtain ⟨n, g', hg'⟩ := exists_T_pow g
+  have hsT : ∀ m, AddMonoidAlgebra.mapRingEquiv ℤ s (T m) = T m := fun m ↦ by
+    rw [T, AddMonoidAlgebra.mapRingEquiv_single, map_one]
+  have hs : ∀ q : k[X], AddMonoidAlgebra.mapRingEquiv ℤ s (toLaurent q) =
+      toLaurent (q.map (s : k →+* k)) := fun q ↦ by
+    refine DFunLike.congr_fun (f := (AddMonoidAlgebra.mapRingEquiv ℤ s : k[T;T⁻¹] →+*
+      k[T;T⁻¹]).comp toLaurent) (g := toLaurent.comp (mapRingHom (s : k →+* k)))
+      (Polynomial.ringHom_ext (fun a ↦ ?_) ?_) q
+    · rw [RingHom.comp_apply, RingHom.comp_apply, toLaurent_C, coe_mapRingHom, map_C, toLaurent_C]
+      exact AddMonoidAlgebra.mapRingEquiv_single ..
+    · simp [hsT]
+  have h1 : f'.map (s : k →+* k) * f' * X ^ (n + n) =
+      X ^ (m + m + 1) * (g'.map (s : k →+* k) * g') := by
+    apply toLaurent_injective
+    simp only [map_mul, map_pow, toLaurent_X, ← hs, hf', hg', hsT, T_pow]
+    calc _ = AddMonoidAlgebra.mapRingEquiv ℤ s f * f * (T m * T m * T (↑(n + n) * 1)) := by ring
+      _ = AddMonoidAlgebra.mapRingEquiv ℤ s g * g * (T 1 * T m * T m * T (↑(n + n) * 1)) := by
+        rw [h]; ring
+      _ = AddMonoidAlgebra.mapRingEquiv ℤ s g * g * (T (↑(m + m + 1) * 1) * T n * T n) := by
+        simp only [← T_add]
+        congr 2
+        push_cast
+        ring
+      _ = _ := by ring
+  have hg0 : g' ≠ 0 := by
+    rw [← toLaurent_ne_zero, hg']
+    exact mul_ne_zero hg (isUnit_T _).ne_zero
+  have hf0 : f' ≠ 0 := by
+    rintro rfl
+    rw [mul_zero, zero_mul] at h1
+    exact mul_ne_zero (pow_ne_zero _ X_ne_zero) (mul_ne_zero
+      ((Polynomial.map_ne_zero_iff s.injective).2 hg0) hg0) h1.symm
+  have hs0 : ∀ q : k[X], (q.map (s : k →+* k)).natDegree = q.natDegree := fun q ↦
+    natDegree_map_eq_of_injective s.injective q
+  have hs1 : ∀ q : k[X], q ≠ 0 → q.map (s : k →+* k) ≠ 0 := fun q hq ↦
+    (Polynomial.map_ne_zero_iff s.injective).2 hq
+  have h2 := congrArg natDegree h1
+  rw [natDegree_mul (mul_ne_zero (hs1 f' hf0) hf0) (pow_ne_zero _ X_ne_zero),
+    natDegree_mul (hs1 f' hf0) hf0,
+    natDegree_mul (pow_ne_zero _ X_ne_zero) (mul_ne_zero (hs1 g' hg0) hg0),
+    natDegree_mul (hs1 g' hg0) hg0, hs0, hs0, natDegree_X_pow, natDegree_X_pow] at h2
+  omega
+
+end LaurentPolynomial
+
+end
+
+namespace AddMonoidAlgebra
+
+/-- The kernel of a change of coefficients whose kernel is generated by one element. -/
+theorem ker_mapRingHom {R S M : Type*} [CommRing R] [CommRing S] [AddMonoid M] (f : R →+* S)
+    {a : R} (ha : RingHom.ker f = Ideal.span {a}) :
+    RingHom.ker (mapRingHom M f) = Ideal.span {single 0 a} := by
+  refine le_antisymm (fun x hx ↦ ?_) (Ideal.span_le.2 (Set.singleton_subset_iff.2 ?_))
+  · have h1 : ∀ m, ∃ b, b * a = x.coeff m := fun m ↦ by
+      rw [← Ideal.mem_span_singleton', ← ha, RingHom.mem_ker, ← coeff_mapRingHom,
+        RingHom.mem_ker.1 hx]
+      rfl
+    choose b hb using h1
+    refine Ideal.mem_span_singleton'.2 ⟨∑ m ∈ x.coeff.support, single m (b m), ?_⟩
+    rw [Finset.sum_mul]
+    simp only [single_mul_single, add_zero, hb]
+    classical
+    ext m
+    simpa [Finsupp.single_apply] using Eq.symm
+  · rw [SetLike.mem_coe, RingHom.mem_ker, mapRingHom_single, RingHom.mem_ker.1
+      (ha ▸ Ideal.mem_span_singleton_self a), single_zero]
+
+end AddMonoidAlgebra
+
+/-- **Theorem.** There is a noetherian domain `S` of characteristic zero in which `2` is no unit,
+with two units `t` and `c`, an automorphism `τ` that inverts both, and an automorphism `σ` that
+fixes `c` and changes the sign of `t`. For every prime number `p` it is contained in a discrete
+valuation ring `R` with uniformizer `p` and the same fractions, to which the automorphisms extend
+and in which `c` is no norm modulo `p`. -/
+theorem exists_ring_neg : ∃ (S : Type) (_ : CommRing S) (_ : IsDomain S) (_ : IsNoetherianRing S)
+    (_ : CharZero S) (t c : Sˣ) (τ σ : S ≃+* S), ¬ IsUnit (2 : S) ∧
+      τ t = t⁻¹ ∧ τ c = c⁻¹ ∧ σ t = -t ∧ σ c = c ∧
+      ∀ p : ℕ, p.Prime → ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R)
+        (_ : IsDiscreteValuationRing R) (φ : S →+* R) (τ' σ' : R ≃+* R), Irreducible (p : R) ∧
+          Function.Injective φ ∧ (∀ x, ∃ a s, s ≠ 0 ∧ φ s * x = φ a) ∧
+          (∀ a, τ' (φ a) = φ (τ a)) ∧ (∀ a, σ' (φ a) = φ (σ a)) ∧
+          ∀ x, IsUnit (φ c - σ' x * x) := by
+  have hS : IsNoetherianRing ℤ[T;T⁻¹][T;T⁻¹] := by
+    have h1 : IsNoetherianRing ℤ[T;T⁻¹] :=
+      IsLocalization.isNoetherianRing (Submonoid.powers (Polynomial.X : ℤ[X])) _ inferInstance
+    exact IsLocalization.isNoetherianRing (Submonoid.powers (Polynomial.X : ℤ[T;T⁻¹][X])) _
+      inferInstance
+  obtain ⟨s₀, hs₀, hs₀T⟩ := exists_ringEquiv_neg ℤ
+  let s : ℤ[T;T⁻¹][T;T⁻¹] ≃+* ℤ[T;T⁻¹][T;T⁻¹] := AddMonoidAlgebra.mapRingEquiv ℤ s₀
+  let i : ℤ[T;T⁻¹][T;T⁻¹] ≃+* ℤ[T;T⁻¹][T;T⁻¹] :=
+    (AddMonoidAlgebra.mapRingEquiv ℤ (invert : ℤ[T;T⁻¹] ≃ₐ[ℤ] ℤ[T;T⁻¹]).toRingEquiv).trans
+      (invert : ℤ[T;T⁻¹][T;T⁻¹] ≃ₐ[ℤ[T;T⁻¹]] ℤ[T;T⁻¹][T;T⁻¹]).toRingEquiv
+  let t : ℤ[T;T⁻¹][T;T⁻¹]ˣ := ((isUnit_T (R := ℤ) 1).map (C : _ →+* ℤ[T;T⁻¹][T;T⁻¹])).unit
+  let c : ℤ[T;T⁻¹][T;T⁻¹]ˣ := (isUnit_T (R := ℤ[T;T⁻¹]) 1).unit
+  have hC : ∀ (e : ℤ[T;T⁻¹] ≃+* ℤ[T;T⁻¹]) x, AddMonoidAlgebra.mapRingEquiv ℤ e (C x) = C (e x) :=
+    fun e x ↦ AddMonoidAlgebra.mapRingEquiv_single e x 0
+  have hT : ∀ (e : ℤ[T;T⁻¹] ≃+* ℤ[T;T⁻¹]) m, AddMonoidAlgebra.mapRingEquiv ℤ e (T m) = T m :=
+    fun e m ↦ by rw [T, AddMonoidAlgebra.mapRingEquiv_single, map_one]
+  have haug : ∀ n : ℕ, eval₂ (eval₂ (RingHom.id ℤ) 1) 1 (n : ℤ[T;T⁻¹][T;T⁻¹]) = n :=
+    map_natCast _
+  have h0 : CharZero ℤ[T;T⁻¹][T;T⁻¹] := ⟨fun m n h ↦ by
+    exact_mod_cast (haug m).symm.trans ((congrArg _ h).trans (haug n))⟩
+  refine ⟨ℤ[T;T⁻¹][T;T⁻¹], inferInstance, inferInstance, hS, h0, t, c, i, s, fun h ↦ ?_, ?_, ?_, ?_,
+    hT s₀ 1, fun p hp ↦ ?_⟩
+  · have h1 := h.map (eval₂ (eval₂ (RingHom.id ℤ) 1) 1)
+    rw [map_ofNat, Int.isUnit_iff] at h1
+    omega
+  · refine (Units.inv_eq_of_mul_eq_one_right ?_).symm
+    have h1 : i (C (T 1)) = C (T (-1)) := by
+      change invert (AddMonoidAlgebra.mapRingEquiv ℤ _ (C (T 1))) = _
+      rw [hC, invert_C]
+      exact congrArg C (invert_T 1)
+    change C (T 1) * i (C (T 1)) = 1
+    rw [h1, ← map_mul, ← T_add, add_neg_cancel, T_zero, map_one]
+  · refine (Units.inv_eq_of_mul_eq_one_right ?_).symm
+    have h1 : i (T 1) = T (-1) := by
+      change invert (AddMonoidAlgebra.mapRingEquiv ℤ _ (T 1)) = _
+      rw [hT, invert_T]
+    change T 1 * i (T 1) = 1
+    rw [h1, ← T_add, add_neg_cancel, T_zero]
+  · change s (C (T 1)) = -(C (T 1) : ℤ[T;T⁻¹][T;T⁻¹])
+    rw [← map_neg, ← hs₀T]
+    exact hC s₀ (T 1)
+  have := Fact.mk hp
+  let φ : ℤ[T;T⁻¹][T;T⁻¹] →+* (ZMod p)[T;T⁻¹][T;T⁻¹] := AddMonoidAlgebra.mapRingHom ℤ
+    (AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p)))
+  let P := RingHom.ker φ
+  have : P.IsPrime := RingHom.ker_isPrime φ
+  have hP : P = Ideal.span {(p : ℤ[T;T⁻¹][T;T⁻¹])} :=
+    AddMonoidAlgebra.ker_mapRingHom _
+      (AddMonoidAlgebra.ker_mapRingHom _ (ZMod.ker_intCastRingHom p))
+  let R := Localization.AtPrime P
+  let a := algebraMap ℤ[T;T⁻¹][T;T⁻¹] R
+  have ha : Function.Injective a := IsLocalization.injective R P.primeCompl_le_nonZeroDivisors
+  have hM : ∀ e : ℤ[T;T⁻¹][T;T⁻¹] ≃+* ℤ[T;T⁻¹][T;T⁻¹],
+      P.primeCompl.map e.toMonoidHom = P.primeCompl := by
+    intro e
+    have he : ∀ x, e x ∈ P ↔ x ∈ P := fun x ↦ by
+      rw [hP, Ideal.mem_span_singleton, Ideal.mem_span_singleton]
+      nth_rw 1 [← map_natCast e p]
+      exact map_dvd_iff e
+    ext x
+    refine ⟨?_, fun hx ↦ ⟨e.symm x, fun h ↦ hx ?_, e.apply_symm_apply x⟩⟩
+    · rintro ⟨y, hy, rfl⟩
+      exact fun h ↦ hy ((he y).1 h)
+    · rw [← e.apply_symm_apply x]
+      exact (he _).2 h
+  have hN : IsNoetherianRing R := IsLocalization.isNoetherianRing P.primeCompl _ hS
+  have hmax : IsLocalRing.maximalIdeal R = Ideal.span {(p : R)} := by
+    refine Localization.AtPrime.map_eq_maximalIdeal.symm.trans
+      ((congrArg (Ideal.map (algebraMap _ R)) hP).trans ?_)
+    rw [Ideal.map_span, Set.image_singleton, map_natCast]
+  have hp0 : (p : R) ≠ 0 := by
+    rw [← map_natCast a]
+    exact (map_ne_zero_iff a ha).2 (Nat.cast_ne_zero.2 hp.ne_zero)
+  have hR : IsDiscreteValuationRing R := by
+    have h1 : ¬ IsField R := fun h ↦ hp0 (by
+      rw [IsLocalRing.isField_iff_maximalIdeal_eq, hmax, Ideal.span_singleton_eq_bot] at h
+      exact h)
+    have h2 := (IsDiscreteValuationRing.TFAE R h1).out 0 4
+    exact h2.2 ⟨⟨(p : R), hmax⟩⟩
+  obtain ⟨e₀, he₀, he₀T⟩ := exists_ringEquiv_neg (ZMod p)
+  have hφT : φ (T 1) = T 1 := by
+    change AddMonoidAlgebra.mapRingHom ℤ _ (T 1) = _
+    exact (AddMonoidAlgebra.mapRingHom_single _ _ _).trans
+      (congrArg (AddMonoidAlgebra.single 1) (map_one _))
+  have hφ : ∀ x, φ (s x) = AddMonoidAlgebra.mapRingEquiv ℤ e₀ (φ x) := by
+    have h1 : (AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p))).comp
+        (s₀ : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹]) = (e₀ : (ZMod p)[T;T⁻¹] →+* (ZMod p)[T;T⁻¹]).comp
+          (AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p))) := by
+      refine ringHom_ext (fun b ↦ ?_) ?_
+      · have h2 : AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p)) (C b) = C (b : ZMod p) :=
+          AddMonoidAlgebra.mapRingHom_single _ _ _
+        simp only [RingHom.comp_apply, RingHom.coe_coe, hs₀, h2, he₀]
+      · have h2 : AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p)) (T 1) = T 1 :=
+          (AddMonoidAlgebra.mapRingHom_single _ _ _).trans
+            (congrArg (AddMonoidAlgebra.single 1) (map_one _))
+        simp only [RingHom.comp_apply, RingHom.coe_coe, hs₀T, h2, he₀T, map_neg]
+    intro x
+    ext m : 1
+    rw [AddMonoidAlgebra.coeff_mapRingEquiv, AddMonoidAlgebra.coeff_mapRingHom,
+      AddMonoidAlgebra.coeff_mapRingEquiv, AddMonoidAlgebra.coeff_mapRingHom]
+    exact DFunLike.congr_fun h1 _
+  let σ : R ≃+* R := IsLocalization.ringEquivOfRingEquiv R R s (hM s)
+  have hσ : ∀ x, σ (a x) = a (s x) := IsLocalization.ringEquivOfRingEquiv_eq (hM s)
+  refine ⟨R, inferInstance, inferInstance, hR, a, IsLocalization.ringEquivOfRingEquiv R R i (hM i),
+    σ, (IsDiscreteValuationRing.irreducible_iff_uniformizer _).2 hmax, ha, fun x ↦ ?_,
+    IsLocalization.ringEquivOfRingEquiv_eq (hM i), hσ, fun x ↦ ?_⟩
+  · obtain ⟨f, ⟨g, hg⟩, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl x
+    exact ⟨f, g, fun h ↦ hg (h ▸ P.zero_mem), IsLocalization.mk'_spec' R f ⟨g, hg⟩⟩
+  · obtain ⟨f, ⟨g, hg⟩, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl x
+    have h1 : IsUnit (a (T 1 * (s g * g) - s f * f)) := by
+      rw [IsLocalization.AtPrime.isUnit_to_map_iff R P]
+      intro h
+      refine map_mul_self_ne e₀ (φ f) (φ g) hg (sub_eq_zero.1 ?_).symm
+      rw [← hφ, ← hφ, ← map_mul, ← map_mul, ← hφT, ← map_mul, ← map_sub]
+      exact h
+    have h2 : a (T 1 * (s g * g) - s f * f) = (a c - σ (IsLocalization.mk' R f ⟨g, hg⟩) *
+        IsLocalization.mk' R f ⟨g, hg⟩) * (σ (a g) * a g) := by
+      have h3 : IsLocalization.mk' R f ⟨g, hg⟩ * a g = a f := IsLocalization.mk'_spec R f ⟨g, hg⟩
+      have h4 := congrArg σ h3
+      rw [map_mul] at h4
+      rw [map_sub, map_mul, map_mul, map_mul, ← hσ, ← hσ, ← h4, ← h3]
+      change a (T 1) * _ - _ = (a (T 1) - _) * _
+      ring
+    rw [h2] at h1
+    exact isUnit_of_mul_isUnit_left h1

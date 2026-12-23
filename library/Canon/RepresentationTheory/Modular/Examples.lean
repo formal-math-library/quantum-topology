@@ -1,0 +1,10 @@
+import Canon.CategoryTheory.Abelian.LocallyFinite.Socle
+import Canon.CategoryTheory.Monoidal.Semisimplification
+import Canon.CategoryTheory.Monoidal.Action.VecG
+import Mathlib.Algebra.Category.FGModuleCat.Abelian
+import Mathlib.CategoryTheory.Action.Limits
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import Mathlib.RepresentationTheory.FDRep

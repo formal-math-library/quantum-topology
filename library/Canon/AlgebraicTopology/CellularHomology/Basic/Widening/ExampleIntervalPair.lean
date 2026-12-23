@@ -1,0 +1,158 @@
+import Canon.AlgebraicTopology.CellularHomology.Basic
+import Mathlib.Algebra.Homology.Double
+import Mathlib.Algebra.Homology.SingleHomology
+
+open CategoryTheory Limits
+
+namespace IntervalPairExample
+
+/-- The cellular `0`-chains of the interval: the free abelian group `ℤ²` on the two vertices. -/
+abbrev vertexChains : ModuleCat.{0} ℤ := ModuleCat.of ℤ (Fin 2 → ℤ)
+
+/-- The cellular `1`-chains of the interval: the free abelian group `ℤ` on the one edge. -/
+abbrev edgeChains : ModuleCat.{0} ℤ := ModuleCat.of ℤ ℤ
+
+/-- The cellular boundary `∂ : ℤ → ℤ²`, `e ↦ v₁ - v₀`, that is `n ↦ (-n, n)`. -/
+noncomputable def boundary : edgeChains ⟶ vertexChains :=
+  ModuleCat.ofHom (LinearMap.toSpanSingleton ℤ (Fin 2 → ℤ) ![-1, 1])
+
+/-- In chain complexes indexed downwards by `ℤ`, degree `1` maps to degree `0`. -/
+theorem rel_one_zero : (ComplexShape.down ℤ).Rel 1 0 := by simp
+
+/-- The cellular chain complex `C_*(D¹)`: `ℤ --∂--> ℤ²` in degrees `1`, `0`, zero elsewhere. -/
+noncomputable abbrev intervalChains : ChainComplex (ModuleCat.{0} ℤ) ℤ :=
+  HomologicalComplex.double boundary rel_one_zero
+
+/-- The cellular chain complex `C_*(S⁰)` of the two endpoints: `ℤ²` in degree `0`. -/
+noncomputable abbrev endpointChains : ChainComplex (ModuleCat.{0} ℤ) ℤ :=
+  (HomologicalComplex.single (ModuleCat.{0} ℤ) (ComplexShape.down ℤ) 0).obj vertexChains
+
+/-- The chain map `C_*(S⁰) → C_*(D¹)` of the subcomplex inclusion: the identity of `ℤ²` in
+degree `0`. -/
+noncomputable def incl : endpointChains ⟶ intervalChains :=
+  HomologicalComplex.mkHomFromSingle
+    (HomologicalComplex.doubleXIso₁ boundary rel_one_zero one_ne_zero).inv fun k _ ↦ by
+      rw [HomologicalComplex.double_d_eq_zero₀ boundary rel_one_zero 0 k zero_ne_one, comp_zero]
+
+/-- The inclusion in degree `0`, through the identifications of both sides with `ℤ²`. -/
+theorem incl_f_zero : incl.f 0 =
+    (HomologicalComplex.singleObjXSelf (ComplexShape.down ℤ) 0 vertexChains).hom ≫
+      (HomologicalComplex.doubleXIso₁ boundary rel_one_zero one_ne_zero).inv :=
+  HomologicalComplex.mkHomFromSingle_f _ _
+
+/-- The inclusion of the endpoints is a monomorphism of chain complexes: `S⁰` is a genuine
+subcomplex of `D¹`. -/
+theorem mono_incl : Mono incl := by
+  refine HomologicalComplex.mono_of_mono_f incl fun n ↦ ?_
+  by_cases hn : n = 0
+  · subst hn
+    rw [incl_f_zero]
+    infer_instance
+  · exact mono_of_source_iso_zero _
+      (HomologicalComplex.isZero_single_obj_X _ 0 vertexChains n hn).isoZero
+
+/-- The complex `ℤ[1]`: the group `ℤ` placed in degree `1`. -/
+noncomputable abbrev edgeComplex : ChainComplex (ModuleCat.{0} ℤ) ℤ :=
+  (HomologicalComplex.single (ModuleCat.{0} ℤ) (ComplexShape.down ℤ) 1).obj edgeChains
+
+/-- The projection `C_*(D¹) → ℤ[1]`: the identity of `ℤ` in degree `1`, zero in degree `0`. -/
+noncomputable def proj : intervalChains ⟶ edgeComplex :=
+  HomologicalComplex.mkHomFromDouble rel_one_zero one_ne_zero
+    (HomologicalComplex.singleObjXSelf (ComplexShape.down ℤ) 1 edgeChains).inv 0
+    (by simp) (by simp)
+
+/-- The projection kills the endpoints. -/
+theorem incl_proj : incl ≫ proj = 0 :=
+  HomologicalComplex.from_single_hom_ext
+    ((HomologicalComplex.isZero_single_obj_X _ 1 edgeChains 0 zero_ne_one).eq_of_tgt _ _)
+
+/-- A chain map out of `C_*(D¹)` that kills the endpoints vanishes on `C₀(D¹) = ℤ²`. -/
+theorem f_zero_eq_zero {T : ChainComplex (ModuleCat.{0} ℤ) ℤ} (g : intervalChains ⟶ T)
+    (hg : incl ≫ g = 0) : g.f 0 = 0 := by
+  have h := congrArg (fun φ ↦ HomologicalComplex.Hom.f φ 0) hg
+  simp only [HomologicalComplex.comp_f, incl_f_zero, HomologicalComplex.zero_f_apply,
+    Category.assoc] at h
+  have h' := (cancel_epi _).1 (h.trans (comp_zero).symm)
+  exact (cancel_epi _).1 (h'.trans (comp_zero).symm)
+
+/-- The map `ℤ[1] → T` induced by a chain map out of `C_*(D¹)` that kills the endpoints. -/
+noncomputable def descOf {T : ChainComplex (ModuleCat.{0} ℤ) ℤ} (g : intervalChains ⟶ T)
+    (hg : incl ≫ g = 0) : edgeComplex ⟶ T :=
+  HomologicalComplex.mkHomFromSingle
+    ((HomologicalComplex.doubleXIso₀ boundary rel_one_zero).inv ≫ g.f 1) fun k hk ↦ by
+      obtain rfl : k = 0 := by simp only [ComplexShape.down_Rel] at hk; omega
+      rw [Category.assoc, g.comm, HomologicalComplex.double_d boundary rel_one_zero one_ne_zero,
+        f_zero_eq_zero g hg]
+      simp only [comp_zero]
+
+/-- `ℤ[1]`, with the projection, is a cokernel of the inclusion `C_*(S⁰) → C_*(D¹)`. -/
+noncomputable def isColimitCofork : IsColimit (CokernelCofork.ofπ proj incl_proj) :=
+  CokernelCofork.IsColimit.ofπ proj incl_proj (fun g hg ↦ descOf g hg)
+    (fun g hg ↦ by
+      ext
+      · simp [proj, descOf, HomologicalComplex.mkHomFromSingle_f]
+      · simp [proj, f_zero_eq_zero g hg])
+    (fun g hg m hm ↦ by
+      subst hm
+      refine HomologicalComplex.from_single_hom_ext ?_
+      rw [descOf, HomologicalComplex.mkHomFromSingle_f]
+      simp [proj])
+
+/-- The relative chains `C_*(D¹, S⁰) = C_*(D¹)/C_*(S⁰)` are `ℤ[1]`: the group `ℤ` in degree `1`,
+generated by the class of the edge, and zero elsewhere.
+Catalogue: ht-def-relative-homology-2. -/
+noncomputable def relativeChainsIso : ChainComplex.relativeChains incl ≅ edgeComplex :=
+  IsColimit.coconePointUniqueUpToIso (colimit.isColimit _) isColimitCofork
+
+/-- `H₁(D¹, S⁰) ≅ ℤ`, generated by the class of the edge.
+Catalogue: ht-def-relative-homology-2. -/
+noncomputable def relativeHomologyOneIso :
+    (ChainComplex.relativeChains incl).homology 1 ≅ edgeChains :=
+  (HomologicalComplex.homologyFunctor _ _ 1).mapIso relativeChainsIso ≪≫
+    HomologicalComplex.singleObjHomologySelfIso _ 1 edgeChains
+
+/-- `H₁(D¹, S⁰) ≠ 0`.
+Catalogue: ht-def-relative-homology-2. -/
+theorem relativeHomology_one_not_isZero :
+    ¬ IsZero ((ChainComplex.relativeChains incl).homology 1) :=
+  fun h ↦ by
+    have : Subsingleton ℤ := ModuleCat.isZero_iff_subsingleton.mp
+      (h.of_iso relativeHomologyOneIso.symm)
+    exact zero_ne_one (Subsingleton.elim (0 : ℤ) 1)
+
+/-- `H_n(D¹, S⁰) = 0` for `n ≠ 1`.
+Catalogue: ht-def-relative-homology-2. -/
+theorem relativeHomology_isZero (n : ℤ) (hn : n ≠ 1) :
+    IsZero ((ChainComplex.relativeChains incl).homology n) :=
+  (HomologicalComplex.isZero_single_obj_homology _ 1 edgeChains n hn).of_iso
+    ((HomologicalComplex.homologyFunctor _ _ n).mapIso relativeChainsIso)
+
+/-- The boundary `∂ : ℤ → ℤ²` is injective: no multiple of the edge is a cycle. -/
+theorem mono_boundary : Mono boundary :=
+  (ModuleCat.mono_iff_injective _).2 fun a b h ↦ by
+    simpa [boundary] using congrFun h 1
+
+/-- The absolute group `H₁(D¹)` is zero: the relative group `H₁(D¹, S⁰) ≅ ℤ` is not the
+absolute one (which is what a zero map `C_*(S⁰) → C_*(D¹)` would give). -/
+theorem intervalChains_homology_one_isZero : IsZero (intervalChains.homology 1) := by
+  rw [← HomologicalComplex.exactAt_iff_isZero_homology, HomologicalComplex.exactAt_iff]
+  have hp : (ComplexShape.down ℤ).prev 1 ≠ 1 := by simp
+  rw [ShortComplex.exact_iff_mono _
+    (HomologicalComplex.double_d_eq_zero₀ boundary rel_one_zero _ _ hp)]
+  have hn : (ComplexShape.down ℤ).next 1 = 0 := by simp
+  change Mono (intervalChains.d 1 ((ComplexShape.down ℤ).next 1))
+  rw [hn, HomologicalComplex.double_d boundary rel_one_zero one_ne_zero]
+  have := mono_boundary
+  infer_instance
+
+/-- The inclusion of the endpoints is not the zero chain map. -/
+theorem incl_ne_zero : incl ≠ 0 := fun h ↦ by
+  have h0 := congrArg (fun φ ↦ HomologicalComplex.Hom.f φ 0) h
+  simp only [incl_f_zero, HomologicalComplex.zero_f_apply] at h0
+  have hX := IsZero.of_mono_eq_zero _ h0
+  have hz : IsZero vertexChains :=
+    hX.of_iso (HomologicalComplex.singleObjXSelf (ComplexShape.down ℤ) 0 vertexChains).symm
+  have : Subsingleton (Fin 2 → ℤ) := ModuleCat.isZero_iff_subsingleton.mp hz
+  exact zero_ne_one (congrFun (Subsingleton.elim (0 : Fin 2 → ℤ) 1) 0)
+
+end IntervalPairExample

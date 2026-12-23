@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Jones polynomial, ribbon graphs and the Turaev genus of a link diagram</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>The Jones polynomial, ribbon graphs and the Turaev genus of a link diagram</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="jones-ribbon-graph-turaev-genus-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We give a combinatorial account of the relation between the Kauffman bracket of a link diagram, the Bollobás–Riordan polynomial of a ribbon graph, and the Turaev genus. For every non-empty classical diagram, connected or not, the bracket is an explicit factor times a value of the Bollobás–Riordan polynomial of the all-A ribbon graph. For a virtual diagram with a checkerboard colouring, the three-variable bracket is an explicit monomial times a value of the signed Bollobás–Riordan polynomial of the ribbon graph of the black regions. For a connected diagram, the span of the Jones polynomial is at most the crossing number minus the Turaev genus of the diagram, with equality when the diagram is adequate. Finally, a connected diagram has Turaev genus zero exactly when it is a diagrammatic connected sum of connected alternating diagrams; a prime connected diagram has genus zero exactly when it is alternating. The theorems are known in substance, and we state how each version here differs from the source with which it is compared. The classical bracket identity and the comparison of genera use one dictionary, which turns boundary circles of spanning subgraphs into circles of states; the virtual identity uses a separate counterpart of it.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>Smoothing every crossing of a link diagram produces a collection of circles. The Kauffman bracket and the Jones polynomial are sums over all ways of doing this, and each summand depends only on the number of smoothings of each kind and the number of circles. This paper asks what these counts say when they are read on a ribbon graph, and what they imply for the span of the Jones polynomial. The answers involve the Turaev genus, an integer computed from the two extreme states of the diagram.</p>
+<p><em>History.</em> To the best of our knowledge, the main results originate as follows. The evaluation in Theorem A is due to Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008), and Theorem B to Chmutov and Pak, first for link diagrams on surfaces (preprint 2004) and then for virtual links (preprint 2006, published 2007). The span bound of Theorem C and the genus-zero characterisation of Theorem E go back to Turaev (1987). The bounds on the extreme exponents in Theorem D, which also underlie Theorem C, go back to Kauffman (1987), and the equality for adequate diagrams to Lickorish and Thistlethwaite (1988). For Theorems A, C, D and E, the formulations are compared below with those of Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008). Theorem B is compared with the theorem of Chmutov and Pak (2007) for virtual diagrams that admit a checkerboard colouring.</p>
+<p><em>The bracket as a ribbon graph polynomial.</em> Theorem A, which is <a class="own" href="#r-Bd60fafa2">Theorem HU 2.5</a>, expresses the bracket of a classical diagram through the Bollobás–Riordan polynomial of its all-\(A\) ribbon graph. The identity holds for every checkerboard colouring used to build that graph. Theorem B, which is <a class="own" href="#r-Bd10fb1ce">Theorem HU 2.7</a>, is the corresponding statement for virtual diagrams that admit a checkerboard colouring. There the bracket has three variables, and the ribbon graph carries signs on its edges.</p>
+<p><em>The span of the Jones polynomial.</em> Theorem C, which is <a class="own" href="#r-B043e2ddd">Theorem HU 2.10</a>, shows that the Jones polynomial of a non-empty diagram is not zero. For a connected diagram it bounds the span by the crossing number minus the Turaev genus. Theorem D, which is <a class="own" href="#r-Bee928929">Theorem HU 2.11</a>, gives equality for adequate diagrams, together with bounds for the two extreme exponents of the bracket.</p>
+<p><em>Genus zero.</em> Theorem E, which is <a class="own" href="#r-Be69d7677">Theorem HU 2.12</a>, determines the connected diagrams of Turaev genus zero. They are the diagrammatic connected sums of connected alternating diagrams. If the diagram is prime, it is itself alternating.</p>
+<p><em>Differences from the literature.</em> Theorems A, C, D and E are compared here with Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008), called the source in this list, and Theorem B with Chmutov and Pak (2007).</p><ul><li>Theorem A also covers disconnected diagrams, at the cost of an extra factor; the source treats connected ones. The source argues by induction on the crossings, with deletion and contraction of edges; here states and spanning subgraphs are compared directly <a class="own" href="#r-Bd60fafa2">Theorem HU 2.5</a>.</li><li>Theorem B is Theorem 4.1 of Chmutov and Pak (2007), with the same smoothing and sign conventions. Here the half-integer exponents are doubled, and the identity is stated for values in a field, with chosen square roots of the variables <a class="own" href="#r-Bd10fb1ce">Theorem HU 2.7</a>.</li><li>Theorem C uses the Turaev genus of the given diagram, whereas the source uses the minimum over all diagrams of the link. The inequality here implies the one for links <a class="own" href="#r-B043e2ddd">Theorem HU 2.10</a>.</li><li>Theorem D combines Lemma 7.1 of the source with the identity in the proof of its Corollary 7.2, stated here for the span of the Jones polynomial. In Theorems C and D the extreme exponents are read from the state sum, and not from the Bollobás–Riordan polynomial as in the source <a class="own" href="#r-Bee928929">Theorem HU 2.11</a>.</li><li>Theorem E concerns individual diagrams, whereas the source characterises links having some alternating projection. The two statements are therefore set up differently, and primeness enters only in the version for diagrams. For the converse the source finds another projection of the link, which is alternating; here the given diagram itself is studied <a class="own" href="#r-Be69d7677">Theorem HU 2.12</a>.</li></ul>
+<p><em>Strategy.</em> The central fact is that the boundary circles of a spanning subgraph of the all-\(A\) ribbon graph are the circles of a matching state <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>. Applied to all subgraphs at once, it turns the state sum into a sum over spanning subgraphs, which gives Theorem A; Theorem B follows the same pattern. Applied to the full edge set alone, it identifies the genus of the ribbon graph with the Turaev genus <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>. The span theorems combine the formula for the Turaev genus of a connected diagram <a class="own" href="#r-B20801694">Lemma HU 1.52</a> with estimates in terms of the two extreme states. For Theorem E, genus zero means that these two states have as many circles as possible together, and one studies the diagrams with that property.</p>
+<p><em>Organisation.</em> Section 2 fixes the setting and Section 3 states the main results. Section 4 constructs the ribbon graph and computes its genus. Section 5 compares the state sums with the ribbon graph polynomials, Section 6 treats the span, and Section 7 treats genus zero. Section 8 is a guide to the two papers that outline the formal proofs in more detail. A few steps of the proofs have no separately numbered statement; we describe what they give and say that they are not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Throughout, \(D\) is a link diagram with \(c=c(D)\) crossings. Except where virtual diagrams are mentioned, diagrams are classical. We call \(D\) <em>non-empty</em> if it has a crossing or a loop, where a loop is a component without crossings.</p>
+<div class="recall"><p><em>Diagrams.</em> A diagram is encoded by its crossings, with four darts at each crossing in counterclockwise order, an involution \(\mathrm e\) without fixed points that sends a dart to the other end of its arc, the over and under information, and a number \(\ell\) of loops. The pairing \(\mathrm e\) is required to be planar. Each piece is drawn on its own sphere, so the relative position of different pieces is not recorded.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B9444ee3a">[1, Definition HU 1.24]</a></summary><div class="stmt exact"><p>A <em>link diagram code</em> \(D\) is given up to relabelling and up to the places of its pieces on the sphere. It consists of the following data and conditions.</p>
+<ol>
+<li>A natural number \(c=c(D)\), the number of crossings.</li>
+<li>A map \(\mathrm{e}\) from \(\operatorname{Fin} c\times\mathbb Z/4\) to itself. The arc leaving a crossing at the dart \(d\) ends at the dart \(\mathrm{e}(d)\).</li>
+<li>The condition \(\mathrm{e}(\mathrm{e}(d))=d\) for every dart \(d\).</li>
+<li>The condition \(\mathrm{e}(d)\ne d\) for every dart \(d\).</li>
+<li>A map \(\mathrm{isOver}\) from \(\operatorname{Fin} c\times\mathbb Z/4\) to the booleans. It says whether a dart lies on the over strand.</li>
+<li>The condition that \(\mathrm{isOver}(x,i+1)\) is the negation of \(\mathrm{isOver}(x,i)\) for every crossing \(x\) and every \(i\in\mathbb Z/4\).</li>
+<li>A natural number, the number of loops. It counts the components without crossings.</li>
+<li>The condition that \(\mathrm e\) is a planar pairing in the sense of <a class="ext" href="../index.html#B5a3a24e2">[1, Definition HU 1.23]</a>. This is the drawing of the diagram on the sphere, one sphere per piece.</li>
+</ol>
+<p>The pairs \((x,0),(x,1),(x,2),(x,3)\) are the four darts at the crossing \(x\), listed counterclockwise.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD</code> <span class="loc">Canon/Diagram/Basic.lean:84–118</span></summary><pre><code>/-- A link diagram with `numCrossings` crossings, in combinatorial terms: a labelled planar graph
+with vertices of degree four, together with a number of loops.  The pairs `(c, 0)`, `(c, 1)`,
+`(c, 2)`, `(c, 3)` are the four ends of strands at the crossing `c`, in their cyclic order,
+counterclockwise, and are called darts.  Every arc between two consecutive crossings joins two
+darts, and `edge` exchanges them.  The label `isOver` tells whether a dart lies on the
+overcrossing or on the undercrossing strand of its crossing; the labels alternate around the
+crossing, so the darts `(c, 0)` and `(c, 2)` lie on one strand through `c` and `(c, 1)` and
+`(c, 3)` on the other.  The number `loops` counts the components without crossings.  Finally
+`planar` says that the graph is drawn in the plane, or on the sphere, with these cyclic orders at
+its crossings (`Diagram.IsPlanarPairing`, Euler's formula for each connected piece).  The diagram
+may be empty (no crossings, no loops).
+
+Every link diagram in the plane has such a code (`Diagram.PD.exists_presents` in
+`Canon/Lemmas/Diagram/Presents.lean`).
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: purcell-hyperbolic-knot-theory p.15
+Convention: the planar graph is given by its code, up to isotopy of the sphere and the places of its pieces: four ends at each crossing counterclockwise, `edge` pairing the ends of each edge, Euler's formula V - E + F = 2 for each connected piece; `isOver` is true on the overcrossing ends, `loops` counts loops. -/
+structure PD where
+  /-- The number of crossings. -/
+  numCrossings : ℕ
+  /-- The arc leaving a crossing at the dart `d` ends at the dart `edge d`. -/
+  edge : Fin numCrossings × ZMod 4 → Fin numCrossings × ZMod 4
+  /-- Following an arc from its second end returns to its first end. -/
+  edge_edge : ∀ d, edge (edge d) = d := by decide
+  /-- The two ends of an arc are different darts. -/
+  edge_ne : ∀ d, edge d ≠ d := by decide
+  /-- Whether a dart lies on the overcrossing strand of its crossing. -/
+  isOver : Fin numCrossings × ZMod 4 → Bool
+  /-- Around a crossing, overcrossing and undercrossing darts alternate. -/
+  isOver_rot : ∀ c i, isOver (c, i + 1) = !isOver (c, i) := by decide
+  /-- The number of components without crossings. -/
+  loops : ℕ
+  /-- The diagram is drawn on the sphere: Euler's formula for each connected piece. -/
+  [planar : Fact (IsPlanarPairing edge)]</code></pre></details></div>
+<div class="recall"><p><em>States.</em> A state \(s\) chooses the \(A\)-smoothing or the \(B\)-smoothing at each crossing. We write \(a(s)\) and \(b(s)\) for the numbers of crossings with each choice.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba4ce3429">[1, Definition HU 1.30]</a></summary><div class="stmt exact"><p>A <em>state</em> of a diagram \(D\) is a function \(s\) from the crossings of \(D\) to the booleans. The value false at \(x\) means the \(A\)-smoothing at \(x\), also called the 0-resolution. The value true means the \(B\)-smoothing, also called the 1-resolution.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.State</code> <span class="loc">Canon/Diagram/Basic.lean:235–238</span></summary><pre><code>/-- A state of a diagram assigns to every crossing one of its two smoothings: `false` is the
+`0`-resolution, or `A`-smoothing, and `true` the `1`-resolution, or `B`-smoothing.  A state is
+thus the indicator of the set of crossings that get the `B`-smoothing. -/
+abbrev State (D : PD) : Type := D.Crossing → Bool</code></pre></details></div>
+<div class="recall"><p><em>Circles.</em> The number \(\operatorname{circ}(D,s)\) counts the circles of the smoothed diagram, loops included. It is computed as half the number of cycles of a permutation of the darts, plus \(\ell\). We write \(s_A\) and \(s_B\) for its values at the all-\(A\) and all-\(B\) states.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-futer-kalfagianni-purcell-slopes">Futer, Kalfagianni and Purcell (2010)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B227837f1">[1, Definition HU 1.32]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram and let \(s\) be a state of \(D\). The <em>number of circles</em> \(\operatorname{circ}(D,s)\) is half the number of cycles, by natural division, of a permutation of the darts, plus the number of loops.</p>
+<p>That permutation first applies the arc map \(\mathrm{e}\) and then the smoothing of <a class="ext" href="../index.html#B7dbf733f">[1, Definition HU 1.31]</a> at \(s\). The number of cycles is taken as in <a class="ext" href="../index.html#B446f795c">[1, Definition HU 1.18]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.numCircles</code> <span class="loc">Canon/Diagram/Basic.lean:271–278</span></summary><pre><code>/-- The number of circles into which the smoothing of a state `s` turns the diagram.  Passing
+along an arc and then along the smoothing of a crossing follows a circle; every circle through a
+smoothed crossing is followed in this way in its two directions, and the components without
+crossings are added.
+
+See more: futer-kalfagianni-purcell-slopes p.2
+Convention: the state circles are counted on the code of the diagram, as the closed curves made of arcs and smoothing arcs (each gives two cycles of the permutation, one per direction) plus the loops; they are the state circles of the diagram in the projection plane. -/
+def numCircles (D : PD) (s : D.State) : ℕ := numCycles (D.smoothPerm s * D.edgePerm) / 2 + D.loops</code></pre></details></div>
+<div class="recall"><p><em>Connected diagrams.</em> A diagram is connected if it is a single loop without crossings, or if it has no loop and its crossings form a connected graph under adjacency along arcs. The empty diagram is not connected.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 237.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3a10ad54">[1, Definition HU 1.41]</a></summary><div class="stmt exact"><p>A diagram \(D\) is <em>connected</em> if one of two cases holds.</p>
+<ol>
+<li>The diagram has no crossing and exactly one loop.</li>
+<li>The diagram has no loop, and the following simple graph is connected. Its vertices are the crossings of \(D\). Two distinct crossings \(x\) and \(x'\) are adjacent when \(x'\) is the crossing of \(\mathrm{e}(x,i)\) for some \(i\), or \(x\) is the crossing of \(\mathrm{e}(x',i)\) for some \(i\).</li>
+</ol>
+<p>A connected graph has at least one vertex, so the empty diagram is not connected.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsConnected</code> <span class="loc">Canon/Diagram/Reduced.lean:30–39</span></summary><pre><code>/-- A diagram is connected when its picture is in one piece: there is no component without
+crossings and the graph whose vertices are the crossings, two of them adjacent when an arc joins
+them, is connected; or there is no crossing at all and the diagram is a single closed curve.
+
+See more: purcell-hyperbolic-knot-theory p.237
+Convention: a component without crossings is a piece of its own, so the round circle is connected; the diagram with no component is not connected. -/
+def IsConnected (D : PD) : Prop :=
+  (D.numCrossings = 0 ∧ D.loops = 1) ∨
+    (D.loops = 0 ∧
+      (SimpleGraph.fromRel fun c c' : D.Crossing =&gt; ∃ i, (D.edge (c, i)).1 = c').Connected)</code></pre></details></div>
+<div class="recall"><p><em>Alternating diagrams.</em> A diagram is alternating if every arc has one end on an over strand and the other on an under strand. In particular, a diagram without crossings is alternating.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 22; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 25.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B8ac8af7b">[1, Definition HU 1.39]</a></summary><div class="stmt exact"><p>A diagram \(D\) is <em>alternating</em> if \(\mathrm{isOver}(\mathrm{e}(d))\) is the negation of \(\mathrm{isOver}(d)\) for every dart \(d\) of \(D\). So each arc has one end on an over strand and the other end on an under strand.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsAlternating</code> <span class="loc">Canon/Diagram/Alternating.lean:21–31</span></summary><pre><code>/-- A diagram is alternating when, travelling along any of its components, one passes
+alternately over and under at the successive crossings.  An arc leaves a crossing at one of its
+ends and reaches the next crossing at the other, so the condition is that no arc joins two ends
+on overcrossing strands or two ends on undercrossing strands: each arc has one end on the
+overcrossing strand of a crossing and the other end on the undercrossing strand of a crossing.
+
+See more: cdm-vassiliev-book p.22
+See more: purcell-hyperbolic-knot-theory p.25
+Convention: the condition is imposed along every component of a link diagram, so a diagram without crossings is alternating. -/
+def IsAlternating (D : PD) : Prop :=
+  ∀ d : D.Dart, D.isOver (D.edge d) = !D.isOver d</code></pre></details></div>
+<div class="recall"><p><em>Prime diagrams.</em> A diagram is prime if it has at most one piece with crossings and no two different arcs border the same pair of regions. Precisely, if darts \(d,d'\) lie on one cycle of the walk around the corners of a region, and \(\mathrm e(d),\mathrm e(d')\) also lie on one such cycle, then \(d=d'\). Diagrams without crossings and one-crossing diagrams of the unknot are prime in this sense.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 238.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bbaae9355">[1, Definition HU 1.54]</a></summary><div class="stmt exact"><p>A diagram \(D\) is <em>prime</em> if two conditions hold. First, \(p(D)\le 1\). Second, for all darts \(d\) and \(d'\) of \(D\) the following implication holds.</p>
+<p>If \(d\) and \(d'\) lie on one cycle of the corner walk of <a class="ext" href="../index.html#B411cb314">[1, Definition HU 1.40]</a>, and \(\mathrm{e}(d)\) and \(\mathrm{e}(d')\) also lie on one cycle of the corner walk, then \(d'=d\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsPrime</code> <span class="loc">Canon/Diagram/Prime.lean:22–47</span></summary><pre><code>/-- The link diagram `D` is prime: every simple closed curve in the plane that crosses `D`
+transversally in exactly two points, neither of them a crossing of `D`, has a side without
+crossings; that is, the disc that the curve bounds or the unbounded region outside it contains no
+crossing of `D`.
+
+On the code the condition reads as follows.  If two pieces of the diagram have crossings, a curve
+around one of them, pushed across an arc, has crossings on both sides.  If one piece only has
+crossings, a curve with crossings on both sides crosses two different arcs of that piece, passing
+from the one to the other through one region and coming back through another, so that the two arcs
+lie between the same two regions; and a curve drawn through two such regions across two such arcs
+has an end of each arc, hence a crossing, on each of its sides.  So the diagram is prime when at
+most one of its pieces has a crossing and no two different arcs lie between the same two regions:
+an arc, followed from one of its ends, is determined by the region on its right and the region on
+its left.  Followed from its other end the arc has these two regions exchanged, and they are
+different regions, since an arc of a diagram in the plane never has the same region on both
+sides.  The arc that leaves a crossing at the dart `d` has on its right the region whose boundary
+walk `Diagram.PD.nextCorner` passes through `d`, and on its left the region whose boundary walk
+passes through the other end `D.edge d` of the arc.
+
+See more: purcell-hyperbolic-knot-theory p.238
+See more: purcell-hyperbolic-knot-theory p.238
+Convention: the curves and the regions are read off the code; a diagram without crossings is prime, and so is a diagram of the unknot with one crossing; components without crossings do not matter. -/
+def IsPrime (D : PD) : Prop :=
+  D.numPieces ≤ 1 ∧
+    ∀ d d' : D.Dart, D.nextCorner.SameCycle d d' →
+      D.nextCorner.SameCycle (D.edge d) (D.edge d') → d' = d</code></pre></details></div>
+<p><em>Adequacy.</em> The notions of \(A\)-adequate, \(B\)-adequate and adequate diagram are those of <a class="ext" href="../index.html#B51abcc7e">[1, Definition HU 1.38]</a>. Informally, \(A\)-adequacy says that no circle of the all-\(A\) state meets itself at a smoothed crossing, and \(B\)-adequacy says the same of the all-\(B\) state. An adequate diagram is both.</p>
+<div class="recall"><p><em>Diagrammatic connected sums.</em> The diagrammatic connected sums of diagrams with a given property form the smallest class that contains those diagrams and is closed under connected sum along chosen darts and under relabelling. A single diagram with the property counts as such a sum.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4b600245">[1, Definition HU 1.61]</a></summary><div class="stmt exact"><p>Let \(P\) be a property of diagrams. The predicate "\(D\) is a <em>diagrammatic connected sum of diagrams with the property \(P\)</em>" is defined inductively by two rules.</p>
+<ol>
+<li>If \(D'\) has the property \(P\) and \(D\) and \(D'\) are the same diagram up to relabelling, then \(D\) is such a sum.</li>
+<li>Let \(D_1\) and \(D_2\) be such sums, let \(a\) be a dart of \(D_1\) and let \(b\) be a dart of \(D_2\). If \(D\) is the same diagram as the connected sum \(D_1\#D_2\) along \(a\) and \(b\) up to relabelling, then \(D\) is such a sum.</li>
+</ol>
+<p>The relabelling is that of <a class="ext" href="../index.html#Be4e0216d">[1, Definition HU 1.35]</a>. The connected sum is that of <a class="ext" href="../index.html#Bb00f3432">[1, Definition HU 1.60]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean inductive type · <code>Diagram.PD.IsConnectedSumOf</code> <span class="loc">Canon/Diagram/ConnectedSumClosure.lean:22–34</span></summary><pre><code>/-- `D.IsConnectedSumOf P`: the diagram `D` is a diagrammatic connected sum of finitely many, at
+least one, diagrams with the property `P`.  Up to relabelling, either `D` itself has the property,
+or `D` is the connected sum `Diagram.PD.connectSum` along an arc of each of two diagrams that are
+such sums.
+
+See more: standard textbooks
+Convention: diagrams are taken up to relabelling (isotopy on the sphere), at the base and at each step; an arc to cut ends at crossings, so a crossing-free circle, which would add nothing to a connected diagram, is never cut; codes are undirected and both ways of joining are allowed. -/
+inductive IsConnectedSumOf (P : PD → Prop) : PD → Prop
+  /-- A diagram that is, up to relabelling, one with the property is a sum of one diagram. -/
+  | of {D D' : PD} (h : P D') (e : D.Iso D') : IsConnectedSumOf P D
+  /-- A diagram that is a connected sum of two sums is a sum. -/
+  | sum {D D₁ D₂ : PD} (a : D₁.Dart) (b : D₂.Dart) (h₁ : IsConnectedSumOf P D₁)
+      (h₂ : IsConnectedSumOf P D₂) (h : D.Iso (D₁.connectSum a D₂ b)) : IsConnectedSumOf P D</code></pre></details></div>
+<div class="recall"><p><em>Checkerboard colourings.</em> A checkerboard colouring \(\chi\) colours the corners of \(D\) black or white, constantly around each region and with opposite colours at the two ends \(d\) and \(\mathrm e(d)\) of every arc. Regions without corners are not coloured. When there are several pieces, \(\chi\) comes from a colouring of the drawn diagram only for a suitable placing of the pieces.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-kindred-geometric-flyping">Kindred (2020)</a>, p. 6; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 249.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B224af541">[1, Definition HU 1.42]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram drawn on the sphere, and let \(\chi\) be a function from the darts of \(D\) to the booleans, with black for true and white for false. Then \(\chi\) is a <em>checkerboard colouring</em> of \(D\) if two conditions hold.</p>
+<ol>
+<li>For every dart \(d\), \(\chi(d')=\chi(d)\), where \(d'\) is the dart that the corner walk of <a class="ext" href="../index.html#B411cb314">[1, Definition HU 1.40]</a> sends \(d\) to.</li>
+<li>For every dart \(d\), \(\chi(\mathrm{e}(d))\) is the negation of \(\chi(d)\).</li>
+</ol>
+<p>The value \(\chi(d)\) is the colour of the region with the corner named by \(d\). A region with no corner, that is a side of a loop, is not coloured.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsCheckerboardColouring</code> <span class="loc">Canon/Diagram/CheckerboardColouring.lean:23–48</span></summary><pre><code>/-- The colouring `χ` is a checkerboard colouring of the link diagram `D`, drawn on the sphere:
+it gives every region of the complement of `D` one of two colours, black (`true`) or white
+(`false`), and two regions that meet along an arc of `D` get different colours.
+
+The colouring is recorded on the corners of the regions at the crossings: `χ d` is the colour of
+the region with the corner named by the dart `d`, which is the region on the right of the arc
+that leaves its crossing at `d`.  The first condition says that the colour does not change along
+the walk `Diagram.PD.nextCorner` around the boundary of a region, so that `χ` colours the regions.
+The second says that the region on the right of an arc, which has the corner named by the end `d`
+of the arc, and the region on its left, which has the corner named by the other end `D.edge d`,
+differ in colour.
+
+The code `D` does not record where its pieces lie on the sphere.  A region with no corner, that
+is, a side of a loop without crossings, is therefore not coloured, and a region that touches
+several pieces is coloured once through each of them.  Every `χ` with the two conditions comes
+from a checkerboard colouring of the diagram for a suitable placing of its pieces and loops, and
+every checkerboard colouring of a placed diagram gives such a `χ`; for a diagram in one piece
+with a crossing the regions are the orbits of the corners, and nothing is lost.
+
+See more: kindred-geometric-flyping p.6
+See more: purcell-hyperbolic-knot-theory p.249
+See more: kindred-geometric-flyping p.6
+See more: purcell-hyperbolic-knot-theory p.249
+Convention: a code is a diagram up to the places of its pieces: `χ` colours the regions that have a corner, through their corners (the darts, as for `Diagram.PD.nextCorner`), and is the corner colouring of a checkerboard colouring for a suitable placing of the pieces; black is `true`, white `false`. -/
+def IsCheckerboardColouring (D : PD) (χ : D.Dart → Bool) : Prop :=
+  (∀ d, χ (D.nextCorner d) = χ d) ∧ ∀ d, χ (D.edge d) = !χ d</code></pre></details></div>
+<div class="recall"><p><em>The all-\(A\) ribbon graph.</em> Given \(\chi\), the ribbon graph \(\mathbb G_A(D)\) has the circles of the all-\(A\) state as vertices and the white darts as half-edges. Opposite darts at a crossing form an edge, and the cyclic order at a vertex follows the circle. Exchanging the colours reverses every cyclic order.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 4; <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5d928b9b">[1, Definition HU 1.49]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram, and let \(\chi\) be a checkerboard colouring of \(D\) as in <a class="ext" href="../index.html#B224af541">[1, Definition HU 1.42]</a>. The <em>all-\(A\) ribbon graph</em> \(\mathbb G_A(D)\) is the ribbon graph with the following data.</p>
+<ol>
+<li>The vertices are the circles of the all-\(A\) state of \(D\).</li>
+<li>The half-edges are the darts \(d\) of \(D\) with \(\chi(d)\) false.</li>
+<li>The vertex of a half-edge \(d\) is the circle of the all-\(A\) state through \(d\).</li>
+<li>The flip of a half-edge \(d\) is the dart opposite to \(d\) at the same crossing.</li>
+<li>The successor of a half-edge \(d\) is obtained by applying first the arc map \(\mathrm{e}\) and then the smoothing of the all-\(A\) state.</li>
+</ol>
+<p>Several conditions are verified. The flip lands in the half-edges and is an involution without fixed points. The successor preserves the vertex.</p>
+<p>Half-edges on one circle are reached from one another by powers of the successor.</p>
+<p>Exchanging the two colours reverses every cyclic order. A circle without crossings is a vertex with no half-edge.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.allARibbonGraph</code> <span class="loc">Canon/Diagram/TuraevGenus/RibbonGraph.lean:63–112</span></summary><pre><code>/-- The all-`A` ribbon graph of a link diagram.  Its vertices are the circles of the state with
+the `A`-smoothing at every crossing, and its edges correspond to the crossings, the edge of a
+crossing joining the circles of the two arcs that replace it.  Each circle is directed so that
+the regions coloured white by the checkerboard colouring `χ` are on the right of its arcs, and
+the half-edges at a vertex are ordered as they are met along the circle.
+
+In the code, a half-edge is a dart `d` with `χ d = false`, a dart along which a circle leaves a
+crossing; each of the two smoothing arcs at a crossing has one of them, the two being opposite;
+and the next half-edge on the circle is reached along the arc of `d` and then the smoothing arc.
+Exchanging the two colours reverses every cyclic order.
+
+See more: dfkls-jones-polynomial-graphs p.4
+See more: dfkls-jones-polynomial-graphs p.6
+Convention: the source directs a circle by the parity of its nesting; the code does not record the outer region, so the parity is given by a checkerboard colouring, white (`false`) on the right of every directed arc; a circle without crossings is a vertex without half-edges. -/
+def allARibbonGraph (D : PD) (χ : Fin D.numCrossings × ZMod 4 → Bool)
+    (hχ : D.IsCheckerboardColouring χ) :
+    Combinatorics.RibbonGraph (D.Circle fun _ : Fin D.numCrossings =&gt; false)
+      {d : Fin D.numCrossings × ZMod 4 // χ d = false} where
+  vert h := D.dartCircle (fun _ =&gt; false) h.1
+  flip h := ⟨D.opp h.1, (hχ.apply_opp h.1).trans h.2⟩
+  flip_flip h := by
+    obtain ⟨⟨c, i⟩, _⟩ := h
+    refine Subtype.ext (Prod.ext rfl ?_)
+    show i + 2 + 2 = i
+    rw [add_assoc, show (2 : ZMod 4) + 2 = 0 by decide, add_zero]
+  flip_ne h e := by
+    obtain ⟨⟨c, i⟩, _⟩ := h
+    have e' : i + 2 = i := congrArg (fun x =&gt; x.1.2) e
+    exact absurd (add_eq_left.mp e') (by decide)
+  next := (D.smoothPerm (fun _ =&gt; false) * D.edgePerm).subtypePerm fun d =&gt;
+    iff_of_eq (congrArg (· = false) (hχ.apply_smoothPerm_mul_edgePerm _ d))
+  vert_next h := (D.dartCircle_smooth _ (D.edge h.1)).trans (D.dartCircle_edge _ h.1)
+  exists_pow_next_eq h h' e := by
+    rcases (D.dartCircle_eq_iff _ h.1 h'.1).1 e with e | e
+    · obtain ⟨n, hn⟩ := e.exists_nat_pow_eq
+      refine ⟨n, ?_⟩
+      rw [Equiv.Perm.subtypePerm_pow]
+      exact Subtype.ext hn
+    · obtain ⟨n, hn⟩ := e.exists_nat_pow_eq
+      have key : ∀ m : ℕ, χ (((D.smoothPerm (fun _ =&gt; false) * D.edgePerm) ^ m) h.1) = χ h.1 := by
+        intro m
+        induction m with
+        | zero =&gt; rfl
+        | succ m ih =&gt;
+          rw [pow_succ', Equiv.Perm.mul_apply, hχ.apply_smoothPerm_mul_edgePerm, ih]
+      have h1 := key n
+      rw [hn] at h1
+      have h2 : χ (D.edge h'.1) = χ h.1 := h1
+      rw [hχ.2, h.2, h'.2] at h2
+      exact absurd h2 (by decide)</code></pre></details></div>
+<p>For a ribbon graph \(G\) with vertex set \(V(G)\) and edge set \(E(G)\) <a class="ext" href="../index.html#B1094e604">[1, Definition HU 1.11]</a>, and for \(F\subseteq E(G)\), let \(k(F)\) be the number of components of the spanning subgraph with edge set \(F\) and \(\mathrm{bc}(F)\) its number of boundary circles <a class="ext" href="../index.html#B00601a38">[1, Definition HU 1.14]</a>. Put \(r(F)=|V(G)|-k(F)\) and \(n(F)=|F|-r(F)\). We write \(r(G)\) and \(n(G)\) for the values at \(F=E(G)\), and \(\kappa(G)\) for the number of components <a class="ext" href="../index.html#B7428d30e">[1, Definition HU 1.10]</a> of the underlying multigraph <a class="ext" href="../index.html#B129224e1">[1, Definition HU 1.13]</a>.</p>
+<div class="recall"><p><em>Genus of a ribbon graph.</em> The genus \(g(G)\) is half of \(2k+|E(G)|-|V(G)|-\mathrm{bc}\), where \(k\) and \(\mathrm{bc}\) are taken at the full edge set. Genera of components add. Formally the subtraction is truncated at zero and the division is that of natural numbers.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 3; <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B9bddfbf4">[1, Definition HU 1.16]</a></summary><div class="stmt exact"><p>Let \(V\) and \(H\) be finite types and let \(G\) be a ribbon graph with vertex type \(V\) and half-edge type \(H\). The <em>genus</em> \(g(G)\) is a natural number. It is half of \(2k+|E|-(|V|+\mathrm{bc})\), where \(k=k(E(G))\) and \(\mathrm{bc}=\mathrm{bc}(E(G))\) are taken from <a class="ext" href="../index.html#Ba386cc76">[1, Definition HU 1.15]</a> and <a class="ext" href="../index.html#B00601a38">[1, Definition HU 1.14]</a>.</p>
+<p>The subtraction and the division by \(2\) are those of natural numbers. For a disconnected ribbon graph the genera of the components add.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Combinatorics.RibbonGraph.genus</code> <span class="loc">Canon/Combinatorics/RibbonGraph/BollobasRiordan.lean:118–126</span></summary><pre><code>/-- The genus of a ribbon graph: the genus of the closed oriented surface made by capping each
+boundary circle of its surface with a disc, summed over the components, so
+`2 g = 2 k - V + E - bc`.
+
+See more: dfkls-jones-polynomial-graphs p.3
+See more: dfkls-jones-polynomial-graphs p.8
+Convention: for a disconnected ribbon graph the genera of the components are added; the surface is the one with a disc for every vertex, isolated ones included. -/
+noncomputable def genus : ℕ :=
+  (2 * G.numComponentsOn Set.univ + Nat.card G.Edge - (Nat.card V + G.numBoundary Set.univ)) / 2</code></pre></details></div>
+<p>Let \(g(F)\) denote half of \(k(F)+n(F)-\mathrm{bc}(F)\), the genus of the spanning subgraph. The Bollobás–Riordan polynomial, in the form used in <a class="own" href="#r-Bd60fafa2">Theorem HU 2.5</a>, is</p>\[C(G;x,y,z)=\sum_{F\subseteq E(G)}(x-1)^{r(G)-r(F)}\,y^{n(F)}\,z^{g(F)}.\]
+<div class="recall"><p><em>Turaev genus.</em> If \(D\) has \(p\) pieces and \(\ell\) loops, its Turaev genus is \(g_T(D)=\tfrac12\bigl(2(p+\ell)+c-s_A-s_B\bigr)\). The definition uses integer division; Section 4 shows that the division is exact.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 5; <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bb9bdb412">[1, Definition HU 1.48]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram with \(c\) crossings, \(p\) pieces and \(\ell\) loops, and let \(s_A\) and \(s_B\) be the numbers of circles of its all-\(A\) and all-\(B\) states. The <em>Turaev genus</em> \(g_T(D)\) is the following integer.</p>
+\[g_T(D)=\tfrac12\,\bigl(2(p+\ell)+c-s_A-s_B\bigr)\]
+<p>The division by \(2\) is integer division. It is exact only when the numerator is even. For a connected diagram the numerator is \(2+c-s_A-s_B\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.turaevGenus</code> <span class="loc">Canon/Diagram/TuraevGenus/Genus.lean:22–36</span></summary><pre><code>/-- The Turaev genus `g_T(D)` of a link diagram: the genus of the Turaev surface of the diagram,
+half of `2 k + c - s_A - s_B`, where `k` is the number of pieces of the picture, `c` the number of
+crossings, and `s_A`, `s_B` are the numbers of circles of the states with the `A`-, respectively
+the `B`-smoothing at every crossing.  For a connected diagram this is `(2 + c - s_A - s_B) / 2`.
+The surface has a vertex for each crossing, an edge for each arc and a disc for each of these
+circles, so that its Euler characteristic is `s_A + s_B - c`; its genus is that of the all-`A`
+ribbon graph.  (`Knot.Link.turaevGenus` is the least of these numbers over the diagrams of a
+link.)
+
+See more: dfkls-jones-polynomial-graphs p.5
+See more: dfkls-jones-polynomial-graphs p.8
+Convention: `g_T(D)` is the number of one diagram, the genus of its Turaev surface, equal to `g(D(A))`; for a diagram in several pieces the genera of the pieces are added, and every component without crossings is a piece. -/
+def turaevGenus (D : PD) : ℤ :=
+  (2 * (D.numPieces + D.loops) + D.numCrossings -
+    D.numCircles (fun _ =&gt; false) - D.numCircles (fun _ =&gt; true)) / 2</code></pre></details></div>
+<div class="recall"><p><em>The bracket.</em> With \(\delta=-A^2-A^{-2}\), the Kauffman bracket is \(\langle D\rangle=\sum_s A^{a(s)-b(s)}\delta^{\operatorname{circ}(D,s)-1}\) in \(\mathbb Z[A,A^{-1}]\). A round circle has bracket \(1\). By convention the empty diagram also has value \(1\), a case outside the domain of the source.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-dfkls-jones-polynomial-graphs">Dasbach et al. (2008)</a>, p. 9.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba9327363">[2, Definition HU 2.4]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram, and let \(\delta=-A^2-A^{-2}\). The <em>Kauffman bracket</em> \(\langle D\rangle\), normalised by \(\langle\bigcirc\rangle=1\), is the following element of \(\mathbb Z[A,A^{-1}]\).</p>
+\[\langle D\rangle=\sum_{s}A^{a(s)-b(s)}\,\delta^{\operatorname{circ}(D,s)-1}\]
+<p>The sum runs over all states \(s\) of \(D\). Here \(a(s)\) is the number of crossings where \(s\) is false and \(b(s)\) the number where \(s\) is true.</p>
+<p>The exponent \(\operatorname{circ}(D,s)-1\) is a truncated subtraction of natural numbers. For the empty diagram there is one state, with no circle, and the value is \(1\). The variable of \(\mathbb Z[A,A^{-1}]\) is written \(T\) in the Lean.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>LinkPoly.unitCircleBracket</code> <span class="loc">Canon/Diagram/TuraevGenus/Bracket.lean:24–37</span></summary><pre><code>/-- The Kauffman bracket `⟨D⟩` normalised by `⟨○⟩ = 1`, a Laurent polynomial in `A` with integer
+coefficients: the sum over all states of `A ^ (a - b) * δ ^ (c - 1)`, where the state gives the
+`A`-smoothing to `a` and the `B`-smoothing to `b` crossings and has `c` circles, and
+`δ = -A ^ 2 - A ^ (-2)`.  It is `1` on a circle, a disjoint circle multiplies it by `δ`, and at a
+crossing it is `A` times the bracket of the `A`-smoothing plus `A⁻¹` times that of the
+`B`-smoothing.  Multiplied by `δ` it is `LinkPoly.kauffmanBracket`.
+
+See more: dfkls-jones-polynomial-graphs p.9
+Convention: for a non-empty diagram every state has a circle, so `c - 1` is a natural number; the empty diagram, outside the source's domain, gets the value 1. -/
+noncomputable def unitCircleBracket (D : PD) : ℤ[T;T⁻¹] :=
+  ∑ s : D.State,
+    T (((Finset.univ.filter fun c =&gt; s c = false).card : ℤ) -
+        ((Finset.univ.filter fun c =&gt; s c = true).card : ℤ)) *
+      (-T 2 - T (-2)) ^ (D.numCircles s - 1)</code></pre></details></div>
+<div class="recall"><p><em>The Jones state sum.</em> Let \(o\) be an orientation of \(D\) with \(p_+\) positive and \(p_-\) negative crossings. The state sum at a unit \(x\) of a commutative ring is \((-1)^c x^{p_+-2p_-}\sum_s x^{b(s)}(-x-x^{-1})^{\operatorname{circ}(D,s)-1}\), the last exponent being truncated at zero. The exponent of \(-1\) is the crossing number, which has the same parity as the writhe.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1c908b11">[2, Definition HU 2.2]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring and let \(x\) be a unit of \(R\). Let \(D\) be a diagram with an orientation \(o\), and let \(c=c(D)\). Let \(p\) be the number of crossings with sign \(+1\) and \(m\) the number with sign \(-1\). For a state \(s\) let \(b(s)\) be the number of crossings where \(s\) is true.</p>
+<p>The <em>Jones state sum</em> of \(D\) and \(o\) at \(x\) is the following element of \(R\).</p>
+\[(-1)^{c}\,x^{p}\,(x^{-1})^{2m}\sum_{s} x^{b(s)}\,(-x-x^{-1})^{\operatorname{circ}(D,s)-1}\]
+<p>The sum runs over all states \(s\) of \(D\). The exponent \(\operatorname{circ}(D,s)-1\) is a subtraction of natural numbers, truncated at zero. So a state without circles contributes \(x^{b(s)}\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>LinkPoly.jonesAt</code> <span class="loc">Canon/LinkPoly/Jones.lean:26–35</span></summary><pre><code>/-- The Jones state sum of an oriented diagram at a unit `x` of a commutative ring, `x` standing
+for `t ^ (1 / 2)`: with `n` crossings, of which `p` are positive and `m` negative,
+`(-1) ^ n * x ^ p * x⁻¹ ^ (2 * m)` times the sum over all states `s` of
+`x ^ b * (-x - x⁻¹) ^ (c - 1)`, where `b` is the number of crossings with `s c = true` and `c`
+the number of circles of `s` (a state without circles contributes `x ^ b`). -/
+def jonesAt {R : Type*} [CommRing R] (x : Rˣ) (D : PD) (o : D.Orientation) : R :=
+  (-1) ^ D.numCrossings * (x : R) ^ (Finset.univ.filter fun c =&gt; D.sign o c = 1).card *
+    ((x⁻¹ : Rˣ) : R) ^ (2 * (Finset.univ.filter fun c =&gt; D.sign o c = -1).card) *
+    ∑ s : D.State, (x : R) ^ (Finset.univ.filter fun c =&gt; s c = true).card *
+      (-(x : R) - ((x⁻¹ : Rˣ) : R)) ^ (D.numCircles s - 1)</code></pre></details></div>
+<div class="recall"><p><em>The Jones polynomial.</em> The Jones polynomial \(V_D\) is this state sum at \(x=T\) in \(\mathbb Z[T,T^{-1}]\), where \(T\) stands for \(t^{1/2}\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ohtsuki-problems-invariants">Ohtsuki (ed.) (2002)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B871666c1">[2, Definition HU 2.3]</a></summary><div class="stmt exact"><p>Let \(D\) be a diagram with an orientation \(o\). The <em>Jones polynomial</em> \(V_D(t)\) is the Jones state sum of <a class="ext" href="../index.html#B1c908b11">[2, Definition HU 2.2]</a> at the unit \(T\) of the ring \(\mathbb Z[T,T^{-1}]\) of integer Laurent polynomials. It is an element of that ring.</p>
+<p>The variable \(T\) stands for \(t^{1/2}\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>LinkPoly.jones</code> <span class="loc">Canon/LinkPoly/Jones.lean:37–48</span></summary><pre><code>/-- The Jones polynomial `V` of an oriented link diagram, as a Laurent polynomial with integer
+coefficients in the variable `t ^ (1 / 2)`.  For a diagram with `n` crossings, `p` positive and
+`m` negative, it is `(-1) ^ n * t ^ ((p - 2 * m) / 2)` times the sum over all states of
+`t ^ (b / 2) * (-t ^ (1 / 2) - t ^ (-1 / 2)) ^ (c - 1)`, where the state gives the `B`-smoothing
+to `b` crossings and has `c` circles.  On a diagram with at least one component this is
+`δ⁻¹ * (-A ^ 3) ^ (-w) * ⟨D⟩` with `t ^ (1 / 2) = A ^ (-2)`, `w` the writhe and `⟨D⟩` the
+Kauffman bracket; the unknot has `V = 1`.
+
+See more: ohtsuki-problems-invariants p.8
+Convention: the variable T of the Laurent polynomial stands for t ^ (1 / 2) = A ^ (-2), so V is an integer Laurent polynomial in t ^ (1 / 2); the state sum is δ⁻¹ (-A ^ 3) ^ (-w) ⟨D⟩ with the division by δ carried out in each term; the empty diagram is given V = 1. -/
+noncomputable def jones (D : PD) (o : D.Orientation) : ℤ[T;T⁻¹] :=
+  jonesAt (isUnit_T 1).unit D o</code></pre></details></div>
+<div class="recall"><p><em>Breadth.</em> The breadth \(\operatorname{br}(f)\) of a non-zero Laurent polynomial is its highest exponent minus its lowest, and \(\operatorname{br}(0)=-\infty\). For \(V_D\) it is measured in powers of \(t^{1/2}\), so the span in \(t\) is \(\tfrac12\operatorname{br}(V_D)\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-friedl-vidussi-twisted-alexander-fibered">Friedl and Vidussi (2008)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B35a2d2e3">[2, Definition HU 2.1]</a></summary><div class="stmt exact"><p>Let \(R\) be a semiring and let \(f\) be a Laurent polynomial over \(R\). The <em>breadth</em> \(\operatorname{br}(f)\) takes values in \(\{-\infty\}\cup\mathbb N\). If \(f\ne0\), it is the highest exponent with non-zero coefficient minus the lowest, as a natural number.</p>
+<p>If \(f=0\), it is \(-\infty\), which is the bottom element in the Lean.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>LaurentPolynomial.breadth</code> <span class="loc">Canon/Algebra/LaurentBreadth.lean:33–41</span></summary><pre><code>/-- The *breadth* of a Laurent polynomial `f`: for `f ≠ 0` with highest exponent `s` and lowest
+exponent `r` it is the natural number `s - r`; for `f = 0` it is `⊥`, which stands for `-∞`.
+Friedl and Vidussi write `deg f` for it.
+
+See more: friedl-vidussi-twisted-alexander-fibered p.11 -/
+def breadth (f : R[T;T⁻¹]) : WithBot ℕ :=
+  if h : f.coeff.support.Nonempty then
+    ((f.coeff.support.max' h - f.coeff.support.min' h).toNat : ℕ)
+  else ⊥</code></pre></details></div>
+<div class="recall"><p><em>Virtual diagrams.</em> For a virtual link diagram, a checkerboard colouring colours the sides of the arcs black or white. The sides are named by the darts of the code, including those at virtual crossings. The colouring is constant along the boundary circles of the surface of the diagram and opposite on the two sides of each arc. Virtual crossings are not crossings of the surface, and components that meet no crossing of either kind are not recorded by the colouring.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bf9b522b5">[1, Definition HU 1.66]</a></summary><div class="stmt exact"><p>Let \(D\) be a virtual link diagram and let \(\chi\) be a function from the darts of the code of \(D\) to \(\{\text{false},\text{true}\}\). Then \(\chi\) is a <em>checkerboard colouring</em> of \(D\) if two conditions hold.</p>
+<ol>
+<li>For every dart \(d\), the value of \(\chi\) at the next corner after \(d\) equals \(\chi(d)\). Here the next corner is given by <code>nextCorner</code> of \(D\), the walk around the boundary circles of the surface of \(D\).</li>
+<li>For every dart \(d\), the value \(\chi(\mathrm{e}(d))\) is the negation of \(\chi(d)\).</li>
+</ol>
+<p>The value true stands for black and false for white. Virtual crossings are not crossings of the surface. A component that meets no crossing is not recorded by \(\chi\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Virtual.LinkDiagram.IsCheckerboardColouring</code> <span class="loc">Canon/Virtual/LinkDiagram.lean:122–133</span></summary><pre><code>/-- The colouring `χ` is a checkerboard colouring of the virtual link diagram `D`: it colours the
+regions of the surface of `D`, each given by its boundary circle, black (`true`) or white
+(`false`), so that the two regions on opposite sides of an arc have different colours.  `D` is
+checkerboard colourable when such a `χ` exists.
+
+A component that meets no crossing lies on a sphere of its own and cuts it into two discs; one is
+black and one white in every colouring, so `χ` does not record them.
+
+See more: standard textbooks
+Convention: `χ d` is the colour of the region on the right of the arc leaving its crossing at the dart `d`; colourability is the condition on the surface of the diagram, the virtual crossings not being crossings there. -/
+def IsCheckerboardColouring (χ : D.code.Dart → Bool) : Prop :=
+  (∀ d, χ (D.nextCorner d) = χ d) ∧ ∀ d, χ (D.code.edge d) = !χ d</code></pre></details></div>
+<p>Virtual diagrams themselves are defined in <a class="ext" href="../index.html#Bcd34ea96">[1, Definition HU 1.65]</a>. For such a diagram with a colouring \(\chi\), let \(G\) be the ribbon graph of the black regions, whose edges correspond to the classical crossings. Each component that meets no crossing, classical or virtual, also gives a vertex without half-edges. An edge is <em>negative</em> if its half-edges, which are black corners, are named by darts on the over strand; \(N\) is the set of negative edges. The three-variable bracket is</p>\[[D](A,B,q)=\sum_s A^{a(s)}B^{b(s)}q^{\operatorname{circ}(D,s)-1}.\]<p>In <a class="own" href="#r-Bd10fb1ce">Theorem HU 2.7</a> the signed Bollobás–Riordan polynomial is written with the exponents of \(x\) and \(y\) doubled, as follows, where \(\sigma(F)=|F\cap N|-|N\setminus F|\):</p>\[R(x,y,z)=\sum_{F\subseteq E(G)}x^{2(r(G)-r(F))+\sigma(F)}\,y^{2n(F)-\sigma(F)}\,z^{k(F)+n(F)-\mathrm{bc}(F)}.\]<p>All exponents are integers. This is why square roots of the bracket variables appear in Theorem B.</p>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the two identities between brackets and ribbon graph polynomials.</p>
+<div class="res theorem" id="r-Bd60fafa2"><p class="rhead"><b>Theorem A <span class="alt">(Theorem HU 2.5)</span>.</b></p><div class="stmt"><p>Let \(D\) be a non-empty diagram. Then \(D\) has a checkerboard colouring. For every checkerboard colouring, let \(G=\mathbb G_A(D)\), \(V=s_A\), \(E=|E(G)|\) and \(k=\kappa(G)\). Then, in \(\mathbb Q(A)\),</p>\[\langle D\rangle=A^{E-2V+2k}\,\delta^{k-1}\,C\bigl(G;-A^4,\,A^{-2}\delta,\,\delta^{-2}\bigr).\]<p>If \(D\) is connected, then \(\langle D\rangle=A^{E-2V+2}\,C\bigl(G;-A^4,A^{-2}\delta,\delta^{-2}\bigr)\).</p></div></div><p class="note"><p>The third argument is \(\delta^{-2}\) because \(z\) carries the genus and not twice the genus. Equivalently, one may let the exponent of \(z\) be twice the genus and take the argument \(\delta^{-1}\). Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008) treat connected diagrams, for which the versions agree.</p></p><p class="srcl"><span class="lead">See more.</span> Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces, p. 9 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008), whose work appeared as a preprint in 2006 (page 9 there). The statement here also covers disconnected diagrams and includes the existence of a checkerboard colouring.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a diagram with \(0\lt c(D)\) or with at least one loop. Then two statements hold.</p>
+<ol>
+<li>There is a checkerboard colouring \(\chi\) of \(D\), in the sense of <a class="ext" href="../index.html#B224af541">[1, Definition HU 1.42]</a>.</li>
+<li>For every checkerboard colouring \(\chi\) of \(D\) the identities below hold, with the notation that follows.</li>
+</ol>
+<p>Let \(G\) be the all-\(A\) ribbon graph of <a class="ext" href="../index.html#B5d928b9b">[1, Definition HU 1.49]</a>. Let \(V\) be the number of circles of the all-\(A\) state. Let \(E\) be the number of edges of \(G\). Let \(k\) be the number of components of the underlying multigraph of \(G\). All three are integers.</p>
+<p>Work in the field \(\mathbb Q(A)\) of fractions of \(\mathbb Z[A,A^{-1}]\). Put \(\delta=-A^2-A^{-2}\). Let \(R\) be the value of the Bollobás–Riordan polynomial \(C(G;x,y,z)\) at \(x=-A^4\), \(y=A^{-2}\delta\) and \(z=\delta^{-2}\).</p>
+<p>Then the bracket of <a class="ext" href="../index.html#Ba9327363">[2, Definition HU 2.4]</a>, mapped into \(\mathbb Q(A)\), satisfies the following identity with integer exponents.</p>
+\[\langle D\rangle=A^{E-2V+2k}\,\delta^{k-1}\,R\]
+<p>If \(D\) is connected, then \(\langle D\rangle=A^{E-2V+2}\,R\).</p></div><p class="src"><a href="../index.html#Bd60fafa2">Open Theorem HU 2.5 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.unitCircleBracket_eq_bollobasRiordan_proved</code> <span class="loc">Canon/Diagram/TuraevGenus/Proofs/BollobasRiordan.lean:24–121</span></summary><pre><code>/-- Route: Dasbach, Futer, Kalfagianni, Lin and Stoltzfus argue by induction on the crossings, by
+deletion and contraction of an edge.  When all edges are loops they compare the subgraph expansion
+with the bracket as a sum over states, which is `LinkPoly.algebraMap_unitCircleBracket`.
+Departures: here that comparison is made for every diagram, without induction; so the factor of a
+nugatory crossing, the skein relation of the bracket and the two axioms of the Bollobás–Riordan
+polynomial for an edge are not used.  A state goes to the set of crossings with the `B`-smoothing;
+its circles are the boundary circles of the subgraph, `Diagram.PD.numBoundary_allARibbonGraph`, its
+linked all-`A` circles are the components, `Diagram.PD.numComponentsOn_allARibbonGraph`, and the
+exponents are compared in `Combinatorics.RibbonGraph.bracketTerm_eq`.  The colouring exists by
+`Diagram.PD.IsPlanar.exists_checkerboard`.  Diagrams in several pieces are treated directly, with
+the components counted in the prefactor; the connected case is the case `k = 1`. -/
+theorem unitCircleBracket_eq_bollobasRiordan_proved (D : PD)
+    (hD : 0 &lt; D.numCrossings ∨ 0 &lt; D.loops) :
+    (∃ χ : Fin D.numCrossings × ZMod 4 → Bool, D.IsCheckerboardColouring χ) ∧
+      ∀ (χ : Fin D.numCrossings × ZMod 4 → Bool) (hχ : D.IsCheckerboardColouring χ),
+        let G :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A colouring exists by <a class="ext" href="../index.html#B6bea83d5">[1, Proposition HU 1.43]</a>. The edges of \(G\) correspond to the crossings of \(D\), so spanning subgraphs correspond to states. By <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>, boundary circles become state circles. The two sums then agree term by term, as computed in Section 5.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The diagram \(D\) is planar, by <a class="ref leanonly">Diagram.PD.isPlanar</a>. So <a class="ext" href="../index.html#B6bea83d5">[1, Proposition HU 1.43]</a> provides a function \(\chi\) that is constant along the corner walk and changes across every arc. This is exactly a checkerboard colouring, which proves the first statement.</p>
+<p>For the second statement, fix a checkerboard colouring \(\chi\) and keep the notation \(G\), \(V\), \(E\), \(k\), \(A\), \(\delta\) and \(R\) of the statement. We first collect four facts about the field elements.</p>
+<p>First, \(A\ne0\), by <a class="ref leanonly">LinkPoly.algebraMap_T_ne_zero</a>. Second, the image of \(-T^2-T^{-2}\) in the field is \(\delta\), by <a class="ref leanonly">LinkPoly.algebraMap_T_eq_zpow</a>, which states that the image of \(T^n\) is the \(n\)-th power of the image of \(T\).</p>
+<p>Third, \(\delta\ne0\), by <a class="ref leanonly">LinkPoly.algebraMap_loopValue_ne_zero</a> and the second fact. Fourth, \(-A^4-1=A^2\delta\), by <a class="ref leanonly">Combinatorics.RibbonGraph.neg_pow_four_sub_one</a> and the definition of \(\delta\).</p>
+<p>Next we identify the edges and crossings. There is a bijection between the edges of \(G\) and the crossings of \(D\), compatible with half-edges: the edge of a half-edge \(d\) goes to the crossing of \(d\).</p>
+<p>So \(E\) equals the number \(c\) of crossings of \(D\). For a set \(U\) of crossings, let \(K(U)\) be a count of components. It is the number of components of the graph on the all-\(A\) circles with one edge for each crossing of \(U\), plus the number \(\ell\) of loops.</p>
+<p>The number of components of the underlying multigraph of \(G\) is \(K\) of the set of all crossings. So \(k=K(\text{all})\).</p>
+<p>The main identity is the first displayed formula. We expand both sides as sums. By <a class="ref leanonly">LinkPoly.algebraMap_unitCircleBracket</a>, the bracket is a sum over sets \(U\) of crossings, the crossings that carry the \(B\)-smoothing, of the terms \(A^{c-2|U|}\delta^{\operatorname{circ}(U)-1}\). Here \(\operatorname{circ}(U)\) is the number of circles of the state that is true exactly on \(U\).</p>
+<p>By <a class="ref leanonly">Combinatorics.RibbonGraph.bollobasRiordan</a>, the polynomial \(R\) is a sum over sets \(F\) of edges of \((x-1)^{r(G)-r(F)}y^{n(F)}z^{g(F)}\), evaluated at \(x=-A^4\), \(y=A^{-2}\delta\) and \(z=\delta^{-2}\). We multiply the prefactor into this sum.</p>
+<p>The bijection of edges and crossings matches each set \(F\) of edges with a set \(U\) of crossings. For this matching, the edge of a half-edge lies in \(F\) exactly when its crossing lies in \(U\), and \(|F|=|U|\). So it is enough to compare the terms for \(F\) and \(U\).</p>
+<p>We record some inequalities. Write \(j=K(U)\) and \(s_A\) for the number of circles of the all-\(A\) state.</p>
+<p>By <a class="ref leanonly">Diagram.PD.numCircles_subgraph_le</a>, the number of circles of the state of \(U\) plus \(s_A\) is at most \(|U|+2K(U)\). A further bound says that \(s_A\) is at most \(K(U)+|U|\), and a second bound says that \(K(U)\) is at most \(s_A\).</p>
+<p>Adding edges can only merge components, so \(K(\text{all})\le K(U)\). Finally \(V=s_A\), because the circles of the all-\(A\) state are counted by the type of <a class="ref leanonly">Diagram.PD.Circle</a> and by <a class="ref leanonly">Diagram.PD.exists_circle_equiv</a>.</p>
+<p>The exponent of \(z\) is a natural number halved, and the numerator \(k(F)+n(F)-\mathrm{bc}(F)\) is even for a ribbon graph. So the half is exact, and \(z^{g}\) with \(z=\delta^{-2}\) is \((\delta^{-1})^{2g}\).</p>
+<p>Now we substitute the quantities of \(F\) by those of \(U\). The rank and nullity of \(F\) in the underlying graph, and the number of components of \(F\), are expressed through \(V\), \(|U|\) and \(K(U)\).</p>
+<p>The number \(\mathrm{bc}(F)\) of boundary circles equals \(\operatorname{circ}(U)\), by <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>. The set of all edges matches the set of all crossings in the same way, which gives the rank of the whole graph.</p>
+<p>The term of \(F\) is therefore \(A^{E-2V+2k}\delta^{k-1}\) times \((-A^4-1)^{p}(A^{-2}\delta)^{n}(\delta^{-1})^{m}\). Here \(p=j-k\), \(n=|U|-V+j\) and \(m=j-\operatorname{circ}(U)+n\).</p>
+<p>Apply <a class="ref leanonly">Combinatorics.RibbonGraph.bracketTerm_eq</a>. It says that this product equals \(A^{E-2|U|}\delta^{\operatorname{circ}(U)-1}\), provided \(p\), \(n\) and \(m\) are given by these formulas.</p>
+<p>The three formulas hold by the recorded inequalities and by the identification of the exponents. Each of them is a linear computation on the recorded inequalities.</p>
+<p>Since \(E=c\), the value of <a class="ref leanonly">Combinatorics.RibbonGraph.bracketTerm_eq</a> is the term of \(U\) in the expansion of the bracket. Summing over \(U\) gives the main identity.</p>
+<p>For the last statement, let \(D\) be connected. By <a class="ref leanonly">Diagram.PD.IsConnected.numComponentsB_univ_add_loops</a>, the number of components of the graph on the all-\(A\) circles with one edge for each crossing, plus the loops, is one, so \(k=1\).</p>
+<p>Substituting \(k=1\) into the main identity, the factor \(\delta^{k-1}\) becomes \(1\) and the exponent of \(A\) becomes \(E-2V+2\). This gives \(\langle D\rangle=A^{E-2V+2}R\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Diagram/TuraevGenus/Proofs/BollobasRiordan.lean:24–121</span></summary><pre><code> D.allARibbonGraph χ hχ
+        let V : ℤ := (Nat.card (D.Circle fun _ : Fin D.numCrossings =&gt; false) : ℤ)
+        let E : ℤ := (Nat.card G.Edge : ℤ)
+        let k : ℤ := (G.underlyingGraph.numComponentsB : ℤ)
+        let A : FractionRing ℤ[T;T⁻¹] := algebraMap ℤ[T;T⁻¹] (FractionRing ℤ[T;T⁻¹]) (T 1)
+        let δ : FractionRing ℤ[T;T⁻¹] := -A ^ 2 - A ^ (-2 : ℤ)
+        let R : FractionRing ℤ[T;T⁻¹] :=
+          MvPolynomial.aeval ![-A ^ 4, A ^ (-2 : ℤ) * δ, δ⁻¹ ^ 2] G.bollobasRiordan
+        algebraMap ℤ[T;T⁻¹] (FractionRing ℤ[T;T⁻¹]) (unitCircleBracket D) =
+            A ^ (E - 2 * V + 2 * k) * δ ^ (k - 1) * R ∧
+          (D.IsConnected →
+            algebraMap ℤ[T;T⁻¹] (FractionRing ℤ[T;T⁻¹]) (unitCircleBracket D) =
+              A ^ (E - 2 * V + 2) * R) := by
+  refine ⟨D.isPlanar.exists_checkerboard, fun χ hχ =&gt; ?_⟩
+  intro G V E k A δ R
+  have hA : A ≠ 0 := algebraMap_T_ne_zero
+  have hδmap : algebraMap ℤ[T;T⁻¹] (FractionRing ℤ[T;T⁻¹]) (-T 2 - T (-2)) = δ := by
+    rw [map_sub, map_neg, algebraMap_T_eq_zpow 2, algebraMap_T_eq_zpow (-2)]
+    rfl
+  have hδ : δ ≠ 0 := hδmap ▸ algebraMap_loopValue_ne_zero
+  have hx : -A ^ 4 - 1 = A ^ 2 * δ := by
+    rw [Combinatorics.RibbonGraph.neg_pow_four_sub_one hA]
+    rfl
+  obtain ⟨e, he⟩ := exists_allARibbonGraph_edgeEquiv hχ
+  have hE : E = (D.numCrossings : ℤ) := by
+    show (Nat.card G.Edge : ℤ) = (D.numCrossings : ℤ)
+    rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_fin]
+  let K : Finset D.Crossing → ℕ := fun U =&gt;
+    StateCircles.numComponentsB D.edge (D.smooth fun _ =&gt; true) (D.smooth fun _ =&gt; false)
+        (Prod.fst : D.Dart → D.Crossing) U + D.loops
+  have hk : k = (K Finset.univ : ℤ) :=
+    congrArg Nat.cast (numComponentsB_underlyingGraph_allARibbonGraph hχ)
+  have main : algebraMap ℤ[T;T⁻¹] (FractionRing ℤ[T;T⁻¹]) (unitCircleBracket D) =
+      A ^ (E - 2 * V + 2 * k) * δ ^ (k - 1) * R := by
+    let : Fintype (D.allARibbonGraph χ hχ).Edge := Fintype.ofFinite _
+    rw [algebraMap_unitCircleBracket hD, hδmap]
+    simp only [R, Combinatorics.RibbonGraph.bollobasRiordan, map_sum, map_mul, map_pow, map_sub,
+      map_one, MvPolynomial.aeval_X, Finset.mul_sum]
+    refine (Fintype.sum_equiv (Equiv.finsetCongr e) _ _ fun F =&gt; ?_).symm
+    set U := Equiv.finsetCongr e F with hU
+    have hFU : ∀ h, G.edgeOf h ∈ (F : Set G.Edge) ↔ h.1.1 ∈ U := by
+      intro h
+      rw [hU, ← he h, Equiv.finsetCongr_apply]
+      simp
+      rfl
+    have hcard : F.card = U.card := by simp [hU]
+    have huniv : ∀ h, G.edgeOf h ∈ (Set.univ : Set G.Edge) ↔
+        h.1.1 ∈ (Finset.univ : Finset D.Crossing) :=
+      fun h =&gt; by simp
+    have h1 := card_circle_le_numComponentsB_add (D := D) U
+    have h2 := numComponentsB_add_loops_le (D := D) U
+    have h3 : K Finset.univ ≤ K U := by
+      refine Nat.add_le_add_right (Setoid.card_quotient_le_of_le (Setoid.eqvGen_mono ?_)) _
+      rintro p q ⟨d, _, hp, hq⟩
+      exact ⟨d, Finset.mem_univ _, hp, hq⟩
+    have h4 := D.numCircles_subgraph_le U
+    have h5 : Nat.card (D.Circle fun _ =&gt; false) = D.numCircles fun _ =&gt; false := by
+      obtain ⟨e', -⟩ := D.exists_circle_equiv fun _ =&gt; false
+      rw [← Nat.card_congr e', Nat.card_sum, Nat.card_fin, numCircles_eq]
+      rfl
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+      Matrix.tail_cons, ← pow_mul]
+    rw [Nat.two_mul_div_two_of_even (G.even_exponent F)]
+    rw [rank_allARibbonGraph hχ _ _ huniv, rank_allARibbonGraph hχ _ _ hFU,
+      nullity_allARibbonGraph hχ F U hFU hcard, numComponentsOn_allARibbonGraph hχ _ _ hFU,
+      numBoundary_allARibbonGraph hχ _ _ hFU]
+    simp only [← zpow_natCast]
+    rw [← hE]
+    refine Combinatorics.RibbonGraph.bracketTerm_eq hA hδ hx (j := (K U : ℤ)) ?_ ?_ ?_
+    · rw [hk]
+      simp only [K] at h3 ⊢
+      omega
+    · rw [show V = (D.numCircles (fun _ =&gt; false) : ℤ) from congrArg Nat.cast h5]
+      simp only [K]
+      omega
+    · simp only [K]
+      omega
+  refine ⟨main, fun hc =&gt; ?_⟩
+  have h1 : k = 1 := by
+    rw [hk]
+    exact_mod_cast hc.numComponentsB_univ_add_loops
+  rw [main, h1]
+  simp</code></pre></details>
+<div class="res theorem" id="r-Bd10fb1ce"><p class="rhead"><b>Theorem B <span class="alt">(Theorem HU 2.7)</span>.</b></p><div class="stmt"><p>Let \(D\) be a virtual link diagram with a checkerboard colouring \(\chi\). Let \(G\) be the ribbon graph of its black regions and \(R\) the signed Bollobás–Riordan polynomial of \(G\) for the set \(N\) of negative edges. Let \(a,b,\gamma\) be non-zero elements of a field \(K\), and put \(A=a^2\), \(B=b^2\) and \(q=\gamma^2\). Then, in \(K\),</p>\[[D](A,B,q)=A^{r(G)}B^{n(G)}q^{\kappa(G)-1}\,R\!\left(\frac{b\gamma}{a},\frac{a\gamma}{b},\frac1q\right).\]</div></div><p class="note"><p>The power \(q^{\kappa(G)-1}\) is an integer power. The letters \(\gamma\) and \(q\) are chosen to avoid a clash with the crossing number and with darts. Colourability is defined through the surface of the diagram, in the style of Kamada, rather than by the equivalent definition in the plane.</p></p><p class="srcl"><span class="lead">See more.</span> S. Chmutov and I. Pak, "The Kauffman bracket of virtual links and the Bollobás–Riordan polynomial", Moscow Math. J. 7 (2007), main theorem.</p><p class="firstp"><b>Remark.</b> As best we can tell, this is due to Chmutov and Pak, first for link diagrams on surfaces (preprint 2004) and then for virtual links (preprint 2006, published 2007). It is stated here for values in a field with chosen square roots of the variables.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a virtual link diagram with \(c\) crossings in its code. Let \(\chi\) be a function from the darts \(\operatorname{Fin} c\times\mathbb Z/4\) to \(\{\text{false},\text{true}\}\). Suppose that \(\chi\) is a checkerboard colouring of \(D\), by <a class="ext" href="../index.html#Bf9b522b5">[1, Definition HU 1.66]</a>.</p>
+<p>Let \(K\) be a field and let \(a,b,\gamma\in K\) be non-zero. Put \(A=a^2\), \(B=b^2\) and \(q=\gamma^2\).</p>
+<p>Let \(G\) be the ribbon graph of the black regions of \(D\) for \(\chi\) (<code>ribbonGraph</code>). Its edges correspond to the classical crossings of \(D\). Let \(N\) be the set of negative edges of \(G\) for \(\chi\) (<code>negativeEdges</code>).</p>
+<p>Let \([D]\) be the three-variable Kauffman bracket of \(D\) (<code>bracketABd</code>). It is the sum over states \(s\) of \(D\) of the monomial \(A^{\alpha}B^{\beta}q^{\operatorname{circ}(D,s)-1}\). Here \(\alpha\) and \(\beta\) count the classical crossings with the \(A\)-smoothing and the \(B\)-smoothing.</p>
+<p>Let \(R\) be the signed Bollobás–Riordan polynomial of \(G\) with the sign set \(N\) (<code>signedBollobasRiordan</code>). Its monomials are indexed by triples of exponents \(((i,j),l)\) and stand for \(x^iy^jz^l\).</p>
+<p>Then the following equality holds in \(K\).</p>
+\[ [D](A,B,q)=A^{r(G)}\,B^{n(G)}\,q^{\kappa(G)-1}\,R\!\left(\frac{b\gamma}{a},\frac{a\gamma}{b},\frac1q\right). \]
+<p>The left side evaluates \([D]\) at \(A,B,q\). The right side evaluates \(R\) at \(x=b\gamma/a\), \(y=a\gamma/b\) and \(z=1/q\).</p>
+<p>Here \(r(G)\) and \(n(G)\) are the rank and the nullity of the underlying graph of \(G\) at the set of all edges. The number \(\kappa(G)\) is the number of components of the underlying graph, taken as an integer. The power of \(q\) is an integer power in \(K\).</p></div><p class="src"><a href="../index.html#Bd10fb1ce">Open Theorem HU 2.7 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Virtual.LinkDiagram.bracketABd_eq_signedBollobasRiordan_proved</code> <span class="loc">Canon/Virtual/ChmutovPak/Proofs.lean:14–144</span></summary><pre><code>/-- The theorem of Chmutov and Pak for the three-variable bracket of a checkerboard colourable
+virtual link diagram.
+
+Route: the standard state sum proof, one spanning subgraph for each state.  The edges are the
+classical crossings (`Virtual.LinkDiagram.exists_ribbonGraph_edgeEquiv`); a subgraph goes to the
+state that joins the black corners exactly at its edges, and its boundary circles are the curves
+of that state (`Virtual.LinkDiagram.numBoundary_ribbonGraph`, by the cycle count
+`Equiv.Perm.card_cycles_mul_of_first_return`); the two terms then agree
+(`Combinatorics.RibbonGraph.signedTerm_eq`), the exponent of `z` being no negative number
+(`Combinatorics.RibbonGraph.numBoundary_le`).  No published lemma is used. -/
+theorem bracketABd_eq_signedBollobasRiordan_proved (D : LinkDiagram)
+    (χ : Fin D.code.numCrossings × ZMod 4 → Bool)
+    (hχ : D.IsCheckerboardColouring χ) (K : Type*) [Field K] (a b c : K)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
+    let G :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The colouring and the crossing information determine a base state. Changing it according to a set of edges gives a bijection between spanning subgraphs and states. Boundary circles match state circles, and counting positive and negative edges inside and outside the subgraph matches the remaining exponents. The computation is in Section 5.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The idea is to match each spanning subgraph of \(G\) with a state of \(D\), and to compare the two sums term by term. Write \(\gamma\) for the field element called \(c\) in the statement and \(q=\gamma^2\).</p>
+<p>First, \(A=a^2\), \(B=b^2\) and \(q=\gamma^2\) are non-zero, since \(a\), \(b\) and \(\gamma\) are non-zero in a field.</p>
+<p>There is a bijection \(e\) from the edges of \(G\) to the classical crossings of \(D\), by <a class="ref leanonly">Virtual.LinkDiagram.exists_ribbonGraph_edgeEquiv</a>. It sends the edge of a black corner \(h\) to the crossing of \(h\).</p>
+<p>Define a base state by giving each classical crossing \(x\) the value true exactly when \(\mathrm{isOver}(x,0)\) and \(\chi(x,0)\) agree. For a set \(F\) of edges, let \(\Phi(F)\) be the state whose value at \(x\) is true exactly when the base state at \(x\) agrees with the membership of \(e^{-1}(x)\) in \(F\).</p>
+<p>The map \(\Phi\) is a bijection from sets of edges to states. Its inverse sends a state \(s\) to the set of edges \(x\) with \(s(e(x))\) equal to the base state at \(e(x)\).</p>
+<p>Both composites are the identity, which is checked by cases on the two Boolean values involved.</p>
+<p>Next we identify the base state with the negative edges. For an edge \(x\), the base state at \(e(x)\) is true exactly when \(x\in N\). To see this, choose a half-edge \(h\) of \(x\).</p>
+<p>By <a class="ref leanonly">Virtual.LinkDiagram.IsCheckerboardColouring.isOver_black</a>, the base state at the crossing of \(h\) equals \(\mathrm{isOver}(h)\). By <a class="ref leanonly">Virtual.LinkDiagram.mem_negativeEdges_iff</a>, the edge of \(h\) lies in \(N\) exactly when \(h\) is on the over strand.</p>
+<p>If \(h\) is over, both sides are true. If \(h\) is under, both sides are false, since the membership in \(N\) would force \(h\) to be over.</p>
+<p>Consequently \(\Phi(F)\) at \(e(x)\) is true exactly when \(x\in N\) and \(x\in F\) agree, that is, when \(x\) is not in the symmetric difference of \(N\) and \(F\).</p>
+<p>Transporting along \(e\), the number of classical crossings where \(\Phi(F)\) takes a value \(v\) equals the number of edges \(x\) where this agreement takes the value \(v\).</p>
+<p>Now we expand both sides. The bracket of <a class="ref leanonly">Virtual.LinkDiagram.bracketABd</a> is a sum over states of a single monomial with exponents \((\alpha,\beta,\operatorname{circ}(D,s)-1)\). The signed polynomial of <a class="ref leanonly">Combinatorics.RibbonGraph.signedBollobasRiordan</a> is a sum over sets of edges of a single monomial.</p>
+<p>We take coefficients termwise, exchange the sum over states with the evaluation sum, and reindex the left sum through \(\Phi\). So it is enough to compare the two terms for a set \(F\) of edges and the state \(\Phi(F)\).</p>
+<p>The number of boundary circles of \(F\) equals the number of circles of \(\Phi(F)\). This is <a class="ref leanonly">Virtual.LinkDiagram.numBoundary_ribbonGraph</a>, whose hypothesis says that an edge lies in \(F\) exactly when the state agrees with \(\mathrm{isOver}\) at the black corner.</p>
+<p>That hypothesis is checked from the definition of \(\Phi\) and the two cases for \(\mathrm{isOver}\).</p>
+<p>Now count edges. Let \(e_+\) and \(e_-\) be the numbers of positive and negative edges in \(F\). Let \(f_+\) and \(f_-\) be the numbers of positive and negative edges outside \(F\).</p>
+<p>Then \(|F|=e_++e_-\), and the complement has \(f_++f_-\) edges. The number of crossings with the \(A\)-smoothing in \(\Phi(F)\) is \(e_++f_-\), and the number with the \(B\)-smoothing is \(e_-+f_+\).</p>
+<p>Each count is the cardinality of a union of two disjoint sets, and is verified by cases on membership in \(N\) and in \(F\). Also \(|F\cap N|=e_-\) and \(|N\setminus F|=f_-\).</p>
+<p>We collect the relations of ranks. For \(F\) and for the set of all edges, the rank plus the number of components equals the number of vertices. The nullity plus the rank equals the number of edges.</p>
+<p>The underlying graph has as many components as the set of all edges, by the corresponding lemma on ribbon graphs. So the number \(\kappa(G)\) equals the number of components of the set of all edges. Finally the number of boundary circles is bounded as in the definition of the genus, so the exponent of \(z\) is not negative.</p>
+<p>We rewrite the exponent of \(z\) as the difference of these natural numbers, and push the casts to integers. The right side of the statement becomes a product of powers with integer exponents.</p>
+<p>Apply <a class="ref leanonly">Combinatorics.RibbonGraph.signedTerm_eq</a> with \(u=b\gamma/a\) and \(w=a\gamma/b\), and with the integers above. Its field hypotheses are \(u^2=Bq/A\) and \(uw=q\).</p>
+<p>Both follow by clearing denominators, since \(a\), \(b\) and \(\gamma\) are non-zero. Its four integer hypotheses express the ranks, the nullities and the numbers of components through the number of vertices and the counts \(e_\pm\), \(f_\pm\), and they follow from the relations listed above.</p>
+<p>The lemma then gives equality of the two terms, and summing over \(F\) gives the equality of the theorem.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Virtual/ChmutovPak/Proofs.lean:14–144</span></summary><pre><code> D.ribbonGraph χ hχ
+    let A := a ^ 2
+    let B := b ^ 2
+    let d := c ^ 2
+    (D.bracketABd.coeff.sum fun e m =&gt; (m : K) * (A ^ e.1.1 * B ^ e.1.2 * d ^ e.2)) =
+      A ^ G.underlyingGraph.rank Set.univ * B ^ G.underlyingGraph.nullity Set.univ *
+        d ^ ((G.underlyingGraph.numComponentsB : ℤ) - 1) *
+        ((G.signedBollobasRiordan (D.negativeEdges χ hχ)).coeff.sum fun e m =&gt;
+          (m : K) * ((b * c / a) ^ e.1.1 * (a * c / b) ^ e.1.2 * (1 / d) ^ e.2)) := by
+  classical
+  intro G A B d
+  have hA : A ≠ 0 := pow_ne_zero 2 ha
+  have hB : B ≠ 0 := pow_ne_zero 2 hb
+  have hd : d ≠ 0 := pow_ne_zero 2 hc
+  let _ : Fintype G.Edge := Fintype.ofFinite _
+  obtain ⟨e, he⟩ := exists_ribbonGraph_edgeEquiv hχ
+  let base : D.ClassicalCrossing → Bool := fun x =&gt; D.code.isOver (x.1, 0) == χ (x.1, 0)
+  let Φ : Finset G.Edge ≃ D.State :=
+    { toFun := fun F x =&gt; base x == decide (e.symm x ∈ F)
+      invFun := fun s =&gt; Finset.univ.filter fun x =&gt; s (e x) = base (e x)
+      left_inv := fun F =&gt; by
+        ext x
+        simp only [Finset.mem_filter, e.symm_apply_apply]
+        by_cases hx : x ∈ F &lt;;&gt; simp [hx]
+      right_inv := fun s =&gt; by
+        funext x
+        show (base x == decide (e.symm x ∈ Finset.univ.filter fun y =&gt; s (e y) = base (e y))) = s x
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, e.apply_symm_apply]
+        cases base x &lt;;&gt; cases s x &lt;;&gt; rfl }
+  set N := D.negativeEdges χ hχ with hN
+  have hneg : ∀ x, base (e x) = decide (x ∈ N) := by
+    intro x
+    obtain ⟨h, rfl⟩ : ∃ h, G.edgeOf h = x := Quotient.exists_rep x
+    rw [he h]
+    show (D.code.isOver (h.1.1, 0) == χ (h.1.1, 0)) = _
+    rw [hχ.isOver_black h]
+    have := mem_negativeEdges_iff hχ h
+    by_cases ho : D.code.isOver h.1 = true
+    · rw [ho, decide_eq_true (this.2 ho)]
+    · rw [Bool.not_eq_true] at ho
+      rw [ho, decide_eq_false fun hm =&gt; by simp [this.1 hm] at ho]
+  have hmem : ∀ F x, Φ F (e x) = (decide (x ∈ N) == decide (x ∈ F)) := fun F x =&gt; by
+    show (base (e x) == decide (e.symm (e x) ∈ F)) = _
+    rw [e.symm_apply_apply, hneg]
+  have hcount : ∀ F v, (Finset.univ.filter fun x =&gt; Φ F x = v).card =
+      (Finset.univ.filter fun x : G.Edge =&gt; (decide (x ∈ N) == decide (x ∈ F)) = v).card :=
+    fun F v =&gt; Finset.card_equiv e.symm fun x =&gt; by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      rw [← hmem F (e.symm x), e.apply_symm_apply]
+  rw [bracketABd, RibbonGraph.signedBollobasRiordan, AddMonoidAlgebra.coeff_sum,
+    AddMonoidAlgebra.coeff_sum, ← Finsupp.sum_finsetSum_index (fun _ =&gt; by simp)
+      (fun _ _ _ =&gt; by push_cast; ring),
+    ← Finsupp.sum_finsetSum_index (fun _ =&gt; by simp) (fun _ _ _ =&gt; by push_cast; ring),
+    Finset.mul_sum]
+  refine (Fintype.sum_equiv Φ _ _ fun F =&gt; ?_).symm
+  simp only [AddMonoidAlgebra.coeff_single]
+  rw [Finsupp.sum_single_index (by simp), Finsupp.sum_single_index (by simp)]
+  simp only [Int.cast_one, one_mul]
+  have hbc : G.numBoundary ↑F = D.numCircles (Φ F) := by
+    refine numBoundary_ribbonGraph hχ _ _ fun h =&gt; ?_
+    have hb : base ⟨h.1.1, h.2.1⟩ = D.code.isOver h.1 := hχ.isOver_black h
+    show G.edgeOf h ∈ (↑F : Set G.Edge) ↔
+      (base ⟨h.1.1, h.2.1⟩ == decide (e.symm ⟨h.1.1, h.2.1⟩ ∈ F)) = D.code.isOver h.1
+    rw [← he h, e.symm_apply_apply, he h, hb, Finset.mem_coe]
+    by_cases hh : (D.ribbonGraph χ hχ).edgeOf h ∈ F &lt;;&gt; cases D.code.isOver h.1 &lt;;&gt; simp [G, hh]
+  rw [hcount, hcount, ← hbc]
+  -- the numbers of positive and negative edges inside and outside `F`
+  set ep := (F.filter fun x =&gt; x ∉ N).card with hep
+  set em := (F.filter fun x =&gt; x ∈ N).card with hem
+  set fp := (Fᶜ.filter fun x =&gt; x ∉ N).card with hfp
+  set fm := (Fᶜ.filter fun x =&gt; x ∈ N).card with hfm
+  have hF : F.card = ep + em := by
+    rw [hep, hem, add_comm, Finset.card_filter_add_card_filter_not]
+  have hFc : Fᶜ.card = fp + fm := by
+    rw [hfp, hfm, add_comm, Finset.card_filter_add_card_filter_not]
+  have hα : (Finset.univ.filter fun x : G.Edge =&gt;
+      (decide (x ∈ N) == decide (x ∈ F)) = false).card = ep + fm := by
+    rw [hep, hfm, ← Finset.card_union_of_disjoint
+      (Finset.disjoint_filter_filter disjoint_compl_right)]
+    congr 1
+    ext x
+    by_cases h1 : x ∈ N &lt;;&gt; by_cases h2 : x ∈ F &lt;;&gt; simp [h1, h2]
+  have hβ : (Finset.univ.filter fun x : G.Edge =&gt;
+      (decide (x ∈ N) == decide (x ∈ F)) = true).card = em + fp := by
+    rw [hem, hfp, ← Finset.card_union_of_disjoint
+      (Finset.disjoint_filter_filter disjoint_compl_right)]
+    congr 1
+    ext x
+    by_cases h1 : x ∈ N &lt;;&gt; by_cases h2 : x ∈ F &lt;;&gt; simp [h1, h2]
+  have hm : (↑F ∩ N).ncard = em := by
+    rw [hem, ← Set.ncard_coe_finset, Finset.coe_filter]
+    rfl
+  have hm' : (N \ ↑F).ncard = fm := by
+    rw [hfm, ← Set.ncard_coe_finset, Finset.coe_filter]
+    congr 1
+    ext x
+    simp [and_comm]
+  have h1 := G.rank_add_numComponentsOn ↑F
+  have h2 := G.rank_add_numComponentsOn Set.univ
+  have h3 := G.nullity_add_rank ↑F
+  have h4 := G.nullity_add_rank Set.univ
+  have h5 := G.numBoundary_le F
+  have h6 : (Set.univ : Set G.Edge).ncard = F.card + Fᶜ.card := by
+    rw [Finset.card_add_card_compl, Set.ncard_univ, Nat.card_eq_fintype_card]
+  rw [Set.ncard_coe_finset] at h3
+  rw [hα, hβ, hm, hm', RibbonGraph.numComponentsB_underlyingGraph]
+  simp only [← zpow_natCast, one_div]
+  push_cast [Nat.cast_sub h5]
+  rw [← sub_add_eq_add_sub]
+  exact RibbonGraph.signedTerm_eq (A := A) (B := B) (d := d) (u := b * c / a) (w := a * c / b)
+    (V := (Nat.card (BlackRegion hχ) : ℤ)) (rG := (G.underlyingGraph.rank Set.univ : ℤ))
+    (r := (G.underlyingGraph.rank ↑F : ℤ)) (ep := (ep : ℤ)) (em := (em : ℤ)) (fp := (fp : ℤ))
+    (fm := (fm : ℤ)) (kG := (G.numComponentsOn Set.univ : ℤ))
+    (nG := (G.underlyingGraph.nullity Set.univ : ℤ)) (j := (G.numComponentsOn ↑F : ℤ))
+    (n := (G.underlyingGraph.nullity ↑F : ℤ)) (b := (G.numBoundary ↑F : ℤ))
+    hA hB hd (by simp only [A, B, d]; field_simp) (by simp only [d]; field_simp)
+    (by omega) (by omega) (by omega) (by omega)</code></pre></details>
+<p>The next two results concern the span of the Jones polynomial.</p>
+<div class="res theorem" id="r-B043e2ddd"><p class="rhead"><b>Theorem C <span class="alt">(Theorem HU 2.10)</span>.</b></p><div class="stmt"><p>Let \(D\) be a non-empty diagram with an orientation.</p><ol><li>The Jones polynomial \(V_D\) is not zero.</li><li>Its breadth does not depend on the orientation, and equals the breadth of \(V_{\overline D}\) for every orientation of the mirror image \(\overline D\).</li><li>If \(D\) is connected, then \(2g_T(D)=2+c-s_A-s_B\), and \(D\) has a checkerboard colouring. For every such colouring, \(\mathbb G_A(D)\) has exactly one component and genus \(g_T(D)\). Moreover, \[\tfrac12\operatorname{br}(V_D)\le c-g_T(D).\]</li></ol></div></div><p class="note"><p>The genus in the bound is that of the diagram. Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008) state the bound with the Turaev genus of the link, the minimum over its diagrams. The inequality here implies that one, and appears as an intermediate step of their proof.</p></p><p class="srcl"><span class="lead">See more.</span> Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces, p. 13 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the bound on the span of the Jones polynomial by crossing number minus Turaev genus was first proved by Turaev (1987). The statement here also includes independence of orientation and the description of the Turaev genus as the genus of the all-\(A\) ribbon graph, which is due to Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008; preprint 2006).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a diagram with \(0\lt c(D)\) or with at least one loop, and let \(o\) be an orientation of \(D\). Then the following hold.</p>
+<ol>
+<li>The Jones polynomial \(V_D\) of <a class="ext" href="../index.html#B871666c1">[2, Definition HU 2.3]</a> is not zero.</li>
+<li>For every orientation \(o'\) of \(D\), the breadth of \(V_D\) for \(o'\) equals its breadth for \(o\).</li>
+<li>For every orientation \(o'\) of the mirror image \(\overline D\), the breadth of \(V_{\overline D}\) for \(o'\) equals the breadth of \(V_D\) for \(o\).</li>
+<li>If \(D\) is connected, then the following four statements hold.
+<ol>
+<li>\(2g_T(D)=2+c-s_A-s_B\).</li>
+<li>There is a checkerboard colouring of \(D\).</li>
+<li>For every checkerboard colouring \(\chi\), the underlying multigraph of the all-\(A\) ribbon graph has exactly one component, and the genus of that ribbon graph, as an integer, equals \(g_T(D)\).</li>
+<li>For every natural number \(s\), if the breadth of \(V_D\) for \(o\) is \(s\), then \(s/2\le c-g_T(D)\) in \(\mathbb Q\).</li>
+</ol></li>
+</ol>
+<p>The breadth is that of <a class="ext" href="../index.html#B35a2d2e3">[2, Definition HU 2.1]</a>. Here \(c=c(D)\), and \(s_A\) and \(s_B\) are the numbers of circles of the all-\(A\) and all-\(B\) states. The Turaev genus is that of <a class="ext" href="../index.html#Bb9bdb412">[1, Definition HU 1.48]</a>.</p></div><p class="src"><a href="../index.html#B043e2ddd">Open Theorem HU 2.10 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.breadth_jones_le_numCrossings_sub_turaevGenus_proved</code> <span class="loc">Canon/Diagram/TuraevGenus/Proofs/JonesSpan.lean:24–59</span></summary><pre><code>/-- Route: the proof of Dasbach, Futer, Kalfagianni, Lin and Stoltzfus, the case of the given
+diagram.  The results that it cites: the Jones polynomial is the Kauffman bracket times a unit at
+`t ^ (1 / 2) = A ^ (-2)`, `LinkPoly.delta_mul_eval₂_jonesSum`; the powers of `A` in the bracket lie
+between those of the two extreme states, `StateSum.stateSum_supportedIn`, which gives
+`LinkPoly.breadth_jones_add_two_le`; and the genus of the Turaev surface,
+`Diagram.PD.genus_allARibbonGraph` with `Diagram.PD.IsConnected.two_mul_turaevGenus`.
+Departures: the bound on the bracket is taken from the state sum and not from the evaluation of the
+Bollobás–Riordan polynomial; non-vanishing is the value at `t = 1`,
+`LinkPoly.jones_ne_zero_of_nonempty`, and the invariance of the span is proved on state sums,
+`LinkPoly.breadth_jones_eq` and `LinkPoly.breadth_jones_mirror`. -/
+theorem breadth_jones_le_numCrossings_sub_turaevGenus_proved (D : PD)
+    (hD : 0 &lt; D.numCrossings ∨ 0 &lt; D.loops) (o : D.Orientation) :
+    jones D o ≠ 0 ∧
+      (∀ o' : D.Orientation, (jones D o').breadth = (jones D o).breadth) ∧
+      (∀ o' : D.mirror.Orientation, (jones D.mirror o').breadth = (jones D o).breadth) ∧
+      (D.IsConnected →
+        2 * D.turaevGenus =
+            2 + (D.numCrossings : ℤ) - D.numCircles (fun _ : Fin D.numCrossings =&gt; false) -
+              D.numCircles (fun _ : Fin D.numCrossings =&gt; true) ∧
+          (∃ χ : Fin D.numCrossings × ZMod 4 → Bool, D.IsCheckerboardColouring χ) ∧
+          (∀ (χ : Fin D.numCrossings × ZMod 4 → Bool) (hχ : D.IsCheckerboardColouring χ),
+            (D.allARibbonGraph χ hχ).underlyingGraph.numComponentsB = 1 ∧
+              ((D.allARibbonGraph χ hχ).genus : ℤ) = D.turaevGenus) ∧
+          ∀ s : ℕ, (jones D o).breadth = (s : WithBot ℕ) →
+            (s : ℚ) / 2 ≤ (D.numCrossings : ℚ) - (D.turaevGenus : ℚ)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The genus formula is <a class="own" href="#r-B20801694">Lemma HU 1.52</a>, and the genus of the ribbon graph is computed by <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>. The estimate \(\operatorname{br}(V_D)+2\le c+s_A+s_B\) is <a class="ext" href="../index.html#Bfa9aabaf">[2, Proposition HU 2.8]</a>. Substituting the formula into the estimate gives the bound. Parts 1 and 2 are discussed in Section 6.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The first statement is <a class="ref leanonly">LinkPoly.jones_ne_zero_of_nonempty</a>. It says that the Jones polynomial of a diagram with a crossing or a loop is not zero.</p>
+<p>The second statement says that the breadth does not depend on the orientation. It is <a class="ref leanonly">LinkPoly.breadth_jones_eq</a>.</p>
+<p>The third statement says that the breadth of the mirror image equals the breadth of \(D\). It is <a class="ref leanonly">LinkPoly.breadth_jones_mirror</a>.</p>
+<p>For the fourth statement, let \(D\) be connected. Part (a), the formula for \(2g_T(D)\), is <a class="own" href="#r-B20801694">Lemma HU 1.52</a>.</p>
+<p>Part (b) holds because \(D\) is planar, so a checkerboard colouring exists.</p>
+<p>For part (c), let \(\chi\) be a checkerboard colouring. The underlying multigraph of the all-\(A\) ribbon graph has one component, because \(D\) is connected. The genus of the ribbon graph equals \(g_T(D)\), by <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>.</p>
+<p>For part (d), let \(s\) be a natural number with breadth of \(V_D\) equal to \(s\). Part (a), read in \(\mathbb Q\), gives \(2g_T(D)=2+c-s_A-s_B\).</p>
+<p>By <a class="ext" href="../index.html#Bfa9aabaf">[2, Proposition HU 2.8]</a>, we have \(s+2\le c+s_A+s_B\).</p>
+<p>Substituting \(s_A+s_B=2+c-2g_T(D)\) gives \(s+2\le 2+2c-2g_T(D)\). So \(s\le 2c-2g_T(D)\), and dividing by two gives \(s/2\le c-g_T(D)\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Diagram/TuraevGenus/Proofs/JonesSpan.lean:24–59</span></summary><pre><code> by
+  refine ⟨jones_ne_zero_of_nonempty D o hD, fun o' =&gt; breadth_jones_eq D o o',
+    fun o' =&gt; breadth_jones_mirror D o o', fun hC =&gt; ⟨hC.two_mul_turaevGenus,
+      D.exists_isCheckerboardColouring, fun χ hχ =&gt;
+        ⟨hC.numComponentsB_allARibbonGraph hχ, D.genus_allARibbonGraph hχ⟩, fun s hs =&gt; ?_⟩⟩
+  have hg : 2 * (D.turaevGenus : ℚ) = 2 + (D.numCrossings : ℚ) -
+      D.numCircles (fun _ =&gt; false) - D.numCircles (fun _ =&gt; true) := by
+    exact_mod_cast hC.two_mul_turaevGenus
+  have hb : (s : ℚ) + 2 ≤ D.numCrossings + D.numCircles (fun _ =&gt; false) +
+      D.numCircles (fun _ =&gt; true) := by
+    exact_mod_cast breadth_jones_add_two_le D o hD hs
+  linarith</code></pre></details>
+<div class="res theorem" id="r-Bee928929"><p class="rhead"><b>Theorem D <span class="alt">(Theorem HU 2.11)</span>.</b></p><div class="stmt"><p>Let \(D\) be a connected diagram with an orientation. Then \(V_D\ne0\), and \(\langle D\rangle\) has a greatest exponent \(M\) and a least exponent \(m\) with non-zero coefficient. They satisfy the following.</p><ol><li>\(M\le c+2s_A-2\), with equality if \(D\) is \(A\)-adequate.</li><li>\(m\ge -c-2s_B+2\), with equality if \(D\) is \(B\)-adequate.</li><li>If \(D\) is adequate, then \(M-m=2c+2s_A+2s_B-4\) and \[\tfrac12\operatorname{br}(V_D)=c-g_T(D)=\tfrac12(c+s_A+s_B-2).\]</li></ol></div></div><p class="note"><p>The exact statement also records that \(2g_T(D)=2+c-s_A-s_B\), that \(D\) has a checkerboard colouring, and that for every such colouring the genus of \(\mathbb G_A(D)\) is \(g_T(D)\). Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008) give the span of the bracket in powers of \(A\). It is four times the span of the Jones polynomial in \(t\), where \(t=A^{-4}\).</p></p><p class="srcl"><span class="lead">See more.</span> Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces, p. 12 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the extreme degrees of the bracket of an adequate diagram, and hence the span of its Jones polynomial, were first determined by Lickorish and Thistlethwaite (1988); the bounds on these degrees for all diagrams go back to Kauffman (1987). The statement here also expresses the span through the Turaev genus and identifies that genus with the genus of the all-\(A\) ribbon graph, a description due to Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a connected diagram with an orientation \(o\). Write \(c=c(D)\), and let \(s_A\) and \(s_B\) be the numbers of circles of its all-\(A\) and all-\(B\) states. Then the following hold.</p>
+<ol>
+<li>\(2g_T(D)=2+c-s_A-s_B\).</li>
+<li>There is a checkerboard colouring of \(D\).</li>
+<li>For every checkerboard colouring \(\chi\), the genus of the all-\(A\) ribbon graph, as an integer, equals \(g_T(D)\).</li>
+<li>The Jones polynomial \(V_D\) for \(o\) is not zero.</li>
+<li>There are integers \(M\) and \(m\) with the following properties.
+<ol>
+<li>\(M\) is the greatest and \(m\) the least integer \(n\) such that the coefficient of \(A^n\) in \(\langle D\rangle\) is not zero.</li>
+<li>\(M\le c+2s_A-2\).</li>
+<li>If \(D\) is \(A\)-adequate, then \(M=c+2s_A-2\).</li>
+<li>\(-c-2s_B+2\le m\).</li>
+<li>If \(D\) is \(B\)-adequate, then \(m=-c-2s_B+2\).</li>
+<li>If \(D\) is adequate, then \(M-m=2c+2s_A+2s_B-4\).</li>
+</ol></li>
+<li>If \(D\) is adequate, then there is a natural number \(s\) such that the breadth of \(V_D\) for \(o\) is \(s\). For this \(s\), both \(s/2=c-g_T(D)\) and \(s/2=(c+s_A+s_B-2)/2\) hold in \(\mathbb Q\).</li>
+</ol></div><p class="src"><a href="../index.html#Bee928929">Open Theorem HU 2.11 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.breadth_jones_of_isAdequate_proved</code> <span class="loc">Canon/Diagram/TuraevGenus/Proofs/JonesSpan.lean:61–113</span></summary><pre><code>/-- Route: the proof of Dasbach, Futer, Kalfagianni, Lin and Stoltzfus.  Parts (a) and (b), the
+bounds on the extreme powers of `A` in the bracket with their equalities for `A`- and `B`-adequate
+diagrams, are `StatementNotions.TuraevGenus.exists_isGreatest_unitCircleBracket` and
+`StatementNotions.TuraevGenus.exists_isLeast_unitCircleBracket`; their difference is the span of the
+bracket.  The substitution `t = A ^ (-4)` is in
+`LinkPoly.breadth_jones_add_two_eq_of_isAdequate`, and the genus of the Turaev surface is
+`Diagram.PD.genus_allARibbonGraph` with `Diagram.PD.IsConnected.two_mul_turaevGenus`.
+Departures: the extreme coefficients are taken from the state sum and not from the evaluation of
+the Bollobás–Riordan polynomial, and part (b) is proved on the all-`B` state and not by passing to
+the mirror image; non-vanishing is the value at `t = 1`,
+`LinkPoly.jones_ne_zero_of_nonempty`. -/
+theorem breadth_jones_of_isAdequate_proved (D : PD) (o : D.Orientation) (hc : D.IsConnected) :
+    2 * D.turaevGenus =
+        2 + (D.numCrossings : ℤ) - D.numCircles (fun _ : Fin D.numCrossings =&gt; false) -
+            D.numCircles (fun _ : Fin D.numCrossings =&gt; true) ∧
+      (∃ χ : Fin D.numCrossings × ZMod 4 → Bool, D.IsCheckerboardColouring χ) ∧
+      (∀ (χ : Fin D.numCrossings × ZMod 4 → Bool) (hχ : D.IsCheckerboardColouring χ),
+        ((D.allARibbonGraph χ hχ).genus : ℤ) = D.turaevGenus) ∧
+      jones D o ≠ 0 ∧
+      (∃ M m : ℤ,
+        IsGreatest {n : ℤ | (unitCircleBracket D).coeff n ≠ 0} M ∧
+        IsLeast {n : ℤ | (unitCircleBracket D).coeff n ≠ 0} m ∧
+        M ≤ (D.numCrossings : ℤ) + 2 * D.numCircles (fun _ : Fin D.numCrossings =&gt; false) - 2 ∧
+        (D.IsAAdequate →
+          M = (D.numCrossings : ℤ) + 2 * D.numCircles (fun _ : Fin D.numCrossings =&gt; false) - 2) ∧
+        -(D.numCrossings : ℤ) - 2 * D.numCircles (fun _ : Fin D.numCrossings =&gt; true) + 2 ≤ m ∧
+        (D.IsBAdequate →
+          m = -(D.numCrossings : ℤ) - 2 * D.numCircles (fun _ : Fin D.numCrossings =&gt; true) + 2) ∧
+        (D.IsAdequate →
+          M - m = 2 * (D.numCrossings : ℤ) +
+            2 * D.numCircles (fun _ : Fin D.numCrossings =&gt; false) +
+              2 * D.numCircles (fun _ : Fin D.numCrossings =&gt; true) - 4)) ∧
+      (D.IsAdequate → ∃ s : ℕ, (jones D o).breadth = (s : WithBot ℕ) ∧
+        (s : ℚ) / 2 = (D.numCrossings : ℚ) - (D.turaevGenus : ℚ) ∧
+        (s : ℚ) / 2 = ((D.numCrossings : ℚ) + D.numCircles (fun _ : Fin D.numCrossings =&gt; false) +
+          D.numCircles (fun _ : Fin D.numCrossings =&gt; true) - 2) / 2) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The extreme exponents are controlled by the all-\(A\) and all-\(B\) states, as explained in Section 6. For an adequate diagram, <a class="ext" href="../index.html#Beb1dd210">[2, Proposition HU 2.9]</a> gives \(\operatorname{br}(V_D)+2=c+s_A+s_B\). Eliminating \(s_A+s_B\) by means of <a class="own" href="#r-B20801694">Lemma HU 1.52</a> gives the formula with the Turaev genus. The statement about the ribbon graph is <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(D\) is connected, it has a crossing or a loop. So we may use the bounds on the extreme exponents of the bracket.</p>
+<p>Apply <a class="ref leanonly">StatementNotions.TuraevGenus.exists_isGreatest_unitCircleBracket</a> to obtain an integer \(M\). It is the greatest exponent of \(A\) with non-zero coefficient in \(\langle D\rangle\), it satisfies \(M\le c+2s_A-2\), and it equals \(c+2s_A-2\) when \(D\) is \(A\)-adequate.</p>
+<p>Apply <a class="ref leanonly">StatementNotions.TuraevGenus.exists_isLeast_unitCircleBracket</a> to obtain an integer \(m\). It is the least such exponent, it satisfies \(-c-2s_B+2\le m\), and it equals \(-c-2s_B+2\) when \(D\) is \(B\)-adequate.</p>
+<p>Statement 1 is <a class="own" href="#r-B20801694">Lemma HU 1.52</a>. Statement 2 holds because \(D\) is planar. Statement 3 is <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>. Statement 4 is <a class="ref leanonly">LinkPoly.jones_ne_zero_of_nonempty</a>.</p>
+<p>In statement 5, the six properties of \(M\) and \(m\) are those just listed, except the last. Suppose \(D\) is adequate. Then \(D\) is \(A\)-adequate and \(B\)-adequate.</p>
+<p>So \(M=c+2s_A-2\) and \(m=-c-2s_B+2\). The difference is \(M-m=2c+2s_A+2s_B-4\), by a direct computation.</p>
+<p>For statement 6, suppose \(D\) is adequate. The Jones polynomial is non-zero, so its breadth is a natural number \(s\).</p>
+<p>Statement 1, read in \(\mathbb Q\), gives \(2g_T(D)=2+c-s_A-s_B\). By <a class="ext" href="../index.html#Beb1dd210">[2, Proposition HU 2.9]</a>, \(s+2=c+s_A+s_B\).</p>
+<p>Eliminating \(s_A+s_B\) gives \(s/2=c-g_T(D)\). Substituting the second equation directly gives \(s/2=(c+s_A+s_B-2)/2\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Diagram/TuraevGenus/Proofs/JonesSpan.lean:61–113</span></summary><pre><code> by
+  have hD := hc.crossing_or_loop
+  obtain ⟨M, hM, hMle, hMA⟩ :=
+    StatementNotions.TuraevGenus.exists_isGreatest_unitCircleBracket D o hD
+  obtain ⟨m, hm, hmle, hmB⟩ := StatementNotions.TuraevGenus.exists_isLeast_unitCircleBracket D o hD
+  refine ⟨hc.two_mul_turaevGenus, D.exists_isCheckerboardColouring,
+    fun χ hχ =&gt; D.genus_allARibbonGraph hχ, jones_ne_zero_of_nonempty D o hD,
+    ⟨M, m, hM, hm, hMle, hMA, hmle, hmB, fun ha =&gt; ?_⟩, fun ha =&gt; ?_⟩
+  · rw [hMA ha.1, hmB ha.2]
+    ring
+  obtain ⟨s, hs⟩ := exists_breadth_jones D o hD
+  have hg : 2 * (D.turaevGenus : ℚ) = 2 + (D.numCrossings : ℚ) -
+      D.numCircles (fun _ =&gt; false) - D.numCircles (fun _ =&gt; true) := by
+    exact_mod_cast hc.two_mul_turaevGenus
+  have hb : (s : ℚ) + 2 = D.numCrossings + D.numCircles (fun _ =&gt; false) +
+      D.numCircles (fun _ =&gt; true) := by
+    exact_mod_cast breadth_jones_add_two_eq_of_isAdequate D o hD ha hs
+  exact ⟨s, hs, by linarith, by linarith⟩</code></pre></details>
+<p>The last result describes the diagrams for which the genus term vanishes.</p>
+<div class="res theorem" id="r-Be69d7677"><p class="rhead"><b>Theorem E <span class="alt">(Theorem HU 2.12)</span>.</b></p><div class="stmt"><p>Let \(D\) be a connected diagram. Then \(g_T(D)\ge0\), and the following hold.</p><ol><li>If \(D\) is alternating, then \(g_T(D)=0\).</li><li>If \(D\) is prime, then \(g_T(D)=0\) if and only if \(D\) is alternating.</li><li>\(g_T(D)=0\) if and only if \(D\) is a diagrammatic connected sum of connected alternating diagrams.</li></ol></div></div><p class="note"><p>The exact statement also includes the genus formula, the existence of a checkerboard colouring and the equality of \(g_T(D)\) with the genus of \(\mathbb G_A(D)\) for every colouring, and it lists the forward implication of part 2 separately. The theorem of Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008) used for comparison is about links: genus zero, minimised over projections, means that some projection is alternating. The explicit formula, the primeness hypothesis and the description by connected sums are not part of that theorem.</p></p><p class="srcl"><span class="lead">See more.</span> Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces, p. 6 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, the characterisation of connected diagrams of Turaev genus zero as connected sums of alternating diagrams was first proved by Turaev (1987). The statement here also includes the case of prime diagrams and the equality with the genus of the all-\(A\) ribbon graph, a description due to Dasbach, Futer, Kalfagianni, Lin and Stoltzfus (2008).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a connected diagram. Write \(c=c(D)\), and let \(s_A\) and \(s_B\) be the numbers of circles of its all-\(A\) and all-\(B\) states. Then the following hold.</p>
+<ol>
+<li>Four statements hold together.
+<ol>
+<li>\(0\le g_T(D)\).</li>
+<li>\(2g_T(D)=2+c-s_A-s_B\).</li>
+<li>There is a checkerboard colouring of \(D\).</li>
+<li>For every checkerboard colouring \(\chi\), the genus of the all-\(A\) ribbon graph, as an integer, equals \(g_T(D)\).</li>
+</ol></li>
+<li>If \(D\) is alternating, then \(g_T(D)=0\).</li>
+<li>If \(D\) is prime and \(g_T(D)=0\), then \(D\) is alternating.</li>
+<li>If \(D\) is prime, then \(g_T(D)=0\) if and only if \(D\) is alternating.</li>
+<li>\(g_T(D)=0\) if and only if \(D\) is a diagrammatic connected sum of diagrams that are connected and alternating.</li>
+</ol>
+<p>The notions used are <a class="ext" href="../index.html#B3a10ad54">[1, Definition HU 1.41]</a>, <a class="ext" href="../index.html#B8ac8af7b">[1, Definition HU 1.39]</a>, <a class="ext" href="../index.html#Bbaae9355">[1, Definition HU 1.54]</a>, <a class="ext" href="../index.html#B4b600245">[1, Definition HU 1.61]</a> and <a class="ext" href="../index.html#Bb9bdb412">[1, Definition HU 1.48]</a>.</p></div><p class="src"><a href="../index.html#Be69d7677">Open Theorem HU 2.12 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.turaevGenus_eq_zero_iff_proved</code> <span class="loc">Canon/Diagram/TuraevGenus/Proofs/GenusZero.lean:16–60</span></summary><pre><code>/-- For a connected diagram the Turaev genus is the genus of the Turaev surface, it vanishes for
+alternating diagrams, a prime diagram of genus zero is alternating, and the diagrams of genus zero
+are the diagrammatic connected sums of alternating diagrams; proved.
+
+Route: the source proves the version for links: the state circles of an alternating diagram bound
+its regions (`Diagram.PD.hasMaxCircles_of_isAlternating`), and by its lemma on the all-`A` state a
+link has an alternating projection to the Turaev surface.  Departure: that projection is another
+diagram, so the converse for a given diagram is proved combinatorially.  The genus of the all-`A`
+ribbon graph is the Turaev genus, its boundary circles being the all-`B` circles
+(`Diagram.PD.genus_allARibbonGraph`).  Genus zero means `s_A + s_B = c + 2`
+(`Diagram.PD.IsConnected.turaevGenus_eq_zero_iff_numCircles`), the equality case of the dual state
+lemma, which is read on the signed Tait graph: the positive and the negative edges have additive
+rank, so at every arc that is not alternating the graph separates and a second arc lies between the
+same two regions (`Diagram.PD.IsPrime.isAlternating_of_numCircles_add`).  Cutting along such a pair
+of arcs and induction give the connected sum (`Diagram.PD.HasMaxCircles.induction`), and a connected
+sum of diagrams of genus zero has genus zero (`Diagram.PD.HasMaxCircles.connectSum`). -/
+theorem turaevGenus_eq_zero_iff_proved (D : PD) (hc : D.IsConnected) :
+    (0 ≤ D.turaevGenus ∧
+      2 * D.turaevGenus =
+        2 + (D.numCrossings : ℤ) - D.numCircles (fun _ : Fin D.numCrossings =&gt; false) -
+          D.numCircles (fun _ : Fin D.numCrossings =&gt; true) ∧
+      (∃ χ : Fin D.numCrossings × ZMod 4 → Bool, D.IsCheckerboardColouring χ) ∧
+      ∀ (χ : Fin D.numCrossings × ZMod 4 → Bool) (hχ : D.IsCheckerboardColouring χ),
+        ((D.allARibbonGraph χ hχ).genus : ℤ) = D.turaevGenus) ∧
+      (D.IsAlternating → D.turaevGenus = 0) ∧
+      (D.IsPrime → D.turaevGenus = 0 → D.IsAlternating) ∧
+      (D.IsPrime → (D.turaevGenus = 0 ↔ D.IsAlternating)) ∧
+      (D.turaevGenus = 0 ↔
+        D.IsConnectedSumOf fun D' =&gt; D'.IsConnected ∧ D'.IsAlternating) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By <a class="own" href="#r-B20801694">Lemma HU 1.52</a>, genus zero means \(s_A+s_B=c+2\). Connected alternating diagrams satisfy this equation. For prime diagrams the converse is <a class="own" href="#r-Bb4c44979">Proposition HU 1.57</a>. In general, <a class="ext" href="../index.html#Bdaaed11e">[1, Proposition HU 1.64]</a> decomposes a diagram satisfying the equation into connected alternating diagrams, and connected sums preserve the equation. Section 7 gives the argument.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first prove two implications about genus zero, and then the five statements. Recall that \(D\) is connected.</p>
+<p>Claim 1. If \(D\) is alternating, then \(g_T(D)=0\). A connected alternating diagram has the maximal number of circles, because its state circles bound its regions. So \(s_A+s_B=c+2\).</p>
+<p>For a connected diagram, genus zero is equivalent to \(s_A+s_B=c+2\), by the formula \(2g_T(D)=2+c-s_A-s_B\). This gives \(g_T(D)=0\).</p>
+<p>Claim 2. If \(D\) is prime and \(g_T(D)=0\), then \(D\) is alternating. Genus zero gives \(s_A+s_B=c+2\), by the same equivalence.</p>
+<p>Since \(D\) is connected and prime, <a class="own" href="#r-Bb4c44979">Proposition HU 1.57</a> shows that \(D\) is alternating.</p>
+<p>Statement 1 consists of four parts. The inequality \(0\le g_T(D)\) holds for the Turaev genus of any diagram. The formula \(2g_T(D)=2+c-s_A-s_B\) holds because \(D\) is connected.</p>
+<p>A checkerboard colouring exists because \(D\) is planar. For every colouring \(\chi\), the genus of the all-\(A\) ribbon graph equals \(g_T(D)\), by <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>.</p>
+<p>Statement 2 is Claim 1. Statement 3 is Claim 2.</p>
+<p>Statement 4 says that for prime \(D\), genus zero is equivalent to alternating. One direction is Claim 2, and the other direction is Claim 1.</p>
+<p>Statement 5 has two directions. For the forward direction, assume \(g_T(D)=0\). Then \(D\) is connected and \(s_A+s_B=c+2\), so \(D\) has the maximal number of circles.</p>
+<p>We apply the induction principle <a class="ext" href="../index.html#Bdaaed11e">[1, Proposition HU 1.64]</a> with the property "is a diagrammatic connected sum of connected alternating diagrams", as in <a class="ext" href="../index.html#B4b600245">[1, Definition HU 1.61]</a>.</p>
+<p>First hypothesis: let \(D'\) be connected and alternating. By the first rule of <a class="ext" href="../index.html#B4b600245">[1, Definition HU 1.61]</a>, with the identity relabelling <a class="ref leanonly">Diagram.PD.Iso.refl</a>, \(D'\) is such a sum.</p>
+<p>Second hypothesis: let \(D_1\) and \(D_2\) be such sums, and let \(D\) be the same as \(D_1\#D_2\) up to relabelling. The second rule of <a class="ext" href="../index.html#B4b600245">[1, Definition HU 1.61]</a> says that \(D\) is such a sum.</p>
+<p>Therefore the induction principle gives the claim for \(D\).</p>
+<p>For the converse, assume \(D\) is a sum of connected alternating diagrams. We show by induction on the construction of this sum that it has the maximal number of circles. Then \(s_A+s_B=c+2\), so \(g_T(D)=0\).</p>
+<p>In the first case, \(D\) is the same as a connected alternating diagram \(D'\) up to relabelling. Then \(D'\) has the maximal number of circles, as in Claim 1, and so does \(D\), because relabelling keeps the circle counts.</p>
+<p>In the second case, \(D\) is the same as \(D_1\#D_2\) up to relabelling, where \(D_1\) and \(D_2\) have the maximal number of circles by the induction hypothesis. A connected sum of two such diagrams has the maximal number of circles.</p>
+<p>Relabelling keeps this property, so \(D\) has the maximal number of circles. This completes the induction.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Diagram/TuraevGenus/Proofs/GenusZero.lean:16–60</span></summary><pre><code> by
+  have halt : D.IsAlternating → D.turaevGenus = 0 := fun ha =&gt;
+    hc.turaevGenus_eq_zero_iff_numCircles.2 (hasMaxCircles_of_isAlternating hc ha).numCircles_add
+  have hprime : D.IsPrime → D.turaevGenus = 0 → D.IsAlternating := fun hp h0 =&gt;
+    hp.isAlternating_of_numCircles_add hc (hc.turaevGenus_eq_zero_iff_numCircles.1 h0)
+  refine ⟨⟨D.turaevGenus_nonneg, hc.two_mul_turaevGenus, D.exists_isCheckerboardColouring,
+    fun χ hχ =&gt; D.genus_allARibbonGraph hχ⟩, halt, hprime, fun hp =&gt; ⟨hprime hp, halt⟩,
+    fun h0 =&gt; ?_, fun h =&gt; ?_⟩
+  · exact HasMaxCircles.induction (motive := IsConnectedSumOf fun D' =&gt;
+        D'.IsConnected ∧ D'.IsAlternating)
+      (fun _ h₁ h₂ =&gt; .of ⟨h₁, h₂⟩ (Iso.refl _)) (fun _ _ _ a b h₁ h₂ hi =&gt; .sum a b h₁ h₂ hi)
+      ⟨hc, hc.turaevGenus_eq_zero_iff_numCircles.1 h0⟩
+  · refine hc.turaevGenus_eq_zero_iff_numCircles.2 (HasMaxCircles.numCircles_add ?_)
+    clear halt hprime hc
+    induction h with
+    | of h e =&gt; exact HasMaxCircles.of_iso e (hasMaxCircles_of_isAlternating h.1 h.2)
+    | sum a b _ _ hi ih₁ ih₂ =&gt; exact HasMaxCircles.of_iso hi (ih₁.connectSum ih₂)</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">4.</span> The all-A ribbon graph and its genus</h2>
+<p>The main results leave us to connect two kinds of data: circles of states on the one hand, and components and boundary circles of a ribbon graph on the other. This stage is carried out in <a class="ext" href="../index.html#paper-hu-ribbon-graph">[1]</a>.</p><p>Circle counts are first studied on a set of darts with involutions. Switching the smoothing at one crossing changes the count by at most one <a class="ext" href="../index.html#B9304550e">[1, Proposition HU 1.7]</a>, and there is a bound on circles in terms of components <a class="ext" href="../index.html#Bbb1dcf72">[1, Proposition HU 1.8]</a>. Planarity enters through the existence of a checkerboard colouring <a class="ext" href="../index.html#B6bea83d5">[1, Proposition HU 1.43]</a>. The colouring selects one pair of opposite darts at each crossing, and these pairs are the edges of \(\mathbb G_A(D)\) <a class="ext" href="../index.html#B5d928b9b">[1, Definition HU 1.49]</a>.</p><p>The dictionary is <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>. Let \(F\) be a set of edges and \(U\) the corresponding set of crossings. The boundary circles of the spanning subgraph \(F\) are the circles of the state with \(B\)-smoothings exactly on \(U\). For \(F=\varnothing\) these are the circles of the all-\(A\) state, and for \(F=E(G)\) those of the all-\(B\) state.</p><p>It remains to see that the Turaev genus is an honest half. By <a class="ext" href="../index.html#B579ee09e">[1, Proposition HU 1.51]</a> there is a natural number \(g\) with</p>\[s_A+s_B+2g=c+2(p+\ell).\]<p>So the numerator in the definition of \(g_T(D)\) is even and not negative. Two consequences are used throughout.</p>
+<div class="res lemma" id="r-B20801694"><p class="rhead"><b>Lemma HU 1.52.</b></p><div class="stmt"><p>If \(D\) is a connected diagram, then \(2g_T(D)=2+c-s_A-s_B\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this genus formula goes back to the surface built by Turaev in the paper <em>A simple proof of the Murasugi and Kauffman theorems on alternating links</em> (1987). In the version here the genus is defined by an integer division, and the content is that this division is exact.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a connected link diagram code with \(c\) crossings. Then twice the Turaev genus of \(D\) is an integer given by the following equation.</p>
+\[ 2g_T(D)=2+c-s_A(D)-s_B(D). \]</div><p class="src"><a href="../index.html#B20801694">Open Lemma HU 1.52 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.IsConnected.two_mul_turaevGenus</code> <span class="loc">Canon/Lemmas/TuraevGenus/RibbonGraph.lean:79–85</span></summary><pre><code>/-- For a connected diagram twice the Turaev genus is `2 + c - s_A - s_B`. -/
+theorem IsConnected.two_mul_turaevGenus {D : PD} (hC : D.IsConnected) :
+    2 * D.turaevGenus = 2 + (D.numCrossings : ℤ) - D.numCircles (fun _ =&gt; false) -
+      D.numCircles (fun _ =&gt; true) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The numerator in the definition <a class="ext" href="../index.html#Bb9bdb412">[1, Definition HU 1.48]</a> is even by <a class="ext" href="../index.html#B579ee09e">[1, Proposition HU 1.51]</a>, so the integer division loses nothing. A connected diagram has \(p+\ell=1\), and substituting this value gives the formula.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Twice the Turaev genus is the numerator \(2(p+\ell)+c-s_A-s_B\) of the definition <a class="ext" href="../index.html#Bb9bdb412">[1, Definition HU 1.48]</a>. This holds because the numerator is even, so the integer division by two loses nothing.</p>
+<p>Since \(D\) is connected, \(p+\ell=1\), by <a class="ref leanonly">Diagram.PD.isConnected_iff_numPieces_add_loops</a>. Substituting gives \(2g_T(D)=2+c-s_A-s_B\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/TuraevGenus/RibbonGraph.lean:79–85</span></summary><pre><code> by
+  have h := D.two_mul_turaevGenus
+  have h1 := D.isConnected_iff_numPieces_add_loops.1 hC
+  omega</code></pre></details>
+<div class="res theorem" id="r-B660d8588"><p class="rhead"><b>Theorem HU 1.53.</b></p><div class="stmt"><p>Let \(\chi\) be a checkerboard colouring of a diagram \(D\). Then the genus of the all-\(A\) ribbon graph \(\mathbb G_A(D)\) for \(\chi\) equals \(g_T(D)\).</p></div></div><p class="note"><p>The genus of a ribbon graph is defined with truncated subtraction and natural division, and the Turaev genus with integer division. The parity statement <a class="ext" href="../index.html#B579ee09e">[1, Proposition HU 1.51]</a> shows that these conventions do not affect the equality.</p></p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Dasbach, Futer, Kalfagianni, Lin and Stoltzfus in the paper <em>The Jones polynomial and graphs on surfaces</em> (2006, published 2008). The version here is for link diagram codes, with both genera defined by counting formulas.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a link diagram code and let \(\chi\) be a checkerboard colouring of \(D\). Let \(\mathbb G_A(D)\) be the all-\(A\) ribbon graph of \(D\) for \(\chi\).</p>
+<p>Then the genus of \(\mathbb G_A(D)\), taken as an integer, equals the Turaev genus \(g_T(D)\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Convention.</b> The genus is a natural number, computed with truncated subtraction and natural division by \(2\), and then cast to an integer. The Turaev genus is an integer, computed with integer division by \(2\).</p><p class="src"><a href="../index.html#B660d8588">Open Theorem HU 1.53 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.genus_allARibbonGraph</code> <span class="loc">Canon/Lemmas/TuraevGenus/RibbonGraph.lean:100–115</span></summary><pre><code>/-- **The genus of the all-`A` ribbon graph is the Turaev genus.** -/
+theorem genus_allARibbonGraph (hχ : D.IsCheckerboardColouring χ) :
+    ((D.allARibbonGraph χ hχ).genus : ℤ) = D.turaevGenus :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The ribbon graph has \(s_A\) vertices and \(c\) edges. Its full edge set has \(s_B\) boundary circles by <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>, and it has \(p+\ell\) components. Inserting these numbers into the definition of the genus <a class="ext" href="../index.html#B9bddfbf4">[1, Definition HU 1.16]</a> gives half of \(2(p+\ell)+c-s_A-s_B\). By <a class="ext" href="../index.html#B579ee09e">[1, Proposition HU 1.51]</a> this numerator is twice a natural number, so both definitions give the same value.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Write \(G=\mathbb G_A(D)\). There is a bijection from the edges of \(G\) to the crossings of \(D\). So \(G\) has \(c\) edges.</p>
+<p>The set of all edges of \(G\) has \(s_B\) boundary circles. Indeed, <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a> applies with \(F\) the set of all edges and \(T\) the set of all crossings, and the state that is true everywhere is the all-\(B\) state.</p>
+<p>The vertices of \(G\) are the circles of the all-\(A\) state. By <a class="ref leanonly">Diagram.PD.card_circle</a>, their number is \(s_A\).</p>
+<p>The number of components \(k\) of the set of all edges equals \(p+\ell\), the pieces together with the loops.</p>
+<p>We unfold the genus <a class="ext" href="../index.html#B9bddfbf4">[1, Definition HU 1.16]</a>. It is half of \(2k+c-(s_A+s_B)\), with natural division and truncated subtraction. So it is half of \(2(p+\ell)+c-s_A-s_B\).</p>
+<p>By <a class="ext" href="../index.html#B579ee09e">[1, Proposition HU 1.51]</a>, there is a natural number \(g\) with \(s_A+s_B+2g=c+2(p+\ell)\). So the numerator is \(2g\), and there is no truncation.</p>
+<p>The genus is therefore \(g\). By the formula for twice the Turaev genus, \(2g_T(D)=2g\), so \(g=g_T(D)\) as integers.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/TuraevGenus/RibbonGraph.lean:100–115</span></summary><pre><code> by
+  obtain ⟨e, -⟩ := exists_allARibbonGraph_edgeEquiv hχ
+  have hE : Nat.card (D.allARibbonGraph χ hχ).Edge = D.numCrossings := by
+    rw [Nat.card_congr e, Nat.card_fin]
+  have hb : (D.allARibbonGraph χ hχ).numBoundary Set.univ = D.numCircles fun _ =&gt; true := by
+    rw [numBoundary_allARibbonGraph hχ Set.univ Finset.univ (by simp)]
+    simp
+  have hV : Nat.card (D.Circle fun _ =&gt; false) = D.numCircles fun _ =&gt; false := by
+    rw [Nat.card_eq_fintype_card, card_circle]
+  unfold Combinatorics.RibbonGraph.genus
+  rw [D.numComponentsOn_univ_allARibbonGraph hχ, hE, hb, hV]
+  obtain ⟨g, hg⟩ := D.exists_numCircles_add_eq
+  have h := D.two_mul_turaevGenus
+  omega</code></pre></details>
+<p>No connectedness is needed in <a class="own" href="#r-B660d8588">Theorem HU 1.53</a>. The result also shows that the genus of the ribbon graph does not depend on the colouring, since \(g_T(D)\) does not involve one.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> From state sums to ribbon graph polynomials</h2>
+<p>The previous stage identified the circles of each state with the boundary circles of a spanning subgraph; it left the remaining exponents to be compared. This is done in <a class="ext" href="../index.html#paper-hu-jones-span">[2]</a>, which outlines the formal proofs of both identities, term by term.</p><p><em>The classical case.</em> We follow the proof of <a class="own" href="#r-Bd60fafa2">Theorem HU 2.5</a>. Let \(U\) be a set of crossings, \(F\) the matching set of edges, \(j=k(F)\), and \(\operatorname{circ}(U)\) the number of circles of the state with \(B\)-smoothings on \(U\). This state contributes \(A^{c-2|U|}\delta^{\operatorname{circ}(U)-1}\) to the bracket. On the other side,</p>\[r(G)-r(F)=j-k,\qquad n(F)=|U|-V+j,\qquad 2g(F)=j+n(F)-\operatorname{circ}(U).\]<p>The last equality uses <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>. At \(x=-A^4\) we have \(x-1=-A^4-1=A^2\delta\). Thus the term of \(F\), multiplied by the prefactor of Theorem A, is</p>\[A^{E-2V+2k}\,\delta^{k-1}\,(A^2\delta)^{j-k}\,(A^{-2}\delta)^{n(F)}\,\delta^{-2g(F)}.\]<p>The exponent of \(A\) is \(E-2V+2j-2n(F)=E-2|U|\). The exponent of \(\delta\) is \(j-1+n(F)-2g(F)=\operatorname{circ}(U)-1\). Since \(E=c\), this is the contribution of the state, and summation over \(U\) gives the identity. For a connected diagram \(k=1\), so the factor \(\delta^{k-1}\) disappears.</p>
+<p><em>The virtual case.</em> Here the empty subgraph need not correspond to the all-\(A\) state. In the proof of <a class="own" href="#r-Bd10fb1ce">Theorem HU 2.7</a> it corresponds to a state determined by the colouring: a crossing has the \(B\)-smoothing for positive edges and the \(A\)-smoothing for negative edges. Including an edge in \(F\) switches the smoothing at its crossing. This gives a bijection from sets of edges to states.</p><p>Let \(e_+\) and \(e_-\) count the positive and negative edges in \(F\), and let \(f_+\) and \(f_-\) count those outside \(F\). The matching state has \(e_++f_-\) smoothings of type \(A\) and \(e_-+f_+\) of type \(B\). Its circles are equal in number to the boundary circles of \(F\). This last fact is the virtual counterpart of <a class="ext" href="../index.html#Bb953d666">[1, Lemma HU 1.50]</a>; it is a separate step of the proof and is not set out here.</p><p>Put \(u=b\gamma/a\) and \(w=a\gamma/b\). Then \(u^2=Bq/A\), \(w^2=Aq/B\) and \(uw=q\). With \(\sigma(F)=e_--f_-\), the term of \(F\) on the right of Theorem B is</p>\[A^{r(G)}B^{n(G)}q^{\kappa(G)-1}\Bigl(\frac{Bq}{A}\Bigr)^{r(G)-r(F)}\Bigl(\frac{Aq}{B}\Bigr)^{n(F)}\Bigl(\frac BA\Bigr)^{\sigma(F)}q^{-(k(F)+n(F)-\mathrm{bc}(F))}.\]<p>The exponent of \(A\) is \(|F|-\sigma(F)=e_++f_-\), and that of \(B\) is \(|E(G)|-|F|+\sigma(F)=e_-+f_+\). Since \(r(G)-r(F)=k(F)-\kappa(G)\), the exponent of \(q\) is \(\mathrm{bc}(F)-1\). This is the monomial of the matching state.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> The span of the Jones polynomial</h2>
+<p>The identities of the previous stage describe the whole bracket, but they do not yet bound its extreme exponents. The bounds come from the state sum itself and from the circle counts of Section 4. They are established in <a class="ext" href="../index.html#paper-hu-jones-span">[2]</a>, using <a class="ext" href="../index.html#paper-hu-ribbon-graph">[1]</a>.</p><p><em>From the bracket to the Jones polynomial.</em> Comparing the definitions <a class="ext" href="../index.html#Ba9327363">[2, Definition HU 2.4]</a> and <a class="ext" href="../index.html#B1c908b11">[2, Definition HU 2.2]</a>, one sees that the substitution \(T=A^{-2}\) turns \(V_D\) into \(\langle D\rangle\) times a signed power of \(A\). So the breadth of \(V_D\) in \(T\) is half the difference \(M-m\) of the extreme exponents of the bracket. The orientation enters only through the monomial factor, which explains why the breadth is independent of it. Passing to the mirror image exchanges the two smoothings and inverts the variable up to such a factor. The proof of <a class="own" href="#r-B043e2ddd">Theorem HU 2.10</a> also uses that \(V_D\) is not zero for a non-empty diagram. This is seen from its value at \(t=1\); the step is not set out here.</p>
+<p><em>The extreme exponents.</em> The reason for the bounds can be seen as follows. A state with \(b\) smoothings of type \(B\) is reached from the all-\(A\) state by \(b\) switches. By <a class="ext" href="../index.html#B9304550e">[1, Proposition HU 1.7]</a> it has at most \(s_A+b\) circles. Its contribution to the bracket therefore has exponents at most</p>\[c-2b+2(s_A+b-1)=c+2s_A-2.\]<p>The same argument from the all-\(B\) state gives the lower bound \(-c-2s_B+2\). Informally, \(A\)-adequacy makes the first switch merge two circles instead of creating one. Every other state then stays strictly below the top exponent, and the contribution of the all-\(A\) state cannot cancel. The same holds at the other end for \(B\)-adequate diagrams. The precise statements about \(M\) and \(m\) are part of <a class="own" href="#r-Bee928929">Theorem HU 2.11</a>; the steps from which its proof takes them are not set out here.</p>
+<p><em>Conclusion of the argument.</em> For a connected diagram, <a class="ext" href="../index.html#Bfa9aabaf">[2, Proposition HU 2.8]</a> gives</p>\[\operatorname{br}(V_D)+2\le c+s_A+s_B,\]<p>and for an adequate connected diagram <a class="ext" href="../index.html#Beb1dd210">[2, Proposition HU 2.9]</a> gives equality. By <a class="own" href="#r-B20801694">Lemma HU 1.52</a> we may replace \(s_A+s_B\) by \(2+c-2g_T(D)\). The right side becomes \(2+2c-2g_T(D)\), so that \(\tfrac12\operatorname{br}(V_D)\le c-g_T(D)\), with equality in the adequate case. This ends our outline of the formal proof of the span statements in Theorems C and D.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> Diagrams of Turaev genus zero</h2>
+<p>The span bound is weakest when the genus vanishes, and the previous stage left open which diagrams have this property. By <a class="own" href="#r-B20801694">Lemma HU 1.52</a>, a connected diagram has genus zero exactly when \(s_A+s_B=c+2\). The structure of such diagrams is worked out in <a class="ext" href="../index.html#paper-hu-ribbon-graph">[1]</a>, and the conclusion is drawn in <a class="ext" href="../index.html#paper-hu-jones-span">[2]</a>.</p>
+<div class="recall"><p>A diagram <em>has the maximal number of circles</em> if it is connected and \(s_A+s_B=c+2\). The name is justified by the inequality \(g_T(D)\ge0\), which says that a connected diagram has \(s_A+s_B\le c+2\).</p><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD.HasMaxCircles</code> <span class="loc">Canon/Lemmas/Diagram/ConnectSumAlternating.lean:30–35</span></summary><pre><code>/-- A connected code with `n` crossings whose all-`A` and all-`B` states have together `n + 2`
+circles, the largest possible number. -/
+structure HasMaxCircles (D : PD) : Prop where
+  isConnected : D.IsConnected
+  numCircles_add :
+    D.numCircles (fun _ =&gt; false) + D.numCircles (fun _ =&gt; true) = D.numCrossings + 2</code></pre></details></div>
+<p><em>Alternating diagrams.</em> In a connected alternating diagram the circles of the two extreme states bound the regions of the diagram, and this gives the maximal number of circles. The proof of <a class="own" href="#r-Be69d7677">Theorem HU 2.12</a> uses this fact as a step that is not set out here. The converse for prime diagrams is the following result.</p>
+<div class="res proposition" id="r-Bb4c44979"><p class="rhead"><b>Proposition HU 1.57.</b></p><div class="stmt"><p>Let \(D\) be a connected prime diagram with \(s_A+s_B=c+2\). Then \(D\) is alternating.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a case of the equality criterion proved by Turaev in <em>A simple proof of the Murasugi and Kauffman theorems on alternating links</em> (1987). Murasugi and Thistlethwaite, in separate papers of 1987, proved the related strict bound on the span of the Jones polynomial for prime non-alternating diagrams.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a connected diagram code with \(c\) crossings. Suppose that \(D\) is prime. Here prime means that at most one piece of \(D\) has a crossing. It also means that if darts \(d,d'\) lie on one cycle of the next-corner walk and \(\mathrm{e}(d),\mathrm{e}(d')\) lie on one cycle of it, then \(d'=d\). Suppose that \(s_A(D)+s_B(D)=c+2\).</p>
+<p>Then \(D\) is alternating. That is, every arc of \(D\) has one end on an over strand and one end on an under strand.</p></div><p class="src"><a href="../index.html#Bb4c44979">Open Proposition HU 1.57 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Diagram.PD.IsPrime.isAlternating_of_numCircles_add</code> <span class="loc">Canon/Lemmas/TuraevGenus/Separation.lean:280–301</span></summary><pre><code>/-- **A prime code with `s_A + s_B = n + 2` is alternating.**  If a connected prime code with `n`
+crossings has all-`A` and all-`B` states with together `n + 2` circles, every one of its arcs
+joins an over-passage to an under-passage. -/
+theorem IsPrime.isAlternating_of_numCircles_add (hprime : D.IsPrime) (hC : D.IsConnected)
+    (heq : D.numCircles (fun _ =&gt; false) + D.numCircles (fun _ =&gt; true) = D.numCrossings + 2) :
+    D.IsAlternating :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Choose a checkerboard colouring by <a class="ext" href="../index.html#B6bea83d5">[1, Proposition HU 1.43]</a>. It determines a state, the checkerboard state, such that a dart is over or under according to whether its colour differs from the value of the state at its crossing. Suppose that both ends of some arc are over, or both are under. The two ends have opposite colours, so the checkerboard state takes different values at their crossings. The proof then distinguishes the colour of the chosen end and applies <a class="ext" href="../index.html#B2bfda497">[1, Proposition HU 1.56]</a> to the end whose colour is false. This gives a different dart whose arc borders the same pair of regions, which contradicts primeness.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(D\) is planar, <a class="ref leanonly">Diagram.PD.isPlanar</a> and <a class="ext" href="../index.html#B6bea83d5">[1, Proposition HU 1.43]</a> give a checkerboard function \(\chi\). Let \(d\) be a dart. We show that \(\mathrm{isOver}(\mathrm{e}(d))\) is the negation of \(\mathrm{isOver}(d)\). Suppose not.</p>
+<p>First, the state \(s_\chi\) takes different values at the crossing of \(d\) and at the crossing of \(\mathrm{e}(d)\). Suppose instead that the values are equal.</p>
+<p>By <a class="ref leanonly">Diagram.PD.isOver_eq_xor_checkerboard</a>, the over or under status of a dart is the exclusive or of the value of \(s_\chi\) at its crossing and the colour of the dart. The colours satisfy \(\chi(\mathrm{e}(d))=\lnot\chi(d)\).</p>
+<p>With equal values of \(s_\chi\), the statuses of \(d\) and \(\mathrm{e}(d)\) would be opposite. This contradicts the assumption, so the values differ.</p>
+<p>Now consider the colour of \(d\). Suppose \(\chi(d)\) is false. Apply <a class="ext" href="../index.html#B2bfda497">[1, Proposition HU 1.56]</a> to \(d\). It gives a dart \(x\ne d\) with \(d,x\) on one cycle of the next-corner walk and \(\mathrm{e}(d),\mathrm{e}(x)\) on one cycle.</p>
+<p>Since \(D\) is prime, the second condition of <a class="ext" href="../index.html#Bbaae9355">[1, Definition HU 1.54]</a> gives \(x=d\). This contradicts \(x\ne d\).</p>
+<p>Suppose \(\chi(d)\) is true. Then \(\chi(\mathrm{e}(d))\) is false, and the states at the ends of the arc of \(\mathrm{e}(d)\) differ, since \(\mathrm{e}(\mathrm{e}(d))=d\).</p>
+<p>Apply <a class="ext" href="../index.html#B2bfda497">[1, Proposition HU 1.56]</a> to \(\mathrm{e}(d)\). It gives a dart \(x\ne\mathrm{e}(d)\) on one cycle with \(\mathrm{e}(d)\), such that \(d\) and \(\mathrm{e}(x)\) are on one cycle.</p>
+<p>Primeness gives \(x=\mathrm{e}(d)\), which again contradicts the choice of \(x\).</p>
+<p>Both colours are impossible, so \(D\) is alternating.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/TuraevGenus/Separation.lean:280–301</span></summary><pre><code> by
+  obtain ⟨χ, h1, h2⟩ := D.isPlanar.exists_checkerboard
+  intro d
+  by_contra hne
+  have hd : D.checkerState χ d.1 ≠ D.checkerState χ (D.edge d).1 := by
+    intro h
+    apply hne
+    rw [isOver_eq_xor_checkerboard h1 h2 d, isOver_eq_xor_checkerboard h1 h2 (D.edge d), h2]
+    unfold checkerState at h
+    rw [← h]
+    cases χ d &lt;;&gt; cases (D.isOver (d.1, 0) != χ (d.1, 0)) &lt;;&gt; rfl
+  cases hχ : χ d
+  · obtain ⟨x, hx, hr, hl⟩ := exists_twin_arc h1 h2 hC heq hχ hd
+    exact hx (hprime.2 d x hr hl)
+  · obtain ⟨x, hx, hr, hl⟩ := exists_twin_arc h1 h2 hC heq (d := D.edge d)
+      (by rw [h2, hχ]; rfl) (by rw [D.edge_edge]; exact hd.symm)
+    exact hx (hprime.2 _ x hr hl)</code></pre></details>
+<p><em>The general case.</em> Without primeness, a diagram with the maximal number of circles need not be alternating, but it still decomposes. By <a class="own" href="#r-Bb4c44979">Proposition HU 1.57</a>, if it is not alternating then it is not prime, so it is a connected sum of two smaller diagrams, which again have the maximal number of circles. Induction on the number of crossings gives <a class="ext" href="../index.html#Bdaaed11e">[1, Proposition HU 1.64]</a>: every such diagram is built from connected alternating diagrams by connected sums. This is the forward direction of part 3 of Theorem E.</p><p>For the converse we use induction on the construction of the sum. Relabelling does not change circle counts. A state of a connected sum \(D_1\#D_2\) has one circle fewer than its two restrictions together <a class="ext" href="../index.html#B8c8f6759">[1, Lemma HU 1.62]</a>. Let \(D_1\) and \(D_2\) have \(c_1\) and \(c_2\) crossings and the maximal number of circles. Then the two extreme states of \(D_1\#D_2\) have together</p>\[(c_1+2)+(c_2+2)-2=c_1+c_2+2\]<p>circles, which is again the maximal number. So every diagrammatic connected sum of connected alternating diagrams has genus zero, which ends our outline of the formal proof of Theorem E.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> A guide to the background</h2>
+<p><a class="ext" href="../index.html#paper-hu-ribbon-graph">[1]</a> supplies the combinatorial foundations: diagrams, states, circle counts, checkerboard colourings and ribbon graphs. It outlines the formal proofs of the dictionary between subgraphs and states, which is used for the classical identity in Section 5, and of the two genus results of Section 4, which are used for the span theorems. It also contains the analysis of diagrams with the maximal number of circles used in Section 7.</p>
+<p><a class="ext" href="../index.html#paper-hu-jones-span">[2]</a> defines the bracket, the Jones polynomial and the breadth, and outlines the formal proofs of the five main theorems. It carries out the comparison of sums in Section 5 and the span estimates in Section 6. For Section 7 it combines the structural results of the first paper into the characterisation of genus zero.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>The Jones polynomial, the Turaev genus and ribbon graphs</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-hu-ribbon-graph"><em>The all-A ribbon graph, the Turaev genus and alternating diagrams</em></a></li><li value="2"><a href="../index.html#paper-hu-jones-span"><em>The bracket, the Jones span and the Turaev genus</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-dfkls-jones-polynomial-graphs">Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces. <a href="https://arxiv.org/abs/math/0605571">https://arxiv.org/abs/math/0605571</a></li><li id="lit-friedl-vidussi-twisted-alexander-fibered">Friedl, Vidussi (2008), Twisted Alexander polynomials detect fibered 3-manifolds. <a href="https://arxiv.org/abs/0805.1234">https://arxiv.org/abs/0805.1234</a></li><li id="lit-futer-kalfagianni-purcell-slopes">Futer, Kalfagianni, Purcell (2010), Slopes and colored Jones polynomials of adequate knots. <a href="https://arxiv.org/abs/1002.0256">https://arxiv.org/abs/1002.0256</a></li><li id="lit-hass-lagarias-pippenger-complexity">Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems. <a href="https://arxiv.org/abs/math/9807016">https://arxiv.org/abs/math/9807016</a></li><li id="lit-kindred-geometric-flyping">Kindred (2020), A geometric proof of the flyping theorem. <a href="https://arxiv.org/abs/2008.06490">https://arxiv.org/abs/2008.06490</a></li><li id="lit-ohtsuki-problems-invariants">Ohtsuki (ed.) (2002), Problems on invariants of knots and 3-manifolds. <a href="https://arxiv.org/abs/math/0406190">https://arxiv.org/abs/math/0406190</a></li><li id="lit-purcell-hyperbolic-knot-theory">Purcell (2020), Hyperbolic Knot Theory. <a href="https://arxiv.org/abs/2002.12652">https://arxiv.org/abs/2002.12652</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces</li><li>Chmutov, Pak (2004), The Kauffman bracket and the Bollobás–Riordan polynomial of ribbon graphs [diagrams on surfaces]</li><li>Chmutov, Pak (2007), The Kauffman bracket of virtual links and the Bollobás–Riordan polynomial [virtual links]</li><li>Turaev (1987), A simple proof of the Murasugi and Kauffman theorems on alternating links (span bound)</li><li>Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces (ribbon graph description of the Turaev genus)</li><li>Kauffman (1987), State models and the Jones polynomial [bounds on the extreme exponents]</li><li>Lickorish, Thistlethwaite (1988), Some links with non-trivial polynomials and their crossing-numbers [equality for adequate diagrams]</li><li>Turaev (1987), A simple proof of the Murasugi and Kauffman theorems on alternating links</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

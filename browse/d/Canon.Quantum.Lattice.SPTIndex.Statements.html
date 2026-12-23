@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Quantum.Lattice.SPTIndex.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Quantum.Lattice.SPTIndex.Statements</h1><p class="quiet">3 declarations. <a href="../../library/Canon/Quantum/Lattice/SPTIndex/Statements.lean">Lean file</a></p><section id="Quantum.Lattice.IsQuasiLocalAlgebra.exists_index_of_isSplit"><h2>existence of the index of symmetric split states on spin chains</h2><p class="lean">statement <code>Quantum.Lattice.IsQuasiLocalAlgebra.exists_index_of_isSplit</code></p><p>On a chain with a symmetry, the half-chain algebra of a pure invariant split state generates a type I factor, the symmetry is implemented there by canonical unitaries, through any isomorphism with all bounded operators by projective unitaries unique up to phases, and the class of their cocycle does not depend on any choice.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-ogata-s-h-2-g-u-1-index-of-split-g-invariant-pur</dd><dt>First proved or stated (we believe)</dt><dd>Matsui (2001), The split property and the symmetry breaking of the quantum spin chain [projective representation]; Ogata (2018), A ℤ₂-index of symmetry protected topological phases with time reversal symmetry for quantum spin chains [cohomology index, form used here].</dd></dl><details><summary>Lean code <span class="count">51 lines</span></summary><pre><code>theorem exists_index_of_isSplit (hn : 1 ≤ n) (hι : IsQuasiLocalAlgebra (fun _ =&gt; n) ι)
+    (U : G →* Matrix.unitaryGroup (Fin n) ℂ) :
+    (∃! β, hι.IsOnSiteAction U Set.univ β) ∧
+    ∀ β, hι.IsOnSiteAction U Set.univ β →
+    (∀ g, β g '' (hι.regionAlgebra (Set.Ici 0) : Set A) = hι.regionAlgebra (Set.Ici 0)) ∧
+    ∀ ω : A →ₗ[ℂ] ℂ, CStarAlgebra.IsPureState ω → (∀ g a, ω (β g a) = ω a) →
+      hι.IsSplit (Set.Ici 0) ω →
+    (∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+      (π : hι.regionAlgebra (Set.Ici 0) →⋆ₐ[ℂ] (H →L[ℂ] H)) (Ω : H),
+      π.IsGNSTriple (hι.restrictRegion (Set.Ici 0) ω) Ω →
+      π.generatedVonNeumannAlgebra.IsTypeI ∧
+      (∀ g, ∃! V : unitary (H →L[ℂ] H), ∀ a b : hι.regionAlgebra (Set.Ici 0),
+        (b : A) = β g a → (V : H →L[ℂ] H) (π a Ω) = π b Ω) ∧
+      ∀ V : G → unitary (H →L[ℂ] H),
+        (∀ (g : G) (a b : hι.regionAlgebra (Set.Ici 0)),
+          (b : A) = β g a → (V g : H →L[ℂ] H) (π a Ω) = π b Ω) →
+        (∀ g, (fun x =&gt; (V g : H →L[ℂ] H) * x * star (V g : H →L[ℂ] H)) ''
+          (π.generatedVonNeumannAlgebra : Set (H →L[ℂ] H)) = π.generatedVonNeumannAlgebra) ∧
+        ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+          (e : π.generatedVonNeumannAlgebra.toStarSubalgebra ≃⋆ₐ[ℂ] (K →L[ℂ] K)),
+          (∀ g, ∃ v : unitary (K →L[ℂ] K), ∀ x y : π.generatedVonNeumannAlgebra.toStarSubalgebra,
+            (y : H →L[ℂ] H) = (V g : H →L[ℂ] H) * x * star (V g : H →L[ℂ] H) →
+              e y = v * e x * star (v : K →L[ℂ] K)) ∧
+          (∀ (g : G) (v v' : unitary (K →L[ℂ] K)),
+            (∀ x y : π.generatedVonNeumannAlgebra.toStarSubalgebra,
+              (y : H →L[ℂ] H) = (V g : H →L[ℂ] H) * x * star (V g : H →L[ℂ] H) →
+                e y = v * e x * star (v : K →L[ℂ] K) ∧
+                  e y = v' * e x * star (v' : K →L[ℂ] K)) →
+            ∃ z : Circle, (v' : K →L[ℂ] K) = (z : ℂ) • (v : K →L[ℂ] K)) ∧
+          ∀ v : G → unitary (K →L[ℂ] K),
+            (∀ g, ∀ x y : π.generatedVonNeumannAlgebra.toStarSubalgebra,
+              (y : H →L[ℂ] H) = (V g : H →L[ℂ] H) * x * star (V g : H →L[ℂ] H) →
+                e y = v g * e x * star (v g : K →L[ℂ] K)) →
+            ∃ c : G → G → Circle,
+              (∀ g h, (v g : K →L[ℂ] K) * v h = (c g h : ℂ) • (v (g * h) : K →L[ℂ] K)) ∧
+              ∀ g h k, c g h * c (g * h) k = c h k * c g (h * k)) ∧
+    ∃! κ : H2 (Rep.trivial ℤ G (Additive Circle)),
+      ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (π : hι.regionAlgebra (Set.Ici 0) →⋆ₐ[ℂ] (H →L[ℂ] H)) (Ω : H),
+        π.IsGNSTriple (hι.restrictRegion (Set.Ici 0) ω) Ω →
+      ∀ (V : G → unitary (H →L[ℂ] H)),
+        (∀ (g : G) (a b : hι.regionAlgebra (Set.Ici 0)),
+          (b : A) = β g a → (V g : H →L[ℂ] H) (π a Ω) = π b Ω) →
+      ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+        (e : π.generatedVonNeumannAlgebra.toStarSubalgebra ≃⋆ₐ[ℂ] (K →L[ℂ] K))
+        (v : G → unitary (K →L[ℂ] K)),
+        (∀ g, ∀ x y : π.generatedVonNeumannAlgebra.toStarSubalgebra,
+          (y : H →L[ℂ] H) = (V g : H →L[ℂ] H) * x * star (V g : H →L[ℂ] H) →
+            e y = v g * e x * star (v g : K →L[ℂ] K)) →
+        Representation.HasProjectiveClass v κ :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let G be a finite group, let n be at least 1, and let A be a C*-algebra. Let <code>ι</code> be a family of star-algebra homomorphisms into A from the operator algebras of the finite subsets of the integers, with local dimension n at every site, and suppose that <code>ι</code> satisfies <code>IsQuasiLocalAlgebra</code>. Let U be a group homomorphism from G to the unitary n by n complex matrices. Then there is exactly one β satisfying <code>IsOnSiteAction</code> for U on the whole chain. For every such β, each β<sub>g</sub> maps the algebra R of the half chain of integers at least 0 onto itself. Moreover, let ω be a pure state on A that is invariant under every β<sub>g</sub> and satisfies <code>IsSplit</code> for this half chain. Then the following two statements hold, where all Hilbert spaces are complex and lie in the same universe as A.</p><p>First, let (H, π, Ω) be any GNS triple of the restriction of ω to R, and let M be the von Neumann algebra generated by π. Then M is of type I in the sense of <code>IsTypeI</code>. For each g there is exactly one unitary V<sub>g</sub> on H such that V<sub>g</sub> π(a)Ω = π(β<sub>g</sub>(a))Ω for all a in R. For any family V of unitaries with this property, conjugation by each V<sub>g</sub> maps M onto itself. Now let K be any Hilbert space and let e be any star-algebra isomorphism from M onto the bounded operators on K. For each g there is a unitary v<sub>g</sub> on K such that e(V<sub>g</sub> x V<sub>g</sub>*) = v<sub>g</sub> e(x) v<sub>g</sub>* for all x in M. Any two such unitaries for the same g differ by a complex factor of modulus 1. For every choice of such a family v there is a function c from pairs of elements of G to the unit circle such that v<sub>g</sub> v<sub>h</sub> = c(g,h) v<sub>gh</sub> for all g and h. This function satisfies c(g,h) c(gh,k) = c(h,k) c(g,hk) for all g, h and k.</p><p>Second, there is exactly one class κ in the second cohomology group of G with coefficients in the unit circle, with trivial action, such that every family v arising in this way has projective class κ in the sense of <a href="../d/Canon.Quantum.Lattice.ProjectiveIndex.html#Representation.HasProjectiveClass"><code>Representation.HasProjectiveClass</code></a>. This holds for all choices of the GNS triple, V, K, e and v, with the same κ.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/ogata-spt-index.html">Ogata's group-cohomology indices for symmetry-protected topological phases</a></li></ul></details></section><section id="Quantum.Lattice.IsQuasiLocalAlgebra.isSymmetryIndex_eq_of_areSymmetricallyEquivalent"><h2>invariance of the symmetry index under symmetric equivalence</h2><p class="lean">statement <code>Quantum.Lattice.IsQuasiLocalAlgebra.isSymmetryIndex_eq_of_areSymmetricallyEquivalent</code></p><p>On every irreducible representation of the half chain quasi-equivalent to a GNS representation of the restricted state the symmetry has implementing unitaries, unique up to phases, whose cocycle has the class of the index; the index exists and is unique, and two pure invariant split states related by the time-one flow of a symmetric path of interactions have the same index. Such a path has exactly one time-one flow.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-invariance-of-ogata-s-h-2-g-u-1-index-for-split</dd><dt>First proved or stated (we believe)</dt><dd>Ogata (2018), A ℤ₂-index of symmetry protected topological phases with time reversal symmetry for quantum spin chains [also treats on-site groups].</dd></dl><pre><code>theorem isSymmetryIndex_eq_of_areSymmetricallyEquivalent (hn : 2 ≤ n)
+    (hι : IsQuasiLocalAlgebra (fun _ =&gt; n) ι) (U : G →* Matrix.unitaryGroup (Fin n) ℂ) :
+    (∃! β, hι.IsOnSiteAction U Set.univ β) ∧
+    ∀ β, hι.IsOnSiteAction U Set.univ β →
+    (∀ Φ, IsSymmetricChainPath hι β Φ → ∃! α, hι.IsTimeOneFlow Φ α) ∧
+    (∀ ω : A →ₗ[ℂ] ℂ, CStarAlgebra.IsPureState ω → (∀ g a, ω (β g a) = ω a) →
+      hι.IsSplit (Set.Ici 0) ω →
+      (∃! κ, hι.IsSymmetryIndex (Set.Ici 0) β ω κ) ∧
+      ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (π : hι.regionAlgebra (Set.Ici 0) →⋆ₐ[ℂ] (H →L[ℂ] H)) (Ω : H)
+        (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+        (ρ : hι.regionAlgebra (Set.Ici 0) →⋆ₐ[ℂ] (K →L[ℂ] K)),
+        π.IsGNSTriple (hι.restrictRegion (Set.Ici 0) ω) Ω → ρ.IsIrreducibleRep →
+        ρ.IsQuasiEquivalent π →
+        (∃ w, hι.Implements (Set.Ici 0) β ρ w) ∧
+        (∀ w w', hι.Implements (Set.Ici 0) β ρ w → hι.Implements (Set.Ici 0) β ρ w' →
+          ∀ g, ∃ z : Circle, (w' g : K →L[ℂ] K) = (z : ℂ) • (w g : K →L[ℂ] K)) ∧
+        ∀ w, hι.Implements (Set.Ici 0) β ρ w →
+          ∃ κ, Representation.HasProjectiveClass w κ ∧ hι.IsSymmetryIndex (Set.Ici 0) β ω κ) ∧
+    ∀ ω₀ ω₁ : A →ₗ[ℂ] ℂ, CStarAlgebra.IsPureState ω₀ → CStarAlgebra.IsPureState ω₁ →
+      (∀ g a, ω₀ (β g a) = ω₀ a) → (∀ g a, ω₁ (β g a) = ω₁ a) →
+      hι.IsSplit (Set.Ici 0) ω₀ → hι.IsSplit (Set.Ici 0) ω₁ →
+      hι.AreSymmetricallyEquivalent β ω₀ ω₁ →
+      ∀ κ₀ κ₁, hι.IsSymmetryIndex (Set.Ici 0) β ω₀ κ₀ →
+        hι.IsSymmetryIndex (Set.Ici 0) β ω₁ κ₁ → κ₀ = κ₁ :=
+  sorry</code></pre><details><summary>In English</summary><p>Let G be a finite group, let n be at least 2, and let A be a C*-algebra. Let <code>ι</code> be a family of star-algebra homomorphisms into A from the operator algebras of the finite subsets of the integers, with local dimension n at every site, and suppose that <code>ι</code> satisfies <code>IsQuasiLocalAlgebra</code>. Let U be a group homomorphism from G to the unitary n by n complex matrices. Then there is exactly one β satisfying <code>IsOnSiteAction</code> for U on the whole chain. For every such β, the following three statements hold. Here the half chain is the set of integers at least 0, and R is its algebra.</p><p>First, for every Φ satisfying <code>IsSymmetricChainPath</code> for β, there is exactly one α satisfying <code>IsTimeOneFlow</code> for Φ.</p><p>Second, let ω be a pure state on A that is invariant under every β<sub>g</sub> and satisfies <code>IsSplit</code> for the half chain. Then there is exactly one κ satisfying <code>IsSymmetryIndex</code> for the half chain, β and ω. Further, let (H, π, Ω) be any GNS triple of the restriction of ω to R, and let ρ be any irreducible representation of R on a Hilbert space K that is quasi-equivalent to π. Both Hilbert spaces are complex and lie in the same universe as A. Then there is a family w of unitaries on K, indexed by G, that implements β on the half chain in ρ in the sense of <code>Implements</code>. For any two such families w and w' and every g, the unitary w'<sub>g</sub> is a complex number of modulus 1 times w<sub>g</sub>. For every such family w there is a κ such that w has projective class κ in the sense of <a href="../d/Canon.Quantum.Lattice.ProjectiveIndex.html#Representation.HasProjectiveClass"><code>Representation.HasProjectiveClass</code></a> and κ satisfies <code>IsSymmetryIndex</code> for the half chain, β and ω.</p><p>Third, let ω₀ and ω₁ be pure states on A that are both invariant under every β<sub>g</sub> and both satisfy <code>IsSplit</code> for the half chain. Suppose that they are related by <code>AreSymmetricallyEquivalent</code> for β. If κ₀ and κ₁ satisfy <code>IsSymmetryIndex</code> for the half chain and β, with ω₀ and ω₁ respectively, then κ₀ = κ₁.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/ogata-spt-index.html">Ogata's group-cohomology indices for symmetry-protected topological phases</a></li></ul></details></section><section id="Quantum.Lattice.IsQuasiLocalAlgebra.isSymmetryIndex_eq_iff_quasiEquivalent"><h2>completeness of the symmetry index for split states</h2><p class="lean">statement <code>Quantum.Lattice.IsQuasiLocalAlgebra.isSymmetryIndex_eq_iff_quasiEquivalent</code></p><p>For a representation that is scalar only at the identity, two pure invariant split states have the same index exactly when one is quasi-equivalent to the other composed with a product of asymptotically inner symmetric automorphisms of the two half chains.  On every irreducible representation quasi-equivalent to the restricted state the symmetry has implementers, unique up to phases, which are a projective representation of the class of the index.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-ogata-s-h-2-index-is-a-complete-invariant-of-sym</dd><dt>Convention</dt><dd>no <code>U g</code> with <code>g ≠ 1</code> is scalar, the source's standing assumption, without which the equivalence is false; it is stronger than faithfulness.</dd><dt>First proved or stated (we believe)</dt><dd>Ogata (2019), A classification of pure states on quantum spin chains satisfying the split property with on-site finite group symmetries.</dd></dl><details><summary>Lean code <span class="count">33 lines</span></summary><pre><code>theorem isSymmetryIndex_eq_iff_quasiEquivalent (hn : 1 ≤ n)
+    (hι : IsQuasiLocalAlgebra (fun _ =&gt; n) ι) (U : G →* Matrix.unitaryGroup (Fin n) ℂ)
+    (hU : ∀ g : G, g ≠ 1 → ∀ z : ℂ,
+      (U g : Matrix (Fin n) (Fin n) ℂ) ≠ z • (1 : Matrix (Fin n) (Fin n) ℂ)) :
+    (∃! β, hι.IsOnSiteAction U Set.univ β) ∧
+    ∀ β, hι.IsOnSiteAction U Set.univ β →
+    (∀ ω : A →ₗ[ℂ] ℂ, CStarAlgebra.IsPureState ω → (∀ g a, ω (β g a) = ω a) →
+      hι.IsSplit (Set.Ici 0) ω →
+      (∃! κ, hι.IsSymmetryIndex (Set.Ici 0) β ω κ) ∧
+      ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (π : hι.regionAlgebra (Set.Ici 0) →⋆ₐ[ℂ] (H →L[ℂ] H)) (Ω : H)
+        (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+        (ρ : hι.regionAlgebra (Set.Ici 0) →⋆ₐ[ℂ] (K →L[ℂ] K)),
+        π.IsGNSTriple (hι.restrictRegion (Set.Ici 0) ω) Ω → ρ.IsIrreducibleRep →
+        ρ.IsQuasiEquivalent π →
+        (∃ w, hι.Implements (Set.Ici 0) β ρ w) ∧
+        (∀ w w', hι.Implements (Set.Ici 0) β ρ w → hι.Implements (Set.Ici 0) β ρ w' →
+          ∀ g, ∃ z : Circle, (w' g : K →L[ℂ] K) = (z : ℂ) • (w g : K →L[ℂ] K)) ∧
+        ∀ w, hι.Implements (Set.Ici 0) β ρ w →
+          ∃ κ, Representation.HasProjectiveClass w κ ∧ hι.IsSymmetryIndex (Set.Ici 0) β ω κ) ∧
+    ∀ ω₀ ω₁ : A →ₗ[ℂ] ℂ, CStarAlgebra.IsPureState ω₀ → CStarAlgebra.IsPureState ω₁ →
+      (∀ g a, ω₀ (β g a) = ω₀ a) → (∀ g a, ω₁ (β g a) = ω₁ a) →
+      hι.IsSplit (Set.Ici 0) ω₀ → hι.IsSplit (Set.Ici 0) ω₁ →
+      ((∃ κ, hι.IsSymmetryIndex (Set.Ici 0) β ω₀ κ ∧ hι.IsSymmetryIndex (Set.Ici 0) β ω₁ κ) ↔
+        ∃ (ΞL : hι.regionAlgebra (Set.Iio 0) ≃⋆ₐ[ℂ] hι.regionAlgebra (Set.Iio 0))
+          (ΞR : hι.regionAlgebra (Set.Ici 0) ≃⋆ₐ[ℂ] hι.regionAlgebra (Set.Ici 0))
+          (Ξ : A ≃⋆ₐ[ℂ] A),
+          hι.IsAsymptoticallyInnerFixed (Set.Iio 0) β ΞL ∧
+          hι.IsAsymptoticallyInnerFixed (Set.Ici 0) β ΞR ∧
+          (∀ a : hι.regionAlgebra (Set.Iio 0), Ξ a = (ΞL a : A)) ∧
+          (∀ a : hι.regionAlgebra (Set.Ici 0), Ξ a = (ΞR a : A)) ∧
+          LinearMap.AreQuasiEquivalent ω₁ (ω₀.comp Ξ.toAlgEquiv.toLinearMap)) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let G be a finite group, let n be at least 1, and let A be a C*-algebra. Let <code>ι</code> be a family of star-algebra homomorphisms into A from the operator algebras of the finite subsets of the integers, with local dimension n at every site, and suppose that <code>ι</code> satisfies <code>IsQuasiLocalAlgebra</code>. Let U be a group homomorphism from G to the unitary n by n complex matrices. Suppose that U(g) is not a complex scalar multiple of the identity matrix for any g other than the identity of G. Then there is exactly one β satisfying <code>IsOnSiteAction</code> for U on the whole chain. For every such β, the following two statements hold. Here the right half chain is the set of integers at least 0, the left half chain is the set of negative integers, and R is the algebra of the right half chain.</p><p>First, let ω be a pure state on A that is invariant under every β<sub>g</sub> and satisfies <code>IsSplit</code> for the right half chain. Then there is exactly one κ satisfying <code>IsSymmetryIndex</code> for the right half chain, β and ω. Further, let (H, π, Ω) be any GNS triple of the restriction of ω to R, and let ρ be any irreducible representation of R on a Hilbert space K that is quasi-equivalent to π. Both Hilbert spaces are complex and lie in the same universe as A. Then there is a family w of unitaries on K, indexed by G, that implements β on the right half chain in ρ in the sense of <code>Implements</code>. For any two such families w and w' and every g, the unitary w'<sub>g</sub> is a complex number of modulus 1 times w<sub>g</sub>. For every such family w there is a κ such that w has projective class κ in the sense of <a href="../d/Canon.Quantum.Lattice.ProjectiveIndex.html#Representation.HasProjectiveClass"><code>Representation.HasProjectiveClass</code></a> and κ satisfies <code>IsSymmetryIndex</code> for the right half chain, β and ω.</p><p>Second, let ω₀ and ω₁ be pure states on A that are both invariant under every β<sub>g</sub> and both satisfy <code>IsSplit</code> for the right half chain. Then some κ satisfies <code>IsSymmetryIndex</code> for the right half chain and β with both ω₀ and ω₁ if and only if there are star-automorphisms Ξ<sub>L</sub> of the left half-chain algebra, Ξ<sub>R</sub> of R, and Ξ of A with the following properties. Ξ<sub>L</sub> and Ξ<sub>R</sub> satisfy <code>IsAsymptoticallyInnerFixed</code> for β on the left and right half chains respectively. Ξ agrees with Ξ<sub>L</sub> on the left half-chain algebra and with Ξ<sub>R</sub> on R. The functional ω₁ is quasi-equivalent to the composite of ω₀ after Ξ, in the sense of <a href="../d/Canon.Analysis.CStarAlgebra.Representation.html#LinearMap.AreQuasiEquivalent"><code>LinearMap.AreQuasiEquivalent</code></a>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/ogata-spt-index.html">Ogata's group-cohomology indices for symmetry-protected topological phases</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

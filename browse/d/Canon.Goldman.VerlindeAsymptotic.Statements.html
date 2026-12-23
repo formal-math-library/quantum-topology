@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Goldman.VerlindeAsymptotic.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Goldman.VerlindeAsymptotic.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Goldman/VerlindeAsymptotic/Statements.lean">Lean file</a></p><section id="Goldman.symplecticVolume_eq_verlinde_leading"><h2>Symplectic volume of the flat connection moduli space as leading Verlinde asymptotic</h2><p class="lean">statement <code>Goldman.symplecticVolume_eq_verlinde_leading</code></p><p><b>The symplectic volume of the moduli space of flat connections is the leading Verlinde asymptotic.</b>  Let <code>G</code> be compact, connected and simply connected, <code>B</code> the inner product on its Lie algebra in which long roots have square length <code>2</code> on each simple ideal, <code>e</code> an orthonormal basis, <code>S</code> a closed oriented surface of genus <code>g ≥ 2</code> and <code>X</code> a complex curve with <code>X(ℂ) ≅ S</code>. Let <code>n = (g - 1) dim G</code>.  Then:</p><ul><li><code>G</code> has a complexification <code>Spec A</code>, whose Lie algebra carries the bilinear extension <code>b</code> of <code>-B</code>, and the complexified Lie algebra of <code>G</code> is the sum of the simple Lie algebras of Cartan data <code>C j</code>;</li><li>the semistable bundles have a normal projective moduli space, whose complex points are <code>Hom(π₁ S, G)/G</code>; there the classes with centraliser <code>Z(G)</code> form a smooth manifold <code>M</code> of dimension <code>2n</code> that is open and dense, with the two-form <code>ω = (1/4π²) ∫ ⟨a ∧ b⟩</code>;</li><li>the stack of bundles has a basic line bundle <code>L</code>, which is the external product of the ample generators of the simple factors of <code>G</code>, so for simple <code>G</code> the ample generator of the group of line bundles; some positive power of it descends to an ample line bundle on the moduli space, and a line bundle to which <code>L<sup>k</sup></code> descends has over <code>M</code> the Chern form <code>k ω</code>;</li><li>the sections of <code>L<sup>k</sup></code> form a space of dimension <code>h k = ∏ j, number (C j) k g</code>, and equal those of a line bundle on the moduli space to which <code>L<sup>k</sup></code> descends;</li><li>the Liouville measure <code>ν</code> of <code>ω</code> on that manifold has finite mass <code>Vol</code>, equal to <code>#Z(G) · Vol(G) ^ (2g-2) · (2π) ^ (-2n) · ∑ (dim V) ^ (2-2g)</code>, and <code>h k = Vol · k ^ n + O(k ^ (n-1))</code>.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-symplectic-volume-of-the-flat-connection-moduli</dd><dt>Convention</dt><dd>the Verlinde number at level <code>k</code> multiplies over simple factors; <code>Hom/G</code> is the moduli space by a homeomorphism under which <code>kω</code> is the Chern form of the line bundles that <code>L<sup>k</sup></code> descends to; <code>ν</code> is zero off irreducible classes; a complex structure is a curve <code>X</code> with <code>X(ℂ)</code> homeomorphic to <code>S</code>.</dd><dt>First proved or stated (we believe)</dt><dd>Witten (1991), On quantum gauge theories in two dimensions.</dd></dl><details><summary>Lean code <span class="count">73 lines</span></summary><pre><code>theorem symplecticVolume_eq_verlinde_leading
+    {S : Type} [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
+    [IsManifold (𝓡 2) ∞ S] (oS : Manifold.Orientation (𝓡 2) S) (g : ℕ) (x : S)
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    {G : Type} [TopologicalSpace G] [T2Space G] [CompactSpace G] [ConnectedSpace G]
+    [SimplyConnectedSpace G] [ChartedSpace E G] [Group G] [LieGroup 𝓘(ℝ, E) ∞ G]
+    [MeasurableSpace G] [BorelSpace G] [LieGroup 𝓘(ℝ, E) (minSmoothness ℝ 3) G]
+    (B : LinearMap.BilinForm ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    (e : Fin (Module.finrank ℝ E) → GroupLieAlgebra 𝓘(ℝ, E) G)
+    (H : LieSubalgebra ℂ (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G))
+    (X : Over (Spec (CommRingCat.of ℂ))) [IsSmoothProjectiveCurve X.hom]
+    (hS : Surface.IsOfType S g 0 0) (hg : 2 ≤ g) (hsymm : B.IsSymm)
+    (hpos : (LinearMap.BilinMap.toQuadraticMap B).PosDef)
+    (hinv : ∀ h : G, B.comp (LieGroup.adRepresentation 𝓘(ℝ, E) G h)
+      (LieGroup.adRepresentation 𝓘(ℝ, E) G h) = B)
+    (he : ∀ i j, B (e i) (e j) = (Pi.single i 1 : Fin _ → ℝ) j)
+    (hB : H.IsLongRootNormalized (-(B.baseChange ℂ)))
+    (hX : Nonempty (analyticPoints X ≃ₜ S)) :
+    let π := (FundamentalGroup S x)ᵐᵒᵖ
+    let U := centralLocus π G
+    let n := (g - 1) * Module.finrank ℝ E
+    let m := 2 * g - 2
+    let V := EuclideanSpace ℝ (Fin (2 * n))
+    let R := Γ(Spec (CommRingCat.of ℂ), ⊤)
+    let B' := (4 * Real.pi ^ 2)⁻¹ • B
+    letI : TopologicalSpace (CharacterVariety.HomConj π G) := homConjTopology π G
+    ∃ (A : Type) (_ : CommRing A) (_ : HopfAlgebra ℂ A) (_ : Algebra.FiniteType ℂ A)
+      (ι : G →* WithConv (A →ₐ[ℂ] ℂ)) (δ : GroupLieAlgebra 𝓘(ℝ, E) G →ₗ[ℝ]
+        HopfAlgebra.PointDerivation ℂ A)
+      (b : LinearMap.BilinForm ℂ (HopfAlgebra.PointDerivation ℂ A)),
+    let G' : Over (Spec (CommRingCat.of ℂ)) :=
+      (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℂ))
+    let ss : ObjectProperty (Bun X G') := Bun.IsSemistable
+    HopfAlgebra.IsComplexification ι ∧ HopfAlgebra.IsDifferential 𝓘(ℝ, E) ι δ ∧
+      Submodule.span ℂ (Set.range δ) = ⊤ ∧ (∀ Z W, b (δ Z) (δ W) = -(B Z W : ℂ)) ∧
+    ∃ (r : ℕ) (I : Fin r → ℕ) (C : ∀ j, QuantumGroup.CartanDatum (Fin (I j))),
+      (∀ j, (C j).IsFiniteType ∧ (C j).IsIndecomposable) ∧
+      Nonempty ((ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G) ≃ₗ⁅ℂ⁆
+        ⨁ j, Matrix.ToLieAlgebra ℂ (C j).cartan) ∧
+    ∃ (𝓜 : Over (Spec (CommRingCat.of ℂ))) (q : ss.ι ⋙ Bun.toBase ⟶ (Functor.const _).obj 𝓜)
+      (Φ : analyticPoints 𝓜 ≃ₜ CharacterVariety.HomConj π G)
+      (M : Type) (_ : TopologicalSpace M) (_ : T2Space M) (_ : ChartedSpace V M)
+      (_ : IsManifold 𝓘(ℝ, V) ∞ M) (p : U → M) (j : M → analyticPoints 𝓜)
+      (w : ∀ y : M, TangentSpace 𝓘(ℝ, V) y [⋀^Fin 2]→L[ℝ] ℝ)
+      (L : StackModule (Bun.toBase (C := X) (G := G'))) (h : ℕ → ℕ),
+      IsModuliSpace ⟨𝓜, q⟩ ∧ IsProjectiveOverComplex 𝓜.hom ∧ IsIntegral 𝓜.left ∧
+      (∀ p : 𝓜.left, IsIntegrallyClosed (𝓜.left.presheaf.stalk p)) ∧
+      IsOpen (CharacterVariety.HomConj.mk '' U) ∧ Dense (CharacterVariety.HomConj.mk '' U) ∧
+      (∀ φ : U, Φ (j (p φ)) = CharacterVariety.HomConj.mk φ.1) ∧
+      IsPairingForm 𝓘(ℝ, E) 𝓘(ℝ, V) oS B' p w ∧
+      Bun.IsBasicLineBundle X b L ∧ IsProductOfAmpleGenerators L ∧
+      (r ≤ 1 → IsAmpleGenerator ss L) ∧
+      (∀ k, Module.Finite R (L.tensorPow k).sections ∧
+        Module.finrank R (L.tensorPow k).sections = h k ∧ h k = ∏ j, Verlinde.number (C j) k g) ∧
+      (∃ k &gt; 0, ∃ N, IsAmple N ∧ Nonempty (StackModule.ofScheme q.app (Cocone.w ⟨𝓜, q⟩) N ≅
+        (L.tensorPow k).pullback ss.ι)) ∧
+      (∀ (k : ℕ) (N : 𝓜.left.Modules), N.IsInvertible →
+        ∀ i : StackModule.ofScheme q.app (Cocone.w ⟨𝓜, q⟩) N ≅ (L.tensorPow k).pullback ss.ι,
+          (L.tensorPow k).IdentifiesSections ss.ι q.app (Cocone.w ⟨𝓜, q⟩) N i ∧
+            HasChernForm 𝓘(ℝ, V) j N (k • w)) ∧
+      Finite (Subgroup.center G) ∧ Representation.wittenZeta G m &lt; ⊤ ∧
+      (∃ c : π × π →₀ ℤ, IsFundamentalGroupCycle oS x c) ∧
+      ∀ c : π × π →₀ ℤ, IsFundamentalGroupCycle oS x c →
+        ∃ ν, (∀ ν', IsLiouvilleMeasure 𝓘(ℝ, E) B' c U ν' ↔ ν' = ν) ∧
+          ν Set.univ &lt; ⊤ ∧
+          ν Set.univ = (Nat.card (Subgroup.center G) : ℝ≥0∞) *
+            Manifold.frameVolume (I := 𝓘(ℝ, E)) (fun i =&gt; mulInvariantVectorField (e i)) Set.univ
+              ^ m * (ENNReal.ofReal ((2 * Real.pi) ^ (2 * n)))⁻¹ *
+            Representation.wittenZeta G m ∧
+          (fun k : ℕ =&gt; h k - (ν Set.univ).toReal * (k : ℝ) ^ n) =O[Filter.atTop]
+            fun k : ℕ =&gt; (k : ℝ) ^ ((n : ℤ) - 1) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let G be a compact, connected, simply connected Lie group of dimension d. Let B be a symmetric positive definite form on its Lie algebra, invariant under <a href="../d/Canon.Goldman.RepresentationSpace.html#LieGroup.adRepresentation"><code>LieGroup.adRepresentation</code></a>, with orthonormal basis e. Minus its complexification satisfies <a href="../d/Canon.Lie.RootLength.html#LieSubalgebra.IsLongRootNormalized"><code>LieSubalgebra.IsLongRootNormalized</code></a> for a given subalgebra H. Let S be a smooth surface with a <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation"><code>Manifold.Orientation</code></a> and <a href="../d/Canon.Surface.Basic.html#Surface.IsOfType"><code>Surface.IsOfType</code></a> (g,0,0), g ≥ 2. Let X be a complex <code>ClassicalLanglands.IsSmoothProjectiveCurve</code> whose <code>StatementNotions.analyticPoints</code> are homeomorphic to S. Put n = (g-1)d. Let π be the opposite fundamental group. The following exist together. A finite-type Hopf algebra gives a <a href="../d/Canon.Lie.Complexification.html#HopfAlgebra.IsComplexification"><code>HopfAlgebra.IsComplexification</code></a> of G. Its <a href="../d/Canon.Lie.ComplexificationDifferential.html#HopfAlgebra.IsDifferential"><code>HopfAlgebra.IsDifferential</code></a> map has complex span all of <a href="../d/Canon.RingTheory.HopfAlgebra.PointDerivation.html#HopfAlgebra.PointDerivation"><code>HopfAlgebra.PointDerivation</code></a>, which carries a form b extending -B. The complexified Lie algebra is a direct sum of <code>Matrix.ToLieAlgebra</code> for indecomposable finite-type <a href="../d/Canon.QuantumGroup.CartanDatum.html#QuantumGroup.CartanDatum"><code>QuantumGroup.CartanDatum</code></a> C<sub>j</sub>. The <a href="../d/Canon.ClassicalLanglands.BunSemistable.html#ClassicalLanglands.Bun.IsSemistable"><code>ClassicalLanglands.Bun.IsSemistable</code></a> objects of <a href="../d/Canon.ClassicalLanglands.Bun.html#ClassicalLanglands.Bun"><code>ClassicalLanglands.Bun</code></a> have a <a href="../d/Canon.StatementNotions.ModuliSpace.html#StatementNotions.IsModuliSpace"><code>StatementNotions.IsModuliSpace</code></a>, integral, normal and <a href="../d/Canon.AlgebraicGeometry.CautisKamnitzer.Variety.html#AlgebraicGeometry.IsProjectiveOverComplex"><code>AlgebraicGeometry.IsProjectiveOverComplex</code></a>. Its complex points are homeomorphic to <a href="../d/Canon.AlgebraicGeometry.CharacterVariety.OutAction.html#CharacterVariety.HomConj"><code>CharacterVariety.HomConj</code></a> π G with <a href="../d/Canon.Goldman.LiouvilleMeasure.html#Goldman.homConjTopology"><code>Goldman.homConjTopology</code></a>. The image of <a href="../d/Canon.Goldman.LiouvilleMeasure.html#Goldman.centralLocus"><code>Goldman.centralLocus</code></a> is open and dense. A smooth 2n-manifold M, with compatible maps from this locus and to the moduli space, carries a two-form w, the <a href="../d/Canon.StatementNotions.PairingForm.html#StatementNotions.IsPairingForm"><code>StatementNotions.IsPairingForm</code></a> of B/(4π²). A <code>ClassicalLanglands.StackModule</code> L satisfies <a href="../d/Canon.ClassicalLanglands.BasicLineBundle.html#ClassicalLanglands.Bun.IsBasicLineBundle"><code>ClassicalLanglands.Bun.IsBasicLineBundle</code></a> and <a href="../d/Canon.StatementNotions.AmpleGeneratorProduct.html#StatementNotions.IsProductOfAmpleGenerators"><code>StatementNotions.IsProductOfAmpleGenerators</code></a>, and <a href="../d/Canon.StatementNotions.AmpleGenerator.html#StatementNotions.IsAmpleGenerator"><code>StatementNotions.IsAmpleGenerator</code></a> if there is at most one C<sub>j</sub>. Sections of L<sup>k</sup> have finite dimension h(k), the product of <a href="../d/Canon.Verlinde.Basic.html#Verlinde.number"><code>Verlinde.number</code></a> C<sub>j</sub> k g. Some positive power descends to an <code>AlgebraicGeometry.IsAmple</code> bundle. Whenever L<sup>k</sup> descends to an invertible N, <code>ClassicalLanglands.StackModule.IdentifiesSections</code> holds and N has <a href="../d/Canon.StatementNotions.ChernForm.html#StatementNotions.HasChernForm"><code>StatementNotions.HasChernForm</code></a> kw. The centre Z is finite, and a <a href="../d/Canon.Goldman.CupPairing.html#Goldman.IsFundamentalGroupCycle"><code>Goldman.IsFundamentalGroupCycle</code></a> exists. For each such cycle, exactly one measure is a <a href="../d/Canon.Goldman.LiouvilleMeasure.html#Goldman.IsLiouvilleMeasure"><code>Goldman.IsLiouvilleMeasure</code></a> for B/(4π²). Its total mass Vol is finite and equals |Z| · vol(G)<sup>(2g-2)</sup> · (2π)<sup>(-2n)</sup> · ζ(2g-2). Here vol is <a href="../d/Canon.Manifold.FrameVolume.html#Manifold.frameVolume"><code>Manifold.frameVolume</code></a> for the invariant frame e, and ζ is <a href="../d/Canon.RepresentationTheory.WittenZeta.html#Representation.wittenZeta"><code>Representation.wittenZeta</code></a>, finite here. Finally, h(k) = Vol · k<sup>n</sup> + O(k<sup>(n-1)</sup>). G need not be simple. The homeomorphism from X to S need not respect orientation. Not every L<sup>k</sup> is claimed to descend. The proof is omitted. Namespaces of opened names are inferred.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The source identifies two spaces by a particular correspondence, which sends each flat connection to its holomorphic bundle. The formal statement says only that some matching of the two spaces with good properties exists. The volume formula and the growth rate are not touched by this.</p></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/witten-volume-formula.html">Witten's volume formula for moduli of flat connections</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

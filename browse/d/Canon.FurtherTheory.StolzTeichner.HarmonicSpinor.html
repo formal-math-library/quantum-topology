@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherTheory.StolzTeichner.HarmonicSpinor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherTheory.StolzTeichner.HarmonicSpinor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherTheory/StolzTeichner/HarmonicSpinor.lean">Lean file</a></p><section id="FurtherTheory.harmonicSpinors"><h2>Harmonic spinors on an open set of a super Euclidean family</h2><p class="lean">definition <code>FurtherTheory.harmonicSpinors</code></p><p>The harmonic spinors on an open set <code>U</code> of a Euclidean spin surface.  Spinors, with values in the even part <code>Δ<sup>∨</sup></code> of <code>N</code>, are the odd functions on the super Euclidean surface <code>Y</code> over the point that belongs to the spin surface: in a chart they are <code>f θ</code>, with a function <code>f</code> of the coordinate <code>z = x + i y</code>.  They are harmonic if the Dirac operator sends them to zero, which means that <code>e₁ ∂f/∂x + e₂ ∂f/∂y = 0</code> in <code>N</code>.</p><dl><dt>See more</dt><dd><a href="../s/stolz-teichner-supersymmetric-field-theories.html">Stolz, Teichner (2011)</a> p.57; <a href="../s/stolz-teichner-supersymmetric-field-theories.html">Stolz, Teichner (2011)</a> p.48; <a href="../s/stolz-teichner-supersymmetric-field-theories.html">Stolz, Teichner (2011)</a> p.58</dd><dt>Convention</dt><dd><code>Δ</code> has the weight <code>-1/2</code> that p.48 fixes, so that a spinor <code>f θ</code> is harmonic if <code>f</code> is antiholomorphic; parameter spaces other than the point, for which the source has no spinors, are allowed but not used.</dd></dl><pre><code>def harmonicSpinors (Y : EuclideanFamily S) (U : Opens Y.total.space) :
+    Submodule ℂ (Y.total.functions U) where
+  carrier := {a | a ∈ Y.total.oddFunctions U ∧ ∀ c ∈ Y.atlas, ∀ x ∈ c.domain, x ∈ U →
+    ∃ f : ℂ → ℂ, ∀ᶠ y in 𝓝 x, ∃ (w : ℂ) (L : ℂ →L[ℝ] ℂ), Y.total.HasValue c.coords.z y w ∧
+      CSManifold.HasCoefficient a c.coords.θ y (f w) ∧ HasFDerivAt f L w ∧
+        cliffordMul 1 (L 1, 0) + cliffordMul I (L I, 0) = 0}
+  zero_mem' := ⟨zero_mem _, fun c _ x hx hU =&gt; ⟨0, by
+    filter_upwards [c.domain.2.mem_nhds hx, U.2.mem_nhds hU] with y hy hyU
+    obtain ⟨w, hw, -⟩ := c.coords.conj y hy
+    exact ⟨w, 0, hw, CSManifold.hasCoefficient_zero _ hyU hy, hasFDerivAt_const 0 w,
+      (congrArg₂ (· + ·) (map_zero _) (map_zero _)).trans (add_zero 0)⟩⟩⟩
+  add_mem' {a b} ha hb := ⟨add_mem ha.1 hb.1, fun c hc x hx hU =&gt; by
+    obtain ⟨f, hf⟩ := ha.2 c hc x hx hU
+    obtain ⟨g, hg⟩ := hb.2 c hc x hx hU
+    refine ⟨f + g, ?_⟩
+    filter_upwards [c.domain.2.mem_nhds hx, hf, hg] with y hy ⟨w, L, hw, hf, hL, h⟩
+      ⟨w', L', hw', hg, hL', h'⟩
+    obtain rfl := hw.unique hy hw'
+    refine ⟨w, L + L', hw, hf.add hg, hL.add hL', ?_⟩
+    have e := congrArg₂ (· + ·) h h'
+    simp only [add_add_add_comm _ _ (cliffordMul 1 _), ← map_add] at e
+    simpa using e⟩
+  smul_mem' r a ha := ⟨Submodule.smul_mem _ _ ha.1, fun c hc x hx hU =&gt; by
+    obtain ⟨f, hf⟩ := ha.2 c hc x hx hU
+    refine ⟨r • f, hf.mono ?_⟩
+    rintro y ⟨w, L, hw, hf, hL, h⟩
+    refine ⟨w, r • L, hw, hf.smul r, hL.const_smul r, ?_⟩
+    have e := congrArg (r • ·) h
+    simp only [smul_add, ← map_smul] at e
+    simpa using e⟩</code></pre><details><summary>In English</summary><p>Let S be any <a href="../d/Canon.FurtherTheory.StolzTeichner.CSManifold.html#FurtherTheory.CSManifold"><code>FurtherTheory.CSManifold</code></a>, let Y be a <a href="../d/Canon.FurtherTheory.StolzTeichner.SuperPlane.html#FurtherTheory.EuclideanFamily"><code>FurtherTheory.EuclideanFamily</code></a> over S, and let U be an open set of the underlying space of the total space of Y. The definition gives a complex linear subspace of the functions on U. A function a belongs to it if two conditions hold.</p><p>First, a is odd, that is, it lies in <code>FurtherTheory.CSManifold.oddFunctions</code>.</p><p>Second, take any chart in the atlas of Y, with coordinates z and θ, and any point x of U in its domain. Then there is a function f from ℂ to ℂ such that the following holds for all points y near x. The coordinate z has some value w at y, in the sense of <a href="../d/Canon.FurtherTheory.StolzTeichner.CSManifold.html#FurtherTheory.CSManifold.HasValue"><code>FurtherTheory.CSManifold.HasValue</code></a>. Near y, a is a product gθ, where the function g has value f(w) at y (<code>FurtherTheory.CSManifold.HasCoefficient</code>). The function f is real differentiable at w, and its partial derivatives there satisfy e₁ ∂f/∂x + e₂ ∂f/∂y = 0. Here e₁ and e₂ act by <code>FurtherTheory.cliffordMul</code> of 1 and i on the pairs (∂f/∂x, 0) and (∂f/∂y, 0). With the formula for that multiplication, the equation says ∂f/∂x = i ∂f/∂y. So the derivative of f with respect to z vanishes at w, and f is antiholomorphic, not holomorphic, in z.</p><p>S need not be a point. For general S, f depends only on the value of z, not on the parameter. Only the values of the coefficient g are constrained: g itself need not be even or equal to f(z), so its nilpotent part is not restricted. The function f may depend on the chart and on x. No separate spin surface or spinor bundle appears; spinors are just odd functions on Y.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

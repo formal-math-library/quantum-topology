@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Port.PlanarModel.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Port.PlanarModel.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Port/PlanarModel/Statements.lean">Lean file</a></p><section id="Port.PlanarModel.exists_matched"><h2>realisation of a surface group homomorphism by a plane move</h2><p class="lean">statement <code>Port.PlanarModel.exists_matched</code></p><p><b>Realisation by a plane move</b>: a homomorphism <code>θ</code> of surface groups which sends loops off the cores to loops off the cores and each tied boundary loop of a side to the power <code>η = ±1</code> of the corresponding one is, for some planar model <code>M&#x27;</code> with the given ends and some paths off the cores to the base points, the action of a plane move fixing every puncture.  The senses of the sides in <code>M&#x27;</code> are those in <code>M</code> times <code>η</code>.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-port-exists-matched</dd></dl><details><summary>Lean code <span class="count">37 lines</span></summary><pre><code>theorem exists_matched {S S' : Type*}
+    [TopologicalSpace S] [T2Space S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
+    [IsManifold (𝓡 2) ∞ S]
+    [TopologicalSpace S'] [T2Space S'] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S']
+    [IsManifold (𝓡 2) ∞ S']
+    {g n : ℕ} {e : Fin g → Circle × ℝ → S} {e' : Fin g → Circle × ℝ → S'}
+    (he : ∀ i, Manifold.IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (e i))
+    (hd : Pairwise (Disjoint on fun i =&gt; range (e i)))
+    (hc : IsConnected (Surface.coreComplement e))
+    (he' : ∀ i, Manifold.IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (e' i))
+    (hd' : Pairwise (Disjoint on fun i =&gt; range (e' i)))
+    (hc' : IsConnected (Surface.coreComplement e'))
+    (M : Surface.PlanarModel (𝓡 2) e n) (M₀ : Surface.PlanarModel (𝓡 2) e' n)
+    (hends : M₀.endEquiv = M.endEquiv)
+    {x : S} {x' : S'} (hx : x ∈ Surface.coreComplement e)
+    (hx' : x' ∈ Surface.coreComplement e')
+    (θ : FundamentalGroup S x →* FundamentalGroup S' x')
+    (hloops : ∀ p : Path x x, (∀ t, p t ∈ Surface.coreComplement e) →
+      ∃ p' : Path x' x', (∀ t, p' t ∈ Surface.coreComplement e') ∧
+        θ (fromPath (Path.Homotopic.Quotient.mk p)) = fromPath (Path.Homotopic.Quotient.mk p'))
+    {η : Fin g × Bool → ℤˣ}
+    (hsides : ∀ k : Fin g × Bool,
+      ∃ (r : Path x (e k.1 (1, bif k.2 then 1 else -1)))
+        (r' : Path x' (e' k.1 (1, bif k.2 then 1 else -1))),
+        (∀ t, r t ∈ Surface.coreComplement e) ∧ (∀ t, r' t ∈ Surface.coreComplement e') ∧
+        θ (fundamentalGroupMulEquivOfPath r.symm (fromPath (Path.Homotopic.Quotient.mk
+            (Surface.sideLoop (he k.1).contMDiff.continuous k.2)))) =
+          fundamentalGroupMulEquivOfPath r'.symm (fromPath (Path.Homotopic.Quotient.mk
+            (Surface.sideLoop (he' k.1).contMDiff.continuous k.2))) ^ (η k : ℤ)) :
+    ∃ (M' : Surface.PlanarModel (𝓡 2) e' n) (h : Surface.PlaneMove n)
+      (u : Path (M.chart (-Complex.I)) x) (u' : Path (M'.chart (-Complex.I)) x'),
+      M'.endEquiv = M.endEquiv ∧ (∀ k, M'.sign k = η k * M.sign k) ∧
+      (∀ j, h.perm j = j ∧ h.rotation j = 1) ∧
+      (∀ t, u t ∈ Surface.coreComplement e) ∧ (∀ t, u' t ∈ Surface.coreComplement e') ∧
+      ∀ c, θ (fundamentalGroupMulEquivOfPath u (M.comparisonHom c)) =
+        fundamentalGroupMulEquivOfPath u' (M'.comparisonHom (h.hom c)) := by
+  sorry</code></pre></details><details><summary>In English</summary><p>Let S and S' be Hausdorff smooth 2-manifolds modelled on the Euclidean plane, and let g and n be natural numbers. Let e and e' be families of g smooth embeddings of Circle × ℝ into S and S' respectively. Assume that within each family the ranges are pairwise disjoint, and that the sets <code>Surface.coreComplement e</code> and <code>Surface.coreComplement e&#x27;</code> are connected and nonempty. Let M be a <a href="../d/Canon.Surface.CutPlanarModel.html#Surface.PlanarModel"><code>Surface.PlanarModel</code></a> of e with parameter n, and let M₀ be a <a href="../d/Canon.Surface.CutPlanarModel.html#Surface.PlanarModel"><code>Surface.PlanarModel</code></a> of e' with parameter n, such that M₀ and M have the same <code>endEquiv</code>. Let x be a point of <code>Surface.coreComplement e</code> and x' a point of <code>Surface.coreComplement e&#x27;</code>. Let θ be a group homomorphism from the fundamental group of S at x to the fundamental group of S' at x'.</p><p>Assume that, for every loop at x lying in <code>Surface.coreComplement e</code>, θ sends its class to the class of some loop at x' lying in <code>Surface.coreComplement e&#x27;</code>. Let η assign a sign, 1 or -1, to each pair k = (i, b) of an index i of the families and a Boolean b. For each such k, put s = 1 if b is true and s = -1 if b is false. Assume that for each k there are a path r from x to e<sub>i</sub>(1, s) lying in <code>Surface.coreComplement e</code> and a path r' from x' to e'<sub>i</sub>(1, s) lying in <code>Surface.coreComplement e&#x27;</code> with the following property. θ sends the class of the <a href="../d/Canon.Surface.CutPlanarModel.html#Surface.sideLoop"><code>Surface.sideLoop</code></a> of e<sub>i</sub> for b, transported to x along the reverse of r, to the η(k)-th power of the class of the <a href="../d/Canon.Surface.CutPlanarModel.html#Surface.sideLoop"><code>Surface.sideLoop</code></a> of e'<sub>i</sub> for b, transported to x' along the reverse of r'.</p><p>Then there exist a <a href="../d/Canon.Surface.CutPlanarModel.html#Surface.PlanarModel"><code>Surface.PlanarModel</code></a> M' of e' with parameter n, a <a href="../d/Canon.Surface.CutPlanarModel.html#Surface.PlaneMove"><code>Surface.PlaneMove</code></a> h with parameter n, a path u in S from the image of -i (minus the imaginary unit) under <code>M.chart</code> to x, and a path u' in S' from the image of -i under <code>M&#x27;.chart</code> to x', such that all of the following hold. M' and M have the same <code>endEquiv</code>. For every pair k, the sign <code>M&#x27;.sign k</code> is η(k) times <code>M.sign k</code>. For every index j, <code>h.perm</code> fixes j and <code>h.rotation j</code> equals 1. The path u lies in <code>Surface.coreComplement e</code>, and u' lies in <code>Surface.coreComplement e&#x27;</code>. For every element c of the domain of <code>M.comparisonHom</code>, θ sends <code>M.comparisonHom c</code>, transported to x along u, to <code>M&#x27;.comparisonHom (h.hom c)</code>, transported to x' along u'.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Enriched.DGSymmetricMonoidal</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Enriched.DGSymmetricMonoidal</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CategoryTheory/Enriched/DGSymmetricMonoidal.lean">Lean file</a></p><section id="CategoryTheory.EnrichedDGCategory.SymmetricMonoidal"><h2>Symmetric monoidal structure (without unit) on a dg-category, given as a type class</h2><p class="lean">definition <code>CategoryTheory.EnrichedDGCategory.SymmetricMonoidal</code></p><p>A differential graded symmetric monoidal structure on a differential graded category <code>C</code> over <code>k</code>: a tensor product <code>⊗</code> of objects; a tensor product of morphisms, a chain map <code>Hom (X, X&#x27;) ⊗ Hom (Y, Y&#x27;) → Hom (X ⊗ Y, X&#x27; ⊗ Y&#x27;)</code> with <code>1 ⊗ 1 = 1</code> and <code>(f ⊗ g) ∘ (f&#x27; ⊗ g&#x27;) = (-1) ^ (|g| |f&#x27;|) (f ∘ f&#x27;) ⊗ (g ∘ g&#x27;)</code>; associativity isomorphisms <code>a : (X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z)</code> and symmetry isomorphisms <code>s : X ⊗ Y → Y ⊗ X</code>, closed of degree <code>0</code>, with <code>a ∘ ((f ⊗ g) ⊗ e) = (f ⊗ (g ⊗ e)) ∘ a</code> and <code>s ∘ (f ⊗ g) = (-1) ^ (|f| |g|) (g ⊗ f) ∘ s</code>, subject to the pentagon axiom, the hexagon axiom and <code>s ∘ s = 1</code>.</p><dl><dt>See more</dt><dd><a href="../s/costello-tcft-calabi-yau.html">Costello (2007)</a> p.20; <a href="../s/costello-tcft-calabi-yau.html">Costello (2007)</a> p.21</dd><dt>Convention</dt><dd>no unit object is part of the structure (the source asks for none), and the base is any commutative ring (the source: a field of characteristic zero). On closed morphisms of degree <code>0</code> all the signs are <code>1</code>, and the rules are those of a symmetric monoidal category less its unit.</dd></dl><details><summary>Lean code <span class="count">80 lines</span></summary><pre><code>class SymmetricMonoidal (k : Type w) [CommRing k] (C : Type u) [EnrichedDGCategory.{v} k C] where
+  /-- The tensor product of two objects. -/
+  tensorObj (X Y : C) : C
+  /-- The tensor product `f ⊗ g` of morphisms `f` of degree `p` and `g` of degree `q`, of degree
+  `p + q`. -/
+  tensorHom {X X' Y Y' : C} (p q n : ℤ) (h : p + q = n) :
+    (hom (k := k) X X').X p →ₗ[k] (hom (k := k) Y Y').X q →ₗ[k]
+      (hom (k := k) (tensorObj X Y) (tensorObj X' Y')).X n
+  /-- The tensor product of morphisms is a chain map: `d (f ⊗ g) = d f ⊗ g + (-1) ^ |f| f ⊗ d g`. -/
+  d_tensorHom {X X' Y Y' : C} (p q n : ℤ) (h : p + q = n) (f : (hom (k := k) X X').X p)
+      (g : (hom (k := k) Y Y').X q) :
+    ((hom (k := k) (tensorObj X Y) (tensorObj X' Y')).d n (n - 1)).hom (tensorHom p q n h f g) =
+      tensorHom (p - 1) q (n - 1) (by omega) (((hom (k := k) X X').d p (p - 1)).hom f) g +
+        p.negOnePow •
+          tensorHom p (q - 1) (n - 1) (by omega) f (((hom (k := k) Y Y').d q (q - 1)).hom g)
+  /-- The tensor product of identities is the identity. -/
+  tensorHom_id (X Y : C) :
+    tensorHom 0 0 0 rfl (id (k := k) X) (id (k := k) Y) = id (k := k) (tensorObj X Y)
+  /-- The interchange law: `(f ⊗ g) ∘ (f' ⊗ g') = (-1) ^ (|g| |f'|) (f ∘ f') ⊗ (g ∘ g')`. -/
+  tensorHom_comp {X X' X'' Y Y' Y'' : C} (p q p' q' m m' n₁ n₂ n : ℤ) (hm : p + p' = m)
+      (hm' : q + q' = m') (h₁ : p + q = n₁) (h₂ : p' + q' = n₂) (h : n₁ + n₂ = n)
+      (h' : m + m' = n) (f : (hom (k := k) X' X'').X p) (g : (hom (k := k) Y' Y'').X q)
+      (f' : (hom (k := k) X X').X p') (g' : (hom (k := k) Y Y').X q') :
+    comp n₁ n₂ n h (tensorHom p q n₁ h₁ f g) (tensorHom p' q' n₂ h₂ f' g') =
+      (q * p').negOnePow •
+        tensorHom m m' n h' (comp p p' m hm f f') (comp q q' m' hm' g g')
+  /-- The associativity isomorphism `(X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z)`, of degree `0`. -/
+  associator (X Y Z : C) :
+    (hom (k := k) (tensorObj (tensorObj X Y) Z) (tensorObj X (tensorObj Y Z))).X 0
+  /-- The inverse `X ⊗ (Y ⊗ Z) → (X ⊗ Y) ⊗ Z` of the associativity isomorphism. -/
+  associatorInv (X Y Z : C) :
+    (hom (k := k) (tensorObj X (tensorObj Y Z)) (tensorObj (tensorObj X Y) Z)).X 0
+  /-- The associativity isomorphism is closed: every differential vanishes on it. -/
+  d_associator (X Y Z : C) (n : ℤ) :
+    ((hom (k := k) (tensorObj (tensorObj X Y) Z) (tensorObj X (tensorObj Y Z))).d 0 n).hom
+      (associator X Y Z) = 0
+  /-- `a⁻¹ ∘ a = 1`. -/
+  associatorInv_comp_associator (X Y Z : C) :
+    comp 0 0 0 rfl (associatorInv X Y Z) (associator X Y Z) =
+      id (k := k) (tensorObj (tensorObj X Y) Z)
+  /-- `a ∘ a⁻¹ = 1`. -/
+  associator_comp_associatorInv (X Y Z : C) :
+    comp 0 0 0 rfl (associator X Y Z) (associatorInv X Y Z) =
+      id (k := k) (tensorObj X (tensorObj Y Z))
+  /-- The associativity isomorphisms are natural: `a ∘ ((f ⊗ g) ⊗ e) = (f ⊗ (g ⊗ e)) ∘ a`. -/
+  associator_naturality {X X' Y Y' Z Z' : C} (p q r m m' n : ℤ) (hm : p + q = m)
+      (hm' : q + r = m') (h : m + r = n) (h' : p + m' = n) (f : (hom (k := k) X X').X p)
+      (g : (hom (k := k) Y Y').X q) (e : (hom (k := k) Z Z').X r) :
+    comp 0 n n (zero_add n) (associator X' Y' Z') (tensorHom m r n h (tensorHom p q m hm f g) e) =
+      comp n 0 n (add_zero n) (tensorHom p m' n h' f (tensorHom q r m' hm' g e))
+        (associator X Y Z)
+  /-- The symmetry isomorphism `X ⊗ Y → Y ⊗ X`, of degree `0`. -/
+  braiding (X Y : C) : (hom (k := k) (tensorObj X Y) (tensorObj Y X)).X 0
+  /-- The symmetry isomorphism is closed: every differential vanishes on it. -/
+  d_braiding (X Y : C) (n : ℤ) :
+    ((hom (k := k) (tensorObj X Y) (tensorObj Y X)).d 0 n).hom (braiding X Y) = 0
+  /-- The symmetry axiom: `s ∘ s = 1`. -/
+  braiding_comp_braiding (X Y : C) :
+    comp 0 0 0 rfl (braiding Y X) (braiding X Y) = id (k := k) (tensorObj X Y)
+  /-- The symmetry isomorphisms are natural up to the Koszul sign:
+  `s ∘ (f ⊗ g) = (-1) ^ (|f| |g|) (g ⊗ f) ∘ s`. -/
+  braiding_naturality {X X' Y Y' : C} (p q n : ℤ) (h : p + q = n) (h' : q + p = n)
+      (f : (hom (k := k) X X').X p) (g : (hom (k := k) Y Y').X q) :
+    comp 0 n n (zero_add n) (braiding X' Y') (tensorHom p q n h f g) =
+      (p * q).negOnePow • comp n 0 n (add_zero n) (tensorHom q p n h' g f) (braiding X Y)
+  /-- The pentagon axiom: `a ∘ a = (1 ⊗ a) ∘ a ∘ (a ⊗ 1)` from `((W ⊗ X) ⊗ Y) ⊗ Z` to
+  `W ⊗ (X ⊗ (Y ⊗ Z))`. -/
+  pentagon (W X Y Z : C) :
+    comp 0 0 0 rfl (associator W X (tensorObj Y Z)) (associator (tensorObj W X) Y Z) =
+      comp 0 0 0 rfl (tensorHom 0 0 0 rfl (id (k := k) W) (associator X Y Z))
+        (comp 0 0 0 rfl (associator W (tensorObj X Y) Z)
+          (tensorHom 0 0 0 rfl (associator W X Y) (id (k := k) Z)))
+  /-- The hexagon axiom: `a ∘ s ∘ a = (1 ⊗ s) ∘ a ∘ (s ⊗ 1)` from `(X ⊗ Y) ⊗ Z` to
+  `Y ⊗ (Z ⊗ X)`. -/
+  hexagon (X Y Z : C) :
+    comp 0 0 0 rfl (associator Y Z X)
+        (comp 0 0 0 rfl (braiding X (tensorObj Y Z)) (associator X Y Z)) =
+      comp 0 0 0 rfl (tensorHom 0 0 0 rfl (id (k := k) Y) (braiding X Z))
+        (comp 0 0 0 rfl (associator Y X Z)
+          (tensorHom 0 0 0 rfl (braiding X Y) (id (k := k) Z)))</code></pre></details><details><summary>In English</summary><p>Arguments: a type k with a commutative ring structure (instance argument), and a type C with an instance of <a href="../d/Canon.CategoryTheory.Enriched.DifferentialGraded.html#CategoryTheory.EnrichedDGCategory"><code>CategoryTheory.EnrichedDGCategory</code></a> k C. That instance supplies three things used below. First, for objects X, Y, a ℤ-indexed chain complex of k-modules hom(X,Y). Its component in degree i is written hom(X,Y)<sub>i</sub>. Its differential d<sub>i,j</sub> goes from degree i to degree j. By Mathlib's convention for chain complexes, d<sub>i,j</sub> is the zero map unless j + 1 = i, so the genuine differential is d<sub>n,n-1</sub>. Second, k-bilinear compositions comp : hom(Y,Z)<sub>p</sub> × hom(X,Y)<sub>q</sub> → hom(X,Z)<sub>n</sub> for p + q = n. Below, "g ∘ f" means comp(g, f), with g the later map. Third, identities id<sub>X</sub> in hom(X,X)<sub>0</sub>. Throughout, (-1)<sup>a</sup> stands for <code>Int.negOnePow</code> a, a unit ±1 acting on the modules by scalar multiplication. A structure of this class (it carries data, not just a proposition) consists of the following fields.</p><ul><li class="n">(1) tensorObj: a function assigning to objects X, Y an object X ⊗ Y.</li><li class="n">(2) tensorHom: for objects X, X', Y, Y' and integers p, q, n with a proof that p + q = n, a k-bilinear map (curried as two k-linear maps) hom(X,X')<sub>p</sub> × hom(Y,Y')<sub>q</sub> → hom(X⊗Y, X'⊗Y')<sub>n</sub>, written f ⊗ g.</li><li class="n">(3) d_tensorHom (Leibniz rule): for f in hom(X,X')<sub>p</sub> and g in hom(Y,Y')<sub>q</sub> with p + q = n, d<sub>n,n-1</sub>(f ⊗ g) = (d<sub>p,p-1</sub> f) ⊗ g + (-1)<sup>p</sup> · f ⊗ (d<sub>q,q-1</sub> g). The two tensor products on the right are taken in degrees (p-1, q, n-1) and (p, q-1, n-1).</li><li class="n">(4) tensorHom_id: id<sub>X</sub> ⊗ id<sub>Y</sub> = id<sub>X⊗Y</sub>, with the tensor taken in degrees (0,0,0).</li><li class="n">(5) tensorHom_comp (interchange with Koszul sign). Take:</li><li>f in hom(X',X'')<sub>p</sub> and g in hom(Y',Y'')<sub>q</sub>;</li><li>f' in hom(X,X')<sub>p'</sub> and g' in hom(Y,Y')<sub>q'</sub>;</li><li>integers with m = p + p', m' = q + q', n₁ = p + q, n₂ = p' + q', and n₁ + n₂ = n = m + m'. Then (f ⊗ g) ∘ (f' ⊗ g') = (-1)<sup>q·p'</sup> · (f ∘ f') ⊗ (g ∘ g'). On the left the tensors are in degrees n₁ and n₂ and the composite in degree n. On the right the composites are in degrees m and m' and the tensor in degree n.</li><li class="n">(6) associator: for each X, Y, Z, an element α<sub>X,Y,Z</sub> of hom((X⊗Y)⊗Z, X⊗(Y⊗Z))<sub>0</sub>.</li><li class="n">(7) associatorInv: for each X, Y, Z, an element α⁻¹<sub>X,Y,Z</sub> of hom(X⊗(Y⊗Z), (X⊗Y)⊗Z)<sub>0</sub>.</li><li class="n">(8) d_associator: for every integer n, d<sub>0,n</sub>(α<sub>X,Y,Z</sub>) = 0. By the convention above, this says something only for n = -1, where it says α is a cycle.</li><li class="n">(9) α⁻¹<sub>X,Y,Z</sub> ∘ α<sub>X,Y,Z</sub> = id<sub>(X⊗Y)⊗Z</sub>, composition in degrees (0,0,0).</li><li class="n">(10) α<sub>X,Y,Z</sub> ∘ α⁻¹<sub>X,Y,Z</sub> = id<sub>X⊗(Y⊗Z)</sub>.</li><li class="n">(11) associator_naturality: take f in hom(X,X')<sub>p</sub>, g in hom(Y,Y')<sub>q</sub>, e in hom(Z,Z')<sub>r</sub>, and integers with m = p + q, m' = q + r, and n = m + r = p + m'. Then α<sub>X',Y',Z'</sub> ∘ ((f ⊗ g) ⊗ e) = (f ⊗ (g ⊗ e)) ∘ α<sub>X,Y,Z</sub>, with no sign. The compositions are in degrees (0, n, n) and (n, 0, n).</li><li class="n">(12) braiding: for each X, Y, an element β<sub>X,Y</sub> of hom(X⊗Y, Y⊗X)<sub>0</sub>.</li><li class="n">(13) d_braiding: d<sub>0,n</sub>(β<sub>X,Y</sub>) = 0 for every integer n, which again is substantive only for n = -1.</li><li class="n">(14) braiding_comp_braiding: β<sub>Y,X</sub> ∘ β<sub>X,Y</sub> = id<sub>X⊗Y</sub>.</li><li class="n">(15) braiding_naturality: for f in hom(X,X')<sub>p</sub> and g in hom(Y,Y')<sub>q</sub>, with proofs that p + q = n and q + p = n, β<sub>X',Y'</sub> ∘ (f ⊗ g) = (-1)<sup>p·q</sup> · (g ⊗ f) ∘ β<sub>X,Y</sub>. Here g ⊗ f lies in hom(Y⊗X, Y'⊗X')<sub>n</sub>.</li><li class="n">(16) pentagon: for W, X, Y, Z, α<sub>W,X,Y⊗Z</sub> ∘ α<sub>W⊗X,Y,Z</sub> = (id<sub>W</sub> ⊗ α<sub>X,Y,Z</sub>) ∘ (α<sub>W,X⊗Y,Z</sub> ∘ (α<sub>W,X,Y</sub> ⊗ id<sub>Z</sub>)). Both sides are degree-0 maps ((W⊗X)⊗Y)⊗Z → W⊗(X⊗(Y⊗Z)), and all tensors and composites are in degrees (0,0,0).</li><li class="n">(17) hexagon: for X, Y, Z, α<sub>Y,Z,X</sub> ∘ (β<sub>X,Y⊗Z</sub> ∘ α<sub>X,Y,Z</sub>) = (id<sub>Y</sub> ⊗ β<sub>X,Z</sub>) ∘ (α<sub>Y,X,Z</sub> ∘ (β<sub>X,Y</sub> ⊗ id<sub>Z</sub>)). Both sides are degree-0 maps (X⊗Y)⊗Z → Y⊗(Z⊗X). What a reader might expect but the Lean does not require:</li><li>There is no unit object, no left or right unitors, and no triangle axiom, so this is a non-unital symmetric monoidal structure.</li><li>Only one hexagon is stated; the second would follow from symmetry.</li><li>associatorInv is not required to be a cycle.</li><li>The cycle conditions on α and β are phrased with d<sub>0,n</sub> for all n, but only n = -1 is meaningful.</li><li>Associativity of the tensor on morphisms is only required up to α, through naturality.</li><li>Nothing is stated about how tensorHom depends on the proof arguments; it is a plain function of them.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CategoryTheory.Enriched.DGHomology.html#CategoryTheory.EnrichedDGCategory.homologyCategory">The graded homology category of a symmetric monoidal dg category, with its induced dg and symmetric monoidal structures.</a> <code>CategoryTheory.EnrichedDGCategory.homologyCategory</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

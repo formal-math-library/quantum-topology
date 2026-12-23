@@ -1,0 +1,7 @@
+import Canon.AlgebraicGeometry.Spectral.AbelianVariety.Dual
+import Mathlib.AlgebraicTopology.SimplicialNerve
+import Mathlib.AlgebraicTopology.SimplicialCategory.SimplicialObject
+
+namespace HT.Witnesses.AlgebraicGeometry.Spectral.AbelianVariety.Dual
+
+end HT.Witnesses.AlgebraicGeometry.Spectral.AbelianVariety.Dual

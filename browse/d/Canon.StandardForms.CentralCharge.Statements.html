@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.StandardForms.CentralCharge.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.StandardForms.CentralCharge.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/StandardForms/CentralCharge/Statements.lean">Lean file</a></p><section id="StandardForms.CentralCharge.higherCentralCharge_formula"><h2>galois formula for higher central charges of a modular category</h2><p class="lean">statement <code>StandardForms.CentralCharge.higherCentralCharge_formula</code></p><p><b>Higher central charges of a modular category.</b>  Let <code>C</code> be modular with ribbon structure <code>θ</code>, let <code>o</code> be the class of <code>𝟙</code>, so <code>s<sub>oo</sub> = 1</code> and <code>s<sub>io</sub> = s<sub>oi</sub> = d<sub>i</sub></code>, and let <code>N</code> be the Frobenius–Schur exponent, which is the order of the T-matrix; put <code>ζ = exp(2πi/N)</code>.  The dimension <code>dim C = ∑ d_i²</code> is totally positive and is the global dimension, and <code>ε<sub>σ</sub></code> is the sign of the nonzero real number <code>σ(√dim C)</code>.  For every <code>σ</code> exactly one permutation <code>π</code> is the Galois permutation <code>σ̂</code>, <code>σ(s<sub>ij</sub>/s<sub>oj</sub>) = s<sub>i,π j</sub>/s<sub>o,π j</sub></code>, and <code>k = π o</code> is the only index with <code>σ(d<sub>i</sub>) = s<sub>ik</sub>/s<sub>ok</sub></code> for all <code>i</code>.  If <code>n</code> is prime to <code>N</code>, <code>m n ≡ 1</code> modulo <code>N</code> and <code>σ ζ = ζ<sup>m</sup></code>, then <code>τ<sub>n</sub> ≠ 0</code>, <code>τ<sub>n</sub> = (dim C/σ(dim C)) θ<sub>k</sub><sup>n</sup> σ(τ<sub>1</sub>)</code>, and for every cube root <code>γ</code> of <code>ξ<sub>1</sub></code> one has <code>θ<sub>k</sub> = γ/σ²(γ)</code> and <code>ξ<sub>n</sub> = ε<sub>σ</sub> σ(ξ<sub>1</sub>) γ<sup>n</sup>/σ²(γ)<sup>n</sup></code>.</p><dl><dt>Convention</dt><dd>a spherical structure on the braided category is given by its ribbon structure <code>θ</code>, and the pivotal structure of the exponent is <code>u ∘ θ</code>; the S-matrix is <code>s<sub>ab</sub> = Tr(c<sub>b,a*</sub> ∘ c<sub>a*,b</sub>)</code>.</dd><dt>Catalogue</dt><dd>qt-thm-w-std-higher-central-charges-of-pseudounitary-modular</dd></dl><details><summary>Lean code <span class="count">47 lines</span></summary><pre><code>theorem higherCentralCharge_formula {C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C]
+    [BraidedCategory C] [RightRigidCategory C]
+    [Fintype (SimpleClass C)] [DecidableEq (SimpleClass C)] (θ : 𝟭 C ≅ 𝟭 C)
+    (hC : IsModular ℂ θ)
+    (N : ℕ) (hN : letI : PivotalCategoryB C := twistPivotal θ hC.1.2.1
+      N = FrobeniusSchur.exponent ℂ C)
+    (ζ : ℂ) (hζ : ζ = Complex.exp (2 * Real.pi * Complex.I / N)) :
+    letI : IsFusion ℂ C := hC.1.1
+    0 &lt; N ∧ N = orderOf (twistMatrix ℂ θ) ∧
+    dualSMatrix ℂ θ (SimpleClass.unit ℂ C) (SimpleClass.unit ℂ C) = 1 ∧
+    (∀ i : SimpleClass C,
+      dualSMatrix ℂ θ i (SimpleClass.unit ℂ C) = ribbonScalarDim ℂ θ i.out ∧
+      dualSMatrix ℂ θ (SimpleClass.unit ℂ C) i = ribbonScalarDim ℂ θ i.out) ∧
+    IsTotallyPositiveB (premodularDim ℂ θ) ∧
+    globalDim ℂ C = premodularDim ℂ θ ∧
+    ∃ (hd : ∀ i : SimpleClass C, ribbonScalarDim ℂ θ i.out ∈ algebraicClosure ℚ ℂ)
+      (hD : premodularDim ℂ θ ∈ algebraicClosure ℚ ℂ)
+      (hroot : ((Real.sqrt (premodularDim ℂ θ).re : ℝ) : ℂ) ∈ algebraicClosure ℚ ℂ)
+      (hτ : higherGaussSum ℂ θ 1 ∈ algebraicClosure ℚ ℂ)
+      (hξ : higherCentralCharge θ 1 ∈ algebraicClosure ℚ ℂ)
+      (hζ' : ζ ∈ algebraicClosure ℚ ℂ),
+      ∀ σ : Gal(algebraicClosure ℚ ℂ/ℚ),
+        ((σ ⟨_, hroot⟩ : algebraicClosure ℚ ℂ) : ℂ).im = 0 ∧
+        0 &lt; ((dimensionSignature σ C : ℤ) : ℝ) *
+          ((σ ⟨_, hroot⟩ : algebraicClosure ℚ ℂ) : ℂ).re ∧
+        (∃! π : Equiv.Perm (SimpleClass C), IsGaloisPermutation θ σ π) ∧
+        ∀ π : Equiv.Perm (SimpleClass C), IsGaloisPermutation θ σ π →
+          (∀ k : SimpleClass C, (∀ i, ((σ ⟨_, hd i⟩ : algebraicClosure ℚ ℂ) : ℂ) =
+              dualSMatrix ℂ θ i k / dualSMatrix ℂ θ (SimpleClass.unit ℂ C) k) ↔
+            k = π (SimpleClass.unit ℂ C)) ∧
+          ∀ n m : ℤ, IsCoprime n (N : ℤ) → m * n ≡ 1 [ZMOD (N : ℤ)] →
+            ((σ ⟨ζ, hζ'⟩ : algebraicClosure ℚ ℂ) : ℂ) = ζ ^ m →
+            higherGaussSum ℂ θ n ≠ 0 ∧
+            higherGaussSum ℂ θ n =
+              premodularDim ℂ θ / ((σ ⟨_, hD⟩ : algebraicClosure ℚ ℂ) : ℂ) *
+                twistScalar ℂ θ (π (SimpleClass.unit ℂ C)).out ^ n *
+                ((σ ⟨_, hτ⟩ : algebraicClosure ℚ ℂ) : ℂ) ∧
+            ∀ γ : ℂ, γ ^ 3 = higherCentralCharge θ 1 →
+              ∃ hγ : γ ∈ algebraicClosure ℚ ℂ,
+                twistScalar ℂ θ (π (SimpleClass.unit ℂ C)).out =
+                  γ / ((σ (σ ⟨γ, hγ⟩) : algebraicClosure ℚ ℂ) : ℂ) ∧
+                higherCentralCharge θ n =
+                  ((dimensionSignature σ C : ℤ) : ℂ) *
+                    ((σ ⟨_, hξ⟩ : algebraicClosure ℚ ℂ) : ℂ) *
+                    (γ ^ n / ((σ (σ ⟨γ, hγ⟩) : algebraicClosure ℚ ℂ) : ℂ) ^ n) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let C be a complex-linear preadditive monoidal category whose tensor product is additive and complex-linear. Suppose C is braided and right rigid, and has finitely many simple classes, with decidable equality on them. Let θ be a natural automorphism of the identity functor of C such that <code>IsModular ℂ θ</code> holds. Let N be a natural number equal to <code>FrobeniusSchur.exponent ℂ C</code>, computed with the pivotal structure <code>twistPivotal</code> given by θ. Let ζ = exp(2πi/N).</p><p>Notation: o is the class of the unit object, and s<sub>ij</sub> is the entry of <code>dualSMatrix ℂ θ</code> at simple classes i and j. For a simple class i, d<sub>i</sub> is <code>ribbonScalarDim ℂ θ</code> and θ<sub>i</sub> is <code>twistScalar ℂ θ</code>, both taken at the chosen representative of i. D is <code>premodularDim ℂ θ</code>, and R is the nonnegative real square root of the real part of D. For an integer n, τ<sub>n</sub> is <code>higherGaussSum ℂ θ n</code> and ξ<sub>n</sub> is <code>higherCentralCharge θ n</code>. For a field automorphism σ, ε<sub>σ</sub> is the integer <code>dimensionSignature σ C</code>.</p><p>Then all of the following hold.</p><ul><li class="n">(1) N is positive and equals the order of the matrix <code>twistMatrix ℂ θ</code>.</li></ul><ul><li class="n">(2) s<sub>oo</sub> = 1, and s<sub>io</sub> = s<sub>oi</sub> = d<sub>i</sub> for every simple class i.</li></ul><ul><li class="n">(3) D is totally positive in the sense of <a href="../d/Canon.NumberTheory.TotallyPositive.html#IsTotallyPositiveB"><code>IsTotallyPositiveB</code></a>, and <code>globalDim ℂ C</code> equals D.</li></ul><ul><li class="n">(4) All the numbers d<sub>i</sub>, and the numbers D, R, τ<sub>1</sub>, ξ<sub>1</sub> and ζ, lie in the algebraic closure of the rationals in the complex numbers.</li></ul><ul><li class="n">(5) For every automorphism σ of this algebraic closure over the rationals, σ(R) is real and the product of ε<sub>σ</sub> and σ(R) is positive. There is exactly one permutation π of the simple classes satisfying <code>IsGaloisPermutation θ σ π</code>.</li></ul><ul><li class="n">(6) For every such σ and its permutation π, a simple class k satisfies σ(d<sub>i</sub>) = s<sub>ik</sub>/s<sub>ok</sub> for all simple classes i if and only if k = π(o).</li></ul><ul><li class="n">(7) For σ and π as in (6), put k = π(o). Let n and m be integers such that n is coprime to N, mn is congruent to 1 modulo N, and σ(ζ) = ζ<sup>m</sup>. Then τ<sub>n</sub> is nonzero, and τ<sub>n</sub> = (D/σ(D)) · θ<sub>k</sub><sup>n</sup> · σ(τ<sub>1</sub>). Moreover, every complex number γ with γ<sup>3</sup> = ξ<sub>1</sub> lies in the algebraic closure of the rationals. Each such γ satisfies θ<sub>k</sub> = γ/σ(σ(γ)) and ξ<sub>n</sub> = ε<sub>σ</sub> · σ(ξ<sub>1</sub>) · (γ<sup>n</sup>/σ(σ(γ))<sup>n</sup>).</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

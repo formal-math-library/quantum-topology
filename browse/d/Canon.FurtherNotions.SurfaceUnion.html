@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherNotions.SurfaceUnion</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherNotions.SurfaceUnion</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherNotions/SurfaceUnion.lean">Lean file</a></p><section id="FurtherNotions.surfaceSum"><h2>Disjoint union of two extended surfaces with parametrised boundary</h2><p class="lean">definition <code>FurtherNotions.surfaceSum</code></p><p>The <b>disjoint union</b> of two extended surfaces with parametrised boundary: the capped surfaces side by side with the direct sum of the two Lagrangian subspaces, and the boundary circles of both with their parametrisations, first those of <code>S</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>smooth surfaces stand for piecewise linear ones, and boundary circles are kept as the discs that cap them; the Lagrangian subspace, in the first cohomology of the capped surface, consists of the classes whose restrictions lie in the two given ones.</dd></dl><pre><code>abbrev surfaceSum (S T : ParametrizedSurface) : ParametrizedSurface where
+  toExtendedSurface := S.toExtendedSurface.sum T.toExtendedSurface
+  index := S.index ⊕ T.index
+  disc := Sum.elim (fun i =&gt; Sum.inl ∘ S.disc i) fun i =&gt; Sum.inr ∘ T.disc i
+  continuousOn_disc := by
+    rintro (i | i)
+    · exact continuous_inl.comp_continuousOn (S.continuousOn_disc i)
+    · exact continuous_inr.comp_continuousOn (T.continuousOn_disc i)
+  injOn_disc := by
+    rintro (i | i)
+    · exact Sum.inl_injective.comp_injOn (S.injOn_disc i)
+    · exact Sum.inr_injective.comp_injOn (T.injOn_disc i)
+  disjoint_disc := by
+    rintro (i | i) (j | j) hij &lt;;&gt; refine disjoint_left.2 ?_ &lt;;&gt;
+      rintro _ ⟨w, hw, rfl⟩ ⟨v, hv, h⟩
+    · exact disjoint_left.1 (S.disjoint_disc fun e =&gt; hij (congrArg _ e)) ⟨w, hw, rfl⟩
+        ⟨v, hv, Sum.inl_injective h⟩
+    · exact Sum.inr_ne_inl h
+    · exact Sum.inl_ne_inr h
+    · exact disjoint_left.1 (T.disjoint_disc fun e =&gt; hij (congrArg _ e)) ⟨w, hw, rfl⟩
+        ⟨v, hv, Sum.inr_injective h⟩
+  preserves_disc := by
+    rintro (i | i) z hz
+    · exact (S.preserves_disc i z hz).inl
+    · exact (T.preserves_disc i z hz).inr</code></pre><details><summary>In English</summary><p>Let S and T be two extended surfaces with parametrised boundary, that is, two terms of <a href="../d/Canon.Bordism.ParametrizedSurface.html#BordismB.ParametrizedSurface"><code>BordismB.ParametrizedSurface</code></a>. Each consists of an extended surface together with an indexed family of parametrised discs in it. The discs stand for the caps of the boundary circles. The definition gives a new surface of the same kind. Its underlying extended surface is the disjoint union <a href="../d/Canon.Bordism.Extended.html#BordismB.ExtendedSurface.sum"><code>BordismB.ExtendedSurface.sum</code></a> of the underlying extended surfaces of S and T, in that order. The Lagrangian subspace is the one supplied by that construction; nothing further is specified about it here. The index set of the discs is the disjoint union of the index sets of S and T. A disc indexed from S is the original disc map of S followed by the inclusion of S into the disjoint union. A disc indexed from T is the original disc map of T followed by the inclusion of T. The accompanying proofs check that these maps satisfy the required continuity, injectivity, disjointness and orientation conditions. No relation between S and T is assumed, and neither is required to be connected. The caps are kept, no boundary circles are glued, and no parametrisation or orientation is reversed. The index set records which surface a disc comes from, but this definition puts no linear order on the discs.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

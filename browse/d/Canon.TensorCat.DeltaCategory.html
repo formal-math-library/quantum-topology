@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.DeltaCategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.DeltaCategory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/TensorCat/DeltaCategory.lean">Lean file</a></p><section id="TensorCat.DeltaCategory.monoidalCategory"><h2>Strict monoidal structure on the discrete category of a monoid, with automorphism group A at each object</h2><p class="lean">definition <code>TensorCat.DeltaCategory.monoidalCategory</code></p><p>The monoidal category <code>C<sub>G</sub>(A)</code> of a monoid <code>G</code> and a commutative group <code>A</code>: the monoidal structure on the category with one object <code>δ<sub>g</sub></code> for each element <code>g</code> of <code>G</code>, with no morphisms between distinct objects and with <code>End δ<sub>g</sub> = A</code> for every <code>g</code>, composition being the product of <code>A</code>.  The tensor product of objects is <code>δ<sub>g</sub> ⊗ δ<sub>h</sub> = δ<sub>g h</sub></code> and the unit object is <code>δ<sub>1</sub></code>; the tensor product of an endomorphism <code>a</code> of <code>δ<sub>g</sub></code> and an endomorphism <code>b</code> of <code>δ<sub>h</sub></code> is the endomorphism <code>a * b</code> of <code>δ<sub>g h</sub></code>.  The associativity constraint <code>(δ<sub>g</sub> ⊗ δ<sub>h</sub>) ⊗ δ<sub>k</sub> ⟶ δ<sub>g</sub> ⊗ (δ<sub>h</sub> ⊗ δ<sub>k</sub>)</code> and the two unit constraints are the unit of <code>A</code>, that is, the identity morphisms.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>instance monoidalCategory : MonoidalCategory (DeltaCategory G A) where
+  tensorObj X Y := of (X.as * Y.as)
+  tensorUnit := of 1
+  tensorHom a b :=
+    ⟨scalar a * scalar b, congrArg₂ (fun X Y : DeltaCategory G A =&gt; of (X.as * Y.as)) a.2 b.2⟩
+  whiskerLeft X _ _ b :=
+    ⟨scalar b, congrArg (fun Y : DeltaCategory G A =&gt; of (X.as * Y.as)) b.2⟩
+  whiskerRight a Y := ⟨scalar a, congrArg (fun X : DeltaCategory G A =&gt; of (X.as * Y.as)) a.2⟩
+  associator X Y Z :=
+    { hom := ⟨1, congrArg of (mul_assoc X.as Y.as Z.as)⟩
+      inv := ⟨1, (congrArg of (mul_assoc X.as Y.as Z.as)).symm⟩
+      hom_inv_id := hom_ext (mul_one _)
+      inv_hom_id := hom_ext (mul_one _) }
+  leftUnitor X :=
+    { hom := ⟨1, congrArg of (one_mul X.as)⟩
+      inv := ⟨1, (congrArg of (one_mul X.as)).symm⟩
+      hom_inv_id := hom_ext (mul_one _)
+      inv_hom_id := hom_ext (mul_one _) }
+  rightUnitor X :=
+    { hom := ⟨1, congrArg of (mul_one X.as)⟩
+      inv := ⟨1, (congrArg of (mul_one X.as)).symm⟩
+      hom_inv_id := hom_ext (mul_one _)
+      inv_hom_id := hom_ext (mul_one _) }
+  tensorHom_def _ _ := rfl
+  id_tensorHom_id _ _ := hom_ext (one_mul _)
+  tensorHom_comp_tensorHom a₁ a₂ b₁ b₂ :=
+    hom_ext (mul_mul_mul_comm (scalar a₁) (scalar a₂) (scalar b₁) (scalar b₂))
+  whiskerLeft_id _ _ := rfl
+  id_whiskerRight _ _ := rfl
+  associator_naturality a₁ a₂ a₃ :=
+    hom_ext ((mul_one _).trans ((mul_assoc (scalar a₁) (scalar a₂) (scalar a₃)).trans
+      (one_mul _).symm))
+  leftUnitor_naturality a := hom_ext (mul_comm (scalar a) 1)
+  rightUnitor_naturality a := hom_ext (mul_comm (scalar a) 1)
+  pentagon _ _ _ _ := hom_ext (congrArg ((1 : A) * ·) (mul_one 1))
+  triangle _ _ := hom_ext (mul_one 1)</code></pre></details><details><summary>In English</summary><p>Arguments (all implicit or instance): a type G in universe u and a type A in universe w. A carries a commutative group structure (instance argument). G carries a monoid structure (instance argument).</p><p>The underlying category, given by the helper instance, is as follows. The objects are the elements of G. The type DeltaCategory G A is G itself. The maps <code>of</code> (from G into it) and <code>as</code> (back to G) are both the identity.</p><p>A morphism X → Y is a pair consisting of an element a of A and a proof that X = Y. So there are no morphisms between distinct objects, and the endomorphisms of any object are in bijection with A. Call the first component of a morphism f its scalar, scalar(f) ∈ A. Two morphisms with the same endpoints are equal exactly when their scalars are equal.</p><p>The category structure is:</p><ul><li>The identity of X has scalar 1.</li><li>If f : X → Y and g : Y → Z, then the composite (f first, then g) has scalar scalar(f)·scalar(g), the product taken in A.</li><li>The unit and associativity laws come from the monoid laws of A.</li></ul><p>The instance asserts that this category is a monoidal category, with the following data.</p><ul><li>Tensor of objects: X ⊗ Y is the product X·Y computed in G.</li><li>Tensor unit: the identity element 1 of G.</li><li>Tensor of morphisms: for f : X₁ → Y₁ and g : X₂ → Y₂, the morphism f ⊗ g : X₁·X₂ → Y₁·Y₂ has scalar scalar(f)·scalar(g).</li><li>Left whiskering: for an object X and g : Y → Y', the morphism X ◁ g : X·Y → X·Y' has scalar scalar(g).</li><li>Right whiskering: for f : X → X' and an object Y, the morphism f ▷ Y : X·Y → X'·Y has scalar scalar(f).</li><li>Associator (X·Y)·Z ≅ X·(Y·Z): the forward and inverse morphisms both have scalar 1. They exist because G is associative.</li><li>Left unitor 1·X ≅ X: both directions have scalar 1, using 1·X = X in G.</li><li>Right unitor X·1 ≅ X: both directions have scalar 1, using X·1 = X in G.</li></ul><p>All the monoidal-category laws hold: the tensor of morphisms agrees with the composite of whiskerings, tensoring identities gives the identity, interchange holds, naturality holds for the associator and the two unitors, and the pentagon and triangle identities hold. Each law reduces to an equality of scalars in A. The interchange law (f₁ ⊗ g₁)∘(f₂ ⊗ g₂) = (f₁∘f₂) ⊗ (g₁∘g₂) and unitor naturality are proved using the commutativity of A.</p><p>What a reader might expect but the Lean does not require or provide:</p><ul><li>G is only a monoid. It need not be commutative or a group, and no braiding is given.</li><li>The associator is trivial (scalar 1). There is no twist by a 3-cocycle with values in A, so this is not a general pointed or "Vec<sub>G</sub><sup>ω</sup>"-type construction.</li><li>Although A is required to be a commutative group, inverses in A are never used. Only the commutative-monoid structure matters.</li><li>There is no linearity over a field, and no additive or direct-sum structure.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

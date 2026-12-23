@@ -1,0 +1,6 @@
+import Canon.CategoryTheory.ModelCategory.FibrantObjects
+import Canon.CategoryTheory.ModelCategory.FibrantObjects.Sanity
+
+namespace HT.Witnesses.CategoryTheory.ModelCategory.FibrantObjects
+
+end HT.Witnesses.CategoryTheory.ModelCategory.FibrantObjects

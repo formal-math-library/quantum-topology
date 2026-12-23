@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.HandleCalculus.CompletedTensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.HandleCalculus.CompletedTensor</h1><p class="quiet">3 declarations. <a href="../../library/Canon/HandleCalculus/CompletedTensor.lean">Lean file</a></p><section id="HandleCalculus.CompletedTensor.CompletedBox"><h2>Completed (Karoubi–Deligne) box product compatible with a tensor on 2-vector spaces</h2><p class="lean">definition <code>HandleCalculus.CompletedTensor.CompletedBox</code></p><p>Pure tensors for the tensor homomorphism of <code>S</code> on Cauchy complete linear categories: for all <code>C</code>, <code>D</code> a functor <code>box C D : C × D ⥤ C ⊗ D</code>, written <code>(x, y) ↦ x ⊠ y</code>, which exhibits <code>C ⊗ D</code> as the completed tensor product (<a href="../d/Canon.TensorCat.DeligneIdempotent.html#TensorCat.IsKaroubiDeligneProduct"><code>TensorCat.IsKaroubiDeligneProduct</code></a>: <code>Hom ⊗ₖ Hom ≃ Hom</code>, and every object is a direct summand of a finite direct sum of pure tensors); and for all 1-cells <code>F</code>, <code>G</code> an isomorphism <code>(F ⊗ G)(x ⊠ y) ≅ F x ⊠ G y</code>, natural in the objects and the 2-cells and compatible with identities and composition.  By <code>HandleCalculus.CompletedTensor.CompletedBox.exists_isEquivalence_cauchyCompletion</code> the tensor <code>C ⊗ D</code> is then the Cauchy completion of the linear tensor product, whose objects are the pairs and whose spaces of morphisms are <code>Hom ⊗ₖ Hom</code>.</p><dl><dt>See more</dt><dd><a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.10</dd><dt>Convention</dt><dd>the completed product is given by its defining property, not by a chosen model.</dd></dl><pre><code>structure CompletedBox (S : TensorAssociator (TwoVect.{u, u, u + 1} k)) where
+  /-- The bilinear functor `(x, y) ↦ x ⊠ y`. -/
+  box (C D : TwoVect.{u, u, u + 1} k) : Ob C × Ob D ⥤ Ob (S.tensorObj C D)
+  isCompletedProduct (C D : TwoVect.{u, u, u + 1} k) :
+    TensorCat.IsKaroubiDeligneProduct k (box C D)
+  /-- `(F ⊗ G)(x ⊠ y) ≅ F x ⊠ G y`, naturally in `x` and `y`. -/
+  boxMap {C C' D D' : TwoVect.{u, u, u + 1} k} (F : C ⟶ C') (G : D ⟶ D') :
+    box C D ⋙ (linFunctor (S.tensorHom F G)) ≅ (linFunctor F).prod (linFunctor G) ⋙ box C' D'
+  boxMap_map₂ {C C' D D' : TwoVect.{u, u, u + 1} k} {F F' : C ⟶ C'} {G G' : D ⟶ D'}
+    (η : F ⟶ F') (θ : G ⟶ G') (x : Ob C) (y : Ob D) :
+    cellApp (S.tensor.map₂ (η ×ₘ θ)) ((box C D).obj (x, y)) ≫
+        (boxMap F' G').hom.app (x, y) =
+      (boxMap F G).hom.app (x, y) ≫ (box C' D').map (cellApp η x ×ₘ cellApp θ y)
+  boxMap_id (C D : TwoVect.{u, u, u + 1} k) (x : Ob C) (y : Ob D) :
+    cellApp (S.tensorIdIso C D).hom ((box C D).obj (x, y)) =
+      (boxMap (𝟙 C) (𝟙 D)).hom.app (x, y)
+  boxMap_comp {C C' C'' D D' D'' : TwoVect.{u, u, u + 1} k} (F : C ⟶ C')
+    (F' : C' ⟶ C'') (G : D ⟶ D') (G' : D' ⟶ D'') (x : Ob C) (y : Ob D) :
+    cellApp (tensorator S.tensor F F' G G').hom ((box C D).obj (x, y)) ≫
+        (boxMap (F ≫ F') (G ≫ G')).hom.app (x, y) =
+      (linFunctor (S.tensorHom F' G')).map ((boxMap F G).hom.app (x, y)) ≫
+        (boxMap F' G').hom.app ((linFunctor F).obj x, (linFunctor G).obj y)</code></pre><details><summary>In English</summary><p>Arguments. A type k in universe u with a field structure (instance argument). A <code>TensorAssociator</code> S on <code>TwoVect</code> k. <code>TwoVect</code> k is used at universe levels (u, u, u+1). Its underlying categories have objects in Type (u+1) and hom-sets in Type u. The result is a type in universe u+2. Conventions, taken from the helpers. <code>TwoVect</code> k carries the bicategory structure of a <code>PredicateSubbicategory</code>. Its objects are <code>CauchyCompleteLinCat</code> k's. Its 1-cells are 1-cells of the induced bicategory in Cat, that is functors between the carriers, whose underlying functor is additive and k-linear (the predicate linearClass). Its 2-cells, composition, whiskering, associator and unitors are exactly those of the ambient bicategory of categories. No operation is given a nonstandard meaning.</p><ul><li>For an object C, Ob C is the carrier category of C.</li><li>For a 1-cell F : C → C', F(−) (linFunctor F) is its underlying functor Ob C → Ob C'.</li><li>For a 2-cell η : F ⇒ F' and an object x of Ob C, η<sub>x</sub> (cellApp η x) is the component of the underlying natural transformation at x, a morphism F(x) → F'(x).</li><li>S ⊗ on objects is tensorObj. For 1-cells, F ⊗ G (tensorHom) is the image of the pair (F, G) under the pseudofunctor S.tensor.</li><li>All composites below are written in diagrammatic order: "f ; g" means first f, then g.</li></ul><p>Data and laws of a CompletedBox S:</p><ul><li>box: for every pair of objects C, D, a functor box<sub>C,D</sub> : Ob C × Ob D → Ob(C ⊗ D). Write x ⊠ y for box<sub>C,D</sub>(x, y). Write f ⊠ g for the image of a pair of morphisms.</li><li>isCompletedProduct: for all C, D, the functor box<sub>C,D</sub> satisfies <a href="../d/Canon.TensorCat.DeligneIdempotent.html#TensorCat.IsKaroubiDeligneProduct"><code>TensorCat.IsKaroubiDeligneProduct</code></a> over k. This uses the preadditive and k-linear structures carried by C, D and C ⊗ D.</li><li>boxMap: for all 1-cells F : C → C' and G : D → D', a natural isomorphism of functors Ob C × Ob D → Ob(C' ⊗ D'). It goes from box<sub>C,D</sub> followed by (F ⊗ G)(−), to (F(−) × G(−)) followed by box<sub>C',D'</sub>. Its component at (x, y) is (F ⊗ G)(x ⊠ y) → F(x) ⊠ G(y).</li><li>boxMap_map₂: for 2-cells η : F ⇒ F', θ : G ⇒ G' and objects x, y. Let τ be the component at x ⊠ y of the 2-cell S.tensor.map₂(η, θ) : F ⊗ G ⇒ F' ⊗ G'. Then τ ; boxMap(F', G')<sub>(x,y)</sub> = boxMap(F, G)<sub>(x,y)</sub> ; (η<sub>x</sub> ⊠ θ<sub>y</sub>).</li><li>boxMap_id: for all C, D, x, y. The component at x ⊠ y of the hom of S.tensorIdIso C D, the 2-isomorphism 1<sub>C</sub> ⊗ 1<sub>D</sub> ≅ 1<sub>C⊗D</sub>, equals boxMap(1<sub>C</sub>, 1<sub>D</sub>)<sub>(x,y)</sub>.</li><li>boxMap_comp: for F : C → C', F' : C' → C'', G : D → D', G' : D' → D'' and x, y. Let σ be the component at x ⊠ y of the hom of the <code>tensorator</code> of S.tensor, the 2-isomorphism (F ⊗ G) ; (F' ⊗ G') ≅ (F ; F') ⊗ (G ; G'). Then σ ; boxMap(F;F', G;G')<sub>(x,y)</sub> = (F' ⊗ G')(boxMap(F, G)<sub>(x,y)</sub>) ; boxMap(F', G')<sub>(F(x), G(y))</sub>.</li></ul><p>Not required:</p><ul><li>Nothing says that C ⊗ D is built from C and D in any particular way. The only tie between box and S is the existence of the boxMap isomorphisms and the three laws above. In particular there is no compatibility with the associativity or unit data of S.</li><li>Only the hom direction of the boxMap isomorphisms is constrained pointwise. No separate linearity of box or of boxMap is demanded beyond what <a href="../d/Canon.TensorCat.DeligneIdempotent.html#TensorCat.IsKaroubiDeligneProduct"><code>TensorCat.IsKaroubiDeligneProduct</code></a> itself contains.</li><li>Naturality of boxMap is only with respect to morphisms of Ob C × Ob D (being a natural isomorphism). Its dependence on 2-cells is only the boxMap_map₂ law.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.CauchyTarget.html#FurtherTheorems.CauchyTarget.IsBraidedEquivalenceOf">Braided monoidal equivalence onto the convolution structure of a multiplication 1-cell, without its coherence axioms</a> <code>FurtherTheorems.CauchyTarget.IsBraidedEquivalenceOf</code></li></ul></details></section><section id="HandleCalculus.CompletedTensor.CompletedSymMonBicat"><h2>symmetric monoidal structure on Cauchy complete linear categories by completed tensor products</h2><p class="lean">definition <code>HandleCalculus.CompletedTensor.CompletedSymMonBicat</code></p><p>A symmetric monoidal structure on the bicategory of Cauchy complete <code>k</code>-linear categories, <code>k</code>-linear functors and natural transformations <b>by the completed tensor product</b>: its tensor has pure tensors (<code>box</code>), its unit category is generated by one object <code>1</code>, and the associator, the unitors, the braiding and all the modifications are the canonical identifications <code>(x ⊠ y) ⊠ z ≅ x ⊠ (y ⊠ z)</code>, <code>1 ⊠ x ≅ x</code>, <code>x ⊠ 1 ≅ x</code>, <code>x ⊠ y ≅ y ⊠ x</code> on pure tensors. There is one over every field, by <code>HandleCalculus.CompletedTensor.nonempty_completedSymMonBicat</code>. Any two are equivalent as symmetric monoidal bicategories, over the identity: <code>HandleCalculus.CompletedTensor.CompletedSymMonBicat.exists_isEquivalence</code>. Cauchy complete means that finite direct sums exist and idempotents split; these are the linear categories with all absolute colimits: <code>Supplements.CauchyAgreement.isCauchyComplete_iff_hasAbsoluteColimits</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks; <a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.10</dd><dt>Convention</dt><dd>the cells that the source leaves unwritten are fixed by their values on pure tensors, as in <code>FinSemisimpleLinCat.DeligneSymMonBicat</code>; the endomorphisms of <code>1</code> are the scalars, as follows from <code>1 ⊠ x ≅ x</code>; the categories are locally small, with morphisms in the universe of <code>k</code>.</dd></dl><details><summary>Lean code <span class="count">130 lines</span></summary><pre><code>structure CompletedSymMonBicat (k : Type u) [Field k] where
+  /-- The monoidal structure: tensor, associator, pentagonator, unit, unitors, 2-unitors. -/
+  monoidal : MonoidalBicategory (TwoVect.{u, u, u + 1} k)
+  /-- The braiding, the hexagonators and the syllepsis, with their axioms. -/
+  symmetric : SymmetricMonoidalBicategory monoidal.toTensorAssociator monoidal.pentagonator
+    monoidal.associahedron monoidal.tensorUnit monoidal.twoUnitors
+  /-- The bilinear functors `C × D ⥤ C ⊗ D` that exhibit `C ⊗ D` as the completed
+  tensor product. -/
+  box : CompletedBox monoidal.toTensorAssociator
+  /-- The generating object `1` of the unit category. -/
+  unitObj : Ob monoidal.tensorUnit.unit
+  /-- Every object of the unit category is a direct summand of a finite sum of copies of `1`. -/
+  unitObj_generates (z : Ob monoidal.tensorUnit.unit) :
+    ∃ (n : ℕ) (into : Fin n → (z ⟶ unitObj)) (back : Fin n → (unitObj ⟶ z)),
+      ∑ i, into i ≫ back i = 𝟙 z
+  /-- `a((x ⊠ y) ⊠ z) ≅ x ⊠ (y ⊠ z)`. -/
+  assocPure {C D E : TwoVect.{u, u, u + 1} k} (x : Ob C) (y : Ob D) (z : Ob E) :
+    (linFunctor (monoidal.assocApp C D E)).obj (box.pure (box.pure x y) z) ≅
+      box.pure x (box.pure y z)
+  assocPure_natural {C D E : TwoVect.{u, u, u + 1} k} {x x' : Ob C} {y y' : Ob D} {z z' : Ob E}
+    (f : x ⟶ x') (g : y ⟶ y') (h : z ⟶ z') :
+    (linFunctor (monoidal.assocApp C D E)).map (box.pureHom (box.pureHom f g) h) ≫
+        (assocPure x' y' z').hom =
+      (assocPure x y z).hom ≫ box.pureHom f (box.pureHom g h)
+  assocPure_map {C C' D D' E E' : TwoVect.{u, u, u + 1} k} (F : C ⟶ C') (G : D ⟶ D')
+    (K : E ⟶ E') (x : Ob C) (y : Ob D) (z : Ob E) :
+    cellApp (monoidal.assocNat F G K).hom (box.pure (box.pure x y) z) ≫
+        (linFunctor (monoidal.tensorHom F (monoidal.tensorHom G K))).map (assocPure x y z).hom ≫
+        box.mapHom F (monoidal.tensorHom G K) (𝟙 _) (box.mapPure G K y z).hom =
+      (linFunctor (monoidal.assocApp C' D' E')).map
+          (box.mapHom (monoidal.tensorHom F G) K (box.mapPure F G x y).hom (𝟙 _)) ≫
+        (assocPure ((linFunctor F).obj x) ((linFunctor G).obj y) ((linFunctor K).obj z)).hom
+  /-- `l(1 ⊠ x) ≅ x`. -/
+  leftPure {C : TwoVect.{u, u, u + 1} k} (x : Ob C) :
+    (linFunctor (monoidal.tensorUnit.lApp C)).obj (box.pure unitObj x) ≅ x
+  leftPure_natural {C : TwoVect.{u, u, u + 1} k} {x x' : Ob C} (f : x ⟶ x') :
+    (linFunctor (monoidal.tensorUnit.lApp C)).map (box.pureHom (𝟙 unitObj) f) ≫
+        (leftPure x').hom =
+      (leftPure x).hom ≫ f
+  leftPure_map {C C' : TwoVect.{u, u, u + 1} k} (F : C ⟶ C') (x : Ob C) :
+    cellApp (monoidal.tensorUnit.lNat F).hom (box.pure unitObj x) ≫
+        (linFunctor F).map (leftPure x).hom =
+      (linFunctor (monoidal.tensorUnit.lApp C')).map
+          (box.mapPure (𝟙 monoidal.tensorUnit.unit) F unitObj x).hom ≫
+        (leftPure ((linFunctor F).obj x)).hom
+  /-- `r(x ⊠ 1) ≅ x`. -/
+  rightPure {C : TwoVect.{u, u, u + 1} k} (x : Ob C) :
+    (linFunctor (monoidal.tensorUnit.rApp C)).obj (box.pure x unitObj) ≅ x
+  rightPure_natural {C : TwoVect.{u, u, u + 1} k} {x x' : Ob C} (f : x ⟶ x') :
+    (linFunctor (monoidal.tensorUnit.rApp C)).map (box.pureHom f (𝟙 unitObj)) ≫
+        (rightPure x').hom =
+      (rightPure x).hom ≫ f
+  rightPure_map {C C' : TwoVect.{u, u, u + 1} k} (F : C ⟶ C') (x : Ob C) :
+    cellApp (monoidal.tensorUnit.rNat F).hom (box.pure x unitObj) ≫
+        (linFunctor F).map (rightPure x).hom =
+      (linFunctor (monoidal.tensorUnit.rApp C')).map
+          (box.mapPure F (𝟙 monoidal.tensorUnit.unit) x unitObj).hom ≫
+        (rightPure ((linFunctor F).obj x)).hom
+  /-- `b(x ⊠ y) ≅ y ⊠ x`. -/
+  braidPure {C D : TwoVect.{u, u, u + 1} k} (x : Ob C) (y : Ob D) :
+    (linFunctor (symmetric.braiding.bApp C D)).obj (box.pure x y) ≅ box.pure y x
+  braidPure_natural {C D : TwoVect.{u, u, u + 1} k} {x x' : Ob C} {y y' : Ob D} (f : x ⟶ x')
+    (g : y ⟶ y') :
+    (linFunctor (symmetric.braiding.bApp C D)).map (box.pureHom f g) ≫ (braidPure x' y').hom =
+      (braidPure x y).hom ≫ box.pureHom g f
+  braidPure_map {C C' D D' : TwoVect.{u, u, u + 1} k} (F : C ⟶ C') (G : D ⟶ D') (x : Ob C)
+    (y : Ob D) :
+    cellApp (symmetric.braiding.bNat F G).hom (box.pure x y) ≫
+        (linFunctor (monoidal.tensorHom G F)).map (braidPure x y).hom ≫
+          (box.mapPure G F y x).hom =
+      (linFunctor (symmetric.braiding.bApp C' D')).map (box.mapPure F G x y).hom ≫
+        (braidPure ((linFunctor F).obj x) ((linFunctor G).obj y)).hom
+  pentagonator_pure {A A' C D : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') (z : Ob C)
+    (t : Ob D) :
+    cellApp (monoidal.pentagonator.app A A' C D).hom
+          (box.pure (box.pure (box.pure x y) z) t) ≫
+        (linFunctor (monoidal.assocApp A A' (monoidal.tensorObj C D))).map
+          (assocPure (box.pure x y) z t).hom ≫
+        (assocPure x y (box.pure z t)).hom =
+      (linFunctor (monoidal.tensorHom (𝟙 A) (monoidal.assocApp A' C D))).map
+          ((linFunctor (monoidal.assocApp A (monoidal.tensorObj A' C) D)).map
+              (box.mapHom (monoidal.assocApp A A' C) (𝟙 D) (assocPure x y z).hom (𝟙 t)) ≫
+            (assocPure x (box.pure y z) t).hom) ≫
+        box.mapHom (𝟙 A) (monoidal.assocApp A' C D) (𝟙 x) (assocPure y z t).hom
+  leftUnitor_pure {A A' : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') :
+    cellApp (monoidal.twoUnitors.lambda A A').inv (box.pure (box.pure unitObj x) y) ≫
+        box.mapHom (monoidal.tensorUnit.lApp A) (𝟙 A') (leftPure x).hom (𝟙 y) =
+      (linFunctor (monoidal.tensorUnit.lApp (monoidal.tensorObj A A'))).map
+          (assocPure unitObj x y).hom ≫
+        (leftPure (box.pure x y)).hom
+  middleUnitor_pure {A A' : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') :
+    cellApp (monoidal.twoUnitors.mu A A').inv (box.pure (box.pure x unitObj) y) ≫
+        box.mapHom (monoidal.tensorUnit.rApp A) (𝟙 A') (rightPure x).hom (𝟙 y) =
+      (linFunctor (monoidal.tensorHom (𝟙 A) (monoidal.tensorUnit.lApp A'))).map
+          (assocPure x unitObj y).hom ≫
+        box.mapHom (𝟙 A) (monoidal.tensorUnit.lApp A') (𝟙 x) (leftPure y).hom
+  rightUnitor_pure {A A' : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') :
+    cellApp (monoidal.twoUnitors.rho A A').inv (box.pure (box.pure x y) unitObj) ≫
+        (rightPure (box.pure x y)).hom =
+      (linFunctor (monoidal.tensorHom (𝟙 A) (monoidal.tensorUnit.rApp A'))).map
+          (assocPure x y unitObj).hom ≫
+        box.mapHom (𝟙 A) (monoidal.tensorUnit.rApp A') (𝟙 x) (rightPure y).hom
+  hexR_pure {A A' C : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') (z : Ob C) :
+    cellApp (symmetric.hexagonators.hexR A A' C).hom (box.pure (box.pure x y) z) ≫
+        (linFunctor (monoidal.tensorHom (𝟙 A') (symmetric.braiding.bApp A C))).map
+          ((linFunctor (monoidal.assocApp A' A C)).map
+              (box.mapHom (symmetric.braiding.bApp A A') (𝟙 C) (braidPure x y).hom (𝟙 z)) ≫
+            (assocPure y x z).hom) ≫
+        box.mapHom (𝟙 A') (symmetric.braiding.bApp A C) (𝟙 y) (braidPure x z).hom =
+      (linFunctor (monoidal.assocApp A' C A)).map
+          ((linFunctor (symmetric.braiding.bApp A (monoidal.tensorObj A' C))).map
+              (assocPure x y z).hom ≫
+            (braidPure x (box.pure y z)).hom) ≫
+        (assocPure y z x).hom
+  hexS_pure {A A' C : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') (z : Ob C) :
+    cellApp (symmetric.hexagonators.hexS A A' C).hom (box.pure x (box.pure y z)) ≫
+        (linFunctor (monoidal.tensorHom (symmetric.braiding.bApp A C) (𝟙 A'))).map
+          ((linFunctor (monoidal.assocInvApp A C A')).map
+              (box.mapHom (𝟙 A) (symmetric.braiding.bApp A' C) (𝟙 x) (braidPure y z).hom) ≫
+            (transpose (monoidal.assocUnitIso A C A') (assocPure x z y)).hom) ≫
+        box.mapHom (symmetric.braiding.bApp A C) (𝟙 A') (braidPure x z).hom (𝟙 y) =
+      (linFunctor (monoidal.assocInvApp C A A')).map
+          ((linFunctor (symmetric.braiding.bApp (monoidal.tensorObj A A') C)).map
+              (transpose (monoidal.assocUnitIso A A' C) (assocPure x y z)).hom ≫
+            (braidPure (box.pure x y) z).hom) ≫
+        (transpose (monoidal.assocUnitIso C A A') (assocPure z x y)).hom
+  syllepsis_pure {A A' : TwoVect.{u, u, u + 1} k} (x : Ob A) (y : Ob A') :
+    cellApp (symmetric.syllepsis.app A A').hom (box.pure x y) ≫
+        (transpose (braidUnitIso symmetric.braiding A' A) (braidPure y x)).hom =
+      (braidPure x y).hom</code></pre></details><details><summary>In English</summary><p>Let k be a field. The bicategory <code>TwoVect k</code> has Cauchy complete k-linear categories as objects, k-linear functors as 1-cells and natural transformations as 2-cells. A <code>CompletedSymMonBicat k</code> consists of the following data and conditions.</p><p>Structure: There is a monoidal bicategory structure on <code>TwoVect k</code>. There is a symmetric monoidal structure over it, with a braiding, hexagonators and a syllepsis.</p><p>Pure tensors: For all C and D there is a functor from C × D to C ⊗ D, written (x, y) ↦ x ⊠ y. It exhibits C ⊗ D as the completed tensor product. This means that morphism spaces between pure tensors are the tensor products over k of the morphism spaces, and that every object is a direct summand of a finite direct sum of pure tensors. For all 1-cells F and G there are chosen isomorphisms (F ⊗ G)(x ⊠ y) ≅ F x ⊠ G y. They are natural in the objects and in the 2-cells, and compatible with identities and composition.</p><p>Unit: There is a chosen object 1 of the unit category. For every object z of the unit category, the identity of z is a finite sum of composites z → 1 → z.</p><p>Identifications on pure tensors: Write a, l, r and b for the associator, the left unitor, the right unitor and the braiding. There are chosen isomorphisms a((x ⊠ y) ⊠ z) ≅ x ⊠ (y ⊠ z), l(1 ⊠ x) ≅ x, r(x ⊠ 1) ≅ x and b(x ⊠ y) ≅ y ⊠ x. Each is natural in morphisms of x, y and z, where these occur. Each is also compatible with 1-cells, through the naturality 2-cells of a, l, r and b.</p><p>Modifications on pure tensors: The remaining conditions say that each structural 2-cell, evaluated on pure tensors, is compatible with the chosen isomorphisms. In each case, the 2-cell followed by the identification of its target equals the identification of its source.</p><ul><li>The pentagonator at ((x ⊠ y) ⊠ z) ⊠ t is compatible with the two identifications with x ⊠ (y ⊠ (z ⊠ t)).</li><li>The inverses of the three 2-unitors, at (1 ⊠ x) ⊠ y, (x ⊠ 1) ⊠ y and (x ⊠ y) ⊠ 1, are compatible with the identifications with x ⊠ y.</li><li>The first hexagonator at (x ⊠ y) ⊠ z is compatible with the identifications with y ⊠ (z ⊠ x).</li><li>The second hexagonator at x ⊠ (y ⊠ z) is compatible with the identifications with (z ⊠ x) ⊠ y. Here the identifications for the inverse associator are those induced from the ones for a.</li><li>The syllepsis at x ⊠ y goes from the braiding to the inverse of the opposite braiding. It is compatible with the identifications with y ⊠ x. Here the identification for the inverse braiding is induced from b(y ⊠ x) ≅ x ⊠ y.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.CauchyTarget.html#FurtherTheorems.CauchyTarget.IsModularCategoryOf">A modular category presents the value of a symmetric monoidal homomorphism on a modular object</a> <code>FurtherTheorems.CauchyTarget.IsModularCategoryOf</code></li><li><a href="../d/Canon.FurtherTheorems.CauchyTarget.html#FurtherTheorems.CauchyTarget.value">Linear category assigned to an object by a symmetric monoidal homomorphism to 2-vector spaces</a> <code>FurtherTheorems.CauchyTarget.value</code></li></ul></details></section><section id="HandleCalculus.CompletedTensor.CompletedSymMonBicat.toSymMonBicat"><h2>Underlying symmetric monoidal bicategory</h2><p class="lean">definition <code>HandleCalculus.CompletedTensor.CompletedSymMonBicat.toSymMonBicat</code></p><p>The symmetric monoidal bicategory of Cauchy complete linear categories that such a structure <code>V</code> gives, the identifications on pure tensors forgotten.  By <code>HandleCalculus.CompletedTensor.CompletedSymMonBicat.exists_isEquivalence</code> any two structures give equivalent symmetric monoidal bicategories, over the identity of the Cauchy complete linear categories.</p><dl><dt>See more</dt><dd><a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.10</dd><dt>Convention</dt><dd>a forgetful map of a given structure.</dd></dl><pre><code>def CompletedSymMonBicat.toSymMonBicat (V : CompletedSymMonBicat k) :
+    SymMonBicat.{u + 1, u + 1, u + 2} where
+  carrier := TwoVect.{u, u, u + 1} k
+  monoidal := V.monoidal
+  sylleptic := V.symmetric.toSyllepticMonoidalBicategory
+  isSymmetric := V.symmetric.symmetric</code></pre><details><summary>In English</summary><p>Arguments: a type k in universe u, a field structure on k (instance argument), and V : CompletedSymMonBicat k. The result is a <code>SymMonBicat</code> at universe levels (u+1, u+1, u+2), with fields as follows.</p><ul><li>carrier: <code>TwoVect</code> k.</li><li>Bicategory structure: that of the <code>PredicateSubbicategory</code>. Its 1-cells are the additive k-linear functors between carriers. Its 2-cells, composition, whiskering, associator and unitors are those of the ambient bicategory of categories.</li><li>monoidal structure: V.monoidal.</li><li>sylleptic structure: the <code>SyllepticMonoidalBicategory</code> underlying V.symmetric.</li><li>symmetry proof (that the syllepsis is symmetric): the one contained in V.symmetric.</li></ul><p>All other data of V is forgotten: box, unitObj, the retract property, and all the pure isomorphisms and their laws. Not required: the construction does not use any of V's box data, so it adds no property relating the resulting symmetric monoidal bicategory to box products.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.CauchyTarget.html#FurtherTheorems.CauchyTarget.IsModularCategoryOf">A modular category presents the value of a symmetric monoidal homomorphism on a modular object</a> <code>FurtherTheorems.CauchyTarget.IsModularCategoryOf</code></li><li><a href="../d/Canon.FurtherTheorems.CauchyTarget.html#FurtherTheorems.CauchyTarget.value">Linear category assigned to an object by a symmetric monoidal homomorphism to 2-vector spaces</a> <code>FurtherTheorems.CauchyTarget.value</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

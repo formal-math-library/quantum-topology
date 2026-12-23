@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.StatementNotions.Dicategory.HomotopyTwoCategory.Tensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.StatementNotions.Dicategory.HomotopyTwoCategory.Tensor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/StatementNotions/Dicategory/HomotopyTwoCategory/Tensor.lean">Lean file</a></p><section id="StatementNotions.HomotopyTwoCategory.tensor"><h2>tensor product pseudofunctor on the homotopy 2-category of a dicategory object</h2><p class="lean">definition <code>StatementNotions.HomotopyTwoCategory.tensor</code></p><p>The tensor product on the homotopy 2-category of a dicategory object <code>C</code> in symmetric monoidal categories, as a pseudofunctor on pairs. The tensor products of 0-cells, of 1-cells and of 2-cells are its values. Composition and identities of 1-cells are symmetric monoidal functors, and their comparisons of tensor products are the constraints.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.5; <a href="../s/schommer-pries-tori-detect-invertibility.html">Schommer-Pries (2015)</a> p.7</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>def tensor : HomotopyTwoCategory C × HomotopyTwoCategory C ⥤ᵖ HomotopyTwoCategory C where
+  obj X := ⟨X.1.cell ⊗ X.2.cell⟩
+  map f := ⟨tensorOne f.1.as f.2.as⟩
+  map₂ η := tensorClass η.1 η.2
+  map₂_id f := Quotient.sound ((isTensorTwo_tensorTwo _ _).unique (isTensorTwo_id f.1.as f.2.as))
+  map₂_comp := fun ⟨η, η'⟩ ⟨θ, θ'⟩ =&gt; by
+    induction η using Quotient.ind
+    induction η' using Quotient.ind
+    induction θ using Quotient.ind
+    induction θ' using Quotient.ind
+    exact Quotient.sound ((isTensorTwo_tensorTwo _ _).unique
+      ((isTensorTwo_tensorTwo _ _).comp (isTensorTwo_tensorTwo _ _)))
+  mapId X := companionIso (tensorIdOneIso X.1.cell X.2.cell) (isEqToHom_tensorIdOneIso_source _ _)
+    (isEqToHom_tensorIdOneIso_target _ _)
+  mapComp f g := companionIso (interchangeOne f.1.as g.1.as f.2.as g.2.as)
+    (isEqToHom_interchangeOne_source _ _ _ _) (isEqToHom_interchangeOne_target _ _ _ _)
+  map₂_whisker_left := fun f _ _ ⟨η, η'⟩ =&gt; by
+    induction η using Quotient.ind
+    induction η' using Quotient.ind
+    rw [← Category.assoc, Iso.eq_comp_inv]
+    exact homMk_whiskerL_interchangeTwo ..
+  map₂_whisker_right := fun ⟨η, η'⟩ f =&gt; by
+    induction η using Quotient.ind
+    induction η' using Quotient.ind
+    rw [← Category.assoc, Iso.eq_comp_inv]
+    exact homMk_whiskerR_interchangeTwo ..
+  map₂_associator f g h := by
+    rw [← Category.assoc, ← Category.assoc, ← Category.assoc, Iso.eq_comp_inv,
+      ← Bicategory.whiskerLeftIso_inv, Iso.eq_comp_inv, Category.assoc, Category.assoc]
+    exact homMk_tensorTwo_assocOne f.1.as g.1.as h.1.as f.2.as g.2.as h.2.as
+  map₂_left_unitor f := by
+    rw [← Category.assoc]
+    exact homMk_tensorTwo_leftOne f.1.as f.2.as
+  map₂_right_unitor f := by
+    rw [← Category.assoc]
+    exact homMk_tensorTwo_rightOne f.1.as f.2.as</code></pre></details><details><summary>In English</summary><p>Let <code>C</code> be a dicategory object in <code>smc</code>, the setting of symmetric monoidal categories. This defines a pseudofunctor from the product bicategory <code>HomotopyTwoCategory C</code> × <code>HomotopyTwoCategory C</code> to <code>HomotopyTwoCategory C</code>. It sends a pair of objects to the object whose underlying 0-cell is the monoidal product of their underlying 0-cells. It sends a pair of 1-morphisms to the 1-morphism given by <code>tensorOne</code> of their underlying 1-cells. It sends a pair of 2-morphisms, which are classes, to their tensor product under <code>tensorClass</code>, which is induced by <code>tensorTwo</code> on representatives. The identity constraint at a pair of objects is the isomorphism that <code>companionIso</code> produces from <code>tensorIdOneIso</code> at the two underlying 0-cells. The composition constraint at two composable pairs of 1-morphisms is the isomorphism that <code>companionIso</code> produces from <code>interchangeOne</code> at the four underlying 1-cells.</p></details><details><summary>Used by <span class="count">4</span></summary><ul class="names"><li><a href="../d/Canon.StatementNotions.Dicategory.HomotopyTwoCategory.TwoUnitors.html#StatementNotions.HomotopyTwoCategory.middleTwoUnitor">Middle unitor (triangle) 2-cell of the monoidal homotopy 2-category, natural in both variables</a> <code>StatementNotions.HomotopyTwoCategory.middleTwoUnitor</code></li><li><a href="../d/Canon.StatementNotions.Dicategory.HomotopyTwoCategory.Pentagonator.html#StatementNotions.HomotopyTwoCategory.pentagonator">Pentagonator (invertible pentagon 2-cell with its naturality) for the tensor-associator structure on the homotopy 2-category of a symmetric monoidal dicategory</a> <code>StatementNotions.HomotopyTwoCategory.pentagonator</code></li><li><a href="../d/Canon.StatementNotions.Dicategory.HomotopyTwoCategory.TwoUnitors.html#StatementNotions.HomotopyTwoCategory.rightTwoUnitor">Right 2-unitor for a tensor product: an invertible 2-cell comparing ρ<sub>A⊗B</sub> with α<sub>A,B,I</sub> followed by 1<sub>A</sub>⊗ρ<sub>B</sub>, natural in A and B.</a> <code>StatementNotions.HomotopyTwoCategory.rightTwoUnitor</code></li><li><a href="../d/Canon.StatementNotions.Dicategory.HomotopyTwoCategory.Delooping.html#StatementNotions.HomotopyTwoCategory.delooping">The one-object tricategory (delooping) of the monoidal bicategory attached to a dicategory in symmetric monoidal categories.</a> <code>StatementNotions.HomotopyTwoCategory.delooping</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

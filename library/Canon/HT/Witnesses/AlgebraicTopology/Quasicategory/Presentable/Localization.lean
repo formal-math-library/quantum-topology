@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.Quasicategory.Presentable.Localization
+import Canon.AlgebraicTopology.Quasicategory.Presentable.Localization.Sanity
+
+namespace HT.Witnesses.AlgebraicTopology.Quasicategory.Presentable.Localization
+
+end HT.Witnesses.AlgebraicTopology.Quasicategory.Presentable.Localization

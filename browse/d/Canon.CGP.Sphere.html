@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CGP.Sphere</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CGP.Sphere</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CGP/Sphere.lean">Lean file</a></p><section id="CGP.sphere"><h2>decorated sphere with marked points coloured by V<sub>0</sub>, sigma<sup>k</sup> and V<sub>0</sub></h2><p class="lean">definition <code>CGP.sphere</code></p><p>The <b>decorated sphere</b> <code>Ŝ<sub>k</sub></code> at level <code>r</code>, for an integer <code>k</code>: the sphere <code>S²</code> of space with the base point <code>(0, 0, -1)</code>, the marked points</p><ul><li><code>(-1, 0, 0)</code>, coloured by the projective module <code>V<sub>0</sub></code> of highest weight <code>r - 1</code>, with the sign <code>+</code>;</li><li><code>(0, 0, 1)</code>, coloured by the one-dimensional module <code>σ<sup>k</sup></code>, with the sign <code>+</code>, when <code>k ≠ 0</code>;</li><li><code>(1, 0, 0)</code>, coloured by <code>V<sub>0</sub></code>, with the sign <code>-</code>,</li></ul><p>each framed by the vector <code>(0, 1, 0)</code>, the compatible class, and the zero Lagrangian subspace. The marked points lie on the great circle <code>y = 0</code> in the order <code>V<sub>0</sub></code>, <code>σ<sup>k</sup></code>, <code>V<sub>0</sub></code>, and the framing vectors follow the direction of this row in the orientation of the sphere.  For <code>k = 0</code> the two marked points, coloured by <code>V<sub>0</sub></code>, keep the places <code>(-1, 0, 0)</code> and <code>(1, 0, 0)</code>.  The class is the pull-back, along the longitude around the first coordinate axis, of the class of the circle with the value <code>r - 1</code> modulo <code>2</code>, the degree of <code>V<sub>0</sub></code>.</p><dl><dt>See more</dt><dd><a href="../s/bcgp-non-semisimple-tqft.html">Blanchet, Costantino, Geer, Patureau-Mirand (2016)</a> p.26; <a href="../s/bcgp-non-semisimple-tqft.html">Blanchet, Costantino, Geer, Patureau-Mirand (2016)</a> p.17</dd><dt>Convention</dt><dd>the sphere <code>S² ≃ ℂ ∪ {∞}</code> is the unit sphere of space, its points <code>1</code>, <code>2</code>, <code>3</code> at <code>(-1, 0, 0)</code>, <code>(0, 0, 1)</code>, <code>(1, 0, 0)</code>, the positive imaginary direction at <code>(0, 1, 0)</code>; for <code>k = 0</code> the points <code>1</code>, <code>2</code> are first moved to <code>1</code>, <code>3</code> by <code>z ↦ 2z - 1</code>; the base point is the south pole <code>(0, 0, -1)</code>.</dd></dl><details><summary>Lean code <span class="count">50 lines</span></summary><pre><code>def sphere (k : ℤ) : DecoratedSurface r where
+  toExtendedSurface := extendedSphere
+  numComponentsB := 1
+  base := fun _ =&gt; bottomPole
+  existsUnique_base x :=
+    ⟨0, by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial,
+      fun j _ =&gt; Subsingleton.elim j 0⟩
+  marks := sphereMarks r k
+  finite_marks := by
+    refine (Set.toFinite _).union (Set.Finite.subset (Set.finite_singleton (sphereTopMark r k)) ?_)
+    rintro p ⟨-, rfl⟩
+    rfl
+  injOn_pt := by
+    rintro p hp q hq hpq
+    rcases hp with (rfl | rfl) | ⟨-, rfl⟩ &lt;;&gt; rcases hq with (rfl | rfl) | ⟨-, rfl⟩
+    · rfl
+    · exact (rightPole_ne_leftPole hpq.symm).elim
+    · exact (topPole_ne_leftPole hpq.symm).elim
+    · exact (rightPole_ne_leftPole hpq).elim
+    · rfl
+    · exact (topPole_ne_rightPole hpq.symm).elim
+    · exact (topPole_ne_leftPole hpq).elim
+    · exact (topPole_ne_rightPole hpq).elim
+    · rfl
+  base_notMem := by
+    rintro - ⟨p, hp, hpb⟩
+    rcases hp with (rfl | rfl) | ⟨-, rfl⟩
+    · exact bottomPole_ne_leftPole hpb.symm
+    · exact bottomPole_ne_rightPole hpb.symm
+    · exact bottomPole_ne_topPole hpb.symm
+  cohomologyClass :=
+    polarClass (MarkedPoint.pt '' sphereMarks r k) (rightPole_mem_sphereMarks r k)
+      (leftPole_mem_sphereMarks r k) _ (subsingleton_preimage_range_const bottomPole)
+      (sphereRightMark r).degree
+  exists_loop := by
+    have hfin : (MarkedPoint.pt '' sphereMarks r k).Finite := by
+      refine Set.Finite.image _ ((Set.toFinite _).union
+        (Set.Finite.subset (Set.finite_singleton (sphereTopMark r k)) ?_))
+      rintro p ⟨-, rfl⟩
+      rfl
+    rintro p ((rfl | rfl) | ⟨hk, rfl⟩)
+    · exact exists_loop_polarClass_left _ _ _ _ _ hfin
+    · exact exists_loop_polarClass_right _ _ _ _ _ hfin
+    · obtain ⟨y, γ, h, hv⟩ := exists_loop_polarClass_of_ne (rightPole_mem_sphereMarks r k)
+        (leftPole_mem_sphereMarks r k) _ (subsingleton_preimage_range_const bottomPole)
+        (sphereRightMark r).degree hfin (x := topPole)
+        ⟨sphereTopMark r k, Or.inr ⟨hk, rfl⟩, rfl⟩ topPole_ne_rightPole topPole_ne_leftPole
+      refine ⟨y, γ, h, hv.trans ?_⟩
+      change (0 : ℂ ⧸ AddSubgroup.zmultiples (2 : ℂ)) = -(sphereTopMark r k).degree
+      rw [sphereTopMark_degree, neg_zero]</code></pre></details><details><summary>In English</summary><p>Let r be a nonzero natural number and let k be an integer. This defines a decorated surface <code>CGP.sphere r k</code> at level r. Its underlying extended surface is <code>extendedSphere</code>, the unit sphere S<sup>2</sup> in three-dimensional space with the zero Lagrangian subspace. It has one base point, the south pole (0, 0, -1). Its set of marked points is <code>sphereMarks r k</code>. This set always contains the point (-1, 0, 0), coloured by the module V<sub>0</sub> = <code>typicalModule r 0</code> with sign +, and the point (1, 0, 0), coloured by the same module V<sub>0</sub> with sign -. If k is nonzero, it also contains the point (0, 0, 1), coloured by the module sigma<sup>k</sup> = <code>sigmaModule r k</code> with sign +. If k = 0, there are no other marked points. Each marked point is framed by the vector (0, 1, 0). The cohomology class, with coefficients in the complex numbers modulo 2Z, is the class <code>polarClass</code> for this set of marked points and this base point, taken with the value equal to the degree of the marked point <code>sphereRightMark r</code>.</p></details><details><summary>Used by <span class="count">9</span></summary><ul class="names"><li><a href="../d/Canon.CGP.GradedStateSpace.html#CGP.IsGradedStateMap">graded map induced by a cobordism (stabilised by spheres)</a> <code>CGP.IsGradedStateMap</code></li><li><a href="../d/Canon.CGP.GradedStateSpace.html#CGP.IsTensorMap">graded monoidal (tensor) structure map given by pants products</a> <code>CGP.IsTensorMap</code></li><li><a href="../d/Canon.CGP.GradedMonoidality.html#CGP.IsMonoidalThroughPants">Monoidality of a graded state-space assignment with respect to disjoint union (a "gluing map" condition)</a> <code>CGP.IsMonoidalThroughPants</code></li><li><a href="../d/Canon.CGP.GradedStateSpace.html#CGP.gradedMultidegreePart">Multidegree part of the state space of S disjoint-union a sphere (degree-m graded piece)</a> <code>CGP.gradedMultidegreePart</code></li><li><a href="../d/Canon.CGP.HatSphere.html#CGP.DecoratedSurface.IsHatSphere">Orientation-reversing self-diffeomorphism exhibiting a decorated surface as the "hat" sphere</a> <code>CGP.DecoratedSurface.IsHatSphere</code></li><li><a href="../d/Canon.CGP.GradedStateSpace.html#CGP.IsPantsProduct">Pants product on state spaces, defined by factorisation through the union map, a reordering cylinder and a pants cobordism</a> <code>CGP.IsPantsProduct</code></li><li><a href="../d/Canon.CGP.TorelliAction.Statements.html#CGP.johnson_generator_infinite_order">Quantum representations (CGP / unrolled quantum sl2 at a root of unity) of a bounding-pair map in the Torelli group are not projectively trivial</a> <code>CGP.johnson_generator_infinite_order</code></li><li><a href="../d/Canon.CGP.GradedStateSpace.html#CGP.IsUnitMap">Unit map into the graded state space of the empty surface</a> <code>CGP.IsUnitMap</code></li><li><a href="../d/Canon.CGP.GradedStateSpace.html#CGP.GradedStateSpace">ℤ-graded state space of a decorated surface</a> <code>CGP.GradedStateSpace</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/amu-infinite-image.html">The AMU conjecture and images of quantum representations</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

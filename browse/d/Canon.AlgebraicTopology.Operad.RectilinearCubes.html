@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.Operad.RectilinearCubes</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.Operad.RectilinearCubes</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicTopology/Operad/RectilinearCubes.lean">Lean file</a></p><section id="Operad.rectilinearLittleCubes"><h2>The little k-cubes operad built from rectilinear (axis-parallel box) embeddings.</h2><p class="lean">definition <code>Operad.rectilinearLittleCubes</code></p><p>The *little <code>k</code>-cubes operad*.  Its space of <code>n</code>-ary operations is the space of the rectilinear embeddings of <code>□<sup>k</sup> × {1, …, n}</code> in <code>□<sup>k</sup></code>, where <code>□<sup>k</sup> = (-1, 1)<sup>k</sup></code> is the open cube: the families, indexed by <code>{1, …, n}</code>, of maps <code>x ↦ (a₁ x₁ + b₁, …, a<sub>k</sub> x<sub>k</sub> + b<sub>k</sub>)</code> with all <code>aᵢ &gt; 0</code> that send the open cube into itself and have pairwise disjoint images of the open cube. An embedding is recorded by the family of its coefficients <code>(a, b)</code>, and the space of the embeddings is a subspace of the space <code>(ℝ<sup>k</sup> × ℝ<sup>k</sup>)<sup>n</sup></code> of the coefficients.  The unit is the identity map of the cube.  The composite of an embedding <code>c</code> of <code>n</code> cubes with embeddings <code>d₁</code>, …, <code>dₙ</code> puts the cubes of <code>dᵢ</code> into the <code>i</code>-th cube of <code>c</code>: its maps are the composites of a map of <code>dᵢ</code> followed by the <code>i</code>-th map of <code>c</code>.  A bijection of the indices permutes the cubes.</p><dl><dt>See more</dt><dd><a href="../s/lurie-ha.html">Lurie (2017)</a> p.758</dd><dt>Convention</dt><dd>an embedding is recorded by the family of its coefficients (a, b), which determines it and is determined by it; the cubes are indexed by Fin n, and a bijection e of the indices moves the cube with the index s to the index e s.</dd></dl><details><summary>Lean code <span class="count">74 lines</span></summary><pre><code>def rectilinearLittleCubes (k : ℕ) : Operad.{0} where
+  ops n := {c : Fin n → (Fin k → ℝ) × (Fin k → ℝ) // IsRectEmbedding c}
+  top _ := instTopologicalSpaceSubtype
+  uniqueZero :=
+    { default := ⟨Fin.elim0, IsRectEmbedding.of_isEmpty _⟩
+      uniq := fun _ =&gt; Subtype.ext (funext fun r =&gt; r.elim0) }
+  one := ⟨fun _ =&gt; (1, 0), IsRectEmbedding.one⟩
+  relabel e c := ⟨c.1 ∘ e.symm, c.2.comp_injective e.symm.injective⟩
+  comp js c d :=
+    ⟨(fun p : Σ i, Fin (js i) =&gt; rectilinearComp (c.1 p.1) ((d p.1).1 p.2)) ∘ finSigmaFinEquiv.symm,
+      (c.2.sigma fun i =&gt; (d i).2).comp_injective finSigmaFinEquiv.symm.injective⟩
+  continuous_relabel e :=
+    ((continuous_pi fun r =&gt; continuous_apply (e.symm r)).comp continuous_subtype_val).subtype_mk _
+  continuous_comp js := by
+    have hcomp : Continuous fun p : ((Fin k → ℝ) × (Fin k → ℝ)) × ((Fin k → ℝ) × (Fin k → ℝ)) =&gt;
+        rectilinearComp p.1 p.2 := by
+      unfold rectilinearComp
+      fun_prop
+    refine (continuous_pi fun m =&gt; hcomp.comp (.prodMk ?_ ?_)).subtype_mk _
+    · exact (continuous_apply _).comp (continuous_subtype_val.comp continuous_fst)
+    · exact (continuous_apply _).comp (continuous_subtype_val.comp
+        ((continuous_apply _).comp continuous_snd))
+  relabel_refl _ := rfl
+  relabel_trans _ _ _ := rfl
+  one_comp c := by
+    apply Subtype.ext
+    dsimp only
+    rw [Equiv.eq_comp_symm]
+    funext l
+    simp only [Function.comp_apply, Equiv.trans_apply, Equiv.uniqueSigma_symm_apply,
+      Equiv.symm_apply_apply]
+    ext i &lt;;&gt; simp [rectilinearComp]
+  comp_one c := by
+    apply Subtype.ext
+    dsimp only
+    rw [Equiv.eq_comp_symm]
+    funext i
+    simp only [Function.comp_apply, Equiv.trans_apply, Equiv.sigmaUnique_symm_apply,
+      Equiv.symm_apply_apply]
+    ext j &lt;;&gt; simp [rectilinearComp]
+  comp_assoc js ls c d e := by
+    apply Subtype.ext
+    dsimp only
+    rw [Equiv.eq_comp_symm]
+    funext x
+    obtain ⟨⟨i, y⟩, rfl⟩ := finSigmaFinEquiv.surjective x
+    obtain ⟨⟨l, r⟩, rfl⟩ := finSigmaFinEquiv.surjective y
+    simp only [Function.comp_apply, Equiv.trans_apply, Equiv.symm_apply_apply,
+      Equiv.sigmaCongrRight_apply, Equiv.sigmaAssoc, Equiv.coe_fn_symm_mk]
+    repeat (first | rw [Equiv.symm_apply_apply] | rw [Equiv.sigmaCongrRight_apply] |
+      rw [Equiv.sigmaCongrLeft_apply])
+    ext j &lt;;&gt; simp only [rectilinearComp] &lt;;&gt; ring
+  comp_relabel_left e js c d := by
+    apply Subtype.ext
+    dsimp only
+    rw [Equiv.eq_comp_symm]
+    funext x
+    obtain ⟨⟨i, l⟩, rfl⟩ := finSigmaFinEquiv.surjective x
+    simp only [Function.comp_apply, Equiv.trans_apply, Equiv.symm_apply_apply]
+    repeat (first | rw [Equiv.symm_apply_apply] | rw [Equiv.sigmaCongrLeft_apply])
+  comp_relabel_right js js' τ c d := by
+    apply Subtype.ext
+    dsimp only
+    rw [Equiv.eq_comp_symm]
+    funext x
+    obtain ⟨⟨i, l⟩, rfl⟩ := finSigmaFinEquiv.surjective x
+    have key : ∀ (Y : Σ i, Fin (js' i)) (X : Σ i, Fin (js i)) i' l', Y = ⟨i', τ i' l'⟩ →
+        X = ⟨i', l'⟩ → rectilinearComp (c.1 Y.1) ((d Y.1).1 ((τ Y.1).symm Y.2)) =
+          rectilinearComp (c.1 X.1) ((d X.1).1 X.2) := by
+      rintro _ _ i' l' rfl rfl
+      simp only [Equiv.symm_apply_apply]
+    simp only [Function.comp_apply, Equiv.trans_apply]
+    exact key _ _ i l (by simp only [Equiv.symm_apply_apply, Equiv.sigmaCongrRight_apply])
+      (by simp only [Equiv.symm_apply_apply])</code></pre></details><details><summary>In English</summary><p>Argument: a natural number k, the dimension. No other arguments or instance arguments. The result is an <a href="../d/Canon.AlgebraicTopology.Operad.Basic.html#Operad"><code>Operad</code></a> in universe 0, built with <code>Operad.mk</code> from an <a href="../d/Canon.AlgebraicTopology.Operad.Basic.html#Operad.Data"><code>Operad.Data</code></a>. Its laws are proved in the source and are not re-stated here. Conventions. A "box datum" is a pair (a, b) with a, b ∈ ℝ<sup>k</sup>, where ℝ<sup>k</sup> means functions Fin k → ℝ. Its associated map (helper rectilinearMap) sends x ∈ ℝ<sup>k</sup> to the point whose i-th coordinate is a<sub>i</sub>·x<sub>i</sub> + b<sub>i</sub>. This is a coordinatewise affine map, with a separate scale a<sub>i</sub> for each coordinate. The open cube (helper openCube) is the set of x ∈ ℝ<sup>k</sup> with −1 &lt; x<sub>i</sub> &lt; 1 for every coordinate i, so it is (−1,1)<sup>k</sup>. The composite of box data (helper rectilinearComp) is (a,b)∘(a',b') = (a·a', a·b' + b), computed coordinatewise. Its map is the map of (a,b) applied after the map of (a',b'). Admissibility condition (helper IsRectEmbedding). A family c of box data indexed by a type S is admissible when three things hold. (1) For every s ∈ S and every coordinate i, the scale (c s).1 i is strictly positive. (2) For every s, the map of c s sends the open cube into the open cube. (3) For any two distinct indices s ≠ t, the images of the open cube under the maps of c s and c t are disjoint sets. The data of the operad are as follows. Operations: ops n is the subtype of all functions c : Fin n → ℝ<sup>k</sup> × ℝ<sup>k</sup> that are admissible. These are ordered n-tuples of box data. Topology on each ops n: the subspace topology. The ambient space carries the product (pointwise) topology on functions, built from the product topology on ℝ<sup>k</sup> × ℝ<sup>k</sup> and the usual topology on ℝ. Arity 0: ops 0 is made a one-element type. Its element is the empty family, which is admissible vacuously, and every element equals it. Unit (an element of ops 1): the single box datum (1, 0), that is, all scales 1 and all translations 0. Its map is the identity. Relabelling along a bijection e : Fin m ≃ Fin n: it sends c to c ∘ e⁻¹. The new j-th box is the old box number e⁻¹(j). Composition, given js : Fin m → ℕ, c ∈ ops m and d<sub>i</sub> ∈ ops (js i) for each i &lt; m. The result lies in ops (∑<sub>i</sub> js i). Its entry at position p is rectilinearComp(c<sub>i</sub>, (d<sub>i</sub>)<sub>l</sub>), where (i, l) is the pair corresponding to p under Mathlib's <code>finSigmaFinEquiv</code>. That equivalence orders the pairs (i, l) block by block: first all l for i = 0, then all l for i = 1, and so on. So the resulting box is (a<sub>i</sub>·a'<sub>il</sub>, a<sub>i</sub>·b'<sub>il</sub> + b<sub>i</sub>). Continuity fields. Each relabelling is continuous. Composition is jointly continuous as a function on ops m × ∏<sub>i</sub> ops(js i), with the product topology. Laws required by <code>Operad.mk</code>, all of which are established: - relabelling along the identity is the identity; - relabelling along e then f equals relabelling along f∘e; - the left unit law, up to the specified relabelling built from uniqueSigma and finSigmaFinEquiv;</p><ul><li>the right unit law, up to the specified relabelling built from sigmaUnique and finSigmaFinEquiv;</li><li>associativity, up to the specified reindexing built from sigmaAssoc, sigmaCongrLeft, sigmaCongrRight and finSigmaFinEquiv;</li><li>compatibility of composition with relabelling the outer operation; - compatibility of composition with relabelling the inner operations, each along its own bijection τ<sub>i</sub>.</li></ul><p>What a reader might expect and the Lean does not say. - The pieces are boxes with independent scales in each coordinate. They need not be cubes with equal side lengths.</p><ul><li>There is no explicit bound a<sub>i</sub> ≤ 1; this is implied only by the maps-into condition. - Disjointness is required only for the images of the open cube, so closed boxes may touch along their boundaries.</li><li>Reflections are excluded because all scales must be positive. - The symmetric action is given as relabelling along arbitrary bijections Fin m ≃ Fin n, not as a group action.</li><li>For k = 0 the open cube is the single point of ℝ<sup>0</sup>, so two images can never be disjoint. Hence ops n is empty for every n ≥ 2.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

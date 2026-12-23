@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.GeneralizedCohomology.Theory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.GeneralizedCohomology.Theory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicTopology/GeneralizedCohomology/Theory.lean">Lean file</a></p><section id="TopPair.GeneralizedCohomologyTheory"><h2>generalized cohomology theory on pairs of topological spaces</h2><p class="lean">definition <code>TopPair.GeneralizedCohomologyTheory</code></p><p>A <b>generalized cohomology theory</b>, also called simply a cohomology theory.  The data are a contravariant functor <code>Aⁿ</code> from pairs of spaces to abelian groups for each integer <code>n</code>, and a connecting homomorphism <code>δⁿ : Aⁿ(Y, Z) ⟶ Aⁿ⁺¹(X, Y)</code> for each triple <code>Z ⊆ Y ⊆ X</code>, natural in the triple.  Writing <code>Aⁿ(X)</code> for <code>Aⁿ(X, ∅)</code>, the following are required.</p><ul><li><i>Weak equivalences</i>: if <code>f : X&#x27; ⟶ X</code> is a weak homotopy equivalence, then the induced map <code>Aⁿ(X) ⟶ Aⁿ(X&#x27;)</code> is an isomorphism.</li><li><i>Exactness</i>: each triple gives a long exact sequence <code>⋯ ⟶ Aⁿ(X, Y) ⟶ Aⁿ(X, Z) ⟶ Aⁿ(Y, Z) ⟶ Aⁿ⁺¹(X, Y) ⟶ ⋯</code>, whose maps are those induced by the inclusions of pairs and the connecting homomorphisms.</li><li><i>Excision</i>: if <code>U ⊆ Y ⊆ X</code> and the interior of <code>Y</code> contains the closure of <code>U</code>, then restriction <code>Aⁿ(X, Y) ⟶ Aⁿ(X − U, Y − U)</code> is an isomorphism.</li><li><i>Additivity</i>: if <code>X</code> is the disjoint union of spaces <code>X<sub>α</sub></code>, then restriction to the summands identifies <code>Aⁿ(X)</code> with the product of the <code>Aⁿ(X<sub>α</sub>)</code>.</li></ul><p>Of the Eilenberg–Steenrod axioms only the dimension axiom is missing, so the groups of a point may be arbitrary.</p><dl><dt>See more</dt><dd><a href="../s/lurie-elliptic-survey.html">Lurie (2009)</a> p.1; <a href="../s/lurie-elliptic-survey.html">Lurie (2009)</a> p.2; <a href="../s/lurie-elliptic-survey.html">Lurie (2009)</a> p.1; <a href="../s/lurie-elliptic-survey.html">Lurie (2009)</a> p.2</dd><dt>Convention</dt><dd>pairs are Mathlib's <code>TopPair</code>, embeddings of a space in a space, so a triple is a pair of composable embeddings <code>i : Z ⟶ Y</code>, <code>k : Y ⟶ X</code>; subspaces with their inclusions are the case that the source names; <code>Aⁿ(X)</code> is <code>Aⁿ</code> of <code>TopPair.incl.obj X</code>; groups lie in the universe of the spaces.</dd></dl><details><summary>Lean code <span class="count">58 lines</span></summary><pre><code>structure GeneralizedCohomologyTheory : Type (u + 1) where
+  /-- The cohomology functor in degree `m`, contravariant on pairs and valued in abelian
+  groups. -/
+  A (m : ℤ) : TopPair.{u}ᵒᵖ ⥤ AddCommGrpCat.{u}
+  /-- The connecting homomorphism of a triple `P ⊆ Q ⊆ X`, from the degree `n` cohomology of
+  `(Q, P)` to the degree `n + 1` cohomology of `(X, Q)`. -/
+  δ (n : ℤ) {P Q X : TopCat.{u}} (i : P ⟶ Q) (b : Q ⟶ X)
+    (ha : IsEmbedding i) (hb : IsEmbedding b) :
+    (A n).obj (op (TopPair.of i ha)) ⟶
+      (A (n + 1)).obj (op (TopPair.of b hb))
+  /-- The connecting homomorphisms commute with every map of triples, here with components `s`,
+  `t` and `v`. -/
+  δ_naturality (m : ℤ) {P Q R P' Q' R' : TopCat.{u}}
+    {i : P ⟶ Q} {k : Q ⟶ R} {i' : P' ⟶ Q'} {k' : Q' ⟶ R'}
+    (ha : IsEmbedding i) (hb : IsEmbedding k)
+    (ha' : IsEmbedding i') (hb' : IsEmbedding k')
+    (s : P ⟶ P') (t : Q ⟶ Q') (v : R ⟶ R')
+    (hst : s ≫ i' = i ≫ t) (htv : t ≫ k' = k ≫ v) :
+    (A m).map
+          (TopPair.ofHom (X := TopPair.of i ha) (Y := TopPair.of i' ha') t s hst).op ≫
+        δ m i k ha hb =
+      δ m i' k' ha' hb' ≫
+        (A (m + 1)).map
+          (TopPair.ofHom (X := TopPair.of k hb) (Y := TopPair.of k' hb') v t htv).op
+  /-- A weak homotopy equivalence of spaces induces an isomorphism in each degree. -/
+  weakEquiv (m : ℤ) {E F : TopCat.{u}} (g : E ⟶ F)
+    (hg : g.hom.IsWeakHomotopyEquiv) :
+    IsIso ((A m).map (incl.map g).op)
+  /-- Exactness of the sequence of a triple `P ⊆ Q ⊆ R` at the cohomology of `(R, P)`. -/
+  exact₁ (m : ℤ) {P Q R : TopCat.{u}} (a : P ⟶ Q) (b : Q ⟶ R)
+    (ha : IsEmbedding a) (hb : IsEmbedding b) :
+    Function.Exact
+      ((A m).map (tripleIncl₂ a b ha hb).op).hom
+      ((A m).map (tripleIncl₁ a b ha hb).op).hom
+  /-- Exactness of the sequence of a triple `P ⊆ Q ⊆ R` at the cohomology of `(Q, P)`. -/
+  exact₂ (m : ℤ) {P Q R : TopCat.{u}} (a : P ⟶ Q) (b : Q ⟶ R)
+    (ha : IsEmbedding a) (hb : IsEmbedding b) :
+    Function.Exact
+      ((A m).map (tripleIncl₁ a b ha hb).op).hom
+      (δ m a b ha hb).hom
+  /-- Exactness of the sequence of a triple `P ⊆ Q ⊆ R` at the cohomology of `(R, Q)`, in degree
+  `m + 1`. -/
+  exact₃ (m : ℤ) {P Q R : TopCat.{u}} (a : P ⟶ Q) (b : Q ⟶ R)
+    (ha : IsEmbedding a) (hb : IsEmbedding b) :
+    Function.Exact
+      (δ m a b ha hb).hom
+      ((A (m + 1)).map (tripleIncl₂ a b ha hb).op).hom
+  /-- The cohomology of the pair `(E, S)` is unchanged when a set `D` with closure interior to
+  `S` is cut out. -/
+  excision (m : ℤ) (E : TopCat.{u}) (S D : Set E)
+    (hD : D ⊆ S) (hcl : closure D ⊆ interior S) :
+    IsIso ((A m).map (excisionMap E S D).op)
+  /-- Restriction to the summands identifies the cohomology of a disjoint union with the product
+  of their cohomologies. -/
+  additive (m : ℤ) (I : Type u) (F : I → TopCat.{u}) :
+    Function.Bijective
+      fun (x : (A m).obj (op (incl.obj (TopCat.of (Σ s, F s))))) s =&gt;
+        ((A m).map (incl.map (TopCat.sigmaι.{u, u} F s)).op).hom x</code></pre></details><details><summary>In English</summary><p>A generalized cohomology theory, in a universe u, is a structure consisting of the following data and conditions. Pairs are objects of <code>TopPair</code>, that is, embeddings of one topological space in another, and (Y, X) denotes the pair given by an embedding X → Y. All spaces and groups lie in the universe u. The first piece of data is, for each integer m, a contravariant functor <code>A m</code> from pairs to abelian groups. The second is, for each integer n and all embeddings i : P → Q and b : Q → X, a connecting homomorphism <code>δ</code> from <code>A n</code> of (Q, P) to <code>A (n + 1)</code> of (X, Q). The conditions are as follows. Naturality: let i : P → Q, k : Q → R, i' : P' → Q' and k' : Q' → R' be embeddings, and let s : P → P', t : Q → Q' and v : R → R' be continuous maps with i' after s equal to t after i, and k' after t equal to v after k. Then for every integer m, the two homomorphisms from <code>A m</code> of (Q', P') to <code>A (m + 1)</code> of (R, Q) agree: the map induced by (t, s) followed by <code>δ</code> for (i, k) equals <code>δ</code> for (i', k') followed by the map induced by (v, t). Weak equivalences: for every integer m and every weak homotopy equivalence g : E → F, the map induced by g from <code>A m</code> of <code>incl.obj F</code> to <code>A m</code> of <code>incl.obj E</code> is an isomorphism. Here <code>incl</code> regards a space as the pair consisting of that space and the empty subspace. Exactness: for every integer m and all embeddings a : P → Q and b : Q → R, the sequence <code>A m</code> (R, Q) → <code>A m</code> (R, P) → <code>A m</code> (Q, P) → <code>A (m + 1)</code> (R, Q) → <code>A (m + 1)</code> (R, P) is exact at <code>A m</code> (R, P), at <code>A m</code> (Q, P) and at <code>A (m + 1)</code> (R, Q). Its maps are, in order, those induced by <code>tripleIncl₂</code> and <code>tripleIncl₁</code>, the connecting homomorphism <code>δ</code>, and the map induced by <code>tripleIncl₂</code>. Excision: for every integer m, every space E and all subsets S and D of E such that D is contained in S and the closure of D is contained in the interior of S, the map induced by <code>excisionMap E S D</code> from <code>A m</code> of (E, S) to <code>A m</code> of (E − D, S − D) is an isomorphism. Additivity: for every integer m and every family of spaces F s indexed by a type I in the universe u, the map from <code>A m</code> of the disjoint union of the F s to the product of the groups <code>A m</code> of F s, given by restriction to each summand, is bijective. Here each space is again regarded as a pair through <code>incl</code>. No dimension axiom is required.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.EquivariantCohomology.BorelCohomology.html#Action.borelCohomology">Borel (equivariant) cohomology in degree n, built from a generalized cohomology theory and a chosen space EG</a> <code>Action.borelCohomology</code></li><li><a href="../d/Canon.AlgebraicTopology.GeneralizedCohomology.Multiplicative.html#TopPair.MultiplicativeCohomologyTheory">Multiplicative (generalized) cohomology theory on pairs of spaces: a cohomology theory with a relative cup product.</a> <code>TopPair.MultiplicativeCohomologyTheory</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

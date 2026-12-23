@@ -1,0 +1,317 @@
+import Canon.DerivedGeometry.QuasiSmooth.DerivedFibre
+import Canon.Lemmas.DerivedGeometry.QuasiSmooth.Koszul.Classical
+import Canon.Lemmas.DerivedGeometry.EtaleLift.AdjoinOdd
+
+/-!
+# Derived zero loci as derived fibres
+
+Let `f₁, …, fₘ` be polynomials in `n` variables. The semifree algebra `U` on the variables, new
+variables `tⱼ` and generators of degree one bounding `tⱼ - fⱼ` is a model of the polynomial
+algebra, and modulo the `tⱼ` it is the semifree algebra of the equations. So a semifree algebra
+quasi-isomorphic to the latter is the derived fibre over `0` of the map given by the `fⱼ`.
+
+* `DerivedGeometry.Koszul.graphEquations f`: the equations `tⱼ - fⱼ`;
+* `DerivedGeometry.Koszul.exists_restriction`: the map killing the `tⱼ`, with kernel their ideal;
+* `DerivedGeometry.Koszul.nonempty_derivedFibrePresentation`: the presentation as a fibre.
+-/
+
+universe u
+
+open CategoryTheory CommDGAlgCat MvPolynomial
+
+noncomputable section
+
+namespace DerivedGeometry.Koszul
+
+variable {k : Type u} [CommRing k] {n m : ℕ}
+
+/-- The equations `tⱼ - fⱼ` of the graph. -/
+def graphEquations (f : Fin m → MvPolynomial (Fin n) k) (j : Fin m) :
+    MvPolynomial (Fin (n + m)) k :=
+  X (Fin.natAdd n j) - rename (Fin.castAdd m) (f j)
+
+/-- Restriction to the graph: the new variables take the values of the equations. -/
+def graphMap (f : Fin m → MvPolynomial (Fin n) k) :
+    MvPolynomial (Fin (n + m)) k →ₐ[k] MvPolynomial (Fin n) k :=
+  aeval (Fin.addCases X f)
+
+variable (f : Fin m → MvPolynomial (Fin n) k)
+
+theorem graphMap_rename (p : MvPolynomial (Fin n) k) :
+    graphMap f (rename (Fin.castAdd m) p) = p :=
+  (DFunLike.congr_fun (show (graphMap f).comp (rename (Fin.castAdd m)) = AlgHom.id k _ from
+    MvPolynomial.algHom_ext fun l => by simp [graphMap]) p)
+
+theorem graphMap_surjective : Function.Surjective (graphMap f) :=
+  fun p => ⟨_, graphMap_rename f p⟩
+
+/-- The graph is cut out by its equations. -/
+theorem ker_graphMap :
+    RingHom.ker (graphMap f) = Ideal.span (Set.range (graphEquations f)) := by
+  refine le_antisymm (fun p hp => ?_) (Ideal.span_le.2 ?_)
+  · have h : p - rename (Fin.castAdd m) (graphMap f p) ∈
+        Ideal.span (Set.range (graphEquations f)) := by
+      rw [← Ideal.Quotient.eq]
+      refine DFunLike.congr_fun (show Ideal.Quotient.mkₐ k _ =
+        (Ideal.Quotient.mkₐ k (Ideal.span (Set.range (graphEquations f)))).comp
+          ((rename (Fin.castAdd m)).comp (graphMap f)) from
+        MvPolynomial.algHom_ext fun i => ?_) p
+      refine Fin.addCases (fun l => ?_) (fun j => ?_) i
+      · simp [graphMap]
+      · simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, graphMap, aeval_X,
+          Fin.addCases_right, Ideal.Quotient.eq]
+        exact Ideal.subset_span ⟨j, rfl⟩
+    rwa [RingHom.mem_ker.1 hp, map_zero, sub_zero] at h
+  · rintro _ ⟨j, rfl⟩
+    rw [SetLike.mem_coe, RingHom.mem_ker, graphEquations, map_sub, graphMap_rename]
+    simp [graphMap]
+
+/-- The derivative of a graph equation along a new variable. -/
+theorem pderiv_natAdd_graphEquations (i j : Fin m) :
+    pderiv (Fin.natAdd n i) (graphEquations f j) = if j = i then 1 else 0 := by
+  classical
+  have h : ∀ p : MvPolynomial (Fin n) k,
+      pderiv (Fin.natAdd n i) (rename (Fin.castAdd m) p) = 0 := fun p => by
+    induction p using MvPolynomial.induction_on with
+    | C a => simp
+    | add p q hp hq => simp [hp, hq]
+    | mul_X p l hp =>
+      have hne : Fin.castAdd m l ≠ Fin.natAdd n i := fun e => by
+        have := congrArg Fin.val e
+        simp only [Fin.val_castAdd, Fin.val_natAdd] at this
+        omega
+      rw [map_mul, rename_X, pderiv_mul, hp, pderiv_X_of_ne hne, zero_mul, mul_zero, add_zero]
+  rw [graphEquations, map_sub, h, sub_zero]
+  by_cases hji : j = i
+  · subst hji
+    simp
+  · rw [if_neg hji]
+    exact pderiv_X_of_ne fun e => hji (Fin.natAdd_inj n |>.1 e)
+
+variable [Algebra ℚ k]
+
+/-- The model of the polynomial algebra has no higher homology. -/
+theorem homologyVanishes_graph [IsNoetherianRing k] (q : ℤ) (hq : q ≠ 0) :
+    (DGModule.self (algebra (graphEquations f)).obj).HomologyVanishes q := by
+  classical
+  rintro z ⟨hz, hdz⟩
+  rcases lt_or_ge q 0 with h | h
+  · rw [(generators (graphEquations f)).eq_zero_of_neg h hz]
+    exact zero_mem _
+  · obtain ⟨e, rfl⟩ := Int.eq_ofNat_of_zero_le h
+    obtain ⟨w, hw, hdw⟩ := exists_d_eq_of_mul_eq_one (graphEquations f) (graphMap_surjective f)
+      (ker_graphMap f)
+      (N := Matrix.of fun l i => if l = Fin.natAdd n i then 1 else 0)
+      (Matrix.ext fun j i => by
+        rw [Matrix.mul_apply, Finset.sum_eq_single (Fin.natAdd n i)
+          (fun l _ hl => by simp [hl]) (by simp)]
+        simp [Matrix.one_apply, pderiv_natAdd_graphEquations, apply_ite (graphMap f)])
+      (by omega : 1 ≤ e) hz hdz
+    exact ⟨w, hw, hdw⟩
+
+/-- **Killing the new variables**: a map from the model onto the semifree algebra of the
+equations, split in each degree, whose kernel is generated by the new variables. -/
+theorem exists_restriction :
+    ∃ ψ : algebra (graphEquations f) ⟶ algebra f,
+      (∀ l, ψ.hom.toAlgHom (coordinate (graphEquations f) (Fin.castAdd m l)).1 =
+        (coordinate f l).1) ∧
+      (∀ j, ψ.hom.toAlgHom (coordinate (graphEquations f) (Fin.natAdd n j)).1 = 0) ∧
+      (∀ (q : ℤ), ∀ b ∈ (algebra f).obj.deg q,
+        ∃ x ∈ (algebra (graphEquations f)).obj.deg q, ψ.hom.toAlgHom x = b) ∧
+      ∀ x, ψ.hom.toAlgHom x = 0 → x ∈ Ideal.span (Set.range fun j =>
+        (coordinate (graphEquations f) (Fin.natAdd n j)).1) := by
+  classical
+  let g := graphEquations f
+  let x' : Fin (n + m) → (algebra f).zeroCycles := Fin.addCases (coordinate f) fun _ => 0
+  have hsub : ∀ p, Presentation.substitution x' (rename (Fin.castAdd m) p) =
+      Presentation.substitution (coordinate f) p := fun p =>
+    DFunLike.congr_fun (show (Presentation.substitution x').comp (rename (Fin.castAdd m)) =
+      Presentation.substitution (coordinate f) from MvPolynomial.algHom_ext fun l => by
+        simp [Presentation.substitution_X, x']) p
+  obtain ⟨ψ, hψv, hψe⟩ := exists_hom g x' (fun j => -(generators f).gen (eqIndex f j))
+    (fun j => neg_mem (by simpa [degree_eqIndex] using (generators f).gen_mem (eqIndex f j)))
+    fun j => by
+      show _ = Presentation.substitution x' (X (Fin.natAdd n j) - rename (Fin.castAdd m) (f j))
+      rw [map_neg, d_gen_eq, map_sub, hsub, Presentation.substitution_X]
+      simp [x']
+  have hψl : ∀ l, ψ.hom.toAlgHom ((generators g).gen (varIndex g (Fin.castAdd m l))) =
+      (generators f).gen (varIndex f l) := fun l => by
+    rw [hψv, gen_varIndex]
+    simp [x']
+  have hψr : ∀ j, ψ.hom.toAlgHom ((generators g).gen (varIndex g (Fin.natAdd n j))) = 0 :=
+    fun j => by
+      rw [hψv]
+      simp [x']
+  -- a section on generators
+  have hy : ∀ i : (generators f).Index, ∃ y ∈ (algebra g).obj.deg ((generators f).degree i : ℤ),
+      (∀ l, i = varIndex f l → y = (generators g).gen (varIndex g (Fin.castAdd m l))) ∧
+        (∀ j, i = eqIndex f j → y = -(generators g).gen (eqIndex g j)) ∧
+          ψ.hom.toAlgHom y = (generators f).gen i := fun i => by
+    rcases index_cases f i with ⟨l, rfl⟩ | ⟨j, rfl⟩
+    · refine ⟨_, (generators g).gen_mem (varIndex g (Fin.castAdd m l)), fun l' e => ?_,
+        fun j e => absurd e (varIndex_ne_eqIndex f l j), hψl l⟩
+      rw [(varIndex_inj f).1 e]
+    · refine ⟨_, neg_mem ((generators g).gen_mem (eqIndex g j)),
+        fun l e => absurd e.symm (varIndex_ne_eqIndex f l j), fun j' e => ?_, ?_⟩
+      · rw [(eqIndex_inj f).1 e]
+      · rw [map_neg, hψe, neg_neg]
+  choose y hy hyl hye hψy using hy
+  let χ : (algebra f).obj.carrier →ₐ[k] (algebra g).obj.carrier :=
+    AlgHom.ofLinearMap ((generators f).extend y) ((generators f).extend_one y)
+      ((generators f).extend_mul hy)
+  have hχgen : ∀ i, χ ((generators f).gen i) = y i := fun i => (generators f).extend_gen hy i
+  have hψχ : ∀ b, ψ.hom.toAlgHom (χ b) = b := fun b => by
+    induction b using (generators f).induction_on with
+    | hone => rw [map_one, map_one]
+    | hzero => rw [map_zero, map_zero]
+    | hadd r r' h h' => rw [map_add, map_add, h, h']
+    | hsmul c r h => rw [map_smul, map_smul, h]
+    | hgen i r h => rw [map_mul, map_mul, hχgen, hψy, h]
+  refine ⟨ψ, fun l => hψl l, fun j => hψr j,
+    fun q b hb => ⟨χ b, (generators f).extend_mem_deg hy hb, hψχ b⟩, ?_⟩
+  let T : Ideal (algebra g).obj.carrier :=
+    Ideal.span (Set.range fun j => (coordinate g (Fin.natAdd n j)).1)
+  have hT : ∀ x, x - χ (ψ.hom.toAlgHom x) ∈ T := fun x => by
+    induction x using (generators g).induction_on with
+    | hone => rw [map_one, map_one, sub_self]; exact zero_mem T
+    | hzero => rw [map_zero, map_zero, sub_self]; exact zero_mem T
+    | hadd r r' h h' => rw [map_add, map_add, add_sub_add_comm]; exact add_mem h h'
+    | hsmul c r h =>
+      rw [map_smul, map_smul, ← smul_sub, Algebra.smul_def]
+      exact T.mul_mem_left _ h
+    | hgen i r h =>
+      rw [map_mul, map_mul]
+      rcases index_cases g i with ⟨l, rfl⟩ | ⟨j, rfl⟩
+      · refine Fin.addCases (fun l => ?_) (fun j => ?_) l
+        · rw [hψl, hχgen, hyl _ l rfl, ← mul_sub]
+          exact T.mul_mem_left _ h
+        · rw [hψr, map_zero, zero_mul, sub_zero]
+          have hc : ∀ F ∈ (algebra g).obj.deg 0, F * r = r * F := fun F hF =>
+            mul_comm_of_deg_zero hF r
+          rw [hc _ (by simpa [degree_varIndex] using
+            (generators g).gen_mem (varIndex g (Fin.natAdd n j)))]
+          exact T.mul_mem_left _ (Ideal.subset_span ⟨j, rfl⟩)
+      · rw [hψe, map_neg, hχgen, hye _ j rfl, neg_neg, ← mul_sub]
+        exact T.mul_mem_left _ h
+  intro x hx
+  have h := hT x
+  rwa [hx, map_zero, sub_zero] at h
+
+/-- The map of the polynomials in the coordinates of affine space given by a family of cycles. -/
+def coordinatesHom {U : CommDGAlgCat.{u} k} (t : Fin m → U.zeroCycles) :
+    (polynomialDGAlgebra k m).1 ⟶ U :=
+  ObjectProperty.homMk
+    { toAlgHom := Presentation.substitution t
+      map_mem := fun {i x} hx => by
+        rcases eq_or_ne i 0 with rfl | hi
+        · exact Presentation.substitution_mem t x
+        · rw [eq_zero_of_mem_degreeZeroDeg hi hx, map_zero]
+          exact zero_mem _
+      map_d := fun x => by
+        show Presentation.substitution t 0 = U.obj.d (Presentation.substitution t x)
+        rw [map_zero, Presentation.d_substitution] }
+
+/-- **A semifree algebra quasi-isomorphic to a derived zero locus is the derived fibre over `0`
+of the map given by its equations.** -/
+theorem nonempty_derivedFibrePresentation [IsNoetherianRing k]
+    (A : {A : CommDGAlgCat.{u} k // IsSemifree A}) (h : algebra f ⟶ A.1)
+    (hinj : ∀ (i : ℤ), ∀ b ∈ (algebra f).obj.deg i, (algebra f).obj.d b = 0 →
+      ∀ a ∈ A.1.obj.deg (i + 1), h.hom.toAlgHom b = A.1.obj.d a →
+        ∃ c ∈ (algebra f).obj.deg (i + 1), (algebra f).obj.d c = b)
+    (hsurj : ∀ (i : ℤ), ∀ a ∈ A.1.obj.deg i, A.1.obj.d a = 0 →
+      ∃ b ∈ (algebra f).obj.deg i, (algebra f).obj.d b = 0 ∧ ∃ c ∈ A.1.obj.deg (i + 1),
+        a = h.hom.toAlgHom b + A.1.obj.d c) :
+    Nonempty (DerivedFibrePresentation f A
+      (Presentation.classMap fun l => zeroCyclesMap h (coordinate f l))) := by
+  obtain ⟨ψ, hψl, hψr, hsec, hker⟩ := exists_restriction f
+  let g := graphEquations f
+  let t : Fin m → (algebra g).zeroCycles := fun j => coordinate g (Fin.natAdd n j)
+  have ht : ∀ j, (coordinatesHom t).hom.toAlgHom (X j : MvPolynomial (Fin m) k) = (t j).1 :=
+    Presentation.substitution_X t
+  have hspan : Ideal.span (Set.range fun j =>
+      (coordinatesHom t).hom.toAlgHom (X j : MvPolynomial (Fin m) k)) =
+      Ideal.span (Set.range fun j => (t j).1) :=
+    congrArg _ (congrArg Set.range (funext ht))
+  have hψT : ∀ x ∈ Ideal.span (Set.range fun j => (t j).1), ψ.hom.toAlgHom x = 0 :=
+    fun x hx => (Ideal.span_le (I := RingHom.ker ψ.hom.toAlgHom.toRingHom)).2
+      (Set.range_subset_iff.2 hψr) hx
+  let G := generators g
+  let iso : (algebra g).zeroHomology ≃ₐ[k] MvPolynomial (Fin n) k :=
+    (Ideal.quotientKerAlgEquivOfSurjective (classMap_surjective g)).symm.trans
+      ((Ideal.quotientEquivAlgOfEq k ((ker_classMap g).trans (ker_graphMap f).symm)).trans
+        (Ideal.quotientKerAlgEquivOfSurjective (graphMap_surjective f)))
+  have hiso : ∀ p, iso (Presentation.classMap (coordinate g) p) = graphMap f p := fun p => by
+    have e : (Ideal.quotientKerAlgEquivOfSurjective (classMap_surjective g)).symm
+        (Presentation.classMap (coordinate g) p) = Ideal.Quotient.mk _ p :=
+      (AlgEquiv.symm_apply_eq _).2 rfl
+    simp only [iso, AlgEquiv.trans_apply, e]
+    rfl
+  have hX : ∀ i, Presentation.classMap (coordinate g) (X i) =
+      (algebra g).toZeroHomology (coordinate g i) := fun i =>
+    congrArg (algebra g).toZeroHomology (aeval_X (R := k) (coordinate g) i)
+  have hψh : ∀ x, (ψ ≫ h).hom.toAlgHom x = h.hom.toAlgHom (ψ.hom.toAlgHom x) := fun _ => rfl
+  refine ⟨{
+    model := ⟨algebra g, G.Index, G.order, G.gen, G.degree, G.gen_mem,
+      fun i hi => mul_self_eq_zero_of_odd hi (G.gen_mem i), G.basis, G.basis_eq⟩
+    iso := iso
+    vanishes := homologyVanishes_graph f
+    equations := coordinatesHom t
+    equations_class := fun j => by
+      have e : zeroCyclesMap (coordinatesHom t) (polynomialCycle j) = t j := Subtype.ext (ht j)
+      rw [e, ← hX, hiso]
+      simp [graphMap]
+    equations_free := ⟨G.Index, G.order, G.gen, G.degree, G.gen_mem, ⟨G.basis, G.basis_eq⟩,
+      fun j => varIndex g (Fin.natAdd n j),
+      fun j j' e => (Fin.natAdd_inj n).1 ((varIndex_inj g).1 e),
+      fun j => ⟨(ht j).symm, rfl⟩⟩
+    map := ψ ≫ h
+    map_equations := fun j => by
+      show h.hom.toAlgHom (ψ.hom.toAlgHom _) = 0
+      rw [ht, hψr, map_zero]
+    map_class := ?_
+    map_surjective := ?_
+    map_injective := ?_ }⟩
+  · refine AlgHom.ext fun z => ?_
+    obtain ⟨p, rfl⟩ := classMap_surjective g z
+    rw [AlgHom.comp_apply]
+    refine (congrArg _ (hiso p)).trans ?_
+    refine DFunLike.congr_fun (show (Presentation.classMap fun l => zeroCyclesMap h
+        (coordinate f l)).comp (graphMap f) =
+      (zeroHomologyMap (ψ ≫ h)).comp (Presentation.classMap (coordinate g)) from
+      MvPolynomial.algHom_ext fun i => ?_) p
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, hX]
+    show _ = A.1.toZeroHomology (zeroCyclesMap (ψ ≫ h) (coordinate g i))
+    refine Fin.addCases (fun l => ?_) (fun j => ?_) i
+    · rw [graphMap, aeval_X, Fin.addCases_left]
+      refine (congrArg A.1.toZeroHomology (aeval_X (R := k) _ l)).trans (congrArg _ (Subtype.ext ?_))
+      exact congrArg h.hom.toAlgHom (hψl l).symm
+    · have e0 : Presentation.classMap (coordinate f) (f j) = 0 := by
+        rw [← RingHom.mem_ker, ker_classMap]
+        exact Ideal.subset_span ⟨j, rfl⟩
+      have e1 : (zeroHomologyMap h).comp (Presentation.classMap (coordinate f)) =
+          Presentation.classMap fun l => zeroCyclesMap h (coordinate f l) :=
+        MvPolynomial.algHom_ext fun l => by
+          simpa [Presentation.classMap] using zeroHomologyMap_toZeroHomology h (coordinate f l)
+      rw [graphMap, aeval_X, Fin.addCases_right, ← e1, AlgHom.comp_apply, e0, map_zero,
+        show zeroCyclesMap (ψ ≫ h) (coordinate g (Fin.natAdd n j)) = 0 from
+          Subtype.ext ((hψh _).trans ((congrArg _ (hψr j)).trans (map_zero _))), map_zero]
+  · intro q y hy
+    obtain ⟨b, hb, hdb, c, hc, hyb⟩ := hsurj q y hy.1 hy.2
+    obtain ⟨x, hx, rfl⟩ := hsec q b hb
+    refine ⟨x, hx, ?_, ⟨-c, neg_mem hc, ?_⟩⟩
+    · rw [hspan]
+      exact hker _ (by rw [ψ.hom.map_d, hdb])
+    · show A.1.obj.d (-c) = _
+      rw [hψh, hyb, map_neg]
+      abel
+  · intro q x hx hdx hbd
+    obtain ⟨a, ha, hda⟩ := hbd
+    rw [hspan] at hdx
+    obtain ⟨c, hc, hdc⟩ := hinj q _ (ψ.hom.map_mem hx)
+      ((ψ.hom.map_d x).symm.trans (hψT _ hdx)) a ha ((hψh x).symm.trans hda.symm)
+    obtain ⟨w, hw, rfl⟩ := hsec (q + 1) c hc
+    refine ⟨w, hw, ?_⟩
+    rw [hspan]
+    exact hker _ (by rw [map_sub, ψ.hom.map_d, hdc, sub_self])
+
+end DerivedGeometry.Koszul

@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.SimplicialSet.Bisimplicial
+
+namespace HT.Witnesses.AlgebraicTopology.SimplicialSet.Bisimplicial
+
+end HT.Witnesses.AlgebraicTopology.SimplicialSet.Bisimplicial

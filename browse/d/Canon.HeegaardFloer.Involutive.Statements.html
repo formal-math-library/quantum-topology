@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.HeegaardFloer.Involutive.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.HeegaardFloer.Involutive.Statements</h1><p class="quiet">3 declarations. <a href="../../library/Canon/HeegaardFloer/Involutive/Statements.lean">Lean file</a></p><section id="HeegaardFloer.involutiveHomology_invariant"><h2>invariance of involutive Heegaard Floer homology</h2><p class="lean">statement <code>HeegaardFloer.involutiveHomology_invariant</code></p><p><b>Involutive Heegaard Floer homology is an invariant.</b>  For every based three-manifold and every <code>Spin<sup>c</sup></code> structure <code>s</code> equal to its conjugate: <code>c₁(s)</code> is torsion, every admissible diagram at the basepoint carries a pair (diagram, generic path), each pair has a complex and a conjugate pair, and the absolute grading grades all the complexes. In that grading the differential has degree <code>-1</code>, <code>η</code> is an isomorphism of graded complexes between conjugate pairs so graded, a conjugation map <code>ι = Φ ∘ η</code> of degree zero exists, and each conjugation map, from whatever moves, is homotopic to one of degree zero. Finally, for an orientation preserving diffeomorphism carrying <code>s</code> to <code>s&#x27;</code>, for any pairs of the two manifolds and any such maps <code>ι</code>, <code>ι&#x27;</code> there, the homologies of the two cones of <code>Q (1 + ι)</code> are isomorphic as rationally graded modules over <code>F[U, Q] / (Q²)</code>.</p><dl><dt>See more</dt><dd><a href="../s/hendricks-manolescu-involutive-heegaard-floer.html">Hendricks, Manolescu (2015)</a> p.4</dd><dt>Catalogue</dt><dd>qt-thm-w-invariance-of-involutive-heegaard-floer-homology</dd><dt>First proved or stated (we believe)</dt><dd>Hendricks, Manolescu (2015), Involutive Heegaard Floer homology.</dd><dt>Convention</dt><dd>the absolute grading is asserted to exist; of the class of <code>ι</code> the representatives of degree zero are taken; dependence on <code>(Y, s)</code> alone is stated along diffeomorphisms with any basepoints; minus flavour by its levels.</dd></dl><details><summary>Lean code <span class="count">62 lines</span></summary><pre><code>theorem involutiveHomology_invariant (f : Flavour) (hf : f.levels = Set.Iio 0) :
+      (∃ deg : DegreeFamily, IsAbsoluteGrading deg ∧
+        ∀ (X : BasedThreeManifold) (s : X.SpinClass), SmoothEulerStructure.conj s = s →
+          ∀ n : FloerVertex X f s,
+            let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+              torus (Set.range ∘ n.diagram.upper)))
+              (n.diagram.spinGenerators s) × f.levels
+            ∃ (gr : T → ℤ) (c : ℚ), n.IsMinusGrading deg gr c) ∧
+      (∀ (X : BasedThreeManifold) (s : X.SpinClass), SmoothEulerStructure.conj s = s →
+        HasTorsionChernClass X.orientation s ∧
+        (Nonempty (FloerVertex X f s) ∧
+          ∀ D : AnalyticDiagram X.orientation, D.inclusion D.basepoint = X.basepoint →
+            D.IsAdmissibleFor f s →
+              ∃ n : FloerVertex X f s, n.diagram = D) ∧
+        (∀ n : FloerVertex X f s,
+          n.chainDifferential * n.chainDifferential = 0 ∧
+          n.chainU * n.chainDifferential = n.chainDifferential * n.chainU ∧
+          ∃ (n' : FloerVertex X f s)
+            (h : n.diagram.Surface ≃ₜ n'.diagram.Surface), n.IsConjugate n' h) ∧
+        ∀ (deg : DegreeFamily), IsAbsoluteGrading deg →
+          ∀ (n : FloerVertex X f s),
+            let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+              torus (Set.range ∘ n.diagram.upper)))
+              (n.diagram.spinGenerators s) × f.levels
+            ∀ (gr : T → ℤ) (c : ℚ), n.IsMinusGrading deg gr c →
+              n.HasDegree deg n (-1) n.chainDifferential ∧
+              (∀ (n' : FloerVertex X f s)
+                (h : n.diagram.Surface ≃ₜ n'.diagram.Surface), n.IsConjugate n' h →
+                  IsEquivariantChainMap n.chainU n.chainDifferential n'.chainU
+                    n'.chainDifferential (n.conjugationIso n' h) ∧
+                  Function.Bijective (n.conjugationIso n' h) ∧
+                  let T' := Set.Elem (α := ↥(torus (Set.range ∘ n'.diagram.lower) ∩
+                    torus (Set.range ∘ n'.diagram.upper)))
+                    (n'.diagram.spinGenerators s) × f.levels
+                  ∀ (gr' : T' → ℤ) (c' : ℚ), n'.IsMinusGrading deg gr' c' →
+                    n.HasDegree deg n' 0 (n.conjugationIso n' h)) ∧
+              (∃ ι, IsConjugationInvolution n n ι ∧ n.HasDegree deg n 0 ι) ∧
+              ∀ ι', IsConjugationInvolution n n ι' →
+                ∃ ι, IsConjugationInvolution n n ι ∧ n.HasDegree deg n 0 ι ∧ n.AreHomotopic n ι' ι) ∧
+      ∀ (X X' : BasedThreeManifold) (s : X.SpinClass) (s' : X'.SpinClass),
+        SmoothEulerStructure.conj s = s →
+        ∀ Φ : X.carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ X'.carrier,
+          X.orientation.Preserves X'.orientation Φ → IsCarriedBy Φ s s' →
+          ∀ (deg : DegreeFamily), IsAbsoluteGrading deg →
+            ∀ (n : FloerVertex X f s) (n' : FloerVertex X' f s'),
+              let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+                torus (Set.range ∘ n.diagram.upper)))
+                (n.diagram.spinGenerators s) × f.levels
+              let T' := Set.Elem (α := ↥(torus (Set.range ∘ n'.diagram.lower) ∩
+                torus (Set.range ∘ n'.diagram.upper)))
+                (n'.diagram.spinGenerators s') × f.levels
+              let U : Module.End (ZMod 2) (T →₀ ZMod 2) := n.chainU
+              let U' : Module.End (ZMod 2) (T' →₀ ZMod 2) := n'.chainU
+              ∀ (gr : T → ℤ) (c : ℚ) (ι : Module.End (ZMod 2) (T →₀ ZMod 2))
+                (gr' : T' → ℤ) (c' : ℚ) (ι' : Module.End (ZMod 2) (T' →₀ ZMod 2)),
+                n.IsMinusGrading deg gr c → IsConjugationInvolution n n ι →
+                n.HasDegree deg n 0 ι →
+                n'.IsMinusGrading deg gr' c' → IsConjugationInvolution n' n' ι' →
+                n'.HasDegree deg n' 0 ι' →
+                  Involutive.AreGradedIsomorphic U n.chainDifferential gr c ι
+                    U' n'.chainDifferential gr' c' ι' :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let <code>f</code> be a flavour whose set of levels is exactly the set of negative integers. For a Floer vertex <code>n</code> of a based three-manifold <code>X</code> with Spin<sup>c</sup> structure <code>s</code>, let T be the set of pairs consisting of an intersection point of the two tori of its diagram that lies in <code>spinGenerators s</code> and a level of <code>f</code>. A minus grading of <code>n</code> for a degree family <code>deg</code> means an integer-valued function gr on T and a rational number c satisfying <code>IsMinusGrading</code>. A conjugation map on <code>n</code> means a map satisfying <code>IsConjugationInvolution</code> from <code>n</code> to itself. The theorem asserts three things.</p><p>First, there is a degree family satisfying <code>IsAbsoluteGrading</code> for which every Floer vertex, of every based three-manifold and every Spin<sup>c</sup> structure equal to its conjugate, has a minus grading.</p><p>Second, let <code>X</code> be any based three-manifold and let <code>s</code> be any Spin<sup>c</sup> structure on it equal to its conjugate. Then <code>s</code> has torsion Chern class. At least one Floer vertex exists for <code>X</code>, <code>f</code> and <code>s</code>. Every analytic diagram for the orientation of <code>X</code> that has the basepoint of <code>X</code> and is admissible for <code>f</code> and <code>s</code> is the diagram of some Floer vertex. At every Floer vertex the differential squares to zero and commutes with U, and there are a Floer vertex and a homeomorphism between the two diagram surfaces that make it conjugate to the given one. Moreover, for every degree family satisfying <code>IsAbsoluteGrading</code> and every Floer vertex <code>n</code> with a minus grading, the following hold. (a) The differential has degree -1. (b) For every vertex n' conjugate to <code>n</code> through a surface homeomorphism, the map <code>conjugationIso</code> is a bijective equivariant chain map, and it has degree 0 whenever n' also has a minus grading. (c) There is a conjugation map on <code>n</code> of degree 0. (d) Every conjugation map on <code>n</code> is homotopic to a conjugation map of degree 0.</p><p>Third, let <code>X</code> and X' be based three-manifolds with Spin<sup>c</sup> structures <code>s</code> and s', where <code>s</code> equals its conjugate. Suppose an orientation-preserving diffeomorphism from <code>X</code> to X' carries <code>s</code> to s'; it is not required to preserve basepoints. Take any degree family satisfying <code>IsAbsoluteGrading</code>, any Floer vertex for each side, any minus grading of each vertex, and any conjugation map of degree 0 on each vertex. Then the two resulting collections of data, each consisting of U, the differential, the minus grading and the conjugation map, are graded isomorphic in the sense of <code>Involutive.AreGradedIsomorphic</code>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/involutive-heegaard-floer.html">Hendricks–Manolescu involutive Heegaard Floer homology</a></li></ul></details></section><section id="HeegaardFloer.lower_le_correctionTerm_le_upper"><h2>inequalities between the involutive and ordinary correction terms</h2><p class="lean">statement <code>HeegaardFloer.lower_le_correctionTerm_le_upper</code></p><p><b>The involutive correction terms sandwich the correction term.</b>  For every rational homology sphere <code>Y</code> with a basepoint and every <code>Spin<sup>c</sup></code> structure <code>s</code> equal to its conjugate: the admissible diagrams give the complexes <code>C = CF⁻(Y, s)</code>, absolutely graded with <code>U</code> of degree <code>-2</code>, differential of degree <code>-1</code> and <code>HF⁻(S³)</code> topped in degree zero; conjugation maps <code>ι</code> of degree zero exist; each squares to the identity up to homotopy; and for each, with <code>L</code> the localisation at <code>U</code> of the homology of the cone of <code>Q (1 + ι)</code>: (a) <code>L</code> is free of rank two over <code>F[U, U⁻¹]</code>, <code>Q L</code> and <code>L / Q L</code> free of rank one; (b) the maxima that define <code>d̲</code> and <code>d̄</code> are attained; (c) <code>d̲ ≤ d ≤ d̄</code>.</p><dl><dt>See more</dt><dd><a href="../s/hendricks-manolescu-involutive-heegaard-floer.html">Hendricks, Manolescu (2015)</a> p.29</dd><dt>Catalogue</dt><dd>qt-thm-w-involutive-correction-terms-sandwich-the-ozsvath</dd><dt>First proved or stated (we believe)</dt><dd>Hendricks, Manolescu (2015), Involutive Heegaard Floer homology.</dd><dt>Convention</dt><dd>the minus flavour is given by its levels; the absolute grading is asserted to exist, raised by two as <code>c + 2</code> for the normalisation above; of the homotopy class of <code>ι</code> the representatives of degree zero are taken.</dd></dl><details><summary>Lean code <span class="count">46 lines</span></summary><pre><code>theorem lower_le_correctionTerm_le_upper (f : Flavour) (hf : f.levels = Set.Iio 0) :
+      (∃ deg : DegreeFamily, IsAbsoluteGrading deg ∧
+        ∀ (X : BasedThreeManifold) (s : X.SpinClass),
+          Manifold3.IsRationalHomologySphere (𝓡 3) X.carrier → SmoothEulerStructure.conj s = s →
+          ∀ n : FloerVertex X f s,
+            let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+              torus (Set.range ∘ n.diagram.upper)))
+              (n.diagram.spinGenerators s) × f.levels
+            ∃ (gr : T → ℤ) (c : ℚ), n.IsMinusGrading deg gr c) ∧
+      ∀ (X : BasedThreeManifold), Manifold3.IsRationalHomologySphere (𝓡 3) X.carrier →
+        ∀ s : X.SpinClass, SmoothEulerStructure.conj s = s →
+        (Nonempty (FloerVertex X f s) ∧
+          ∀ D : AnalyticDiagram X.orientation, D.inclusion D.basepoint = X.basepoint →
+            D.IsAdmissibleFor f s →
+              ∃ n : FloerVertex X f s, n.diagram = D) ∧
+        ∀ (deg : DegreeFamily), IsAbsoluteGrading deg →
+          ∀ (n : FloerVertex X f s),
+            let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+              torus (Set.range ∘ n.diagram.upper)))
+              (n.diagram.spinGenerators s) × f.levels
+            let U : Module.End (ZMod 2) (T →₀ ZMod 2) := n.chainU
+            let δ : Module.End (ZMod 2) (T →₀ ZMod 2) := n.chainDifferential
+            ∀ (gr : T → ℤ) (c : ℚ), n.IsMinusGrading deg gr c →
+              δ * δ = 0 ∧ U * δ = δ * U ∧ n.HasDegree deg n (-1) δ ∧
+              (∃ ι, IsConjugationInvolution n n ι ∧ n.HasDegree deg n 0 ι) ∧
+              ∀ ι : Module.End (ZMod 2) (T →₀ ZMod 2),
+                IsConjugationInvolution n n ι → n.HasDegree deg n 0 ι →
+                n.AreHomotopic n (ι ∘ₗ ι) LinearMap.id ∧
+                (Module.Free (Localization (Submonoid.powers (Polynomial.X : (ZMod 2)[X])))
+                    (Involutive.Localized U δ ι) ∧
+                  Module.finrank (Localization (Submonoid.powers (Polynomial.X : (ZMod 2)[X])))
+                    (Involutive.Localized U δ ι) = 2 ∧
+                  Module.Free (Localization (Submonoid.powers (Polynomial.X : (ZMod 2)[X])))
+                    ↥(Involutive.qLocalized U δ ι) ∧
+                  Module.finrank (Localization (Submonoid.powers (Polynomial.X : (ZMod 2)[X])))
+                    ↥(Involutive.qLocalized U δ ι) = 1 ∧
+                  Module.Free (Localization (Submonoid.powers (Polynomial.X : (ZMod 2)[X])))
+                    (Involutive.Localized U δ ι ⧸ Involutive.qLocalized U δ ι) ∧
+                  Module.finrank (Localization (Submonoid.powers (Polynomial.X : (ZMod 2)[X])))
+                    (Involutive.Localized U δ ι ⧸ Involutive.qLocalized U δ ι) = 1) ∧
+                ∃ dl d du : ℚ,
+                  Involutive.IsLowerCorrectionTerm U δ gr ι (c + 2) dl ∧
+                  HeegaardFloer.IsCorrectionTerm U δ gr (c + 2) d ∧
+                  Involutive.IsUpperCorrectionTerm U δ gr ι (c + 2) du ∧
+                  dl ≤ d ∧ d ≤ du :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let <code>f</code> be a flavour whose set of levels is exactly the set of negative integers. For a Floer vertex <code>n</code> of a based three-manifold <code>X</code> with Spin<sup>c</sup> structure <code>s</code>, let T be the set of pairs consisting of an intersection point of the two tori of its diagram that lies in <code>spinGenerators s</code> and a level of <code>f</code>. A minus grading of <code>n</code> for a degree family <code>deg</code> means an integer-valued function gr on T and a rational number c satisfying <code>IsMinusGrading</code>. A conjugation map on <code>n</code> means a map satisfying <code>IsConjugationInvolution</code> from <code>n</code> to itself. The theorem asserts two things.</p><p>First, there is a degree family satisfying <code>IsAbsoluteGrading</code> for which every Floer vertex, of every based rational homology three-sphere and every Spin<sup>c</sup> structure equal to its conjugate, has a minus grading.</p><p>Second, let <code>X</code> be any based three-manifold that is a rational homology sphere, and let <code>s</code> be any Spin<sup>c</sup> structure on it equal to its conjugate. At least one Floer vertex exists for <code>X</code>, <code>f</code> and <code>s</code>. Every analytic diagram for the orientation of <code>X</code> that has the basepoint of <code>X</code> and is admissible for <code>f</code> and <code>s</code> is the diagram of some Floer vertex. Now take any degree family satisfying <code>IsAbsoluteGrading</code>, any Floer vertex <code>n</code>, and any minus grading (gr, c) of <code>n</code>. The differential squares to zero, commutes with U, and has degree -1. A conjugation map of degree 0 on <code>n</code> exists.</p><p>For every conjugation map ι of degree 0 on <code>n</code>, the following also hold. (a) The composite of ι with itself is homotopic to the identity. (b) Let R be the localization of the polynomial ring over the field with two elements at the powers of its variable. Then <code>Involutive.Localized</code> is a free R-module of rank 2, its submodule <code>Involutive.qLocalized</code> is free of rank 1, and the quotient of the first by the second is free of rank 1. (c) There are rational numbers dl, d and du that are respectively a lower involutive correction term, a correction term and an upper involutive correction term, all taken with grading function gr and shift c + 2. These numbers satisfy dl ≤ d ≤ du.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/involutive-heegaard-floer.html">Hendricks–Manolescu involutive Heegaard Floer homology</a></li></ul></details></section><section id="HeegaardFloer.involutiveCorrectionTerms_homologyCobordism_invariant"><h2>homology cobordism invariance of the involutive correction terms</h2><p class="lean">statement <code>HeegaardFloer.involutiveCorrectionTerms_homologyCobordism_invariant</code></p><p><b>The involutive correction terms are invariant under homology cobordism.</b>  An integral homology sphere <code>Y</code> has one <code>Spin<sup>c</sup></code> structure, which equals its conjugate; its diagrams give complexes with finitely many generators, graded by integers in the normalisation with <code>HF⁻(S³)</code> topped in degree zero; conjugation maps <code>ι</code> of degree zero exist, square to the identity up to homotopy and are unique up to homotopy; <code>HFI⁻(Y)</code>, the homology of the mapping cone of <code>Q (1 + ι)</code>, is finitely generated over <code>F[U]</code>; the numbers <code>d̲</code>, <code>d</code>, <code>d̄</code> exist, and all three are zero for <code>Y = S³</code>; and homology cobordant <code>Y₀</code>, <code>Y₁</code> have the same <code>d̲</code> and the same <code>d̄</code>, whatever the diagrams and maps.</p><dl><dt>See more</dt><dd><a href="../s/hendricks-manolescu-involutive-heegaard-floer.html">Hendricks, Manolescu (2015)</a> p.5</dd><dt>Catalogue</dt><dd>qt-thm-w-homology-cobordism-invariance-of-the-involutive</dd><dt>First proved or stated (we believe)</dt><dd>Hendricks, Manolescu (2015), Involutive Heegaard Floer homology.</dd><dt>Convention</dt><dd>the absolute grading is asserted to exist, raised by two as <code>c + 2</code> for the normalisation above; of the homotopy class of <code>ι</code> the representatives of degree zero are taken; <code>d̲</code>, <code>d̄</code> are read in the localisation at <code>U</code>; minus flavour by its levels.</dd></dl><details><summary>Lean code <span class="count">74 lines</span></summary><pre><code>theorem involutiveCorrectionTerms_homologyCobordism_invariant (f : Flavour)
+    (hf : f.levels = Set.Iio 0) :
+      (∃ deg : DegreeFamily, IsAbsoluteGrading deg ∧
+        ∀ (X : BasedThreeManifold) (s : X.SpinClass),
+          Manifold3.IsIntegralHomologySphere (𝓡 3) X.carrier →
+          ∀ n : FloerVertex X f s,
+            let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+              torus (Set.range ∘ n.diagram.upper)))
+              (n.diagram.spinGenerators s) × f.levels
+            ∃ (gr : T → ℤ) (c : ℚ), n.IsMinusGrading deg gr c) ∧
+      (∀ X : BasedThreeManifold, Manifold3.IsIntegralHomologySphere (𝓡 3) X.carrier →
+        Nonempty (Unique X.SpinClass) ∧
+        ∀ s : X.SpinClass, SmoothEulerStructure.conj s = s ∧
+        (Nonempty (FloerVertex X f s) ∧
+          ∀ D : AnalyticDiagram X.orientation, D.inclusion D.basepoint = X.basepoint →
+            D.IsAdmissibleFor f s →
+              ∃ n : FloerVertex X f s, n.diagram = D) ∧
+        ∀ (deg : DegreeFamily), IsAbsoluteGrading deg →
+          ∀ (n : FloerVertex X f s),
+            let T := Set.Elem (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+              torus (Set.range ∘ n.diagram.upper)))
+              (n.diagram.spinGenerators s) × f.levels
+            let U : Module.End (ZMod 2) (T →₀ ZMod 2) := n.chainU
+            let δ : Module.End (ZMod 2) (T →₀ ZMod 2) := n.chainDifferential
+            ∀ (gr : T → ℤ) (c : ℚ), n.IsMinusGrading deg gr c →
+              Set.Finite (α := ↥(torus (Set.range ∘ n.diagram.lower) ∩
+                torus (Set.range ∘ n.diagram.upper))) (n.diagram.spinGenerators s) ∧
+              (∃ k : ℤ, c = k) ∧
+              δ * δ = 0 ∧ U * δ = δ * U ∧ n.HasDegree deg n (-1) δ ∧
+              (∃ ι, IsConjugationInvolution n n ι ∧ n.HasDegree deg n 0 ι) ∧
+              ∀ ι : Module.End (ZMod 2) (T →₀ ZMod 2),
+                IsConjugationInvolution n n ι → n.HasDegree deg n 0 ι →
+                n.AreHomotopic n (ι ∘ₗ ι) LinearMap.id ∧
+                (∀ ι', IsConjugationInvolution n n ι' →
+                  n.AreHomotopic n ι ι') ∧
+                Module.Finite (ZMod 2)[X] (Involutive.homology U δ ι) ∧
+                ∃ dl d du : ℚ,
+                  Involutive.IsLowerCorrectionTerm U δ gr ι (c + 2) dl ∧
+                  HeegaardFloer.IsCorrectionTerm U δ gr (c + 2) d ∧
+                  Involutive.IsUpperCorrectionTerm U δ gr ι (c + 2) du ∧
+                  (Nonempty (X.carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
+                      Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) →
+                    dl = 0 ∧ d = 0 ∧ du = 0)) ∧
+      ∀ (X₀ X₁ : BasedThreeManifold) (s₀ : X₀.SpinClass) (s₁ : X₁.SpinClass),
+        Manifold3.IsIntegralHomologySphere (𝓡 3) X₀.carrier →
+        Manifold3.IsIntegralHomologySphere (𝓡 3) X₁.carrier →
+        Manifold.AreHomologyCobordant ℤ X₀.orientation X₁.orientation →
+        ∀ (deg : DegreeFamily), IsAbsoluteGrading deg →
+          ∀ (n₀ : FloerVertex X₀ f s₀) (n₁ : FloerVertex X₁ f s₁),
+            let T₀ := Set.Elem (α := ↥(torus (Set.range ∘ n₀.diagram.lower) ∩
+              torus (Set.range ∘ n₀.diagram.upper)))
+              (n₀.diagram.spinGenerators s₀) × f.levels
+            let T₁ := Set.Elem (α := ↥(torus (Set.range ∘ n₁.diagram.lower) ∩
+              torus (Set.range ∘ n₁.diagram.upper)))
+              (n₁.diagram.spinGenerators s₁) × f.levels
+            let U₀ : Module.End (ZMod 2) (T₀ →₀ ZMod 2) := n₀.chainU
+            let U₁ : Module.End (ZMod 2) (T₁ →₀ ZMod 2) := n₁.chainU
+            let δ₀ : Module.End (ZMod 2) (T₀ →₀ ZMod 2) := n₀.chainDifferential
+            let δ₁ : Module.End (ZMod 2) (T₁ →₀ ZMod 2) := n₁.chainDifferential
+            ∀ (gr₀ : T₀ → ℤ) (c₀ : ℚ) (ι₀ : Module.End (ZMod 2) (T₀ →₀ ZMod 2))
+              (gr₁ : T₁ → ℤ) (c₁ : ℚ) (ι₁ : Module.End (ZMod 2) (T₁ →₀ ZMod 2)),
+            n₀.IsMinusGrading deg gr₀ c₀ → IsConjugationInvolution n₀ n₀ ι₀ →
+            n₀.HasDegree deg n₀ 0 ι₀ →
+            n₁.IsMinusGrading deg gr₁ c₁ → IsConjugationInvolution n₁ n₁ ι₁ →
+            n₁.HasDegree deg n₁ 0 ι₁ →
+              (∀ d₀ d₁,
+                Involutive.IsLowerCorrectionTerm U₀ δ₀ gr₀ ι₀ (c₀ + 2) d₀ →
+                Involutive.IsLowerCorrectionTerm U₁ δ₁ gr₁ ι₁ (c₁ + 2) d₁ →
+                  d₀ = d₁) ∧
+              ∀ d₀ d₁,
+                Involutive.IsUpperCorrectionTerm U₀ δ₀ gr₀ ι₀ (c₀ + 2) d₀ →
+                Involutive.IsUpperCorrectionTerm U₁ δ₁ gr₁ ι₁ (c₁ + 2) d₁ →
+                  d₀ = d₁ :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let <code>f</code> be a flavour whose set of levels is exactly the set of negative integers. For a Floer vertex <code>n</code> of a based three-manifold <code>X</code> with Spin<sup>c</sup> structure <code>s</code>, let T be the set of pairs consisting of an intersection point of the two tori of its diagram that lies in <code>spinGenerators s</code> and a level of <code>f</code>. A minus grading of <code>n</code> for a degree family <code>deg</code> means an integer-valued function gr on T and a rational number c satisfying <code>IsMinusGrading</code>. A conjugation map on <code>n</code> means a map satisfying <code>IsConjugationInvolution</code> from <code>n</code> to itself. The theorem asserts three things.</p><p>First, there is a degree family satisfying <code>IsAbsoluteGrading</code> for which every Floer vertex, of every based integral homology three-sphere and every Spin<sup>c</sup> structure on it, has a minus grading.</p><p>Second, let <code>X</code> be any based three-manifold that is an integral homology sphere. Then <code>X</code> has exactly one Spin<sup>c</sup> structure. Every Spin<sup>c</sup> structure <code>s</code> on <code>X</code> equals its conjugate, and at least one Floer vertex exists for <code>X</code>, <code>f</code> and <code>s</code>. Every analytic diagram for the orientation of <code>X</code> that has the basepoint of <code>X</code> and is admissible for <code>f</code> and <code>s</code> is the diagram of some Floer vertex. Now take any degree family satisfying <code>IsAbsoluteGrading</code>, any Floer vertex <code>n</code>, and any minus grading (gr, c) of <code>n</code>. The set <code>spinGenerators s</code> of the diagram is finite, and c is an integer. The differential squares to zero, commutes with U, and has degree -1. A conjugation map of degree 0 on <code>n</code> exists.</p><p>For every conjugation map ι of degree 0 on <code>n</code>, the following also hold. (a) The composite of ι with itself is homotopic to the identity. (b) The map ι is homotopic to every conjugation map on <code>n</code>, of whatever degree. (c) The module <code>Involutive.homology</code> of U, the differential and ι is finitely generated over the polynomial ring in one variable over the field with two elements. (d) There are rational numbers dl, d and du that are respectively a lower involutive correction term, a correction term and an upper involutive correction term, all taken with grading function gr and shift c + 2. If <code>X</code> is diffeomorphic to the unit sphere in four-dimensional Euclidean space, these three numbers are all zero.</p><p>Third, let X₀ and X₁ be based three-manifolds that are integral homology spheres, with any Spin<sup>c</sup> structures, and suppose that with their orientations they are homology cobordant over the integers. Take any degree family satisfying <code>IsAbsoluteGrading</code>, any Floer vertex for each manifold with its Spin<sup>c</sup> structure, any minus grading of each vertex, and any conjugation map of degree 0 on each vertex. Let c₀ and c₁ be the rational numbers in the two minus gradings, and take correction terms with shifts c₀ + 2 and c₁ + 2 respectively. Then any lower involutive correction term for the first vertex equals any lower involutive correction term for the second. Likewise, any upper involutive correction term for the first vertex equals any upper involutive correction term for the second.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/involutive-heegaard-floer.html">Hendricks–Manolescu involutive Heegaard Floer homology</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

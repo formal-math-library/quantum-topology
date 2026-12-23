@@ -1,0 +1,14 @@
+import Canon.AlgebraicTopology.Quasicategory.Basic
+import Canon.AlgebraicTopology.Quasicategory.CommMon
+import Canon.AlgebraicTopology.Quasicategory.GeometricRealization
+import Canon.CategoryTheory.InfinityTwo.Basic
+import Canon.InfinityCat.FullyFaithful
+import Canon.InfinityCat.UnitTransformation
+import Mathlib.AlgebraicTopology.Quasicategory.Basic
+import Mathlib.Data.ENat.Defs
+import Canon.CategoryTheory.InfinityOne.Spaces
+import Canon.InfinityFoundations.HomotopyEquivalence
+
+namespace HT.Witnesses.AlgebraicGeometry.Spectral.AbelianVariety.ForgetfulComparison
+
+end HT.Witnesses.AlgebraicGeometry.Spectral.AbelianVariety.ForgetfulComparison

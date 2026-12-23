@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Bicategory.LocalIdempotentCompletion</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Bicategory.LocalIdempotentCompletion</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CategoryTheory/Bicategory/LocalIdempotentCompletion.lean">Lean file</a></p><section id="CategoryTheory.Bicategory.LocalIdempotentCompletion.bicategory"><h2>The local idempotent completion (hom-wise Karoubi envelope) of a bicategory</h2><p class="lean">definition <code>CategoryTheory.Bicategory.LocalIdempotentCompletion.bicategory</code></p><p>The idempotent completion of a bicategory <code>B</code>: the bicategory with the objects of <code>B</code> in which the category of 1-morphisms from <code>a</code> to <code>b</code> is the Karoubi envelope of the category of 1-morphisms of <code>B</code> from <code>a</code> to <code>b</code>.</p><p>A 1-morphism is a 1-morphism <code>f</code> of <code>B</code> with an idempotent 2-morphism <code>e : f ⟶ f</code>. A 2-morphism from <code>(f, e)</code> to <code>(f&#x27;, e&#x27;)</code> is a 2-morphism <code>φ : f ⟶ f&#x27;</code> of <code>B</code> with <code>e ≫ φ ≫ e&#x27; = φ</code>; vertical composition is that of <code>B</code>, and the identity 2-morphism of <code>(f, e)</code> is <code>e</code>. The identity 1-morphism of <code>a</code> is <code>(𝟙 a, 𝟙)</code>. The composite of <code>(f, e)</code> and <code>(g, e&#x27;)</code> is <code>f ≫ g</code> with the horizontal composite <code>e ▷ g ≫ f ◁ e&#x27;</code> of the idempotents, and 2-morphisms are whiskered by composing them horizontally with the idempotent of the 1-morphism. The associators and the unitors are those of <code>B</code>, composed with the idempotents.</p><dl><dt>See more</dt><dd><a href="../s/muger-subfactors-categories-i.html">Muger (2003)</a> p.6</dd><dt>Convention</dt><dd>composition is written in diagrammatic order, so that <code>f ≫ g</code> is the composite that the source writes <code>g ∘ f</code>; the condition <code>e ≫ φ ≫ e&#x27; = φ</code> on a 2-morphism is that of Mathlib's <code>Karoubi</code> and is equivalent to <code>e ≫ φ = φ = φ ≫ e&#x27;</code>.</dd></dl><details><summary>Lean code <span class="count">67 lines</span></summary><pre><code>instance LocalIdempotentCompletion.bicategory :
+    Bicategory.{w, max v w} (LocalIdempotentCompletion B) where
+  Hom a b := Karoubi (as a ⟶ as b)
+  id a := (toKaroubi (as a ⟶ as a)).obj (𝟙 (as a))
+  comp P Q := karoubiHComp P Q
+  homCategory _ _ := inferInstance
+  whiskerLeft P _ _ φ := ⟨hcomp₂ P.p φ.f, by simp only [karoubiHComp, hcomp₂_comp_hcomp₂,
+      Karoubi.idem, Karoubi.comp_p, Karoubi.p_comp]⟩
+  whiskerRight φ Q := ⟨hcomp₂ φ.f Q.p, by simp only [karoubiHComp, hcomp₂_comp_hcomp₂,
+      Karoubi.comp_p, Karoubi.idem, Karoubi.p_comp]⟩
+  associator P Q R :=
+    { hom := ⟨hcomp₂ (hcomp₂ P.p Q.p) R.p ≫ (α_ P.X Q.X R.X).hom, by simp only [karoubiHComp,
+        Category.assoc, associator_hom_hcomp₂, hcomp₂_comp_hcomp₂_assoc, hcomp₂_comp_hcomp₂,
+        Karoubi.idem]⟩
+      inv := ⟨hcomp₂ P.p (hcomp₂ Q.p R.p) ≫ (α_ P.X Q.X R.X).inv, by simp only [karoubiHComp,
+          Category.assoc, associator_inv_hcomp₂, hcomp₂_comp_hcomp₂_assoc, Karoubi.idem,
+          hcomp₂_comp_hcomp₂]⟩
+      hom_inv_id := by ext; simp only [karoubiHComp, Karoubi.comp_f, Category.assoc,
+          associator_hom_hcomp₂_assoc, Iso.hom_inv_id, Category.comp_id, hcomp₂_comp_hcomp₂,
+          Karoubi.idem, Karoubi.id_f]
+      inv_hom_id := by ext; simp only [karoubiHComp, Karoubi.comp_f, Category.assoc,
+          associator_inv_hcomp₂_assoc, Iso.inv_hom_id, Category.comp_id, hcomp₂_comp_hcomp₂,
+          Karoubi.idem, Karoubi.id_f] }
+  leftUnitor P :=
+    { hom := ⟨(λ_ P.X).hom ≫ P.p, by simp only [karoubiHComp, toKaroubi_obj_X,
+        toKaroubi_obj_p, id_hcomp₂, Category.assoc, Karoubi.idem, Iso.inv_hom_id_assoc]⟩
+      inv := ⟨P.p ≫ (λ_ P.X).inv, by simp only [karoubiHComp, toKaroubi_obj_X,
+          toKaroubi_obj_p, id_hcomp₂, Category.assoc, Iso.inv_hom_id_assoc, Karoubi.idem_assoc]⟩
+      hom_inv_id := by ext; simp only [karoubiHComp, toKaroubi_obj_X, toKaroubi_obj_p,
+          Karoubi.comp_f, Category.assoc, Karoubi.idem_assoc, Karoubi.id_f, id_hcomp₂]
+      inv_hom_id := by ext; simp only [karoubiHComp, toKaroubi_obj_X, toKaroubi_obj_p,
+          Karoubi.comp_f, Category.assoc, Iso.inv_hom_id_assoc, Karoubi.idem, Karoubi.id_f] }
+  rightUnitor P :=
+    { hom := ⟨(ρ_ P.X).hom ≫ P.p, by simp only [karoubiHComp, toKaroubi_obj_X,
+        toKaroubi_obj_p, hcomp₂_id_unit, Category.assoc, Karoubi.idem, Iso.inv_hom_id_assoc]⟩
+      inv := ⟨P.p ≫ (ρ_ P.X).inv, by simp only [karoubiHComp, toKaroubi_obj_X,
+          toKaroubi_obj_p, hcomp₂_id_unit, Category.assoc, Iso.inv_hom_id_assoc,
+          Karoubi.idem_assoc]⟩
+      hom_inv_id := by ext; simp only [karoubiHComp, toKaroubi_obj_X, toKaroubi_obj_p,
+          Karoubi.comp_f, Category.assoc, Karoubi.idem_assoc, Karoubi.id_f, hcomp₂_id_unit]
+      inv_hom_id := by ext; simp only [karoubiHComp, toKaroubi_obj_X, toKaroubi_obj_p,
+          Karoubi.comp_f, Category.assoc, Iso.inv_hom_id_assoc, Karoubi.idem, Karoubi.id_f] }
+  whiskerLeft_id _ _ := by ext; simp only [karoubiHComp, Karoubi.id_f]
+  whiskerLeft_comp _ _ _ _ _ _ := by ext; simp only [karoubiHComp, Karoubi.comp_f,
+      hcomp₂_comp_hcomp₂, Karoubi.idem]
+  id_whiskerLeft _ := by ext; simp only [karoubiHComp, toKaroubi_obj_X, toKaroubi_obj_p,
+      id_hcomp₂, Karoubi.comp_f, Karoubi.comp_p_assoc, Category.assoc, Karoubi.p_comp_assoc]
+  comp_whiskerLeft _ _ _ _ _ := by ext; simp only [karoubiHComp, Karoubi.comp_f,
+      hcomp₂_comp_hcomp₂_assoc, Karoubi.idem, hcomp₂_comp_hcomp₂, Karoubi.comp_p, Category.assoc,
+      associator_hom_hcomp₂_assoc, Iso.hom_inv_id, Category.comp_id, Karoubi.p_comp]
+  id_whiskerRight _ _ := by ext; simp only [karoubiHComp, Karoubi.id_f]
+  comp_whiskerRight _ _ _ := by ext; simp only [karoubiHComp, Karoubi.comp_f, hcomp₂_comp_hcomp₂,
+      Karoubi.idem]
+  whiskerRight_id _ := by ext; simp only [karoubiHComp, toKaroubi_obj_X, toKaroubi_obj_p,
+      hcomp₂_id_unit, Karoubi.comp_f, Karoubi.comp_p_assoc, Category.assoc, Karoubi.p_comp_assoc]
+  whiskerRight_comp _ _ _ := by ext; simp only [karoubiHComp, Karoubi.comp_f,
+      hcomp₂_comp_hcomp₂_assoc, hcomp₂_comp_hcomp₂, Karoubi.comp_p, Karoubi.idem, Category.assoc,
+      associator_inv_hcomp₂_assoc, Iso.inv_hom_id, Category.comp_id, Karoubi.p_comp]
+  whisker_assoc _ _ _ _ _ := by ext; simp only [karoubiHComp, Karoubi.comp_f,
+      hcomp₂_comp_hcomp₂_assoc, Karoubi.idem, hcomp₂_comp_hcomp₂, Karoubi.comp_p, Category.assoc,
+      associator_hom_hcomp₂_assoc, Iso.hom_inv_id, Category.comp_id, Karoubi.p_comp]
+  whisker_exchange _ _ := by ext; simp only [karoubiHComp, Karoubi.comp_f, hcomp₂_comp_hcomp₂,
+      Karoubi.p_comp, Karoubi.comp_p]
+  pentagon _ _ _ _ := by ext; simp only [karoubiHComp, hcomp₂_comp_left, hcomp₂_comp_right,
+      Karoubi.comp_f, Category.assoc, associator_hom_hcomp₂_assoc, hcomp₂_comp_hcomp₂_assoc,
+      hcomp₂_comp_hcomp₂, Karoubi.idem, associator_hom_whiskerRight_hcomp₂_assoc, pentagon]
+  triangle P Q := by ext; exact triangle_hcomp₂_of_idem P.p Q.p P.idem Q.idem</code></pre></details><details><summary>In English</summary><p>Arguments: a type B in universe u (implicit), and an instance argument giving B a bicategory structure. In that structure the 1-morphisms a ⟶ b lie in some universe v and the 2-morphisms in some universe w. Composition of 1-morphisms is written diagrammatically: f ≫ g means first f : a ⟶ b, then g : b ⟶ c. The type LocalIdempotentCompletion B is, by definition, B itself: a renamed copy. The map <code>as</code> from it to B is the identity. This declaration is an instance: it puts a bicategory structure on this copy. In that structure the 1-morphisms lie in universe max v w and the 2-morphisms in universe w. Its data are as follows. Background: the Karoubi envelope of a category C. Its objects are pairs (X, p), where X is an object of C and p : X ⟶ X satisfies p ≫ p = p. A morphism (X, p) ⟶ (Y, q) is a morphism f : X ⟶ Y of C with f = p ≫ f ≫ q. Composition is composition in C. The identity of (X, p) is p, not 𝟙 X. The functor toKaroubi sends X to (X, 𝟙 X). Helper hcomp₂: given 2-morphisms η : f ⟶ f' (between 1-morphisms a ⟶ b) and θ : g ⟶ g' (between 1-morphisms b ⟶ c), hcomp₂ η θ is the 2-morphism f ≫ g ⟶ f' ≫ g' equal to (η whiskered on the right by g) followed by (θ whiskered on the left by f'). That is, one first applies η ▷ g and then f' ◁ θ. Helper karoubiHComp: it sends P = (X, p), an object of the Karoubi envelope of (a ⟶ b), and Q = (Y, q), an object of the Karoubi envelope of (b ⟶ c), to the pair (X ≫ Y, hcomp₂ p q). This is an object of the Karoubi envelope of (a ⟶ c); idempotence of hcomp₂ p q is proved. The structure:</p><ul><li>Objects: the elements of B.</li><li>1-morphisms a ⟶ b: the objects of the Karoubi envelope of the hom category a ⟶ b of B.</li></ul><ul><li>2-morphisms, together with their identities and vertical composition: those of that Karoubi envelope (the homCategory field is the Karoubi category structure). So a 2-morphism (X, p) ⟶ (X', p') is a 2-cell φ : X ⟶ X' of B with φ = p ≫ φ ≫ p', and the identity 2-morphism of (X, p) is p.</li></ul><ul><li>Identity 1-morphism on a: (𝟙 a, identity 2-cell of 𝟙 a).</li><li>Composite of P : a ⟶ b and Q : b ⟶ c: karoubiHComp P Q.</li><li>Left whiskering of P = (X, p) with φ : (Y, q) ⟶ (Y', q'): the 2-cell hcomp₂ p φ, which is (p ▷ Y) followed by (X ◁ φ).</li></ul><ul><li>Right whiskering of φ : (X, p) ⟶ (X', p') with Q = (Y, q): the 2-cell hcomp₂ φ q, which is (φ ▷ Y) followed by (X' ◁ q).</li></ul><ul><li>Associator at P = (X, p), Q = (Y, q), R = (Z, r). Forward: hcomp₂ (hcomp₂ p q) r, followed by the associator (X ≫ Y) ≫ Z ⟶ X ≫ (Y ≫ Z) of B. Inverse: hcomp₂ p (hcomp₂ q r), followed by the inverse associator of B.</li></ul><ul><li>Left unitor at P = (X, p). Forward: the left unitor 𝟙 a ≫ X ⟶ X of B, followed by p. Inverse: p, followed by the inverse left unitor of B.</li></ul><ul><li>Right unitor at P = (X, p). Forward: the right unitor X ≫ 𝟙 b ⟶ X of B, followed by p. Inverse: p, followed by the inverse right unitor of B.</li></ul><p>For each of these 2-cells it is proved that it is a morphism in the Karoubi envelope. It is also proved that the forward and inverse maps compose to the Karoubi identities, and that all the bicategory laws hold: the whiskering identity and composition laws, whisker associativity, the interchange law, the pentagon and the triangle. What a reader might expect and the Lean does not give:</p><ul><li>Objects are not changed; only the hom categories are completed.</li><li>The structure maps are not the bare coherence cells of B. Each is composed with the relevant idempotents, because identities in the Karoubi envelope are the idempotents themselves.</li></ul><ul><li>Nothing is stated here about idempotents splitting in the new bicategory, and no universal property is stated.</li></ul><ul><li>The universes are fixed as described: 1-morphisms in max v w, 2-morphisms in w.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.KacMoody.IdempotentCompletion.html#KacMoody.U.idempotentCompletion">Graded local idempotent completion of the additive, grading-shifted closure of the categorified quantum group U</a> <code>KacMoody.U.idempotentCompletion</code></li><li><a href="../d/Canon.KacMoody.IdempotentCompletion.html#KacMoody.U.completedHom">Hom category between two weights in the completed categorified quantum group</a> <code>KacMoody.U.completedHom</code></li><li><a href="../d/Canon.FoamCategories.Sl2.QuantumSl.html#FoamCat.Sl2.UdotSl">Idempotent-completed categorified sl<sub>m</sub> (a "U-dot" 2-category), bundled as a k-linear 2-category</a> <code>FoamCat.Sl2.UdotSl</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

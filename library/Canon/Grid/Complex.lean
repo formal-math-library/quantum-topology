@@ -1,0 +1,103 @@
+/-
+The grid complex of a grid diagram: its differential, Maslov grading and Alexander filtration,
+following Manolescu, Ozsváth, Szabó and Thurston, *On combinatorial link Floer homology*.
+-/
+import Canon.Grid.Grading
+import Canon.Grid.Homology
+import Canon.Grid.Rect
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.LinearAlgebra.Span.Defs
+
+/-!
+# The grid complex
+
+Let `G` be a grid diagram of grid number `n` and `k` a commutative ring. The polynomial ring
+`k[U_1, …, U_n]` is `MvPolynomial (Fin n) k`, the variable `MvPolynomial.X i` being the one
+attached to the `O` of column `i`. The grid complex `C⁻(G)` is the free module over this ring with
+basis the grid states, that is, `Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k`: the state `x` is
+the basis vector `Finsupp.single x 1`, and `U^m · x` is `Finsupp.single x (MvPolynomial.monomial m 1)`.
+
+## Main definitions
+
+* `Grid.Diagram.differential`: the signed count of empty rectangles on `C⁻(G)`.
+* `Grid.Diagram.gridDifferential`: the differential `∂⁻` of `C⁻(G)`, which is this count for the
+  signs of a sign assignment, and for any signs when `2 = 0` in `k`.
+* `Grid.Diagram.maslovPiece`: the summand `C⁻_d(G)` of Maslov grading `d`.
+* `Grid.Diagram.alexanderFiltration`: the level `F_s(C⁻(G))` of the Alexander filtration.
+-/
+
+namespace Grid
+
+namespace Diagram
+
+variable {n : ℕ}
+
+/-- The signed count of empty rectangles on the grid complex `C⁻(G)` over `k[U_1, …, U_n]`, for
+a function `S` giving a sign to every empty rectangle: the linear map over the polynomial ring
+sending a grid state `x` to the sum, over all empty rectangles `r` starting at `x`, of
+`S(r) · U_1^{O_1(r)} ⋯ U_n^{O_n(r)} · y`, where `y` is the state at which `r` ends and `O_i(r)`,
+which is `0` or `1`, is the number of times the `O` of column `i` appears in `r`. -/
+noncomputable def differential (G : Diagram n) (k : Type*) [CommRing k] (S : EmptyRectB n → ℤˣ) :
+    (Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k) →ₗ[MvPolynomial (Fin n) k]
+      (Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k) :=
+  Finsupp.linearCombination (MvPolynomial (Fin n) k) fun x =>
+    ∑ r ∈ Finset.univ.filter (fun r : EmptyRectB n => r.src = x),
+      Finsupp.single r.tgt
+        ((((S r : ℤˣ) : ℤ) : MvPolynomial (Fin n) k) *
+          ∏ i : Fin n, (MvPolynomial.X i : MvPolynomial (Fin n) k) ^
+            (r.rect.chain (i, G.O i)).toNat)
+
+/-- The differential `∂⁻_S` of the grid complex `C⁻(G)` over `k[U_1, …, U_n]`, with signs `S`:
+the endomorphism, linear over the polynomial ring, sending a grid state `x` to the sum, over all
+empty rectangles `r` starting at `x`, of `S(r) · U_1^{O_1(r)} ⋯ U_n^{O_n(r)} · y`, where `y` is
+the state at which `r` ends and `O_i(r)`, which is `0` or `1`, is the number of times the `O` of
+column `i` appears in `r`.  The signs `S` are those of a sign assignment; when `2 = 0` in `k`, as
+in the field with two elements, they play no role and may be arbitrary, for instance the constant
+function `1`, and this is the differential `∂⁻` of the source over that field.
+
+For signs that are not those of a sign assignment, over a ring in which `2 ≠ 0`, the signed count
+of rectangles `G.differential k S` need not square to zero; there the differential is taken to be
+zero.
+
+See more: most-combinatorial-link-floer p.3
+See more: most-combinatorial-link-floer p.26
+Convention: for signs `S` that are neither used with `2 = 0` in `k` (the source's field with two elements) nor the sign function of a sign assignment (the source's integers), outside the source's domain, the map is zero; `k` is any commutative ring; `U_i` belongs to the `O` of column `i`. -/
+noncomputable def gridDifferential (G : Diagram n) (k : Type*) [CommRing k]
+    (S : EmptyRectB n → ℤˣ) :
+    (Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k) →ₗ[MvPolynomial (Fin n) k]
+      (Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k) :=
+  open Classical in if IsSignFunction k S then G.differential k S else 0
+
+/-- The summand `C⁻_d(G)` of Maslov grading `d` of the grid complex: the `k`-submodule generated
+by the elements `U_1^{m_1} ⋯ U_n^{m_n} · x`, for `x` a grid state and `m` a family of exponents
+with `M(x) - 2 (m_1 + ⋯ + m_n) = d`. So a grid state `x` lies in grading `M(x)`, the constants
+of the polynomial ring in grading `0` and every variable `U_i` in grading `-2`.
+
+See more: most-combinatorial-link-floer p.6 -/
+noncomputable def maslovPiece (G : Diagram n) (k : Type*) [CommRing k] (d : ℤ) :
+    Submodule k (Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k) :=
+  Submodule.span k
+    {c | ∃ (x : Equiv.Perm (Fin n)) (m : Fin n →₀ ℕ),
+      G.maslov x - 2 * ∑ i, (m i : ℤ) = d ∧ c = Finsupp.single x (MvPolynomial.monomial m 1)}
+
+/-- The level `F_s(C⁻(G))` of the Alexander filtration of the grid complex, for `s` a family of
+rational numbers indexed by the components of the link of `G`: the submodule over the polynomial
+ring generated by the elements `U_1^{m_1} ⋯ U_n^{m_n} · x` whose filtration level is at most `s`.
+The filtration level of such an element is `A(x) - ∑ m_i · g(i)`, where `g(i)` is the basis vector
+of the component on which the `O` of column `i` lies; so its coordinate at a component `c` is
+`A_c(x)` minus the sum of the exponents `m_i` over the columns `i` of `c`, and `s ≤ t` means
+`s c ≤ t c` for every component `c`.
+
+See more: most-combinatorial-link-floer p.7
+See more: most-combinatorial-link-floer p.5 -/
+noncomputable def alexanderFiltration (G : Diagram n) (k : Type*) [CommRing k] (s : G.Component → ℚ) :
+    Submodule (MvPolynomial (Fin n) k) (Equiv.Perm (Fin n) →₀ MvPolynomial (Fin n) k) :=
+  Submodule.span (MvPolynomial (Fin n) k)
+    {c | ∃ (x : Equiv.Perm (Fin n)) (m : Fin n →₀ ℕ),
+      (∀ comp : G.Component, G.alexander x comp - ∑ i ∈ G.columns comp, (m i : ℚ) ≤ s comp) ∧
+        c = Finsupp.single x (MvPolynomial.monomial m 1)}
+
+end Diagram
+
+end Grid

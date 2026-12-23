@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.Spectrum.Symmetric.StableHomotopyCategory
+
+namespace HT.Witnesses.AlgebraicTopology.Spectrum.Symmetric.StableHomotopyCategory
+
+end HT.Witnesses.AlgebraicTopology.Spectrum.Symmetric.StableHomotopyCategory

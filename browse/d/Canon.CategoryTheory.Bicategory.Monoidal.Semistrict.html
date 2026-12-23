@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Bicategory.Monoidal.Semistrict</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Bicategory.Monoidal.Semistrict</h1><p class="quiet">16 declarations. <a href="../../library/Canon/CategoryTheory/Bicategory/Monoidal/Semistrict.lean">Lean file</a></p><section id="Equiv.Perm.deleteLetter"><h2>deletion of a letter from a permutation</h2><p class="lean">definition <code>Equiv.Perm.deleteLetter</code></p><p>The deletion <code>d<sub>k</sub> : Σₙ₊₁ → Σₙ</code>: erase the letter <code>k</code> from the one-line word of <code>σ</code> and close up (positions <code>≠ σ⁻¹ k</code> to letters <code>≠ k</code>, renumbered monotonically). Not a group homomorphism: it is the face map of the crossed simplicial group <code>Σ<sub>•</sub></code>.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, p. 120, prose (recalled before Lemma 2.31).</dd><dt>Catalogue</dt><dd>qt-not-deletion-homomorphism-on-symmetric-groups.</dd></dl><pre><code>def deleteLetter {n : ℕ} (k : Fin (n + 1)) (σ : Perm (Fin (n + 1))) : Perm (Fin n) :=
+  (finSuccAboveEquiv (σ.symm k)).trans &lt;|
+    (σ.subtypeEquiv (p := (· ≠ σ.symm k)) (q := (· ≠ k))
+      fun _ =&gt; not_congr σ.eq_symm_apply).trans (finSuccAboveEquiv k).symm</code></pre><details><summary>In English</summary><p>Let n be a natural number, let k be an element of Fin (n + 1), and let σ be a permutation of Fin (n + 1). This defines a permutation of Fin n. It is obtained by restricting σ to a bijection from the elements different from σ⁻¹(k) to the elements different from k. Both of these sets are identified with Fin n by the order-preserving renumbering that skips the omitted element.</p></details></section><section id="Equiv.Perm.blockSlotMap"><h2>block permutation from slots to letters</h2><p class="lean">definition <code>Equiv.Perm.blockSlotMap</code></p><p>The map from slots to letters of the blocks <code>m</code> laid out in the order given by <code>σ</code>: slot <code>k</code> of the <code>j</code>-th block, which has size <code>m (σ j)</code>, goes to the letter <code>τ (σ j) k</code> of block <code>σ j</code>.  This indexing convention is inverse to that of operadic composition: the permutation is <code>(σ⁻¹ ∘ (τ₀⁻¹, …, τₙ₋₁⁻¹))⁻¹</code>.</p><pre><code>def blockSlotMap {n : ℕ} (m : Fin n → ℕ) (σ : Perm (Fin n)) (τ : ∀ i, Perm (Fin (m i))) :
+    Perm (Fin (∑ i, m i)) :=
+  (finCongr (Equiv.sum_comp σ m)).symm.trans &lt;| finSigmaFinEquiv.symm.trans &lt;|
+    (Equiv.sigmaCongrRight fun j =&gt; τ (σ j)).trans &lt;|
+      (Equiv.sigmaCongrLeft (β := fun i =&gt; Fin (m i)) σ).trans finSigmaFinEquiv</code></pre><details><summary>In English</summary><p>Let n be a natural number, let m assign a natural number m(i) to each i in Fin n, let σ be a permutation of Fin n, and let τ(i) be a permutation of Fin (m(i)) for each i in Fin n. This defines a permutation of Fin N, where N is the sum of all the m(i). On the source side, Fin N is divided into consecutive blocks indexed by j in Fin n, where the j-th block has size m(σ(j)). On the target side, Fin N is divided into consecutive blocks indexed by i in Fin n, where the i-th block has size m(i). The permutation sends the element at position t of source block j to the element at position τ(σ(j))(t) of target block σ(j).</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.Semistrict.html#Equiv.Perm.partialComp">partial composition of permutations</a> <code>Equiv.Perm.partialComp</code></li></ul></details></section><section id="Equiv.Perm.sumOneRight"><h2>extension of a permutation by a fixed last letter</h2><p class="lean">definition <code>Equiv.Perm.sumOneRight</code></p><p>The permutation <code>σ ⊔ id ∈ Σₙ₊₁</code>, fixing the last letter.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, p. 125, prose.</dd><dt>Catalogue</dt><dd>qt-con-tensoring-an-unbiased-string-diagram-with-an-object.</dd></dl><pre><code>abbrev sumOneRight {n : ℕ} (σ : Perm (Fin n)) : Perm (Fin (n + 1)) :=
+  finSumFinEquiv.permCongr (Equiv.sumCongr σ (1 : Perm (Fin 1)))</code></pre><details><summary>In English</summary><p>Let n be a natural number and let σ be a permutation of Fin n. This defines the permutation of Fin (n + 1) that acts as σ on the first n elements and fixes the last element.</p></details></section><section id="Equiv.Perm.partialComp"><h2>partial composition of permutations</h2><p class="lean">definition <code>Equiv.Perm.partialComp</code></p><p>The partial composition <code>σ ∘ᵢ τ ∈ Σₙ₊ₖ₋₁</code> of the associative operad: the block composition <code>σ ∘ (1, …, τ, …, 1)</code> with block sizes <code>(1, …, k, …, 1)</code> (<code>k</code> at <code>i</code>), transported along <code>1 + ⋯ + k + ⋯ + 1 = n + k - 1</code>. On one-line words it substitutes the word of <code>τ</code> for the letter <code>i</code> of the word of <code>σ</code>.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Remark 2.33.</dd><dt>Catalogue</dt><dd>qt-con-e-operad-2.</dd></dl><pre><code>def partialComp {n k : ℕ} (i : Fin n) (σ : Perm (Fin n)) (τ : Perm (Fin k)) :
+    Perm (Fin (n + k - 1)) :=
+  (finCongr (by
+      have := i.pos
+      rw [Finset.sum_update_of_mem (Finset.mem_univ _)]
+      simp only [Pi.one_apply, Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ_sdiff,
+        Fintype.card_fin, Finset.card_singleton]
+      omega : ∑ j, Function.update (1 : Fin n → ℕ) i k j = n + k - 1)).permCongr
+    (blockSlotMap (Function.update 1 i k) σ fun j =&gt;
+      if h : j = i then cast (by subst h; rw [Function.update_self]) τ
+      else cast (by rw [Function.update_of_ne h, Pi.one_apply]) (1 : Perm (Fin 1)))</code></pre><details><summary>In English</summary><p>Let n and k be natural numbers, let i be an element of Fin n, let σ be a permutation of Fin n, and let τ be a permutation of Fin k. This defines a permutation of Fin (n + k - 1). It is the permutation <a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.Semistrict.html#Equiv.Perm.blockSlotMap"><code>Equiv.Perm.blockSlotMap</code></a> for the block sizes that are k at index i and 1 at every other index, with σ as the permutation of the blocks. The permutation inside block i is τ, and the permutation inside every other block is the identity. The result is transported to Fin (n + k - 1) using the fact that the block sizes sum to n + k - 1. In one-line notation, this replaces the letter i in the word of σ by the word of τ, with the letters renumbered accordingly.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.Semistrict.html#CategoryTheory.Bicategory.GrayEInfinityOperad">E-infinity operad in strict 2-categories with cubical partial compositions</a> <code>CategoryTheory.Bicategory.GrayEInfinityOperad</code></li></ul></details></section><section id="CategoryTheory.Pseudofunctor.IsCubical"><h2>cubical pseudofunctor of two variables</h2><p class="lean">definition <code>CategoryTheory.Pseudofunctor.IsCubical</code></p><p>A homomorphism <code>F : A × B ⥤ᵖ C</code> is <i>cubical</i>: strictly unital, and the composition cell <code>F(f₁, g₁) ≫ F(f₂, g₂) ≅ F(f₁ ≫ f₂, g₁ ≫ g₂)</code> is an identity when <code>f₂</code> or <code>g₁</code> is an identity; so <code>(f ⊗ 1) ≫ (1 ⊗ g) = f ⊗ g</code>, while <code>(1 ⊗ g) ≫ (f ⊗ 1) ≅ f ⊗ g</code> may be non-trivial. Compare Schommer-Pries, Def. 2.26(3), pdf p. 144, where the cell is an identity if <code>f</code> or <code>g′</code> is an identity (here <code>f₂</code> or <code>g₁</code>); this is the cubical, not the opcubical, hand. Strict unitality is a clause of our own (after Gordon–Power–Street), carried on its own, not printed in that sentence; Remark 2.33 uses the word and defines nothing. Two-variable only; the <code>n</code>-ary notion for <code>⊗ⁿ</code> is not covered.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Remark 2.33.</dd><dt>Catalogue</dt><dd>qt-con-gray-tensor-product.</dd></dl><pre><code>def IsCubical (F : A × B ⥤ᵖ C) : Prop :=
+  (∀ x, ∃ e, F.mapId x = eqToIso e) ∧
+  (∀ {a a' b b' b'' : _} (f : a ⟶ a') (g₁ : b ⟶ b') (g₂ : b' ⟶ b''),
+    ∃ e, F.mapComp (f ×ₘ g₁) (𝟙 a' ×ₘ g₂) = eqToIso e) ∧
+  (∀ {a a' a'' b b' : _} (f₁ : a ⟶ a') (f₂ : a' ⟶ a'') (g : b ⟶ b'),
+    ∃ e, F.mapComp (f₁ ×ₘ 𝟙 b) (f₂ ×ₘ g) = eqToIso e)</code></pre><details><summary>In English</summary><p>Let A, B and C be bicategories, and let F be a pseudofunctor from the product A × B to C. F is cubical if the following three conditions hold. First, for every object x of A × B, the unit comparison isomorphism between F(1<sub>x</sub>) and the identity of F(x) is the canonical isomorphism coming from an equality of these 1-cells. Second, for all 1-cells f : a ⟶ a' in A and g₁ : b ⟶ b', g₂ : b' ⟶ b'' in B, the composition comparison isomorphism of F at (f, g₁) followed by (1<sub>a'</sub>, g₂) is the canonical isomorphism coming from an equality of its source and target. Third, for all 1-cells f₁ : a ⟶ a', f₂ : a' ⟶ a'' in A and g : b ⟶ b' in B, the composition comparison isomorphism of F at (f₁, 1<sub>b</sub>) followed by (f₂, g) is the canonical isomorphism coming from an equality of its source and target.</p></details></section><section id="CategoryTheory.Bicategory.GrayTensorProduct"><h2>Gray tensor product of two strict bicategories, given by a strict universal property for cubical pseudofunctors</h2><p class="lean">definition <code>CategoryTheory.Bicategory.GrayTensorProduct</code></p><p>A <i>Gray tensor product</i> of strict 2-categories <code>A</code>, <code>B</code>: a strict 2-category <code>A ⊗<sub>G</sub> B</code> with a cubical homomorphism <code>A × B ⥤ᵖ A ⊗<sub>G</sub> B</code> through which every cubical homomorphism into a strict 2-category factors by a unique strict 2-functor. This is the characterisation as a representing object for cubical homomorphisms, not the generators-and-relations construction; test objects <code>D</code> lie only in the same universes <code>(u, v, w)</code>. The symmetric monoidal closed structure (unit, associativity, symmetry, internal hom) is not carried here.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Remark 2.33.</dd><dt>Catalogue</dt><dd>qt-con-gray-tensor-product.</dd></dl><pre><code>structure GrayTensorProduct (A : Type u) [Bicategory.{w, v} A] [Bicategory.Strict A]
+    (B : Type u) [Bicategory.{w, v} B] [Bicategory.Strict B] where
+  /-- The 2-category `A ⊗_G B`. -/
+  carrier : Type u
+  [bicategory : Bicategory.{w, v} carrier]
+  [strict : Bicategory.Strict carrier]
+  /-- The universal cubical homomorphism. -/
+  univ : A × B ⥤ᵖ carrier
+  univ_isCubical : univ.IsCubical
+  /-- The strict 2-functor induced by a cubical homomorphism. -/
+  lift {D : Type u} [Bicategory.{w, v} D] [Bicategory.Strict D] (F : A × B ⥤ᵖ D) :
+    F.IsCubical → StrictPseudofunctor carrier D
+  univ_comp_lift {D : Type u} [Bicategory.{w, v} D] [Bicategory.Strict D] (F : A × B ⥤ᵖ D)
+    (hF : F.IsCubical) : univ.comp (lift F hF).toPseudofunctor = F
+  lift_unique {D : Type u} [Bicategory.{w, v} D] [Bicategory.Strict D]
+    (G G' : StrictPseudofunctor carrier D) :
+    univ.comp G.toPseudofunctor = univ.comp G'.toPseudofunctor → G = G'</code></pre><details><summary>In English</summary><p>Parameters. Fix universe levels u, v, w. Let A and B be types in universe u. Each carries a bicategory structure whose 1-cells live in universe v and whose 2-cells live in universe w. Each is also assumed to be a strict bicategory (the instance argument "Strict"). These instance arguments are the only assumptions. What is defined. A GrayTensorProduct of A and B is a structure of data (a type, not a proposition) with the following fields.</p><ul><li class="n">(1) carrier: a type in universe u.</li><li class="n">(2) A bicategory structure on carrier with the same universe levels for 1-cells and 2-cells, and a proof that this bicategory is strict.</li><li class="n">(3) univ: a pseudofunctor from the product bicategory A × B to carrier.</li><li class="n">(4) univ_isCubical: univ is cubical in the sense below.</li><li class="n">(5) lift: for every type D in universe u with a strict bicategory structure at the same levels, every pseudofunctor F from A × B to D, and every proof that F is cubical, a strict pseudofunctor lift(F) from carrier to D.</li><li class="n">(6) univ_comp_lift: for every such D and every cubical F, the composite pseudofunctor "first univ, then lift(F) regarded as a pseudofunctor" is equal to F. This is literal equality of pseudofunctors, including their unit and composition constraints.</li><li class="n">(7) lift_unique: for every such D and every two strict pseudofunctors G and G' from carrier to D, if "univ then G" equals "univ then G'" as pseudofunctors, then G = G'. The helper "cubical". For a pseudofunctor F from a product bicategory A × B to C, F is cubical when all three of the following hold.</li><li class="n">(a) For every object x of A × B, F's unit constraint at x is the isomorphism induced by an equality. That constraint is the invertible 2-cell from F(identity of x) to the identity of F(x). The condition is that some equality F(1<sub>x</sub>) = 1<sub>F x</sub> of 1-cells exists and the constraint equals the 2-isomorphism it induces.</li><li class="n">(b) Let f: a → a' be a 1-cell of A, and let g₁: b → b' and g₂: b' → b'' be 1-cells of B. Consider the composition constraint of F for the composable pair of product 1-cells (f, g₁) followed by (1<sub>a'</sub>, g₂). It goes from F of the composite to the composite of F(f, g₁) followed by F(1<sub>a'</sub>, g₂). The condition is that it is the isomorphism induced by some equality between these two 1-cells.</li><li class="n">(c) Let f₁: a → a' and f₂: a' → a'' be 1-cells of A, and let g: b → b' be a 1-cell of B. The same holds for the composition constraint of the pair (f₁, 1<sub>b</sub>) followed by (f₂, g). Composition here is diagrammatic: first the left factor, then the right one. What is not required. The universal property is tested only against strict target bicategories whose objects lie in the same universe u and whose hom universes are v and w. It is one-dimensional and strict: - it gives equality of pseudofunctors, not an equivalence or isomorphism of hom-bicategories;</li><li>nothing is said about transformations or modifications; - uniqueness is only among strict pseudofunctors out of carrier. The structure is data. Nothing asserts that it exists, or that it is unique up to isomorphism. Nothing ties carrier to a concrete presentation by generators and relations. Compositors of univ at pairs not covered by (b) and (c) are not required to be identities. In particular, the interchange of (f, 1) and (1, g) may be a nontrivial isomorphism.</li></ul></details></section><section id="CategoryTheory.Bicategory.IsGrayMonoid"><h2>Gray-monoid (semistrict monoidal 2-category) condition</h2><p class="lean">definition <code>CategoryTheory.Bicategory.IsGrayMonoid</code></p><p>The monoidal bicategory <code>(S, π, U, ν)</code> on a strict 2-category is a <i>Gray monoid</i> (Def. 2.26): <code>⊗</code> is strictly associative and unital on objects; <code>a, a•, l, l•, r, r•</code> have identity components, pseudonaturality cells and adjunction data; <code>π, λ, μ, ρ</code> are identities; <code>⊗</code> is cubical.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.26.; Bartlett–Douglas–Schommer-Pries–Vicary, §C.1, unnumbered.</dd><dt>Catalogue</dt><dd>qt-def-crans-semistrict-symmetric-monoidal-bicategory.</dd><dt>Catalogue</dt><dd>qt-def-semistrict-monoidal-2-category-gray-monoid.</dd></dl><pre><code>structure IsGrayMonoid [Bicategory.Strict M] (S : TensorAssociator M) (π : Pentagonator S)
+    {U : TensorUnit S} (ν : TwoUnitors U) : Prop where
+  tensorObj_assoc (A B C : M) : S.tensorObj (S.tensorObj A B) C = S.tensorObj A (S.tensorObj B C)
+  tensorObj_unit_left (A : M) : S.tensorObj U.unit A = A
+  tensorObj_unit_right (A : M) : S.tensorObj A U.unit = A
+  assocApp (A B C : M) : S.assocApp A B C = eqToHom (tensorObj_assoc A B C)
+  assocInvApp (A B C : M) : S.assocInvApp A B C = eqToHom (tensorObj_assoc A B C).symm
+  assocNat {A B C A' B' C' : M} (f : A ⟶ A') (g : B ⟶ B') (h : C ⟶ C') :
+    ∃ e, S.assocNat f g h = eqToIso e
+  assocInvNat {A B C A' B' C' : M} (f : A ⟶ A') (g : B ⟶ B') (h : C ⟶ C') :
+    ∃ e, S.assocInvNat f g h = eqToIso e
+  assocUnit (A B C : M) : ∃ e, S.associator.unit.hom.as.app ((A, B), C) = eqToHom e
+  assocCounit (A B C : M) : ∃ e, S.associator.counit.hom.as.app ((A, B), C) = eqToHom e
+  lApp (A : M) : U.lApp A = eqToHom (tensorObj_unit_left A)
+  rApp (A : M) : U.rApp A = eqToHom (tensorObj_unit_right A)
+  lInvApp (A : M) : U.leftUnitor.inv.app A = eqToHom (tensorObj_unit_left A).symm
+  rInvApp (A : M) : U.rightUnitor.inv.app A = eqToHom (tensorObj_unit_right A).symm
+  lNat {A A' : M} (f : A ⟶ A') : ∃ e, U.lNat f = eqToIso e
+  rNat {A A' : M} (f : A ⟶ A') : ∃ e, U.rNat f = eqToIso e
+  lUnit (A : M) : ∃ e, U.leftUnitor.unit.hom.as.app A = eqToHom e
+  lCounit (A : M) : ∃ e, U.leftUnitor.counit.hom.as.app A = eqToHom e
+  rUnit (A : M) : ∃ e, U.rightUnitor.unit.hom.as.app A = eqToHom e
+  rCounit (A : M) : ∃ e, U.rightUnitor.counit.hom.as.app A = eqToHom e
+  pentagonator (A B C D : M) : ∃ e, π.app A B C D = eqToIso e
+  leftApp (A B : M) : ∃ e, ν.leftApp A B = eqToIso e
+  middleApp (A B : M) : ∃ e, ν.middleApp A B = eqToIso e
+  rightApp (A B : M) : ∃ e, ν.rightApp A B = eqToIso e
+  isCubical : S.tensor.IsCubical</code></pre><details><summary>In English</summary><p>Conventions. ";" is diagrammatic composition; A ⊗ B is <code>TensorAssociator.tensorObj</code> S A B. f ⊗ g is S.tensorHom f g, the tensor pseudofunctor of S applied to the 1-cell (f, g) of M × M. I is the unit object of U. "c = eqToHom e" (or eqToIso e) means c is the canonical identity cell transported along the equality e. In particular source and target of c are equal. Arguments. A type M with a bicategory structure, and an instance argument that M is strict (<code>Bicategory.Strict</code>): composition of 1-cells is strictly associative and unital, with identity associator and unitor 2-cells. Further: S, a <code>TensorAssociator</code> on M (explicit); π, a <code>Pentagonator</code> for S (explicit); U, a <code>TensorUnit</code> for S (implicit); ν, a <code>TwoUnitors</code> for U (explicit). The result is a proposition with the following fields. Objects. tensorObj_assoc: (A ⊗ B) ⊗ C = A ⊗ (B ⊗ C) for all objects. tensorObj_unit_left: I ⊗ A = A. tensorObj_unit_right: A ⊗ I = A. Associator. assocApp: the associator 1-cell <code>TensorAssociator.assocApp</code> at (A, B, C) equals eqToHom of tensorObj_assoc. assocInvApp: <code>assocInvApp</code> at (A, B, C) equals eqToHom of the reversed equality. assocNat: for all 1-cells f : A → A', g : B → B', h : C → C', the 2-cell <code>TensorAssociator.assocNat</code> f g h is eqToIso of an equality ((f ⊗ g) ⊗ h) ; a(A',B',C') = a(A,B,C) ; (f ⊗ (g ⊗ h)). assocInvNat: likewise <code>assocInvNat</code> f g h is eqToIso of an equality (f ⊗ (g ⊗ h)) ; a⁻(A',B',C') = a⁻(A,B,C) ; ((f ⊗ g) ⊗ h). assocUnit: the component at ((A, B), C) of the unit modification of the associator equivalence of S is eqToHom of some equality of 1-cells. That modification goes from the identity on <code>tensorLeftAssoc</code> to forward-then-inverse. assocCounit: the same for the counit modification, which goes from inverse-then-forward to the identity on <code>tensorRightAssoc</code>. Unitors. lApp: <code>TensorUnit.lApp</code> U A equals eqToHom of tensorObj_unit_left A. rApp: <code>rApp</code> U A equals eqToHom of tensorObj_unit_right A. lInvApp, rInvApp: the A-components of the inverse strong transformations of the left and right unitor equivalences of U are eqToHom of the reversed equalities. lNat, rNat: for every f : A → A', <code>TensorUnit.lNat</code> f is eqToIso of an equality (1<sub>I</sub> ⊗ f) ; l(A') = l(A) ; f. Likewise <code>rNat</code> f is eqToIso of an equality (f ⊗ 1<sub>I</sub>) ; r(A') = r(A) ; f. lUnit, lCounit, rUnit, rCounit: the A-components of the unit and counit modifications of the left and right unitor equivalences are eqToHom of some equalities. Higher cells. pentagonator: for all A, B, C, D, <code>Pentagonator.app</code> π A B C D is eqToIso of an equality between (a(A,B,C) ⊗ 1<sub>D</sub>) ; a(A, B⊗C, D) ; (1<sub>A</sub> ⊗ a(B,C,D)) and a(A⊗B, C, D) ; a(A, B, C⊗D). leftApp: for all A, B, ν.leftApp A B is eqToIso of some equality. This 2-cell is the inverse of ν's lambda component and goes a(I,A,B) ; l(A⊗B) ⇒ l(A) ⊗ 1<sub>B</sub>. middleApp: the inverse of mu, a(A,I,B) ; (1<sub>A</sub> ⊗ l(B)) ⇒ r(A) ⊗ 1<sub>B</sub>, is eqToIso. rightApp: the inverse of rho, a(A,B,I) ; (1<sub>A</sub> ⊗ r(B)) ⇒ r(A⊗B), is eqToIso. Cubical. isCubical: the tensor pseudofunctor F : M × M → M of S is cubical, meaning all three of the following hold. (i) For every object x of M × M, the 2-cell mapId x : F(1<sub>x</sub>) ≅ 1<sub>F x</sub> is eqToIso. (ii) For f : a → a', g₁ : b → b', g₂ : b' → b'', the composition constraint mapComp for (f, g₁) followed by (1<sub>a'</sub>, g₂) is eqToIso. (iii) For f₁ : a → a', f₂ : a' → a'', g : b → b', mapComp for (f₁, 1<sub>b</sub>) followed by (f₂, g) is eqToIso. Not required. π need not satisfy <code>Associahedron</code> (it is not an argument). The interchange 2-cell of F for general composable pairs need not be an identity. No condition is put on any braiding.</p></details></section><section id="CategoryTheory.Bicategory.IsCransSemistrict"><h2>Crans-semistrictness condition on a symmetric monoidal bicategory</h2><p class="lean">definition <code>CategoryTheory.Bicategory.IsCransSemistrict</code></p><p>The symmetric monoidal bicategory <code>Sm</code> on the strict 2-category <code>M</code> is a <i>Crans semistrict symmetric monoidal 2-category</i>: its underlying monoidal bicategory is a Gray monoid (CSS.1), the braiding 1-morphisms <code>β<sub>1,x</sub></code> and <code>β<sub>x,1</sub></code> with the unit object are identities, and the six hexagonators with a unit argument, <code>R<sub>1,x|y</sub></code>, <code>R<sub>x,1|y</sub></code>, <code>R<sub>x,y|1</sub></code>, <code>S<sub>1|x,y</sub></code>, <code>S<sub>x|1,y</sub></code> and <code>S<sub>x|y,1</sub></code>, are identity 2-cells (CSS.2).</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.27.; Bartlett–Douglas–Schommer-Pries–Vicary, §C.1, unnumbered.</dd><dt>Catalogue</dt><dd>qt-def-crans-semistrict-symmetric-monoidal-bicategory.</dd></dl><pre><code>structure IsCransSemistrict [Bicategory.Strict M] {S : TensorAssociator M} {π : Pentagonator S}
+    {hπ : π.Associahedron} {U : TensorUnit S} {ν : TwoUnitors U}
+    (Sm : SymmetricMonoidalBicategory S π hπ U ν) : Prop where
+  isGrayMonoid : IsGrayMonoid S π ν
+  bApp_unit_left (x : M) : ∃ e, Sm.braiding.bApp U.unit x = eqToHom e
+  bApp_unit_right (x : M) : ∃ e, Sm.braiding.bApp x U.unit = eqToHom e
+  hexR_unit₁ (x y : M) : ∃ e, Sm.hexagonators.hexR U.unit x y = eqToIso e
+  hexR_unit₂ (x y : M) : ∃ e, Sm.hexagonators.hexR x U.unit y = eqToIso e
+  hexR_unit₃ (x y : M) : ∃ e, Sm.hexagonators.hexR x y U.unit = eqToIso e
+  hexS_unit₁ (x y : M) : ∃ e, Sm.hexagonators.hexS U.unit x y = eqToIso e
+  hexS_unit₂ (x y : M) : ∃ e, Sm.hexagonators.hexS x U.unit y = eqToIso e
+  hexS_unit₃ (x y : M) : ∃ e, Sm.hexagonators.hexS x y U.unit = eqToIso e</code></pre><details><summary>In English</summary><p>Conventions. ";" is diagrammatic composition of 1-cells: f ; g means first f, then g. ⊗ on objects is <code>TensorAssociator.tensorObj</code> S. On 1-cells, f ⊗ g is S.tensorHom f g. This is the tensor pseudofunctor of S applied to the 1-cell (f, g) of M × M. Write I for the unit object of U. A clause "there is an equality e with c = eqToHom e" (or eqToIso e) says two things. First, the source and target of the cell c are equal. Second, c is the canonical identity cell transported along that equality. Arguments. A type M with a bicategory structure. An instance argument saying M is a strict bicategory (Mathlib's <code>Bicategory.Strict</code>): composition of 1-cells is strictly associative and unital, and the associator and unitor 2-cells of M are the canonical identities. The following are implicit: S, a <code>TensorAssociator</code> on M; π, a <code>Pentagonator</code> for S; hπ, a proof of <code>Pentagonator.Associahedron</code> for π; U, a <code>TensorUnit</code> for S; ν, a <code>TwoUnitors</code> for U. Explicitly, Sm is a <code>SymmetricMonoidalBicategory</code> built on S, π, hπ, U, ν. The braiding and hexagonators used below are those of the <code>BraidedMonoidalBicategory</code> underlying the <code>SyllepticMonoidalBicategory</code> underlying Sm. The result is a proposition, a structure of the following fields.</p><ul><li class="n">(1) isGrayMonoid: <code>IsGrayMonoid</code> S π ν holds.</li><li class="n">(2) bApp_unit_left: for every object x, the braiding component b(I, x) : I ⊗ x → x ⊗ I satisfies the following. There is an equality I ⊗ x = x ⊗ I of objects, and b(I, x) is eqToHom of it. Here the component b(A, B) : A ⊗ B → B ⊗ A is the component at the object (A, B) of M × M of the forward strong transformation of the <code>Braiding</code> equivalence.</li><li class="n">(3) bApp_unit_right: likewise b(x, I) : x ⊗ I → I ⊗ x is eqToHom of some equality x ⊗ I = I ⊗ x. (4)–(6) hexR_unit₁, ₂, ₃: for all objects x, y, the invertible 2-cell hexR(A, B, C) of the <code>Hexagonators</code> is eqToIso of an equality between its source and target. This is required for (A, B, C) = (I, x, y), (x, I, y) and (x, y, I). The 2-cell hexR(A, B, C) goes from a(A,B,C) ; b(A, B⊗C) ; a(B,C,A) to (b(A,B) ⊗ 1<sub>C</sub>) ; a(B,A,C) ; (1<sub>B</sub> ⊗ b(A,C)). Here a = <code>TensorAssociator.assocApp</code>. (7)–(9) hexS_unit₁, ₂, ₃: the same for the 2-cell hexS(A, B, C), again for (I, x, y), (x, I, y) and (x, y, I). It goes from a⁻(A,B,C) ; b(A⊗B, C) ; a⁻(C,A,B) to (1<sub>A</sub> ⊗ b(B,C)) ; a⁻(A,C,B) ; (b(A,C) ⊗ 1<sub>B</sub>). Here a⁻ = <code>TensorAssociator.assocInvApp</code>. Not required. There is no condition on the braiding's naturality 2-cells, on its inverse transformation, or on the unit and counit of the braiding equivalence. The braiding is not required to be an identity except where the unit object I is involved. Nothing is required of the syllepsis or of the symmetry condition of Sm, not even at the unit. The hexagonators are not required to be identities at general arguments.</li></ul></details></section><section id="CategoryTheory.Bicategory.tensorPow"><h2>right-nested n-fold tensor product of objects</h2><p class="lean">definition <code>CategoryTheory.Bicategory.tensorPow</code></p><p>The <code>n</code>-fold tensor <code>⊗ⁿ x = x₀ ⊗ (x₁ ⊗ ⋯ ⊗ (xₙ₋₁ ⊗ I))</code>, <code>⊗⁰ = I</code>.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.32.; Pstrągowski, On dualizable objects in monoidal bicategories, framed surfaces and the Cobordism Hypothesis, p. 54, prose.</dd><dt>Catalogue</dt><dd>qt-def-unbiased-semistrict-symmetric-monoidal-2-category.</dd></dl><pre><code>def tensorPow : {n : ℕ} → (Fin n → M) → M
+  | 0, _ =&gt; U.unit
+  | _ + 1, x =&gt; S.tensorObj (x 0) (tensorPow (Fin.tail x))</code></pre><details><summary>In English</summary><p>Let M be a bicategory with tensor and associator data S, a <code>TensorAssociator</code>, and unit data U, a <code>TensorUnit</code> for S. For a word x<sub>0</sub>, ..., x<sub>n-1</sub> of objects of M, <code>tensorPow</code> is the object x<sub>0</sub> ⊗ (x<sub>1</sub> ⊗ (... ⊗ (x<sub>n-1</sub> ⊗ I))), where I is the unit object of U. It is defined by recursion on n. The empty word gives I, and a word of length n + 1 gives its first object tensored with the n-fold tensor of the remaining objects.</p></details></section><section id="CategoryTheory.Bicategory.tensorPowHom"><h2>n-fold tensor product of 1-cells</h2><p class="lean">definition <code>CategoryTheory.Bicategory.tensorPowHom</code></p><p><code>⊗ⁿ</code> on 1-cells: <code>f₀ ⊗ (f₁ ⊗ ⋯ ⊗ (fₙ₋₁ ⊗ 1<sub>I</sub>))</code>.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.32.; Pstrągowski, On dualizable objects in monoidal bicategories, framed surfaces and the Cobordism Hypothesis, p. 54, prose.</dd><dt>Catalogue</dt><dd>qt-def-unbiased-semistrict-symmetric-monoidal-2-category.</dd></dl><pre><code>def tensorPowHom : {n : ℕ} → {x y : Fin n → M} → (∀ i, x i ⟶ y i) →
+    (tensorPow S U x ⟶ tensorPow S U y)
+  | 0, _, _, _ =&gt; 𝟙 U.unit
+  | _ + 1, _, _, f =&gt; S.tensorHom (f 0) (tensorPowHom fun i =&gt; f i.succ)</code></pre><details><summary>In English</summary><p>Let M be a bicategory with tensor data <code>S</code> (a <code>TensorAssociator</code>) and unit data <code>U</code> (a <code>TensorUnit</code>). Let x and y be families of n objects of M, indexed by Fin n, and let f be a family of 1-cells f<sub>i</sub> : x<sub>i</sub> ⟶ y<sub>i</sub>. This defines a 1-cell from <code>tensorPow S U x</code> to <code>tensorPow S U y</code> by recursion on n. For n = 0 it is the identity 1-cell of the unit object. For a family of length n + 1 it is the tensor product of f<sub>0</sub> with the 1-cell obtained recursively from the remaining family f<sub>1</sub>, ..., f<sub>n</sub>. Thus the tensor product is bracketed to the right and ends with the identity of the unit object.</p></details></section><section id="CategoryTheory.Bicategory.tensorPowMap₂"><h2>n-fold tensor product of 2-cells</h2><p class="lean">definition <code>CategoryTheory.Bicategory.tensorPowMap₂</code></p><p><code>⊗ⁿ</code> on 2-cells.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.32.; Pstrągowski, On dualizable objects in monoidal bicategories, framed surfaces and the Cobordism Hypothesis, p. 54, prose.</dd><dt>Catalogue</dt><dd>qt-def-unbiased-semistrict-symmetric-monoidal-2-category.</dd></dl><pre><code>def tensorPowMap₂ : {n : ℕ} → {x y : Fin n → M} → {f g : ∀ i, x i ⟶ y i} → (∀ i, f i ⟶ g i) →
+    (tensorPowHom S U f ⟶ tensorPowHom S U g)
+  | 0, _, _, _, _, _ =&gt; 𝟙 _
+  | _ + 1, _, _, _, _, η =&gt; S.tensor.map₂ (η 0 ×ₘ tensorPowMap₂ fun i =&gt; η i.succ)</code></pre><details><summary>In English</summary><p>Let M be a bicategory with tensor data <code>S</code> (a <code>TensorAssociator</code>) and unit data <code>U</code> (a <code>TensorUnit</code>). Let x and y be families of n objects of M, indexed by Fin n. Let f and g be families of 1-cells f<sub>i</sub>, g<sub>i</sub> : x<sub>i</sub> ⟶ y<sub>i</sub>, and let η be a family of 2-cells η<sub>i</sub> : f<sub>i</sub> ⟶ g<sub>i</sub>. This defines a 2-cell from <code>tensorPowHom S U f</code> to <code>tensorPowHom S U g</code> by recursion on n. For n = 0 it is the identity 2-cell on the identity 1-cell of the unit object. For a family of length n + 1 it is the action of the tensor pseudofunctor of <code>S</code> on the pair consisting of η<sub>0</sub> and the 2-cell obtained recursively from η<sub>1</sub>, ..., η<sub>n</sub>.</p></details></section><section id="CategoryTheory.Bicategory.tensorPowComp"><h2>composition isomorphism for the n-fold tensor of 1-cells</h2><p class="lean">definition <code>CategoryTheory.Bicategory.tensorPowComp</code></p><p>The composition cell <code>⊗ⁿ(f ≫ g) ≅ ⊗ⁿ f ≫ ⊗ⁿ g</code>, from the tensorator.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.32.; Pstrągowski, On dualizable objects in monoidal bicategories, framed surfaces and the Cobordism Hypothesis, p. 54, prose.</dd><dt>Catalogue</dt><dd>qt-def-unbiased-semistrict-symmetric-monoidal-2-category.</dd></dl><pre><code>def tensorPowComp : {n : ℕ} → {x y z : Fin n → M} → (f : ∀ i, x i ⟶ y i) →
+    (g : ∀ i, y i ⟶ z i) →
+    (tensorPowHom S U (fun i =&gt; f i ≫ g i) ≅ tensorPowHom S U f ≫ tensorPowHom S U g)
+  | 0, _, _, _, _, _ =&gt; (λ_ _).symm
+  | _ + 1, _, _, _, f, g =&gt;
+    S.tensorHomIso (Iso.refl _) (tensorPowComp (fun i =&gt; f i.succ) fun i =&gt; g i.succ) ≪≫
+      (tensorator S.tensor _ _ _ _).symm</code></pre><details><summary>In English</summary><p>Let M be a bicategory with tensor and associator data S, a <code>TensorAssociator</code>, and unit data U, a <code>TensorUnit</code> for S. Let x, y and z be words of n objects of M, and let f<sub>i</sub> : x<sub>i</sub> ⟶ y<sub>i</sub> and g<sub>i</sub> : y<sub>i</sub> ⟶ z<sub>i</sub> be 1-cells for each i. <code>tensorPowComp</code> is an invertible 2-cell from the n-fold tensor of the composites f<sub>i</sub> ≫ g<sub>i</sub> to the n-fold tensor of the f<sub>i</sub> followed by the n-fold tensor of the g<sub>i</sub>. Here the n-fold tensor of 1-cells is <code>tensorPowHom</code>. The 2-cell is defined by recursion on n. For n = 0 it is the inverse of the left unitor of the bicategory at the identity 1-cell of the unit object. For length n + 1, one first tensors the identity 2-cell of f<sub>0</sub> ≫ g<sub>0</sub> with the isomorphism already defined for the remaining n pairs. One then composes with the inverse of the <code>tensorator</code> of the tensor product.</p></details></section><section id="CategoryTheory.Bicategory.concatWord"><h2>concatenation of a finite family of words of objects</h2><p class="lean">definition <code>CategoryTheory.Bicategory.concatWord</code></p><p>The concatenation <code>x₀ ⋯ xₙ₋₁ : Fin (m₀ + ⋯ + mₙ₋₁) → M</code> of words <code>xᵢ : Fin mᵢ → M</code>.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.32.</dd><dt>Catalogue</dt><dd>qt-def-unbiased-semistrict-symmetric-monoidal-2-category.</dd></dl><pre><code>def concatWord {n : ℕ} {m : Fin n → ℕ} (xs : ∀ i, Fin (m i) → M) : Fin (∑ i, m i) → M :=
+  fun p =&gt; xs (finSigmaFinEquiv.symm p).1 (finSigmaFinEquiv.symm p).2</code></pre><details><summary>In English</summary><p>Let M be a bicategory, let n be a natural number, and let m<sub>0</sub>, ..., m<sub>n-1</sub> be natural numbers. Given, for each i, a word x<sub>i</sub> of m<sub>i</sub> objects of M, <code>concatWord</code> is the word of length m<sub>0</sub> + ... + m<sub>n-1</sub> obtained by placing the words x<sub>0</sub>, ..., x<sub>n-1</sub> one after another. Its entry at position p is the entry x<sub>i</sub>(t), where (i, t) is the block and the position within that block corresponding to p under <code>finSigmaFinEquiv</code>.</p></details></section><section id="CategoryTheory.Bicategory.UnbiasedSemistrictSymmetricMonoidal"><h2>unbiased semistrict symmetric monoidal 2-category structure</h2><p class="lean">definition <code>CategoryTheory.Bicategory.UnbiasedSemistrictSymmetricMonoidal</code></p><p>An <i>unbiased semistrict symmetric monoidal 2-category</i> on a Gray monoid: transformations <code>β<sup>σ</sup> : ⊗ⁿ ⟶ ⊗ⁿ ∘ σ</code> (components, naturality cells and the transformation laws) for <code>σ ∈ Σₙ</code>, invertible modifications <code>X<sup>σ,σ&#x27;</sup> : β<sup>σ</sup> ≫ β<sup>σ&#x27;</sup>σ ≅ β<sup>σσ&#x27;</sup></code> and <code>X<sup>e</sup> : 1 ≅ β<sup>e</sup></code>; (USS.1), (USS.2) on the components, the naturality cells and <code>X</code> (with <code>β<sup>e</sup></code> trivial on the empty word: an identity 1-cell, and <code>X<sup>e</sup></code> its identity 2-cell), (USS.3) (<code>X<sup>σ⊔id,id⊔σ&#x27;</sup></code> is <code>φ⊗</code> followed by <code>X<sup>id⊔σ&#x27;,σ⊔id</sup></code>, up to the transports of (USS.2)), (USS.4) on the components, the naturality cells, <code>X</code> and <code>X<sup>e</sup></code>, and (USS.5): the canonical isomorphism <code>⊗ⁿ β<sup>τᵢ</sup> ≅ β<sup>⊔τᵢ</sup></code> (<code>blockIso</code>, defined by recursion over the arity from <code>X</code> and the (USS.2) identifications), <code>β<sup>σ</sup><sub>(β<sup>τᵢ</sup>)</sub></code> as the composite of canonical isomorphisms and <code>X</code>'s (<code>braidNat_braid</code>), and <code>β<sup>σ</sup></code> at identities an identity (<code>braidNat_id</code>).</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.32.; Pstrągowski, On dualizable objects in monoidal bicategories, p. 54, prose.</dd><dt>Catalogue</dt><dd>qt-def-unbiased-semistrict-symmetric-monoidal-2-category.</dd></dl><details><summary>Lean code <span class="count">168 lines</span></summary><pre><code>structure UnbiasedSemistrictSymmetricMonoidal [Bicategory.Strict M] (S : TensorAssociator M)
+    (π : Pentagonator S) {U : TensorUnit S} (ν : TwoUnitors U) where
+  isGrayMonoid : IsGrayMonoid S π ν
+  /-- The component `β^σ_x : ⊗ⁿ x ⟶ ⊗ⁿ (x ∘ σ)`. -/
+  braid {n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Fin n → M) : tensorPow S U x ⟶ tensorPow S U (x ∘ σ)
+  /-- The naturality cell `β^σ_f`. -/
+  braidNat {n : ℕ} (σ : Equiv.Perm (Fin n)) {x y : Fin n → M} (f : ∀ i, x i ⟶ y i) :
+    tensorPowHom S U f ≫ braid σ y ≅ braid σ x ≫ tensorPowHom S U fun j =&gt; f (σ j)
+  braidNat_id {n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Fin n → M) :
+    ∃ e, braidNat σ (fun i =&gt; 𝟙 (x i)) = eqToIso e
+  braidNat_comp {n : ℕ} (σ : Equiv.Perm (Fin n)) {x y z : Fin n → M} (f : ∀ i, x i ⟶ y i)
+    (g : ∀ i, y i ⟶ z i) : (braidNat σ fun i =&gt; f i ≫ g i).hom =
+      (tensorPowComp S U f g).hom ▷ braid σ z ≫ (α_ _ _ _).hom ≫
+        tensorPowHom S U f ◁ (braidNat σ g).hom ≫ (α_ _ _ _).inv ≫
+        (braidNat σ f).hom ▷ tensorPowHom S U (fun j =&gt; g (σ j)) ≫ (α_ _ _ _).hom ≫
+        braid σ x ◁ (tensorPowComp S U (fun j =&gt; f (σ j)) fun j =&gt; g (σ j)).inv
+  braidNat_naturality {n : ℕ} (σ : Equiv.Perm (Fin n)) {x y : Fin n → M}
+    {f g : ∀ i, x i ⟶ y i} (η : ∀ i, f i ⟶ g i) :
+    tensorPowMap₂ S U η ▷ braid σ y ≫ (braidNat σ g).hom =
+      (braidNat σ f).hom ≫ braid σ x ◁ tensorPowMap₂ S U fun j =&gt; η (σ j)
+  /-- The component `X^{σ,σ'}_x`. -/
+  X {n : ℕ} (σ σ' : Equiv.Perm (Fin n)) (x : Fin n → M) :
+    braid σ x ≫ braid σ' (x ∘ σ) ≅ braid (σ * σ') x
+  X_naturality {n : ℕ} (σ σ' : Equiv.Perm (Fin n)) {x y : Fin n → M} (f : ∀ i, x i ⟶ y i) :
+    tensorPowHom S U f ◁ (X σ σ' y).hom ≫ (braidNat (σ * σ') f).hom =
+      (pasteNat (braidNat σ f) (braidNat σ' fun j =&gt; f (σ j))).hom ≫
+        (X σ σ' x).hom ▷ tensorPowHom S U fun j =&gt; f ((σ * σ') j)
+  /-- The component `X^e_x`. -/
+  Xe {n : ℕ} (x : Fin n → M) : 𝟙 (tensorPow S U x) ≅ braid 1 x
+  Xe_naturality {n : ℕ} {x y : Fin n → M} (f : ∀ i, x i ⟶ y i) :
+    tensorPowHom S U f ◁ (Xe y).hom ≫ (braidNat 1 f).hom =
+      (idNat _).hom ≫ (Xe x).hom ▷ tensorPowHom S U f
+  X_assoc {n : ℕ} (σ σ' σ'' : Equiv.Perm (Fin n)) (x : Fin n → M) :
+    HEq ((X σ σ' x).hom ▷ braid σ'' ((x ∘ σ) ∘ σ') ≫ (X (σ * σ') σ'' x).hom)
+      ((α_ _ _ _).hom ≫ braid σ x ◁ (X σ' σ'' (x ∘ σ)).hom ≫ (X σ (σ' * σ'') x).hom)
+  X_right_unit {n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Fin n → M) :
+    braid σ x ◁ (Xe (x ∘ σ)).hom ≫ (X σ 1 x).hom = (ρ_ _).hom
+  X_left_unit {n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Fin n → M) :
+    (Xe x).hom ▷ braid σ x ≫ (X 1 σ x).hom = (λ_ _).hom
+  braid_sum_left {k n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Fin (k + n) → M) :
+    HEq (braid (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ)) x)
+      (S.tensorHom (𝟙 (tensorPow S U fun i =&gt; x (Fin.castAdd n i)))
+        (braid σ fun i =&gt; x (Fin.natAdd k i)))
+  braid_sum_right {n k : ℕ} (σ : Equiv.Perm (Fin n)) (x : Fin (n + k) → M) :
+    HEq (braid (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) x)
+      (S.tensorHom (braid σ fun i =&gt; x (Fin.castAdd k i))
+        (𝟙 (tensorPow S U fun i =&gt; x (Fin.natAdd n i))))
+  /-- (USS.2) on naturality cells: `β^{id⊔σ}_{(f)}` is the naturality cell of `id ⊗ β^σ`. -/
+  braidNat_sum_left {k n : ℕ} (σ : Equiv.Perm (Fin n)) {x y : Fin (k + n) → M}
+    (f : ∀ i, x i ⟶ y i) :
+    HEq (braidNat (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ)) f).hom
+      (S.tensorNat (idNat (tensorPowHom S U fun i =&gt; f (Fin.castAdd n i)))
+        (braidNat σ fun i =&gt; f (Fin.natAdd k i))).hom
+  /-- (USS.2) on naturality cells: `β^{σ⊔id}_{(f)}` is the naturality cell of `β^σ ⊗ id`. -/
+  braidNat_sum_right {n k : ℕ} (σ : Equiv.Perm (Fin n)) {x y : Fin (n + k) → M}
+    (f : ∀ i, x i ⟶ y i) :
+    HEq (braidNat (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) f).hom
+      (S.tensorNat (braidNat σ fun i =&gt; f (Fin.castAdd k i))
+        (idNat (tensorPowHom S U fun i =&gt; f (Fin.natAdd n i)))).hom
+  X_sum_left {k n : ℕ} (σ σ' : Equiv.Perm (Fin n)) (x : Fin (k + n) → M) :
+    HEq (X (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ))
+        (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ')) x).hom
+      (S.tensorHomIso (Iso.refl (𝟙 (tensorPow S U fun i =&gt; x (Fin.castAdd n i))))
+        (X σ σ' fun i =&gt; x (Fin.natAdd k i))).hom
+  X_sum_right {n k : ℕ} (σ σ' : Equiv.Perm (Fin n)) (x : Fin (n + k) → M) :
+    HEq (X (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1))
+        (finSumFinEquiv.permCongr (Equiv.sumCongr σ' 1)) x).hom
+      (S.tensorHomIso (X σ σ' fun i =&gt; x (Fin.castAdd k i))
+        (Iso.refl (𝟙 (tensorPow S U fun i =&gt; x (Fin.natAdd n i))))).hom
+  /-- (USS.2), `n = 0`: `β^e` on the empty word is the identity 1-cell of the unit. -/
+  braid_zero (x : Fin 0 → M) : ∃ e, braid 1 x = eqToHom e
+  /-- (USS.2), `n = 0`: `X^e` on the empty word is an identity 2-cell. -/
+  Xe_zero (x : Fin 0 → M) (e : 𝟙 (tensorPow S U x) = braid 1 x) : (Xe x).hom = eqToHom e := by
+    intros; rfl
+  /-- (USS.3): with `L = σ ⊔ id`, `R = id ⊔ σ'`, `X^{L,R}` equals the interchanger
+  `φ⊗ : (β^σ ⊗ 1) ≫ (1 ⊗ β^{σ'}) ⟶ (1 ⊗ β^{σ'}) ≫ (β^σ ⊗ 1)` followed by `X^{R,L}`, for any
+  transports `c`, `φ`, `ψ` of `β^R ≫ β^L`, `φ⊗`, `X^{R,L}` to the boundary of `X^{L,R}`. -/
+  X_interchange {n k : ℕ} (σ : Equiv.Perm (Fin n)) (σ' : Equiv.Perm (Fin k))
+    (x : Fin (n + k) → M)
+    {c : tensorPow S U x ⟶ tensorPow S U ((x ∘ finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) ∘
+      finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ'))}
+    (hc : HEq c (braid (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ')) x ≫
+      braid (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1))
+        (x ∘ finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ'))))
+    (φ : braid (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) x ≫
+      braid (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ'))
+        (x ∘ finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) ⟶ c)
+    (hφ : HEq φ (S.tensorNat (idNat (braid σ fun i =&gt; x (Fin.castAdd k i)))
+      (idNat (braid σ' fun i =&gt; x (Fin.natAdd n i))).symm).hom)
+    {d : tensorPow S U x ⟶ tensorPow S U ((x ∘ finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) ∘
+      finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ'))}
+    (hd : HEq d (braid (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ') *
+      finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) x))
+    (ψ : c ⟶ d) (hψ : HEq ψ (X (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ'))
+      (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1)) x).hom) :
+    HEq (X (finSumFinEquiv.permCongr (Equiv.sumCongr σ 1))
+      (finSumFinEquiv.permCongr (Equiv.sumCongr 1 σ')) x).hom (φ ≫ ψ)
+  braid_blockComp {n : ℕ} (m : Fin n → ℕ) (σ : Equiv.Perm (Fin n)) (x : Fin (∑ i, m i) → M) :
+    HEq (braid (Equiv.Perm.blockSlotMap m σ fun _ =&gt; 1) x)
+      (braid σ fun j =&gt; tensorPow S U fun t =&gt; x (finSigmaFinEquiv ⟨j, t⟩))
+  /-- (USS.4) on naturality cells: `β^{σ̃}_{(f)}` is `β^σ` at the blockwise tensors of `f`. -/
+  braidNat_blockComp {n : ℕ} (m : Fin n → ℕ) (σ : Equiv.Perm (Fin n))
+    {x y : Fin (∑ i, m i) → M} (f : ∀ i, x i ⟶ y i) :
+    HEq (braidNat (Equiv.Perm.blockSlotMap m σ fun _ =&gt; 1) f).hom
+      (braidNat σ fun j =&gt; tensorPowHom S U fun t =&gt; f (finSigmaFinEquiv ⟨j, t⟩)).hom
+  Xe_blockComp {n : ℕ} (m : Fin n → ℕ) (x : Fin (∑ i, m i) → M) :
+    HEq (Xe x).hom (Xe fun j =&gt; tensorPow S U fun t =&gt; x (finSigmaFinEquiv ⟨j, t⟩)).hom
+  X_blockComp {n : ℕ} (m : Fin n → ℕ) (σ σ' : Equiv.Perm (Fin n)) (x : Fin (∑ i, m i) → M) :
+    HEq (X (Equiv.Perm.blockSlotMap m σ fun _ =&gt; 1) ((finCongr (Equiv.sum_comp σ m)).permCongr
+        (Equiv.Perm.blockSlotMap (fun j =&gt; m (σ j)) σ' fun _ =&gt; 1)) x).hom
+      (X σ σ' fun j =&gt; tensorPow S U fun t =&gt; x (finSigmaFinEquiv ⟨j, t⟩)).hom
+  /-- The canonical 2-isomorphism `⊗ⁿ β^{τᵢ} ≅ β^{⊔τᵢ}` onto any transport `c` of `β^{⊔τᵢ}` (at the
+  concatenated word) to the boundary of `⊗ⁿ β^{τᵢ}`; `blockIso_zero`, `blockIso_succ` define it by
+  recursion over the arity. -/
+  blockIso {n : ℕ} (m : Fin n → ℕ) (τ : ∀ i, Equiv.Perm (Fin (m i))) (xs : ∀ i, Fin (m i) → M)
+    {c : tensorPow S U (fun i =&gt; tensorPow S U (xs i)) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs i ∘ τ i))}
+    (hc : HEq c (braid (Equiv.Perm.blockSlotMap m 1 τ) (concatWord xs))) :
+    tensorPowHom S U (fun i =&gt; braid (τ i) (xs i)) ≅ c
+  /-- Arity `0`: the canonical isomorphism is the identity of `1_I`. -/
+  blockIso_zero (m : Fin 0 → ℕ) (τ : ∀ i, Equiv.Perm (Fin (m i))) (xs : ∀ i, Fin (m i) → M)
+    {c : tensorPow S U (fun i =&gt; tensorPow S U (xs i)) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs i ∘ τ i))}
+    (hc : HEq c (braid (Equiv.Perm.blockSlotMap m 1 τ) (concatWord xs))) :
+    HEq (blockIso m τ xs hc).hom (𝟙 (𝟙 U.unit))
+  /-- Arity `n + 1`: `β^{τ₀} ⊗ ⊗ⁿ β^{τᵢ₊₁} ≅ β^{τ₀} ⊗ β^{⊔τᵢ₊₁} = β^{τ₀ ⊔ id} ≫ β^{id ⊔ (⊔τᵢ₊₁)}`
+  (cubicality and (USS.2)) followed by `X^{τ₀ ⊔ id, id ⊔ (⊔τᵢ₊₁)}`, for any transport `ψ` of that
+  `X` to the boundary. -/
+  blockIso_succ {n : ℕ} (m : Fin (n + 1) → ℕ) (τ : ∀ i, Equiv.Perm (Fin (m i)))
+    (xs : ∀ i, Fin (m i) → M)
+    {c : tensorPow S U (fun i =&gt; tensorPow S U (xs i)) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs i ∘ τ i))}
+    (hc : HEq c (braid (Equiv.Perm.blockSlotMap m 1 τ) (concatWord xs)))
+    {c' : tensorPow S U (fun i =&gt; tensorPow S U (xs i.succ)) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs i.succ ∘ τ i.succ))}
+    (hc' : HEq c' (braid (Equiv.Perm.blockSlotMap (fun i =&gt; m i.succ) 1 fun i =&gt; τ i.succ)
+      (concatWord fun i =&gt; xs i.succ)))
+    (ψ : S.tensorHom (braid (τ 0) (xs 0)) c' ⟶ c)
+    (hψ : HEq ψ (X (finSumFinEquiv.permCongr (Equiv.sumCongr (τ 0) 1))
+      (finSumFinEquiv.permCongr
+        (Equiv.sumCongr 1 (Equiv.Perm.blockSlotMap (fun i =&gt; m i.succ) 1 fun i =&gt; τ i.succ)))
+      (Fin.append (xs 0) (concatWord fun i =&gt; xs i.succ))).hom) :
+    (blockIso m τ xs hc).hom =
+      (S.tensorHomIso (Iso.refl _) (blockIso _ _ _ hc')).hom ≫ ψ
+  /-- (USS.5), first clause: the naturality cell `β^σ_{(β^{τᵢ})}` is the composite
+  `⊗ⁿ β^{τᵢ} ≫ β^σ ≅ β^{⊔τᵢ} ≫ β^{σ̃} ≅ β^{(⊔τᵢ) σ̃} = β^{σ̃ (⊔τ_{σ i})} ≅ β^{σ̃} ≫ β^{⊔τ_{σ i}}
+  ≅ β^σ ≫ ⊗ⁿ β^{τ_{σ i}}` of canonical isomorphisms and `X`'s (`σ̃` the block permutation, (USS.4)),
+  for any transports `ψ`, `ψ'` of `X` and `X⁻¹` to the boundaries. -/
+  braidNat_braid {n : ℕ} (m : Fin n → ℕ) (σ : Equiv.Perm (Fin n))
+    (τ : ∀ i, Equiv.Perm (Fin (m i))) (xs : ∀ i, Fin (m i) → M)
+    {c : tensorPow S U (fun i =&gt; tensorPow S U (xs i)) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs i ∘ τ i))}
+    (hc : HEq c (braid (Equiv.Perm.blockSlotMap m 1 τ) (concatWord xs)))
+    {c' : tensorPow S U (fun i =&gt; tensorPow S U (xs (σ i))) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs (σ i) ∘ τ (σ i)))}
+    (hc' : HEq c' (braid (Equiv.Perm.blockSlotMap (fun i =&gt; m (σ i)) 1 fun i =&gt; τ (σ i))
+      (concatWord fun i =&gt; xs (σ i))))
+    {e : tensorPow S U (fun i =&gt; tensorPow S U (xs i)) ⟶
+      tensorPow S U (fun i =&gt; tensorPow S U (xs (σ i) ∘ τ (σ i)))}
+    (ψ : c ≫ braid σ (fun i =&gt; tensorPow S U (xs i ∘ τ i)) ⟶ e)
+    (hψ : HEq ψ (X (Equiv.Perm.blockSlotMap m 1 τ) (Equiv.Perm.blockSlotMap m σ fun _ =&gt; 1)
+      (concatWord xs)).hom)
+    (ψ' : e ⟶ braid σ (fun i =&gt; tensorPow S U (xs i)) ≫ c')
+    (hψ' : HEq ψ' (X (Equiv.Perm.blockSlotMap m σ fun _ =&gt; 1)
+      ((finCongr (Equiv.sum_comp σ m)).permCongr
+        (Equiv.Perm.blockSlotMap (fun i =&gt; m (σ i)) 1 fun i =&gt; τ (σ i))) (concatWord xs)).inv) :
+    (braidNat σ fun i =&gt; braid (τ i) (xs i)).hom =
+      (blockIso m τ xs hc).hom ▷ _ ≫ ψ ≫ ψ' ≫ _ ◁ (blockIso _ _ (fun i =&gt; xs (σ i)) hc').inv</code></pre></details><details><summary>In English</summary><p>Conventions. ";" is diagrammatic composition. k ◁ η is η whiskered on the left by the 1-cell k (k first); η ▷ k is η whiskered on the right. α, λ, ρ are the associator and unitors of the bicategory M. ⊗ is as for <code>IsGrayMonoid</code>; I is U's unit object. Permutations: 1 is the identity, and σ * σ' is composition, σ' applied first. A word of length n is a function x : Fin n → M, and x ∘ σ is the word whose i-th letter is x(σ i). σ ⊕ 1 is the permutation of Fin(n+k) acting by σ on the first n positions and fixing the last k. 1 ⊕ σ (on Fin(k+n)) fixes the first k positions and acts by σ on the last n. Both are formed via finSumFinEquiv. "P ≅ Q (HEq)" means heterogeneous equality: the types of P and Q are equal, and P and Q agree after transport. So each HEq clause also forces the corresponding equalities of objects and 1-cells. Helpers. tensorPow x is I for n = 0 and x₀ ⊗ tensorPow(x₁,…,xₙ) otherwise (right-nested). For 1-cells fᵢ : xᵢ → yᵢ, tensorPowHom f is 1<sub>I</sub> for n = 0 and f₀ ⊗ tensorPowHom(f₁,…) otherwise. For 2-cells ηᵢ : fᵢ ⇒ gᵢ, tensorPowMap₂ η is the identity 2-cell for n = 0 and the tensor pseudofunctor's map₂ on (η₀, tensorPowMap₂(η₁,…)) otherwise. tensorPowComp f g : tensorPowHom(fᵢ ; gᵢ) ≅ tensorPowHom f ; tensorPowHom g is λ⁻¹ of 1<sub>I</sub> for n = 0. Otherwise it is tensorHomIso(identity, recursive case) followed by the inverse of the <code>tensorator</code> of the tensor at f₀, g₀ and the tails. concatWord xs (blocks xsᵢ : Fin(mᵢ) → M) is the word of length Σ mᵢ whose letter at finSigmaFinEquiv(i, t) is xsᵢ(t). blockSlotMap m σ τ is the permutation of Fin(Σ mᵢ) described next. Take the position p, cast along Σ m(σ j) = Σ mᵢ, and read it as (j, t) with t &lt; m(σ j). It is sent to the position (σ j, τ<sub>σ j</sub>(t)). Arguments. M with a bicategory structure and an instance that it is strict (<code>Bicategory.Strict</code>). Explicit S (<code>TensorAssociator</code>), π (<code>Pentagonator</code>), ν (<code>TwoUnitors</code>), and implicit U (<code>TensorUnit</code>). The result is a type of data (not a proposition) with the following fields, all for every n and every word or family. Basic data. isGrayMonoid: <code>IsGrayMonoid</code> S π ν holds. braid σ x: a 1-cell tensorPow x → tensorPow(x ∘ σ), for σ a permutation of Fin n. braidNat σ f: an invertible 2-cell tensorPowHom f ; braid σ y ≅ braid σ x ; tensorPowHom(j ↦ f(σ j)). Naturality laws. braidNat_id: braidNat σ (identities) is eqToIso of some equality. braidNat_comp: (braidNat σ (fᵢ;gᵢ)).hom equals the following composite: (tensorPowComp f g).hom ▷ braid σ z ; α ; tensorPowHom f ◁ (braidNat σ g).hom ; α⁻¹ ; (braidNat σ f).hom ▷ tensorPowHom(g∘σ) ; α ; braid σ x ◁ (tensorPowComp (f∘σ)(g∘σ)).inv. braidNat_naturality: for 2-cells ηᵢ : fᵢ ⇒ gᵢ, tensorPowMap₂ η ▷ braid σ y ; (braidNat σ g).hom = (braidNat σ f).hom ; braid σ x ◁ tensorPowMap₂(η∘σ). Composition data. X σ σ' x: an invertible 2-cell braid σ x ; braid σ' (x∘σ) ≅ braid(σ*σ') x. X_naturality: tensorPowHom f ◁ X(σ,σ',y) ; braidNat(σ*σ') f = <code>pasteNat</code>(braidNat σ f, braidNat σ' (f∘σ)) ; X(σ,σ',x) ▷ tensorPowHom(f∘(σ*σ')). Xe x: an invertible 2-cell 1<sub>tensorPow x</sub> ≅ braid 1 x. Xe_naturality: tensorPowHom f ◁ Xe y ; braidNat 1 f = <code>idNat</code>(tensorPowHom f) ; Xe x ▷ tensorPowHom f. X_assoc (HEq): X(σ,σ',x) ▷ braid σ''((x∘σ)∘σ') ; X(σ*σ',σ'',x) corresponds to α ; braid σ x ◁ X(σ',σ'',x∘σ) ; X(σ,σ'*σ'',x). X_right_unit: braid σ x ◁ Xe(x∘σ) ; X(σ,1,x) = ρ of braid σ x. X_left_unit: Xe x ▷ braid σ x ; X(1,σ,x) = λ of braid σ x. Disjoint sums. braid_sum_left (HEq): braid(1⊕σ) x corresponds to 1<sub>tensorPow(first k letters)</sub> ⊗ braid σ (last n letters). braid_sum_right (HEq): braid(σ⊕1) x corresponds to braid σ (first n) ⊗ 1<sub>tensorPow(last k)</sub>. braidNat_sum_left / right (HEq): braidNat(1⊕σ) f corresponds to <code>TensorAssociator.tensorNat</code>(idNat(tensorPowHom of first k of f), braidNat σ (rest)). Symmetrically for σ⊕1. X_sum_left / right (HEq): X(1⊕σ, 1⊕σ', x) corresponds to <code>tensorHomIso</code>(identity on 1<sub>tensorPow(first k)</sub>, X(σ,σ',last n)). Symmetrically for X(σ⊕1, σ'⊕1, x). braid_zero: for the empty word, braid 1 x is eqToHom of some equality of objects. Interchange. X_interchange: let σ act on Fin n, σ' on Fin k, and x have length n+k. Take the following, all universally quantified: c, any 1-cell HEq to braid(1⊕σ') x ; braid(σ⊕1)(x∘(1⊕σ')); φ, a 2-cell from braid(σ⊕1) x ; braid(1⊕σ')(x∘(σ⊕1)) to c, HEq to tensorNat(idNat(braid σ on first n), idNat(braid σ' on last k)⁻¹); d, HEq to braid((1⊕σ')*(σ⊕1)) x; ψ : c ⇒ d, HEq to X(1⊕σ', σ⊕1, x). Then X(σ⊕1, 1⊕σ', x) is HEq to φ ; ψ. Blocks. For block sizes m : Fin n → ℕ and x of length Σ mᵢ, the block word is j ↦ tensorPow of the j-th block of x. braid_blockComp, braidNat_blockComp, Xe_blockComp (HEq): braid(blockSlotMap m σ 1) x, braidNat of the same permutation, and Xe x correspond respectively to braid σ, braidNat σ and Xe on the block word. X_blockComp (HEq): X(blockSlotMap m σ 1, ω) x corresponds to X(σ,σ') on the block word. Here ω is blockSlotMap(m∘σ) σ' 1 transported along Fin(Σ m(σ j)) ≃ Fin(Σ mᵢ). blockIso m τ xs (c, hc): data. For any 1-cell c from tensorPow(i ↦ tensorPow xsᵢ) to tensorPow(i ↦ tensorPow(xsᵢ∘τᵢ)) that is HEq to braid(blockSlotMap m 1 τ)(concatWord xs), this is an invertible 2-cell tensorPowHom(i ↦ braid τᵢ xsᵢ) ≅ c. blockIso_zero: for n = 0 its hom is HEq to the identity 2-cell of 1<sub>I</sub>. blockIso_succ: for n+1 blocks, take c' the analogous 1-cell for blocks 1..n and ψ : braid τ₀ xs₀ ⊗ c' ⇒ c, HEq to X(τ₀⊕1, 1⊕blockSlotMap(m∘succ) 1 (τ∘succ)) applied to Fin.append xs₀ (concatWord of the remaining blocks). Then blockIso.hom = tensorHomIso(identity, blockIso for c').hom ; ψ. braidNat_braid: take c as above; c' the analogous 1-cell for blocks reordered by σ; any e; ψ : c ; braid σ(…) ⇒ e HEq to X(blockSlotMap m 1 τ, blockSlotMap m σ 1)(concatWord xs); ψ' : e ⇒ braid σ(…) ; c' HEq to the inverse of X(blockSlotMap m σ 1, transported blockSlotMap(m∘σ) 1 (τ∘σ))(concatWord xs). Then (braidNat σ (i ↦ braid τᵢ xsᵢ)).hom = blockIso(c).hom ▷ braid σ(…) ; ψ ; ψ' ; braid σ(…) ◁ blockIso(c')⁻¹. Not required. No <code>Associahedron</code> hypothesis. braid, X and Xe need not be identities, except braid 1 on the empty word. The clauses phrased with auxiliary c, d, e, φ, ψ constrain only through those HEq hypotheses. No <code>SymmetricMonoidalBicategory</code> is supplied or produced, and no link to a binary braiding is stated. The structure is data, so it need not be unique.</p></details></section><section id="CategoryTheory.IsFreeOnGraph"><h2>category free on a graph</h2><p class="lean">definition <code>CategoryTheory.IsFreeOnGraph</code></p><p>A category is <i>free on a graph</i>: a prefunctor <code>φ : V ⥤q C</code> out of a quiver, bijective on objects, whose extension <code>Paths.lift φ : Paths V ⥤ C</code> to the path category is full and faithful (an isomorphism of categories <code>Paths V ≅ C</code>). By Lack's characterisation, an outside theorem that the source does not print and that is not proved here, a strict 2-category is cofibrant in Lack's model structure on <code>2Cat</code> exactly when its underlying 1-category is free on a graph.</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Remark 2.33 (cofibrant 2-categories in the Lack model structure, read by Lack's characterisation).</dd><dt>Catalogue</dt><dd>qt-con-e-operad-2.</dd></dl><pre><code>def _root_.CategoryTheory.IsFreeOnGraph (C : Type u) [Category.{v} C] : Prop :=
+  ∃ (V : Type u) (_ : Quiver.{v} V) (φ : V ⥤q C),
+    Function.Bijective φ.obj ∧ (Paths.lift φ).Full ∧ (Paths.lift φ).Faithful</code></pre><details><summary>In English</summary><p>Let C be a category. The property <code>IsFreeOnGraph</code> says that there exist a quiver V and a prefunctor φ from V to C satisfying the following conditions. The map of φ from the vertices of V to the objects of C is bijective. The functor from the path category of V to C induced by φ is full and faithful. The vertices of V lie in the same universe as the objects of C, and the quiver structure on V has the same universe parameter as the category structure on C.</p></details></section><section id="CategoryTheory.Bicategory.GrayEInfinityOperad"><h2>E-infinity operad in strict 2-categories with cubical partial compositions</h2><p class="lean">definition <code>CategoryTheory.Bicategory.GrayEInfinityOperad</code></p><p>An <i>E∞ operad in Gray</i>: cofibrant strict 2-categories <code>E(n)</code>, each biequivalent to the point, with a free strict <code>Σₙ</code>-action, a unit <code>1 ∈ E(1)</code> and partial compositions <code>∘ᵢ : E(n) ⊗<sub>G</sub> E(k) → E(n + k - 1)</code> given as cubical homomorphisms out of <code>E(n) × E(k)</code>. The operad laws hold as equalities of homomorphisms, so on the composition and identity cells too (as <code>HEq</code> where the arities agree only propositionally): both unit laws (<code>(1, -) ∘₀</code> and <code>(-, 1) ∘ᵢ</code> are the identity), sequential associativity (<code>(a ∘ᵢ b) ∘<sub>i+j</sub> c = a ∘ᵢ (b ∘ⱼ c)</code>), and equivariance (<code>(σ a) ∘ᵢ (τ b) = (σ ∘ᵢ τ) (a ∘<sub>σ⁻¹ i</sub> b)</code>, with <code>σ ∘ᵢ τ</code> the partial composition of the associative operad, <a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.Semistrict.html#Equiv.Perm.partialComp"><code>Equiv.Perm.partialComp</code></a>); their values on objects, 1-cells and 2-cells are also listed. Parallel associativity <code>(a ∘ᵢ b) ∘<sub>i&#x27;+k-1</sub> c = (a ∘<sub>i&#x27;</sub> c) ∘ᵢ b</code> (<code>i &lt; i&#x27;</code>) is precomposed with the Gray symmetry of the last two factors, which keeps the order of the moves: on objects; on a 1-cell <code>(f, g, h)</code> the left side, which moves <code>f</code>, then <code>g</code>, then <code>h</code>, is the right side's composite of the move of <code>f</code> and <code>g</code> followed by the move of <code>h</code>; on 2-cells the horizontal composite of the two; and the interchanger of the <code>h</code>- and <code>g</code>-moves on the left is the inverse of the interchanger of the <code>g</code>- and <code>h</code>-moves on the right. Cofibrancy of <code>E(n)</code> in Lack's model structure is carried in Lack's characterisation (not proved here): the underlying 1-category of each <code>E(n)</code> is free on a graph (<a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.Semistrict.html#CategoryTheory.IsFreeOnGraph"><code>IsFreeOnGraph</code></a>).</p><dl><dt>See more</dt><dd>Schommer-Pries, The classification of two-dimensional extended TQFTs, Remark 2.33.</dd><dt>Catalogue</dt><dd>qt-con-e-operad-2.</dd></dl><details><summary>Lean code <span class="count">125 lines</span></summary><pre><code>structure GrayEInfinityOperad where
+  /-- The 2-category `E(n)` of `n`-ary operations. -/
+  ops : ℕ → Type u
+  [bicategory (n : ℕ) : Bicategory.{w, v} (ops n)]
+  [strict (n : ℕ) : Bicategory.Strict (ops n)]
+  /-- The `Σₙ`-action. -/
+  act {n : ℕ} (σ : Equiv.Perm (Fin n)) : StrictPseudofunctor (ops n) (ops n)
+  act_one (n : ℕ) : act (1 : Equiv.Perm (Fin n)) = StrictPseudofunctor.id _
+  act_mul {n : ℕ} (σ τ : Equiv.Perm (Fin n)) : act (σ * τ) = (act τ).comp (act σ)
+  act_free {n : ℕ} (σ : Equiv.Perm (Fin n)) (a : ops n) : (act σ).obj a = a → σ = 1
+  nonempty (n : ℕ) : Nonempty (ops n)
+  hom_nonempty {n : ℕ} (a b : ops n) : Nonempty (a ⟶ b)
+  iso_nonempty {n : ℕ} {a b : ops n} (f g : a ⟶ b) : Nonempty (f ≅ g)
+  hom₂_subsingleton {n : ℕ} {a b : ops n} (f g : a ⟶ b) : Subsingleton (f ⟶ g)
+  /-- `E(n)` is a cofibrant 2-category (in the Lack model structure), in Lack's characterisation:
+  its underlying 1-category is free on a graph. -/
+  cofibrant (n : ℕ) : IsFreeOnGraph (ops n)
+  /-- The unit `1 ∈ E(1)`. -/
+  unit : ops 1
+  /-- The partial composition `∘ᵢ`. -/
+  partialComp {n k : ℕ} (i : Fin n) : ops n × ops k ⥤ᵖ ops (n + k - 1)
+  partialComp_isCubical {n k : ℕ} (i : Fin n) : (partialComp (k := k) i).IsCubical
+  unit_comp {k : ℕ} (a : ops k) : HEq ((partialComp (0 : Fin 1)).obj (unit, a)) a
+  comp_unit {n : ℕ} (i : Fin n) (a : ops n) : HEq ((partialComp i).obj (a, unit)) a
+  unit_comp_map {k : ℕ} {a b : ops k} (f : a ⟶ b) :
+    HEq ((partialComp (0 : Fin 1)).map (𝟙 unit ×ₘ f)) f
+  comp_unit_map {n : ℕ} (i : Fin n) {a b : ops n} (f : a ⟶ b) :
+    HEq ((partialComp i).map (f ×ₘ 𝟙 unit)) f
+  unit_comp_map₂ {k : ℕ} {a b : ops k} {f g : a ⟶ b} (η : f ⟶ g) :
+    HEq ((partialComp (k := k) (0 : Fin 1)).map₂
+      (f := 𝟙 unit ×ₘ f) (g := 𝟙 unit ×ₘ g) (𝟙 (𝟙 unit), η)) η
+  comp_unit_map₂ {n : ℕ} (i : Fin n) {a b : ops n} {f g : a ⟶ b} (η : f ⟶ g) :
+    HEq ((partialComp (k := 1) i).map₂
+      (f := f ×ₘ 𝟙 unit) (g := g ×ₘ 𝟙 unit) (η, 𝟙 (𝟙 unit))) η
+  /-- The unit law `(1, -) ∘₀ = id` as homomorphisms. -/
+  unit_comp_pseudofunctor {k : ℕ} :
+    HEq ((Prod.sectR unit (ops k)).toPseudofunctor.comp (partialComp (0 : Fin 1)))
+      (Pseudofunctor.id (ops k))
+  /-- The unit law `(-, 1) ∘ᵢ = id` as homomorphisms. -/
+  comp_unit_pseudofunctor {n : ℕ} (i : Fin n) :
+    HEq ((Prod.sectL (ops n) unit).toPseudofunctor.comp (partialComp (k := 1) i))
+      (Pseudofunctor.id (ops n))
+  /-- Sequential associativity as homomorphisms `(E(n) × E(k)) × E(l) ⥤ᵖ E(n + k + l - 2)`. -/
+  assoc_seq_pseudofunctor {n k l : ℕ} (i : Fin n) (j : Fin k) :
+    HEq (((partialComp (k := k) i).prod (Pseudofunctor.id (ops l))).comp
+        (partialComp (n := n + k - 1) (k := l) ⟨i + j, by omega⟩))
+      ((Bicategory.Prod.reassoc (ops n) (ops k) (ops l)).toPseudofunctor.comp
+        (((Pseudofunctor.id (ops n)).prod (partialComp (k := l) j)).comp
+          (partialComp (n := n) (k := k + l - 1) i)))
+  assoc_seq {n k l : ℕ} (i : Fin n) (j : Fin k) (a : ops n) (b : ops k) (c : ops l) :
+    HEq ((partialComp (n := n + k - 1) (k := l) ⟨i + j, by omega⟩).obj
+        ((partialComp i).obj (a, b), c))
+      ((partialComp i).obj (a, (partialComp j).obj (b, c)))
+  assoc_seq_map {n k l : ℕ} (i : Fin n) (j : Fin k) {a a' : ops n} {b b' : ops k} {c c' : ops l}
+    (f : a ⟶ a') (g : b ⟶ b') (h : c ⟶ c') :
+    HEq ((partialComp (n := n + k - 1) (k := l) ⟨i + j, by omega⟩).map
+        ((partialComp i).map (f ×ₘ g) ×ₘ h))
+      ((partialComp i).map (f ×ₘ (partialComp j).map (g ×ₘ h)))
+  assoc_seq_map₂ {n k l : ℕ} (i : Fin n) (j : Fin k) {a a' : ops n} {b b' : ops k}
+    {c c' : ops l} {f f' : a ⟶ a'} {g g' : b ⟶ b'} {h h' : c ⟶ c'} (η : f ⟶ f') (θ : g ⟶ g')
+    (ζ : h ⟶ h') :
+    HEq ((partialComp (n := n + k - 1) (k := l) ⟨i + j, by omega⟩).map₂
+        (f := (partialComp i).map (f ×ₘ g) ×ₘ h) (g := (partialComp i).map (f' ×ₘ g') ×ₘ h')
+        ((partialComp i).map₂ (η ×ₘ θ), ζ))
+      ((partialComp i).map₂ (f := f ×ₘ (partialComp j).map (g ×ₘ h))
+        (g := f' ×ₘ (partialComp j).map (g' ×ₘ h')) (η, (partialComp j).map₂ (θ ×ₘ ζ)))
+  assoc_par {n k l : ℕ} (i i' : Fin n) (hi : i &lt; i') (a : ops n) (b : ops k) (c : ops l) :
+    HEq ((partialComp (n := n + k - 1) (k := l) ⟨i' + k - 1, by omega⟩).obj
+        ((partialComp i).obj (a, b), c))
+      ((partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).obj ((partialComp i').obj (a, c), b))
+  assoc_par_map {n k l : ℕ} (i i' : Fin n) (hi : i &lt; i') {a a' : ops n} {b b' : ops k}
+    {c c' : ops l} (f : a ⟶ a') (g : b ⟶ b') (h : c ⟶ c') :
+    HEq ((partialComp (n := n + k - 1) (k := l) ⟨i' + k - 1, by omega⟩).map
+        ((partialComp i).map (f ×ₘ g) ×ₘ h))
+      ((partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).map
+          ((partialComp i').map (f ×ₘ 𝟙 c) ×ₘ g) ≫
+        (partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).map
+          ((partialComp i').map (𝟙 a' ×ₘ h) ×ₘ 𝟙 b'))
+  assoc_par_map₂ {n k l : ℕ} (i i' : Fin n) (hi : i &lt; i') {a a' : ops n} {b b' : ops k}
+    {c c' : ops l} {f f' : a ⟶ a'} {g g' : b ⟶ b'} {h h' : c ⟶ c'} (η : f ⟶ f') (θ : g ⟶ g')
+    (ζ : h ⟶ h') :
+    HEq ((partialComp (n := n + k - 1) (k := l) ⟨i' + k - 1, by omega⟩).map₂
+        (f := (partialComp i).map (f ×ₘ g) ×ₘ h) (g := (partialComp i).map (f' ×ₘ g') ×ₘ h')
+        ((partialComp i).map₂ (η ×ₘ θ), ζ))
+      (((partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).map₂
+          (f := (partialComp i').map (f ×ₘ 𝟙 c) ×ₘ g)
+          (g := (partialComp i').map (f' ×ₘ 𝟙 c) ×ₘ g')
+          ((partialComp i').map₂ (η ×ₘ 𝟙 (𝟙 c)), θ) ▷
+            (partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).map
+              ((partialComp i').map (𝟙 a' ×ₘ h) ×ₘ 𝟙 b')) ≫
+        ((partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).map
+            ((partialComp i').map (f' ×ₘ 𝟙 c) ×ₘ g') ◁
+          (partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩).map₂
+            (f := (partialComp i').map (𝟙 a' ×ₘ h) ×ₘ 𝟙 b')
+            (g := (partialComp i').map (𝟙 a' ×ₘ h') ×ₘ 𝟙 b')
+            ((partialComp i').map₂ (𝟙 (𝟙 a') ×ₘ ζ), 𝟙 (𝟙 b'))))
+  /-- The interchanger of the `h`- and `g`-moves of `(a ∘ᵢ b) ∘_{i'+k-1} c` is the inverse of the
+  interchanger of the `g`- and `h`-moves of `(a ∘_{i'} c) ∘ᵢ b`. -/
+  assoc_par_mapComp {n k l : ℕ} (i i' : Fin n) (hi : i &lt; i') (a : ops n) {b b' : ops k}
+    {c c' : ops l} (g : b ⟶ b') (h : c ⟶ c') :
+    HEq ((((partialComp (k := k) i).prod (Pseudofunctor.id (ops l))).comp
+        (partialComp (n := n + k - 1) (k := l) ⟨i' + k - 1, by omega⟩)).mapComp
+          ((𝟙 a ×ₘ 𝟙 b) ×ₘ h) ((𝟙 a ×ₘ g) ×ₘ 𝟙 c')).hom
+      ((((partialComp (k := l) i').prod (Pseudofunctor.id (ops k))).comp
+        (partialComp (n := n + l - 1) (k := k) ⟨i, by omega⟩)).mapComp
+          ((𝟙 a ×ₘ 𝟙 c) ×ₘ g) ((𝟙 a ×ₘ h) ×ₘ 𝟙 b')).inv
+  partialComp_act {n k : ℕ} (i : Fin n) (σ : Equiv.Perm (Fin n)) (τ : Equiv.Perm (Fin k))
+    (a : ops n) (b : ops k) :
+    (partialComp i).obj ((act σ).obj a, (act τ).obj b) =
+      (act (σ.partialComp i τ)).obj ((partialComp (σ⁻¹ i)).obj (a, b))
+  partialComp_act_map {n k : ℕ} (i : Fin n) (σ : Equiv.Perm (Fin n)) (τ : Equiv.Perm (Fin k))
+    {a a' : ops n} {b b' : ops k} (f : a ⟶ a') (g : b ⟶ b') :
+    HEq ((partialComp i).map ((act σ).map f ×ₘ (act τ).map g))
+      ((act (σ.partialComp i τ)).map ((partialComp (σ⁻¹ i)).map (f ×ₘ g)))
+  partialComp_act_map₂ {n k : ℕ} (i : Fin n) (σ : Equiv.Perm (Fin n)) (τ : Equiv.Perm (Fin k))
+    {a a' : ops n} {b b' : ops k} {f f' : a ⟶ a'} {g g' : b ⟶ b'} (η : f ⟶ f') (θ : g ⟶ g') :
+    HEq ((partialComp i).map₂ (f := (act σ).map f ×ₘ (act τ).map g)
+        (g := (act σ).map f' ×ₘ (act τ).map g') ((act σ).map₂ η, (act τ).map₂ θ))
+      ((act (σ.partialComp i τ)).map₂
+        ((partialComp (σ⁻¹ i)).map₂ (f := f ×ₘ g) (g := f' ×ₘ g') (η, θ)))
+  /-- Equivariance as homomorphisms `E(n) × E(k) ⥤ᵖ E(n + k - 1)`. -/
+  partialComp_act_pseudofunctor {n k : ℕ} (i : Fin n) (σ : Equiv.Perm (Fin n))
+    (τ : Equiv.Perm (Fin k)) :
+    ((act σ).toPseudofunctor.prod (act τ).toPseudofunctor).comp (partialComp i) =
+      (partialComp (σ⁻¹ i)).comp (act (σ.partialComp i τ)).toPseudofunctor</code></pre></details><details><summary>In English</summary><p>A <code>GrayEInfinityOperad</code> consists of the following data and conditions. For each natural number n there is a strict bicategory E(n). Each permutation σ of n letters acts on E(n) by a strict pseudofunctor. The identity permutation acts as the identity, and στ acts as τ followed by σ. The action is free on objects: if σ fixes some object of E(n), then σ is the identity. Each E(n) has an object, and there is a 1-cell from any object to any other. Any two parallel 1-cells are isomorphic, and there is at most one 2-cell from one to the other. The underlying 1-category of each E(n) is free on a graph, in the sense of <code>IsFreeOnGraph</code>. There is a chosen unit object 1 in E(1). For each n and k and each position i among n positions, counted from 0, there is a pseudofunctor ∘<sub>i</sub> from E(n) × E(k) to E(n + k - 1), and it is cubical in the sense of <code>IsCubical</code>. These data satisfy the laws below, where equalities are heterogeneous when the two sides have types that are not definitionally the same. Unit laws: 1 ∘<sub>0</sub> (-) and (-) ∘<sub>i</sub> 1 are the identity, on objects, 1-cells and 2-cells, and also as equalities of pseudofunctors. Sequential associativity: (a ∘<sub>i</sub> b) ∘<sub>i+j</sub> c equals a ∘<sub>i</sub> (b ∘<sub>j</sub> c), on objects, 1-cells and 2-cells, and also as an equality of pseudofunctors after reassociating the triple product. Parallel associativity, for i &lt; i', has four parts. On objects, (a ∘<sub>i</sub> b) ∘<sub>i'+k-1</sub> c equals (a ∘<sub>i'</sub> c) ∘<sub>i</sub> b, where b lies in E(k). On 1-cells f : a ⟶ a', g : b ⟶ b' and h : c ⟶ c', (f ∘<sub>i</sub> g) ∘<sub>i'+k-1</sub> h equals (f ∘<sub>i'</sub> id<sub>c</sub>) ∘<sub>i</sub> g followed by (id<sub>a'</sub> ∘<sub>i'</sub> h) ∘<sub>i</sub> id<sub>b'</sub>. On 2-cells η, θ and ζ between such 1-cells, (η ∘<sub>i</sub> θ) ∘<sub>i'+k-1</sub> ζ equals the horizontal composite of (η ∘<sub>i'</sub> id) ∘<sub>i</sub> θ and (id ∘<sub>i'</sub> ζ) ∘<sub>i</sub> id. Finally, fix an object a and 1-cells g and h as above. The composition comparison cell of the left-hand iterated composition, for h followed by g with the other variables held at identities, equals the inverse of the comparison cell of the right-hand iterated composition for g followed by h. Equivariance: (σ a) ∘<sub>i</sub> (τ b) equals (σ ∘<sub>i</sub> τ) acting on a ∘<sub>σ⁻¹(i)</sub> b, where σ ∘<sub>i</sub> τ is <a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.Semistrict.html#Equiv.Perm.partialComp"><code>Equiv.Perm.partialComp</code></a>. This holds on objects, 1-cells and 2-cells, and also as an equality of pseudofunctors.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

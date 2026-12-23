@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Published3.TensorCat.BimoduleCollage</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Published3.TensorCat.BimoduleCollage</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Published3/TensorCat/BimoduleCollage.lean">Lean file</a></p><section id="Published3.BimoduleCollage"><h2>collage bicategory of a bimodule category</h2><p class="lean">definition <code>Published3.BimoduleCollage</code></p><p>The <b>collage</b> of a bimodule category <code>M</code> over the monoidal categories <code>C</code>, on the left, and <code>D</code>, on the right: the bicategory with two objects, <code>false</code> and <code>true</code>, whose endomorphism categories are <code>C</code> and <code>D</code>. The category of 1-morphisms from <code>false</code> to <code>true</code> is <code>M</code>, and there are no 1-morphisms from <code>true</code> to <code>false</code>. Composition is given by the tensor products of <code>C</code> and <code>D</code> and by the two actions on <code>M</code>, and the associators and unitors are those of the bimodule category.</p><dl><dt>See more</dt><dd>standard notion (the collage, or cograph, of a module; Street, Fibrations in bicategories)</dd></dl><details><summary>Lean code <span class="count">92 lines</span></summary><pre><code>def BimoduleCollage (C D M : Type u) [Category.{v} C] [MonoidalCategory C] [Category.{v} D]
+    [MonoidalCategory D] [Category.{v} M] [MonoidalLeftAction C M] [MonoidalRightAction D M]
+    [BimoduleCategory C D M] : Bicat.{v, u, 0} where
+  α := Bool
+  str :=
+    { Hom := BimoduleCollage.Hom C D M
+      id := BimoduleCollage.id
+      comp := BimoduleCollage.comp
+      whiskerLeft := BimoduleCollage.whiskerLeft
+      whiskerRight := BimoduleCollage.whiskerRight _ _
+      associator := BimoduleCollage.associator (C := C) (D := D) (M := M)
+      leftUnitor := BimoduleCollage.leftUnitor
+      rightUnitor := BimoduleCollage.rightUnitor
+      whiskerLeft_id {a b c} f g := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; first | exact f.elim | exact g.elim | skip
+        · exact MonoidalCategory.whiskerLeft_id (C := C) f g
+        · exact MonoidalLeftAction.actionHomRight_id (C := C) (D := M) f g
+        · exact MonoidalRightAction.actionHomRight_id (C := D) (D := M) g f
+        · exact MonoidalCategory.whiskerLeft_id (C := D) f g
+      whiskerLeft_comp {a b c} f g h i η θ := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; first | exact f.elim | exact g.elim | skip
+        · exact MonoidalCategory.whiskerLeft_comp (C := C) f η θ
+        · exact MonoidalLeftAction.actionHomRight_comp (C := C) (D := M) f η θ
+        · exact MonoidalRightAction.actionHomRight_comp (C := D) (D := M) f η θ
+        · exact MonoidalCategory.whiskerLeft_comp (C := D) f η θ
+      id_whiskerLeft {a b} f g η := by
+        cases a &lt;;&gt; cases b &lt;;&gt; first | exact f.elim | skip
+        · exact MonoidalCategory.id_whiskerLeft (C := C) η
+        · exact MonoidalLeftAction.unit_actionHomRight (C := C) (D := M) η
+        · exact MonoidalCategory.id_whiskerLeft (C := D) η
+      comp_whiskerLeft {a b c d} f g h h' η := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt;
+          first | exact f.elim | exact g.elim | exact h.elim | skip
+        · exact MonoidalCategory.tensor_whiskerLeft (C := C) f g η
+        · exact MonoidalLeftAction.tensor_actionHomRight (C := C) (D := M) f g η
+        · exact Links3.BimoduleCoherence.actionObj_actionHomRight (C := C) (D := D) (M := M) f g η
+        · exact MonoidalRightAction.action_actionHomRight (C := D) (D := M) f g η
+        · exact MonoidalCategory.tensor_whiskerLeft (C := D) f g η
+      id_whiskerRight {a b c} f g := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; first | exact f.elim | exact g.elim | skip
+        · exact MonoidalCategory.id_whiskerRight (C := C) f g
+        · exact MonoidalLeftAction.id_actionHomLeft (C := C) (D := M) f g
+        · exact MonoidalRightAction.id_actionHomLeft (C := D) (D := M) g f
+        · exact MonoidalCategory.id_whiskerRight (C := D) f g
+      comp_whiskerRight {a b c} f g h η θ i := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; first | exact f.elim | exact i.elim | skip
+        · exact MonoidalCategory.comp_whiskerRight (C := C) η θ i
+        · exact MonoidalLeftAction.comp_actionHomLeft (C := C) (D := M) η θ i
+        · exact MonoidalRightAction.comp_actionHomLeft (C := D) (D := M) η θ i
+        · exact MonoidalCategory.comp_whiskerRight (C := D) η θ i
+      whiskerRight_id {a b} f g η := by
+        cases a &lt;;&gt; cases b &lt;;&gt; first | exact f.elim | skip
+        · exact MonoidalCategory.whiskerRight_id (C := C) η
+        · exact MonoidalRightAction.unit_actionHomRight (C := D) (D := M) η
+        · exact MonoidalCategory.whiskerRight_id (C := D) η
+      whiskerRight_comp {a b c d} f f' η g h := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt;
+          first | exact f.elim | exact g.elim | exact h.elim | skip
+        · exact MonoidalCategory.whiskerRight_tensor (C := C) η g h
+        · exact MonoidalLeftAction.actionHomLeft_action (C := C) (D := M) η g h
+        · exact Links3.BimoduleCoherence.actionHomLeft_actionObj (C := C) (D := D) (M := M) η g h
+        · exact MonoidalRightAction.actionHomLeft_tensor (C := D) (D := M) η g h
+        · exact MonoidalCategory.whiskerRight_tensor (C := D) η g h
+      whisker_assoc {a b c d} f g g' η h := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt;
+          first | exact f.elim | exact g.elim | exact h.elim | skip
+        · exact MonoidalCategory.whisker_assoc (C := C) f η h
+        · exact MonoidalLeftAction.whiskerLeft_actionHomLeft (C := C) (D := M) f η h
+        · exact Links3.BimoduleCoherence.actionHomRight_actionHomLeft (C := C) (D := D) (M := M) f η h
+        · exact Links3.BimoduleCoherence.actionHomRight_actionHomLeft_tensor (D := D) (M := M) f η h
+        · exact MonoidalCategory.whisker_assoc (C := D) f η h
+      whisker_exchange {a b c} f g h i η θ := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; first | exact f.elim | exact h.elim | skip
+        · exact MonoidalCategory.whisker_exchange (C := C) η θ
+        · exact MonoidalLeftAction.action_exchange (C := C) (D := M) η θ
+        · exact MonoidalRightAction.action_exchange (C := D) (D := M) η θ
+        · exact MonoidalCategory.whisker_exchange (C := D) η θ
+      pentagon {a b c d e} f g h i := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt; cases e &lt;;&gt;
+          first | exact f.elim | exact g.elim | exact h.elim | exact i.elim | skip
+        · exact MonoidalCategory.pentagon (C := C) f g h i
+        · exact MonoidalLeftAction.associator_actionHom (C := C) (D := M) f g h i
+        · exact BimoduleCategory.pentagon_left (C := C) (D := D) (M := M) f g h i
+        · exact Links3.BimoduleCoherence.pentagon_inv (C := C) (D := D) (M := M) f g h i
+        · exact Links3.BimoduleCoherence.actionHom_associator_inv (D := D) (M := M) f g h i
+        · exact MonoidalCategory.pentagon (C := D) f g h i
+      triangle {a b c} f g := by
+        cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; first | exact f.elim | exact g.elim | skip
+        · exact MonoidalCategory.triangle (C := C) f g
+        · exact (MonoidalLeftAction.rightUnitor_actionHom (C := C) (D := M) f g).symm
+        · exact Links3.BimoduleCoherence.triangle_inv (D := D) (M := M) f g
+        · exact MonoidalCategory.triangle (C := D) f g }</code></pre></details><details><summary>In English</summary><p>Let <code>C</code>, <code>D</code> and <code>M</code> be categories whose object types all lie in one universe <code>u</code> and whose morphism types all lie in one universe <code>v</code>. Let <code>C</code> and <code>D</code> be monoidal. Let <code>M</code> carry a left action of <code>C</code> and a right action of <code>D</code>, together with a <code>BimoduleCategory C D M</code> structure relating the two actions. <code>BimoduleCollage C D M</code> is the following bicategory, given as an object of <code>Bicat</code>. Its objects are the two Booleans <code>false</code> and <code>true</code>. The category of 1-morphisms from <code>false</code> to <code>false</code> is <code>C</code>, from <code>false</code> to <code>true</code> it is <code>M</code>, and from <code>true</code> to <code>true</code> it is <code>D</code>. There are no 1-morphisms from <code>true</code> to <code>false</code>. The identity 1-morphisms of <code>false</code> and <code>true</code> are the unit objects of <code>C</code> and <code>D</code>. Composition is written in diagrammatic order. The composite of two objects x, y of <code>C</code>, or of two objects x, y of <code>D</code>, is their tensor product x ⊗ y. The composite of x in <code>C</code> with m in <code>M</code> is the left action of x on m. The composite of m in <code>M</code> with y in <code>D</code> is the right action of y on m. Whiskering of 2-morphisms is given by the whiskerings of the tensor products and of the two actions. The associator on three objects of <code>C</code>, or on three objects of <code>D</code>, is the monoidal associator. On two objects of <code>C</code> and one of <code>M</code> it is the associator of the left action. On an object of <code>C</code>, one of <code>M</code> and one of <code>D</code> it is the middle associativity isomorphism of the bimodule category. On one object of <code>M</code> and two of <code>D</code> it is the inverse of the associator of the right action. The left and right unitors on <code>C</code> and on <code>D</code> are the monoidal ones. On <code>M</code>, the left unitor is that of the left action and the right unitor is that of the right action.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

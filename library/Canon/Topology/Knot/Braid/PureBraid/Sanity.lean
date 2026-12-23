@@ -1,0 +1,162 @@
+import Canon.Topology.Knot.Braid.PureBraid
+import Canon.Lemmas.BraidGroup.PureBraid
+
+/-!
+# Tests for the pure braid group
+
+For `BraidGroup.pureBraidGroup`: examples and non-examples of pure braids, normality, the index
+`n!`, the quotient by the pure braid group as the symmetric group, the cases of at most two
+strands, the generators `A_{ij}`, the parity of the exponent sum, and the agreement with the pure
+braid group `Braid.PureBraidGroup` of the braid group of Artin's presentation.
+-/
+
+namespace BraidGroup
+
+open SigmaWord
+
+variable {n : ℕ}
+
+/-! ### The pure braid group -/
+
+/-- A braid is pure exactly when its permutation is trivial. -/
+theorem mem_pureBraidGroup_iff_toPerm_eq_one (β : BraidGroup n) :
+    β ∈ pureBraidGroup n ↔ toPerm n β = 1 :=
+  mem_pureBraidGroup_iff
+
+/-- Example: the square of every generator is a pure braid. -/
+theorem sq_sigma_mem_pureBraidGroup (i : Fin (n - 1)) : sigma i ^ 2 ∈ pureBraidGroup n :=
+  sigma_sq_mem_pureBraidGroup i
+
+/-- Example: on three strands the full twist `(σ₀ σ₁)³` is a pure braid. -/
+theorem fullTwist_three_mem_pureBraidGroup :
+    (sigma 0 * sigma 1 : BraidGroup 3) ^ 3 ∈ pureBraidGroup 3 := by
+  rw [mem_pureBraidGroup_iff, map_pow, map_mul, toPerm_sigma, toPerm_sigma]
+  decide
+
+/-- Non-example: no generator is a pure braid. -/
+theorem sigma_notMem (i : Fin (n - 1)) : sigma i ∉ pureBraidGroup n :=
+  sigma_notMem_pureBraidGroup i
+
+/-- Non-example: on three strands the braid `σ₀ σ₁` is not pure, although its permutation, a
+cycle of length three, is even. -/
+theorem sigma_mul_sigma_notMem : (sigma 0 * sigma 1 : BraidGroup 3) ∉ pureBraidGroup 3 := by
+  rw [mem_pureBraidGroup_iff, map_mul, toPerm_sigma, toPerm_sigma]
+  decide
+
+/-- The pure braid group is a normal subgroup of the braid group. -/
+theorem pureBraidGroup_normal (n : ℕ) : (pureBraidGroup n).Normal :=
+  MonoidHom.normal_ker _
+
+/-- A conjugate of the square of a generator is a pure braid. -/
+theorem conj_sq_sigma_mem (β : BraidGroup n) (i : Fin (n - 1)) :
+    β * sigma i ^ 2 * β⁻¹ ∈ pureBraidGroup n :=
+  (pureBraidGroup_normal n).conj_mem _ (sigma_sq_mem_pureBraidGroup i) β
+
+/-- Value: the pure braid group has index `n!` in the braid group. -/
+theorem index_pureBraidGroup_eq_factorial (n : ℕ) : (pureBraidGroup n).index = n.factorial :=
+  index_pureBraidGroup n
+
+/-- Two braids lie in the same left coset of the pure braid group exactly when they have the
+same permutation. -/
+theorem inv_mul_mem_pureBraidGroup_iff (β γ : BraidGroup n) :
+    β⁻¹ * γ ∈ pureBraidGroup n ↔ toPerm n β = toPerm n γ := by
+  rw [mem_pureBraidGroup_iff, map_mul, map_inv, inv_mul_eq_one]
+
+attribute [local instance] pureBraidGroup_normal in
+/-- The quotient of the braid group by the pure braid group is the symmetric group on the `n`
+strands: some isomorphism takes the class of the generator `σ_i` to the transposition of the
+points `i` and `i + 1`. -/
+theorem exists_quotient_pureBraidGroup_mulEquiv_perm (n : ℕ) :
+    ∃ e : BraidGroup n ⧸ pureBraidGroup n ≃* Equiv.Perm (Fin n),
+      ∀ i : Fin (n - 1), e (sigma i : BraidGroup n) =
+        Equiv.swap (⟨i, by omega⟩ : Fin n) ⟨i + 1, by omega⟩ :=
+  ⟨QuotientGroup.quotientKerEquivOfSurjective (toPerm n) (toPerm_surjective n),
+    fun i => toPerm_sigma i⟩
+
+/-- Degenerate case: with at most one strand every braid is pure. -/
+theorem pureBraidGroup_eq_top_of_at_most_one_strand (h : n ≤ 1) : pureBraidGroup n = ⊤ :=
+  pureBraidGroup_eq_top_of_le_one h
+
+/-- Outside the source's range: on no strand the braid group is trivial, and so is its pure braid
+group; the source takes a positive number of strands. -/
+theorem pureBraidGroup_zero :
+    (∀ β : BraidGroup 0, β = 1) ∧ pureBraidGroup 0 = ⊤ ∧ pureBraidGroup 0 = ⊥ := by
+  have h1 : ∀ β : BraidGroup 0, β = 1 := by
+    intro β
+    obtain ⟨w, rfl⟩ := PresentedGroup.mk_surjective _ β
+    have hw : w = 1 := by
+      have : IsEmpty (Fin (0 - 1)) := Fin.isEmpty
+      exact Subsingleton.elim w 1
+    rw [hw]
+    rfl
+  exact ⟨h1, pureBraidGroup_eq_top_of_le_one (Nat.zero_le 1),
+    Subgroup.ext fun β => by simp [h1 β]⟩
+
+/-- With at least two strands the pure braid group is neither trivial nor the whole braid group:
+the square of the first generator is a pure braid other than the trivial one, and the first
+generator is not pure. -/
+theorem pureBraidGroup_ne_bot_and_ne_top (h : 2 ≤ n) :
+    pureBraidGroup n ≠ ⊥ ∧ pureBraidGroup n ≠ ⊤ := by
+  have h0 : 0 < n - 1 := by omega
+  constructor
+  · intro hbot
+    have hmem : sigma (⟨0, h0⟩ : Fin (n - 1)) ^ 2 ∈ pureBraidGroup n :=
+      sigma_sq_mem_pureBraidGroup _
+    rw [hbot, Subgroup.mem_bot] at hmem
+    have h2 := toAdd_exponentSum_sigma_pow (⟨0, h0⟩ : Fin (n - 1)) 2
+    rw [hmem, map_one] at h2
+    exact absurd h2 (by decide)
+  · intro htop
+    exact sigma_notMem_pureBraidGroup (⟨0, h0⟩ : Fin (n - 1)) (htop ▸ Subgroup.mem_top _)
+
+/-- Value: on two strands the pure braid group is the cyclic group generated by the square of
+the generator. -/
+theorem pureBraidGroup_two_eq_zpowers_sq :
+    pureBraidGroup 2 = Subgroup.zpowers (sigma (0 : Fin (2 - 1)) ^ 2) :=
+  pureBraidGroup_two_eq_zpowers
+
+/-- On two strands the pure braid group is infinite cyclic: the powers `σ₀^{2k}`, `k ∈ ℤ`, are
+pairwise distinct, and they are exactly the pure braids. -/
+theorem pureBraidGroup_two_infinite_cyclic :
+    Function.Injective (fun k : ℤ => ((sigma (0 : Fin (2 - 1)) : BraidGroup 2) ^ 2) ^ k) ∧
+      Set.range (fun k : ℤ => ((sigma (0 : Fin (2 - 1)) : BraidGroup 2) ^ 2) ^ k) =
+        pureBraidGroup 2 := by
+  constructor
+  · intro k l hkl
+    have h := congrArg (fun x => Multiplicative.toAdd (exponentSum 2 x)) hkl
+    simp only [← zpow_natCast, ← zpow_mul, toAdd_exponentSum_sigma_zpow] at h
+    omega
+  · rw [pureBraidGroup_two_eq_zpowers]
+    rfl
+
+/-- The exponent sum of a pure braid is even. -/
+theorem even_exponentSum_of_mem_pureBraidGroup {β : BraidGroup n} (h : β ∈ pureBraidGroup n) :
+    Even (Multiplicative.toAdd (exponentSum n β)) := by
+  have key : (Equiv.Perm.sign.comp (toPerm n) : BraidGroup n →* ℤˣ) =
+      (zpowersHom ℤˣ (-1)).comp (exponentSum n) := by
+    refine PresentedGroup.ext fun i => ?_
+    show Equiv.Perm.sign (toPerm n (sigma i)) = zpowersHom ℤˣ (-1) (exponentSum n (sigma i))
+    rw [toPerm_sigma, exponentSum_sigma, Equiv.Perm.sign_swap (by simp [Fin.ext_iff])]
+    simp
+  have h1 := DFunLike.congr_fun key β
+  simp only [MonoidHom.comp_apply, mem_pureBraidGroup_iff.1 h, map_one] at h1
+  have h2 : ((-1 : ℤˣ) ^ Multiplicative.toAdd (exponentSum n β)) = 1 := h1.symm
+  by_contra hodd
+  rw [Int.not_even_iff_odd] at hodd
+  rw [hodd.neg_one_zpow] at h2
+  exact absurd h2 (by decide)
+
+/-- The braids `A_{ij}`, `i < j`, generate the pure braid group. -/
+theorem closure_pureGenerator_eq_pureBraidGroup (n : ℕ) :
+    Subgroup.closure {x : BraidGroup n | ∃ (t : Fin n) (s : Fin t), x = pureGenerator t s} =
+      pureBraidGroup n :=
+  closure_pureGenerator n
+
+/-- The isomorphism between the two braid groups of the library that matches the generators takes
+the pure braid group onto the pure braid group `Braid.PureBraidGroup` defined in the braid group
+of Artin's presentation: the two definitions agree. -/
+theorem map_artinEquiv_pureBraidGroup_eq (n : ℕ) :
+    (pureBraidGroup n).map (artinEquiv n).toMonoidHom = Braid.PureBraidGroup n :=
+  map_artinEquiv_pureBraidGroup n
+
+end BraidGroup

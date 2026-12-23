@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.GrCategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.GrCategory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/TensorCat/GrCategory.lean">Lean file</a></p><section id="TensorCat.GrCategory.monoidalCategory"><h2>The monoidal structure on the category of G-graded lines twisted by a 3-cocycle (the monoidal category Vec<sub>G</sub><sup>ω</sup> / 2-group category)</h2><p class="lean">definition <code>TensorCat.GrCategory.monoidalCategory</code></p><p>The Gr-category <code>C<sub>G</sub><sup>ω</sup>(A)</code> of a group <code>G</code>, a commutative group <code>A</code> on which <code>G</code> acts by automorphisms through <code>ρ</code>, and a 3-cocycle <code>ω</code> of <code>G</code> with coefficients in <code>A</code>: the monoidal structure on the category whose objects are the elements of <code>G</code>, with no morphisms between distinct elements and with <code>End g = A</code> for every <code>g</code>, composition being the product of <code>A</code>. The tensor product of objects is the product of <code>G</code> and the unit object is <code>1</code>; the tensor product of an endomorphism <code>a</code> of <code>g</code> and an endomorphism <code>b</code> of <code>h</code> is the endomorphism <code>a * ρ g b</code> of <code>g * h</code>.  The associativity constraint <code>(g₁ ⊗ g₂) ⊗ g₃ ⟶ g₁ ⊗ (g₂ ⊗ g₃)</code> is the element <code>ω g₁ g₂ g₃</code>, the left unit constraint <code>1 ⊗ g ⟶ g</code> is <code>(ω 1 1 g)⁻¹</code> and the right unit constraint <code>g ⊗ 1 ⟶ g</code> is <code>ω g 1 1</code>.  The pentagon axiom is the cocycle equation of <code>ω</code>, and the triangle axiom is this equation at <code>(g, 1, 1, h)</code>.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.61</dd></dl><details><summary>Lean code <span class="count">60 lines</span></summary><pre><code>instance monoidalCategory : MonoidalCategory (GrCategory ρ ω) where
+  tensorObj X Y := of (X.as * Y.as)
+  tensorUnit := of 1
+  tensorHom {X _ _ _} a b :=
+    ⟨scalar a * ρ X.as (scalar b),
+      congrArg₂ (fun X Y : GrCategory ρ ω =&gt; of (X.as * Y.as)) a.2 b.2⟩
+  whiskerLeft X _ _ b :=
+    ⟨ρ X.as (scalar b), congrArg (fun Y : GrCategory ρ ω =&gt; of (X.as * Y.as)) b.2⟩
+  whiskerRight a Y := ⟨scalar a, congrArg (fun X : GrCategory ρ ω =&gt; of (X.as * Y.as)) a.2⟩
+  associator X Y Z :=
+    { hom := ⟨ω.1 X.as Y.as Z.as, congrArg of (mul_assoc X.as Y.as Z.as)⟩
+      inv := ⟨(ω.1 X.as Y.as Z.as)⁻¹, (congrArg of (mul_assoc X.as Y.as Z.as)).symm⟩
+      hom_inv_id := hom_ext (mul_inv_cancel _)
+      inv_hom_id := hom_ext (inv_mul_cancel _) }
+  leftUnitor X :=
+    { hom := ⟨(ω.1 1 1 X.as)⁻¹, congrArg of (one_mul X.as)⟩
+      inv := ⟨ω.1 1 1 X.as, (congrArg of (one_mul X.as)).symm⟩
+      hom_inv_id := hom_ext (inv_mul_cancel _)
+      inv_hom_id := hom_ext (mul_inv_cancel _) }
+  rightUnitor X :=
+    { hom := ⟨ω.1 X.as 1 1, congrArg of (mul_one X.as)⟩
+      inv := ⟨(ω.1 X.as 1 1)⁻¹, (congrArg of (mul_one X.as)).symm⟩
+      hom_inv_id := hom_ext (mul_inv_cancel _)
+      inv_hom_id := hom_ext (inv_mul_cancel _) }
+  tensorHom_def := by
+    rintro X _ _ _ ⟨a, rfl⟩ ⟨b, rfl⟩
+    rfl
+  id_tensorHom_id _ _ := hom_ext ((one_mul _).trans (map_one _))
+  tensorHom_comp_tensorHom := by
+    rintro X _ _ _ _ _ ⟨a₁, rfl⟩ ⟨a₂, rfl⟩ ⟨b₁, rfl⟩ ⟨b₂, rfl⟩
+    exact hom_ext ((congrArg (a₁ * b₁ * ·) (map_mul (ρ X.as) a₂ b₂)).trans
+      (mul_mul_mul_comm a₁ b₁ (ρ X.as a₂) (ρ X.as b₂))).symm
+  whiskerLeft_id _ _ := hom_ext (map_one _)
+  id_whiskerRight _ _ := hom_ext rfl
+  associator_naturality := by
+    rintro X Y Z _ _ _ ⟨a₁, rfl⟩ ⟨a₂, rfl⟩ ⟨a₃, rfl⟩
+    refine hom_ext ?_
+    change a₁ * ρ X.as a₂ * ρ (X.as * Y.as) a₃ * ω.1 X.as Y.as Z.as =
+      ω.1 X.as Y.as Z.as * (a₁ * ρ X.as (a₂ * ρ Y.as a₃))
+    rw [map_mul, map_mul, MulAut.mul_apply]
+    exact (mul_comm _ _).trans (congrArg _ (mul_assoc _ _ _))
+  leftUnitor_naturality := by
+    rintro X _ ⟨a, rfl⟩
+    refine hom_ext ?_
+    change ρ 1 a * (ω.1 1 1 X.as)⁻¹ = (ω.1 1 1 X.as)⁻¹ * a
+    rw [map_one, MulAut.one_apply, mul_comm]
+  rightUnitor_naturality := by
+    rintro X _ ⟨a, rfl⟩
+    exact hom_ext (mul_comm a (ω.1 X.as 1 1))
+  pentagon W X Y Z := hom_ext &lt;| by
+    change ω.1 W.as X.as Y.as * (ω.1 W.as (X.as * Y.as) Z.as * ρ W.as (ω.1 X.as Y.as Z.as)) =
+      ω.1 (W.as * X.as) Y.as Z.as * ω.1 W.as X.as (Y.as * Z.as)
+    rw [← mul_assoc]
+    exact (ω.2 W.as X.as Y.as Z.as).symm
+  triangle X Y := hom_ext &lt;| by
+    change ω.1 X.as 1 Y.as * ρ X.as (ω.1 1 1 Y.as)⁻¹ = ω.1 X.as 1 1
+    have e := ω.2 X.as 1 1 Y.as
+    simp only [mul_one, one_mul] at e
+    rw [map_inv, mul_inv_eq_iff_eq_mul]
+    exact mul_right_cancel (e.trans (mul_right_comm _ _ _))</code></pre></details><details><summary>In English</summary><p>Data and assumptions. G is a group in universe u (instance <code>Group G</code>). A is a commutative group in universe w, written multiplicatively (instance <code>CommGroup A</code>). ρ : G → MulAut A is a group homomorphism, so each g in G acts on A by a group automorphism ρ(g), and the action is multiplicative in g. ω is an element of the subgroup <code>groupCohomology.mulCocyclesOf₃ ρ</code> of the group of all functions G × G × G → A. Write ω(x,y,z) for its underlying function. ρ and ω are implicit arguments. The underlying category (helper instance). The type of objects is G itself; "as" and "of" are the identity maps between objects and elements of G. For objects X and Y, a morphism X → Y is a pair consisting of an element a of A and a proof that X = Y. So there are no morphisms between distinct objects, and the endomorphisms of X are exactly the elements of A. "scalar" extracts the element a. The identity of X is 1 in A. The composite of a : X → Y followed by b : Y → Z is the product a·b in A. Morphism types live in universe w and objects in universe u. The monoidal structure declared here: - Tensor of objects: X ⊗ Y is the product XY in G. - Tensor unit: the identity element 1 of G. - Tensor of morphisms: for a : X → X' and b : Y → Y', a ⊗ b : XY → X'Y' is the element a · ρ(X)(b) of A. Here X is the source of a.</p><ul><li>Left whiskering: for an object X and b : Y → Y', X ◁ b is ρ(X)(b). - Right whiskering: for a : X → X' and an object Y, a ▷ Y is a, with no action applied.</li><li>Associator: (XY)Z → X(YZ) is ω(X,Y,Z). Its inverse is ω(X,Y,Z)⁻¹. - Left unitor: 1·X → X is ω(1,1,X)⁻¹. Its inverse is ω(1,1,X). - Right unitor: X·1 → X is ω(X,1,1). Its inverse is ω(X,1,1)⁻¹. The source and target equalities in each case come from associativity and the unit laws in G. The monoidal-category laws are all proved: - the definition of ⊗ on morphisms via whiskerings; - 1 ⊗ 1 = 1, using ρ(X)(1) = 1; - the interchange law, using that ρ(X) is multiplicative and A is commutative;</li><li>X ◁ 1 = 1 and 1 ▷ Y = 1; - naturality of the associator, using that ρ is a homomorphism; - naturality of the left unitor, using ρ(1) = identity; - naturality of the right unitor, using commutativity. The pentagon amounts to the identity ω(W,X,Y) · ω(W,XY,Z) · ρ(W)(ω(X,Y,Z)) = ω(WX,Y,Z) · ω(W,X,YZ). It is discharged by the membership of ω in <code>groupCohomology.mulCocyclesOf₃ ρ</code>. The triangle amounts to ω(X,1,Y) · ρ(X)(ω(1,1,Y))⁻¹ = ω(X,1,1). It is derived from that same cocycle membership, instantiated at (X,1,1,Y). Not required: ω need not be normalized, i.e. ω(1,1,X) and ω(X,1,1) need not be 1. That is why the unitors are nontrivial. ω is a specific cocycle, not a cohomology class. ρ may be nontrivial. G need not be commutative or finite, and A need not be finite. No braiding, duals, linearity over a field, or semisimplicity are involved. Only this monoidal-category instance is given.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.Quasicategory.Stable.VerdierQuotient
+
+namespace HT.Witnesses.AlgebraicTopology.Quasicategory.Stable.VerdierQuotient
+
+end HT.Witnesses.AlgebraicTopology.Quasicategory.Stable.VerdierQuotient

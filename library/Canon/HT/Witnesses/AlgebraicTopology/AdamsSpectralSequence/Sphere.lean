@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.AdamsSpectralSequence.Sphere
+import Canon.AlgebraicTopology.AdamsSpectralSequence.Sphere.Sanity
+
+namespace HT.Witnesses.AlgebraicTopology.AdamsSpectralSequence.Sphere
+
+end HT.Witnesses.AlgebraicTopology.AdamsSpectralSequence.Sphere

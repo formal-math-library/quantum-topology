@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TopManifold.SimplyConnectedFour.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TopManifold.SimplyConnectedFour.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/TopManifold/SimplyConnectedFour/Statements.lean">Lean file</a></p><section id="TopManifold.exists_homeomorph_of_simplyConnected_of_isometry"><h2>homeomorphism classification of simply connected smooth 4-manifolds by intersection forms</h2><p class="lean">definition <code>TopManifold.exists_homeomorph_of_simplyConnected_of_isometry</code></p><p><b>The theorems of Freedman and Boyer for smooth manifolds.</b>  Both parts are about compact simply connected oriented smooth 4-manifolds; each has an intersection form on <code>H₂( ; ℤ)</code>, and two forms are isomorphic when a linear equivalence of the second homology groups carries one to the other.</p><ul><li>If two such manifolds without boundary have isomorphic forms, some homeomorphism between them preserves orientation.</li><li>Let the oriented boundaries of two such manifolds <code>X</code> and <code>Y</code> be the integral homology spheres <code>M</code> and <code>N</code>, embedded by <code>i</code> and <code>j</code>, and let <code>h : M ≃ₜ N</code> preserve orientation.  If the forms are isomorphic, some homeomorphism <code>f : X ≃ₜ Y</code> extends <code>h</code>, that is <code>f ∘ i = j ∘ h</code>.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-step-simply-connected-four-manifolds</dd></dl><details><summary>Lean code <span class="count">39 lines</span></summary><pre><code>theorem exists_homeomorph_of_simplyConnected_of_isometry :
+    (∀ (X Y : Type)
+      [TopologicalSpace X] [T2Space X] [CompactSpace X] [SimplyConnectedSpace X]
+      [ChartedSpace (EuclideanSpace ℝ (Fin 4)) X] [IsManifold (𝓡 4) ∞ X]
+      [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [SimplyConnectedSpace Y]
+      [ChartedSpace (EuclideanSpace ℝ (Fin 4)) Y] [IsManifold (𝓡 4) ∞ Y]
+      (oX : Manifold.Orientation (𝓡 4) X) (oY : Manifold.Orientation (𝓡 4) Y),
+      (∃ P, Manifold.IsHomologyIntersectionForm oX (k := 2) P) ∧
+        ∀ P Q, Manifold.IsHomologyIntersectionForm oX (k := 2) P →
+          Manifold.IsHomologyIntersectionForm oY (k := 2) Q →
+          ∀ φ : (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
+                (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of X)) ≃ₗ[ℤ]
+              (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
+                (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of Y)),
+            (∀ x y, Q (φ x) (φ y) = P x y) →
+              ∃ f : X ≃ₜ Y, oX.HomeomorphPreserves oY f) ∧
+    ∀ (X Y M N : Type)
+      [TopologicalSpace X] [T2Space X] [CompactSpace X] [SimplyConnectedSpace X]
+      [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X]
+      [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [SimplyConnectedSpace Y]
+      [ChartedSpace (EuclideanHalfSpace 4) Y] [IsManifold (𝓡∂ 4) ∞ Y]
+      [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+      [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+      (oX : Manifold.Orientation (𝓡∂ 4) X) (oY : Manifold.Orientation (𝓡∂ 4) Y)
+      (oM : Manifold.Orientation (𝓡 3) M) (oN : Manifold.Orientation (𝓡 3) N)
+      (i : M → X) (j : N → Y) (h : M ≃ₜ N),
+      oM.IsBoundary i oX → oN.IsBoundary j oY →
+        Manifold3.IsIntegralHomologySphere (𝓡 3) M → Manifold3.IsIntegralHomologySphere (𝓡 3) N →
+        oM.HomeomorphPreserves oN h →
+      (∃ P, Manifold.IsHomologyIntersectionForm oX (k := 2) P) ∧
+        ∀ P Q, Manifold.IsHomologyIntersectionForm oX (k := 2) P →
+          Manifold.IsHomologyIntersectionForm oY (k := 2) Q →
+          ∀ φ : (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
+                (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of X)) ≃ₗ[ℤ]
+              (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
+                (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of Y)),
+            (∀ x y, Q (φ x) (φ y) = P x y) →
+              ∃ f : X ≃ₜ Y, ∀ m, f (i m) = j (h m) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>The statement is a conjunction of two parts. All spaces in it are types in the lowest universe <code>Type</code>. In both parts, H<sub>2</sub> denotes second singular homology with integer coefficients. First part: let X and Y be compact Hausdorff simply connected smooth 4-manifolds modelled on Euclidean 4-space, so without boundary, with orientations oX and oY. Then there exists P satisfying <a href="../d/Canon.Manifold.HomologyIntersectionForm.html#Manifold.IsHomologyIntersectionForm"><code>Manifold.IsHomologyIntersectionForm</code></a> for oX in degree k = 2. Moreover, let P and Q be any forms satisfying <a href="../d/Canon.Manifold.HomologyIntersectionForm.html#Manifold.IsHomologyIntersectionForm"><code>Manifold.IsHomologyIntersectionForm</code></a> with k = 2 for oX and oY respectively. Let φ be any integer-linear equivalence from H<sub>2</sub>(X) to H<sub>2</sub>(Y) such that Q(φ x, φ y) = P(x, y) for all x and y in H<sub>2</sub>(X). Then there exists a homeomorphism f from X to Y that preserves orientation from oX to oY, in the sense of <code>HomeomorphPreserves</code>. Second part: let X and Y be compact Hausdorff simply connected smooth 4-manifolds modelled on the Euclidean half-space of dimension 4, so boundary is allowed, with orientations oX and oY. Let M and N be smooth 3-manifolds modelled on Euclidean 3-space, with orientations oM and oN. Let i be a map from M to X, let j be a map from N to Y, and let h be a homeomorphism from M to N. Assume that oM is the boundary of oX via i and that oN is the boundary of oY via j, in the sense of <code>IsBoundary</code>. Assume that M and N are both integral homology spheres in the sense of <a href="../d/Canon.Manifold3.HomologySphere.html#Manifold3.IsIntegralHomologySphere"><code>Manifold3.IsIntegralHomologySphere</code></a>. Assume that h preserves orientation from oM to oN, in the sense of <code>HomeomorphPreserves</code>. Then there exists P satisfying <a href="../d/Canon.Manifold.HomologyIntersectionForm.html#Manifold.IsHomologyIntersectionForm"><code>Manifold.IsHomologyIntersectionForm</code></a> for oX in degree k = 2. Moreover, let P and Q be any forms satisfying <a href="../d/Canon.Manifold.HomologyIntersectionForm.html#Manifold.IsHomologyIntersectionForm"><code>Manifold.IsHomologyIntersectionForm</code></a> with k = 2 for oX and oY respectively. Let φ be any integer-linear equivalence from H<sub>2</sub>(X) to H<sub>2</sub>(Y) such that Q(φ x, φ y) = P(x, y) for all x and y in H<sub>2</sub>(X). Then there exists a homeomorphism f from X to Y such that f(i(m)) = j(h(m)) for every m in M.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

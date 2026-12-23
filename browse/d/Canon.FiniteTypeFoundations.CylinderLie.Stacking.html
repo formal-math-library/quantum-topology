@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FiniteTypeFoundations.CylinderLie.Stacking</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FiniteTypeFoundations.CylinderLie.Stacking</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FiniteTypeFoundations/CylinderLie/Stacking.lean">Lean file</a></p><section id="FiniteTypeFoundations.CylinderLie.stackingMonoid"><h2>monoid structure on classes of homology cylinders</h2><p class="lean">definition <code>FiniteTypeFoundations.CylinderLie.stackingMonoid</code></p><p>The monoid <code>C</code> of homology cylinders over <code>F<sub>g</sub></code>: the product <code>x * y</code> is the composite <code>x ∘ y</code> of cobordisms, in which the top of <code>x</code> is glued to the bottom of <code>y</code>, and the unit is the class of <code>F<sub>g</sub> × [-1, 1]</code>.</p><dl><dt>See more</dt><dd><a href="../s/chm-functorial-lmo-invariant.html">Cheptea, Habiro, Massuyeau (2007)</a> p.43; <a href="../s/chm-functorial-lmo-invariant.html">Cheptea, Habiro, Massuyeau (2007)</a> p.9</dd><dt>Convention</dt><dd>the first factor is below; this is the composite of classes with the second factor as the first arrow.</dd></dl><details><summary>Lean code <span class="count">33 lines</span></summary><pre><code>instance stackingMonoid (g : ℕ) : Monoid (Cylinder g) where
+  mul x y := ⟨CobordismClass.comp y.1 x.1, exists_representative_comp x y⟩
+  one := Cylinder.mk (Cobordism.identity g) (Cobordism.firstHomologyMap_identity_ends g)
+  mul_assoc x y z := Subtype.ext (by
+    show CobordismClass.comp z.1 (CobordismClass.comp y.1 x.1) =
+      CobordismClass.comp (CobordismClass.comp z.1 y.1) x.1
+    obtain ⟨M, hM, -⟩ := x.2
+    obtain ⟨N, hN, -⟩ := y.2
+    obtain ⟨K, hK, -⟩ := z.2
+    rw [← hM, ← hN, ← hK]
+    obtain ⟨P₁, hP₁⟩ := Cobordism.exists_isComposite K N
+    obtain ⟨P, hP⟩ := Cobordism.exists_isComposite P₁ M
+    obtain ⟨Q₁, hQ₁⟩ := Cobordism.exists_isComposite N M
+    obtain ⟨Q, hQ⟩ := Cobordism.exists_isComposite K Q₁
+    show CobordismClass.comp (CobordismClass.mk K)
+        (CobordismClass.comp (CobordismClass.mk N) (CobordismClass.mk M)) =
+      CobordismClass.comp (CobordismClass.comp (CobordismClass.mk K) (CobordismClass.mk N))
+        (CobordismClass.mk M)
+    rw [CobordismClass.comp_mk hP₁, CobordismClass.comp_mk hP, CobordismClass.comp_mk hQ₁,
+      CobordismClass.comp_mk hQ]
+    exact (Quot.sound (hP₁.assoc hP hQ₁ hQ)).symm)
+  one_mul x := Subtype.ext (by
+    obtain ⟨M, hM, -⟩ := x.2
+    show CobordismClass.comp x.1 (CobordismClass.mk (Cobordism.identity g)) = x.1
+    rw [← hM]
+    obtain ⟨P, hP⟩ := Cobordism.exists_isComposite M (Cobordism.identity g)
+    exact (CobordismClass.comp_mk hP).trans (Quot.sound hP.equivalent_of_identity_right))
+  mul_one x := Subtype.ext (by
+    obtain ⟨M, hM, -⟩ := x.2
+    show CobordismClass.comp (CobordismClass.mk (Cobordism.identity g)) x.1 = x.1
+    rw [← hM]
+    obtain ⟨P, hP⟩ := Cobordism.exists_isComposite (Cobordism.identity g) M
+    exact (CobordismClass.comp_mk hP).trans (Quot.sound hP.equivalent_of_identity_left))</code></pre></details><details><summary>In English</summary><p>For every natural number g, this instance gives the type <code>Cylinder g</code> the structure of a monoid. An element of <code>Cylinder g</code> is a cobordism class, from g to g, that has a representative which is a homology cylinder. The product x * y is the element whose underlying cobordism class is <code>CobordismClass.comp</code> applied to the class of y first and the class of x second. The unit is the element of <code>Cylinder g</code> given by the identity cobordism <code>Cobordism.identity g</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

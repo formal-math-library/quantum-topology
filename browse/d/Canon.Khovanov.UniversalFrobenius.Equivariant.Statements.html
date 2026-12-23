@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Khovanov.UniversalFrobenius.Equivariant.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Khovanov.UniversalFrobenius.Equivariant.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Khovanov/UniversalFrobenius/Equivariant/Statements.lean">Lean file</a></p><section id="KhovanovB.universalRankTwo_equivariantCohomology"><h2>universal rank two Frobenius system as U(2)-equivariant cohomology of the projective line</h2><p class="lean">statement <code>KhovanovB.universalRankTwo_equivariantCohomology</code></p><p>Khovanov's identification of the universal rank two Frobenius system <code>(R, A, ε)</code> with the <code>U(2)</code>-equivariant cohomology of a point and of <code>ℂP<sup>1</sup></code>.  The Chern classes <code>c₁</code>, <code>c₂</code> of the defining representation, the first Chern class <code>q</code> of the quotient of <code>ℂ<sup>2</sup></code> by the tautological line and the integration <code>π!</code> along the fibre exist and are unique, and there are isomorphisms of graded rings <code>φ : R ≃ H<sup>*</sup>(BU(2))</code> and <code>ψ : A ≃ H<sup>*</sup><sub>U(2)</sub>(ℂP<sup>1</sup>)</code> with <code>φ h = c₁</code>, <code>φ t = -c₂</code>, <code>ψ X = q</code>, which carry the inclusion of <code>R</code> in <code>A</code> to the pull-back and <code>ε</code> to <code>π!</code>.  So the equivariant system <code>(H<sup>*</sup>(BU(2)), H<sup>*</sup><sub>U(2)</sub>(ℂP<sup>1</sup>), π!)</code> is, with its comultiplication, the rank two system of <code>φ h</code>, <code>φ t</code>, and the link homology of <code>(R, A, ε)</code> agrees, with the bidegrees, with that of the equivariant system, and so with the one that is built from any other presentation of it: by a class <code>u</code> of degree <code>2</code> with <code>π! u = 1</code> and <code>u² = π<sup>*</sup> t&#x27; + π<sup>*</sup> h&#x27; u</code>, for the grading by the degrees of cohomology. Moreover <code>A</code> is the graded ring <code>H<sup>*</sup>(BU(1) × BU(1))</code>, and it is the polynomial ring on <code>X</code> and <code>Y = h - X</code>, in which <code>R</code> is the ring of symmetric polynomials, with <code>h</code> and <code>-t</code> the elementary ones; <code>BU(1)</code> is the base of Milnor's bundle of the circle.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-the-universal-rank-two-frobenius-system-is-u-2-e</dd><dt>First proved or stated (we believe)</dt><dd>Khovanov (2006), Link homology and Frobenius extensions.</dd></dl><details><summary>Lean code <span class="count">62 lines</span></summary><pre><code>theorem universalRankTwo_equivariantCohomology :
+    let R := MvPolynomial (Fin 2) ℤ
+    let A := QuadraticAlgebra R (MvPolynomial.X 1) (MvPolynomial.X 0)
+    let B := MilnorJoin.Base (Matrix.unitaryGroup (Fin 2) ℂ)
+    let E := borelSpace (Matrix.unitaryGroup (Fin 2) ℂ) (ℙ ℂ (Fin 2 → ℂ))
+    let T := MilnorJoin.Base Circle × MilnorJoin.Base Circle
+    let HB := ⨁ n, singularCohomologyB ℤ B ℤ n
+    let HE := ⨁ n, singularCohomologyB ℤ E ℤ n
+    let π : HB →+* HE := equivariantPullback (ℙ ℂ (Fin 2 → ℂ))
+    let F := HE →+ HB
+    (∃! c : singularCohomologyB ℤ B ℤ 2 × singularCohomologyB ℤ B ℤ 4,
+      IsUnitaryChernClasses c.1 c.2) ∧
+    (∃! q, IsQuotientChernClass q) ∧ (∃! f : F, IsFibreIntegration f) ∧
+    ∀ (c₁ : singularCohomologyB ℤ B ℤ 2) (c₂ : singularCohomologyB ℤ B ℤ 4) q (f : F),
+      IsUnitaryChernClasses c₁ c₂ → IsQuotientChernClass q → IsFibreIntegration f →
+      let ιB := DirectSum.of fun k =&gt; singularCohomologyB ℤ B ℤ k
+      let ιE := DirectSum.of fun k =&gt; singularCohomologyB ℤ E ℤ k
+      ∃ (φ : R ≃+* HB) (ψ : A ≃+* HE),
+        φ (MvPolynomial.X 0) = ιB 2 c₁ ∧
+        φ (MvPolynomial.X 1) = -ιB 4 c₂ ∧
+        ψ ω = ιE 2 q ∧
+        (∀ (n : ℕ) r, r ∈ universalGrading n ↔ ∃ y, φ r = ιB n y) ∧
+        (∀ (n : ℕ) a, a ∈ (id (universalAlgebraGrading n) : Submodule ℤ A) ↔
+            ∃ y, ψ a = ιE n y) ∧
+        (∃ (χ : A ≃+* ⨁ n, singularCohomologyB ℤ T ℤ n) (P : R ≃+* A),
+          (∀ (n : ℕ) a, a ∈ (id (universalAlgebraGrading n) : Submodule ℤ A) ↔
+            ∃ y, χ a = DirectSum.of (fun k =&gt; singularCohomologyB ℤ T ℤ k) n y) ∧
+          P (MvPolynomial.X 0) = ω ∧
+          P (MvPolynomial.X 1) = algebraMap R A (MvPolynomial.X 0) - ω ∧
+          P (MvPolynomial.esymm (Fin 2) ℤ 1) = algebraMap R A (MvPolynomial.X 0) ∧
+          P (MvPolynomial.esymm (Fin 2) ℤ 2) = -algebraMap R A (MvPolynomial.X 1) ∧
+          ∀ s, (MvPolynomial.IsSymmetric s) ↔ ∃ r, P s = algebraMap R A r) ∧
+        (∀ r, ψ (algebraMap _ _ r) = π (φ r)) ∧
+        (∀ a, f (ψ a) = φ (rankTwoCounit (MvPolynomial.X 0) (MvPolynomial.X 1) a)) ∧
+        Nonempty (rankTwoFrobenius (φ (MvPolynomial.X 0)) (φ (MvPolynomial.X 1)) ≅
+          EquivariantFrobeniusSystem) ∧
+        (∀ (u : HE) (h' t' : HB),
+          (∃ y, u = ιE 2 y) → f u = 1 → u * u = π t' + π h' * u →
+          ∀ (𝒢 : ℤ → Submodule ℤ HB) [GradedRing 𝒢],
+            (∀ (n : ℕ) b, b ∈ 𝒢 n ↔ ∃ y, b = ιB n y) →
+            ∃ (hh : h' ∈ 𝒢 2) (ht : t' ∈ 𝒢 4), ∀ (D : PD) (o : D.Orientation)
+              (σ : (Fin D.numCrossings → Bool) → Fin D.numCrossings → ℤ)
+              (hσ : IsSignAssignment D σ) (i : ℤ),
+              ∃ η : (rankTwoComplex (MvPolynomial.X 0) (MvPolynomial.X 1) D o σ hσ).homology i ≃+
+                  (rankTwoComplex h' t' D o σ hσ).homology i,
+                (∀ r x, η (r • x) = φ r • η x) ∧
+                  ∀ (hH : MvPolynomial.X 0 ∈ universalGrading 2)
+                    (hT : MvPolynomial.X 1 ∈ universalGrading 4) (j : ℤ) x,
+                    x ∈ rankTwoHomologyPart (MvPolynomial.X 0) (MvPolynomial.X 1) universalGrading
+                        hH hT D o σ hσ i j ↔
+                      η x ∈ rankTwoHomologyPart h' t' 𝒢 hh ht D o σ hσ i j) ∧
+        ∀ (D : PD) (o : D.Orientation)
+          (σ : (Fin D.numCrossings → Bool) → Fin D.numCrossings → ℤ)
+          (hσ : IsSignAssignment D σ) (i : ℤ),
+          ∃ η : (rankTwoComplex (MvPolynomial.X 0) (MvPolynomial.X 1) D o σ hσ).homology i ≃+
+              EquivariantFrobeniusSystem.linkHomology D o σ hσ i,
+            (∀ r x, η (r • x) = φ r • η x) ∧
+              ∀ (hH : MvPolynomial.X 0 ∈ universalGrading 2)
+                (hT : MvPolynomial.X 1 ∈ universalGrading 4) (j : ℤ) x,
+                x ∈ rankTwoHomologyPart (MvPolynomial.X 0) (MvPolynomial.X 1) universalGrading
+                    hH hT D o σ hσ i j ↔
+                  η x ∈ EquivariantFrobeniusSystem.linkHomologyPart D o σ hσ i j := sorry</code></pre></details><details><summary>In English</summary><p>Let R be the polynomial ring over the integers in two variables h and t, where h is the variable of index 0 and t is the variable of index 1. Let A be the quadratic algebra over R with generator ω satisfying ω<sup>2</sup> = t + h ω. Let B be the base <a href="../d/Canon.Topology.MilnorJoin.html#MilnorJoin.Base"><code>MilnorJoin.Base</code></a> of the unitary group U(2), and let E be the <code>borelSpace</code> of U(2) and the projectivization of C<sup>2</sup>. Let HB and HE be the direct sums over all natural numbers n of the degree n integral singular cohomology of B and of E. Let π from HB to HE be the ring homomorphism <code>equivariantPullback</code>.</p><p>The theorem first states three existence and uniqueness results. There is exactly one pair of classes of degrees 2 and 4 in the cohomology of B satisfying <code>IsUnitaryChernClasses</code>. There is exactly one q satisfying <code>IsQuotientChernClass</code>. There is exactly one additive map f from HE to HB satisfying <code>IsFibreIntegration</code>.</p><p>Now let c₁, c₂, q and f be any data satisfying these three conditions. Then there are ring isomorphisms φ from R to HB and ψ from A to HE such that all of the following hold.</p><ul><li class="n">(1) φ sends h to c₁ and t to -c₂, and ψ sends ω to q, where the classes are regarded as elements of the direct sums in degrees 2, 4 and 2.</li></ul><ul><li class="n">(2) For every natural number n, an element of R lies in degree n of <code>universalGrading</code> if and only if its image under φ is a class of degree n. Likewise, an element of A lies in degree n of <code>universalAlgebraGrading</code> if and only if its image under ψ is a class of degree n.</li></ul><ul><li class="n">(3) Let T be the product of two copies of <a href="../d/Canon.Topology.MilnorJoin.html#MilnorJoin.Base"><code>MilnorJoin.Base</code></a> of the circle group. There are a ring isomorphism χ from A to the direct sum of the integral singular cohomology groups of T and a ring isomorphism P from R to A with the following properties. For every natural number n, an element of A lies in degree n of <code>universalAlgebraGrading</code> if and only if its image under χ is a class of degree n. The map P sends the variable of index 0 to ω and the variable of index 1 to h - ω. It sends the first elementary symmetric polynomial to h and the second to -t. A polynomial s is symmetric if and only if P(s) lies in the image of R in A under the algebra map.</li></ul><ul><li class="n">(4) For every r in R, ψ of the image of r in A equals π(φ(r)).</li></ul><ul><li class="n">(5) For every a in A, f(ψ(a)) equals φ applied to the value at a of <code>rankTwoCounit</code> for h and t.</li></ul><ul><li class="n">(6) There is an isomorphism between <code>rankTwoFrobenius</code> of φ(h) and φ(t) and <code>EquivariantFrobeniusSystem</code>.</li></ul><ul><li class="n">(7) Let u be an element of HE and let h' and t' be elements of HB. Suppose that u is a class of degree 2, that f(u) = 1, and that u<sup>2</sup> = π(t') + π(h') u. Let G be any family of additive subgroups of HB indexed by the integers that makes HB a graded ring, and suppose that for every natural number n its degree n part consists exactly of the classes of degree n. Then h' lies in degree 2 of G and t' lies in degree 4 of G. Moreover, for every planar diagram D of type <code>PD</code>, every orientation o of D, every sign assignment σ for D and every integer i, there is an additive isomorphism η from the degree i homology of the <code>rankTwoComplex</code> of h and t to the degree i homology of the <code>rankTwoComplex</code> of h' and t', both taken for D, o and σ. It satisfies η(r x) = φ(r) η(x) for all r in R and all x. Given that h and t lie in degrees 2 and 4 of <code>universalGrading</code>, for every integer j an element x lies in the <code>rankTwoHomologyPart</code> of bidegree (i, j) for h, t and <code>universalGrading</code> if and only if η(x) lies in the <code>rankTwoHomologyPart</code> of bidegree (i, j) for h', t' and G.</li></ul><ul><li class="n">(8) For every planar diagram D of type <code>PD</code>, every orientation o of D, every sign assignment σ for D and every integer i, there is an additive isomorphism η from the degree i homology of the <code>rankTwoComplex</code> of h and t to the degree i group <code>EquivariantFrobeniusSystem.linkHomology</code>, both taken for D, o and σ. It satisfies η(r x) = φ(r) η(x) for all r in R and all x. Given that h and t lie in degrees 2 and 4 of <code>universalGrading</code>, for every integer j an element x lies in the <code>rankTwoHomologyPart</code> of bidegree (i, j) for h, t and <code>universalGrading</code> if and only if η(x) lies in the <code>EquivariantFrobeniusSystem.linkHomologyPart</code> of bidegree (i, j).</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/khovanov-universal-frobenius.html">Khovanov's universal rank-two Frobenius system and its link homology</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

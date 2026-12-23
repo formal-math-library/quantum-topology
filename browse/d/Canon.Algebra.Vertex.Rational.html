@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Algebra.Vertex.Rational</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Algebra.Vertex.Rational</h1><p class="quiet">8 declarations. <a href="../../library/Canon/Algebra/Vertex/Rational.lean">Lean file</a></p><section id="ChiralAlgebra"><h2>chiral algebra structure on a complex vector space</h2><p class="lean">definition <code>ChiralAlgebra</code></p><p>A chiral algebra of a two-dimensional conformal field theory: the space <code>V</code> spanned by its holomorphic primary fields and their descendants, with the vacuum, the field <code>Y(a, z)</code> of every state <code>a</code>, their operator products as the Borcherds identity, and the energy-momentum tensor: a conformal vector whose modes give a Virasoro algebra of central charge <code>centralCharge</code> and whose zero mode grades <code>V</code> by weights in <code>ℕ</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>bosonic, with single-valued correlation functions, so each spin <code>h - h̄</code> is an integer and a field with <code>h̄ = 0</code> has integer weight, at least the vacuum's weight <code>0</code>; a vertex operator algebra in Borcherds' form, fields given by states, not Beilinson–Drinfeld's D-module on a curve.</dd></dl><pre><code>structure ChiralAlgebra (V : Type*) [AddCommGroup V] [Module ℂ V] where
+  vacuum : V
+  field : V →ₗ[ℂ] VertexOperator ℂ V
+  conformalVector : V
+  centralCharge : ℂ
+  vacuum_ne_zero : vacuum ≠ 0
+  ncoeff_field_vacuum : ∀ n : ℤ, ncoeff (field vacuum) n = if n = -1 then 1 else 0
+  ncoeff_neg_one_vacuum : ∀ a : V, ncoeff (field a) (-1) vacuum = a
+  ncoeff_vacuum_of_nonneg : ∀ (a : V) (n : ℤ), 0 ≤ n → ncoeff (field a) n vacuum = 0
+  borcherds : BorcherdsIdentity field field
+  ncoeff_one_conformalVector :
+    ncoeff (field conformalVector) 1 conformalVector = (2 : ℂ) • conformalVector
+  ncoeff_two_conformalVector : ncoeff (field conformalVector) 2 conformalVector = 0
+  ncoeff_three_conformalVector :
+    ncoeff (field conformalVector) 3 conformalVector = (centralCharge / 2) • vacuum
+  ncoeff_conformalVector_of_four_le :
+    ∀ j : ℤ, 4 ≤ j → ncoeff (field conformalVector) j conformalVector = 0
+  translation : ∀ (a : V) (n : ℤ), ncoeff (field (ncoeff (field conformalVector) 0 a)) n =
+    -(n : ℂ) • ncoeff (field a) (n - 1)
+  iSup_eigenspace :
+    ⨆ k : ℕ, Module.End.eigenspace (ncoeff (field conformalVector) 1) (k : ℂ) = ⊤</code></pre><details><summary>In English</summary><p>Let V be a complex vector space. A <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra"><code>ChiralAlgebra</code></a> on V consists of a vacuum vector, a complex linear map <code>field</code> from V to the vertex operators on V, a conformal vector w in V, and a complex number c called the central charge. Write a_(n) for the endomorphism <code>ncoeff (field a) n</code> of V, where a is in V and n is an integer. The vacuum is nonzero. The coefficient vacuum_(n) is the identity for n = -1 and zero for every other integer n. For every a in V, a_(-1) sends the vacuum to a, and a_(n) sends the vacuum to 0 for every n &gt;= 0. The map <code>field</code> satisfies <code>BorcherdsIdentity</code> with itself. This says that for all a, b, v in V and all integers m, n, r, the sum over natural numbers j of binom(m, j) (a_(r+j) b)_(m+n-j) v equals the sum over natural numbers j of (-1)<sup>j</sup> binom(r, j) (a_(m+r-j) b_(n+j) v - (-1)<sup>r</sup> b_(n+r-j) a_(m+j) v). The conformal vector satisfies w_(1) w = 2w, w_(2) w = 0, w_(3) w = (c/2) times the vacuum, and w_(j) w = 0 for every integer j &gt;= 4. For every a in V and every integer n, (w_(0) a)_(n) = -n a_(n-1). The eigenspaces of w_(1) for the natural number eigenvalues, including 0, together span V.</p></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsHighestWeightVector">highest weight vector of weight h</a> <code>ChiralAlgebra.IsHighestWeightVector</code></li><li><a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsRepresentation">representation of a chiral algebra on a vector space</a> <code>ChiralAlgebra.IsRepresentation</code></li><li><a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.toVertexAlgebra">vertex algebra underlying a chiral algebra</a> <code>ChiralAlgebra.toVertexAlgebra</code></li></ul></details></section><section id="ChiralAlgebra.toVertexAlgebra"><h2>vertex algebra underlying a chiral algebra</h2><p class="lean">definition <code>ChiralAlgebra.toVertexAlgebra</code></p><details><summary>Lean code <span class="count">60 lines</span></summary><pre><code>def toVertexAlgebra : VertexAlgebra ℂ V where
+  vacuum := A.vacuum
+  translation := ncoeff (A.field A.conformalVector) 0
+  Y := A.field
+  Y_vacuum := A.ncoeff_field_vacuum
+  ncoeff_vacuum := A.ncoeff_vacuum_of_nonneg
+  ncoeff_neg_one_vacuum := A.ncoeff_neg_one_vacuum
+  translation_vacuum := A.ncoeff_vacuum_of_nonneg _ 0 le_rfl
+  lie_translation a n := by
+    ext v
+    have h := A.borcherds A.conformalVector a v 0 n 0
+    rw [finsum_eq_single _ 0 fun j hj =&gt; by
+        rw [Int.cast_zero, Ring.choose_zero_pos ℂ (Nat.pos_of_ne_zero hj), zero_smul],
+      finsum_eq_single _ 0 fun j hj =&gt; by
+        rw [Int.cast_zero, Ring.choose_zero_pos ℂ (Nat.pos_of_ne_zero hj), mul_zero,
+          zero_smul] ] at h
+    simp only [Nat.cast_zero, add_zero, zero_add, sub_zero, Int.cast_zero, Ring.choose_zero_right,
+      one_smul, pow_zero, mul_one, zpow_zero] at h
+    rw [A.translation, LinearMap.smul_apply, neg_smul] at h
+    rw [LieRing.of_associative_ring_bracket, LinearMap.sub_apply, Module.End.mul_apply,
+      Module.End.mul_apply, ← h, LinearMap.smul_apply, neg_smul, ← Int.cast_smul_eq_zsmul ℂ]
+  locality a b := by
+    obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ k : ℤ, (N : ℤ) ≤ k → ncoeff (A.field a) k b = 0 :=
+      ⟨(-((HahnModule.of ℂ).symm (A.field a b)).order).toNat, fun k hk =&gt;
+        ncoeff_eq_zero_of_lt_order _ _ _ (by omega)⟩
+    refine ⟨N, fun m n =&gt; ?_⟩
+    ext v
+    have h := A.borcherds a b v m n N
+    rw [finsum_eq_zero_of_forall_eq_zero fun j =&gt; by
+      rw [hN _ (by omega)]
+      simp only [map_zero, Pi.zero_apply, LinearMap.zero_apply, smul_zero] ] at h
+    rw [finsum_eq_finsetSum_of_support_subset (s := Finset.range (N + 1)) _ fun j hj =&gt; by
+      rw [Function.mem_support] at hj
+      by_contra hjN
+      apply hj
+      rw [Finset.mem_coe, Finset.mem_range] at hjN
+      rw [Int.cast_natCast, Ring.choose_natCast, Nat.choose_eq_zero_of_lt (by omega),
+        Nat.cast_zero, mul_zero, zero_smul] ] at h
+    simp only [smul_sub, Finset.sum_sub_distrib, Int.cast_natCast, Ring.choose_natCast,
+      zpow_natCast] at h
+    rw [LinearMap.zero_apply, LinearMap.sum_apply]
+    simp only [← Int.cast_smul_eq_zsmul ℂ, LinearMap.smul_apply,
+      LieRing.of_associative_ring_bracket, LinearMap.sub_apply, Module.End.mul_apply, smul_sub,
+      Finset.sum_sub_distrib]
+    rw [h]
+    congr 1
+    · refine Finset.sum_congr rfl fun i _ =&gt; ?_
+      push_cast
+      rfl
+    · rw [← Finset.sum_range_reflect]
+      refine Finset.sum_congr rfl fun i hi =&gt; ?_
+      rw [Finset.mem_range] at hi
+      have hp : (-1 : ℂ) ^ (N - i) = (-1) ^ i * (-1) ^ N := by
+        rw [← pow_add, show i + N = (N - i) + 2 * i by omega, pow_add, pow_mul, neg_one_sq,
+          one_pow, mul_one]
+      rw [smul_smul, Nat.add_sub_cancel, Nat.choose_symm (by omega), Nat.cast_sub (by omega),
+        show n + ((N : ℤ) - i) = n + N - i by ring, show (m + N - ((N : ℤ) - i)) = m + i by ring]
+      push_cast
+      rw [hp]
+      ring_nf</code></pre></details><details><summary>In English</summary><p>Let <code>V</code> be a complex vector space and let <code>A</code> be a <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra"><code>ChiralAlgebra</code></a> structure on <code>V</code>. This definition builds from <code>A</code> a <a href="../d/Canon.Algebra.Vertex.FieldTheory.Basic.html#VertexAlgebra"><code>VertexAlgebra</code></a> structure on <code>V</code> over the complex numbers. Its vacuum is the vacuum of <code>A</code>. Its state-field map <code>Y</code> is the field map <code>A.field</code>. Its translation operator is <code>ncoeff (A.field A.conformalVector) 0</code>, the coefficient of index 0 of the field of the conformal vector of <code>A</code>.</p></details></section><section id="ChiralAlgebra.IsRepresentation"><h2>representation of a chiral algebra on a vector space</h2><p class="lean">definition <code>ChiralAlgebra.IsRepresentation</code></p><p><code>YM</code> is a representation of the chiral algebra <code>A</code> on <code>M</code>: the action of its fields by operator products, in which the vacuum acts by the identity and the Borcherds identity holds.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>the orbit <code>[φ<sub>i</sub>]</code> of primary fields is a representation which is also irreducible (<a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsIrreducible"><code>IsIrreducible</code></a>) and has a highest weight vector (<a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsHighestWeightVector"><code>IsHighestWeightVector</code></a>); this predicate is the action alone.</dd></dl><pre><code>def IsRepresentation (YM : V →ₗ[ℂ] VertexOperator ℂ M) : Prop :=
+  (∀ n : ℤ, ncoeff (YM A.vacuum) n = if n = -1 then 1 else 0) ∧ BorcherdsIdentity A.field YM</code></pre><details><summary>In English</summary><p>Let <code>V</code> and <code>M</code> be complex vector spaces, let <code>A</code> be a <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra"><code>ChiralAlgebra</code></a> structure on <code>V</code>, and let <code>YM</code> be a complex-linear map from <code>V</code> to the vertex operators on <code>M</code>. The predicate <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsRepresentation"><code>ChiralAlgebra.IsRepresentation</code></a> holds for <code>A</code> and <code>YM</code> when two conditions are met. First, for every integer <code>n</code>, the coefficient <code>ncoeff (YM A.vacuum) n</code> is the identity on <code>M</code> if <code>n</code> equals -1, and is zero otherwise. Second, <code>BorcherdsIdentity</code> holds for the field map <code>A.field</code> of <code>A</code> and the map <code>YM</code>.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsHighestWeightVector">highest weight vector of weight h</a> <code>ChiralAlgebra.IsHighestWeightVector</code></li></ul></details></section><section id="ChiralAlgebra.IsHighestWeightVector"><h2>highest weight vector of weight h</h2><p class="lean">definition <code>ChiralAlgebra.IsHighestWeightVector</code></p><p><code>v</code> is a highest weight vector of weight <code>h</code> for the action <code>YM</code>: it is nonzero, <code>L₀ v = h v</code>, and every mode of positive index of a field of definite weight kills it.  In an irreducible representation assembled from an orbit of Virasoro primaries it is the state of a primary field of lowest weight.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>the mode <code>n</code> of a field of weight <code>ha</code> is its coefficient <code>n + ha - 1</code>; the predicate is meant for a representation of <code>A</code> and is stated for the linear action.</dd></dl><pre><code>def IsHighestWeightVector (YM : V →ₗ[ℂ] VertexOperator ℂ M) (v : M) (h : ℂ) : Prop :=
+  v ≠ 0 ∧ ncoeff (YM A.conformalVector) 1 v = h • v ∧
+    ∀ (a : V) (ha : ℕ), ncoeff (A.field A.conformalVector) 1 a = (ha : ℂ) • a →
+      ∀ n : ℤ, 0 &lt; n → ncoeff (YM a) (n + ha - 1) v = 0</code></pre><details><summary>In English</summary><p>Let A be a <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra"><code>ChiralAlgebra</code></a> on a complex vector space V, and let M be a complex vector space. Let YM be a complex linear map from V to the vertex operators on M, let v be a vector in M, and let h be a complex number. Then v is a highest weight vector of weight h for YM if three conditions hold. First, v is nonzero. Second, the coefficient of index 1 of YM applied to the conformal vector of A sends v to h v. Third, let a be any vector in V and ha any natural number such that the coefficient of index 1 of the field in A of the conformal vector sends a to ha times a. Then for every integer n &gt; 0, the coefficient of index n + ha - 1 of YM applied to a sends v to 0. Here coefficients are taken in the sense of <code>ncoeff</code>. The map YM is not required to satisfy <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsRepresentation"><code>ChiralAlgebra.IsRepresentation</code></a>.</p></details></section><section id="ChiralAlgebra.IsIrreducible"><h2>irreducibility of a linear field action</h2><p class="lean">definition <code>ChiralAlgebra.IsIrreducible</code></p><p>The action <code>YM</code> is irreducible: <code>M</code> is nonzero and its only subspaces stable under all modes of all fields are zero and <code>M</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>meant for a representation of a chiral algebra; only the subspaces stable under the modes enter, so the vacuum and the algebra are not needed to state it.</dd></dl><pre><code>def IsIrreducible (YM : V →ₗ[ℂ] VertexOperator ℂ M) : Prop :=
+  Nontrivial M ∧ ∀ N : Submodule ℂ M,
+    (∀ (a : V) (n : ℤ), ∀ x ∈ N, ncoeff (YM a) n x ∈ N) → N = ⊥ ∨ N = ⊤</code></pre><details><summary>In English</summary><p>Let <code>V</code> and <code>M</code> be complex vector spaces, and let <code>YM</code> be a complex-linear map from <code>V</code> to the vertex operators on <code>M</code>. The predicate <a href="../d/Canon.Algebra.Vertex.Rational.html#ChiralAlgebra.IsIrreducible"><code>ChiralAlgebra.IsIrreducible</code></a> holds for <code>YM</code> when two conditions are met. First, <code>M</code> is nontrivial, meaning it has at least two distinct elements. Second, let <code>N</code> be any complex subspace of <code>M</code> such that, for every <code>a</code> in <code>V</code>, every integer <code>n</code> and every <code>x</code> in <code>N</code>, the coefficient <code>ncoeff (YM a) n</code> sends <code>x</code> into <code>N</code>. Then <code>N</code> is either the zero subspace or all of <code>M</code>. The definition does not involve a chiral algebra structure on <code>V</code>, and it does not require <code>YM</code> to be a representation.</p></details></section><section id="CFT.ConfigurationFamily"><h2>holomorphic family of genus g surfaces with n distinct marked points</h2><p class="lean">definition <code>CFT.ConfigurationFamily</code></p><p>A holomorphic family of configurations of <code>n</code> points on Riemann surfaces of genus <code>g</code>, over an open set <code>base</code> of <code>ℂ<sup>k</sup></code>, whose coordinates are the parameters <code>(z<sub>i</sub>, m<sub>a</sub>)</code>: a complex manifold <code>total</code> of dimension <code>k + 1</code> with a proper holomorphic submersion to <code>base</code>, every fibre of which is a surface of genus <code>g</code>, hence a compact Riemann surface, and <code>n</code> holomorphic sections with distinct values on every fibre.</p><pre><code>structure ConfigurationFamily (g n k : ℕ) where
+  /-- The parameters. -/
+  base : TopologicalSpace.Opens (Fin k → ℂ)
+  /-- The union of the surfaces. -/
+  total : Type
+  [topologicalSpace : TopologicalSpace total]
+  [t2Space : T2Space total]
+  [chartedSpace : ChartedSpace (ℂ × (Fin k → ℂ)) total]
+  [isManifold : IsManifold 𝓘(ℂ, ℂ × (Fin k → ℂ)) ω total]
+  /-- The parameters of a point. -/
+  proj : total → base
+  isProperMap_proj : IsProperMap proj
+  mdifferentiable_proj : MDifferentiable 𝓘(ℂ, ℂ × (Fin k → ℂ)) 𝓘(ℂ, Fin k → ℂ) proj
+  surjective_mfderiv_proj : ∀ x,
+    Function.Surjective (mfderiv 𝓘(ℂ, ℂ × (Fin k → ℂ)) 𝓘(ℂ, Fin k → ℂ) proj x)
+  hasGenus_fibre : ∀ b, Surface.HasGenus {x // proj x = b} g
+  /-- The insertion points. -/
+  point : Fin n → base → total
+  mdifferentiable_point : ∀ i,
+    MDifferentiable 𝓘(ℂ, Fin k → ℂ) 𝓘(ℂ, ℂ × (Fin k → ℂ)) (point i)
+  proj_point : ∀ i b, proj (point i b) = b
+  point_injective : ∀ b, Function.Injective fun i =&gt; point i b</code></pre><details><summary>In English</summary><p>Let g, n and k be natural numbers. A <a href="../d/Canon.Algebra.Vertex.Rational.html#CFT.ConfigurationFamily"><code>CFT.ConfigurationFamily</code></a> consists of an open subset <code>base</code> of C<sup>k</sup>, a space <code>total</code>, a map <code>proj</code> from <code>total</code> to <code>base</code>, and n maps <code>point i</code> from <code>base</code> to <code>total</code>. The space <code>total</code> is a Hausdorff complex analytic manifold modelled on C times C<sup>k</sup>. The map <code>proj</code> is proper and complex differentiable, and its derivative is surjective at every point of <code>total</code>. For every b in <code>base</code>, the fibre of <code>proj</code> over b has genus g in the sense of <a href="../d/Canon.Geometry.Manifold.Bordism.DisjointUnion.html#Surface.HasGenus"><code>Surface.HasGenus</code></a>. Each map <code>point i</code> is complex differentiable and is a section of <code>proj</code>, meaning that <code>proj</code> sends <code>point i b</code> to b for every b in <code>base</code>. For every b in <code>base</code>, the n points <code>point i b</code> are pairwise distinct.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Algebra.Vertex.Rational.html#CFT.IsRational">rationality of a family of correlation functions</a> <code>CFT.IsRational</code></li></ul></details></section><section id="CFT.IsRational"><h2>rationality of a family of correlation functions</h2><p class="lean">definition <code>CFT.IsRational</code></p><p>A conformal field theory with primary fields labelled by <code>Φ</code> is rational: <code>G g α f y</code> being the unnormalised correlation function of the fields <code>α</code> on the configuration at the parameters <code>y</code> of the family <code>f</code>, for each genus and each list of fields there is a finite number <code>N</code> such that in every holomorphic family of configurations, near every parameter, the correlation function is a sum <code>∑ F I (y) * conj (F&#x27; I (y))</code> of <code>N</code> products of a holomorphic and an antiholomorphic function. The two factors need not be conjugate to each other.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>moduli and points enter as parameters of holomorphic families; the correlation function is given in each family, coordinates at the points and the anomaly's trivialisation fixed; conformal blocks enter only as the two factors, taken locally in the parameters, with <code>N</code> fixed per genus and field list.</dd></dl><pre><code>def IsRational {Φ : Type*}
+    (G : ∀ (g : ℕ) (α : List Φ) {k : ℕ} (f : ConfigurationFamily g α.length k), f.base → ℂ) :
+    Prop :=
+  ∀ g α, ∃ N : ℕ, ∀ (k : ℕ) (f : ConfigurationFamily g α.length k) (x : f.base),
+    ∃ U ∈ 𝓝 (x : Fin k → ℂ), ∃ F F' : Fin N → (Fin k → ℂ) → ℂ,
+      (∀ I, AnalyticOnNhd ℂ (F I) U) ∧ (∀ I, AnalyticOnNhd ℂ (F' I) U) ∧
+        ∀ y : f.base, (y : Fin k → ℂ) ∈ U → G g α f y = ∑ I, F I y * conj (F' I y)</code></pre><details><summary>In English</summary><p>Let Φ be a type of labels. Let G be a function that assigns a complex number to each natural number g, each finite list α of elements of Φ, each natural number k, each <a href="../d/Canon.Algebra.Vertex.Rational.html#CFT.ConfigurationFamily"><code>CFT.ConfigurationFamily</code></a> f of genus g with as many marked points as the length of α and with k parameters, and each point of the base of f. Then G is rational if for every g and α there is a natural number N, depending only on g and α, such that the following holds for every k, every such family f and every point x of its base. There are a neighbourhood U of x in C<sup>k</sup> and two lists of N complex-valued functions F<sub>I</sub> and F'<sub>I</sub> on C<sup>k</sup>, all of them complex analytic at every point of U. For every y that lies in both the base of f and U, the value of G at g, α, f and y is the sum over I of F<sub>I</sub>(y) times the complex conjugate of F'<sub>I</sub>(y).</p></details></section><section id="UpperHalfPlane.IsModularInvariant"><h2>modular invariance of a function on the upper half-plane</h2><p class="lean">definition <code>UpperHalfPlane.IsModularInvariant</code></p><p>A function of the modulus <code>τ</code> of a torus is modular invariant when it takes equal values at <code>τ</code> and at <code>g • τ</code> for every <code>g</code> of the modular group.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>the partition function enters only as a function on the upper half-plane, with values in any type; <code>SL(2, ℤ)</code> acts through <code>PSL(2, ℤ)</code>, as its kernel is <code>±1</code>.</dd></dl><pre><code>def UpperHalfPlane.IsModularInvariant {K : Type*} (Z : ℍ → K) : Prop :=
+  ∀ (g : SL(2, ℤ)) (τ : ℍ), Z (g • τ) = Z τ</code></pre><details><summary>In English</summary><p>Let <code>K</code> be any type and let <code>Z</code> be a function from the complex upper half-plane to <code>K</code>. The predicate <a href="../d/Canon.Algebra.Vertex.Rational.html#UpperHalfPlane.IsModularInvariant"><code>UpperHalfPlane.IsModularInvariant</code></a> holds for <code>Z</code> when, for every <code>g</code> in SL(2, ℤ) and every point <code>τ</code> of the upper half-plane, the value of <code>Z</code> at <code>g • τ</code> equals the value of <code>Z</code> at <code>τ</code>. No continuity or holomorphy of <code>Z</code> is required.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

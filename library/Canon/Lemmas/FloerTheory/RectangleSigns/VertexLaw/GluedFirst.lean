@@ -1,0 +1,390 @@
+/-
+A gauge along a rectangle glued at its first end with one along a disc.
+-/
+import Canon.Lemmas.FloerTheory.RectangleSigns.VertexLaw.GluedGauge
+
+/-!
+# Gauges glued at the first end
+
+Let a chart family be that of a rectangle after the neck and that of a disc moved out before it, so
+that moved on by twice the length it is one glued at the last end with the disc first.  Sections and
+gauges of the two that agree where they overlap glue to a gauge along the glued section, with the
+vertex and the angles of the far end of the disc at the first end.  The rectangle may be framed
+with other angles at the first end.  The fields are those of the rectangle after the neck and those
+of the disc, with the family moved, before it.
+
+## Main definitions
+
+* `FloerTheory.RectangleSigns.glueStart`: a field glued at the first end.
+
+## Main results
+
+* `FloerTheory.RectangleSigns.isRectangleGauge_glueStart`: the glued gauge.
+* `FloerTheory.RectangleSigns.IsGluedChart.fields_main_start`,
+  `FloerTheory.RectangleSigns.IsGluedChart.fields_moved_start`: the fields.
+-/
+
+open scoped Manifold ContDiff Topology
+open Set Filter HeegaardFloer FloerAnalysis FloerAnalysis.Orientation
+open FloerAnalysis.IndexBridge FloerAnalysis.GLUB
+
+noncomputable section
+
+namespace FloerTheory.RectangleSigns
+
+variable {d : ℕ}
+
+/-- The field `f` after the time `-T` and the field `g` moved out by `2 T` before it. -/
+def glueStart {Y : Type*} (T : ℝ) (f g : ℝ × ℝ → Y) (p : ℝ × ℝ) : Y :=
+  glueEnd T g f (p + (0, 2 * T))
+
+section Field
+
+variable {Y : Type*} {T M : ℝ} {f g : ℝ × ℝ → Y}
+
+/-- Moving on and back gives the point. -/
+theorem add_shift_cancel (p : ℝ × ℝ) (a : ℝ) : p + (0, a) + (0, -a) = p := by simp [add_assoc]
+
+variable (hfg : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t t', M ≤ t → t' ≤ -M → g (s, t) = f (s, t'))
+include hfg
+
+/-- Fields that agree in the overlap glue to the first from its beginning. -/
+theorem glueStart_eq_main (hMT : M ≤ T) {p : ℝ × ℝ} (hp : p ∈ strip) (h : -(2 * T - M) ≤ p.2) :
+    glueStart T f g p = f p := by
+  rw [glueStart, glueEnd_eq_moved hfg hMT ⟨by simpa using hp.1, mem_univ _⟩
+    (show M ≤ (p + (0, 2 * T)).2 by simp; linarith), add_shift_cancel]
+
+/-- Fields that agree in the overlap glue to the second up to its end. -/
+theorem glueStart_eq_moved {p : ℝ × ℝ} (hp : p ∈ strip) (h : p.2 ≤ -M) :
+    glueStart T f g p = g (p + (0, 2 * T)) :=
+  glueEnd_eq_main hfg ⟨by simpa using hp.1, mem_univ _⟩
+    (show (p + (0, 2 * T)).2 ≤ _ by simp; linarith)
+
+/-- Near an interior point after the beginning of the first it is the first. -/
+theorem glueStart_eventuallyEq_main (hMT : M ≤ T) {p : ℝ × ℝ} (hp : p ∈ interior strip)
+    (h : -(2 * T - M) < p.2) : glueStart T f g =ᶠ[𝓝 p] f := by
+  filter_upwards [isOpen_interior.mem_nhds hp,
+    continuous_snd.continuousAt.preimage_mem_nhds (Ioi_mem_nhds h)] with w hw ht
+  exact glueStart_eq_main hfg hMT (interior_subset hw) (le_of_lt ht)
+
+/-- Near an interior point before the end of the second it is the second, moved. -/
+theorem glueStart_eventuallyEq_moved {p : ℝ × ℝ} (hp : p ∈ interior strip) (h : p.2 < -M) :
+    glueStart T f g =ᶠ[𝓝 p] fun w => g (w + (0, 2 * T)) := by
+  filter_upwards [isOpen_interior.mem_nhds hp,
+    continuous_snd.continuousAt.preimage_mem_nhds (Iio_mem_nhds h)] with w hw ht
+  exact glueStart_eq_moved hfg (interior_subset hw) (le_of_lt ht)
+
+end Field
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (Fin d → ℂ) X]
+  [IsManifold 𝓘(ℝ, Fin d → ℂ) ∞ X] {T R M : ℝ}
+  {Φ Φ₁ Φ₂ : (ℝ × ℝ) × (Fin d → ℂ) → X} {V₁ V₂ : Set ((ℝ × ℝ) × (Fin d → ℂ))}
+
+namespace IsGluedChart
+
+variable (hΦ : IsGluedChart T R (fun q => Φ (q.1 + (0, -(2 * T)), q.2)) Φ₂ Φ₁ V₂ V₁)
+include hΦ
+
+omit [IsManifold 𝓘(ℝ, Fin d → ℂ) ∞ X] in
+/-- Moved on, near a point of the first source after the beginning the family is the first. -/
+theorem eventuallyEq_main_start {p : ℝ × ℝ} {w : Fin d → ℂ} (hq : (p, w) ∈ V₁)
+    (h : -(2 * T - R) < p.2) :
+    Φ =ᶠ[𝓝 (p, w)] fun q => Φ₁ (q.1 + (0, 0), q.2) := by
+  have hc : Continuous fun q : (ℝ × ℝ) × (Fin d → ℂ) => (q.1 + (0, 2 * T), q.2) :=
+    (continuous_fst.add continuous_const).prodMk continuous_snd
+  refine (((hc.tendsto (p, w)).eventually (hΦ.eventuallyEq_moved (p := p + (0, 2 * T)) (w := w)
+    (by rwa [add_shift_cancel]) (by simp; linarith)))).mono fun q hq => ?_
+  simpa only [add_shift_cancel, show q.1 + ((0 : ℝ), (0 : ℝ)) = q.1 by simp] using hq
+
+omit [IsManifold 𝓘(ℝ, Fin d → ℂ) ∞ X] in
+/-- Moved on, near a point of the second source before the end the family is the second, moved. -/
+theorem eventuallyEq_moved_start {p : ℝ × ℝ} {w : Fin d → ℂ} (hq : (p + (0, 2 * T), w) ∈ V₂)
+    (h : p.2 < -R) : Φ =ᶠ[𝓝 (p, w)] fun q => Φ₂ (q.1 + (0, 2 * T), q.2) := by
+  have hc : Continuous fun q : (ℝ × ℝ) × (Fin d → ℂ) => (q.1 + (0, 2 * T), q.2) :=
+    (continuous_fst.add continuous_const).prodMk continuous_snd
+  refine (((hc.tendsto (p, w)).eventually (hΦ.eventuallyEq_main hq (by simp; linarith)))).mono
+    fun q hq => ?_
+  simpa only [add_shift_cancel, show ∀ a : ℝ × ℝ, a + ((0 : ℝ), (0 : ℝ)) = a from
+    fun a => by simp] using hq
+
+omit [IsManifold 𝓘(ℝ, Fin d → ℂ) ∞ X] in
+/-- The fibre derivative and the reading of `i` after the beginning. -/
+theorem derivs_main_start {p : ℝ × ℝ} {w : Fin d → ℂ} (hq : (p, w) ∈ V₁)
+    (h : -(2 * T - R) < p.2) :
+    fibreDeriv Φ (p, w) = fibreDeriv Φ₁ (p, w) ∧ chartI Φ (p, w) = chartI Φ₁ (p, w) := by
+  have hd := (hΦ.eventually_mdifferentiableAt_moved hq).self_of_nhds
+  have e : p + ((0 : ℝ), (0 : ℝ)) = p := by simp
+  have hd' : MDifferentiableAt 𝓘(ℝ, (ℝ × ℝ) × (Fin d → ℂ)) 𝓘(ℝ, Fin d → ℂ) Φ₁
+      (((p, w) : (ℝ × ℝ) × (Fin d → ℂ)).1 + (0, 0), w) := e.symm ▸ hd
+  have h₁ := fibreDeriv_congr_translate hd' (hΦ.eventuallyEq_main_start hq h)
+  have h₂ := chartI_congr_translate hd' (hΦ.eventuallyEq_main_start hq h)
+  simp only [e] at h₁ h₂
+  exact ⟨h₁, h₂⟩
+
+omit [IsManifold 𝓘(ℝ, Fin d → ℂ) ∞ X] in
+/-- The fibre derivative and the reading of `i` before the end. -/
+theorem derivs_moved_start {p : ℝ × ℝ} {w : Fin d → ℂ} (hq : (p + (0, 2 * T), w) ∈ V₂)
+    (h : p.2 < -R) :
+    fibreDeriv Φ (p, w) = fibreDeriv Φ₂ (p + (0, 2 * T), w) ∧
+      chartI Φ (p, w) = chartI Φ₂ (p + (0, 2 * T), w) :=
+  ⟨fibreDeriv_congr_translate (hΦ.eventually_mdifferentiableAt_main hq).self_of_nhds
+      (hΦ.eventuallyEq_moved_start hq h),
+    chartI_congr_translate (hΦ.eventually_mdifferentiableAt_main hq).self_of_nhds
+      (hΦ.eventuallyEq_moved_start hq h)⟩
+
+end IsGluedChart
+
+section Fields
+
+variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [RiemannSurface S] [Nonempty S]
+  {Φ Φ₁ Φ₂ : (ℝ × ℝ) × (Fin d → ℂ) → SymmetricProductSpace S d}
+  {V₁ V₂ : Set ((ℝ × ℝ) × (Fin d → ℂ))} {f₁ f₂ : ℝ × ℝ → Fin d → ℂ}
+  {G₁ G₂ : ℝ × ℝ → RealLinearMaps d} {J : RectangleFields S d} {H : ℝ}
+  (hΦ : IsGluedChart T R (fun q => Φ (q.1 + (0, -(2 * T)), q.2)) Φ₂ Φ₁ V₂ V₁)
+  (hRM : R ≤ M) (hMT : M ≤ T)
+  (hf : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t t', M ≤ t → t' ≤ -M → f₂ (s, t) = f₁ (s, t'))
+  (hG : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t t', M ≤ t → t' ≤ -M → G₂ (s, t) = G₁ (s, t'))
+include hΦ hRM hf hG
+
+include hMT in
+/-- **The fields after the neck** at the first end are those of the rectangle. -/
+theorem IsGluedChart.fields_main_start {p : ℝ × ℝ} (hp : p ∈ interior strip)
+    (hmem : p ∈ rectangleStrip H) (hq : (p, f₁ p) ∈ V₁) (h : -(2 * T - M) < p.2) (σ : ℝ) :
+    gaugedStructure J H Φ (glueStart T f₁ f₂) (glueStart T G₁ G₂) (σ, p) =
+        gaugedStructure J H Φ₁ f₁ G₁ (σ, p) ∧
+      gaugedTerm J H Φ (glueStart T f₁ f₂) (glueStart T G₁ G₂) p =
+        gaugedTerm J H Φ₁ f₁ G₁ p := by
+  have e : p + ((0 : ℝ), (0 : ℝ)) = p := by simp
+  have hfe := glueStart_eventuallyEq_main hf hMT hp h
+  have hGe := glueStart_eventuallyEq_main hG hMT hp h
+  have hd := hΦ.eventually_mdifferentiableAt_moved hq
+  have hΦe := hΦ.eventuallyEq_main_start hq (lt_of_le_of_lt (by linarith) h)
+  rw [← hfe.eq_of_nhds] at hΦe
+  have hne := IsGluedChart.ne_of_mem_interior hp 0
+  constructor
+  · have key := stripStructure_congr_translate (Dom := rectangleStrip H)
+      (Dom' := rectangleStrip H) (τ := 0) (Φ := Φ₁) (J := fun x => J (H, trianglePoint x))
+      (J' := fun x => J (H, trianglePoint x)) (G := G₁) (G' := glueStart T G₁ G₂) (f := f₁) hmem
+      (e.symm ▸ hmem) (by rw [e]) (by rw [e]; exact hGe.eq_of_nhds)
+      (by rw [e]; exact hfe.eq_of_nhds)
+      (by rw [e]; exact hd.self_of_nhds) hΦe σ
+    rw [e] at key
+    exact key
+  · have key := stripTerm_congr_translate (τ := 0) (Φ := Φ₁) (G := G₁) (f := f₁)
+      (J := fun x => J (H, trianglePoint x)) (J' := fun x => J (H, trianglePoint x)) hp hne
+      (by rw [e]; exact hne) (by rw [e])
+      (hGe.trans (Eventually.of_forall fun x => by simp [show x + ((0 : ℝ), (0 : ℝ)) = x by simp]))
+      (hfe.trans (Eventually.of_forall fun x => by simp [show x + ((0 : ℝ), (0 : ℝ)) = x by simp]))
+      (by rw [e]; exact hd) hΦe
+    rw [e] at key
+    exact key
+
+/-- **The fields before the neck** at the first end are those of the disc for the moved family. -/
+theorem IsGluedChart.fields_moved_start {p : ℝ × ℝ} (hp : p ∈ interior strip)
+    (hmem : p ∈ rectangleStrip H) (hq : (p + (0, 2 * T), f₂ (p + (0, 2 * T))) ∈ V₂)
+    (h : p.2 < -M) (σ : ℝ) :
+    gaugedStructure J H Φ (glueStart T f₁ f₂) (glueStart T G₁ G₂) (σ, p) =
+        stripStructure strip Φ₂ (fun q => G₂ q.1)
+          (fun x => J (H, trianglePoint (x + (0, -(2 * T))))) f₂ (σ, p + (0, 2 * T)) ∧
+      gaugedTerm J H Φ (glueStart T f₁ f₂) (glueStart T G₁ G₂) p =
+        stripTerm Φ₂ (fun q => G₂ q.1) (fun x => J (H, trianglePoint (x + (0, -(2 * T))))) f₂
+          (p + (0, 2 * T)) := by
+  have hfe := glueStart_eventuallyEq_moved (T := T) hf hp h
+  have hGe := glueStart_eventuallyEq_moved (T := T) hG hp h
+  have hd := hΦ.eventually_mdifferentiableAt_main hq
+  have hΦe := hΦ.eventuallyEq_moved_start hq (lt_of_lt_of_le h (by linarith))
+  rw [← hfe.eq_of_nhds] at hΦe
+  have hJ : J (H, trianglePoint p) =
+      J (H, trianglePoint (p + (0, 2 * T) + (0, -(2 * T)))) := by rw [add_shift_cancel]
+  have hmove : p + ((0 : ℝ), 2 * T) ∈ interior strip := by
+    rw [strip, interior_prod_eq, interior_univ, mem_prod] at hp ⊢
+    exact ⟨by simpa using hp.1, mem_univ _⟩
+  exact ⟨stripStructure_congr_translate (Dom := strip) (τ := 2 * T) (Φ := Φ₂)
+      (J := fun x => J (H, trianglePoint (x + (0, -(2 * T))))) (G := G₂)
+      (G' := glueStart T G₁ G₂) (f := f₂) hmem (interior_subset hmove) hJ hGe.eq_of_nhds
+      hfe.eq_of_nhds hd.self_of_nhds hΦe σ,
+    stripTerm_congr_translate (τ := 2 * T) (Φ := Φ₂) (G := G₂) (f := f₂)
+      (J := fun x => J (H, trianglePoint (x + (0, -(2 * T))))) hp
+      (IsGluedChart.ne_of_mem_interior hp 0) (IsGluedChart.ne_of_mem_interior hmove 0) hJ hGe hfe
+      hd hΦe⟩
+
+end Fields
+
+section Gauge
+
+variable {Ta Tb Tc Td : Set X} {F F' : FramedQuadruple (d := d) Ta Tb Tc Td} {H : ℝ} {k k' : ℤ}
+  {x y z v w : X} {f₁ f₂ : ℝ × ℝ → Fin d → ℂ} {G₁ G₂ : ℝ × ℝ → RealLinearMaps d}
+
+/-- The limits of a field of the abscissa at the first end. -/
+theorem tendsto_of_fst_start {g : ℝ → RealLinearMaps d} (hg : ContDiff ℝ 1 g)
+    {u : ℝ × ℝ → RealLinearMaps d} {c s : ℝ}
+    (hu : ∀ p ∈ strip, p.2 < c → u p = g p.1) :
+    Tendsto u (rectangleEndNhds 0 s) (𝓝 (g s)) ∧
+      Tendsto (fderivWithin ℝ u strip) (rectangleEndNhds 0 s)
+        (𝓝 ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (deriv g s))) := by
+  have hfst : Tendsto (fun p : ℝ × ℝ => p.1) (rectangleEndNhds 0 s) (𝓝 s) :=
+    tendsto_fst.mono_right nhdsWithin_le_nhds
+  have hev : ∀ᶠ p : ℝ × ℝ in rectangleEndNhds 0 s, p ∈ strip ∧ p.2 < c := by
+    filter_upwards [(eventually_mem_nhdsWithin (a := s) (s := Icc (0 : ℝ) 1)).prod_inl
+      (rectangleEndFilter 0), Filter.Eventually.prod_inr (p := fun t : ℝ => t < c)
+        (show ∀ᶠ t in rectangleEndFilter 0, t < c from eventually_lt_atBot c)
+        (𝓝[Icc (0 : ℝ) 1] s)] with p h₁ h₂
+    exact ⟨⟨h₁, mem_univ _⟩, h₂⟩
+  refine ⟨((hg.continuous.tendsto s).comp hfst).congr' (hev.mono fun p hp => (hu p hp.1 hp.2).symm),
+    ?_⟩
+  have hl : Tendsto (fun p : ℝ × ℝ => (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (deriv g p.1))
+      (rectangleEndNhds 0 s) (𝓝 ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (deriv g s))) :=
+    (((ContinuousLinearMap.smulRightL ℝ (ℝ × ℝ) (RealLinearMaps d)
+      (ContinuousLinearMap.fst ℝ ℝ ℝ)).continuous.comp
+        (hg.continuous_deriv le_rfl)).tendsto s).comp hfst
+  refine hl.congr' (hev.mono fun p hp => ?_)
+  have he : u =ᶠ[𝓝[strip] p] fun q => g q.1 := by
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds
+      (continuous_snd.continuousAt.preimage_mem_nhds (Iio_mem_nhds hp.2))] with q hq ht
+    exact hu q hq ht
+  rw [he.fderivWithin_eq (hu p hp.1 hp.2)]
+  have hga : HasDerivAt g (deriv g p.1) p.1 := (hg.differentiable one_ne_zero p.1).hasDerivAt
+  have hc : HasFDerivWithinAt (fun q : ℝ × ℝ => g q.1) _ strip p :=
+    (hga.hasFDerivAt.comp p (hasFDerivAt_fst (p := p))).hasFDerivWithinAt
+  rw [hc.fderivWithin (((uniqueDiffOn_Icc zero_lt_one).prod uniqueDiffOn_univ) p hp.1)]
+  exact ContinuousLinearMap.ext fun q => by simp
+
+variable (hΦ : IsGluedChart T R (fun q => Φ (q.1 + (0, -(2 * T)), q.2)) Φ₂ Φ₁ V₂ V₁)
+  (hH : 0 < H) (hRM : R ≤ M) (hM : 1 ≤ M) (hMT : M < T)
+  (hf : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t t', M ≤ t → t' ≤ -M → f₂ (s, t) = f₁ (s, t'))
+  (hG : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t t', M ≤ t → t' ≤ -M → G₂ (s, t) = G₁ (s, t'))
+  (hV₁ : ∀ p ∈ rectangleStrip H, (p, f₁ p) ∈ V₁ ∧ (p, (0 : Fin d → ℂ)) ∈ V₁)
+  (hV₂ : ∀ p ∈ strip, (p, f₂ p) ∈ V₂ ∧ (p, (0 : Fin d → ℂ)) ∈ V₂)
+  (h₁ : IsRectangleGauge F' H Φ₁ x y z v k' f₁ G₁) (hframe : F'.edgeFrame = F.edgeFrame)
+  (hoff : ∀ j, j ≠ 0 → F.endFrames w y z v j = F'.endFrames x y z v j ∧
+    F.angles w y z v k j = F'.angles x y z v k' j)
+  (hs₂ : ContDiffOn ℝ ∞ G₂ strip)
+  (hu₂ : ∀ p ∈ strip, IsUnit (G₂ p) ∧ G₂ p * Gauge.mulI d = chartI Φ₂ (p, f₂ p) * G₂ p)
+  (he₀ : ∀ t, fibreDeriv Φ₂ ((0, t), f₂ (0, t)) * G₂ (0, t) =
+    (F.edgeFrame 1 (Φ₂ ((0, t), f₂ (0, t)))).restrictScalars ℝ)
+  (he₁ : ∀ t, fibreDeriv Φ₂ ((1, t), f₂ (1, t)) * G₂ (1, t) =
+    (F.edgeFrame 0 (Φ₂ ((1, t), f₂ (1, t)))).restrictScalars ℝ)
+  (hend : ∀ p ∈ strip, p.2 ≤ -M → fibreDeriv Φ₂ (p, 0) * G₂ p =
+    F.endFrames w y z v 0 * TR.endRotation (F.angles w y z v k 0) p.1)
+include hΦ hH hRM hM hMT hf hG hV₁ hV₂ h₁ hframe hoff hs₂ hu₂ he₀ he₁ hend
+
+/-- **The gauge glued at the first end.** -/
+theorem isRectangleGauge_glueStart :
+    IsRectangleGauge F H Φ w y z v k (glueStart T f₁ f₂) (glueStart T G₁ G₂) := by
+  have hstrip : ∀ {p : ℝ × ℝ}, p ∈ rectangleStrip H → p ∈ strip := fun hp => hp.1
+  have hsh : ∀ {p : ℝ × ℝ}, p ∈ strip → p + (0, 2 * T) ∈ strip :=
+    fun hp => ⟨by simpa using hp.1, mem_univ _⟩
+  have hmain : ∀ p ∈ rectangleStrip H, -T ≤ p.2 →
+      glueStart T f₁ f₂ p = f₁ p ∧ glueStart T G₁ G₂ p = G₁ p ∧
+      fibreDeriv Φ (p, f₁ p) = fibreDeriv Φ₁ (p, f₁ p) ∧ chartI Φ (p, f₁ p) = chartI Φ₁ (p, f₁ p) ∧
+      Φ (p, f₁ p) = Φ₁ (p, f₁ p) := fun p hp ht => by
+    have hq := (hV₁ p hp).1
+    obtain ⟨a, b⟩ := hΦ.derivs_main_start hq (by linarith)
+    refine ⟨glueStart_eq_main hf hMT.le (hstrip hp) (by linarith),
+      glueStart_eq_main hG hMT.le (hstrip hp) (by linarith), a, b,
+      (hΦ.eventuallyEq_main_start hq (by linarith)).eq_of_nhds.trans
+        (by rw [show p + ((0 : ℝ), (0 : ℝ)) = p by simp])⟩
+  have hmoved : ∀ p ∈ rectangleStrip H, p.2 < -T →
+      glueStart T f₁ f₂ p = f₂ (p + (0, 2 * T)) ∧
+      glueStart T G₁ G₂ p = G₂ (p + (0, 2 * T)) ∧
+      fibreDeriv Φ (p, f₂ (p + (0, 2 * T))) =
+        fibreDeriv Φ₂ (p + (0, 2 * T), f₂ (p + (0, 2 * T))) ∧
+      chartI Φ (p, f₂ (p + (0, 2 * T))) =
+        chartI Φ₂ (p + (0, 2 * T), f₂ (p + (0, 2 * T))) ∧
+      Φ (p, f₂ (p + (0, 2 * T))) =
+        Φ₂ (p + (0, 2 * T), f₂ (p + (0, 2 * T))) := fun p hp ht => by
+    have hq := (hV₂ _ (hsh (hstrip hp))).1
+    obtain ⟨a, b⟩ := hΦ.derivs_moved_start hq (by linarith)
+    exact ⟨glueStart_eq_moved hf (hstrip hp) (by linarith),
+      glueStart_eq_moved hG (hstrip hp) (by linarith), a, b,
+      (hΦ.eventuallyEq_moved_start hq (by linarith)).eq_of_nhds⟩
+  refine ⟨fun p hp => ?_, fun p hp => ?_, fun i p hi => ?_, fun j s hs => ?_⟩
+  · rcases lt_or_ge p.2 (-M) with ht | ht
+    · refine (((hs₂ _ (hsh (hstrip hp))).comp p
+        (contDiff_id.add contDiff_const).contDiffWithinAt fun q hq => hsh hq).mono
+          (fun q hq => hstrip hq)).congr_of_eventuallyEq ?_
+        (glueStart_eq_moved hG (hstrip hp) ht.le)
+      filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds
+        (continuous_snd.continuousAt.preimage_mem_nhds (Iio_mem_nhds ht))] with q hq hqt
+      exact glueStart_eq_moved hG (hstrip hq) (le_of_lt hqt)
+    · have hlt : -(2 * T - M) < p.2 := by linarith
+      refine (h₁.contDiffOn p hp).congr_of_eventuallyEq ?_
+        (glueStart_eq_main hG hMT.le (hstrip hp) hlt.le)
+      filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds
+        (continuous_snd.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hlt))] with q hq hqt
+      exact glueStart_eq_main hG hMT.le (hstrip hq) (le_of_lt hqt)
+  · rcases le_or_gt (-T) p.2 with ht | ht
+    · obtain ⟨a, b, -, e, -⟩ := hmain p hp ht
+      rw [a, b, e]
+      exact h₁.frame p hp
+    · obtain ⟨a, b, -, e, -⟩ := hmoved p hp ht
+      rw [a, b, e]
+      exact hu₂ _ (hsh (hstrip hp))
+  · have hp := (hi.mem hH).1
+    rcases le_or_gt (-T) p.2 with ht | ht
+    · obtain ⟨a, b, c, -, e⟩ := hmain p hp ht
+      rw [a, b, c, e]
+      rw [← hframe]
+      exact h₁.edge i p hi
+    · obtain ⟨a, b, c, -, e⟩ := hmoved p hp ht
+      rw [a, b, c, e]
+      obtain ⟨s, t⟩ := p
+      simp only at ht
+      fin_cases i <;> simp only [IsRectangleEdge, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+        Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, mem_Ioo] at hi
+      · simpa [hi] using he₁ (t + 2 * T)
+      · simpa [hi.1] using he₀ (t + 2 * T)
+      · linarith [hi.2.1]
+      · linarith [hi.2]
+  · by_cases hj : j = 0
+    · subst hj
+      refine tendsto_of_fst_start (contDiff_const.mul
+        (TR.contDiff_endRotation _)) (c := -(2 * T + M)) fun p hp ht => ?_
+      show fibreDeriv Φ (p, 0) * glueStart T G₁ G₂ p = _
+      obtain ⟨a, -⟩ := hΦ.derivs_moved_start (hV₂ _ (hsh hp)).2 (by linarith)
+      rw [a, glueStart_eq_moved hG hp (by linarith), hend _ (hsh hp) (by simp; linarith)]
+      simp
+    · obtain ⟨hlim, hlim'⟩ := h₁.tendsto j s hs
+      obtain ⟨M₀, hM₀1, hM₀⟩ := exists_rectangleEndLine hH 1
+      obtain ⟨hUo, hUl, -⟩ := rectangleEndTimes_mem M₀ j
+      have hev : ∀ᶠ q in rectangleEndNhds j s, q ∈ strip ∧ q.2 ∈ rectangleEndTimes M₀ j := by
+        filter_upwards [(eventually_mem_nhdsWithin (a := s) (s := Icc (0 : ℝ) 1)).prod_inl
+          (rectangleEndFilter j), Filter.Eventually.prod_inr (p := (· ∈ rectangleEndTimes M₀ j))
+            hUl (𝓝[Icc (0 : ℝ) 1] s)] with q a b
+        exact ⟨⟨a, mem_univ _⟩, b⟩
+      have hL : ∀ q ∈ strip, q.2 ∈ rectangleEndTimes M₀ j →
+          -(2 * T - M) < (rectangleEndLine H j q).2 := fun q _ hq2 => by
+        fin_cases j
+        · exact absurd rfl hj
+        · simp [rectangleEndTimes] at hq2
+          have := abs_lt.1 (abs_cornerInv_sub_lt (c := 0) (w := q) (by linarith))
+          simp [rectangleEndLine]; linarith
+        · simp [rectangleEndTimes] at hq2
+          have := abs_lt.1 (abs_cornerInv_sub_lt (c := H) (w := q) (by linarith))
+          simp [rectangleEndLine]; linarith
+        · simp [rectangleEndTimes] at hq2
+          simp [rectangleEndLine]; linarith
+      have heq : ∀ᶠ q in rectangleEndNhds j s,
+          (fun q => fibreDeriv Φ (rectangleEndLine H j q, 0) *
+            glueStart T G₁ G₂ (rectangleEndLine H j q)) =ᶠ[𝓝[strip] q]
+          fun q => fibreDeriv Φ₁ (rectangleEndLine H j q, 0) * G₁ (rectangleEndLine H j q) := by
+        filter_upwards [hev] with q hq
+        filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds
+          ((hUo.preimage continuous_snd).mem_nhds hq.2)] with q' h' h''
+        have h := (hM₀ j q' ⟨h'.1, h''⟩).1
+        have ht := hL q' h' h''
+        rw [(hΦ.derivs_main_start (hV₁ _ h).2 (by linarith)).1,
+          glueStart_eq_main hG hMT.le (hstrip h) ht.le]
+      have hval := hoff j hj
+      have hself : ∀ᶠ q in rectangleEndNhds j s, q ∈ strip := hev.mono fun q hq => hq.1
+      rw [hval.1, hval.2]
+      exact ⟨hlim.congr' ((heq.and hself).mono fun q hq =>
+          (hq.1.eq_of_nhdsWithin hq.2).symm),
+        hlim'.congr' ((heq.and hself).mono fun q hq =>
+          (hq.1.fderivWithin_eq (hq.1.eq_of_nhdsWithin hq.2)).symm)⟩
+
+end Gauge
+
+end FloerTheory.RectangleSigns
+
+end

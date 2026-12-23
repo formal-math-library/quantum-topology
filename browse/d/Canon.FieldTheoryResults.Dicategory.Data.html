@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FieldTheoryResults.Dicategory.Data</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FieldTheoryResults.Dicategory.Data</h1><p class="quiet">7 declarations. <a href="../../library/Canon/FieldTheoryResults/Dicategory/Data.lean">Lean file</a></p><section id="FieldTheoryResults.IsEqToHom"><h2>Morphism that is an equality-induced identity</h2><p class="lean">definition <code>FieldTheoryResults.IsEqToHom</code></p><p>A morphism is an identity of equal objects.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><pre><code>class IsEqToHom {C : Type*} [Category C] {x y : C} (f : x ⟶ y) : Prop where
+  /-- The objects are equal and the morphism is their identity. -/
+  exists_eq : ∃ h : x = y, f = eqToHom h</code></pre><details><summary>In English</summary><p>Arguments:</p><ul><li>a type C (universe u<sub>1</sub>) with a category instance (morphisms in universe u<sub>2</sub>);</li><li>implicit objects x and y of C; * a morphism f : x → y. IsEqToHom f is a class. It is a proposition with a single field: there exists a proof h that x = y (equality of objects, not isomorphism) such that f equals eqToHom h. Here eqToHom h is the morphism x → y obtained by transporting the identity of x along the equality h. Equivalently, x and y are literally equal, and f is the identity morphism once they are identified along that equality. Being a class, it can be supplied by instance search. What a reader might expect but the Lean does not require:</li><li>It does not say merely that f is an isomorphism, or an identity up to isomorphism. It demands equality of the objects and equality of f with the transported identity.</li><li>Any f : x → x satisfies it exactly when f is the identity of x.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Forget.html#FieldTheoryResults.Dicategory.Cells.ThreeCell">3-cells: boundary-preserving morphisms between 2-cells</a> <code>FieldTheoryResults.Dicategory.Cells.ThreeCell</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.Dicategory.AssociatorTransformations">Horizontal associator and three whisker associators of a dicategory object</a> <code>FieldTheoryResults.Dicategory.AssociatorTransformations</code></li><li><a href="../d/Canon.StatementNotions.Dicategory.HomBicategory.html#StatementNotions.HomBicategory.bicategory">The bicategory of 1-cells a→b, 2-cells and 3-cells (vertical composition)</a> <code>StatementNotions.HomBicategory.bicategory</code></li></ul></details></section><section id="FieldTheoryResults.Dicategory.Cells"><h2>Underlying 0-, 1-, 2-cell data with source/target maps and strict isofibration lifting</h2><p class="lean">definition <code>FieldTheoryResults.Dicategory.Cells</code></p><p>The 0-data of a dicategory object: three objects of cells with sources and targets, the first two being groupoid objects and the two pairs of source and target being fibrations.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.40; <a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.8</dd><dt>Convention</dt><dd>groupoid objects and fibrations are read on underlying categories, a fibration being a functor along which isomorphisms lift.</dd></dl><details><summary>Lean code <span class="count">34 lines</span></summary><pre><code>structure Cells (K : ConcreteTwoCategory.{u, v}) where
+  /-- The object of 0-cells. -/
+  C₀ : K.Obj
+  /-- The object of 1-cells. -/
+  C₁ : K.Obj
+  /-- The object of 2-cells. -/
+  C₂ : K.Obj
+  /-- The source of a 1-cell. -/
+  s₀ : C₁ ⟶ C₀
+  /-- The target of a 1-cell. -/
+  t₀ : C₁ ⟶ C₀
+  /-- The source of a 2-cell. -/
+  s₁ : C₂ ⟶ C₁
+  /-- The target of a 2-cell. -/
+  t₁ : C₂ ⟶ C₁
+  /-- Source and target of a 2-cell have one source. -/
+  target_source : t₁ ≫ s₀ = s₁ ≫ s₀
+  /-- Source and target of a 2-cell have one target. -/
+  target_target : t₁ ≫ t₀ = s₁ ≫ t₀
+  /-- The 0-cells form a groupoid. -/
+  isIso₀ : ∀ {a b : C₀.carrier} (f : a ⟶ b), IsIso f
+  /-- The 1-cells form a groupoid. -/
+  isIso₁ : ∀ {a b : C₁.carrier} (f : a ⟶ b), IsIso f
+  /-- Source and target of 1-cells form a fibration. -/
+  fibration₁ : ∀ (D : C₁.carrier) {a b : C₀.carrier} (φ : Hom.obj s₀ D ≅ a)
+    (ψ : Hom.obj t₀ D ≅ b), ∃ (D' : C₁.carrier) (e : D ≅ D') (ha : Hom.obj s₀ D' = a)
+      (hb : Hom.obj t₀ D' = b),
+      Hom.map s₀ e.hom ≫ eqToHom ha = φ.hom ∧ Hom.map t₀ e.hom ≫ eqToHom hb = ψ.hom
+  /-- Source and target of 2-cells form a fibration over the pairs of parallel 1-cells. -/
+  fibration₂ : ∀ (h : C₂.carrier) {D E : C₁.carrier} (φ : Hom.obj s₁ h ≅ D)
+    (ψ : Hom.obj t₁ h ≅ E), IsEqUpTo (Hom.map s₀ φ.hom) (Hom.map s₀ ψ.hom) →
+      IsEqUpTo (Hom.map t₀ φ.hom) (Hom.map t₀ ψ.hom) →
+      ∃ (h' : C₂.carrier) (e : h ≅ h') (hs : Hom.obj s₁ h' = D) (ht : Hom.obj t₁ h' = E),
+        Hom.map s₁ e.hom ≫ eqToHom hs = φ.hom ∧ Hom.map t₁ e.hom ≫ eqToHom ht = ψ.hom</code></pre></details><details><summary>In English</summary><p>Parameter: one explicit argument, a <a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.Basic.html#FieldTheoryResults.ConcreteTwoCategory"><code>FieldTheoryResults.ConcreteTwoCategory</code></a> K with universe levels u and v. The result lives in Type (max (u+1) (v+1)). Conventions. - Each object of K is a category (its carrier) with a K-structure. - A morphism of K is a functor with a K-structure. - Composition ≫ is diagrammatic: f ≫ g means first f, then g. It is the composite functor with the composite structure. The identity is the identity functor with the identity structure.</p><ul><li>An equality of morphisms of K means equality of both the functor and the structure. - f(x) and f(φ) denote the underlying functor of f applied to an object x or to a morphism φ. - eqToHom(p) is the morphism induced by an equality p of objects. - IsEqUpTo(f, g), for f : x → y and g : x' → y', means the following. There exist equalities x = x' and y' = y such that f = eqToHom(x = x') ≫ g ≫ eqToHom(y' = y).</li></ul><p>Data fields. - Three objects C₀, C₁, C₂ of K. - Two morphisms s₀, t₀ : C₁ → C₀ in K. - Two morphisms s₁, t₁ : C₂ → C₁ in K. Laws. - target_source: t₁ ≫ s₀ = s₁ ≫ s₀. - target_target: t₁ ≫ t₀ = s₁ ≫ t₀. - isIso₀: every morphism of the category C₀ is an isomorphism. - isIso₁: every morphism of the category C₁ is an isomorphism. - fibration₁. Take any object D of C₁, objects a, b of C₀, and isomorphisms φ : s₀(D) ≅ a and ψ : t₀(D) ≅ b. Then there exist an object D' of C₁, an isomorphism e : D ≅ D', and equalities ha : s₀(D') = a and hb : t₀(D') = b, such that both of the following hold: s₀(e.hom) ≫ eqToHom(ha) = φ.hom, and t₀(e.hom) ≫ eqToHom(hb) = ψ.hom.</p><ul><li>fibration₂. Take any object h of C₂, objects D, E of C₁, and isomorphisms φ : s₁(h) ≅ D and ψ : t₁(h) ≅ E. Suppose IsEqUpTo(s₀(φ.hom), s₀(ψ.hom)) and IsEqUpTo(t₀(φ.hom), t₀(ψ.hom)) both hold. Then there exist an object h' of C₂, an isomorphism e : h ≅ h', and equalities hs : s₁(h') = D and ht : t₁(h') = E, such that both of the following hold: s₁(e.hom) ≫ eqToHom(hs) = φ.hom, and t₁(e.hom) ≫ eqToHom(ht) = ψ.hom.</li></ul><p>Not required. - C₂ is not required to be a groupoid. - There are no identity cells and no compositions. - There is no condition such as s₀ ≫ … relating s₀ and t₀ to each other. - Nothing concerns K's 2-cells. - Only the two equations target_source and target_target relate the levels. There is no separate globularity condition involving both s₁ and t₁ beyond these.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The source asks that the first two layers of cells be groupoids in the sense of the surrounding 2-category. The library asks instead that every arrow of the underlying category be invertible, which is stricter in some of the 2-categories its definition covers. The library discloses its reading, and the difference is minor for the source's purposes: its own two cases are ordinary and symmetric monoidal categories.</p></li></ul></details><details><summary>Used by <span class="count">8</span></summary><ul class="names"><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Forget.html#FieldTheoryResults.Dicategory.Cells.OneCell">1-cells with prescribed strict source and target</a> <code>FieldTheoryResults.Dicategory.Cells.OneCell</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Forget.html#FieldTheoryResults.Dicategory.Cells.TwoCell">2-cells between two fixed 1-cells</a> <code>FieldTheoryResults.Dicategory.Cells.TwoCell</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Forget.html#FieldTheoryResults.Dicategory.Cells.ThreeCell">3-cells: boundary-preserving morphisms between 2-cells</a> <code>FieldTheoryResults.Dicategory.Cells.ThreeCell</code></li><li><a href="../d/Canon.FieldTheoryResults.ConformalNets.ThreeCategory.html#FieldTheoryResults.ConformalNets.HasNetCells">Cells given by the categories of finite nets, defects and sectors</a> <code>FieldTheoryResults.ConformalNets.HasNetCells</code></li><li><a href="../d/Canon.FieldTheoryResults.ConformalNets.ThreeCategory.html#FieldTheoryResults.ConformalNets.HasNetMorphisms">Defects, sectors and intertwiners as the 1-, 2- and 3-morphisms</a> <code>FieldTheoryResults.ConformalNets.HasNetMorphisms</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.Dicategory.Operations">Operations of a double-categorical (dicategory) structure: identities, horizontal and vertical composition, whiskerings and unit cells, with source/target laws</a> <code>FieldTheoryResults.Dicategory.Operations</code></li><li><a href="../d/Canon.FieldTheoryResults.ConformalNets.ThreeCategory.html#FieldTheoryResults.ConformalNets.HasNetTensorCells">Symmetric monoidal conformal-net cells from a spatial tensor</a> <code>FieldTheoryResults.ConformalNets.HasNetTensorCells</code></li><li><a href="../d/Canon.StatementNotions.Dicategory.HomBicategory.html#StatementNotions.HomBicategory">The type of 1-cells from a to b in a dicategory</a> <code>StatementNotions.HomBicategory</code></li></ul></details></section><section id="FieldTheoryResults.Dicategory.Operations"><h2>Operations of a double-categorical (dicategory) structure: identities, horizontal and vertical composition, whiskerings and unit cells, with source/target laws</h2><p class="lean">definition <code>FieldTheoryResults.Dicategory.Operations</code></p><p>The 1-data of a dicategory object: identities, compositions, whiskers and the upper left and right identities, compatible with sources and targets.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.40</dd><dt>Convention</dt><dd>fibre products are strict, as they exist along isofibrations; vertical composition takes the upper cell first, horizontal composition the left one; the invertibility asked of the upper identities uses the 2-data and is stated in <a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory"><code>Dicategory</code></a>.</dd></dl><details><summary>Lean code <span class="count">51 lines</span></summary><pre><code>structure Operations (K : ConcreteTwoCategory.{u, v}) extends Cells K where
+  /-- The 1-cell identity. -/
+  id₁ : C₀ ⟶ C₁
+  /-- Its source. -/
+  id₁_source : id₁ ≫ s₀ = 𝟙 C₀
+  /-- Its target. -/
+  id₁_target : id₁ ≫ t₀ = 𝟙 C₀
+  /-- The horizontal composition. -/
+  hcomp : toCells.H ⟶ C₁
+  /-- Its source. -/
+  hcomp_source : hcomp ≫ s₀ = toCells.hLeft ≫ s₀
+  /-- Its target. -/
+  hcomp_target : hcomp ≫ t₀ = toCells.hRight ≫ t₀
+  /-- The 2-cell identity. -/
+  id₂ : C₁ ⟶ C₂
+  /-- Its source. -/
+  id₂_source : id₂ ≫ s₁ = 𝟙 C₁
+  /-- Its target. -/
+  id₂_target : id₂ ≫ t₁ = 𝟙 C₁
+  /-- The vertical composition. -/
+  vcomp : toCells.V ⟶ C₂
+  /-- Its source. -/
+  vcomp_source : vcomp ≫ s₁ = toCells.vUpper ≫ s₁
+  /-- Its target. -/
+  vcomp_target : vcomp ≫ t₁ = toCells.vLower ≫ t₁
+  /-- The right whisker of a 2-cell with a 1-cell. -/
+  whiskerR : toCells.R ⟶ C₂
+  /-- Its source. -/
+  whiskerR_source : whiskerR ≫ s₁ = toCells.rSource ≫ hcomp
+  /-- Its target. -/
+  whiskerR_target : whiskerR ≫ t₁ = toCells.rTarget ≫ hcomp
+  /-- The left whisker of a 1-cell with a 2-cell. -/
+  whiskerL : toCells.L ⟶ C₂
+  /-- Its source. -/
+  whiskerL_source : whiskerL ≫ s₁ = toCells.lSource ≫ hcomp
+  /-- Its target. -/
+  whiskerL_target : whiskerL ≫ t₁ = toCells.lTarget ≫ hcomp
+  /-- The upper left 2-cell identity. -/
+  leftId : C₁ ⟶ C₂
+  /-- Its source is the composite with an identity on the left. -/
+  leftId_source : leftId ≫ s₁ =
+    toCells.leftUnitPair id₁ id₁_target ≫ hcomp
+  /-- Its target. -/
+  leftId_target : leftId ≫ t₁ = 𝟙 C₁
+  /-- The upper right 2-cell identity. -/
+  rightId : C₁ ⟶ C₂
+  /-- Its source is the composite with an identity on the right. -/
+  rightId_source : rightId ≫ s₁ =
+    toCells.rightUnitPair id₁ id₁_source ≫ hcomp
+  /-- Its target. -/
+  rightId_target : rightId ≫ t₁ = 𝟙 C₁</code></pre></details><details><summary>In English</summary><p>Argument: a <a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.Basic.html#FieldTheoryResults.ConcreteTwoCategory"><code>FieldTheoryResults.ConcreteTwoCategory</code></a> K, with universe levels u and v. The resulting type lives in universe max(u+1, v+1). Conventions. An object of K (<a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.Basic.html#FieldTheoryResults.ConcreteTwoCategory.Obj"><code>FieldTheoryResults.ConcreteTwoCategory.Obj</code></a>) is a category carrying a K-structure. A morphism X → Y of K (<a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.Basic.html#FieldTheoryResults.ConcreteTwoCategory.Hom"><code>FieldTheoryResults.ConcreteTwoCategory.Hom</code></a>) is a pair: a functor between the underlying categories, together with a K-map-structure on that functor. K.Obj is made into a category as follows. The identity is the identity functor with K's idStr. The composite f ≫ g is written in diagrammatic order ("first f, then g"); it is the functor composite f ⋙ g with K's compStr. Every equation below is therefore an equality of morphisms of K. It requires the two functors to be equal on the nose and the two map-structures to agree. Nothing here is "up to isomorphism". Pullbacks in K. For f : A → B and g : C → B, where the functor of g carries an <a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.Isofibration.html#FieldTheoryResults.IsIsofibration"><code>FieldTheoryResults.IsIsofibration</code></a> instance (inferred by Lean for each pullback below), pullback f g is the object whose category is the <a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.StrictPullback.html#FieldTheoryResults.StrictPullback"><code>FieldTheoryResults.StrictPullback</code></a> of the two functors. Its objects are triples (a, c, proof that f a = g c), with equality of objects, not isomorphism. A morphism is a pair of morphisms whose images agree, up to the eqToHom transports. Its structure is K's pullbackStr. fst and snd are the two projections. lift p q w, for w : p ≫ f = q ≫ g, is the induced morphism x ↦ (p x, q x). An Operations K consists of a <a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.Dicategory.Cells"><code>FieldTheoryResults.Dicategory.Cells</code></a> K, that is, objects C₀, C₁, C₂ and morphisms s₀, t₀ : C₁ → C₀ and s₁, t₁ : C₂ → C₁ with the conditions of that notion. On top of this it has the following data and laws. "x ↦ …" describes the functor on objects.</p><ul><li class="n">(1) id₁ : C₀ → C₁ with id₁ ≫ s₀ = 𝟙 C₀ and id₁ ≫ t₀ = 𝟙 C₀.</li><li class="n">(2) Let H = pullback(t₀, s₀): the pairs (D, E) of objects of C₁ with t₀ D = s₀ E. hLeft is the first projection and hRight the second. hcomp : H → C₁ satisfies hcomp ≫ s₀ = hLeft ≫ s₀ and hcomp ≫ t₀ = hRight ≫ t₀. So the source of hcomp(D, E) is s₀ D and its target is t₀ E.</li><li class="n">(3) id₂ : C₁ → C₂ with id₂ ≫ s₁ = 𝟙 C₁ and id₂ ≫ t₁ = 𝟙 C₁.</li><li class="n">(4) Let V = pullback(t₁, s₁): the pairs (h, k) in C₂ with t₁ h = s₁ k. vUpper is the first projection and vLower the second. vcomp : V → C₂ satisfies vcomp ≫ s₁ = vUpper ≫ s₁ and vcomp ≫ t₁ = vLower ≫ t₁. So the s₁ of vcomp(h, k) is s₁ h and its t₁ is t₁ k.</li><li class="n">(5) Let R = pullback(t₁ ≫ t₀, s₀): the pairs (h, E) with h in C₂, E in C₁ and t₀(t₁ h) = s₀ E. Define rSource : R → H by (h, E) ↦ (s₁ h, E), and rTarget : R → H by (h, E) ↦ (t₁ h, E). whiskerR : R → C₂ satisfies whiskerR ≫ s₁ = rSource ≫ hcomp and whiskerR ≫ t₁ = rTarget ≫ hcomp.</li><li class="n">(6) Let L = pullback(t₀, s₁ ≫ s₀): the pairs (D, k) with D in C₁, k in C₂ and t₀ D = s₀(s₁ k). Define lSource by (D, k) ↦ (D, s₁ k), and lTarget by (D, k) ↦ (D, t₁ k). whiskerL : L → C₂ satisfies whiskerL ≫ s₁ = lSource ≫ hcomp and whiskerL ≫ t₁ = lTarget ≫ hcomp.</li><li class="n">(7) leftId : C₁ → C₂. Its s₁-law is leftId ≫ s₁ = leftUnitPair ≫ hcomp, where leftUnitPair : C₁ → H is D ↦ (id₁(s₀ D), D), built using id₁_target. Its t₁-law is leftId ≫ t₁ = 𝟙 C₁. So leftId D goes from hcomp(id₁(s₀ D), D) to D.</li><li class="n">(8) rightId : C₁ → C₂. Its s₁-law is rightId ≫ s₁ = rightUnitPair ≫ hcomp, where rightUnitPair is D ↦ (D, id₁(t₀ D)), built using id₁_source. Its t₁-law is rightId ≫ t₁ = 𝟙 C₁. So rightId D goes from hcomp(D, id₁(t₀ D)) to D. A reader might expect more than is required. Only these source/target (globularity) equations are imposed. There is no associativity or unit law for hcomp or vcomp. There is no interchange law. There is no requirement that leftId or rightId be invertible, and no relation between whiskering and hcomp/vcomp beyond the boundaries. The unit cells leftId and rightId point from the composite with the identity to D, not the other way round.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.Dicategory.AssociatorTransformations">Horizontal associator and three whisker associators of a dicategory object</a> <code>FieldTheoryResults.Dicategory.AssociatorTransformations</code></li></ul></details></section><section id="FieldTheoryResults.Dicategory.VerticalTransformations"><h2>first five structure 2-morphisms of a dicategory object</h2><p class="lean">definition <code>FieldTheoryResults.Dicategory.VerticalTransformations</code></p><p>The 2-data [D2-1] to [D2-5] of a dicategory object, on vertical composition and 2-cell identities: invertible 2-morphisms between composites of the operations, with sources and targets identities.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.40; <a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.41</dd><dt>Convention</dt><dd>this is the part [D2-1] to [D2-5] of the eighteen invertible 2-morphisms; the 2-morphisms of the ambient 2-category are natural transformations with a property, and an invertible one is given by its components.</dd></dl><details><summary>Lean code <span class="count">46 lines</span></summary><pre><code>structure VerticalTransformations (C : Operations K) where
+  /-- The top identity. -/
+  topId : ∀ h : C.C₂.carrier, C.compV (C.idCell₂ (C.src₁ h)) h (C.tgt₁_idCell₂ _) ≅ h
+  /-- The top identity is a 2-morphism. -/
+  topId_isTwoIso : IsTwoIso C.topIdSrc (𝟙 C.C₂) topId
+  /-- The bottom identity. -/
+  bottomId : ∀ h : C.C₂.carrier, C.compV h (C.idCell₂ (C.tgt₁ h)) (C.src₁_idCell₂ _).symm ≅ h
+  /-- The bottom identity is a 2-morphism. -/
+  bottomId_isTwoIso : IsTwoIso C.bottomIdSrc (𝟙 C.C₂) bottomId
+  /-- The vertical associator. -/
+  vassoc : ∀ (h k l : C.C₂.carrier) (e : C.tgt₁ h = C.src₁ k) (e' : C.tgt₁ k = C.src₁ l), C.compV
+    (C.compV h k e) l (Operations.compV_above e e') ≅ C.compV h (C.compV k l e')
+    (Operations.compV_below e e')
+  /-- The vertical associator is a 2-morphism. -/
+  vassoc_isTwoIso : IsTwoIso C.vassocSrc C.vassocTgt fun x =&gt; vassoc x.fst.fst x.fst.snd x.snd
+    x.fst.eq x.eq
+  /-- The right vertical identity expansion. -/
+  expandR : ∀ (D E : C.C₁.carrier) (e : C.tgt₀ D = C.src₀ E), C.whR (C.idCell₂ D) E
+    (Operations.idCell₂_left e) ≅ C.idCell₂ (C.compH D E e)
+  /-- The right vertical identity expansion is a 2-morphism. -/
+  expandR_isTwoIso : IsTwoIso C.expandRSrc (C.hcomp ≫ C.id₂) fun x =&gt; expandR x.fst x.snd x.eq
+  /-- The left vertical identity expansion. -/
+  expandL : ∀ (D E : C.C₁.carrier) (e : C.tgt₀ D = C.src₀ E), C.whL D (C.idCell₂ E)
+    (Operations.idCell₂_right e) ≅ C.idCell₂ (C.compH D E e)
+  /-- The left vertical identity expansion is a 2-morphism. -/
+  expandL_isTwoIso : IsTwoIso C.expandLSrc (C.hcomp ≫ C.id₂) fun x =&gt; expandL x.fst x.snd x.eq
+  /-- The source of `topId` is an identity. -/
+  topId_source : ∀ h, IsEqToHom (Hom.map C.s₁ (topId h).hom)
+  /-- The target of `topId` is an identity. -/
+  topId_target : ∀ h, IsEqToHom (Hom.map C.t₁ (topId h).hom)
+  /-- The source of `bottomId` is an identity. -/
+  bottomId_source : ∀ h, IsEqToHom (Hom.map C.s₁ (bottomId h).hom)
+  /-- The target of `bottomId` is an identity. -/
+  bottomId_target : ∀ h, IsEqToHom (Hom.map C.t₁ (bottomId h).hom)
+  /-- The source of `vassoc` is an identity. -/
+  vassoc_source : ∀ h k l e e', IsEqToHom (Hom.map C.s₁ (vassoc h k l e e').hom)
+  /-- The target of `vassoc` is an identity. -/
+  vassoc_target : ∀ h k l e e', IsEqToHom (Hom.map C.t₁ (vassoc h k l e e').hom)
+  /-- The source of `expandR` is an identity. -/
+  expandR_source : ∀ D E e, IsEqToHom (Hom.map C.s₁ (expandR D E e).hom)
+  /-- The target of `expandR` is an identity. -/
+  expandR_target : ∀ D E e, IsEqToHom (Hom.map C.t₁ (expandR D E e).hom)
+  /-- The source of `expandL` is an identity. -/
+  expandL_source : ∀ D E e, IsEqToHom (Hom.map C.s₁ (expandL D E e).hom)
+  /-- The target of `expandL` is an identity. -/
+  expandL_target : ∀ D E e, IsEqToHom (Hom.map C.t₁ (expandL D E e).hom)</code></pre></details><details><summary>In English</summary><p>Let C be the 0-data and 1-data (<code>Operations</code>) of a dicategory object in a concrete 2-category K. Write "h over k" for the vertical composite with h on top, and * for horizontal composition and whiskering, with the left factor first. This structure consists of five families of isomorphisms in the category of 2-cells. For every 2-cell h, the top identity <code>topId</code> is an isomorphism from (identity 2-cell of the source of h) over h to h. For every 2-cell h, the bottom identity <code>bottomId</code> is an isomorphism from h over (identity 2-cell of the target of h) to h. The vertical associator <code>vassoc</code> is an isomorphism from (h over k) over l to h over (k over l). It is given for all 2-cells h, k, l such that the target of h is the source of k and the target of k is the source of l. The last two families are given for all 1-cells D and E such that the target of D is the source of E. The right vertical identity expansion <code>expandR</code> is an isomorphism from (identity 2-cell of D) * E to the identity 2-cell of D * E. The left vertical identity expansion <code>expandL</code> is an isomorphism from D * (identity 2-cell of E) to the identity 2-cell of D * E. The source and target functors <code>s₁</code> and <code>t₁</code> send the forward morphism of each of these isomorphisms to an identity, up to an equality of objects. Each of the five families is required to be an invertible 2-morphism of K, in the sense of <code>IsTwoIso</code>, between the corresponding composites of the structure morphisms.</p></details></section><section id="FieldTheoryResults.Dicategory.CompositionTransformations"><h2>first eight structure 2-morphisms of a dicategory object</h2><p class="lean">definition <code>FieldTheoryResults.Dicategory.CompositionTransformations</code></p><p>The 2-data [D2-1] to [D2-8] of a dicategory object, on vertical composition, 2-cell identities and whiskers of vertical composites: invertible 2-morphisms between composites of the operations, with sources and targets identities. The first five are those of <a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.Dicategory.VerticalTransformations"><code>VerticalTransformations</code></a>.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.40; <a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.41</dd><dt>Convention</dt><dd>this is the part [D2-1] to [D2-8] of the eighteen invertible 2-morphisms; the 2-morphisms of the ambient 2-category are natural transformations with a property, and an invertible one is given by its components.</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>structure CompositionTransformations (C : Operations K) extends
+    toVertical : VerticalTransformations C where
+  /-- The right dewhisker. -/
+  dewhiskerR : ∀ (h k : C.C₂.carrier) (E : C.C₁.carrier) (e : C.tgt₁ h = C.src₁ k) (eE : C.tgt₀
+    (C.src₁ h) = C.src₀ E), C.whR (C.compV h k e) E (Operations.compV_left e eE) ≅ C.compV (C.whR h
+    E eE) (C.whR k E (Operations.lower_left e eE)) (Operations.whR_above e eE)
+  /-- The left dewhisker. -/
+  dewhiskerL : ∀ (D : C.C₁.carrier) (h k : C.C₂.carrier) (e : C.tgt₁ h = C.src₁ k) (eD : C.tgt₀ D =
+    C.src₀ (C.src₁ h)), C.whL D (C.compV h k e) (Operations.compV_right e eD) ≅ C.compV (C.whL D h
+    eD) (C.whL D k (Operations.lower_right e eD)) (Operations.whL_above e eD)
+  /-- The switch. -/
+  switch : ∀ (h k : C.C₂.carrier) (e : C.tgt₀ (C.src₁ h) = C.src₀ (C.src₁ k)), C.compV (C.whR h
+    (C.src₁ k) e) (C.whL (C.tgt₁ h) k (Operations.tgt_left e)) (Operations.switch_left_above e) ≅
+    C.compV (C.whL (C.src₁ h) k e) (C.whR h (C.tgt₁ k) (Operations.tgt_right e))
+    (Operations.switch_right_above e)
+  /-- The source of `dewhiskerR` is an identity. -/
+  dewhiskerR_source : ∀ h k E e eE, IsEqToHom (Hom.map C.s₁ (dewhiskerR h k E e eE).hom)
+  /-- The target of `dewhiskerR` is an identity. -/
+  dewhiskerR_target : ∀ h k E e eE, IsEqToHom (Hom.map C.t₁ (dewhiskerR h k E e eE).hom)
+  /-- The source of `dewhiskerL` is an identity. -/
+  dewhiskerL_source : ∀ D h k e eD, IsEqToHom (Hom.map C.s₁ (dewhiskerL D h k e eD).hom)
+  /-- The target of `dewhiskerL` is an identity. -/
+  dewhiskerL_target : ∀ D h k e eD, IsEqToHom (Hom.map C.t₁ (dewhiskerL D h k e eD).hom)
+  /-- The source of `switch` is an identity. -/
+  switch_source : ∀ h k e, IsEqToHom (Hom.map C.s₁ (switch h k e).hom)
+  /-- The target of `switch` is an identity. -/
+  switch_target : ∀ h k e, IsEqToHom (Hom.map C.t₁ (switch h k e).hom)
+  /-- The right dewhisker is a 2-morphism. -/
+  dewhiskerR_isTwoIso : IsTwoIso C.dewhiskerRSrc C.dewhiskerRTgt fun x =&gt; dewhiskerR x.fst.fst
+    x.fst.snd x.snd x.fst.eq (C.tgt₀_upper x)
+  /-- The left dewhisker is a 2-morphism. -/
+  dewhiskerL_isTwoIso : IsTwoIso C.dewhiskerLSrc C.dewhiskerLTgt fun x =&gt; dewhiskerL x.fst.fst
+    x.fst.snd x.snd x.eq x.fst.eq
+  /-- The switch is a 2-morphism. -/
+  switch_isTwoIso : IsTwoIso C.switchSrc C.switchTgt fun x =&gt; switch x.fst x.snd ((C.tgt₀_tgt₁
+    x.fst).symm.trans x.eq)</code></pre></details><details><summary>In English</summary><p>Let C be the 0-data and 1-data (<code>Operations</code>) of a dicategory object in a concrete 2-category K. Write "h over k" for the vertical composite with h on top, and * for whiskering, with the left factor first. This structure consists of the five families of <code>VerticalTransformations</code> for C and three further families of isomorphisms in the category of 2-cells. The right dewhisker <code>dewhiskerR</code> is an isomorphism from (h over k) * E to (h * E) over (k * E). It is given for all 2-cells h, k and 1-cells E such that the target of h is the source of k and the target 0-cell of the source of h is the source of E. The left dewhisker <code>dewhiskerL</code> is an isomorphism from D * (h over k) to (D * h) over (D * k). It is given for all 1-cells D and 2-cells h, k such that the target of h is the source of k and the target of D is the source 0-cell of the source of h. The switch <code>switch</code> is an isomorphism from (h * source of k) over (target of h * k) to (source of h * k) over (h * target of k). It is given for all 2-cells h, k such that the target 0-cell of the source of h is the source 0-cell of the source of k. The source and target functors <code>s₁</code> and <code>t₁</code> send the forward morphism of each of these isomorphisms to an identity, up to an equality of objects. Each of the three families is required to be an invertible 2-morphism of K, in the sense of <code>IsTwoIso</code>, between the corresponding composites of the structure morphisms.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>This structure adds coherence maps to the layers of cells and inherits their too strict groupoid condition. In an unusual 2-category it therefore refuses a choice of cells that the source's wording allows. The compiled example has the cells but not yet the compositions and coherence maps, so a full excluded example is still missing.</p></li></ul></details></section><section id="FieldTheoryResults.Dicategory.AssociatorTransformations"><h2>Horizontal associator and three whisker associators of a dicategory object</h2><p class="lean">definition <code>FieldTheoryResults.Dicategory.AssociatorTransformations</code></p><p>The 2-data [D2-9] to [D2-12] of a dicategory object: the horizontal associator and three associators of whiskers, with the horizontal associator as sources and targets. They are invertible 2-morphisms between composites of the operations. The horizontal associator keeps the first and the last 0-cell: the source does not list this, but its pentagon axiom sets the associator of three 1-cells beside a fourth, which has no meaning otherwise.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.40; <a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.41</dd><dt>Convention</dt><dd>the source and target of [D2-12] in <code>C₀</code> are identities: else its pentagon [D3-17] has no meaning. This is the part [D2-9] to [D2-12]; 2-morphisms are natural transformations with a property, invertible ones given by components; composites are compared up to equalities of cells given by their ends.</dd></dl><details><summary>Lean code <span class="count">51 lines</span></summary><pre><code>structure AssociatorTransformations (C : Operations K) where
+  /-- The associator of two right whiskers. -/
+  whiskerAssocR : ∀ (h : C.C₂.carrier) (E F : C.C₁.carrier) (e : C.tgt₀ (C.src₁ h) = C.src₀ E) (e'
+    : C.tgt₀ E = C.src₀ F), C.whR (C.whR h E e) F (Operations.whR_left e e') ≅ C.whR h (C.compH E F
+    e') (Operations.compH_right e e')
+  /-- The associator of two left whiskers. -/
+  whiskerAssocL : ∀ (D E : C.C₁.carrier) (k : C.C₂.carrier) (e : C.tgt₀ D = C.src₀ E) (e' : C.tgt₀
+    E = C.src₀ (C.src₁ k)), C.whL (C.compH D E e) k (Operations.compH_left e e') ≅ C.whL D (C.whL E
+    k e') (Operations.whL_right e e')
+  /-- The associator of a left and a right whisker. -/
+  whiskerAssocM : ∀ (D : C.C₁.carrier) (h : C.C₂.carrier) (F : C.C₁.carrier) (e : C.tgt₀ D = C.src₀
+    (C.src₁ h)) (e' : C.tgt₀ (C.src₁ h) = C.src₀ F), C.whR (C.whL D h e) F (Operations.whL_left e
+    e') ≅ C.whL D (C.whR h F e') (Operations.whR_right e e')
+  /-- The horizontal associator. -/
+  hassoc : ∀ (D E F : C.C₁.carrier) (e : C.tgt₀ D = C.src₀ E) (e' : C.tgt₀ E = C.src₀ F), C.compH
+    (C.compH D E e) F (Operations.compH_left e e') ≅ C.compH D (C.compH E F e')
+    (Operations.compH_right e e')
+  /-- The source of the horizontal associator is an identity. -/
+  hassoc_source : ∀ D E F e e', IsEqToHom (Hom.map C.s₀ (hassoc D E F e e').hom)
+  /-- The target of the horizontal associator is an identity. -/
+  hassoc_target : ∀ D E F e e', IsEqToHom (Hom.map C.t₀ (hassoc D E F e e').hom)
+  /-- The source of `whiskerAssocR` is the horizontal associator. -/
+  whiskerAssocR_source : ∀ h E F e e', IsEqUpTo (Hom.map C.s₁ (whiskerAssocR h E F e e').hom)
+    (hassoc (C.src₁ h) E F e e').hom
+  /-- The source of `whiskerAssocL` is the horizontal associator. -/
+  whiskerAssocL_source : ∀ D E k e e', IsEqUpTo (Hom.map C.s₁ (whiskerAssocL D E k e e').hom)
+    (hassoc D E (C.src₁ k) e e').hom
+  /-- The source of `whiskerAssocM` is the horizontal associator. -/
+  whiskerAssocM_source : ∀ D h F e e', IsEqUpTo (Hom.map C.s₁ (whiskerAssocM D h F e e').hom)
+    (hassoc D (C.src₁ h) F e e').hom
+  /-- The target of `whiskerAssocR` is the horizontal associator. -/
+  whiskerAssocR_target : ∀ h E F e e', IsEqUpTo (Hom.map C.t₁ (whiskerAssocR h E F e e').hom)
+    (hassoc (C.tgt₁ h) E F (Operations.tgt_left e) e').hom
+  /-- The target of `whiskerAssocL` is the horizontal associator. -/
+  whiskerAssocL_target : ∀ D E k e e', IsEqUpTo (Hom.map C.t₁ (whiskerAssocL D E k e e').hom)
+    (hassoc D E (C.tgt₁ k) e (Operations.tgt_right e')).hom
+  /-- The target of `whiskerAssocM` is the horizontal associator. -/
+  whiskerAssocM_target : ∀ D h F e e', IsEqUpTo (Hom.map C.t₁ (whiskerAssocM D h F e e').hom)
+    (hassoc D (C.tgt₁ h) F (Operations.tgt_right e) (Operations.tgt_left e')).hom
+  /-- The associator of two right whiskers is a 2-morphism. -/
+  whiskerAssocR_isTwoIso : IsTwoIso C.whiskerAssocRSrc C.whiskerAssocRTgt fun x =&gt; whiskerAssocR
+    x.fst.fst x.fst.snd x.snd ((C.tgt₀_tgt₁ x.fst.fst).symm.trans x.fst.eq) x.eq
+  /-- The associator of two left whiskers is a 2-morphism. -/
+  whiskerAssocL_isTwoIso : IsTwoIso C.whiskerAssocLSrc C.whiskerAssocLTgt fun x =&gt; whiskerAssocL
+    x.fst.fst x.fst.snd x.snd x.fst.eq x.eq
+  /-- The associator of a left and a right whisker is a 2-morphism. -/
+  whiskerAssocM_isTwoIso : IsTwoIso C.whiskerAssocMSrc C.whiskerAssocMTgt fun x =&gt; whiskerAssocM
+    x.fst.fst x.fst.snd x.snd x.fst.eq ((C.tgt₀_tgt₁ x.fst.snd).symm.trans x.eq)
+  /-- The horizontal associator is a 2-morphism. -/
+  hassoc_isTwoIso : IsTwoIso C.hassocSrc C.hassocTgt fun x =&gt; hassoc x.fst.fst x.fst.snd x.snd
+    x.fst.eq x.eq</code></pre></details><details><summary>In English</summary><p>Let K be a <a href="../d/Canon.FieldTheoryResults.ConcreteTwoCategory.Basic.html#FieldTheoryResults.ConcreteTwoCategory"><code>FieldTheoryResults.ConcreteTwoCategory</code></a> and C a <a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.Dicategory.Operations"><code>FieldTheoryResults.Dicategory.Operations</code></a> in K. Write H(D,E) for <code>FieldTheoryResults.Dicategory.Operations.compH</code>, R(h,E) for <code>FieldTheoryResults.Dicategory.Operations.whR</code> and L(D,h) for <code>FieldTheoryResults.Dicategory.Operations.whL</code>. These are horizontal composition, whiskering by a 1-cell on the right, and whiskering by a 1-cell on the left. Sources and targets are <code>FieldTheoryResults.Dicategory.Operations.src₀</code>, <code>FieldTheoryResults.Dicategory.Operations.tgt₀</code>, <code>FieldTheoryResults.Dicategory.Operations.src₁</code> and <code>FieldTheoryResults.Dicategory.Operations.tgt₁</code>. The structure consists of four families of isomorphisms, for all strictly composable 1-cells D, E, F and 2-cells h, k. First, R(R(h,E),F) ≅ R(h,H(E,F)). Second, L(H(D,E),k) ≅ L(D,L(E,k)). Third, R(L(D,h),F) ≅ L(D,R(h,F)). Fourth, the horizontal associator H(H(D,E),F) ≅ H(D,H(E,F)). The maps s₀ and t₀, applied by <code>FieldTheoryResults.ConcreteTwoCategory.Hom.map</code>, send the horizontal associator to identities of equal objects (<a href="../d/Canon.FieldTheoryResults.Dicategory.Data.html#FieldTheoryResults.IsEqToHom"><code>FieldTheoryResults.IsEqToHom</code></a>). The maps s₁ and t₁ send each whisker associator to the horizontal associator, with the 2-cell replaced by its source or its target respectively. This holds up to equalities of the end objects (<code>FieldTheoryResults.IsEqUpTo</code>). Each family must satisfy <code>FieldTheoryResults.ConcreteTwoCategory.IsTwoIso</code>, that is, be the components of an invertible 2-morphism of K. In the order above, the 2-morphisms go from <code>FieldTheoryResults.Dicategory.Operations.whiskerAssocRSrc</code> to <code>FieldTheoryResults.Dicategory.Operations.whiskerAssocRTgt</code>, from <code>FieldTheoryResults.Dicategory.Operations.whiskerAssocLSrc</code> to <code>FieldTheoryResults.Dicategory.Operations.whiskerAssocLTgt</code>, from <code>FieldTheoryResults.Dicategory.Operations.whiskerAssocMSrc</code> to <code>FieldTheoryResults.Dicategory.Operations.whiskerAssocMTgt</code>, and from <code>FieldTheoryResults.Dicategory.Operations.hassocSrc</code> to <code>FieldTheoryResults.Dicategory.Operations.hassocTgt</code>. No pentagon or other coherence axiom is required here.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>This part of the definition lists invertible comparisons between composites, and the list itself is not in question. It rests on a description of the cells that is too strict in some unusual settings, so it covers fewer structures than the source. Categories and symmetric monoidal categories are not affected.</p></li></ul></details></section><section id="FieldTheoryResults.Dicategory.Transformations"><h2>dicategory object data with all eighteen structure 2-morphisms</h2><p class="lean">definition <code>FieldTheoryResults.Dicategory.Transformations</code></p><p>The 2-data of a dicategory object: eighteen invertible 2-morphisms between composites of the operations, with sources and targets identities, the horizontal associator or its inverse as prescribed.</p><dl><dt>See more</dt><dd><a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.40; <a href="../s/bdh-conformal-nets-iv.html">Bartels, Douglas, Henriques (2016)</a> p.41</dd><dt>Convention</dt><dd>the 2-morphisms of the ambient 2-category are natural transformations with a property, and an invertible one is given by its components; composites are compared up to the equalities of cells given by sources and targets.</dd></dl><details><summary>Lean code <span class="count">80 lines</span></summary><pre><code>structure Transformations (K : ConcreteTwoCategory.{u, v}) extends Operations K,
+    toComposition : CompositionTransformations toOperations,
+    toAssociator : AssociatorTransformations toOperations where
+  /-- The left identity pass. -/
+  passL : ∀ h : C₂.carrier,
+    toOperations.compV
+        (toOperations.whL (toOperations.idCell₁ (toOperations.src₀ (toOperations.src₁ h))) h
+          (toOperations.tgt₀_idCell₁ _))
+        (toOperations.leftIdCell (toOperations.tgt₁ h)) (Operations.passL_above (C := toOperations)
+          h) ≅
+      toOperations.compV (toOperations.leftIdCell (toOperations.src₁ h)) h
+        (toOperations.tgt₁_leftIdCell _)
+  /-- The right identity pass. -/
+  passR : ∀ h : C₂.carrier,
+    toOperations.compV
+        (toOperations.whR h (toOperations.idCell₁ (toOperations.tgt₀ (toOperations.tgt₁ h)))
+          (Operations.tgt₀_src₁_eq (C := toOperations) h))
+        (toOperations.rightIdCell (toOperations.tgt₁ h)) (Operations.passR_above (C :=
+          toOperations) h) ≅
+      toOperations.compV (toOperations.rightIdCell (toOperations.src₁ h)) h
+        (toOperations.tgt₁_rightIdCell _)
+  /-- The swap. -/
+  swap : ∀ a : C₀.carrier, toOperations.leftIdCell (toOperations.idCell₁ a) ≅
+    toOperations.rightIdCell (toOperations.idCell₁ a)
+  /-- The left identity expansion. -/
+  idExpandL : ∀ (D E : C₁.carrier) (e : toOperations.tgt₀ D = toOperations.src₀ E),
+    toOperations.whR (toOperations.leftIdCell D) E (Operations.leftIdCell_left e) ≅
+      toOperations.leftIdCell (toOperations.compH D E e)
+  /-- The right identity expansion. -/
+  idExpandR : ∀ (D E : C₁.carrier) (e : toOperations.tgt₀ D = toOperations.src₀ E),
+    toOperations.whL D (toOperations.rightIdCell E) (Operations.rightIdCell_right e) ≅
+      toOperations.rightIdCell (toOperations.compH D E e)
+  /-- The flip. -/
+  flip : ∀ (D E : C₁.carrier) (e : toOperations.tgt₀ D = toOperations.src₀ E),
+    toOperations.whR (toOperations.rightIdCell D) E (Operations.rightIdCell_left e) ≅
+      toOperations.whL D (toOperations.leftIdCell E) (Operations.leftIdCell_right e)
+  /-- The source of `passL` is an identity. -/
+  passL_source : ∀ h, IsEqToHom (Hom.map s₁ (passL h).hom)
+  /-- The target of `passL` is an identity. -/
+  passL_target : ∀ h, IsEqToHom (Hom.map t₁ (passL h).hom)
+  /-- The source of `passR` is an identity. -/
+  passR_source : ∀ h, IsEqToHom (Hom.map s₁ (passR h).hom)
+  /-- The target of `passR` is an identity. -/
+  passR_target : ∀ h, IsEqToHom (Hom.map t₁ (passR h).hom)
+  /-- The source of `swap` is an identity. -/
+  swap_source : ∀ a, IsEqToHom (Hom.map s₁ (swap a).hom)
+  /-- The target of `swap` is an identity. -/
+  swap_target : ∀ a, IsEqToHom (Hom.map t₁ (swap a).hom)
+  /-- The source of the left identity expansion is the horizontal associator. -/
+  idExpandL_source : ∀ D E e, IsEqUpTo (Hom.map s₁ (idExpandL D E e).hom)
+    (hassoc (toOperations.idCell₁ (toOperations.src₀ D)) D E (toOperations.tgt₀_idCell₁ _) e).hom
+  /-- The target of the left identity expansion is an identity. -/
+  idExpandL_target : ∀ D E e, IsEqToHom (Hom.map t₁ (idExpandL D E e).hom)
+  /-- The source of the right identity expansion is the inverse of the horizontal associator. -/
+  idExpandR_source : ∀ D E e, IsEqUpTo (Hom.map s₁ (idExpandR D E e).hom)
+    (hassoc D E (toOperations.idCell₁ (toOperations.tgt₀ E)) e
+      (toOperations.src₀_idCell₁ _).symm).inv
+  /-- The target of the right identity expansion is an identity. -/
+  idExpandR_target : ∀ D E e, IsEqToHom (Hom.map t₁ (idExpandR D E e).hom)
+  /-- The source of the flip is the horizontal associator. -/
+  flip_source : ∀ D E e, IsEqUpTo (Hom.map s₁ (flip D E e).hom)
+    (hassoc D (toOperations.idCell₁ (toOperations.tgt₀ D)) E
+      (toOperations.src₀_idCell₁ _).symm ((toOperations.tgt₀_idCell₁ _).trans e)).hom
+  /-- The target of the flip is an identity. -/
+  flip_target : ∀ D E e, IsEqToHom (Hom.map t₁ (flip D E e).hom)
+  /-- The left identity pass is a 2-morphism. -/
+  passL_isTwoIso : IsTwoIso toOperations.passLSrc toOperations.passLTgt passL
+  /-- The right identity pass is a 2-morphism. -/
+  passR_isTwoIso : IsTwoIso toOperations.passRSrc toOperations.passRTgt passR
+  /-- The swap is a 2-morphism. -/
+  swap_isTwoIso : IsTwoIso (id₁ ≫ leftId) (id₁ ≫ rightId) swap
+  /-- The left identity expansion is a 2-morphism. -/
+  idExpandL_isTwoIso : IsTwoIso toOperations.idExpandLSrc (hcomp ≫ leftId)
+    fun x =&gt; idExpandL x.fst x.snd x.eq
+  /-- The right identity expansion is a 2-morphism. -/
+  idExpandR_isTwoIso : IsTwoIso toOperations.idExpandRSrc (hcomp ≫ rightId)
+    fun x =&gt; idExpandR x.fst x.snd x.eq
+  /-- The flip is a 2-morphism. -/
+  flip_isTwoIso : IsTwoIso toOperations.flipSrc toOperations.flipTgt
+    fun x =&gt; flip x.fst x.snd x.eq</code></pre></details><details><summary>In English</summary><p>Let K be a concrete 2-category. This structure consists of the 0-data and 1-data (<code>Operations</code>) of a dicategory object in K, together with eighteen families of isomorphisms. Eight families are those of <code>CompositionTransformations</code>, and four are those of <code>AssociatorTransformations</code>, which include the horizontal associator <code>hassoc</code>. The other six are families of isomorphisms in the category of 2-cells. Write "h over k" for the vertical composite with h on top, and * for horizontal composition and whiskering, with the left factor first. Write i(a) for the identity 1-cell of a 0-cell a, and l(D) and r(D) for the upper left and upper right identity 2-cells of a 1-cell D. For every 2-cell h with source D and target E, the left identity pass <code>passL</code> is an isomorphism from (i(source of D) * h) over l(E) to l(D) over h. For the same h, the right identity pass <code>passR</code> is an isomorphism from (h * i(target of E)) over r(E) to r(D) over h. For every 0-cell a, the swap <code>swap</code> is an isomorphism from l(i(a)) to r(i(a)). The last three families are given for all 1-cells D and E such that the target of D is the source of E. The left identity expansion <code>idExpandL</code> is an isomorphism from l(D) * E to l(D * E). The right identity expansion <code>idExpandR</code> is an isomorphism from D * r(E) to r(D * E). The flip <code>flip</code> is an isomorphism from r(D) * E to D * l(E). The target functor <code>t₁</code> sends the forward morphism of each of the six families to an identity, up to an equality of objects. The source functor <code>s₁</code> does the same for <code>passL</code>, <code>passR</code> and <code>swap</code>. For the other three, the image under <code>s₁</code> is prescribed up to equalities of its ends. For <code>idExpandL</code> it is the horizontal associator of i(source of D), D, E. For <code>idExpandR</code> it is the inverse of the horizontal associator of D, E, i(target of E). For <code>flip</code> it is the horizontal associator of D, i(target of D), E. Each of the six families is required to be an invertible 2-morphism of K, in the sense of <code>IsTwoIso</code>, between the corresponding composites of the structure morphisms.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The source describes a layered structure living inside a chosen surrounding world, and asks that its lowest layers have only reversible arrows as seen from that world. The library asks for reversibility of all arrows, including ones that the surrounding world does not see. In some unusual worlds it therefore leaves out structures that the source's wording, read in the usual way, would admit.</p></li></ul></details><details><summary>Used by <span class="count">8</span></summary><ul class="names"><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.IdentityExpansionCoherence">Coherence conditions for swaps, flips and identity expansions</a> <code>FieldTheoryResults.Dicategory.IdentityExpansionCoherence</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.CompositionCoherence">Compatibility of dewhiskers and switches with vertical composition</a> <code>FieldTheoryResults.Dicategory.CompositionCoherence</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.AssociatorCoherence">Compatibility of whisker associators with expansions, dewhiskers and switches</a> <code>FieldTheoryResults.Dicategory.AssociatorCoherence</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory">Dicategory object in a concrete 2-category</a> <code>FieldTheoryResults.Dicategory</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.PentagonCoherence">Middle switch compatibility and pentagon conditions for dicategory data</a> <code>FieldTheoryResults.Dicategory.PentagonCoherence</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.PassCoherence">Pass coherence conditions on dicategory transformation data</a> <code>FieldTheoryResults.Dicategory.PassCoherence</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.SwitchIdentityCoherence">Switch and identity coherence conditions on dicategory transformation data</a> <code>FieldTheoryResults.Dicategory.SwitchIdentityCoherence</code></li><li><a href="../d/Canon.FieldTheoryResults.Dicategory.html#FieldTheoryResults.Dicategory.VerticalCoherence">Vertical unit and associator coherence for dicategory data</a> <code>FieldTheoryResults.Dicategory.VerticalCoherence</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,112 @@
+/-
+The restriction of quantum `SL_n` to its torus and its centre, and the weights of its comodules.
+-/
+import Canon.ClassicalLanglands.AdjointComodule
+import Canon.ClassicalLanglands.Representation.Weight
+import Canon.Lemmas.Links3.QuantumGroup.OqSLDiagonal
+import Canon.QuantumGroup.OqSL.CenterGrading
+import Canon.RootSystem.SlPartition
+
+/-!
+# Weights of comodules over `O_q(SL_n)`
+
+The diagonal matrices of determinant one form a subgroup of quantum `SL_n`, for every parameter `q`.
+Functions on quantum `SL_n` restrict to this torus and to the centre of `SL_n`, so a comodule over
+`O_q(SL_n)` has weight spaces.  Weights are written in the coordinates of the fundamental weights.
+
+## Main definitions
+
+* `Published3.OqSL.torusRestriction q n`: the restriction of functions to the torus.
+* `Published3.OqSL.centerRestriction q n`: the restriction of functions to the centre.
+* `Published3.OqSL.weightProjection M μ`: the projection of a comodule to a weight space.
+* `Published3.OqSL.IsWeight M μ`: `μ` is a weight of the comodule.
+* `Published3.OqSL.HasHighestWeight M l`: `l` is the highest weight of the comodule.
+-/
+
+universe u
+
+open scoped TensorProduct
+
+noncomputable section
+
+namespace Published3.OqSL
+
+/-- The weight `ε i` of `SL_n`: the character of the diagonal matrices that reads the entry `i`.  In
+the coordinates of the fundamental weights `ω 0, …, ω (n - 2)` it is `ω i - ω (i - 1)`, where `ω
+(-1)` and `ω (n - 1)` stand for zero. -/
+def entryWeight (n : ℕ) (i : Fin n) : Fin (n - 1) → ℤ :=
+  fun j => (if (j : ℕ) = i then 1 else 0) - if (j : ℕ) + 1 = i then 1 else 0
+
+/-- The product of the diagonal entries is one. -/
+theorem sum_entryWeight (n : ℕ) : ∑ i, entryWeight n i = 0 := by
+  funext j
+  have h : ∀ m, m < n → ∑ i : Fin n, (if m = i then (1 : ℤ) else 0) = 1 := fun m hm => by
+    rw [Finset.sum_eq_single (⟨m, hm⟩ : Fin n) (fun i _ hi => if_neg fun h => hi (Fin.ext h.symm))
+      (fun h => absurd (Finset.mem_univ _) h)]
+    exact if_pos rfl
+  simp only [Finset.sum_apply, entryWeight, Finset.sum_sub_distrib]
+  rw [h j (by omega), h (j + 1) (by omega), sub_self, Pi.zero_apply]
+
+variable {k : Type u} [Field k] (q : kˣ) (n : ℕ)
+
+/-- The **restriction to the torus**: the map of bialgebras from `O_q(SL_n)` to the group algebra of
+the weight lattice that sends `x i i` to `e^(ε i)` and `x i j` to zero for `i ≠ j`.
+
+See more: standard textbooks
+Convention: the torus is that of the diagonal matrices; weights are in the coordinates of the fundamental weights, for which `ε i` is the character reading the entry `i`. -/
+def torusRestriction :
+    (QuantumGroup.OqSL k q n).1 →ₐc[k] AddMonoidAlgebra k (Fin (n - 1) → ℤ) :=
+  BialgHom.ofAlgHom
+    (QuantumGroup.OqSL.lift
+      (fun i j => if i = j then AddMonoidAlgebra.single (entryWeight n i) (1 : k) else 0)
+      (Links.OqSLDiagonal.rel q (sum_entryWeight n)))
+    (Links.OqSLDiagonal.counit_comp q (sum_entryWeight n))
+    (Links.OqSLDiagonal.map_comp_comul q (sum_entryWeight n))
+
+/-- The **restriction to the centre**: the map of bialgebras from `O_q(SL_n)` to the group algebra
+of `ℤ/n`, the character group of the centre of `SL_n`, that sends `x i i` to the generator and `x i
+j` to zero for `i ≠ j`.
+
+See more: standard textbooks
+Convention: the centre is the group of the scalar matrices `ζ` with `ζ ^ n = 1`, and `ℤ/n`, written multiplicatively, is its character group by `a ↦ (ζ ↦ ζ ^ a)`. -/
+def centerRestriction :
+    (QuantumGroup.OqSL k q n).1 →ₐc[k] MonoidAlgebra k (Multiplicative (ZMod n)) :=
+  QuantumGroup.OqSL.centerMap q n
+
+variable {q n} (M : FDComod k (QuantumGroup.OqSL k q n).1)
+
+/-- A comodule over `O_q(SL_n)` as a representation of the torus. -/
+def restrictTorus : FDComod k (AddMonoidAlgebra k (Fin (n - 1) → ℤ)) :=
+  M.restrict (torusRestriction q n).toCoalgHom
+
+/-- The **projection to the weight space** of `μ` of a comodule over `O_q(SL_n)`: it sends `v` to
+the coefficient of `e^μ` in the coaction on `v`, restricted to the torus.
+
+See more: standard textbooks -/
+def weightProjection (μ : Fin (n - 1) → ℤ) : M →ₗ[k] M :=
+  (TensorProduct.rid k M).toLinearMap ∘ₗ
+    (Finsupp.lapply μ ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap).lTensor M ∘ₗ
+      (restrictTorus M).coact
+
+/-- The weight space of `μ`: the vectors on which the torus acts through the character `μ`. -/
+def weightSpace (μ : Fin (n - 1) → ℤ) : Submodule k M :=
+  FDComod.weightSpace (BialgHom.id k _) (restrictTorus M) μ
+
+/-- The weight `μ` is a **weight of the comodule** over `O_q(SL_n)`: its weight space is not zero.
+
+See more: standard textbooks -/
+def IsWeight (μ : Fin (n - 1) → ℤ) : Prop :=
+  weightSpace M μ ≠ ⊥
+
+/-- The comodule over `O_q(SL_n)` has the **highest weight** `l`: `l` is a weight of it, and `l - μ`
+is a sum of simple roots for every weight `μ` of it.
+
+See more: standard textbooks
+Convention: the simple roots are `ε i - ε (i + 1)`; the comodule need not be simple, nor generated by a vector of weight `l`. -/
+def HasHighestWeight (l : Fin (n - 1) → ℤ) : Prop :=
+  IsWeight M l ∧ ∀ μ, IsWeight M μ →
+    l - μ ∈ AddSubmonoid.closure (Set.range (QuantumGroup.slDatum n).simpleRoot)
+
+end Published3.OqSL
+
+end

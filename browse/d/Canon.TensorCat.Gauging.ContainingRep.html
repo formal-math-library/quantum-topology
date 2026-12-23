@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.Gauging.ContainingRep</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.Gauging.ContainingRep</h1><p class="quiet">4 declarations. <a href="../../library/Canon/TensorCat/Gauging/ContainingRep.lean">Lean file</a></p><section id="TensorCat.BraidedFusionContainingRep"><h2>Braided fusion category over k with a full braided tensor embedding of Rep(G)</h2><p class="lean">definition <code>TensorCat.BraidedFusionContainingRep</code></p><p>A braided fusion category containing <code>Rep(G)</code>: a braided fusion category <code>D</code> over <code>k</code> with a braided tensor functor from the finite dimensional representations of <code>G</code> to <code>D</code> that is fully faithful.</p><dl><dt>See more</dt><dd><a href="../s/dgno-braided-fusion-i.html">Drinfeld, Gelaki, Nikshych, Ostrik (2010)</a> p.47; <a href="../s/dgno-braided-fusion-i.html">Drinfeld, Gelaki, Nikshych, Ostrik (2010)</a> p.49</dd><dt>Convention</dt><dd>the category lives in fixed universes; <code>G</code> may be any group and <code>k</code> any field, the source having <code>G</code> finite and <code>k</code> algebraically closed of characteristic zero.</dd></dl><pre><code>structure BraidedFusionContainingRep (k : Type w) [Field k] (G : Type w) [Group G] where
+  /-- The underlying type of objects. -/
+  carrier : Type u
+  /-- The category structure. -/
+  [category : Category.{v} carrier]
+  /-- The additive structure. -/
+  [preadditive : Preadditive carrier]
+  /-- The linear structure. -/
+  [linear : Linear k carrier]
+  /-- The monoidal structure. -/
+  [monoidal : MonoidalCategory carrier]
+  /-- The braiding. -/
+  [braiding : BraidedCategory carrier]
+  /-- The category is fusion. -/
+  [isFusion : IsFusion k carrier]
+  /-- The embedding of the representations. -/
+  embedding : Rep.FinDim k G ⥤ carrier
+  /-- The embedding is braided monoidal. -/
+  [embeddingBraided : embedding.Braided]
+  /-- The embedding is a tensor functor. -/
+  embedding_isTensorFunctor : IsTensorFunctor k embedding
+  /-- The embedding is full. -/
+  embedding_full : embedding.Full
+  /-- The embedding is faithful. -/
+  embedding_faithful : embedding.Faithful</code></pre><details><summary>In English</summary><p>Parameters: a field k and a group G, both in the same universe w (the field and group structures are instance arguments). There are two further universe parameters: u for the objects of the carrier category and v for its morphisms. These are fixed for all objects of this type. An element consists of the following.</p><ul><li class="n">(1) A type <code>carrier</code> (in universe u) with the following instance data:</li><li class="n">(a) a category structure with hom-sets in universe v;</li><li class="n">(b) a <code>Preadditive</code> structure;</li><li class="n">(c) a k-<code>Linear</code> structure;</li><li class="n">(d) a <code>MonoidalCategory</code> structure;</li><li class="n">(e) a <code>BraidedCategory</code> structure for that monoidal structure;</li><li class="n">(f) a proof of <a href="../d/Canon.TensorCat.Basic.html#TensorCat.IsFusion"><code>TensorCat.IsFusion</code></a> k carrier, taken with respect to these preadditive, linear and monoidal structures.</li></ul><ul><li class="n">(2) A functor <code>embedding</code> ι from <a href="../d/Canon.RepresentationTheory.FiniteDimensional.RepSubcategory.html#Rep.FinDim"><code>Rep.FinDim</code></a> k G to the carrier. The category, linear, monoidal and braided structures on <a href="../d/Canon.RepresentationTheory.FiniteDimensional.RepSubcategory.html#Rep.FinDim"><code>Rep.FinDim</code></a> k G are those the library supplies.</li><li class="n">(3) Instance data: a <code>Functor.Braided</code> structure on ι. This is a monoidal-functor structure on ι that is compatible with the two braidings, and it is data, not a property.</li><li class="n">(4) A proof that ι is a <a href="../d/Canon.TensorCat.Functor.html#TensorCat.IsTensorFunctor"><code>TensorCat.IsTensorFunctor</code></a> over k. This is taken with respect to the monoidal-functor structure in (3).</li><li class="n">(5) A proof that ι is full.</li><li class="n">(6) A proof that ι is faithful. The type itself lives in universe max(u+1, v+1, w+1). Not required:</li><li>G need not be finite.</li><li>k need not be algebraically closed, and no characteristic condition is imposed.</li><li>The braiding of the carrier need not be symmetric.</li><li>The image of ι is not required to lie in the Müger centre or in any centralizer.</li><li>The image of ι need not be closed under subobjects or direct summands, or be replete.</li><li>ι need not be essentially surjective.</li><li>No k-linearity or additivity of ι is asked for separately, beyond whatever <code>IsTensorFunctor</code> contains.</li><li>The braided structure on ι is chosen data, so different choices give different elements.</li></ul></details><details><summary>Used by <span class="count">5</span></summary><ul class="names"><li><a href="../d/Canon.TensorCat.Gauging.Correspondence.html#TensorCat.BraidedFusionContainingRep.IsEquivariantizationOf">Being a braided equivariantization of a braided G-crossed fusion category (via a given monoidal functor)</a> <code>TensorCat.BraidedFusionContainingRep.IsEquivariantizationOf</code></li><li><a href="../d/Canon.TensorCat.Gauging.Correspondence.html#TensorCat.BraidedGCrossedFusion.IsDeEquivariantizationOf">Being equivalent to the de-equivariantization of a braided fusion category containing Rep(G)</a> <code>TensorCat.BraidedGCrossedFusion.IsDeEquivariantizationOf</code></li><li><a href="../d/Canon.TensorCat.Gauging.ContainingRep.html#TensorCat.BraidedFusionContainingRep.Hom">Braided tensor functor under Rep(G) (1-morphism)</a> <code>TensorCat.BraidedFusionContainingRep.Hom</code></li><li><a href="../d/Canon.TensorCat.Gauging.Correspondence.html#TensorCat.IsEquivariantizationFunctor">Property of a pseudofunctor from braided G-crossed fusion categories to braided fusion categories containing Rep(G): it is, coherently, equivariantization.</a> <code>TensorCat.IsEquivariantizationFunctor</code></li><li><a href="../d/Canon.TensorCat.Gauging.ContainingRep.html#TensorCat.BraidedFusionContainingRep.bicategory">The bicategory of braided fusion categories containing Rep(G)</a> <code>TensorCat.BraidedFusionContainingRep.bicategory</code></li></ul></details></section><section id="TensorCat.BraidedFusionContainingRep.Hom"><h2>Braided tensor functor under Rep(G) (1-morphism)</h2><p class="lean">definition <code>TensorCat.BraidedFusionContainingRep.Hom</code></p><p>A functor of braided fusion categories containing <code>Rep(G)</code>: a braided tensor functor <code>F</code> with a monoidal isomorphism between the first embedding followed by <code>F</code> and the second embedding.</p><dl><dt>See more</dt><dd><a href="../s/dgno-braided-fusion-i.html">Drinfeld, Gelaki, Nikshych, Ostrik (2010)</a> p.49; standard notion, as in textbooks</dd><dt>Convention</dt><dd>the monoidal isomorphism of the two embeddings is part of the functor and transformations respect it, as for categories under <code>Rep(G)</code>; were it only required to exist, the categories of functors would differ from those of braided <code>G</code>-crossed categories.</dd></dl><pre><code>structure Hom (X Y : BraidedFusionContainingRep.{w, v, u} k G) where
+  /-- The underlying functor. -/
+  functor : X.carrier ⥤ Y.carrier
+  /-- The functor is braided monoidal. -/
+  [braided : functor.Braided]
+  /-- The functor is a tensor functor. -/
+  isTensorFunctor : IsTensorFunctor k functor
+  /-- The isomorphism of the embeddings. -/
+  compIso : X.embedding ⋙ functor ≅ Y.embedding
+  /-- The isomorphism of the embeddings is monoidal. -/
+  compIso_monoidal : NatTrans.IsMonoidal compIso.hom</code></pre><details><summary>In English</summary><p>Implicit parameters: the field k and the group G as above. Given two objects X and Y of <a href="../d/Canon.TensorCat.Gauging.ContainingRep.html#TensorCat.BraidedFusionContainingRep"><code>TensorCat.BraidedFusionContainingRep</code></a> k G, with embeddings ι<sub>X</sub> and ι<sub>Y</sub>, a Hom from X to Y consists of the following.</p><ul><li class="n">(1) A functor Φ from the carrier of X to the carrier of Y. Here the carriers carry the category, monoidal and braided structures stored in X and Y; the helper instances merely expose those stored fields.</li><li class="n">(2) Instance data: a <code>Functor.Braided</code> structure on Φ. This is a monoidal-functor structure compatible with the braidings, and it is data.</li><li class="n">(3) A proof that Φ is a <a href="../d/Canon.TensorCat.Functor.html#TensorCat.IsTensorFunctor"><code>TensorCat.IsTensorFunctor</code></a> over k, with respect to that monoidal structure.</li><li class="n">(4) A natural isomorphism c from the composite "first ι<sub>X</sub>, then Φ" to ι<sub>Y</sub>. For each V in <a href="../d/Canon.RepresentationTheory.FiniteDimensional.RepSubcategory.html#Rep.FinDim"><code>Rep.FinDim</code></a> k G it gives an isomorphism c<sub>V</sub> from Φ(ι<sub>X</sub> V) to ι<sub>Y</sub> V.</li><li class="n">(5) A proof that the forward direction of c is a monoidal natural transformation (<code>NatTrans.IsMonoidal</code>). On the source side the monoidal structure is the composite of those of ι<sub>X</sub> and Φ; on the target side it is that of ι<sub>Y</sub>. The type lives in universe max(u, v, w+1). Not required:</li><li>Φ need not be an equivalence.</li><li>Φ need not be full or faithful.</li><li>No separate compatibility of c with the braidings is stated.</li><li>Only the forward map of c is asked to be monoidal.</li></ul></details></section><section id="TensorCat.BraidedFusionContainingRep.Hom₂"><h2>Monoidal natural transformation compatible with the Rep(G)-identifications (2-morphism)</h2><p class="lean">definition <code>TensorCat.BraidedFusionContainingRep.Hom₂</code></p><p>A transformation of two functors of braided fusion categories containing <code>Rep(G)</code>: a monoidal natural transformation compatible with the isomorphisms of the embeddings.</p><dl><dt>See more</dt><dd><a href="../s/dgno-braided-fusion-i.html">Drinfeld, Gelaki, Nikshych, Ostrik (2010)</a> p.49; standard notion, as in textbooks</dd></dl><pre><code>@[ext]
+structure Hom₂ {X Y : BraidedFusionContainingRep.{w, v, u} k G} (F F' : Hom X Y) where
+  /-- The underlying natural transformation. -/
+  app : F.functor ⟶ F'.functor
+  /-- It is monoidal. -/
+  isMonoidal : NatTrans.IsMonoidal app
+  /-- It is compatible with the isomorphisms of the embeddings. -/
+  comm (V : Rep.FinDim k G) :
+    app.app (X.embedding.obj V) ≫ F'.compIso.hom.app V = F.compIso.hom.app V</code></pre><details><summary>In English</summary><p>Implicit parameters: k and G as above, objects X and Y, and two Homs F and F' from X to Y. Write Φ and Φ' for their functors, and c and c' for their isomorphisms to ι<sub>Y</sub>. A Hom₂ from F to F' consists of the following.</p><ul><li class="n">(1) A natural transformation α from Φ to Φ'.</li><li class="n">(2) A proof that α is a monoidal natural transformation (<code>NatTrans.IsMonoidal</code>). This is taken with respect to the monoidal-functor structures underlying the braided structures of F and F'.</li><li class="n">(3) For every V in <a href="../d/Canon.RepresentationTheory.FiniteDimensional.RepSubcategory.html#Rep.FinDim"><code>Rep.FinDim</code></a> k G, an equation between maps Φ(ι<sub>X</sub> V) → ι<sub>Y</sub> V: first apply α at ι<sub>X</sub> V, landing in Φ'(ι<sub>X</sub> V), then apply c'<sub>V</sub>; the result equals c<sub>V</sub>. In composition order, c'<sub>V</sub> ∘ α<sub>ι<sub>X</sub> V</sub> = c<sub>V</sub>. The type lives in universe max(u, v). An extensionality principle is generated: two Hom₂'s are equal as soon as their natural transformations α are equal. The other fields are propositions. Not required: α need not be invertible.</li></ul></details></section><section id="TensorCat.BraidedFusionContainingRep.bicategory"><h2>The bicategory of braided fusion categories containing Rep(G)</h2><p class="lean">definition <code>TensorCat.BraidedFusionContainingRep.bicategory</code></p><p>The bicategory of braided fusion categories containing <code>Rep(G)</code>: its 1-morphisms are their functors, composed as functors with the isomorphisms of the embeddings composed accordingly, and its 2-morphisms are their transformations, composed and whiskered as natural transformations; the associators and unitors are those of functors.</p><dl><dt>See more</dt><dd><a href="../s/dgno-braided-fusion-i.html">Drinfeld, Gelaki, Nikshych, Ostrik (2010)</a> p.49</dd></dl><details><summary>Lean code <span class="count">76 lines</span></summary><pre><code>instance bicategory : Bicategory (BraidedFusionContainingRep.{w, v, u} k G) where
+  whiskerLeft {A B C} F {F₁ F₂} (τ : Hom₂ F₁ F₂) :=
+    show Hom₂ (F ≫ F₁) (F ≫ F₂) from
+    { app := Functor.whiskerLeft F.functor τ.app
+      isMonoidal :=
+        have := τ.isMonoidal
+        inferInstanceAs (NatTrans.IsMonoidal (Functor.whiskerLeft F.functor τ.app))
+      comm := fun V =&gt; by
+        have h₁ := τ.app.naturality (F.compIso.hom.app V)
+        change τ.app.app (F.functor.obj (_)) ≫
+            F₂.functor.map (F.compIso.hom.app V) ≫ F₂.compIso.hom.app V =
+          F₁.functor.map (F.compIso.hom.app V) ≫ F₁.compIso.hom.app V
+        simp only [Functor.comp_obj] at h₁
+        rw [← reassoc_of% h₁, τ.comm] }
+  whiskerRight {_ _ _ F₁ F₂} (τ : Hom₂ F₁ F₂) F :=
+    show Hom₂ (F₁ ≫ F) (F₂ ≫ F) from
+    { app := Functor.whiskerRight τ.app F.functor
+      isMonoidal :=
+        have := τ.isMonoidal
+        inferInstanceAs (NatTrans.IsMonoidal (Functor.whiskerRight τ.app F.functor))
+      comm := fun V =&gt; by
+        change F.functor.map (τ.app.app (_)) ≫
+            F.functor.map (F₂.compIso.hom.app V) ≫ F.compIso.hom.app V =
+          F.functor.map (F₁.compIso.hom.app V) ≫ F.compIso.hom.app V
+        rw [← Functor.map_comp_assoc, τ.comm] }
+  associator F F' F'' :=
+    { hom := Hom₂.mk (F := (F ≫ F') ≫ F'') (F' := F ≫ F' ≫ F'') (Functor.associator F.functor F'.functor F''.functor).hom
+        (inferInstanceAs (NatTrans.IsMonoidal
+          (Functor.associator F.functor F'.functor F''.functor).hom))
+        (fun V =&gt; by simp [CategoryStruct.comp, compHom])
+      inv := Hom₂.mk (F := F ≫ F' ≫ F'') (F' := (F ≫ F') ≫ F'') (Functor.associator F.functor F'.functor F''.functor).inv
+        (inferInstanceAs (NatTrans.IsMonoidal
+          (Functor.associator F.functor F'.functor F''.functor).inv))
+        (fun V =&gt; by simp [CategoryStruct.comp, compHom])
+      hom_inv_id := hom₂_ext (Functor.associator _ _ _).hom_inv_id
+      inv_hom_id := hom₂_ext (Functor.associator _ _ _).inv_hom_id }
+  leftUnitor F :=
+    { hom := Hom₂.mk (F := 𝟙 _ ≫ F) (F' := F) (Functor.leftUnitor F.functor).hom
+        (inferInstanceAs (NatTrans.IsMonoidal (Functor.leftUnitor F.functor).hom))
+        (fun V =&gt; by simp [CategoryStruct.id, CategoryStruct.comp, compHom, idHom])
+      inv := Hom₂.mk (F := F) (F' := 𝟙 _ ≫ F) (Functor.leftUnitor F.functor).inv
+        (inferInstanceAs (NatTrans.IsMonoidal (Functor.leftUnitor F.functor).inv))
+        (fun V =&gt; by simp [CategoryStruct.id, CategoryStruct.comp, compHom, idHom])
+      hom_inv_id := hom₂_ext (Functor.leftUnitor _).hom_inv_id
+      inv_hom_id := hom₂_ext (Functor.leftUnitor _).inv_hom_id }
+  rightUnitor {A B} F :=
+    { hom := Hom₂.mk (F := F ≫ 𝟙 B) (F' := F) (Functor.rightUnitor F.functor).hom
+        (inferInstanceAs (NatTrans.IsMonoidal (Functor.rightUnitor F.functor).hom))
+        (fun V =&gt; by
+          change 𝟙 _ ≫ F.compIso.hom.app V = F.compIso.hom.app V ≫ 𝟙 _
+          simp)
+      inv := Hom₂.mk (F := F) (F' := F ≫ 𝟙 B) (Functor.rightUnitor F.functor).inv
+        (inferInstanceAs (NatTrans.IsMonoidal (Functor.rightUnitor F.functor).inv))
+        (fun V =&gt; by
+          change 𝟙 _ ≫ F.compIso.hom.app V ≫ 𝟙 _ = F.compIso.hom.app V
+          simp)
+      hom_inv_id := hom₂_ext (Functor.rightUnitor _).hom_inv_id
+      inv_hom_id := hom₂_ext (Functor.rightUnitor _).inv_hom_id }
+  whiskerLeft_id F F' := hom₂_ext (Functor.whiskerLeft_id' _)
+  whiskerLeft_comp F _ _ _ τ τ' := hom₂_ext (Functor.whiskerLeft_comp _ _ _)
+  id_whiskerLeft τ := hom₂_ext (NatTrans.ext (funext fun _ =&gt;
+    ((Category.id_comp _).trans (Category.comp_id _)).symm))
+  comp_whiskerLeft F F' _ _ τ := hom₂_ext (NatTrans.ext (funext fun _ =&gt;
+    ((Category.id_comp _).trans (Category.comp_id _)).symm))
+  id_whiskerRight F F' := hom₂_ext (Functor.whiskerRight_id' _)
+  comp_whiskerRight τ τ' F := hom₂_ext (Functor.whiskerRight_comp _ _ _)
+  whiskerRight_id τ := hom₂_ext (NatTrans.ext (funext fun _ =&gt;
+    ((Category.id_comp _).trans (Category.comp_id _)).symm))
+  whiskerRight_comp τ F F' := hom₂_ext (NatTrans.ext (funext fun _ =&gt;
+    ((Category.id_comp _).trans (Category.comp_id _)).symm))
+  whisker_assoc F _ _ τ F' := hom₂_ext (NatTrans.ext (funext fun _ =&gt;
+    ((Category.id_comp _).trans (Category.comp_id _)).symm))
+  whisker_exchange {_ _ _} F F' H H' τ τ' := hom₂_ext (NatTrans.ext (funext fun _ =&gt;
+    ((Hom₂.app τ').naturality _).symm))
+  pentagon F F' F'' F''' := hom₂_ext (Functor.pentagon _ _ _ _)
+  triangle F F' := hom₂_ext (Functor.triangle _ _)</code></pre></details><details><summary>In English</summary><p>For a field k and a group G in the same universe w, this is a <code>Bicategory</code> structure on <a href="../d/Canon.TensorCat.Gauging.ContainingRep.html#TensorCat.BraidedFusionContainingRep"><code>TensorCat.BraidedFusionContainingRep</code></a> k G, with the universe levels u and v fixed. Objects: the elements of that type. 1-morphisms X → Y: the Homs.</p><ul><li>The identity on X is the identity functor of the carrier, with its identity braided structure. Its isomorphism "ι<sub>X</sub> then identity ≅ ι<sub>X</sub>" is the right unitor of ι<sub>X</sub>, whose components are identities.</li><li>The composite of F: X → Y and F': Y → Z has functor "first Φ, then Φ'" with the composite braided structure. Its isomorphism to ι<sub>Z</sub> has components c'<sub>V</sub> ∘ Φ'(c<sub>V</sub>), which maps Φ'(Φ(ι<sub>X</sub> V)) to Φ'(ι<sub>Y</sub> V) and then to ι<sub>Z</sub> V.</li><li>Proofs are supplied that this composite is a tensor functor and that its isomorphism is monoidal.</li></ul><p>2-morphisms F ⇒ F': the Hom₂'s. The Hom₂'s between X and Y form a category with the following structure.</p><ul><li>The identity is the identity natural transformation.</li><li>Vertical composition of α: F ⇒ F' and β: F' ⇒ F'' is the transformation whose component at A is β<sub>A</sub> ∘ α<sub>A</sub>.</li></ul><p>Whiskering:</p><ul><li>Left whiskering of F: A → B with α: F₁ ⇒ F₂ (where F₁, F₂: B → C) gives a 2-cell from the composite "F then F₁" to "F then F₂". Its component at an object A' is α at Φ(A').</li><li>Right whiskering of α: F₁ ⇒ F₂ with F gives a 2-cell from "F₁ then F" to "F₂ then F". Its component at A' is the image under Φ of α<sub>A'</sub>.</li></ul><p>Associator, left unitor and right unitor: these are the corresponding isomorphisms of functor composition. All their components are identity morphisms; their inverses are taken the same way. All bicategory laws hold:</p><ul><li>identities and composition for whiskering;</li><li>associativity of whiskering with composition;</li><li>the interchange law;</li><li>the pentagon and triangle identities. Each is proved from the corresponding facts about natural transformations of functors. Not required:</li><li>2-morphisms need not be invertible, so this is not asserted to be a (2,1)-category.</li><li>1-morphisms need not be equivalences.</li><li>The bicategory is not claimed to be locally discrete, strict, or equivalent to anything else.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.TensorCat.Gauging.Correspondence.html#TensorCat.IsEquivariantizationFunctor">Property of a pseudofunctor from braided G-crossed fusion categories to braided fusion categories containing Rep(G): it is, coherently, equivariantization.</a> <code>TensorCat.IsEquivariantizationFunctor</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.BarNatan.PlanarAlgebra.Proofs.Drawn</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.BarNatan.PlanarAlgebra.Proofs.Drawn</h1><p class="quiet">1 declaration. <a href="../../library/Canon/BarNatan/PlanarAlgebra/Proofs/Drawn.lean">Lean file</a></p><section id="RefinedNotions.exists_planarAlgebra_embedded"><h2>planar algebra of complexes of embedded cobordisms and the Khovanov bracket</h2><p class="lean">statement <code>RefinedNotions.exists_planarAlgebra_embedded</code></p><p>The planar algebra <code>Kob</code> of embedded cobordisms.</p><ul><li class="n">1. The formal complexes over the categories of embedded cobordisms form a planar algebra: a planar arc diagram acts by any picture of it.  Complexes count as equal if they have the same summands, up to planar isotopy and up to their order, and the same matrices.</li><li class="n">2. These operations respect homotopy equivalence.</li><li class="n">3. Hence the complexes form a planar algebra up to homotopy equivalence, and the Khovanov bracket of drawn tangle diagrams is a morphism to it from the oriented planar algebra of tangles.</li></ul><dl><dt>First proved or stated (we believe)</dt><dd>Bar-Natan (2005), Khovanov's homology for tangles and cobordisms.</dd></dl><details><summary>Lean code <span class="count">43 lines</span></summary><pre><code>theorem exists_planarAlgebra_embedded :
+    (∃ A : PlanarAlgebraB fun k =&gt; Quotient (equalComplexes (range (markedPoint k))),
+      ∀ {d : ℕ} {ks : Fin d → ℕ} {k : ℕ} (D : PlanarArcDiagram (Fin d) ks k)
+        (P : PictureOf D (markedPoint k))
+        (Ω : ∀ i, Kom (Mat_ (EmbeddedCob3l (range (markedPoint (ks i)))))),
+        A.op D (fun i =&gt; Quotient.mk _ (Ω i)) = Quotient.mk _ (P.complexOp Ω)) ∧
+    (∀ {d : ℕ} {ks : Fin d → ℕ} {k : ℕ} (D : PlanarArcDiagram (Fin d) ks k)
+      (P : PictureOf D (markedPoint k))
+      (Ω Ω' : ∀ i, Kom (Mat_ (EmbeddedCob3l (range (markedPoint (ks i)))))),
+        (∀ i, Nonempty (Iso (C := KomH (Mat_ (EmbeddedCob3l (range (markedPoint (ks i))))))
+          ⟨Ω i⟩ ⟨Ω' i⟩)) →
+        Nonempty (Iso (C := KomH (Mat_ (EmbeddedCob3l (range (markedPoint k)))))
+          ⟨P.complexOp Ω⟩ ⟨P.complexOp Ω'⟩)) ∧
+    ∃ B : PlanarAlgebraB fun k =&gt;
+        Quotient (isIsomorphicSetoid (KomH (Mat_ (EmbeddedCob3l (range (markedPoint k)))))),
+      (∀ {d : ℕ} {ks : Fin d → ℕ} {k : ℕ} (D : PlanarArcDiagram (Fin d) ks k)
+        (P : PictureOf D (markedPoint k))
+        (Ω : ∀ i, Kom (Mat_ (EmbeddedCob3l (range (markedPoint (ks i)))))),
+        B.op D (fun i =&gt; Quotient.mk _ ⟨Ω i⟩) = Quotient.mk _ ⟨P.complexOp Ω⟩) ∧
+      ∃ Φ : ∀ s, OrientedTangle s → Quotient (isIsomorphicSetoid
+          (KomH (Mat_ (EmbeddedCob3l (range (markedPoint s.length)))))),
+        (∀ (s : List Bool) (T : OrientedTangleDiagram s)
+          (P : TanglePicture T (markedPoint s.length)) (lo : LinearOrder (Fin T.numCrossings))
+          (so : LinearOrder (Fin T.numCrossings → Bool)),
+          Φ s (Quot.mk _ T) = Quotient.mk _ ⟨drawnBracket T P lo so⟩) ∧
+        ∃ (C : OrientedPlanarAlgebra OrientedTangle)
+          (B' : OrientedPlanarAlgebra fun s =&gt; Quotient (isIsomorphicSetoid
+            (KomH (Mat_ (EmbeddedCob3l (range (markedPoint s.length))))))),
+          OrientedTangle.IsPlanarAlgebra C ∧ B.IsOrientedForm B' ∧ C.IsMorphism B' Φ := by
+  have := fun k =&gt; EmbeddedLocal.isEquivalence_forget (strictMono_arg_markedPoint k) rfl
+    norm_markedPoint
+  obtain ⟨h, B, hB, Φ, hΦ, h'⟩ := exists_planarAlgebra_kob_of_isEquivalence
+    fun k =&gt; EmbeddedCob3l.forget (strictMono_arg_markedPoint k) rfl
+  have key : ∀ {d : ℕ} {ks : Fin d → ℕ} {k : ℕ} (D : PlanarArcDiagram (Fin d) ks k)
+      (P : PictureOf D (markedPoint k)), Nonempty (P.op ⋙
+        EmbeddedCob3l.forget (strictMono_arg_markedPoint k) rfl ≅
+          Functor.pi (fun i =&gt; EmbeddedCob3l.forget (strictMono_arg_markedPoint (ks i)) rfl) ⋙
+            D.toArcDiagram.coblOp D.planar) := fun D P =&gt; by
+    obtain ⟨D, rfl⟩ := D.exists_mk
+    exact (ArcPicture.exists_op_comp_forget_iso P.shows.1 _).nonempty
+  exact ⟨exists_planarAlgebra_equalComplexes, fun D P =&gt; h _ P.op (key D P), B,
+    fun D P =&gt; hB _ P.op (key D P), Φ, fun s T P lo so =&gt; hΦ s T lo so _
+      (nonempty_komMapMat_drawnBracket_iso _ T P lo so), h'⟩</code></pre></details><details><summary>In English</summary><p>The theorem is a conjunction of three statements. Throughout, for a natural number k, a complex at k means an object of <code>Kom (Mat_ (EmbeddedCob3l (range (markedPoint k))))</code>, that is, a formal complex over the matrix category of the embedded cobordism category <code>EmbeddedCob3l</code> whose boundary points are the range of <code>markedPoint k</code>. The category <code>KomH</code> over the same matrix category is called the homotopy category at k. In all three statements, D ranges over all planar arc diagrams of type <code>PlanarArcDiagram (Fin d) ks k</code>, for any natural numbers d and k and any family ks of d natural numbers. P ranges over all pictures of D with respect to <code>markedPoint k</code>, that is, over <code>PictureOf D (markedPoint k)</code>.</p><p>First, there is a <code>PlanarAlgebraB</code> structure A whose set at each k is the quotient of the complexes at k by the relation <code>equalComplexes</code>. For every D, every P, and every family Ω of complexes with Ω i at ks i, the operation of A for D sends the family of classes of the Ω i to the class of <code>P.complexOp Ω</code>.</p><p>Second, let D and P be as above, and let Ω and Ω' be two families of complexes with Ω i and Ω' i at ks i. If for every i the complexes Ω i and Ω' i are isomorphic in the homotopy category at ks i, then <code>P.complexOp Ω</code> and <code>P.complexOp Ω&#x27;</code> are isomorphic in the homotopy category at k.</p><p>Third, there is a <code>PlanarAlgebraB</code> structure B whose set at each k is the set of isomorphism classes of objects of the homotopy category at k, with the following two properties. (a) For every D, every P, and every family Ω of complexes with Ω i at ks i, the operation of B for D sends the family of isomorphism classes of the Ω i to the isomorphism class of <code>P.complexOp Ω</code>. (b) There is a family of maps Φ, one for each list s of Booleans, from <code>OrientedTangle s</code> to the isomorphism classes of objects of the homotopy category at the length of s, satisfying two conditions. The first condition concerns every list s, every oriented tangle diagram T of type <code>OrientedTangleDiagram s</code>, every tangle picture P of T with respect to <code>markedPoint</code> at the length of s, every linear order lo on the crossings of T, and every linear order so on the functions from the crossings of T to the Booleans. It says that Φ s sends the class of T to the isomorphism class of <code>drawnBracket T P lo so</code>. The second condition is that there exist an <code>OrientedPlanarAlgebra</code> structure C on <code>OrientedTangle</code> and an <code>OrientedPlanarAlgebra</code> structure B' whose set at each s is the set of isomorphism classes of objects of the homotopy category at the length of s, such that C satisfies <code>OrientedTangle.IsPlanarAlgebra</code>, B' is an oriented form of B in the sense of <code>IsOrientedForm</code>, and Φ is a morphism from C to B' in the sense of <code>IsMorphism</code>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/khovanov-functoriality.html">Functoriality of Khovanov homology under link cobordisms</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

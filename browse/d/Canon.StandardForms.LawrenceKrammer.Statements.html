@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.StandardForms.LawrenceKrammer.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.StandardForms.LawrenceKrammer.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/StandardForms/LawrenceKrammer/Statements.lean">Lean file</a></p><section id="StandardForms.LawrenceKrammer.artinGenerators_matrix"><h2>lawrence-krammer matrices of the artin generators on cover homology</h2><p class="lean">statement <code>StandardForms.LawrenceKrammer.artinGenerators_matrix</code></p><p><b>Bigelow's matrices.</b>  Let <code>D</code> be the closed unit disc, <code>P</code> a set of <code>n ≥ 1</code> interior punctures, <code>C</code> the space of unordered pairs of distinct unpunctured points, based at the pair <code>c₀</code> of boundary points <code>PairConfig.base P</code>, and <code>C̃ = LKCover P</code>.  Then</p><ul><li><code>C̃</code> is path connected, <code>φ = windingHom P</code> maps the fundamental group of <code>C</code> at <code>c₀</code> onto <code>ℤ × ℤ</code>, and a path lifting a loop <code>γ</code> ends at the translate of its origin by <code>φ γ</code>, so it is closed exactly when <code>φ γ = 1</code>;</li><li>if one point of a pair runs once counterclockwise round a circle enclosing exactly one puncture and the other stands still outside, every lift ends at the translate by <code>q = (1, 0)</code>; if the two points change places by a counterclockwise half turn of a disc without punctures, at the translate by <code>t = (0, 1)</code>;</li><li>a homeomorphism <code>h</code> in <code>discHomeoGroup P</code> fixes <code>c₀</code>, and its lift lies above its action, commutes with the covering transformations and fixes every point <code>x</code> above <code>c₀</code>; it is the only continuous map above the action that fixes <code>x</code>; it fixes as well every point above any pair of boundary points, so any two such points may stand for <code>d₁</code> and <code>d₂</code>;</li><li>the second homology of <code>C̃</code> is free of rank <code>n (n - 1) / 2</code> over the group ring of <code>ℤ × ℤ</code>;</li><li>some homeomorphism of the disc fixing the boundary pointwise carries the standard punctures onto <code>P</code>, and for each such <code>g</code> there is an isomorphism of Artin's braid group with the braid group of the punctured disc sending <code>σ i</code> to the class of the conjugate by <code>g</code> of the half twist of the standard punctures <code>i</code> and <code>i + 1</code>; over the fraction field <code>K</code> the space <code>K ⊗ H₂</code> then has a basis indexed by the pairs <code>j &lt; k</code> in which every <code>σ i</code> has the matrix <code>LawrenceKrammer.genMatrix q t n i</code>.</li></ul><dl><dt>Convention</dt><dd><code>D</code> is the closed unit disc centred at the origin, as in the source's proof (every closed disc is homeomorphic to it); punctures, strands, generators and the indices <code>j &lt; k</code> are numbered from 0.</dd><dt>Catalogue</dt><dd>qt-thm-w-std-lawrence-krammer-representation-matrix-formula</dd></dl><details><summary>Lean code <span class="count">71 lines</span></summary><pre><code>theorem artinGenerators_matrix (n : ℕ) (hn : 1 ≤ n) (P : Finset (Metric.ball (0 : ℂ) 1))
+    (hP : P.card = n) :
+    PathConnectedSpace (LKCover P) ∧
+      (Function.Surjective (windingHom P) ∧
+        ∀ (γ : Path (PairConfig.base P) (PairConfig.base P)) (Γ : C(unitInterval, LKCover P)),
+          (∀ s, (LKCover P).proj (Γ s) = γ s) →
+            Γ 1 = LKCover.deck P
+                (windingHom P (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)))
+                (Γ 0) ∧
+              (Γ 1 = Γ 0 ↔
+                windingHom P (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)) = 1)) ∧
+      (∀ (α β : C(unitInterval, Metric.closedBall (0 : ℂ) 1))
+        (hα : ∀ s, ∀ p ∈ P, (α s : ℂ) ≠ (p : ℂ)) (hβ : ∀ s, ∀ p ∈ P, (β s : ℂ) ≠ (p : ℂ))
+        (hαβ : ∀ s, α s ≠ β s),
+        (∀ Γ : C(unitInterval, LKCover P),
+          (∀ s, (LKCover P).proj (Γ s) = pairArc P α β hα hβ hαβ s) →
+          (∀ p ∈ P, ∀ (r : ℝ) (y : ℂ), 0 &lt; r → r &lt; ‖y - p‖ →
+            (∀ p' ∈ P, ‖(p' : ℂ) - p‖ ≤ r → p' = p) →
+            (∀ s : unitInterval,
+              (α s : ℂ) = p + r * Complex.exp (2 * Real.pi * (s : ℝ) * Complex.I) ∧
+                (β s : ℂ) = y) →
+              Γ 1 = LKCover.deck P (Multiplicative.ofAdd (1, 0)) (Γ 0)) ∧
+          (∀ (m : ℂ) (r : ℝ), 0 &lt; r → (∀ p' ∈ P, r &lt; ‖(p' : ℂ) - m‖) →
+            (∀ s : unitInterval,
+              (α s : ℂ) = m + r * Complex.exp (Real.pi * (s : ℝ) * Complex.I) ∧
+                (β s : ℂ) = m - r * Complex.exp (Real.pi * (s : ℝ) * Complex.I)) →
+              Γ 1 = LKCover.deck P (Multiplicative.ofAdd (0, 1)) (Γ 0))) ∧
+        (∀ (h : discHomeoGroup P) (x : LKCover P), ‖(α 0 : ℂ)‖ = 1 → ‖(β 0 : ℂ)‖ = 1 →
+          (LKCover P).proj x = pairArc P α β hα hβ hαβ 0 → LKCover.lift P h x = x)) ∧
+      (∀ h : discHomeoGroup P,
+        PairConfig.map P h (PairConfig.base P) = PairConfig.base P ∧
+        (∀ y, (LKCover P).proj (LKCover.lift P h y) = PairConfig.map P h ((LKCover P).proj y)) ∧
+        (∀ a y, LKCover.lift P h (LKCover.deck P a y) = LKCover.deck P a (LKCover.lift P h y)) ∧
+        ∀ x, (LKCover P).proj x = PairConfig.base P →
+          LKCover.lift P h x = x ∧
+            ∀ F : C(LKCover P, LKCover P),
+              (∀ y, (LKCover P).proj (F y) = PairConfig.map P h ((LKCover P).proj y)) →
+                F x = x → ∀ y, F y = LKCover.lift P h y) ∧
+      Module.Free (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ))) (coverHomology P 2) ∧
+      Module.rank (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ))) (coverHomology P 2) =
+        (n.choose 2 : Cardinal) ∧
+      (∃ g : Metric.closedBall (0 : ℂ) 1 ≃ₜ Metric.closedBall (0 : ℂ) 1,
+        (∀ z : Metric.closedBall (0 : ℂ) 1, ‖(z : ℂ)‖ = 1 → g z = z) ∧
+          ∀ z : Metric.closedBall (0 : ℂ) 1,
+            (∃ p ∈ P, (p : ℂ) = g z) ↔ ∃ p ∈ standardPunctures n, (p : ℂ) = z) ∧
+      ∀ g : Metric.closedBall (0 : ℂ) 1 ≃ₜ Metric.closedBall (0 : ℂ) 1,
+        (∀ z : Metric.closedBall (0 : ℂ) 1, ‖(z : ℂ)‖ = 1 → g z = z) →
+        (∀ z : Metric.closedBall (0 : ℂ) 1,
+          (∃ p ∈ P, (p : ℂ) = g z) ↔ ∃ p ∈ standardPunctures n, (p : ℂ) = z) →
+        ∃ f : Braid.BraidGroup n ≃* DiscBraidGroup P,
+          (∀ i : Fin (n - 1), ∃ h : discHomeoGroup P,
+            (h : Metric.closedBall (0 : ℂ) 1 ≃ₜ Metric.closedBall (0 : ℂ) 1) =
+                (g.symm.trans (halfTwist n i).1).trans g ∧
+              f (Braid.BraidGroup.σ i) = QuotientGroup.mk h) ∧
+          ∃ v : Module.Basis {p : Fin n × Fin n // p.1 &lt; p.2}
+              (FractionRing (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ))))
+              (TensorProduct (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ)))
+                (FractionRing (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ)))) (coverHomology P 2)),
+            ∀ i : Fin (n - 1),
+              LinearMap.toMatrix v v
+                  (LinearMap.baseChange (FractionRing (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ))))
+                    (coverHomologyRep P 2 (f (Braid.BraidGroup.σ i))).val) =
+                _root_.LawrenceKrammer.genMatrix
+                  (algebraMap (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ)))
+                    (FractionRing (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ))))
+                    (MonoidAlgebra.of ℤ (Multiplicative (ℤ × ℤ)) (Multiplicative.ofAdd (1, 0))))
+                  (algebraMap (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ)))
+                    (FractionRing (MonoidAlgebra ℤ (Multiplicative (ℤ × ℤ))))
+                    (MonoidAlgebra.of ℤ (Multiplicative (ℤ × ℤ)) (Multiplicative.ofAdd (0, 1))))
+                  n i :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let n be a natural number with n at least 1, and let P be a finite set of exactly n points of the open unit disc in the complex plane. Then all of the following hold. (1) The space <code>LKCover P</code> is path connected. (2) The homomorphism <code>windingHom P</code> is surjective. Moreover, let γ be a loop at <code>PairConfig.base P</code>, and let Γ be a continuous map from the unit interval to <code>LKCover P</code> whose projection is γ at every time. Then Γ(1) is the image of Γ(0) under the transformation <code>LKCover.deck P</code> given by the value of <code>windingHom P</code> on the class of γ. Also, Γ(1) = Γ(0) if and only if that value is the identity. (3) Let α and β be any continuous maps from the unit interval to the closed unit disc that both avoid P at all times and satisfy α(s) ≠ β(s) for every s. Then statements (3a), (3b) and (3c) hold. In (3a) and (3b), Γ is any continuous map from the unit interval to <code>LKCover P</code> whose projection is the path <code>pairArc</code> of α and β at every time. (3a) Let p be in P, let r be real and let y be complex, with 0 &lt; r &lt; |y - p|, and suppose that p is the only point of P at distance at most r from p. If α(s) = p + r exp(2πis) and β(s) = y for all s, then Γ(1) is the image of Γ(0) under the <code>LKCover.deck P</code> transformation of (1, 0). (3b) Let m be complex and let r &gt; 0 be real, and suppose that every point of P is at distance greater than r from m. If α(s) = m + r exp(πis) and β(s) = m - r exp(πis) for all s, then Γ(1) is the image of Γ(0) under the <code>LKCover.deck P</code> transformation of (0, 1). (3c) If α(0) and β(0) both have absolute value 1, then for every h in <code>discHomeoGroup P</code>, the map <code>LKCover.lift P h</code> fixes every point of <code>LKCover P</code> that projects to the value of <code>pairArc</code> at time 0. (4) For every h in <code>discHomeoGroup P</code>, the map <code>PairConfig.map P h</code> fixes <code>PairConfig.base P</code>. The map <code>LKCover.lift P h</code> lies over <code>PairConfig.map P h</code> and commutes with every transformation <code>LKCover.deck P a</code>. For every point x projecting to <code>PairConfig.base P</code>, the map <code>LKCover.lift P h</code> fixes x, and every continuous self-map of <code>LKCover P</code> that lies over <code>PairConfig.map P h</code> and fixes x equals <code>LKCover.lift P h</code>. (5) The module <code>coverHomology P 2</code> is free of rank n choose 2 over the integral group ring of ℤ × ℤ. (6) There is a homeomorphism g of the closed unit disc to itself that fixes every point of absolute value 1 and is such that, for every z in the closed disc, g(z) is in P if and only if z is in <code>standardPunctures n</code>. (7) For every homeomorphism g with the properties in (6), there is a group isomorphism f from <code>Braid.BraidGroup n</code> to <code>DiscBraidGroup P</code> with the following two properties. First, for each index i from 0 to n - 2, the composite of g inverse, then <code>halfTwist n i</code>, then g is the underlying homeomorphism of an element of <code>discHomeoGroup P</code>, and f sends the generator <code>Braid.BraidGroup.σ i</code> to the class of that element. Second, let K be the fraction field of the integral group ring of ℤ × ℤ, and let q and t be the images in K of the group elements (1, 0) and (0, 1). Then the tensor product of K with <code>coverHomology P 2</code> over the group ring has a K-basis v, indexed by the pairs (j, k) with j &lt; k and both entries from 0 to n - 1, such that the following holds for every i from 0 to n - 2. The base change to K of the action of f(<code>Braid.BraidGroup.σ i</code>) under <code>coverHomologyRep P 2</code> has matrix <a href="../d/Canon.LawrenceKrammer.Matrix.html#LawrenceKrammer.genMatrix"><code>LawrenceKrammer.genMatrix</code></a> with arguments q, t, n and i with respect to v.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

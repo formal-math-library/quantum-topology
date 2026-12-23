@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Braid closures, framed tangles and the Reshetikhin–Turaev evaluation functor</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Braid closures, framed tangles and the Reshetikhin–Turaev evaluation functor</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="rt-ribbon-invariant-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> We state four theorems on invariants of links and ribbon tangles and outline their proofs. The first is Markov's theorem: closures of two braids, each on at least one strand, are equivalent as oriented links exactly when the braids are related by conjugations, stabilisations and destabilisations. The second is Turaev's theorem that an enhanced Yang–Baxter operator on a finite-dimensional complex vector space assigns to a braid a number depending only on the oriented link obtained by closing it. The third, due to Shum, is the universal property of framed tangles: for every object of a rigid ribbon category there is a ribbon functor from framed tangles taking a chosen one-letter word to that object, and it is unique up to a unique normalised monoidal isomorphism. The fourth is the Reshetikhin–Turaev evaluation functor, a full linear ribbon functor from coloured ribbon diagrams over a square to any linear ribbon category, surjective on objects and with prescribed values on elementary pieces. The second result uses the first. The third and fourth results both rest on the presentation of framed tangles by crossings, cups and caps; the fourth does not use the third.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p>A link can be presented by a braid whose ends have been joined, and a framed tangle can be assembled from smaller tangles by stacking and juxtaposition. Either presentation invites an algebraic construction: assign linear maps, or morphisms of a category, to the pieces, and combine them. The question is when the outcome depends only on the topological object and not on its presentation. This paper presents four theorems that answer the question, two for closed braids and two for ribbon tangles.</p>
+<p><em>History.</em> The description of braid closures by moves was stated by Markov (1936). His list had three moves. Weinberg (1939) announced the present version with two, conjugation and stabilisation, and Birman (1974) gave the first complete proof. The link invariants obtained from enhanced Yang–Baxter operators are due to Turaev (1988). The evaluation of coloured ribbon graphs is due to Reshetikhin and Turaev (1990) for representations of ribbon Hopf algebras; Turaev (1992) works with general ribbon categories. The universal property of framed tangles is due to Shum (1994). For further reading, the first theorem is treated in Murakami (2011), Theorem 2.2, p. 3, and in Chmutov, Duzhin and Mostovoy (2012), the theorem on p. 30; the second in Murakami (2011), Theorem 2.8, p. 5; the universal property in Etingof, Gelaki, Nikshych and Ostrik (2015), Remark 8.10.3, p. 216; and the evaluation functor in Cooke (2023), Proposition 1.8, p. 6, which refers to Theorem 2.5 of Turaev (1994).</p>
+<p><em>Closed braids.</em> Theorem A <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a> is Markov's theorem. Closures of two braids, each on at least one strand, are equivalent as oriented links if and only if the braids are Markov equivalent. Theorem B <a class="own" href="#r-Bf091771d">Theorem NH 2.6</a> is Turaev's theorem. An enhanced Yang–Baxter operator assigns a complex number to every braid, and braids with equivalent oriented closures receive the same number.</p>
+<p><em>Ribbon tangles.</em> Theorem C <a class="own" href="#r-B2de1894f">Theorem NH 3.22</a> says that framed tangles form a ribbon category with a universal property: a ribbon functor to a rigid ribbon category can be prescribed on a single strand, and this determines it up to a unique normalised isomorphism. Theorem D <a class="own" href="#r-B3945a045">Theorem NH 3.55</a> concerns diagrams whose ribbons are coloured by objects and whose coupons are coloured by morphisms of a linear ribbon category \(\mathcal V\). It gives a full linear ribbon functor from the category of such diagrams to \(\mathcal V\). Informally, this functor carries out the calculation that a coloured diagram depicts.</p>
+<p><em>Relation to the literature.</em> The statements differ from those in the works just named chiefly in what they make explicit.</p><ul><li>In Theorems A <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a> and B <a class="own" href="#r-Bf091771d">Theorem NH 2.6</a> links are oriented, and closures carry the orientation of their braids. This cannot be dropped, as the remarks in Section 3 explain.</li><li>In Theorem C <a class="own" href="#r-B2de1894f">Theorem NH 3.22</a> uniqueness means uniqueness up to a unique monoidal isomorphism that is the identity at the generator. This is the appropriate reading when the target is not strict. The twist of a strand is one turn by \(2\pi\), the angle required by balancing together with compatibility with duals.</li><li>In Theorem D <a class="own" href="#r-B3945a045">Theorem NH 3.55</a> the values on a positive coloured point and on a graph with a single coupon are part of the statement. They are an addition to the formulation of Cooke (2023), taken from Theorem I.2.5 of Turaev (1994). Theorem D asserts the existence of an evaluation functor with these values; it contains no uniqueness clause. The target category need not be strict.</li></ul><p>Two of the proofs also depart from published ones. For Theorem A, the proof follows Birman's route through polygonal links. It differs in that the braid of a polygonal link is read from its intersections with the half-planes bounded by the axis, and the components are labelled throughout. Other proofs are due to Bennequin, to Morton, to Traczyk, to Lambropoulou and Rourke, and to Birman and Menasco. For Theorem D, the proof of Turaev (1994) presents coloured ribbon graphs by generators and relations. Here the coupons are cut away, which reduces the theorem to framed tangles without coupons.</p>
+<p><em>Strategy.</em> The argument has two lines. The first runs from Theorem A to Theorem B. Markov's theorem replaces an equivalence of links by a chain of moves on braids, and it then suffices that the number attached to a braid is unchanged by each move. The harder half of Markov's theorem is proved by passing to links that wind around an axis, and from them to polygons, where an isotopy can be analysed by elementary moves <a class="own" href="#r-B9cf5ab84">Proposition NH 1.81</a>. The second line concerns ribbon tangles. Theorems C and D both rest on the presentation of framed tangles by crossings, cups and caps. Theorem D does not use Theorem C.</p>
+<p><em>What is set out here.</em> This is a guide to the proofs, not a replacement for them. Several steps, among them the construction of the functors in Theorem C and the verification of most properties in Theorem D, enter the proofs as separate statements without a number. We say what each such step gives and mark that it is not set out here. We also do not compare the number of Theorem B with the functor of Theorem D: no such comparison is part of the results.</p>
+<p><em>Organisation.</em> Section 2 fixes the notions and Section 3 states the four theorems. Sections 4 and 5 treat the two directions of Markov's theorem, and Section 6 deduces Turaev's theorem. Section 7 constructs the ribbon category of framed tangles, Section 8 treats its universal property, and Section 9 the evaluation of ribbon diagrams. Section 10 is a guide to the background.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p><em>Braids and links.</em> The braid group \(B_n\) is given by Artin's presentation <a class="ext" href="../index.html#B25f23e37">[1, Definition NH 1.2]</a>. We write \((n,\beta)\) for a braid \(\beta\in B_n\) when its number of strands matters. A link is a parametrised link in \(\mathbb R^3\), that is, a smooth embedding of finitely many numbered circles <a class="ext" href="../index.html#B1ec67a3e">[1, Definition NH 1.7]</a>; the parametrisation orients it. Isotopy, written \(L\simeq L'\), keeps the numbering of the components <a class="ext" href="../index.html#Ba40e53c6">[1, Definition NH 1.8]</a>.</p>
+<div class="recall"><p>Two links are <em>equivalent as oriented links</em>, written \(L\sim L'\), when \(L\) becomes isotopic to \(L'\) after some renumbering of its components. In particular they have the same number of components.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 18; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 19; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba3ebd418">[1, Definition NH 1.9]</a></summary><div class="stmt exact"><p>Let \(L\) and \(L'\) be parametrised links with \(n\) components in \(M\). They are <em>equivalent as oriented links</em>, written \(L\sim L'\), when some permutation \(\rho\) of \(\mathrm{Fin}(n)\) has the following property. The link \(L\) with its components renumbered by \(\rho\) is isotopic to \(L'\).</p>
+<p>Renumbering is Lean's <code>Link.reindex</code>. Isotopy is <a class="ext" href="../index.html#Ba40e53c6">[1, Definition NH 1.8]</a>. In particular \(L\) and \(L'\) have the same number of components.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.Equivalent</code> <span class="loc">Canon/Knot/Basic.lean:359–369</span></summary><pre><code>/-- Two parametrized links are equivalent as oriented links with unnumbered components if they
+are isotopic after a relabelling of the components: oriented links are parametrized links up to
+orientation-preserving diffeomorphisms of the parametrizing circles, and these may permute the
+circles.  For knots this is isotopy of parametrized knots.
+
+See more: cdm-vassiliev-book p.18
+See more: cdm-vassiliev-book p.19
+See more: cdm-vassiliev-book p.21
+Convention: of the two variants in the source this is the equivalence of links with unnumbered components; the orientations of the components are kept (oriented links). With numbered components the relation is `Knot.Link.IsotopicB`. -/
+def Equivalent (L L' : Link I M n) : Prop :=
+  ∃ σ : Equiv.Perm (Fin n), (L.reindex σ).IsotopicB L'</code></pre></details></div>
+<div class="recall"><p>A link \(L\) is a <em>closure</em> of \(\beta\in B_n\) when some word representing \(\beta\) has a closed braid isotopic to \(L\). This is a relation between links and braids; no particular closure is chosen.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-murakami-intro-volume-conjecture">Murakami (2011)</a>, p. 3; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 30; <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 12.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5dddf511">[1, Definition NH 1.21]</a></summary><div class="stmt exact"><p>Let \(n\) and \(m\) be natural numbers, \(\beta\in B_n\), and \(L\) a parametrised link with \(m\) components in \(\R^3\).</p>
+<p>The link \(L\) is a <em>closure</em> of \(\beta\) when there are a word \(w\) and a parametrised link \(L'\) with \(m\) components in \(\R^3\) satisfying three conditions. The braid of the word \(w\) equals \(\beta\).</p>
+<p>The link \(L'\) is a closed braid of \(w\) in the sense of <a class="ext" href="../index.html#B2c991099">[1, Definition NH 1.20]</a>. The link \(L'\) is isotopic to \(L\) in the sense of <a class="ext" href="../index.html#Ba40e53c6">[1, Definition NH 1.8]</a>, that is, \(L'\simeq L\).</p>
+<p>This is a relation between \(\beta\) and \(L\), not a function of \(\beta\). The braid group is <a class="ext" href="../index.html#B25f23e37">[1, Definition NH 1.2]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.IsClosure</code> <span class="loc">Canon/Braid/Closure.lean:99–113</span></summary><pre><code>/-- `IsClosure β L` says that the oriented link `L` in `ℝ³` is a closure of the braid `β` on `n`
+strands: some word that represents `β` has a closed braid (`IsClosedBraid`, its geometric braid
+drawn once around the vertical axis) that is isotopic to `L`. The closed braid may be taken with
+any numbering of its components, so the relation does not depend on the numbering of the
+components of `L`.
+
+See more: murakami-intro-volume-conjecture p.3
+See more: cdm-vassiliev-book p.30
+See more: birman-brendle-braids-survey p.12
+Convention: links are taken in ℝ³, as parametrized links up to isotopy, oriented along the strands, which all run the same way around the axis; a generator of the braid group closes to a positive crossing (seen from above, the strand that moves away from the axis is over). -/
+def IsClosure (β : BraidGroup n) {m : ℕ}
+    (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) m) : Prop :=
+  ∃ (w : List (Fin (n - 1) × Bool))
+    (L' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) m),
+    BraidGroup.mk n (FreeGroup.mk w) = β ∧ IsClosedBraid w L' ∧ L'.IsotopicB L</code></pre></details></div>
+<div class="recall"><p><em>Markov equivalence</em>, written \((n,\beta)\approx(m,\beta')\), is the equivalence relation on braids of all widths generated by the Markov moves. These moves are conjugations, stabilisations and destabilisations <a class="ext" href="../index.html#B246034c6">[1, Definition NH 1.4]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 19; <a class="lit" href="#lit-murakami-intro-volume-conjecture">Murakami (2011)</a>, p. 3; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc803192e">[1, Definition NH 1.5]</a></summary><div class="stmt exact"><p>Let \(x\) and \(y\) be elements of \(\Sigma_n B_n\). They are <em>Markov equivalent</em>, written \(x\approx y\), when they are related by the equivalence relation generated by the Markov moves of <a class="ext" href="../index.html#B246034c6">[1, Definition NH 1.4]</a>.</p>
+<p>That relation is the reflexive, symmetric and transitive closure of the relation of one Markov move.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Braid.MarkovEquiv</code> <span class="loc">Canon/Braid/Stabilisation.lean:59–64</span></summary><pre><code>/-- `MarkovEquiv x y` says that the braids `x` and `y`, whose numbers of strands may differ, are
+Markov equivalent: they are related by the equivalence relation that the Markov moves generate.
+
+See more: birman-brendle-braids-survey p.19; murakami-intro-volume-conjecture p.3; cdm-vassiliev-book p.30 -/
+def MarkovEquiv (x y : Σ n, BraidGroup n) : Prop :=
+  Relation.EqvGen MarkovMove x y</code></pre></details></div>
+<p><em>Enhanced operators.</em> Let \(V\) be a finite-dimensional complex vector space. The partial trace \(\mathrm{Tr}_2\) over the second factor sends \(f\otimes g\) to \(\mathrm{tr}(g)f\) <a class="ext" href="../index.html#Ba355b6ed">[1, Definition NH 2.2]</a>.</p>
+<div class="recall"><p>An <em>enhanced Yang–Baxter operator</em> \(E=(R,\mu,a,b)\) on \(V\) consists of automorphisms \(R\) of \(V\otimes V\) and \(\mu\) of \(V\), and non-zero complex numbers \(a,b\). The operator \(R\) satisfies the braid form of the Yang–Baxter equation, \[(R\otimes\mathrm{id})(\mathrm{id}\otimes R)(R\otimes\mathrm{id})=(\mathrm{id}\otimes R)(R\otimes\mathrm{id})(\mathrm{id}\otimes R),\] and commutes with \(\mu\otimes\mu\). Moreover, \[\mathrm{Tr}_2\bigl(R(\mathrm{id}\otimes\mu)\bigr)=ab\,\mathrm{id}_V,\qquad \mathrm{Tr}_2\bigl(R^{-1}(\mathrm{id}\otimes\mu)\bigr)=a^{-1}b\,\mathrm{id}_V.\]</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-murakami-intro-volume-conjecture">Murakami (2011)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B81184fae">[1, Definition NH 2.4]</a></summary><div class="stmt exact"><p>Let \(V\) be a finite-dimensional complex vector space. An <em>enhanced Yang–Baxter operator</em> \((R,\mu,a,b)\) on \(V\) consists of the following data and conditions.</p>
+<ol>
+<li><p>A linear automorphism \(R\) of \(V\otimes V\), the R-matrix.</p></li>
+<li><p>A linear automorphism \(\mu\) of \(V\), the enhancement.</p></li>
+<li><p>A non-zero complex number \(a\), given as a unit of \(\C\).</p></li>
+<li><p>A non-zero complex number \(b\), given as a unit of \(\C\).</p></li>
+<li><p>The Yang–Baxter equation holds on \((V\otimes V)\otimes V\). Write \(R\otimes\id\) for \(R\) tensored with the identity of \(V\) on the right, and \(\id\otimes R\) for \(R\) acting on the last two factors <a class="ext" href="../index.html#Bb708a0ab">[1, Definition NH 2.3]</a>. Then the following equation holds.</p>
+\[ (R\otimes\id)\circ(\id\otimes R)\circ(R\otimes\id)=(\id\otimes R)\circ(R\otimes\id)\circ(\id\otimes R). \]</li>
+<li><p>The equation \(R\circ(\mu\otimes\mu)=(\mu\otimes\mu)\circ R\) holds.</p></li>
+<li><p>The equation \(\mathrm{Tr}_2\bigl(R\circ(\id\otimes\mu)\bigr)=ab\,\id_V\) holds, where \(\mathrm{Tr}_2\) is the partial trace over the second factor <a class="ext" href="../index.html#Ba355b6ed">[1, Definition NH 2.2]</a>.</p></li>
+<li><p>The equation \(\mathrm{Tr}_2\bigl(R^{-1}\circ(\id\otimes\mu)\bigr)=a^{-1}b\,\id_V\) holds.</p></li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>YangBaxter.EnhancedYangBaxterOperator</code> <span class="loc">Canon/YangBaxter/Enhanced.lean:22–54</span></summary><pre><code>/-- An enhanced Yang–Baxter operator `(R, μ, a, b)` on a finite-dimensional complex vector
+space `V`: linear automorphisms `R` of `V ⊗ V` and `μ` of `V` and invertible complex numbers
+`a`, `b` such that
+
+1. `(R ⊗ id) (id ⊗ R) (R ⊗ id) = (id ⊗ R) (R ⊗ id) (id ⊗ R)` on `V ⊗ V ⊗ V` (the Yang–Baxter
+   equation; `id ⊗ R` is `lTensorAssoc ℂ V R`);
+2. `R (μ ⊗ μ) = (μ ⊗ μ) R`;
+3. `Tr₂ (R (id ⊗ μ)) = a b • id` and `Tr₂ (R⁻¹ (id ⊗ μ)) = a⁻¹ b • id`, where `Tr₂` is the
+   partial trace over the second tensor factor.
+
+See more: murakami-intro-volume-conjecture p.4
+Convention: Id ⊗ R acts on (V ⊗ V) ⊗ V through the associativity isomorphism of the tensor product; the non-zero scalars a, b are units of ℂ; R and μ are linear equivalences. -/
+structure EnhancedYangBaxterOperator (V : Type*) [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] where
+  /-- The `R`-matrix, a linear automorphism of `V ⊗ V`. -/
+  R : (V ⊗[ℂ] V) ≃ₗ[ℂ] (V ⊗[ℂ] V)
+  /-- The enhancement, a linear automorphism of `V`. -/
+  μ : V ≃ₗ[ℂ] V
+  /-- The first scalar, a non-zero complex number. -/
+  a : ℂˣ
+  /-- The second scalar, a non-zero complex number. -/
+  b : ℂˣ
+  yang_baxter : LinearMap.rTensor V R.toLinearMap ∘ₗ lTensorAssoc ℂ V R.toLinearMap ∘ₗ
+      LinearMap.rTensor V R.toLinearMap =
+    lTensorAssoc ℂ V R.toLinearMap ∘ₗ LinearMap.rTensor V R.toLinearMap ∘ₗ
+      lTensorAssoc ℂ V R.toLinearMap
+  comm : R.toLinearMap ∘ₗ TensorProduct.map μ.toLinearMap μ.toLinearMap =
+    TensorProduct.map μ.toLinearMap μ.toLinearMap ∘ₗ R.toLinearMap
+  trace_R : partialTraceRight ℂ V V (R.toLinearMap ∘ₗ LinearMap.lTensor V μ.toLinearMap) =
+    ((a : ℂ) * (b : ℂ)) • LinearMap.id
+  trace_R_symm : partialTraceRight ℂ V V
+      (R.symm.toLinearMap ∘ₗ LinearMap.lTensor V μ.toLinearMap) =
+    ((a : ℂ)⁻¹ * (b : ℂ)) • LinearMap.id</code></pre></details></div>
+<div class="recall"><p>The <em>invariant</em> of \(\beta\in B_n\) defined by \(E\) is \[T(\beta)=a^{-w(\beta)}b^{-n}\,\mathrm{tr}\bigl(\Phi(\beta)\circ\mu^{\otimes n}\bigr).\] Here \(w(\beta)\) is the exponent sum of \(\beta\), \(\Phi\) is the representation of \(B_n\) on \(V^{\otimes n}\) determined by \(E\), and \(\mathrm{tr}\) is the ordinary trace.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-murakami-intro-volume-conjecture">Murakami (2011)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B71d1db00">[1, Definition NH 2.5]</a></summary><div class="stmt exact"><p>Let \(V\) be a finite-dimensional complex vector space and let \(E=(R,\mu,a,b)\) be an enhanced Yang–Baxter operator on \(V\) <a class="ext" href="../index.html#B81184fae">[1, Definition NH 2.4]</a>. Let \(n\) be a natural number and let \(\beta\) be a braid on \(n\) strands.</p>
+<p>The <em>invariant</em> \(T(\beta)\) is the complex number given by the following formula.</p>
+\[ T(\beta)=a^{-w(\beta)}\,b^{-n}\,\mathrm{tr}\bigl(\Phi(\beta)\circ\mu^{\otimes n}\bigr). \]
+<p>Here \(w(\beta)\) is the exponent sum of \(\beta\), regarded as an integer. The map \(\Phi\) is the representation of the braid group \(B_n\) on \(V^{\otimes n}\) determined by \(E\) <a class="ref leanonly">YangBaxter.EnhancedYangBaxterOperator.braidRep</a>. The map \(\mu^{\otimes n}\) is the \(n\)-th tensor power of \(\mu\).</p>
+<p>The symbol \(\mathrm{tr}\) is the ordinary trace of endomorphisms of \(V^{\otimes n}\). The powers of \(a\) and \(b\) are integer powers of non-zero numbers.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>YangBaxter.EnhancedYangBaxterOperator.invariant</code> <span class="loc">Canon/YangBaxter/Invariant.lean:24–36</span></summary><pre><code>/-- The number `T_{(R, μ, a, b)} (β) = a^{-w(β)} b^{-n} Tr (Φ (β) ∘ μ^{⊗ n})` attached by an
+enhanced Yang–Baxter operator to a braid `β` on `n` strands: `w(β)` is the exponent sum of `β`,
+`Φ` is the representation `braidRep` of `B_n` on `V^{⊗ n}`, `μ^{⊗ n}` is the `n`-th tensor power
+of `μ`, and `Tr` is the trace of endomorphisms of `V^{⊗ n}`.
+
+See more: murakami-intro-volume-conjecture p.5
+Convention: the trace is the ordinary trace on End(V^{⊗n}); it equals the iterated partial trace Tr_1(Tr_2(⋯Tr_n(·)⋯)) of the source. -/
+noncomputable def invariant (E : EnhancedYangBaxterOperator V) {n : ℕ} (β : Braid.BraidGroup n) :
+    ℂ :=
+  (E.a : ℂ) ^ (-Multiplicative.toAdd (Braid.BraidGroup.exponentSum n β)) * (E.b : ℂ) ^ (-(n : ℤ)) *
+    LinearMap.trace ℂ (⨂[ℂ]^n V)
+      ((E.braidRep n β : Module.End ℂ (⨂[ℂ]^n V)) ∘ₗ
+        PiTensorProduct.map fun _ : Fin n =&gt; E.μ.toLinearMap)</code></pre></details></div>
+<p><em>Ribbon structures.</em> In a braided monoidal category the braiding is \(c_{X,Y}\colon X\otimes Y\to Y\otimes X\), and \(X^*\) denotes the right dual of \(X\). The composite \(g\circ f\) means first \(f\), then \(g\). A category is rigid when it has duals on both sides.</p>
+<div class="recall"><p>Let \(\mathcal C\) be a braided monoidal category with right duals. An automorphism \(\theta\) of its identity functor is a <em>ribbon structure</em> when it satisfies the balancing condition <a class="ext" href="../index.html#Bde726037">[1, Definition NH 3.17]</a> \[\theta_{X\otimes Y}=(\theta_X\otimes\theta_Y)\circ c_{Y,X}\circ c_{X,Y}\] and is compatible with duals, \((\theta_X)^*=\theta_{X^*}\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 233.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B468dfa93">[1, Definition NH 3.18]</a></summary><div class="stmt exact"><p>Fix universe levels. Let \(\mathcal C\) be a monoidal, braided category with right duals, and let \(\theta\) be a natural isomorphism from the identity functor to itself. Write \(X^*\) for the right dual of \(X\).</p>
+<p>The family \(\theta\) is a <em>ribbon structure</em> when two conditions hold. First, \(\theta\) is a twist in the sense of <a class="ext" href="../index.html#Bde726037">[1, Definition NH 3.17]</a>.</p>
+<p>Second, for every object \(X\), the right adjoint mate \((\theta_X)^*\) of \(\theta_X\) equals \(\theta_{X^*}\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TensorCat.IsRibbon</code> <span class="loc">Canon/TensorCat/Ribbon.lean:44–50</span></summary><pre><code>/-- A twist `θ` on a braided monoidal category with duals is a ribbon structure when the dual
+morphism of `θ_X` is the component of `θ` at the dual object: `(θ_X)^* = θ_{X^*}`.
+
+See more: egno-tensor-categories p.233 -/
+def IsRibbon {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+    [RightRigidCategory C] (θ : 𝟭 C ≅ 𝟭 C) : Prop :=
+  IsTwist θ ∧ ∀ X : C, let f := θ.hom.app X; rightAdjointMate f = θ.hom.app Xᘁ</code></pre></details></div>
+<div class="recall"><p>A <em>ribbon functor</em> from \(\theta\) to \(\theta'\) is a functor \(F\) with a braided monoidal structure such that \(\theta\) and \(\theta'\) are ribbon structures and \(F(\theta_X)=\theta'_{F(X)}\) for every \(X\) <a class="ext" href="../index.html#B74ca7505">[1, Definition NH 3.19]</a>. The last condition does not involve the braided structure of \(F\), which is nevertheless part of the data.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 233.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba6f03f85">[1, Definition NH 3.20]</a></summary><div class="stmt exact"><p>Fix universe levels. Let \(\mathcal C\) and \(\mathcal D\) be monoidal, braided categories with right duals. Let \(F\colon\mathcal C\to\mathcal D\) be a functor equipped with a braided monoidal structure.</p>
+<p>Let \(\theta\) and \(\theta'\) be natural isomorphisms from the identity functors of \(\mathcal C\) and \(\mathcal D\) to themselves. The functor \(F\) is a <em>ribbon functor</em> for \(\theta\) and \(\theta'\) when three conditions hold.</p>
+<ol><li>The family \(\theta\) is a ribbon structure in the sense of <a class="ext" href="../index.html#B468dfa93">[1, Definition NH 3.18]</a>.</li>
+<li>The family \(\theta'\) is a ribbon structure.</li>
+<li>The functor \(F\) preserves the twist, in the sense of <a class="ext" href="../index.html#B74ca7505">[1, Definition NH 3.19]</a>.</li></ol>
+<p>So the notion is false if either family is not a ribbon structure.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TensorCat.IsRibbonFunctor</code> <span class="loc">Canon/TensorCat/Ribbon.lean:106–118</span></summary><pre><code>/-- A braided monoidal functor `F : C ⥤ D` between ribbon categories, that is, braided monoidal
+categories with duals and ribbon structures `θ` and `θ'`, is a ribbon functor (it preserves the
+ribbon structure) when it carries the twist of every object to the twist of its image:
+`F(θ_X) = θ'_{F(X)}`.
+
+Convention: the ribbon structures of the two categories are the arguments `θ` and `θ'`; that both are ribbon structures is part of the notion, which is therefore false when one of them is not a ribbon structure.
+
+See more: egno-tensor-categories p.233 -/
+def IsRibbonFunctor {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+    [RightRigidCategory C] {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
+    [BraidedCategory D] [RightRigidCategory D] (F : C ⥤ D) [F.Braided] (θ : 𝟭 C ≅ 𝟭 C)
+    (θ' : 𝟭 D ≅ 𝟭 D) : Prop :=
+  IsRibbon θ ∧ IsRibbon θ' ∧ PreservesTwist F θ θ'</code></pre></details></div>
+<p><em>Framed tangles.</em> A tangle consists of disjoint smooth arcs and circles in a box, the arcs ending on a line in the bottom face or a line in the top face <a class="ext" href="../index.html#B640c6f21">[1, Definition NH 3.1]</a>.</p>
+<div class="recall"><p>A <em>framed tangle</em> is a tangle in a box with a smooth vector field along each component that is nowhere tangent to it. At both ends of every arc the framing vector is \((0,-1,0)\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 233; <a class="lit" href="#lit-le-murakami-universal-vk-arxiv">Le and Murakami (1994)</a>, p. 5; <a class="lit" href="#lit-bar-natan-le-thurston-wheels">Bar-Natan, Le and Thurston (2003)</a>, p. 12.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bbf571b1d">[1, Definition NH 3.2]</a></summary><div class="stmt exact"><p>Let \(a\) and \(c\) be natural numbers. A <em>framed tangle</em> with \(a\) arcs and \(c\) circles is a structure that extends a tangle in a box in the sense of <a class="ext" href="../index.html#B640c6f21">[1, Definition NH 3.1]</a>. It has all fields of that structure and the following further fields.</p>
+<ol><li>For each arc \(i\) and real \(t\) a vector \(\mathrm{arcFrame}_i(t)\in\R^3\).</li>
+<li>For each circle \(j\) and real \(t\) a vector \(\mathrm{circleFrame}_j(t)\in\R^3\).</li>
+<li>For every arc \(i\), every \(t\in[0,1]\) and every real \(\lambda\), \(\mathrm{arcFrame}_i(t)\ne\lambda\cdot\mathrm{arc}_i'(t)\).</li>
+<li>For every arc \(i\), \(\mathrm{arcFrame}_i(0)=(0,-1,0)\).</li>
+<li>For every arc \(i\), \(\mathrm{arcFrame}_i(1)=(0,-1,0)\).</li>
+<li>Every \(\mathrm{arcFrame}_i\) is smooth.</li>
+<li>For every circle \(j\), every real \(t\) and every real \(\lambda\), \(\mathrm{circleFrame}_j(t)\ne\lambda\cdot\mathrm{circle}_j'(t)\).</li>
+<li>Every \(\mathrm{circleFrame}_j\) has period \(1\).</li>
+<li>Every \(\mathrm{circleFrame}_j\) is smooth.</li></ol>
+<p>Because \(\lambda=0\) is allowed, the framing vector never vanishes. The ribbon of a component is the band swept out by the component and its framing.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>FramedTangleB</code> <span class="loc">Canon/Tangle/Framed.lean:13–53</span></summary><pre><code>/-- A framed tangle with `a` interval components and `c` circle components: a parametrised tangle
+in its box together with a framing, that is, a smooth
+vector field along every component which is nowhere tangent to it, so that it represents a
+nowhere-vanishing section of the normal bundle, and which is the vector `(0, -1, 0)` at both end
+points of every arc.
+
+The framing is given in the parametrisation: `arcFrame i t` is the framing vector at the point
+`arc i t` and `circleFrame j t` the one at `circle j t`. Being nowhere tangent is expressed by
+saying that the framing vector is never a real multiple of the velocity vector; the multiple
+zero is included, so the framing vector never vanishes. Along a closed component the field is
+`1`-periodic, like the component, and along an arc it is the restriction to the parameter
+interval of a smooth map on `ℝ`.
+
+The framed tangle is a parametrised tangle in the sense of Etingof, Gelaki, Nikshych and Ostrik
+together with the ribbons along its components: the ribbon of a component is the band swept out by
+it and its framing, oriented by the direction of the component, that of the increasing parameter,
+and by the framing. At the faces all ribbons show the same side, so that ribbons of stacked
+tangles glue. The arcs may meet the faces at any angle, as in that definition of a tangle and as
+in the framed tangles of Bar-Natan, Le and Thurston; since `(0, -1, 0)` is not tangent to an arc
+at its end points, no arc leaves or reaches a face in the direction of the `y`-axis. Every framed
+tangle is isotopic with fixed end points to one which is vertical at its end points. Isotopy is a
+relation on framed tangles, `FramedTangleB.FixedEndIsotopic` and
+`FramedTangleB.FreeEndIsotopic`.
+
+See more: egno-tensor-categories p.233
+See more: le-murakami-universal-vk-arxiv p.5
+See more: bar-natan-le-thurston-wheels p.12
+Convention: ribbons as nowhere-tangent fields; end vector Le–Murakami's (0,-1,0), the negative of Bar-Natan–Le–Thurston's (sources differ; EGNO fixes none); ends at any angle as in EGNO and Bar-Natan–Le–Thurston, not orthogonal as Le–Murakami's, and each class contains one of theirs (proved).
+-/
+structure FramedTangleB (a c : ℕ) extends TangleB a c where
+  /-- The framing vector at the point of parameter `t` of the `i`-th arc. -/
+  arcFrame (i : Fin a) (t : ℝ) : ℝ × ℝ × ℝ
+  /-- The framing vector at the point of parameter `t` of the `j`-th closed component. -/
+  circleFrame (j : Fin c) (t : ℝ) : ℝ × ℝ × ℝ
+  arcFrame_not_tangent : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, ∀ c : ℝ, arcFrame i t ≠ c • deriv (arc i) t
+  arcFrame_zero : ∀ i, arcFrame i 0 = (0, -1, 0)
+  arcFrame_one : ∀ i, arcFrame i 1 = (0, -1, 0)
+  arcFrame_contDiff : ∀ i, ContDiff ℝ ∞ (arcFrame i)
+  circleFrame_not_tangent : ∀ j t, ∀ c : ℝ, circleFrame j t ≠ c • deriv (circle j) t
+  circleFrame_periodic : ∀ j, Function.Periodic (circleFrame j) 1
+  circleFrame_contDiff : ∀ j, ContDiff ℝ ∞ (circleFrame j)</code></pre></details></div>
+<div class="recall"><p>The objects of the <em>category of framed tangles</em> \(\mathcal{FT}\) are words in two letters, one for a strand directed upwards and one for a strand directed downwards. Its morphisms are classes of framed tangles with the given bottom and top words, up to isotopy with free ends <a class="ext" href="../index.html#B2fe32a32">[1, Definition NH 3.3]</a>. In \(g\circ f\) a member of \(g\) is placed on top of a member of \(f\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-le-murakami-universal-vk">Le and Murakami (1996)</a>, p. 5; <a class="lit" href="#lit-le-murakami-universal-vk">Le and Murakami (1996)</a>, p. 6; <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 233.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bae680f47">[1, Definition NH 3.5]</a></summary><div class="stmt exact"><p>The <em>category of framed tangles</em> \(\mathcal{FT}\) is a small category defined as follows. Its objects are lists of booleans, where \(\texttt{true}\) is a strand directed downwards and \(\texttt{false}\) a strand directed upwards.</p>
+<p>The morphisms from \(v\) to \(w\) are the elements of the set of <a class="ext" href="../index.html#B2fe32a32">[1, Definition NH 3.3]</a>. The identity of \(v\) is the class of the vertical strands on \(v\) of <a class="ref leanonly">TangleB.FramedHom.strands</a>.</p>
+<p>The composite of \(f\colon v\to w\) and \(g\colon w\to x\), written \(g\circ f\), is \(\mathrm{comp}(f,g)\) of <a class="ext" href="../index.html#B0d3440dc">[1, Definition NH 3.4]</a>. It is the class of a member of \(g\) put on top of a member of \(f\).</p>
+<p>The identity laws and associativity are verified.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.FT</code> <span class="loc">Canon/Tangle/FramedCategory.lean:16–36</span></summary><pre><code>/-- The category `FT` of framed tangles. Its objects are the words in the two signs, `true`
+for a strand directed downwards. The morphisms from `v` to `w` are the classes, up to isotopy
+with free ends, of the framed oriented tangles with bottom word `v` and top word `w`
+(`TangleB.FramedHom v w`). The identity of `v` is the class of the vertical strands on `v` with
+the blackboard framing (`TangleB.FramedHom.strands`). The composite `f ≫ g` is the class of a
+member of `g` put on top of a member of `f` (`TangleB.FramedHom.comp`): there is exactly one such
+class (`TangleB.FramedHom.existsUnique_isComp`), so the composite does not depend on the members.
+
+See more: le-murakami-universal-vk p.5
+See more: le-murakami-universal-vk p.6
+See more: egno-tensor-categories p.233
+Convention: of the several notions that the pages define this one is the category; its tensor product, braiding and twist are notions apart (`FT.monoidalCategory` and so on); `false` is upwards, as Le–Murakami's -; their end vector `(0, -1, 0)` is taken, a quarter turn from `(1, 0, 0)`: an isomorphic category.
+-/
+noncomputable def FT : Cat.{0, 0} :=
+  @Cat.of (List Bool)
+    { Hom := fun v w =&gt; FramedHom v w
+      id := fun v =&gt; FramedHom.strands v
+      comp := fun f g =&gt; FramedHom.comp f g
+      id_comp := FramedHom.strands_comp
+      comp_id := FramedHom.comp_strands
+      assoc := FramedHom.comp_assoc }</code></pre></details></div>
+<div class="recall"><p>The <em>twist</em> \(\theta^{\mathcal{FT}}\) is given on the downward letter by a straight ribbon with one full turn, and on the upward letter by the dual of that class. On a longer word it is the double crossing of the first strand with the others, followed by the twists of the two parts side by side.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 233.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B23a8eb74">[1, Definition NH 3.16]</a></summary><div class="stmt exact"><p>The <em>twist of framed tangles</em> \(\theta^{\mathcal{FT}}\) is the natural isomorphism of <a class="ext" href="../index.html#B078725d8">[1, Definition NH 3.14]</a>, regarded as a twist of the braiding of \(\mathcal{FT}\).</p>
+<p>Its component at \([\texttt{true}]\) is the class of the straight ribbon with one full turn of <a class="ext" href="../index.html#Bb55d6def">[1, Definition NH 3.7]</a>. Its component at \([\texttt{false}]\) is the dual of that class.</p>
+<p>Its component at a word \(s::v\) is the double crossing of the first strand with the others. This is followed by the components at \([s]\) and at \(v\) side by side.</p>
+<p>The definition packages the natural isomorphism with the proof of <a class="ext" href="../index.html#Bd23362b6">[1, Lemma NH 3.15]</a> that it is a twist.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.FT.twist</code> <span class="loc">Canon/Tangle/FramedRibbon.lean:104–118</span></summary><pre><code>/-- The twist of the category of framed tangles: the twist, for the braiding
+`TangleB.FT.braidedCategory`, whose component at the one-letter word `[true]` is the class of the
+straight ribbon with one full turn (`FramedTangleB.fullTwist`). Its component at `[false]` is the
+dual of that class, and its component at a word `s :: v` is the double crossing of the first
+strand with the others followed by the components at `[s]` and at `v` side by side
+(`TangleB.FT.twistHom`). It is given as an element of the set of the automorphisms `θ` of the
+identity functor that satisfy the balancing law `θ_{X ⊗ Y} = (θ_X ⊗ θ_Y) ∘ c_{Y,X} ∘ c_{X,Y}`
+for all words `X` and `Y` (`TangleB.FT.isTwist_twistIso`).
+
+See more: egno-tensor-categories p.233
+Convention: the source's double twist is two half twists, that is one full turn of the framing, right-handed as in `FramedTangleB.fullTwist`; this is the direction that is balanced with the braiding in which the strand from the bottom left crosses in front.
+-/
+noncomputable def twist : 𝟭 FT ≅ 𝟭 FT :=
+  (⟨twistIso, isTwist_twistIso⟩ :
+    {θ : 𝟭 FT ≅ 𝟭 FT // @TensorCat.IsTwist FT _ _ braidedCategory θ}).1</code></pre></details></div>
+<p><em>Ribbon diagrams.</em> Let \(k\) be a commutative ring. A <em>\(k\)-linear ribbon category</em> is a \(k\)-linear, braided monoidal category with right duals whose tensor product is \(k\)-bilinear on morphisms, equipped with a ribbon structure \(\theta\). Linearity includes an additive group structure on morphisms; direct sums of objects are not required. A <em>boundary</em> is a finite set of framed, coloured and directed points of the open square <a class="ext" href="../index.html#B82e514fb">[1, Definition NH 3.31]</a>. We write \(+\) for the upward direction.</p>
+<div class="recall"><p>A <em>ribbon diagram</em> from a boundary \(A\) to a boundary \(B\) is a coloured ribbon graph <a class="ext" href="../index.html#B40d27d0e">[1, Definition NH 3.33]</a> embedded in the cube. Its ribbons are given by smooth core curves with framings and its coupons by smooth embedded squares, along which the height increases from the bottom base to the top base. Ribbons meet coupons only where they are attached. The free ends match the points of \(A\) on the bottom face and of \(B\) on the top face in position, framing, colour and direction; everything else lies in the open cube.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cooke-excision-skein-categories">Cooke (2023)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B952e2cfb">[1, Definition NH 3.42]</a></summary><div class="stmt exact"><p>Fix universe levels \(v\) and \(u\). Let \(\mathcal C\) be a monoidal category with right duals, with objects in universe \(u\) and morphisms in universe \(v\). Let \(A\) and \(B\) be boundaries with colours in the objects of \(\mathcal C\) <a class="ext" href="../index.html#B82e514fb">[1, Definition NH 3.31]</a>.</p>
+<p>A base \((r,e)\) of the ribbon graph is <em>free</em> if the ribbon \(r\) is not annular and \((r,e)\) is an entry of no list <code>legs</code>\((c,\tau)\).</p>
+<p>For a point \(q\in\R^3\) write \(q_x,q_y,q_t\) for its coordinates. A <em>ribbon diagram</em> from \(A\) to \(B\) consists of the following data and conditions.</p>
+<ol>
+<li><p>A ribbon graph <code>graph</code> <a class="ext" href="../index.html#B40d27d0e">[1, Definition NH 3.33]</a>.</p></li>
+<li><p>A colouring of <code>graph</code> by \(\mathcal C\), written <code>colouring</code>. In what follows, <code>colouring.ribbon</code>\((r)\) is the colour of the ribbon \(r\) and <code>colouring.coupon</code>\((c)\) is the colour of the coupon \(c\), a morphism of \(\mathcal C\).</p></li>
+<li><p>For each ribbon \(r\) a map \(S_r\colon\R\to\R^3\), the core curve, and a map \(N_r\colon\R\to\R^3\), the framing. For each coupon \(c\) a map \(P_c\colon\R^2\to\R^3\), the plaque.</p></li>
+<li><p>Each \(S_r\), each \(N_r\) and each \(P_c\) is infinitely differentiable.</p></li>
+<li><p>For every ribbon \(r\) and every \(s\in[0,1]\), the derivative \(S_r'(s)\) and the vector \(N_r(s)\) are linearly independent over \(\R\).</p></li>
+<li><p>For every coupon \(c\) and every \(q\) in the closed unit square <a class="ext" href="../index.html#B5690aa81">[1, Definition NH 3.27]</a>, the derivative of \(P_c\) at \(q\) is injective.</p></li>
+<li><p>For every coupon \(c\) and every such \(q\), the third coordinate of the image of \((0,1)\) under the derivative of \(P_c\) at \(q\) is positive.</p></li>
+<li><p>If the ribbon \(r\) is annular, then \(S_r\) and \(N_r\) have period \(1\).</p></li>
+<li><p>Let \(r,r'\) be ribbons and \(s,s'\in[0,1]\) with \(S_r(s)=S_{r'}(s')\). Then \(r=r'\), and either \(s=s'\), or \(r\) is annular and \(|s-s'|=1\).</p></li>
+<li><p>Let \(c,c'\) be coupons and \(q,q'\) points of the closed unit square with \(P_c(q)=P_{c'}(q')\). Then \(c=c'\) and \(q=q'\).</p></li>
+<li><p>Let \(r\) be a ribbon, \(c\) a coupon, \(s\in[0,1]\) and \(q\) a point of the closed unit square with \(S_r(s)=P_c(q)\). Then there are Booleans \(e\) and \(\tau\) such that \((r,e)\) is an entry of <code>legs</code>\((c,\tau)\), \(s=\operatorname{lev}(e)\) and the second coordinate of \(q\) is \(\operatorname{lev}(\tau)\).</p></li>
+<li><p>For every coupon \(c\) and Boolean \(\tau\) there is a list \(x_1&lt;\dots&lt;x_k\) of real numbers in \((0,1)\) with the following property. The list <code>legs</code>\((c,\tau)\) has \(k\) entries, and its \(i\)-th entry \((r,e)\) satisfies the attachment condition <a class="ext" href="../index.html#B2eb96baa">[1, Definition NH 3.40]</a> for \(\gamma=S_r\), \(\nu=N_r\), \(\kappa=P_c\), the end \(e\), the base \(\tau\) and \(x=x_i\).</p></li>
+<li><p>Let \(r\) be a ribbon and \(s\in[0,1]\). Suppose that for every \(e\) with \((r,e)\) free, \(s\neq\operatorname{lev}(e)\). Then \(S_r(s)\) lies in the open unit cube <a class="ext" href="../index.html#B9d503384">[1, Definition NH 3.29]</a>.</p></li>
+<li><p>For every coupon \(c\) and every \(q\) in the closed unit square, \(P_c(q)\) lies in the open unit cube.</p></li>
+<li><p>For every \(\tau\) and every quadruple \(a\) of \(A\) (if \(\tau=\texttt{false}\)) or of \(B\) (if \(\tau=\texttt{true}\)), there is a free base \((r,e)\) with \(S_r(\operatorname{lev}(e))=(p_1,p_2,\operatorname{lev}(\tau))\), where \(p\) is the position of \(a\).</p></li>
+<li><p>For every free base \((r,e)\) there are a Boolean \(\tau\) and a quadruple \(a\) of \(A\) (if \(\tau=\texttt{false}\)) or of \(B\) (if \(\tau=\texttt{true}\)) such that the following three statements hold. The colour of \(r\) is the colour of \(a\). The direction of \(a\) equals the Boolean <a class="ref leanonly">RibbonGraphB.upward</a> of \((r,e)\) and \(\tau\). The curve \(S_r\) with framing \(N_r\) ends vertically by its end \(e\) at the position and framing vector of \(a\) on the face \(\tau\) <a class="ext" href="../index.html#Bd0a73883">[1, Definition NH 3.41]</a>.</p></li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>RibbonGraphB.Diagram</code> <span class="loc">Canon/RibbonGraph/Diagram.lean:64–124</span></summary><pre><code>/-- A `C`-coloured ribbon diagram over the square `[0, 1]²`, with bottom `A` and top `B`: a
+`C`-coloured ribbon graph embedded in the cube `[0, 1]² × [0, 1]`, with points `(x, y, t)` of
+height `t`.
+
+The ribbon `r` is the restriction to `[0, 1]` of the smooth curve `strand r`, from its bottom
+base at `0` to its top base at `1`, with the smooth vector field `framing r`, nowhere tangent to
+the curve. For an annulus both have period `1`. The coupon `c` is the restriction to the unit
+square of the smooth immersion `plaque c`, from its bottom base `plaque c (x, 0)` to its top
+base `plaque c (x, 1)`.
+
+* Distinct parameters give distinct points, except the two ends of an annulus. A ribbon meets a
+  coupon only where a base of it is attached to a base of the coupon; the attached bases sit
+  along that base in the order of `legs`, each as in `RibbonGraphB.IsLegAt`.
+* The free bases lie on the bottom and top faces, exactly at the points of `A` and `B`, each
+  with the colour, framing and direction of its point; all else lies in the open cube.
+
+See more: cooke-excision-skein-categories p.5
+Convention: a ribbon is its core curve with normals to the band on its front side, continuing a coupon's front; maps are restrictions of smooth maps of the line or plane; along an upward coupon height grows from bottom to top base; near a free base a ribbon is vertical, and its point is + when it points up. -/
+structure Diagram (A B : Boundary C) where
+  /-- The ribbon graph that is embedded. -/
+  graph : RibbonGraphB
+  /-- Its colouring. -/
+  colouring : graph.Colouring C
+  /-- The core curves of the ribbons. -/
+  strand (r : Fin graph.ribbons) (s : ℝ) : ℝ × ℝ × ℝ
+  /-- The framing vectors along the ribbons. -/
+  framing (r : Fin graph.ribbons) (s : ℝ) : ℝ × ℝ × ℝ
+  /-- The squares of the coupons. -/
+  plaque (c : Fin graph.coupons) (q : ℝ × ℝ) : ℝ × ℝ × ℝ
+  boundary_covered : ∀ top, ∀ a ∈ (if top then B else A).pts, ∃ b : Fin graph.ribbons × Bool,
+    graph.IsFree b ∧ strand b.1 (level b.2) = (a.1.1, a.1.2, level top)
+  plaque_upward (c : Fin graph.coupons) (q : ℝ × ℝ) (hq : q ∈ unitSquare) :
+    0 &lt; (fderiv ℝ (plaque c) q (0, 1)).2.2
+  strand_contDiff (r : Fin graph.ribbons) : ContDiff ℝ ∞ (strand r)
+  framing_contDiff (r : Fin graph.ribbons) : ContDiff ℝ ∞ (framing r)
+  plaque_contDiff (c : Fin graph.coupons) : ContDiff ℝ ∞ (plaque c)
+  framing_independent (r : Fin graph.ribbons) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
+    LinearIndependent ℝ ![deriv (strand r) s, framing r s]
+  plaque_immersion (c : Fin graph.coupons) (q : ℝ × ℝ) (hq : q ∈ unitSquare) :
+    Function.Injective (fderiv ℝ (plaque c) q)
+  annular_periodic (r : Fin graph.ribbons) (hr : graph.annular r = true) :
+    Function.Periodic (strand r) 1 ∧ Function.Periodic (framing r) 1
+  strand_injective (r r' : Fin graph.ribbons) (s s' : ℝ) (hs : s ∈ Icc (0 : ℝ) 1)
+    (hs' : s' ∈ Icc (0 : ℝ) 1) (h : strand r s = strand r' s') :
+    r = r' ∧ (s = s' ∨ graph.annular r = true ∧ |s - s'| = 1)
+  plaque_injective (c c' : Fin graph.coupons) (q q' : ℝ × ℝ) (hq : q ∈ unitSquare)
+    (hq' : q' ∈ unitSquare) (h : plaque c q = plaque c' q') : c = c' ∧ q = q'
+  strand_plaque (r : Fin graph.ribbons) (c : Fin graph.coupons) (s : ℝ) (q : ℝ × ℝ)
+    (hs : s ∈ Icc (0 : ℝ) 1) (hq : q ∈ unitSquare) (h : strand r s = plaque c q) :
+    ∃ e top, (r, e) ∈ graph.legs c top ∧ s = level e ∧ q.2 = level top
+  legs_attached (c : Fin graph.coupons) (top : Bool) :
+    ∃ xs : List ℝ, xs.SortedLT ∧ (∀ x ∈ xs, x ∈ Ioo (0 : ℝ) 1) ∧
+      List.Forall₂ (fun b x =&gt; IsLegAt (strand b.1) (framing b.1) (plaque c) b.2 top x)
+        (graph.legs c top) xs
+  strand_mem_openCube (r : Fin graph.ribbons) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1)
+    (h : ∀ e, graph.IsFree (r, e) → s ≠ level e) : strand r s ∈ openCube
+  plaque_mem_openCube (c : Fin graph.coupons) (q : ℝ × ℝ) (hq : q ∈ unitSquare) :
+    plaque c q ∈ openCube
+  free_end (b : Fin graph.ribbons × Bool) (hb : graph.IsFree b) :
+    ∃ top, ∃ a ∈ (if top then B else A).pts, colouring.ribbon b.1 = a.2.2.1 ∧
+      a.2.2.2 = graph.upward b top ∧ IsVerticalEnd (strand b.1) (framing b.1) b.2 top a.1 a.2.1</code></pre></details></div>
+<div class="recall"><p>The category \(\mathrm{Rib}_k(\mathcal V)\) has boundaries coloured by \(\mathcal V\) as objects and finite \(k\)-linear combinations of classes of ribbon diagrams as morphisms. Composition extends stacking bilinearly, with the first diagram below the second.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cooke-excision-skein-categories">Cooke (2023)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B923462c8">[1, Definition NH 3.47]</a></summary><div class="stmt exact"><p>Fix universe levels \(w\), \(v\) and \(u\). Let \(k\) be a commutative ring in universe \(w\). Let \(\mathcal C\) be a monoidal category with right duals.</p>
+<p>The category \(\mathrm{Rib}_k(\mathcal C)\) of <em>coloured ribbon diagrams over the square</em> is the following category.</p>
+<ol>
+<li><p>Its objects are the boundaries with colours in \(\mathcal C\) <a class="ext" href="../index.html#B82e514fb">[1, Definition NH 3.31]</a>.</p></li>
+<li><p>Its morphisms from \(A\) to \(B\) are the elements of the type of finite linear combinations <a class="ext" href="../index.html#B135db189">[1, Definition NH 3.46]</a>.</p></li>
+<li><p>The identity of \(A\) is <code>RibbonCat.idHom</code>, which the library describes as the class of the diagrams of vertical ribbons over the points of \(A\).</p></li>
+<li><p>The composite of \(f\) followed by \(g\) is <code>RibbonCat.stackHom</code>, which the library describes as the bilinear extension of stacking, with \(f\) below \(g\).</p></li>
+</ol>
+<p>The proofs of the left identity law, the right identity law and associativity are part of the definition. The category has objects in universe \(u\) and morphisms in universe \(\max(u,v,w)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>RibbonGraphB.RibbonCat</code> <span class="loc">Canon/RibbonGraph/Category.lean:179–201</span></summary><pre><code>/-- The category of `C`-coloured ribbon diagrams over the square `[0, 1]²`, with coefficients in
+`k`. Its objects are the boundaries: the finite sets of framed points of the square, coloured by
+objects of `C` and directed. The morphisms from `A` to `B` are the finite linear combinations,
+with coefficients in `k`, of isomorphism classes of coloured ribbon diagrams with bottom `A` and
+top `B`; an isotopy between two diagrams fixes the bottom and the top, and may slide a ribbon along
+the base of its coupon and bend it away from the coupon. The identity of an object is the class of
+the diagrams of vertical ribbons over its points, which have the colours, the framings and the
+directions of the points. The composition is bilinear, and the composite of two diagrams is the
+class of their stacks: the first retracted to the lower half of the cube and the second to the upper
+half, with the ribbons that end on the common boundary merged.
+
+See more: cooke-excision-skein-categories p.5
+Convention: the composite `f ≫ g` is the composite written g ∘ f in the source, in which the diagrams of f lie below those of g; the surface is the square, and the colours need only form a monoidal category with right duals. -/
+def RibbonCat (k : Type w) [CommRing k] (C : Type u) [Category.{v} C] [MonoidalCategory C]
+    [RightRigidCategory C] : Cat.{max u v w, u} where
+  α := Boundary C
+  str :=
+    { Hom := fun A B =&gt; RibbonCat.Hom k A B
+      id := fun A =&gt; RibbonCat.idHom k A
+      comp := fun f g =&gt; RibbonCat.stackHom k f g
+      id_comp := fun f =&gt; RibbonCat.stackHom_idHom_left k f
+      comp_id := fun f =&gt; RibbonCat.stackHom_idHom_right k f
+      assoc := fun f g h =&gt; RibbonCat.stackHom_assoc k f g h }</code></pre></details></div>
+<div class="recall"><p>The morphism \([D]\) of a ribbon diagram \(D\) is the linear combination with coefficient \(1\) at the isomorphism class of \(D\) and \(0\) at every other class.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cooke-excision-skein-categories">Cooke (2023)</a>, p. 5.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B540f4b11">[1, Definition NH 3.50]</a></summary><div class="stmt exact"><p>Fix universe levels \(w\), \(v\) and \(u\). Let \(k\) be a commutative ring and let \(\mathcal C\) be a monoidal category with right duals. Let \(F\) be a ribbon diagram from \(A\) to \(B\) <a class="ext" href="../index.html#B952e2cfb">[1, Definition NH 3.42]</a>.</p>
+<p>The <em>morphism of the diagram</em> \(F\), written \([F]\), is a morphism from \(A\) to \(B\) in \(\mathrm{Rib}_k(\mathcal C)\) <a class="ext" href="../index.html#B923462c8">[1, Definition NH 3.47]</a>. It is the finitely supported function that takes the value \(1\) at the isomorphism class of \(F\) <a class="ref leanonly">RibbonGraphB.Diagram.Isomorphic</a> and the value \(0\) at every other class.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>RibbonGraphB.Diagram.hom</code> <span class="loc">Canon/RibbonGraph/Hom.lean:33–44</span></summary><pre><code>/-- The morphism from `A` to `B`, in the category of `C`-coloured ribbon diagrams over the square
+with coefficients in `k`, that is given by one diagram `F` with bottom `A` and top `B`: the
+linear combination of isomorphism classes of diagrams which has the class of `F` with
+coefficient `1` and no other term. Isomorphic diagrams give the same morphism, and every morphism
+of the category is a finite linear combination, with coefficients in `k`, of morphisms of this
+kind.
+
+See more: cooke-excision-skein-categories p.5
+Convention: the surface is the square, as in `RibbonGraphB.RibbonCat`; a diagram is read as the linear combination with this one term and coefficient 1, as the source does when it calls a diagram of vertical ribbons the identity morphism and a stack of two diagrams their composite. -/
+def Diagram.hom {A B : Boundary C} (F : Diagram A B) :
+    @Quiver.Hom (RibbonCat k C) _ A B :=
+  Finsupp.single (Quot.mk _ F) 1</code></pre></details></div>
+<div class="recall"><p>The <em>twist</em> \(\theta^{\mathrm{Rib}}\) at a boundary \(A\) is the class of the vertical ribbons over \(A\) making one full turn about the vertical axis through the centre of the square, from the first coordinate direction towards the second. During the motion the square shrinks to half its size, turns, and grows back.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cooke-excision-skein-categories">Cooke (2023)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6d635760">[1, Definition NH 3.49]</a></summary><div class="stmt exact"><p>Fix universe levels \(w\), \(v\) and \(u\). Let \(k\) be a commutative ring and let \(\mathcal C\) be a monoidal category with right duals. The <em>twist</em> \(\theta^{\mathrm{Rib}}\) of ribbon diagrams is a natural isomorphism from the identity functor of \(\mathrm{Rib}_k(\mathcal C)\) <a class="ext" href="../index.html#B923462c8">[1, Definition NH 3.47]</a> to itself.</p>
+<p>Its component at an object \(A\) is the isomorphism from \(A\) to \(A\) with the following two morphisms.</p>
+<ol>
+<li><p>The forward morphism is the morphism of tubes <a class="ext" href="../index.html#B11620576">[1, Definition NH 3.48]</a> for the family with one index, the boundary \(A\) and the path of blocks <code>Block.fullTurn</code>. The vertical ribbons over \(A\) make one full turn about the vertical axis through the centre of the square, from the first coordinate direction towards the second.</p></li>
+<li><p>The inverse morphism is the morphism of tubes for the same family and the reversed path \(t\mapsto\)<code>Block.fullTurn</code>\((1-t)\).</p></li>
+</ol>
+<p>The definition contains proofs that the two morphisms are mutually inverse and that the components are natural.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FurtherNotions.RibbonSquare.twist</code> <span class="loc">Canon/FurtherNotions/RibbonSquare/Ribbon.lean:90–110</span></summary><pre><code>variable (k C) in
+/-- The twist of the category of coloured ribbon diagrams over the square: twisted ribbons.
+
+The component `A ⟶ A` at an object is the class of the diagrams in which the vertical ribbons over
+`A` make one full turn together about the vertical axis through the centre of the square, from the
+first coordinate direction towards the second. It is the only twist that is drawn by diagrams with
+this full turn: see `FurtherNotions.RibbonSquare.isCrossingTwist_iff`.
+
+See more: cooke-excision-skein-categories p.6
+Convention: of the two senses of the turn this is the one that is compatible with the braiding in which the first factor passes in front. -/
+def twist : 𝟭 (RibbonCat k C) ≅ 𝟭 (RibbonCat k C) :=
+  NatIso.ofComponents
+    (fun A =&gt; ⟨tubeHom k (fun _ : Fin 1 =&gt; A) (fun _ =&gt; Block.fullTurn)
+        (exists_diagram_tubeFigure (fun _ =&gt; A) Block.isPath_fullTurn _ _
+          (RibbonCat.pts_fullTurn_zero A) (RibbonCat.pts_fullTurn_one A)),
+      tubeHom k (fun _ : Fin 1 =&gt; A) (fun _ t =&gt; Block.fullTurn (1 - t))
+        (exists_diagram_tubeFigure (fun _ =&gt; A) Block.isPath_fullTurn.rev _ _
+          (by rw [Block.rev_zero]; exact RibbonCat.pts_fullTurn_one A)
+          (by rw [Block.rev_one]; exact RibbonCat.pts_fullTurn_zero A)),
+      RibbonCat.stackHom_twistHom_twistInvHom k A, RibbonCat.stackHom_twistInvHom_twistHom k A⟩)
+    (fun f =&gt; RibbonCat.stackHom_twistHom k f)</code></pre></details></div>
+<div class="recall"><p>A diagram is the <em>elementary ribbon graph</em> of a coupon \(c\) when \(c\) is its only coupon and every ribbon joins the bottom base of \(c\) to the bottom face or its top base to the top face. All core curves and the coupon lie in one plane on which the first coordinate is constant. The second coordinate is constant along each core curve, and the framing is \((1,0,0)\) throughout.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cooke-excision-skein-categories">Cooke (2023)</a>, p. 6.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7233f254">[1, Definition NH 3.43]</a></summary><div class="stmt exact"><p>Let \(D\) be a ribbon diagram from \(A\) to \(B\) and let \(c\) be a coupon of \(D\) <a class="ext" href="../index.html#B952e2cfb">[1, Definition NH 3.42]</a>. Write \(S_r\), \(N_r\) and \(P_c\) for the core curve, the framing and the plaque.</p>
+<p>The diagram \(D\) is <em>the elementary ribbon graph of</em> \(c\) if the following three conditions hold.</p>
+<ol>
+<li><p>The diagram \(D\) has exactly one coupon.</p></li>
+<li><p>For every ribbon \(r\) there are Booleans \(e\) and \(\tau\) such that \((r,e)\) is an entry of <code>legs</code>\((c,\tau)\) and the third coordinate of \(S_r(\operatorname{lev}(\neg e))\) is \(\operatorname{lev}(\tau)\), using <a class="ext" href="../index.html#Bf8b4b1cd">[1, Definition NH 3.25]</a>. Here \(\neg e\) is the other Boolean.</p></li>
+<li><p>There is a real number \(x_0\) with two properties.</p>
+<p>First, for every ribbon \(r\) there is a real number \(y\) with the following property. For all \(s\in[0,1]\), the first coordinate of \(S_r(s)\) is \(x_0\) and the second is \(y\). Also \(N_r(s)=(1,0,0)\).</p>
+<p>Second, for every \(q\) in the closed unit square, the first coordinate of \(P_c(q)\) is \(x_0\).</p></li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>RibbonGraphB.Diagram.IsElementaryGraph</code> <span class="loc">Canon/RibbonGraph/ElementaryGraph.lean:27–44</span></summary><pre><code>/-- The ribbon diagram `D` over the square is the elementary ribbon graph of its coupon `c`: it
+is made of the coupon `c` and of straight vertical ribbons attached to the bases of `c`, and of
+nothing else. Every ribbon has one base on a base of the coupon and its other base on the face of
+the cube on that side: the ribbons on the bottom base of `c` end on the bottom face, those on the
+top base on the top face. The coupon and the ribbons lie in one plane of constant first
+coordinate, every ribbon is a vertical segment in it, and the ribbons are framed by the first
+coordinate direction: they are flat bands in the plane of the coupon, seen from their front side,
+without twists. The number of ribbons on each base and their directions are not restricted.
+
+See more: cooke-excision-skein-categories p.6
+Convention: the elementary ribbon graph of the theorem of Turaev cited in the source's Proposition 1.8: one coupon with straight vertical untwisted bands on its bases, any number of them and of any directions, in a plane of constant first coordinate seen from large first coordinate. -/
+def Diagram.IsElementaryGraph (D : Diagram A B) (c : Fin D.graph.coupons) : Prop :=
+  D.graph.coupons = 1 ∧
+    (∀ r : Fin D.graph.ribbons, ∃ e top, (r, e) ∈ D.graph.legs c top ∧
+      (D.strand r (level !e)).2.2 = level top) ∧
+    ∃ x₀ : ℝ, (∀ r : Fin D.graph.ribbons, ∃ y : ℝ, ∀ s ∈ Icc (0 : ℝ) 1,
+        (D.strand r s).1 = x₀ ∧ (D.strand r s).2.1 = y ∧ D.framing r s = (1, 0, 0)) ∧
+      ∀ q ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, (D.plaque c q).1 = x₀</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We begin with the two theorems on closed braids.</p>
+<div class="res theorem" id="r-Bcb801b33"><p class="rhead"><b>Theorem A <span class="alt">(Theorem NH 1.25)</span>.</b></p><div class="stmt"><p>Let \(n,m\ge1\), let \(\beta\in B_n\) and \(\beta'\in B_m\), and let \(L\) and \(L'\) be links in \(\mathbb R^3\) that are closures of \(\beta\) and \(\beta'\) respectively. The following are equivalent.</p><ol><li>The links \(L\) and \(L'\) have the same number of components, and \(L\sim L'\).</li><li>The braids are Markov equivalent, \((n,\beta)\approx(m,\beta')\).</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Murakami (2011), An introduction to the volume conjecture, Theorem 2.2, p. 3; Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants, Theorem (Markov [Mark, Bir1]), p. 30.</p><p class="firstp"><b>Remark.</b> As best we can tell, this theorem was first stated by Markov (1936) in <em>Über die freie Äquivalenz der geschlossenen Zöpfe</em>, with three moves, and the present version with two was announced by Weinberg (1939). The first complete proof is in Birman (1974), <em>Braids, Links, and Mapping Class Groups</em>.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p><strong>Markov's theorem.</strong> Let \(n,m,k,k'\) be natural numbers with \(1\le n\) and \(1\le m\). Let \(\beta\in B_n\) and \(\beta'\in B_m\).</p>
+<p>Let \(L\) be a parametrised link with \(k\) components in \(\R^3\) and \(L'\) one with \(k'\) components. Suppose that \(L\) is a closure of \(\beta\) and \(L'\) is a closure of \(\beta'\), in the sense of <a class="ext" href="../index.html#B5dddf511">[1, Definition NH 1.21]</a>.</p>
+<p>Then the following are equivalent. First, there is a proof \(h\) that \(k=k'\) with the following property. The link \(L\), regarded through \(h\) as a link with \(k'\) components, is equivalent to \(L'\) in the sense of <a class="ext" href="../index.html#Ba3ebd418">[1, Definition NH 1.9]</a>.</p>
+<p>Second, the pairs \((n,\beta)\) and \((m,\beta')\) are Markov equivalent, in the sense of <a class="ext" href="../index.html#Bc803192e">[1, Definition NH 1.5]</a>.</p></div><p class="src"><a href="../index.html#Bcb801b33">Open Theorem NH 1.25 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Braid.equivalent_closures_iff_markovEquiv_proved</code> <span class="loc">Canon/Braid/Markov/Proofs.lean:16–59</span></summary><pre><code>/-- Markov's theorem: let `β` be a braid on `n ≥ 1` strands and `β'` a braid on `m ≥ 1`
+strands, let the link `L` in `ℝ³` be a closure of `β` and let the link `L'` be a closure of
+`β'`. Then `L` and `L'` are equivalent as oriented links if and only if `β'` is obtained from
+`β` by finitely many Markov moves: conjugations, stabilisations and destabilisations.
+
+Route: the sources quote the theorem from Markov and Birman without proof; the proof here is the
+polygonal one. Markov moves keep the closure (`Braid.MarkovEquiv.exists_equivalent`): conjugate
+braids have isotopic closed braids, and a stabilisation is undone by an isotopy of the closed
+braid. Conversely (`Braid.markovEquiv_of_equivalent_closures`) the two closures are closed
+braids that are isotopic after a renumbering of the components, and the holonomy of a closed
+braid is the braid of its word (`Braid.IsClosedBraid.isHolonomyOf`). The proof keeps track of
+the components: the slots of a holonomy are labelled by the numbers of the components through
+them, the labelled holonomies of isotopic links that are braided about the axis are labelled
+Markov equivalent (`Braid.IsBraided.lMarkovEquiv_of_isotopic`), and forgetting the labels gives
+the Markov equivalence of the holonomies (`Braid.IsBraided.markovEquiv_of_isotopic`). Fine
+polygons inscribed in isotopic links are joined by slides of single vertices
+(`Reidemeister.exists_slideChain_of_isotopic`), and a fine polygon inscribed in a link that is
+braided about the axis is a positive embedded polygonal link whose labelled braid is labelled
+Markov equivalent to the labelled holonomy of the link
+(`Braid.IsBraided.exists_forall_lConjEquiv_inscribed`). The relation between positive
+embedded polygonal links of having labelled Markov equivalent labelled braids contains the
+slides between positive links and the stabilisations, a triangle move followed by a tooth
+(`Braid.LBraidsMarkovEquiv.of_stab`), so it is a Markov relation
+(`Braid.LBraidsMarkovEquiv.markovRel`); for such a relation all positive links obtained from a
+link by sawteeth on its negative edges are related (`PolyLink.Resolves.rel`), and a slide keeps
+this class (`PolyLink.MarkovRel.class_of_genericSlideStep`), so the ends of a chain of slides
+are related (`PolyLink.MarkovRel.of_slideChain_ofConfig`). Departures: the published proofs
+work with diagrams of closed braids and Reidemeister moves in the annulus, or with Birman's
+operations on polygonal links; here the braid of a positive polygonal link is the holonomy of
+the loop of configurations cut out by the half-planes bounded by the axis, conjugacy is homotopy
+of such loops (`Braid.IsLHolonomyOf.lConjEquiv_of_family`), and a stabilisation is recognised
+in the half-planes (`Braid.Holonomy.lStabEquiv_of_visible`,
+`Braid.FingerSlices.lStabEquiv_of_after`) instead of in a diagram; the labels are carried
+through all steps. -/
+theorem equivalent_closures_iff_markovEquiv_proved {n m k k' : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+    (β : BraidGroup n) (β' : BraidGroup m)
+    (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k)
+    (L' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k')
+    (hL : IsClosure β L) (hL' : IsClosure β' L') :
+    (∃ h : k = k', (h ▸ L).Equivalent L') ↔ MarkovEquiv ⟨n, β⟩ ⟨m, β'⟩ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>That the first statement implies the second is <a class="own" href="#r-B9cf5ab84">Proposition NH 1.81</a>, treated in Section 5. The converse rests on the step that closures of Markov equivalent braids have the same number of components and are equivalent as oriented links. That step is not set out here; Section 4 describes the results on individual moves that belong to it.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the two implications separately.</p>
+<p>Suppose first that there is an equality \(k=k'\) and that \(L\) is equivalent to \(L'\) through it.</p>
+<p>We substitute \(k'\) by \(k\), so that the equality becomes trivial and \(L\) and \(L'\) both have \(k\) components.</p>
+<p>Now \(1\le n\) and \(1\le m\), \(L\) is a closure of \(\beta\), \(L'\) is a closure of \(\beta'\), and \(L\sim L'\).</p>
+<p>By <a class="own" href="#r-B9cf5ab84">Proposition NH 1.81</a>, two braids whose closures are equivalent as oriented links are Markov equivalent.</p>
+<p>Hence \((n,\beta)\approx(m,\beta')\).</p>
+<p>Conversely, suppose that \((n,\beta)\approx(m,\beta')\).</p>
+<p>By <a class="ref leanonly">Braid.MarkovEquiv.exists_equivalent</a>, closures of Markov equivalent braids have the same number of components and are equivalent as oriented links.</p>
+<p>We apply it to the closures \(L\) of \(\beta\) and \(L'\) of \(\beta'\).</p>
+<p>It gives an equality \(k=k'\) through which \(L\) is equivalent to \(L'\), which is the first statement.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Braid/Markov/Proofs.lean:16–59</span></summary><pre><code> by
+  constructor
+  · rintro ⟨rfl, he⟩
+    exact markovEquiv_of_equivalent_closures hn hm hL hL' he
+  · exact fun h =&gt; h.exists_equivalent hL hL'</code></pre></details>
+<p><em>Remark.</em> Closures are oriented along the strands of the braid, which all run counterclockwise around the vertical axis, seen from above. The implication from links to braids in Theorem A <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a> would fail if orientations were ignored; non-invertible knots give examples.</p>
+<div class="res theorem" id="r-Bf091771d"><p class="rhead"><b>Theorem B <span class="alt">(Theorem NH 2.6)</span>.</b></p><div class="stmt"><p>Let \(E\) be an enhanced Yang–Baxter operator on a finite-dimensional complex vector space, and let \(T\) be its invariant. Let \(n,n'\ge1\), let \(\beta\in B_n\) and \(\beta'\in B_{n'}\), and let \(L\) and \(L'\) be links in \(\mathbb R^3\) with the same number of components that are closures of \(\beta\) and \(\beta'\) respectively. If \(L\sim L'\), then \(T(\beta)=T(\beta')\).</p></div></div><p class="srcl"><span class="lead">See more.</span> Murakami (2011), An introduction to the volume conjecture, Theorem 2.8, p. 5.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Turaev (1988) in <em>The Yang–Baxter equation and invariants of links</em>. The statement here is for complex vector spaces and is phrased through closures of braids.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(V\) be a finite-dimensional complex vector space and let \(E\) be an enhanced Yang–Baxter operator on \(V\) <a class="ext" href="../index.html#B81184fae">[1, Definition NH 2.4]</a>. Let \(n\) and \(n'\) be natural numbers with \(n\ge1\) and \(n'\ge1\). Let \(\beta\) be a braid on \(n\) strands and let \(\beta'\) be a braid on \(n'\) strands.</p>
+<p>Let \(m\) be a natural number. Let \(L\) and \(L'\) be links with \(m\) components in \(\R^3\), given as parametrised links in \(\mathrm{EuclideanSpace}\ \R\ (\mathrm{Fin}\ 3)\).</p>
+<p>Suppose \(L\) is a closure of \(\beta\) and \(L'\) is a closure of \(\beta'\). Suppose \(L\) and \(L'\) are equivalent as oriented links, that is, \(L\sim L'\).</p>
+<p>Then \(T(\beta)=T(\beta')\), where \(T\) is the invariant of \(E\) <a class="ext" href="../index.html#B71d1db00">[1, Definition NH 2.5]</a>.</p></div><p class="src"><a href="../index.html#Bf091771d">Open Theorem NH 2.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>YangBaxter.EnhancedYangBaxterOperator.invariant_eq_of_isClosure_proved</code> <span class="loc">Canon/YangBaxter/Invariant/Proofs.lean:21–45</span></summary><pre><code>/-- **Turaev's theorem.**  Let `(R, μ, a, b)` be an enhanced Yang–Baxter operator on a
+finite-dimensional complex vector space, and let `β` and `β'` be braids, on `n ≥ 1` and on
+`n' ≥ 1` strands. If a closure of `β` and a closure of `β'` are equivalent as oriented links,
+then `T (β) = T (β')`.
+
+Route: the sketch of the source. By Markov's theorem (its Theorem 2.2, here
+`Braid.equivalent_closures_iff_markovEquiv_proved`) it suffices to show that `T` does not change
+under the braid relations, conjugation and stabilisation. The braid relation is the Yang–Baxter
+equation and is built into the representation `YangBaxter.EnhancedYangBaxterOperator.braidRep` of
+the braid group. Conjugation is `YangBaxter.EnhancedYangBaxterOperator.invariant_conj`: the trace is
+invariant under conjugation and `μ ⊗ μ` passes through a crossing
+(`YangBaxter.EnhancedYangBaxterOperator.braidRep_commute_map_μ`). Stabilisation is
+`YangBaxter.EnhancedYangBaxterOperator.invariant_stabilise` and
+`YangBaxter.EnhancedYangBaxterOperator.invariant_stabilise_inv`, from
+`Tr₂ (R^{±1} (id ⊗ μ)) = a^{±1} b id` and the formula for the iterated partial trace
+(`YangBaxter.EnhancedYangBaxterOperator.trace_stabilise`). These are assembled in
+`YangBaxter.EnhancedYangBaxterOperator.invariant_eq_of_markovEquiv`. No departure. -/
+theorem invariant_eq_of_isClosure_proved {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (E : EnhancedYangBaxterOperator V) {n n' : ℕ} (hn : 1 ≤ n)
+    (hn' : 1 ≤ n') (β : Braid.BraidGroup n) (β' : Braid.BraidGroup n') {m : ℕ}
+    (L L' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) m)
+    (hL : Braid.IsClosure β L) (hL' : Braid.IsClosure β' L') (h : L.Equivalent L') :
+    E.invariant β = E.invariant β' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Theorem A <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a> turns the equivalence of the closures into a Markov equivalence of the braids. The proof then uses that \(T\) takes the same value on Markov equivalent braids. This second step is not set out here; Section 6 explains informally how the definition of \(E\) provides for it.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(L\) and \(L'\) have the same number \(m\) of components and \(L\sim L'\), Markov's theorem <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a> applies.</p>
+<p>Its hypotheses are \(1\le n\), \(1\le n'\), and that \(L\) and \(L'\) are closures of \(\beta\) and \(\beta'\).</p>
+<p>We use the direction from equivalence of closures to Markov equivalence, with the trivial equality of component numbers.</p>
+<p>It gives \((n,\beta)\approx(n',\beta')\).</p>
+<p>By <a class="ref leanonly">YangBaxter.EnhancedYangBaxterOperator.invariant_eq_of_markovEquiv</a>, Markov equivalent braids have the same number \(T\), for the operator \(E\) of <a class="ext" href="../index.html#B81184fae">[1, Definition NH 2.4]</a>, where \(T\) is the invariant of <a class="ext" href="../index.html#B71d1db00">[1, Definition NH 2.5]</a>.</p>
+<p>Hence \(T(\beta)=T(\beta')\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/YangBaxter/Invariant/Proofs.lean:21–45</span></summary><pre><code>  E.invariant_eq_of_markovEquiv (x := ⟨n, β⟩) (y := ⟨n', β'⟩)
+    ((Braid.equivalent_closures_iff_markovEquiv_proved hn hn' β β' L L' hL hL').mp ⟨rfl, h⟩)</code></pre></details>
+<p><em>Remark.</em> The equivalence allows the components to be renumbered, but allows neither mirror images nor reversal of orientation <a class="ext" href="../index.html#Ba3ebd418">[1, Definition NH 1.9]</a>. Turaev's theorem is also stated as <a class="ext" href="../index.html#Bb2d5e5f2">[1, Theorem NH 2.7]</a>. The assertion does not extend to unoriented links, as the Hopf link shows. The ordinary trace in \(T\) agrees with taking partial traces one after another.</p>
+<p>The next two theorems concern ribbon tangles.</p>
+<div class="res theorem" id="r-B2de1894f"><p class="rhead"><b>Theorem C <span class="alt">(Theorem NH 3.22)</span>.</b></p><div class="stmt"><p>The twist \(\theta^{\mathcal{FT}}\) is a ribbon structure on \(\mathcal{FT}\). Moreover, let \(\mathcal C\) be a rigid braided monoidal category with a ribbon structure \(\theta\), let \(X\) be an object of \(\mathcal C\), and let \(s\) be either of the two letters.</p><ol><li>There is a ribbon functor \(F\colon\mathcal{FT}\to\mathcal C\) from \(\theta^{\mathcal{FT}}\) to \(\theta\) with \(F([s])=X\).</li><li>If \(F\) and \(G\) are two such functors, there is exactly one monoidal natural isomorphism \(\alpha\colon F\cong G\) whose component at \([s]\) is the identity of \(X\).</li></ol></div></div><p class="note">The exact statement also records that the objects and morphisms of the target may lie in arbitrary universes, and that the component at the generator is compared with the identity by means of the equalities F([s]) = X and G([s]) = X.</p><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, Remark 8.10.3, unnumbered, p. 216.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Shum (1994) in <em>Tortile tensor categories</em>. The statement here expresses the universal property as the existence of a ribbon functor with a prescribed value on one letter, unique up to a unique monoidal isomorphism that is the identity on that letter.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix universe levels \(v\) and \(u\). Then two assertions hold.</p>
+<ol>
+<li><p>The twist \(\theta^{\mathcal{FT}}\) of framed tangles <a class="ext" href="../index.html#B23a8eb74">[1, Definition NH 3.16]</a> is a ribbon structure on the category \(\mathcal{FT}\) of framed tangles <a class="ext" href="../index.html#Bae680f47">[1, Definition NH 3.5]</a>.</p></li>
+<li><p>Let \(\mathcal C\) be a category with objects in universe \(u\) and morphisms in universe \(v\). Suppose \(\mathcal C\) is braided monoidal and rigid. Let \(\theta\) be an automorphism of the identity functor of \(\mathcal C\). Suppose \(\theta\) is a ribbon structure. Let \(X\) be an object of \(\mathcal C\) and let \(s\) be a letter, that is, a Boolean. Then the following two statements hold.</p>
+<ol>
+<li><p>There exist a functor \(F\colon\mathcal{FT}\to\mathcal C\) and a braided structure on \(F\) such that \(F\) is a ribbon functor from \(\theta^{\mathcal{FT}}\) to \(\theta\) and \(F([s])=X\).</p></li>
+<li><p>Let \(F\) and \(G\) be functors from \(\mathcal{FT}\) to \(\mathcal C\), each with a braided structure. Suppose \(F([s])=X\) and \(G([s])=X\). Suppose \(F\) and \(G\) are both ribbon functors from \(\theta^{\mathcal{FT}}\) to \(\theta\).</p>
+<p>Then there is exactly one natural isomorphism \(\alpha\colon F\cong G\) such that \(\alpha\) is monoidal and the component \(\alpha_{[s]}\) is the identity of \(X\), transported along the equalities \(F([s])=X\) and \(G([s])=X\).</p></li>
+</ol></li>
+</ol></div><p class="src"><a href="../index.html#B2de1894f">Open Theorem NH 3.22 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>TangleB.FT.isRibbon_twist_and_universal_proved</code> <span class="loc">Canon/Tangle/Category/Proofs.lean:31–105</span></summary><pre><code>/-- **The category of framed tangles is the universal ribbon category**
+(Etingof–Gelaki–Nikshych–Ostrik, Remark 8.10.3); proved.
+
+The category `TangleB.FT` of framed tangles, with its braiding by crossings, its duality by cups
+and caps and its twist `TangleB.FT.twist`, the straight ribbon with one full turn, is a ribbon
+category. Let `C` be a ribbon category with a ribbon structure `θC`, and let `X` be an object
+of `C`. Take either one-letter word `[s]`: the generating object `[false]`, a strand directed
+upwards, or its dual `[true]`. Then some braided monoidal functor `F` from the category of
+framed tangles to `C` preserves the twist and sends `[s]` to `X`. Moreover, whenever `F` and
+`G` are two such functors, exactly one monoidal natural isomorphism from `F` to `G` has the
+identity of `X` as its component at `[s]`.
+
+Route: the source states this as a remark, without proof or reference; the proof is the one
+of the literature (Freyd–Yetter, Shum, Reshetikhin–Turaev, Turaev): framed tangles are
+presented by crossings, cups and caps with the relations of a ribbon category. (1) Algebra: the
+presented category `TangleB.RibbonCat` has a twist that is balanced with its braiding,
+`TangleB.RibbonCat.isTwist_twist`, and whose component at a strand has the component at the
+opposite strand as its mate, `TangleB.RibbonCat.rightMate_twistPt`, and it is universal: a
+functor to `C` exists by `TangleB.RibbonCat.eval` and
+`TangleB.RibbonCat.exists_braided_of_monoidal`,
+`TangleB.RibbonCat.exists_braided_of_monoidal_at`, and two functors are compared by
+`TangleB.RibbonCat.existsUnique_monoidal_iso`,
+`TangleB.RibbonCat.existsUnique_monoidal_iso_up`, at the one strand and at the other.
+(2) Stacking and juxtaposition are well defined
+on classes, `TangleB.FramedHom.isComp_iff` and `TangleB.FramedHom.isTensor_iff`, and the classes
+of the elementary tangles satisfy the relations, `TangleB.FramedHom.stacking`; hence words have
+classes, `TangleB.FramedHom.Stacking.real`. (3) Generators,
+`TangleB.FramedHom.Stacking.exists_wordClass_eq`: a framed tangle is moved to Morse position,
+`FramedTangleB.exists_freeEndIsotopic_isMorseWord`, marks pay for the difference between its
+framing and the blackboard framing, `TangleB.IsMorseWord.exists_marks`, and its class is the
+class of its marked word, `TangleB.FramedHom.Stacking.isClassOf_wordClass`. (4) Relations,
+`TangleB.FramedHom.Stacking.ofWord_eq_of_wordClass_eq`: each word is the word of a blackboard
+tangle, `TangleB.exists_isMorseWord_of_isPath`, whose class is the class of the word,
+`TangleB.FramedHom.Stacking.isClassOf_wordClass_of_isBlackboard`; isotopic blackboard tangles
+have words with one morphism, `FramedTangleB.FreeEndIsotopic.ofWord_eq`, since an isotopy is
+made generic, `TangleB.exists_isCollared_family` and `TangleB.exists_morse_generic_family`, and
+a generic family changes the word only by the relations,
+`TangleB.ofWord_eq_of_generic_family`, at the
+events `TangleB.IsTangencyEvent.exists_isWordPairAt`, `TangleB.IsTripleEvent.exists_isWordPairAt`,
+`TangleB.IsBirthEvent.exists_isWordPairAt`, `TangleB.IsCrossCritEvent.exists_isWordPairAt` and
+`TangleB.IsCuspEvent.exists_isWordPairAt`, where a cusp changes the blackboard number,
+`TangleB.IsCuspEvent.exists_boardNumber_eq`, which a mark pays,
+`TangleB.IsCuspEvent.exists_isBandStable`; the blackboard number is constant along a framed
+family, `TangleB.boardNumber_eq_of_framed_family`. (5) So the classes of words are a bijection,
+`TangleB.FramedHom.Stacking.bijective_real`, and a functor from the presented category to the
+category of framed tangles, `TangleB.FT.classFunctor`, which is an isomorphism of categories,
+`TangleB.FT.classFunctor_map_bijective`, with inverse `TangleB.FT.wordFunctor`; both are braided
+monoidal and carry the twist of the one category to the twist of the other,
+`TangleB.FT.preservesTwist_classFunctor` and `TangleB.FT.preservesTwist_wordFunctor`. Hence the
+twist of the category of framed tangles is a ribbon structure, `TangleB.FT.isRibbon_twist`, and
+the universal property is carried over, at the word `[true]` by
+`TangleB.FT.exists_isRibbonFunctor` and `TangleB.FT.existsUnique_monoidal_iso`, at the word
+`[false]` by `TangleB.FT.exists_isRibbonFunctor_up` and
+`TangleB.FT.existsUnique_monoidal_iso_up`. Departures: the functor is unique up to a unique
+monoidal isomorphism that is the identity at the chosen one-letter word, as in the statement;
+the framing is read from a diagram as the blackboard framing with marks for full turns, instead
+of ribbons drawn flat.
+-/
+theorem FT.isRibbon_twist_and_universal_proved :
+    TensorCat.IsRibbon FT.twist ∧
+      ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] [RigidCategory C]
+        (θC : 𝟭 C ≅ 𝟭 C), TensorCat.IsRibbon θC → ∀ (X : C) (s : Bool),
+        (∃ (F : FT ⥤ C) (_ : F.Braided),
+          TensorCat.IsRibbonFunctor F FT.twist θC ∧ F.obj ([s] : List Bool) = X) ∧
+        ∀ (F G : FT ⥤ C) [F.Braided] [G.Braided]
+          (hF : F.obj ([s] : List Bool) = X) (hG : G.obj ([s] : List Bool) = X),
+          TensorCat.IsRibbonFunctor F FT.twist θC → TensorCat.IsRibbonFunctor G FT.twist θC →
+          ∃! α : F ≅ G, NatTrans.IsMonoidal α.hom ∧
+            α.hom.app ([s] : List Bool) = eqToHom (hF.trans hG.symm) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The ribbon structure is the subject of Section 7, where the balancing condition <a class="ext" href="../index.html#Bd23362b6">[1, Lemma NH 3.15]</a> and the compatibility with duals <a class="ext" href="../index.html#Bcf941575">[1, Proposition NH 3.21]</a> appear. Existence and uniqueness are proved separately for the upward and the downward letter, as described in Section 8. The four steps involved are not set out here. Uniqueness uses that both functors preserve the twist <a class="ext" href="../index.html#B74ca7505">[1, Definition NH 3.19]</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The first assertion, that \(\theta^{\mathcal{FT}}\) is a ribbon structure, is <a class="ref leanonly">TangleB.FT.isRibbon_twist</a>.</p>
+<p>For the second assertion, fix the category \(\mathcal C\) with its ribbon structure \(\theta\), an object \(X\) and a letter \(s\), and consider the two possible letters.</p>
+<p>Suppose first that \(s\) is the letter for a strand directed upwards.</p>
+<p>Existence of a braided monoidal functor that preserves the twist and sends \([s]\) to \(X\) is <a class="ref leanonly">TangleB.FT.exists_isRibbonFunctor_up</a>.</p>
+<p>For uniqueness, let \(F\) and \(G\) be two such functors.</p>
+<p>Being ribbon functors, they preserve the twist, in the sense of <a class="ext" href="../index.html#B74ca7505">[1, Definition NH 3.19]</a>, and this is the part of the hypothesis we use.</p>
+<p>Then <a class="ref leanonly">TangleB.FT.existsUnique_monoidal_iso_up</a> gives exactly one monoidal natural isomorphism between them that is the identity of \(X\) at \([s]\).</p>
+<p>Suppose next that \(s\) is the letter for a strand directed downwards.</p>
+<p>Existence is <a class="ref leanonly">TangleB.FT.exists_isRibbonFunctor</a>, applied with the ribbon structure \(\theta\).</p>
+<p>Uniqueness is <a class="ref leanonly">TangleB.FT.existsUnique_monoidal_iso</a>, again applied to the twist-preserving parts of the two ribbon functors, and it also uses that \(\theta\) is a ribbon structure.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Tangle/Category/Proofs.lean:31–105</span></summary><pre><code> by
+  refine ⟨FT.isRibbon_twist, fun _ _ _ _ _ θC hθ X s =&gt; ?_⟩
+  cases s
+  · exact ⟨FT.exists_isRibbonFunctor_up θC hθ X, fun F G _ _ hF hG rF rG =&gt;
+      FT.existsUnique_monoidal_iso_up θC F G hF hG rF.2.2 rG.2.2⟩
+  · exact ⟨FT.exists_isRibbonFunctor θC hθ X, fun F G _ _ hF hG rF rG =&gt;
+      FT.existsUnique_monoidal_iso θC hθ F G hF hG rF.2.2 rG.2.2⟩</code></pre></details>
+<p><em>Remark.</em> The functor is unique up to a unique normalised isomorphism, not as a functor on the nose; this is the reading suited to a target that need not be strict. The full turn is by \(2\pi\); no other angle gives a ribbon structure, which requires both balancing and compatibility with duals. The universal property is also stated as <a class="ext" href="../index.html#B3333fefe">[1, Theorem NH 3.23]</a>. The category \(\mathcal C\) is assumed to have duals on both sides, and the braided structures on \(F\) and \(G\) in the uniqueness clause are arbitrary data.</p>
+<div class="res theorem" id="r-B3945a045"><p class="rhead"><b>Theorem D <span class="alt">(Theorem NH 3.55)</span>.</b></p><div class="stmt"><p>Let \(k\) be a commutative ring and let \(\mathcal V\) be a \(k\)-linear ribbon category with ribbon structure \(\theta\). Then \(\theta^{\mathrm{Rib}}\) is a ribbon structure on \(\mathrm{Rib}_k(\mathcal V)\), and there is an additive, \(k\)-linear functor \(F\colon\mathrm{Rib}_k(\mathcal V)\to\mathcal V\) with a braided structure and the following properties.</p><ol><li>It is a ribbon functor from \(\theta^{\mathrm{Rib}}\) to \(\theta\).</li><li>It is full.</li><li>It is surjective on objects.</li><li>If a boundary \(A\) consists of one point of direction \(+\), then \(F(A)\) is the colour of that point.</li><li>Let \(D\) be the elementary ribbon graph of a coupon \(c\). Suppose that the only attachment on the bottom base of \(c\) is the final end of a ribbon \(r\), that the only attachment on its top base is the initial end of a ribbon \(r'\), and that \(r\) and \(r'\) have direction \(+\). Then \(F([D])\) is the colour of \(c\).</li></ol></div></div><p class="note">The exact statement also records that k and the objects and morphisms of the target may lie in arbitrary universes, and that the last property is an equality of arrows, so that sources and targets agree as well.</p><p class="srcl"><span class="lead">See more.</span> Cooke (2023), Excision of skein categories and factorisation homology, Proposition 1.8 [Tur94, Theorem 2.5], p. 6.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Reshetikhin and Turaev (1990) in <em>Ribbon graphs and their invariants derived from quantum groups</em>, for representations of ribbon Hopf algebras. General ribbon categories are treated by Turaev (1992) in <em>Modular categories and 3-manifold invariants</em>. The version here is \(k\)-linear, uses diagrams over the square, and also records that the functor is full and surjective on objects.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Fix universe levels \(w\), \(v\) and \(u\). Let \(k\) be a commutative ring in universe \(w\). Let \(\mathcal V\) be a category with objects in universe \(u\) and morphisms in universe \(v\). Suppose \(\mathcal V\) is braided monoidal with right duals. Suppose \(\mathcal V\) is preadditive, \(k\)-linear, monoidal preadditive and monoidal \(k\)-linear. Let \(\theta\) be an automorphism of the identity functor of \(\mathcal V\). Suppose \(\theta\) is a ribbon structure.</p>
+<p>Then two assertions hold.</p>
+<ol>
+<li><p>The twist \(\theta^{\mathrm{Rib}}\) of ribbon diagrams <a class="ext" href="../index.html#B6d635760">[1, Definition NH 3.49]</a> is a ribbon structure on \(\mathrm{Rib}_k(\mathcal V)\) <a class="ext" href="../index.html#B923462c8">[1, Definition NH 3.47]</a>.</p></li>
+<li><p>There is a functor \(F\colon\mathrm{Rib}_k(\mathcal V)\to\mathcal V\) with a braided structure, additive and \(k\)-linear, with the following five properties.</p>
+<ol>
+<li><p>The functor \(F\) is a ribbon functor from \(\theta^{\mathrm{Rib}}\) to \(\theta\).</p></li>
+<li><p>The functor \(F\) is full.</p></li>
+<li><p>The map that \(F\) induces on objects is surjective.</p></li>
+<li><p>Let \(A\) be an object of \(\mathrm{Rib}_k(\mathcal V)\) and let \(a\) be a quadruple with <code>pts</code> of \(A\) equal to \(\{a\}\) and with direction \(\texttt{true}\). Then \(F(A)\) is the colour of \(a\).</p></li>
+<li><p>Let \(A\) and \(B\) be objects, let \(D\) be a ribbon diagram from \(A\) to \(B\) <a class="ext" href="../index.html#B952e2cfb">[1, Definition NH 3.42]</a> and let \(c\) be a coupon of \(D\). Let \(r\) and \(r'\) be ribbons of \(D\). Suppose \(D\) is the elementary ribbon graph of \(c\) <a class="ext" href="../index.html#B7233f254">[1, Definition NH 3.43]</a>. Suppose \(r\) and \(r'\) have direction \(+\). Suppose <code>legs</code>\((c,\texttt{false})=[(r,\texttt{true})]\) and <code>legs</code>\((c,\texttt{true})=[(r',\texttt{false})]\).</p>
+<p>Then the arrow \(F([D])\) <a class="ext" href="../index.html#B540f4b11">[1, Definition NH 3.50]</a> of \(\mathcal V\) equals the colour of the coupon \(c\), which is an arrow of \(\mathcal V\). This is an equality of arrows, so their sources and targets agree as well.</p></li>
+</ol></li>
+</ol>
+<p>The tensor product, braiding, duals and linear structure of \(\mathrm{Rib}_k(\mathcal V)\) are those named in the library for ribbon diagrams over the square.</p></div><p class="src"><a href="../index.html#B3945a045">Open Theorem NH 3.55 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>RibbonGraphB.exists_full_ribbon_functor_eval_proved</code> <span class="loc">Canon/RibbonGraph/Proofs.lean:37–110</span></summary><pre><code>/-- **The evaluation functor of Reshetikhin and Turaev on the ribbon diagrams over the square**
+(Cooke, Proposition 1.8, after Turaev, Theorem I.2.5); proved.
+
+Let `k` be a commutative ring and `V` a `k`-linear ribbon category: a braided monoidal category
+with duals and a ribbon structure `θ`, whose tensor product of morphisms is `k`-bilinear. The
+`V`-coloured ribbon diagrams over the square form a `k`-linear category under stacking. With the
+tensor product of juxtaposition, the braiding of crossing ribbons, the duals of reversed
+directions and the twist of twisted ribbons it is a ribbon category. Some `k`-linear functor `F`
+from this category to `V` is braided monoidal and carries the twist of ribbon diagrams to `θ`, is
+full and surjective on objects, sends every object with a single point of direction `+` to the
+colour of the point, and sends to the colour of its coupon every elementary ribbon graph,
+`RibbonGraphB.Diagram.IsElementaryGraph`, whose coupon has exactly one ribbon on each base, both
+of direction `+`.
+
+Route: the source gives no proof; it cites Turaev, Theorem I.2.5, which is proved there from a
+presentation of the category of coloured ribbon graphs by generators and relations. No lemma
+of this library is that presentation: the proof here departs from it and reduces the theorem
+to framed tangles without coupons. (1) A class of framed tangles with coloured strings has a
+value in `V`, `TangleB.FramedHom.cval`, since the classes of framed tangles are the morphisms
+of the ribbon category presented by crossings, cups and caps, `TangleB.FT.classFunctor`. A
+diagram without coupons between centred objects has a class `RibbonGraphB.Diagram.tangleClass`
+and the value `RibbonGraphB.Diagram.freeVal`. (2) A diagram without annular ribbons is cut
+along tails of its coupons down to the bottom face, and the value of a cutting,
+`RibbonGraphB.Diagram.Cutting.val`, is the value of the cut diagram after the plugs
+`RibbonGraphB.Diagram.plug` of the coupons. All cuttings have one value,
+`RibbonGraphB.Diagram.Cutting.val_eq_val`, which is the value `RibbonGraphB.Diagram.val` of
+the diagram: for cuttings with the coupons in the same order,
+`RibbonGraphB.Diagram.Cutting.val_eq_of_order_eq`, one tail is moved at a time,
+`RibbonGraphB.Diagram.Cutting.val_eq_of_update_rule`, and a ribbon that crosses the cable of
+the moving tail does not change the value,
+`RibbonGraphB.Diagram.TailSystem.Sweep.cutsSameVal_of_isEvent`; neighbours in the order are
+exchanged by `RibbonGraphB.Diagram.Cutting.exists_swap`. (3) The value of a stack is the
+composite of the values, `RibbonGraphB.Diagram.IsStack.val_eq`; the value of vertical ribbons
+beside a diagram is the value of the diagram whiskered,
+`RibbonGraphB.Diagram.IsTensor.val_eq_whiskerLeft`; erasing a mark, a coupon coloured by an
+identity, does not change the value, `RibbonGraphB.Diagram.ErasesIn.val_eq`, since the two
+ribbons of the mark are joined across its square,
+`RibbonGraphB.Diagram.Cut.exists_cutting_val_eq`; and a planar diagram with one coupon has the
+colour of the coupon as its value,
+`RibbonGraphB.Diagram.IsSingleCoupon.arrow_val_eq_coupon_of_planar`, by
+`RibbonGraphB.Diagram.IsMark.exists_joined`. (4) A diagram with annular ribbons is given the
+value `RibbonGraphB.Diagram.presentedVal` of a diagram without annular ribbons from which it
+arises by erasing marks, and this value is an evaluation of the diagrams between centred
+objects, `RibbonGraphB.isCentredEvaluation_presentedVal`. (5) An evaluation gives the functor,
+`FurtherNotions.RibbonIsotopy.evaluation`: the category of diagrams is a ribbon category,
+`RibbonGraphB.RibbonCat.isRibbon_twistIso`, the points of an object are moved to the centre line,
+`RibbonGraphB.RibbonCat.centringFunctor`, and the linear extension of the evaluation is a ribbon
+functor, `FurtherNotions.RibbonIsotopy.isRibbonFunctor_evaluation`, and full,
+`FurtherNotions.RibbonIsotopy.full_evaluation`. (6) An elementary ribbon graph with one ribbon on
+each base of its coupon is such a planar diagram with one coupon,
+`RibbonGraphB.Diagram.IsElementaryGraph.two_ribbons`, so its value is the colour of the coupon,
+`FurtherNotions.RibbonIsotopy.arrow_evaluation_map`.
+Departures: `V` is not assumed strict; the values on a single point and on a planar diagram
+with one coupon are those of Turaev's theorem, which the source does not repeat. -/
+theorem exists_full_ribbon_functor_eval_proved (k : Type w) [CommRing k] (V : Type u)
+    [Category.{v} V] [MonoidalCategory V] [BraidedCategory V] [RightRigidCategory V]
+    [Preadditive V] [Linear k V] [MonoidalPreadditive V] [MonoidalLinear k V] (θ : 𝟭 V ≅ 𝟭 V)
+    (hθ : TensorCat.IsRibbon θ) :
+    TensorCat.IsRibbon (FurtherNotions.RibbonSquare.twist k V) ∧
+    ∃ (F : RibbonCat k V ⥤ V) (_ : F.Braided) (_ : F.Additive), F.Linear k ∧
+      TensorCat.IsRibbonFunctor F (FurtherNotions.RibbonSquare.twist k V) θ ∧ F.Full ∧
+      Function.Surjective F.obj ∧
+      (∀ (A : RibbonCat k V) (a : (ℝ × ℝ) × (ℝ × ℝ) × V × Bool),
+        Boundary.pts A = {a} → a.2.2.2 = true → F.obj A = a.2.2.1) ∧
+      ∀ (A B : RibbonCat k V) (D : Diagram A B) (c : Fin D.graph.coupons)
+        (r r' : Fin D.graph.ribbons), D.IsElementaryGraph c →
+        D.graph.dir r = true → D.graph.dir r' = true →
+        D.graph.legs c false = [(r, true)] → D.graph.legs c true = [(r', false)] →
+        Arrow.mk (F.map (D.hom k)) = Arrow.mk (D.colouring.coupon c) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The functor first moves the points of a boundary to the centre line of the square and then evaluates the diagram between the resulting centred boundaries. Additivity and linearity hold for both operations and hence for the composite. On objects \(F\) is the tensor product of the objects attached to the points, which gives the fourth property. The ribbon structure on diagrams, the construction of the functor and the remaining properties rest on steps not set out here. Section 9 describes the evaluation laws <a class="ext" href="../index.html#B409f054b">[1, Definition NH 3.51]</a> and their verification <a class="ext" href="../index.html#B5eeb43f3">[1, Proposition NH 3.54]</a>.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The first assertion, that the twist \(\theta^{\mathrm{Rib}}\) is a ribbon structure on \(\mathrm{Rib}_k(\mathcal V)\), is <a class="ref leanonly">RibbonGraphB.RibbonCat.isRibbon_twistIso</a>.</p>
+<p>For the second assertion we take for \(F\) the evaluation functor of <a class="ref leanonly">FurtherNotions.RibbonIsotopy.evaluation</a>, which moves the points of an object to the centre line and evaluates the diagram between centred objects.</p>
+<p>This functor carries a braided structure, by <a class="ref leanonly">FurtherNotions.RibbonIsotopy.braidedEvaluation</a>.</p>
+<p>It is additive by <a class="ref leanonly">RibbonGraphB.IsCentredEvaluation.functor_additive</a> and \(k\)-linear by <a class="ref leanonly">RibbonGraphB.IsCentredEvaluation.functor_linear</a>, since these properties hold for the evaluation of centred objects and for the centring functor.</p>
+<p>The remaining properties are as follows.</p>
+<p>First, \(F\) is a ribbon functor from \(\theta^{\mathrm{Rib}}\) to \(\theta\), by <a class="ref leanonly">FurtherNotions.RibbonIsotopy.isRibbonFunctor_evaluation</a>.</p>
+<p>Second, it is full, by <a class="ref leanonly">FurtherNotions.RibbonIsotopy.full_evaluation</a>, and third, it is surjective on objects, by <a class="ref leanonly">FurtherNotions.RibbonIsotopy.surjective_evaluation_obj</a>.</p>
+<p>Fourth, let \(A\) be an object whose only point has direction \(+\).</p>
+<p>By <a class="ref leanonly">FurtherNotions.RibbonIsotopy.evaluation_obj</a>, \(F(A)\) is the evaluation of \(A\), that is, the tensor product of the objects of its points.</p>
+<p>By <a class="ref leanonly">RibbonGraphB.Boundary.evalObj_of_pts_eq_singleton</a>, this evaluation is the colour of the single point, because the direction is \(+\).</p>
+<p>Fifth, let \(D\) be an elementary ribbon graph of a coupon with one ribbon on each base, both directed up.</p>
+<p>Then the arrow \(F([D])\) equals the arrow that is the colour of the coupon, by <a class="ref leanonly">FurtherNotions.RibbonIsotopy.arrow_evaluation_map</a>.</p>
+<p>This is an equality of arrows, so their sources and targets agree as well.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RibbonGraph/Proofs.lean:37–110</span></summary><pre><code>  ⟨RibbonCat.isRibbon_twistIso k V, evaluation k hθ, braidedEvaluation k hθ, inferInstance,
+    inferInstance, isRibbonFunctor_evaluation k hθ, full_evaluation k hθ,
+    surjective_evaluation_obj k hθ,
+    fun A _ hA ha =&gt; (evaluation_obj k hθ A).trans (Boundary.evalObj_of_pts_eq_singleton hA ha),
+    fun _ _ _ _ _ _ hD hr hr' hb ht =&gt; arrow_evaluation_map k hθ hD hr hr' hb ht⟩</code></pre></details>
+<p><em>Remark.</em> The tensor product on \(\mathrm{Rib}_k(\mathcal V)\) is juxtaposition, the braiding is given by crossing ribbons, and duals reverse directions. The theorem on the evaluation functor is also stated as <a class="ext" href="../index.html#B75649753">[1, Theorem NH 3.56]</a>.</p><p>Two cautions are in order. First, the coupon property is stated for the standard elementary picture, and then also holds for graphs isotopic to it. A graph with the same combinatorics but a twisted ribbon evaluates in general to the coupon's morphism composed with a twist. Second, points must lie in the open square: if they were allowed on its edges, juxtaposing two squares could make two points coincide.</p>
+<p>Since \([D]\) depends only on the isomorphism class of \(D\) <a class="ext" href="../index.html#B540f4b11">[1, Definition NH 3.50]</a>, so does its value \(F([D])\). Informally, this is how Theorem D yields invariants of ribbon tangles: a diagram with free ends has a morphism of \(\mathcal V\) as its value, and a diagram without free ends has an endomorphism of the unit object, up to the identification supplied by the monoidal structure of \(F\).</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Markov moves preserve closures</h2>
+<p>The statements of Section 3 leave us first with the more direct half of Theorem A: Markov equivalent braids must have equivalent closures. This stage is carried out in <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>.</p>
+<p>Since Markov equivalence is generated by single moves <a class="ext" href="../index.html#Bc803192e">[1, Definition NH 1.5]</a>, one examines the moves in turn. For conjugation, a closure of a braid is also a closure of every conjugate of that braid <a class="ext" href="../index.html#B47f9ec12">[1, Lemma NH 1.24]</a>. For stabilisation, a link is a closure of the stabilised braid exactly when it is a closure of the original one <a class="ext" href="../index.html#Ba64ca734">[1, Proposition NH 1.23]</a>. Because the latter is an equivalence, it covers destabilisation too.</p>
+<p>What the proof of Theorem A uses is the combined assertion for a whole chain of moves: closures of Markov equivalent braids have equally many components and are equivalent as oriented links. The full proof of this assertion is not set out here; in outline, conjugate braids have isotopic closed braids, and a stabilisation is undone by an isotopy of the closed braid. The assertion has content even for the empty chain. As closure is a relation <a class="ext" href="../index.html#B5dddf511">[1, Definition NH 1.21]</a>, a braid has many closures, and Theorem A <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a>, applied with \(\beta=\beta'\), says that any two of them are equivalent as oriented links.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> From equivalent closures to Markov moves</h2>
+<p>The previous stage leaves the converse: an equivalence between two closures, which may pass through links that are not braided at all, has to be converted into Markov moves. This is the longest stage, and it too is carried out in <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>. Its outcome is the following proposition.</p>
+<div class="res proposition" id="r-B9cf5ab84"><p class="rhead"><b>Proposition NH 1.81.</b></p><div class="stmt"><p>Let \(n,m\ge1\), let \(\beta\in B_n\) and \(\beta'\in B_m\), and let \(L\) and \(L'\) be links in \(\mathbb R^3\) with the same number of components that are closures of \(\beta\) and \(\beta'\) respectively. If \(L\sim L'\), then \((n,\beta)\approx(m,\beta')\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first stated by Markov (1936) in <em>Über die freie Äquivalenz der geschlossenen Zöpfe</em> with three moves, and announced with the present two by Weinberg (1939); the first complete published proof is by Birman (1974) in <em>Braids, Links, and Mapping Class Groups</em>. The statement here is one direction of Markov's theorem: equivalent closures come from Markov equivalent braids.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n,m,k\) be natural numbers with \(1\le n\) and \(1\le m\). Let \(\beta\in B_n\) and \(\beta'\in B_m\).</p>
+<p>Let \(L\) and \(L'\) be parametrised links with \(k\) components in \(\R^3\). Suppose that \(L\) is a closure of \(\beta\) and \(L'\) is a closure of \(\beta'\), in the sense of <a class="ext" href="../index.html#B5dddf511">[1, Definition NH 1.21]</a>.</p>
+<p>Suppose that \(L\sim L'\) in the sense of <a class="ext" href="../index.html#Ba3ebd418">[1, Definition NH 1.9]</a>. Then \((n,\beta)\) and \((m,\beta')\) are Markov equivalent, in the sense of <a class="ext" href="../index.html#Bc803192e">[1, Definition NH 1.5]</a>.</p></div><p class="src"><a href="../index.html#B9cf5ab84">Open Proposition NH 1.81 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Braid.markovEquiv_of_equivalent_closures</code> <span class="loc">Canon/Lemmas/PLMarkov/Assembly.lean:260–277</span></summary><pre><code>/-- **Markov's theorem, hard direction.** Two braids with equivalent closures are Markov
+equivalent. The closures are closed braids, which are braided about the vertical axis and whose
+holonomies are the two braids. -/
+theorem markovEquiv_of_equivalent_closures
+    {n m k : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) {β : BraidGroup n} {β' : BraidGroup m}
+    {L L' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k}
+    (hL : IsClosure β L) (hL' : IsClosure β' L') (h : L.Equivalent L') :
+    MarkovEquiv ⟨n, β⟩ ⟨m, β'⟩ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Choose words for \(\beta\) and \(\beta'\) with closed braids \(K\simeq L\) and \(K'\simeq L'\), as the definition of closure allows <a class="ext" href="../index.html#B5dddf511">[1, Definition NH 1.21]</a>. The equivalence \(L\sim L'\) supplies a renumbering of the components of \(L\) after which it is isotopic to \(L'\) <a class="ext" href="../index.html#Ba3ebd418">[1, Definition NH 1.9]</a>. Renumber \(K\) in the same way; it is still a closed braid of the same word. Combining isotopies shows that the renumbered \(K\) is isotopic to \(K'\) with numbered components. Both links are braided about the axis, and the holonomy of a closed braid is the braid of its word. Isotopic braided links have labelled Markov equivalent holonomies <a class="ext" href="../index.html#Ba125131a">[1, Proposition NH 1.80]</a>. Forgetting the labels shows that \(\beta\) and \(\beta'\) are Markov equivalent.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(1\le n\) and \(1\le m\), we write \(n\) and \(m\) as one more than a natural number, by elementary arithmetic.</p>
+<p>Unfolding the closure \(L\) of \(\beta\) gives a word \(w\) and a closed braid \(K\) of \(w\) from <a class="ext" href="../index.html#B2c991099">[1, Definition NH 1.20]</a>, with \(\beta\) the braid of \(w\) and \(K\) isotopic to \(L\).</p>
+<p>In the same way \(L'\) gives a word \(w'\) and a closed braid \(K'\) isotopic to \(L'\).</p>
+<p>The equivalence \(L\sim L'\) gives a permutation \(\rho\) of the components such that \(L\) renumbered by \(\rho\) is isotopic to \(L'\).</p>
+<p>The renumbered link \(K\) is again a closed braid of \(w\), by <a class="ref leanonly">Braid.IsClosedBraid.reindex</a>.</p>
+<p>It is isotopic to \(K'\) with numbered components, by combining three isotopies.</p>
+<p>The first is the isotopy from \(K\) to \(L\), with both links renumbered by \(\rho\), by <a class="ref leanonly">Knot.Link.IsotopicB.reindex</a>.</p>
+<p>The second is the given isotopy from \(L\) renumbered by \(\rho\) to \(L'\).</p>
+<p>The third is the inverse of the isotopy from \(K'\) to \(L'\).</p>
+<p>Isotopy is transitive and symmetric by <a class="ref leanonly">Knot.Link.IsotopicB.trans</a> and <a class="ref leanonly">Knot.Link.IsotopicB.symm</a>.</p>
+<p>Closed braids are braided about the axis by <a class="ref leanonly">Braid.IsClosedBraid.isBraided</a>.</p>
+<p>The holonomy of a closed braid is the braid of its word, by <a class="ref leanonly">Braid.IsClosedBraid.isHolonomyOf</a>.</p>
+<p>We now apply <a class="ref leanonly">Braid.IsBraided.markovEquiv_of_isotopic</a>, which forgets the labels after <a class="ext" href="../index.html#Ba125131a">[1, Proposition NH 1.80]</a>.</p>
+<p>It shows that the braids of \(w\) and \(w'\) are Markov equivalent, and these are \(\beta\) and \(\beta'\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/PLMarkov/Assembly.lean:260–277</span></summary><pre><code> by
+  obtain ⟨n, rfl⟩ : ∃ n₀, n = n₀ + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ m₀, m = m₀ + 1 := ⟨m - 1, by omega⟩
+  obtain ⟨w, K, rfl, hK, hKL⟩ := hL
+  obtain ⟨w', K', rfl, hK', hKL'⟩ := hL'
+  obtain ⟨σ, hσ⟩ := h
+  -- two closed braids that are isotopic as links with numbered components
+  have hK₁ : IsClosedBraid w (K.reindex σ) := hK.reindex σ
+  have hiso : (K.reindex σ).IsotopicB K' := ((hKL.reindex σ).trans hσ).trans hKL'.symm
+  exact hK₁.isBraided.markovEquiv_of_isotopic hK'.isBraided hK₁.isHolonomyOf hK'.isHolonomyOf
+    hiso</code></pre></details>
+<p><em>Holonomy.</em> The comparison needs a way to read a braid from a link, not only a link from a braid. For a link braided about the vertical axis <a class="ext" href="../index.html#B92877463">[1, Definition NH 1.41]</a>, turning around the axis gives a loop of configurations. One cuts the loop into pieces on which the pattern of the configuration is constant and multiplies the transport braids of the pieces. The product is the holonomy of the link <a class="ext" href="../index.html#Bd2c81c26">[1, Definition NH 1.39]</a>.</p>
+<p><em>Passage to polygons.</em> Smooth isotopies are hard to decompose directly, so the link is replaced by an inscribed polygon. Sufficiently fine polygons inscribed in a braided link are embedded and positive <a class="ext" href="../index.html#Bbf8f75f3">[1, Proposition NH 1.51]</a>, and their labelled holonomies are conjugate to that of the link <a class="ext" href="../index.html#B7b2cffa5">[1, Proposition NH 1.79]</a>. Conjugation is a Markov move, so nothing is lost for the purpose of Theorem A.</p>
+<p><em>Moves on polygons.</em> The argument works with relations on polygonal links that contain rotations, subdivisions, slides and stabilisations <a class="ext" href="../index.html#Bcd89e5b5">[1, Definition NH 1.62]</a>. Two numbered results carry much of the geometry. A triangle move followed by a tooth stabilises the labelled braid once <a class="ext" href="../index.html#Bf4c743d4">[1, Proposition NH 1.71]</a>, and a generic slide leaves the class of the link unchanged <a class="ext" href="../index.html#Bf974b1f7">[1, Proposition NH 1.72]</a>. Informally, the first accounts for changes in the number of strands, and the second says that generic slides do not affect the class being compared. Two further steps are not set out here. Fine polygons inscribed in isotopic links are joined by a chain of slides. All positive links obtained from one polygon by sawteeth on its negative edges are related, and this defines the class of the polygon.</p>
+<p><em>Labels.</em> Throughout, the components of the link are carried along by a labelled form of Markov equivalence <a class="ext" href="../index.html#B2ef3c869">[1, Definition NH 1.28]</a>. This matches the notion of isotopy used here, which keeps the numbering of components <a class="ext" href="../index.html#Ba40e53c6">[1, Definition NH 1.8]</a>. The freedom to renumber is used only once, at the start of the proof of <a class="own" href="#r-B9cf5ab84">Proposition NH 1.81</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> The trace invariant of a braid</h2>
+<p>With Markov's theorem available, what remains for Theorem B is algebraic: the number \(T(\beta)\) must be unchanged by Markov moves. This stage is carried out in <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>.</p>
+<p>The linear algebra consists of three constructions. An isomorphism between \(\mathrm{End}\,W\otimes\mathrm{End}\,V\) and \(\mathrm{End}(W\otimes V)\) <a class="ext" href="../index.html#B4c2b000c">[1, Definition NH 2.1]</a> underlies the partial trace <a class="ext" href="../index.html#Ba355b6ed">[1, Definition NH 2.2]</a>. An endomorphism of \(V\otimes V\) is also made to act on the last two factors of a threefold tensor product <a class="ext" href="../index.html#Bb708a0ab">[1, Definition NH 2.3]</a>, which is what the Yang–Baxter equation requires.</p>
+<p>The invariance of \(T\) under Markov equivalence is a separate step, not set out here. Informally, each condition in the definition of an enhanced operator <a class="ext" href="../index.html#B81184fae">[1, Definition NH 2.4]</a> has its task.</p><ul><li>The Yang–Baxter equation makes \(\Phi\) a representation of the braid group.</li><li>Since \(R\) commutes with \(\mu\otimes\mu\), the operators \(\Phi(\beta)\) commute with \(\mu^{\otimes n}\), and the cyclic property of the trace then handles conjugation.</li><li>The partial trace identities handle stabilisation. Adding a strand with a positive generator raises both \(w(\beta)\) and \(n\) by one, so the prefactor in \(T\) <a class="ext" href="../index.html#B71d1db00">[1, Definition NH 2.5]</a> changes by \(a^{-1}b^{-1}\), while tracing out the new strand contributes \(ab\). For a negative generator the factors are \(ab^{-1}\) and \(a^{-1}b\).</li></ul>
+<p>The proof of Theorem B <a class="own" href="#r-Bf091771d">Theorem NH 2.6</a> is then short. The two closures have the same number of components by hypothesis, so Theorem A <a class="own" href="#r-Bcb801b33">Theorem NH 1.25</a> gives \((n,\beta)\approx(n',\beta')\), and invariance gives \(T(\beta)=T(\beta')\). Only the implication from equivalence of links to Markov equivalence is used, that is, the direction of Section 5.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> The ribbon category of framed tangles</h2>
+<p>The previous stages settle closed braids but say nothing about tangles with free ends or about framings; the second line of argument begins by making framed tangles into a ribbon category. This stage is carried out in <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>.</p>
+<div class="recall"><p>The <em>composite</em> of two morphisms of \(\mathcal{FT}\) is the unique class obtained by putting a member of the second on top of a member of the first. That there is exactly one such class is a separate step, not set out here.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0d3440dc">[1, Definition NH 3.4]</a></summary><div class="stmt exact"><p>Let \(u\), \(v\) and \(w\) be words, that is, lists of Booleans. Let \(f\) be a morphism from \(u\) to \(v\) and let \(g\) be a morphism from \(v\) to \(w\) in the sense of <a class="ext" href="../index.html#B2fe32a32">[1, Definition NH 3.3]</a>.</p>
+<p>The <em>composite</em> of \(f\) and \(g\) is a morphism from \(u\) to \(w\). By <a class="ref leanonly">TangleB.FramedHom.existsUnique_isComp</a> there is exactly one class obtained by putting a member of \(g\) on top of a member of \(f\).</p>
+<p>The composite is the witness that <code>Exists.choose</code> extracts from this existence statement. It is therefore that unique class.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.FramedHom.comp</code> <span class="loc">Canon/Lemmas/Tangle/Ribbon/StackingComp.lean:62–65</span></summary><pre><code>/-- The composite of two classes of framed tangles: the class of a member of the second put on
+top of a member of the first. -/
+noncomputable def comp (f : FramedHom u v) (g : FramedHom v w) : FramedHom u w :=
+  Exists.choose (existsUnique_isComp f g)</code></pre></details></div>
+<div class="recall"><p>The <em>braiding of two words</em> \(v\) and \(w\) is a morphism \(v\otimes w\to w\otimes v\), defined by recursion on \(v\): the later strands of \(v\) are taken past \(w\) first, and then the first strand. A parameter decides whether the strands of \(v\) pass in front.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1419b375">[1, Definition NH 3.10]</a></summary><div class="stmt exact"><p>Let \(p\) be a boolean and let \(v\) and \(w\) be words. The <em>braiding of two words</em> is a morphism \(v\otimes w\to w\otimes v\) in \(\mathcal{FT}\), defined by recursion on \(v\).</p>
+<p>For the empty word \(v\) it is the left unitor of \(w\) followed by the inverse of the right unitor of \(w\).</p>
+<p>For \(v=s::v'\) it is the following composite, applied in the order listed. First \(a_{[s],v',w}\). Then the identity of \([s]\) tensored with the braiding of \(v'\) past \(w\).</p>
+<p>Then \(a_{[s],w,v'}^{-1}\). Then the braiding of the strand \([s]\) past \(w\) of <a class="ext" href="../index.html#Ba88fe28f">[1, Definition NH 3.9]</a>, tensored with the identity of \(v'\). Then \(a_{w,[s],v'}\).</p>
+<p>The strands of \(v\) cross those of \(w\) from left to right, in front when \(p=\texttt{true}\). The words are objects by <a class="ext" href="../index.html#B6d4ac695">[1, Definition NH 3.8]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.FT.braid</code> <span class="loc">Canon/Tangle/FramedBraid.lean:30–38</span></summary><pre><code>/-- The class of the braid in which the strands of the word `v` cross the strands of the word
+`w` from their left to their right, in front of them when `p` holds and behind them otherwise:
+the strands of `v` cross the strands of `w` one after the other, the last strand of `v`
+first. -/
+noncomputable def braid (p : Bool) : (v w : List Bool) → (of v ⊗ of w ⟶ of w ⊗ of v)
+  | [], w =&gt; (λ_ (of w)).hom ≫ (ρ_ (of w)).inv
+  | s :: v, w =&gt; (α_ (of [s]) (of v) (of w)).hom ≫ of [s] ◁ braid p v w ≫
+      (α_ (of [s]) (of w) (of v)).inv ≫ strandBraid p s w ▷ of v ≫
+      (α_ (of w) (of [s]) (of v)).hom</code></pre></details></div>
+<div class="recall"><p>The <em>twisted ribbon on a word</em> is defined by recursion too. The first strand makes a double crossing with the remaining ones, after which the twisted ribbon on the first strand is placed beside the twisted ribbon on the rest.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B472161e3">[1, Definition NH 3.13]</a></summary><div class="stmt exact"><p>Let \(v\) be a word. The <em>twisted ribbon on the word</em> \(v\) is an endomorphism of \(v\) in \(\mathcal{FT}\), defined by recursion on \(v\).</p>
+<p>For the empty word it is the identity. For \(v=s::v'\) it is the following composite, applied in the order listed.</p>
+<p>First the braiding of <a class="ext" href="../index.html#B1419b375">[1, Definition NH 3.10]</a> with \(p=\texttt{true}\) from \([s]\otimes v'\) to \(v'\otimes[s]\). Then the same braiding with \(p=\texttt{true}\) from \(v'\otimes[s]\) to \([s]\otimes v'\).</p>
+<p>Then the tensor product of the twisted ribbon on the strand \(s\) of <a class="ext" href="../index.html#Bdec98213">[1, Definition NH 3.12]</a> with the twisted ribbon on \(v'\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.FT.twistHom</code> <span class="loc">Canon/Tangle/FramedBraid.lean:59–64</span></summary><pre><code>/-- The twisted ribbon on the strands of a word: on the empty word it is the identity, and on
+`s :: v` it is the double crossing of the first strand with the others, followed by the twisted
+ribbon on the first strand beside the twisted ribbon on the others. -/
+noncomputable def twistHom : (v : List Bool) → (of v ⟶ of v)
+  | [] =&gt; 𝟙 (of [])
+  | s :: v =&gt; braid true [s] v ≫ braid true v [s] ≫ (strandTwist s ⊗ₘ twistHom v)</code></pre></details></div>
+<p>The recursion for the twisted ribbon has the shape of the balancing condition. The twisted ribbons form a natural isomorphism <a class="ext" href="../index.html#B078725d8">[1, Definition NH 3.14]</a>, and this is a twist for the braiding of \(\mathcal{FT}\) <a class="ext" href="../index.html#Bd23362b6">[1, Lemma NH 3.15]</a>. Its compatibility with duals is a separate statement <a class="ext" href="../index.html#Bcf941575">[1, Proposition NH 3.21]</a>. These are the two conditions in the definition of a ribbon structure <a class="ext" href="../index.html#B468dfa93">[1, Definition NH 3.18]</a>. The proof of Theorem C <a class="own" href="#r-B2de1894f">Theorem NH 3.22</a> itself refers to a single statement containing both, which is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> Functors out of framed tangles</h2>
+<p>The previous stage provides a ribbon category but no maps out of it; it remains to construct a ribbon functor with a prescribed value on one strand and to compare any two of them. This stage is also carried out in <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>, and it completes Theorem C <a class="own" href="#r-B2de1894f">Theorem NH 3.22</a>.</p>
+<p>Fix a rigid braided monoidal category \(\mathcal C\) with ribbon structure \(\theta\), an object \(X\) and a letter \(s\). The proof treats the two letters separately.</p><ul><li><em>The upward letter.</em> One step constructs a braided monoidal functor that preserves the twist and sends \([s]\) to \(X\). A second step shows that two such functors are related by exactly one monoidal natural isomorphism that is the identity of \(X\) at \([s]\).</li><li><em>The downward letter.</em> There are again one step for existence and one for uniqueness.</li></ul><p>None of these four steps is set out here. For both letters, existence uses that \(\theta\) is a ribbon structure, and uniqueness does not. In both cases the only part of the ribbon hypothesis on the two functors that enters the comparison is preservation of the twist <a class="ext" href="../index.html#B74ca7505">[1, Definition NH 3.19]</a>.</p>
+<p>Behind these steps lies the presentation of framed tangles. Every framed tangle is built from crossings, cups and caps, and two such descriptions give the same class exactly when the relations of a ribbon category connect them. Framings are recorded in a diagram by marks for full turns. A functor can therefore be defined on the pieces, once the relations are checked in \(\mathcal C\).</p><p>Informally, the two letters are dual to each other, so prescribing the value on one of them fixes the value on the other up to isomorphism. This explains why a single object \(X\) suffices, and why an isomorphism fixed at \([s]\) has no freedom left at longer words. It also explains why Theorem C cannot be expected to give equality of functors: duals, and tensor products in a category that is not strict, are determined only up to canonical isomorphism.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> Ribbon diagrams and their evaluation</h2>
+<p>Theorem C evaluates tangles whose strands all carry one object or its dual; what is left is to allow arbitrary colours, coupons coloured by morphisms, and boundary points anywhere in an open square. This stage is carried out in <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>. The proof of Theorem D <a class="own" href="#r-B3945a045">Theorem NH 3.55</a> uses the presentation of framed tangles by crossings, cups and caps, on which Theorem C <a class="own" href="#r-B2de1894f">Theorem NH 3.22</a> also rests; it does not use Theorem C itself.</p>
+<p><em>The category of diagrams.</em> Stacking is first introduced as a relation between three diagrams <a class="ext" href="../index.html#B24562a1d">[1, Definition NH 3.45]</a> and then extended bilinearly to give the composition of \(\mathrm{Rib}_k(\mathcal V)\) <a class="ext" href="../index.html#B923462c8">[1, Definition NH 3.47]</a>. Moving the points of a boundary inside the square sweeps out vertical ribbons, which define morphisms <a class="ext" href="../index.html#B11620576">[1, Definition NH 3.48]</a>. The twist is the special case of a full turn, and its inverse is the reversed motion <a class="ext" href="../index.html#B6d635760">[1, Definition NH 3.49]</a>. That this twist is a ribbon structure is the first assertion of Theorem D; the step proving it is not set out here.</p>
+<p><em>Centred boundaries.</em> The points of a general boundary are not arranged in a line, so there is no immediate order in which to form the tensor product of their colours. The construction therefore separates two tasks. Boundaries are first moved so that their points lie on the centre line, and diagrams are evaluated only between centred boundaries. The laws required of such an evaluation are collected in <a class="ext" href="../index.html#B409f054b">[1, Definition NH 3.51]</a>, and in a ribbon category the value of diagrams satisfies all of them <a class="ext" href="../index.html#B5eeb43f3">[1, Proposition NH 3.54]</a>.</p><p>In outline, the value is found by cutting a diagram along bands that lead from its coupons to the bottom face. What remains is a coloured framed tangle without coupons, whose value comes from the presentation, and the colours of the coupons are then put back. The result does not depend on the cutting. A closed ribbon is first opened by inserting a coupon coloured by an identity.</p>
+<p><em>The functor.</em> Composing the centring functor with the evaluation of centred boundaries gives the functor \(F\) of Theorem D <a class="own" href="#r-B3945a045">Theorem NH 3.55</a>. Both constituents are additive and \(k\)-linear, and so is \(F\). The braided structure, preservation of the twist, fullness and surjectivity on objects are established in separate steps, which are not set out here. The value of \(F\) on a boundary is the tensor product of the objects of its points; for one point of direction \(+\) this is the colour itself. The value on the elementary ribbon graph <a class="ext" href="../index.html#B7233f254">[1, Definition NH 3.43]</a> of a coupon with one upward ribbon on each side is the colour of the coupon, again by a separate step.</p>
+<p>Informally, the last property also shows why one should expect fullness: coupons place the morphisms of \(\mathcal V\) inside the diagrams, where evaluation recovers them. The rigid position demanded of the elementary picture matters. A full turn added to one of its ribbons leaves the underlying graph unchanged but in general composes the value with a twist.</p>
+</section>
+<section class="mj"><h2><span class="no">10.</span> A guide to the background</h2>
+<p>All stages are carried out in one paper, <a class="ext" href="../index.html#paper-nh-braid-invariants">[1]</a>. It supplies Markov's theorem through holonomies and polygonal links (Sections 4 and 5), Turaev's theorem for enhanced Yang–Baxter operators (Section 6), and the universal property of framed tangles together with the evaluation of ribbon diagrams (Sections 7 to 9). The proofs of Theorems C and D, as outlined here, do not cite Theorems A and B, so the sections on ribbon tangles can be read first.</p>
+<p>A reader interested in a single theorem may enter as follows.</p><ul><li>For Theorem A, begin with the definition of closure <a class="ext" href="../index.html#B5dddf511">[1, Definition NH 1.21]</a>, continue with holonomy <a class="ext" href="../index.html#Bd2c81c26">[1, Definition NH 1.39]</a> and the comparison of isotopic braided links <a class="ext" href="../index.html#Ba125131a">[1, Proposition NH 1.80]</a>, and finish with <a class="own" href="#r-B9cf5ab84">Proposition NH 1.81</a>.</li><li>For Theorem B, begin with the definitions of the operator <a class="ext" href="../index.html#B81184fae">[1, Definition NH 2.4]</a> and of its invariant <a class="ext" href="../index.html#B71d1db00">[1, Definition NH 2.5]</a>; the proof then combines Theorem A with the invariance of \(T\) under Markov equivalence.</li><li>For Theorem C, begin with framed tangles <a class="ext" href="../index.html#Bbf571b1d">[1, Definition NH 3.2]</a> and their category <a class="ext" href="../index.html#Bae680f47">[1, Definition NH 3.5]</a>, and continue with the twist <a class="ext" href="../index.html#B23a8eb74">[1, Definition NH 3.16]</a>.</li><li>For Theorem D, begin with ribbon diagrams <a class="ext" href="../index.html#B952e2cfb">[1, Definition NH 3.42]</a> and their category <a class="ext" href="../index.html#B923462c8">[1, Definition NH 3.47]</a>, and continue with the evaluation laws <a class="ext" href="../index.html#B409f054b">[1, Definition NH 3.51]</a> and their verification <a class="ext" href="../index.html#B5eeb43f3">[1, Proposition NH 3.54]</a>.</li></ul>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Braids, framed tangles and invariants of oriented links</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-nh-braid-invariants"><em>Markov's theorem, Turaev's invariants and framed tangles as the universal ribbon category</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bar-natan-le-thurston-wheels">Bar-Natan, Le, Thurston (2003), Two applications of elementary knot theory to Lie algebras and Vassiliev invariants. <a href="https://arxiv.org/abs/math/0204311">https://arxiv.org/abs/math/0204311</a></li><li id="lit-birman-brendle-braids-survey">Birman, Brendle (2004), Braids: a survey. <a href="https://arxiv.org/abs/math/0409205">https://arxiv.org/abs/math/0409205</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-cooke-excision-skein-categories">Cooke (2023), Excision of skein categories and factorisation homology. <a href="https://arxiv.org/abs/1910.02630">https://arxiv.org/abs/1910.02630</a></li><li id="lit-egno-tensor-categories">Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories. <a href="https://math.mit.edu/~etingof/egnobookfinal.pdf">https://math.mit.edu/~etingof/egnobookfinal.pdf</a></li><li id="lit-le-murakami-universal-vk-arxiv">Le, Murakami (1994), The universal Vassiliev-Kontsevich invariant for framed oriented links. <a href="https://arxiv.org/abs/hep-th/9401016">https://arxiv.org/abs/hep-th/9401016</a></li><li id="lit-le-murakami-universal-vk">Le, Murakami (1996), The universal Vassiliev-Kontsevich invariant for framed oriented links. <a href="https://www.numdam.org/item/CM_1996__102_1_41_0.pdf">https://www.numdam.org/item/CM_1996__102_1_41_0.pdf</a></li><li id="lit-murakami-intro-volume-conjecture">Murakami (2011), An introduction to the volume conjecture. <a href="https://arxiv.org/abs/1002.0126">https://arxiv.org/abs/1002.0126</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Shum (1994), Tortile tensor categories</li><li>Reshetikhin–Turaev (1990), Ribbon graphs and their invariants derived from quantum groups</li><li>Turaev (1992), Modular categories and 3-manifold invariants</li><li>Turaev (1988), The Yang–Baxter equation and invariants of links</li><li>Markov (1936), Über die freie Äquivalenz der geschlossenen Zöpfe</li><li>Weinberg (1939), Sur l'équivalence libre des tresses fermées [two-move form announced]</li><li>Birman (1974), Braids, Links, and Mapping Class Groups [full proof]</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

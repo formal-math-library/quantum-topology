@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.Picard.InducedBimodule</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.Picard.InducedBimodule</h1><p class="quiet">2 declarations. <a href="../../library/Canon/TensorCat/Picard/InducedBimodule.lean">Lean file</a></p><section id="TensorCat.braidedRightAction"><h2>Right action induced by a left action through the braiding</h2><p class="lean">definition <code>TensorCat.braidedRightAction</code></p><p>The right action <code>m ⊙ᵣ x = x ⊙ₗ m</code> of a braided monoidal category <code>C</code> on a left module category <code>M</code>, with <code>m ⊙ᵣ (x ⊗ y) ≅ (m ⊙ᵣ x) ⊙ᵣ y</code> given by the braiding of <code>x</code> and <code>y</code>.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.281</dd><dt>Convention</dt><dd>the braiding that exchanges <code>x</code> and <code>y</code> is <code>c<sub>x,y</sub></code>, not the inverse of <code>c<sub>y,x</sub></code>, which gives the right action of the category with the reversed braiding.</dd></dl><details><summary>Lean code <span class="count">53 lines</span></summary><pre><code>@[implicit_reducible]
+def braidedRightAction : MonoidalRightAction C M where
+  actionObj m x := x ⊙ₗ m
+  actionHomRight m _ _ g := g ⊵ₗ m
+  actionHomLeft f x := x ⊴ₗ f
+  actionHom f g := (_ ⊴ₗ f) ≫ g ⊵ₗ _
+  actionAssocIso m x y :=
+    ((curriedAction C M).flip.obj m).mapIso (β_ x y) ≪≫ αₗ y x m
+  actionUnitIso m := λₗ m
+  actionHom_def f g := rfl
+  actionHom_comp f₁ f₂ g₁ g₂ := by
+    simp [action_exchange_assoc]
+  actionAssocIso_hom_naturality {d₁ d₂ c₁ c₂ c₃ c₄} f g h := by
+    change ((c₁ ⊗ c₃) ⊴ₗ f ≫ (g ⊗ₘ h) ⊵ₗ d₂) ≫ (β_ c₂ c₄).hom ⊵ₗ d₂ ≫ (αₗ c₄ c₂ d₂).hom =
+      ((β_ c₁ c₃).hom ⊵ₗ d₁ ≫ (αₗ c₃ c₁ d₁).hom) ≫
+        c₃ ⊴ₗ (c₁ ⊴ₗ f ≫ g ⊵ₗ d₂) ≫ h ⊵ₗ (c₂ ⊙ₗ d₂)
+    have hα := actionAssocIso_hom_naturality (C := C) h g f
+    rw [actionHom_def'] at hα
+    rw [Category.assoc, ← comp_actionHomLeft_assoc, BraidedCategory.braiding_naturality,
+      comp_actionHomLeft_assoc, Category.assoc, action_exchange_assoc]
+    simp only [Category.assoc] at hα
+    rw [hα, actionHom_def', actionHom_def']
+  actionHomRight_whiskerRight {c' c''} f c d := by
+    change (f ▷ c) ⊵ₗ d = ((β_ c' c).hom ⊵ₗ d ≫ (αₗ c c' d).hom) ≫ c ⊴ₗ f ⊵ₗ d ≫
+      (αₗ c c'' d).inv ≫ (β_ c'' c).inv ⊵ₗ d
+    simp only [actionHomRight_actionHomLeft, Category.assoc, Iso.hom_inv_id_assoc,
+      ← comp_actionHomLeft]
+    rw [← BraidedCategory.braiding_naturality_left_assoc, Iso.hom_inv_id, Category.comp_id]
+  whiskerRight_actionHomLeft c {c' c''} f d := by
+    change (c ◁ f) ⊵ₗ d = ((β_ c c').hom ⊵ₗ d ≫ (αₗ c' c d).hom) ≫ f ⊵ₗ (c ⊙ₗ d) ≫
+      (αₗ c'' c d).inv ≫ (β_ c c'').inv ⊵ₗ d
+    simp only [actionHomLeft_action, Category.assoc, Iso.hom_inv_id_assoc,
+      ← comp_actionHomLeft]
+    rw [← BraidedCategory.braiding_naturality_right_assoc, Iso.hom_inv_id, Category.comp_id]
+  actionHom_associator c₁ c₂ c₃ d := by
+    change (α_ c₁ c₂ c₃).hom ⊵ₗ d ≫ ((β_ c₁ (c₂ ⊗ c₃)).hom ⊵ₗ d ≫ (αₗ (c₂ ⊗ c₃) c₁ d).hom) ≫
+        (β_ c₂ c₃).hom ⊵ₗ (c₁ ⊙ₗ d) ≫ (αₗ c₃ c₂ (c₁ ⊙ₗ d)).hom =
+      ((β_ (c₁ ⊗ c₂) c₃).hom ⊵ₗ d ≫ (αₗ c₃ (c₁ ⊗ c₂) d).hom) ≫
+        c₃ ⊴ₗ ((β_ c₁ c₂).hom ⊵ₗ d ≫ (αₗ c₂ c₁ d).hom)
+    rw [actionHomRight_comp, actionHomRight_assocIso, actionHomRight_actionHomLeft]
+    simp only [actionHomLeft_action, Category.assoc, Iso.hom_inv_id_assoc,
+      ← comp_actionHomLeft_assoc]
+    congr 2
+    rw [← cancel_mono (α_ c₃ c₂ c₁).hom, ← cancel_epi (α_ c₁ c₂ c₃).inv]
+    simp only [BraidedCategory.braiding_tensor_right_hom, BraidedCategory.braiding_tensor_left_hom,
+      Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
+    exact BraidedCategory.yang_baxter c₁ c₂ c₃
+  actionHom_leftUnitor c d := by
+    change (λ_ c).hom ⊵ₗ d = ((β_ (𝟙_ C) c).hom ⊵ₗ d ≫ (αₗ c (𝟙_ C) d).hom) ≫ c ⊴ₗ (λₗ d).hom
+    rw [Category.assoc, ← rightUnitor_actionHom, ← comp_actionHomLeft, braiding_rightUnitor]
+  actionHom_rightUnitor c d := by
+    change (ρ_ c).hom ⊵ₗ d = ((β_ c (𝟙_ C)).hom ⊵ₗ d ≫ (αₗ (𝟙_ C) c d).hom) ≫ (λₗ (c ⊙ₗ d)).hom
+    rw [Category.assoc, ← leftUnitor_actionHom, ← comp_actionHomLeft, braiding_leftUnitor]</code></pre></details><details><summary>In English</summary><p>Arguments. A category C (objects in universe u₁, morphisms in universe v₁) with a monoidal structure and a braiding (instance <code>BraidedCategory</code> C). A category M (objects in universe u, morphisms in universe v) with a left monoidal action of C (instance <code>MonoidalLeftAction</code> C M). The universes of C and M are independent. No further hypotheses are made.</p><p>Notation for the given left action. The action of c on m is written c ⊙ₗ m. A morphism g : c → c' in C acting on a fixed object m gives g ⊙ₗ m : c ⊙ₗ m → c' ⊙ₗ m. A morphism f : m → m' in M acted on by a fixed object c gives c ⊙ₗ f : c ⊙ₗ m → c ⊙ₗ m'. The left associator is αₗ(c,c',m) : (c ⊗ c') ⊙ₗ m ≅ c ⊙ₗ (c' ⊙ₗ m). The left unitor is λₗ(m) : 𝟙 ⊙ₗ m ≅ m. β(x,y) : x ⊗ y ≅ y ⊗ x is the braiding of C.</p><p>Value. A <code>MonoidalRightAction</code> of C on M, that is, a right action of C on M. It is built as follows.</p><ul><li>Objects: m acted on on the right by x is defined as x ⊙ₗ m.</li><li>A morphism g : x → x' in C, with m fixed, is sent to g ⊙ₗ m.</li><li>A morphism f : m → m' in M, with x fixed, is sent to x ⊙ₗ f.</li><li>The combined action of f : m → m' and g : x → x' is the composite (x ⊙ₗ f) followed by (g ⊙ₗ m').</li></ul><ul><li>The right associator for m, x, y goes from m·(x ⊗ y) = (x ⊗ y) ⊙ₗ m to (m·x)·y = y ⊙ₗ (x ⊙ₗ m). It is the composite of two isomorphisms: first β(x,y) ⊙ₗ m, from (x ⊗ y) ⊙ₗ m to (y ⊗ x) ⊙ₗ m, where β(x,y) is pushed through the functor c ↦ c ⊙ₗ m; then αₗ(y,x,m).</li></ul><ul><li>The right unitor m·𝟙 = 𝟙 ⊙ₗ m ≅ m is λₗ(m). All the laws required of a right monoidal action are proved, not assumed. They are:</li><li>the combined action on morphisms agrees with its definition (this holds definitionally);</li></ul><ul><li>identities and composites are preserved;</li><li>the associator and the unitor are natural;</li><li>the action is compatible with whiskering on either side;</li><li>the pentagon-type law relating the associator of C to the right associator (its proof uses the hexagon identities and Yang–Baxter);</li></ul><ul><li>the two unitor laws relating λ and ρ of C to the right unitor.</li></ul><p>Caveats. The braiding need not be symmetric. The forward braiding β(x,y) is used, not its inverse. This is a definition marked implicit_reducible and is not declared as an instance.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.TensorCat.Picard.ModuleCat.html#TensorCat.SemisimpleModuleCat.toBimod">A module category over a braided tensor category, viewed as a bimodule category</a> <code>TensorCat.SemisimpleModuleCat.toBimod</code></li><li><a href="../d/Canon.TensorCat.Picard.InducedBimodule.html#TensorCat.braidedBimoduleCategory">Bimodule category structure from a left action over a braided category</a> <code>TensorCat.braidedBimoduleCategory</code></li></ul></details></section><section id="TensorCat.braidedBimoduleCategory"><h2>Bimodule category structure from a left action over a braided category</h2><p class="lean">definition <code>TensorCat.braidedBimoduleCategory</code></p><p>The bimodule category of a left module category <code>M</code> over a braided monoidal category <code>C</code>: the right action is <code>braidedRightAction C M</code> and the middle associator <code>d ⊙ₗ (c ⊙ₗ m) ≅ c ⊙ₗ (d ⊙ₗ m)</code> is given by the braiding of <code>c</code> and <code>d</code>.</p><dl><dt>See more</dt><dd><a href="../s/egno-tensor-categories.html">Etingof, Gelaki, Nikshych, Ostrik (2015)</a> p.281</dd><dt>Convention</dt><dd>the middle associator uses <code>(c<sub>c,d</sub>)⁻¹</code>, so that <code>C</code> as a module category over itself gives the regular bimodule category up to equivalence; with <code>c<sub>d,c</sub></code> it would not.</dd></dl><details><summary>Lean code <span class="count">56 lines</span></summary><pre><code>@[implicit_reducible]
+def braidedBimoduleCategory :
+    letI := braidedRightAction C M
+    BimoduleCategory C C M :=
+  letI := braidedRightAction C M
+  { middleAssocIso := fun c m d =&gt;
+      (αₗ d c m).symm ≪≫ ((curriedAction C M).flip.obj m).mapIso (β_ c d).symm ≪≫ αₗ c d m
+    middleAssocIso_hom_naturality := fun {c c' m m' d d'} f g h =&gt; by
+      change ((d ⊴ₗ (f ⊙ₗₘ g)) ≫ h ⊵ₗ (c' ⊙ₗ m')) ≫ (αₗ d' c' m').inv ≫
+          (β_ c' d').inv ⊵ₗ m' ≫ (αₗ c' d' m').hom =
+        ((αₗ d c m).inv ≫ (β_ c d).inv ⊵ₗ m ≫ (αₗ c d m).hom) ≫
+          (f ⊙ₗₘ ((d ⊴ₗ g) ≫ h ⊵ₗ m'))
+      rw [← actionHom_def', ← actionHom_def', actionAssocIso_inv_naturality_assoc,
+        Category.assoc, Category.assoc, ← actionAssocIso_hom_naturality, ← actionHom_id (β_ c' d').inv,
+        ← actionHom_comp_assoc, BraidedCategory.braiding_inv_naturality, Category.comp_id,
+        ← actionHom_id (β_ c d).inv, ← actionHom_comp_assoc, Category.id_comp]
+    pentagon_left := fun c c' m d =&gt; by
+      change d ⊴ₗ (αₗ c c' m).hom ≫ ((αₗ d c (c' ⊙ₗ m)).inv ≫ (β_ c d).inv ⊵ₗ (c' ⊙ₗ m) ≫
+          (αₗ c d (c' ⊙ₗ m)).hom) ≫
+          c ⊴ₗ ((αₗ d c' m).inv ≫ (β_ c' d).inv ⊵ₗ m ≫ (αₗ c' d m).hom) =
+        ((αₗ d (c ⊗ c') m).inv ≫ (β_ (c ⊗ c') d).inv ⊵ₗ m ≫ (αₗ (c ⊗ c') d m).hom) ≫
+          (αₗ c c' (d ⊙ₗ m)).hom
+      simp only [Category.assoc]
+      rw [← associator_actionHom c c' d m]
+      simp only [actionHomRight_comp, actionHomRight_assocIso, actionHomRight_assocIso_inv,
+        actionHomRight_actionHomLeft, actionHomLeft_action, Category.assoc,
+        Iso.hom_inv_id_assoc]
+      simp only [← comp_actionHomLeft_assoc]
+      congr 2
+      simp [BraidedCategory.braiding_tensor_left_inv]
+    pentagon_right := fun c m d d' =&gt; by
+      change ((αₗ (d ⊗ d') c m).inv ≫ (β_ c (d ⊗ d')).inv ⊵ₗ m ≫ (αₗ c (d ⊗ d') m).hom) ≫
+          c ⊴ₗ ((β_ d d').hom ⊵ₗ m ≫ (αₗ d' d m).hom) =
+        ((β_ d d').hom ⊵ₗ (c ⊙ₗ m) ≫ (αₗ d' d (c ⊙ₗ m)).hom) ≫
+          d' ⊴ₗ ((αₗ d c m).inv ≫ (β_ c d).inv ⊵ₗ m ≫ (αₗ c d m).hom) ≫
+            (αₗ d' c (d ⊙ₗ m)).inv ≫ (β_ c d').inv ⊵ₗ (d ⊙ₗ m) ≫ (αₗ c d' (d ⊙ₗ m)).hom
+      simp only [actionHomRight_comp, actionHomRight_assocIso, actionHomRight_assocIso_inv,
+        actionHomRight_actionHomLeft, actionHomLeft_action, Category.assoc,
+        Iso.hom_inv_id_assoc]
+      simp only [← comp_actionHomLeft_assoc]
+      congr 3
+      rw [← BraidedCategory.braiding_inv_naturality_left_assoc,
+        BraidedCategory.braiding_tensor_right_inv]
+      simp
+    triangle_left := fun m d =&gt; by
+      change ((αₗ d (𝟙_ C) m).inv ≫ (β_ (𝟙_ C) d).inv ⊵ₗ m ≫ (αₗ (𝟙_ C) d m).hom) ≫
+          (λₗ (d ⊙ₗ m)).hom = d ⊴ₗ (λₗ m).hom
+      rw [Category.assoc, Category.assoc, ← leftUnitor_actionHom, ← comp_actionHomLeft,
+        braiding_inv_tensorUnit_left, Category.assoc, Iso.inv_hom_id, Category.comp_id,
+        rightUnitor_actionHom, Iso.inv_hom_id_assoc]
+    triangle_right := fun c m =&gt; by
+      change ((αₗ (𝟙_ C) c m).inv ≫ (β_ c (𝟙_ C)).inv ⊵ₗ m ≫ (αₗ c (𝟙_ C) m).hom) ≫
+          c ⊴ₗ (λₗ m).hom = (λₗ (c ⊙ₗ m)).hom
+      rw [Category.assoc, Category.assoc, ← rightUnitor_actionHom, ← comp_actionHomLeft,
+        braiding_inv_tensorUnit_right, Category.assoc, Iso.inv_hom_id, Category.comp_id,
+        leftUnitor_actionHom, Iso.inv_hom_id_assoc] }</code></pre></details><details><summary>In English</summary><p>Arguments. A category C and a category M, both with objects in the same universe u and morphisms in the same universe v. C carries a monoidal structure and a braiding (instance <code>BraidedCategory</code> C). M carries a left monoidal action of C (instance <code>MonoidalLeftAction</code> C M). Notation is as in <a href="../d/Canon.TensorCat.Picard.InducedBimodule.html#TensorCat.braidedRightAction"><code>TensorCat.braidedRightAction</code></a>.</p><p>Value. A <a href="../d/Canon.TensorCat.Bimodule.html#TensorCat.BimoduleCategory"><code>TensorCat.BimoduleCategory</code></a> C C M, built with <code>TensorCat.BimoduleCategory.mk</code>. The left acting category is C with the given left action. The right acting category is also C, with the right action <a href="../d/Canon.TensorCat.Picard.InducedBimodule.html#TensorCat.braidedRightAction"><code>TensorCat.braidedRightAction</code></a> C M. So m acted on on the right by d means d ⊙ₗ m, and the right associator and unitor are those described there.</p><p>Data. The middle associator, for c, d in C and m in M, goes from (c ⊙ₗ m)·d = d ⊙ₗ (c ⊙ₗ m) to c ⊙ₗ (m·d) = c ⊙ₗ (d ⊙ₗ m). It is the composite of three isomorphisms:</p><ul><li>first the inverse of αₗ(d,c,m), from d ⊙ₗ (c ⊙ₗ m) to (d ⊗ c) ⊙ₗ m;</li><li>then (inverse of β(c,d)) ⊙ₗ m, from (d ⊗ c) ⊙ₗ m to (c ⊗ d) ⊙ₗ m;</li><li>then αₗ(c,d,m). Here the inverse of β(c,d) is used, not β(d,c).</li></ul><p>Laws. Each of the following is proved, with "middle" meaning the middle associator above:</p><ul><li>Naturality: for f : c → c', g : m → m' and h : d → d', the combined action ((f acting on g), then h) followed by middle(c',m',d') equals middle(c,m,d) followed by f acting on (g, then h).</li></ul><ul><li>Left pentagon: (αₗ(c,c',m) acted on by d) ; middle(c, c' ⊙ₗ m, d) ; (c ⊙ₗ middle(c',m,d)) equals middle(c ⊗ c', m, d) ; αₗ(c, c', m·d).</li></ul><ul><li>Right pentagon: middle(c, m, d ⊗ d') ; (c ⊙ₗ right-assoc(m,d,d')) equals right-assoc(c ⊙ₗ m, d, d') ; (middle(c,m,d) acted on by d') ; middle(c, m·d, d').</li></ul><ul><li>Left triangle: middle(𝟙,m,d) ; λₗ(m·d) equals λₗ(m) acted on by d.</li><li>Right triangle: middle(c,m,𝟙) ; (c ⊙ₗ right-unitor(m)) equals right-unitor(c ⊙ₗ m).</li></ul><p>Caveats. There is no symmetry assumption on the braiding. The right action is not an independent input: it is fixed to be the braided one. The universes of C and M must coincide. This is a definition, not an instance.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.TensorCat.Picard.ModuleCat.html#TensorCat.SemisimpleModuleCat.toBimod">A module category over a braided tensor category, viewed as a bimodule category</a> <code>TensorCat.SemisimpleModuleCat.toBimod</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

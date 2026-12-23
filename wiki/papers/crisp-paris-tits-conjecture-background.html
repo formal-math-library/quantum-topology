@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tits's Conjecture on Squares of Artin Generators: Background and Proof</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-dj-1">DJ 1. Twists, word combinatorics and folding</a></summary><ol><li><a href="#art-dj-1-1">1.1 Twists of a free group on loops and paths</a> <span class="n">7</span></li><li><a href="#art-dj-1-2">1.2 Squares in images of reduced words</a> <span class="n">3</span></li><li><a href="#art-dj-1-3">1.3 A faithfulness criterion for partially commuting elements</a> <span class="n">1</span></li><li><a href="#art-dj-1-4">1.4 Faithfulness on products of twists</a> <span class="n">2</span></li><li><a href="#art-dj-1-5">1.5 Inversions and reduced words of permutations</a> <span class="n">6</span></li><li><a href="#art-dj-1-6">1.6 The bipartite form of the fundamental braid</a> <span class="n">2</span></li><li><a href="#art-dj-1-7">1.7 Folding a Coxeter matrix</a> <span class="n">4</span></li></ol></details><details><summary><a href="#ch-dj-2">DJ 2. Tits's conjecture on squares of Artin generators</a></summary><ol><li><a href="#art-dj-2-1">2.1 Artin groups, right-angled Artin groups and the commutation graph</a> <span class="n">6</span></li><li><a href="#art-dj-2-2">2.2 The statement of the theorem</a> <span class="n">3</span></li><li><a href="#art-dj-2-3">2.3 Squares of commuting generators commute</a> <span class="n">2</span></li><li><a href="#art-dj-2-4">2.4 The squares generate a right-angled Artin group</a> <span class="n">4</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>Tits's Conjecture on Squares of Artin Generators: Background and Proof</h1><p class="by">The background for <em>Tits's conjecture on squares of Artin generators</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="crisp-paris-tits-conjecture.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>In an Artin group, what relations hold between the squares of the standard generators? Tits's conjecture answers that the only ones are the evident ones: two squares commute when the corresponding generators do, and everything else follows from this. This book gives the background to the conjecture and its proof for a finite index set.</p><p>There are three main results. The first is standard, and the other two are due to Crisp and Paris (2001). <a href="#B019da914">Lemma DJ 2.11</a> shows that the squares of commuting standard generators commute. <a href="#B5865623e">Theorem DJ 2.14</a> is Tits's conjecture itself, which embeds a right-angled Artin group by means of the squares. <a href="#Bc4903f23">Proposition DJ 2.15</a> identifies the subgroup generated by the squares as a right-angled Artin group.</p><p>The reader is assumed to know free groups and their automorphisms, quotients of groups by normal subgroups, permutations, simple graphs and Coxeter matrices. Artin groups and right-angled Artin groups are defined in the text.</p><p><a href="#ch-dj-1">Chapter DJ 1</a> is background. It constructs twist automorphisms of a free group and studies squares in reduced words, which leads to a faithfulness result for products of powers of twists, <a href="#Bab530306">Proposition DJ 1.13</a>. It then turns to permutations and a braid identity found in Brieskorn and Saito (1972), and replaces a Coxeter matrix by a larger graph of small type. <a href="#ch-dj-2">Chapter DJ 2</a> holds the main results. It introduces the groups and the commutation graph, and deduces the conjecture from the faithful action on free groups by folding.</p><p>The chapters are meant to be read in the order printed, but each cites the other. <a href="#ch-dj-2">Chapter DJ 2</a> relies on <a href="#ch-dj-1">Chapter DJ 1</a> throughout the deduction of the conjecture, while <a href="#ch-dj-1">Chapter DJ 1</a> refers forward to <a href="#ch-dj-2">Chapter DJ 2</a> in two places. A reader who wants to see the goal first can begin with the definitions <a href="#B0def5678">Definition DJ 2.1</a>, <a href="#Bdf2e87b8">Definition DJ 2.3</a> and <a href="#Bde25bbc4">Definition DJ 2.5</a>, and then return to the first chapter.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>The entries of a Coxeter matrix \(M\) on \(S\) are written \(m_{s,t}\), with \(m_{s,s}=1\). An entry \(0\) stands for \(\infty\).</p></li><li><p>\(\mathrm{Art}(M)\) is the Artin group of the Coxeter matrix \(M\). Its relations equate the two alternating words of length \(m_{s,t}\) in \(s\) and \(t\), so an entry \(0\) imposes no relation. The definition does not require \(S\) to be finite.</p> <span class="at">(<a href="#Bdf2e87b8">Definition DJ 2.3</a>)</span></li><li><p>\(\sigma_s\) is the Artin generator of index \(s\), the image of \(s\) in \(\mathrm{Art}(M)\).</p> <span class="at">(<a href="#Be343d232">Definition DJ 2.4</a>)</span></li><li><p>\(\Gamma_M\) is the commutation graph of \(M\). Its vertex set is \(S\), and \(s\) and \(t\) are adjacent exactly when \(m_{s,t}=2\).</p> <span class="at">(<a href="#B0def5678">Definition DJ 2.1</a>)</span></li><li><p>\(A(\Gamma)\) is the right-angled Artin group of the simple graph \(\Gamma\). An edge means that the two generators commute, and there are no other defining relations.</p> <span class="at">(<a href="#Bde25bbc4">Definition DJ 2.5</a>)</span></li><li><p>\(x_v\) is the standard generator of \(A(\Gamma)\) at the vertex \(v\). The letter \(x\) is used for right-angled Artin groups and \(\sigma\) for the Artin group of a Coxeter matrix.</p> <span class="at">(<a href="#B94445f1f">Definition DJ 2.6</a>)</span></li><li><p>\(F_V\) is the free group on which the twists act. Its generators are the loops \(\alpha_s\) of <a href="#Bcc826a41">Definition DJ 1.1</a> and the paths \(\beta_{r,s}\) of <a href="#B53ad8bd3">Definition DJ 1.2</a>.</p></li><li><p>\(\tau_t^{m}\) is the power \(m\) of the twist at \(t\), an automorphism of \(F_V\), and \(\tau_t\) means \(\tau_t^{1}\). Automorphisms of \(F_V\) are composed as maps, so the right-hand factor of a product acts first.</p> <span class="at">(<a href="#B13d2dbfd">Definition DJ 1.7</a>)</span></li><li><p>The fold width \(\ell_{s,t}\) is \(2\) if \(m_{s,t}=0\), and \(m_{s,t}-1\) otherwise. In particular \(\ell_{s,s}=0\).</p> <span class="at">(<a href="#Ba60e77ae">Definition DJ 1.23</a>)</span></li><li><p>\(\Gamma^{\mathrm{fold}}_N\) is the folding graph, with vertex set \(S\times\{0,\dots,N-1\}\). Its edges are not commutation edges: \((s,i)\) and \((t,j)\) can be adjacent only if \(s\ne t\) and \(m_{s,t}\ne 2\).</p> <span class="at">(<a href="#B3847cb65">Definition DJ 1.24</a>)</span></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-dj-1">Chapter DJ 1. Twists, word combinatorics and folding</a><ol><li><a href="#art-dj-1-1">1.1 Twists of a free group on loops and paths</a> <span class="n">7</span></li><li><a href="#art-dj-1-2">1.2 Squares in images of reduced words</a> <span class="n">3</span></li><li><a href="#art-dj-1-3">1.3 A faithfulness criterion for partially commuting elements</a> <span class="n">1</span></li><li><a href="#art-dj-1-4">1.4 Faithfulness on products of twists</a> <span class="n">2</span></li><li><a href="#art-dj-1-5">1.5 Inversions and reduced words of permutations</a> <span class="n">6</span></li><li><a href="#art-dj-1-6">1.6 The bipartite form of the fundamental braid</a> <span class="n">2</span></li><li><a href="#art-dj-1-7">1.7 Folding a Coxeter matrix</a> <span class="n">4</span></li></ol></li><li><a href="#ch-dj-2">Chapter DJ 2. Tits's conjecture on squares of Artin generators</a> <span class="role">main results</span><ol><li><a href="#art-dj-2-1">2.1 Artin groups, right-angled Artin groups and the commutation graph</a> <span class="n">6</span></li><li><a href="#art-dj-2-2">2.2 The statement of the theorem</a> <span class="n">3</span></li><li><a href="#art-dj-2-3">2.3 Squares of commuting generators commute</a> <span class="n">2</span></li><li><a href="#art-dj-2-4">2.4 The squares generate a right-angled Artin group</a> <span class="n">4</span></li></ol></li></ol></section><section class="chap" id="ch-dj-1"><h2 class="mj"><span class="no">Chapter DJ 1.</span> Twists, word combinatorics and folding</h2><div class="mj"><div class="glue"><p>This chapter supplies the two tools from which <a href="#ch-dj-2">Chapter DJ 2</a> deduces the theorem of Crisp and Paris, <a href="#B5865623e">Theorem DJ 2.14</a>: an injectivity result for homomorphisms into automorphisms of a free group, and a passage from an arbitrary Coxeter matrix to a graph of small type. The two are developed separately. The first occupies <a href="#art-dj-1-1">Section 1.1</a> to <a href="#art-dj-1-4">Section 1.4</a>, the second <a href="#art-dj-1-5">Section 1.5</a> to <a href="#art-dj-1-7">Section 1.7</a>. Neither group of sections cites the other, so they may be read in either order; they come together in <a href="#art-dj-2-4">Section 2.4</a>.</p><p>No chapter comes before this one, but the two chapters of the book cite each other. The folding result needs the notion of a family satisfying braid relations, which is fixed in <a href="#B6468ce0f">Definition DJ 2.2</a>. A reader should look at that definition before starting <a href="#art-dj-1-7">Section 1.7</a>; the earlier sections can be read without it.</p><p>Four items deserve particular attention. <a href="#B13d2dbfd">Definition DJ 1.7</a> introduces the automorphisms on which the first half rests, and <a href="#Bab530306">Proposition DJ 1.13</a> is the injectivity result to which that half leads. In the second half, <a href="#Bd5e9f694">Proposition DJ 1.21</a> is the braid identity that prepares the folding, and <a href="#B6d022261">Proposition DJ 1.25</a> is the folding result itself.</p></div><div class="intro"><p>This chapter builds the twist automorphisms of a free group and proves that products of their powers act faithfully. It also proves a bipartite identity of Garside and folds a Coxeter matrix onto a graph of small type. Chapter <a href="#ch-dj-2">DJ 2</a> uses all of this to deduce Tits's conjecture on squares of Artin generators.</p>
+<p>The twists act on the free group \(F_V\) on loops \(\alpha_s\) <a href="#Bcc826a41">Definition DJ 1.1</a> and paths \(\beta_{r,s}\) <a href="#B53ad8bd3">Definition DJ 1.2</a>. The images of the generators use left factors <a href="#B190b6bf3">Definition DJ 1.3</a> and right factors <a href="#B23d6f2b9">Definition DJ 1.4</a>. They define the twist endomorphism <a href="#B780a925a">Definition DJ 1.6</a> and the power of a twist as an automorphism <a href="#B13d2dbfd">Definition DJ 1.7</a>.</p>
+<p>Next the chapter studies squares in reduced words. An element has a square of a generator <a href="#B433d7c4d">Definition DJ 1.8</a> when two consecutive letters of its reduced word come from that generator. Twist-like automorphisms are defined by seven conditions <a href="#B07ce9d70">Definition DJ 1.9</a>. They produce squares only as stated in <a href="#Bbd7c4a54">Proposition DJ 1.10</a>. A criterion for injectivity into a permutation group then uses a predicate recording squares <a href="#B2c011738">Proposition DJ 1.11</a>.</p>
+<p>A power of a twist creates new squares of loops only at its own vertex <a href="#B123b0f77">Proposition DJ 1.12</a>. Together with the criterion, this gives the first principal result: a homomorphism sending generators to squares of products of twists, under conditions on the twisted vertices, is injective <a href="#Bab530306">Proposition DJ 1.13</a>.</p>
+<p>The second half concerns permutations. Inversions <a href="#B62568c28">Definition DJ 1.14</a> give the length <a href="#B506bd876">Definition DJ 1.15</a>. The word of adjacent transpositions <a href="#B08de1504">Definition DJ 1.16</a> defines a permutation <a href="#B69077944">Definition DJ 1.17</a>, and reduced words <a href="#B2211e23e">Definition DJ 1.18</a> with the same permutation have equal products in a monoid with the braid relations of type \(A\) <a href="#Beb93616a">Proposition DJ 1.19</a>. The parity layers <a href="#B5e2f4225">Definition DJ 1.20</a> satisfy the bipartite braid identity <a href="#Bd5e9f694">Proposition DJ 1.21</a>. A version for products over blocks follows <a href="#Bd166b6af">Proposition DJ 1.22</a>.</p>
+<p>The folding graph <a href="#B3847cb65">Definition DJ 1.24</a> is built from the fold widths <a href="#Ba60e77ae">Definition DJ 1.23</a>. The second principal result says that, when the number of levels is divisible by the fold widths, a family satisfying the braid relations of the folding graph gives products satisfying the braid relations of the Coxeter matrix <a href="#B6d022261">Proposition DJ 1.25</a>. Here the chapter relies on the definition of a family satisfying braid relations <a href="#B6468ce0f">Definition DJ 2.2</a> from Chapter <a href="#ch-dj-2">DJ 2</a>.</p>
+<p>The standing notation is as follows. The set \(V\) is linearly ordered, \(\Gamma\) is a simple graph on \(V\), and \(F_V\) is the free group on \(V\sqcup(V\times V)\). The twist at \(t\) is \(\tau_t\), and its power \(m\) is \(\tau_t^{m}\). Automorphisms compose as maps, so the right-hand factor acts first. The entry \(0\) of \(M\) stands for \(\infty\).</p></div></div><section class="sec" id="art-dj-1-1"><h3 class="mj"><span class="no">1.1</span> Twists of a free group on loops and paths</h3><div class="mj"><div class="glue"><p>The automorphisms whose faithfulness is studied in this chapter are constructed here, starting from nothing earlier in the book. The definitions build on one another: first the two kinds of generators, then the factors used to write down their images, and finally the endomorphism <a href="#B780a925a">Definition DJ 1.6</a> and the automorphism <a href="#B13d2dbfd">Definition DJ 1.7</a>. <a href="#art-dj-1-4">Section 1.4</a> depends heavily on this material, and <a href="#art-dj-2-4">Section 2.4</a> returns to it when the main theorem is proved.</p></div></div><section class="sub mj"><h4>The representation of a small-type Artin group by automorphisms of a free group</h4><p class="pre">This section works in the free group on loops and paths over a linearly ordered vertex set. It defines the factors and the images of the generators under a power of a twist. It defines that power as an automorphism. These twists are the building blocks of a representation of an Artin group.</p><div class="item definition"><div class="env definition" id="Bcc826a41"><span class="env-head">Definition DJ 1.1.</span> <p>Let \(V\) be a set. Write \(F_V\) for the free group on the disjoint union \(V\sqcup(V\times V)\). The <em>loop</em> \(\alpha_s\) at \(s\in V\) is the free generator of \(F_V\) given by \(s\) in the summand \(V\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.α</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:27–28</span></summary><pre><code>/-- The loop at the vertex `s`, as an element of the free group on loops and paths. -/
+abbrev α (s : V) : FreeGroup (V ⊕ V × V) := FreeGroup.of (Sum.inl s)</code></pre></details><p class="used">Used in <a href="#B190b6bf3">Definition DJ 1.3</a>, <a href="#B123b0f77">Proposition DJ 1.12</a>.</p></div><div class="item definition"><div class="env definition" id="B53ad8bd3"><span class="env-head">Definition DJ 1.2.</span> <p>Let \(r,s\in V\). The <em>path</em> \(\beta_{r,s}\) from \(r\) to \(s\) is the free generator of \(F_V\) given by the pair \((r,s)\) in the summand \(V\times V\). It is defined for every ordered pair, including \(r=s\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.β</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:30–32</span></summary><pre><code>/-- The path from the vertex `r` to the vertex `s`, as an element of the free group on loops and
+paths. -/
+abbrev β (r s : V) : FreeGroup (V ⊕ V × V) := FreeGroup.of (Sum.inr (r, s))</code></pre></details><p class="used">Used in <a href="#B190b6bf3">Definition DJ 1.3</a>.</p></div><div class="item definition"><div class="env definition" id="B190b6bf3"><span class="env-head">Definition DJ 1.3.</span> <p>Let \(V\) be linearly ordered, let \(\Gamma\) be a simple graph on \(V\) with decidable adjacency, let \(t,r\in V\), and let \(m\) be an integer. The <em>left factor</em> \(\lambda^{m}_{t}(r)\in F_V\) is defined by cases.</p>
+<p>If \(r&lt;t\) and \(r\) and \(t\) are adjacent in \(\Gamma\), it is \(\beta_{r,t}\,\alpha_t^{m}\,\beta_{r,t}^{-1}\), using the loop <a href="#Bcc826a41">Definition DJ 1.1</a> and the path <a href="#B53ad8bd3">Definition DJ 1.2</a>. Otherwise it is \(1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.leftFactor</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:36–39</span></summary><pre><code>/-- The factor that the power `m` of the twist at `t` puts to the left of a generator starting
+at `r`. -/
+def leftFactor (t r : V) (m : ℤ) : FreeGroup (V ⊕ V × V) :=
+  if r &lt; t ∧ G.Adj r t then β r t * α t ^ m * (β r t)⁻¹ else 1</code></pre></details><p class="used">Used in <a href="#B54667ab4">Definition DJ 1.5</a>, <a href="#B123b0f77">Proposition DJ 1.12</a>.</p></div><div class="item definition"><div class="env definition" id="B23d6f2b9"><span class="env-head">Definition DJ 1.4.</span> <p>Let \(V\), \(\Gamma\), \(t\) and \(m\) be as above, and let \(s\in V\). The <em>right factor</em> \(\rho^{m}_{t}(s)\in F_V\) is defined by cases.</p>
+<p>If \(t&lt;s\) and \(s\) and \(t\) are adjacent in \(\Gamma\), it is \(\beta_{t,s}^{-1}\,\alpha_t^{-m}\,\beta_{t,s}\). Otherwise it is \(1\). The exponent of the loop is \(-m\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.rightFactor</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:41–44</span></summary><pre><code>/-- The factor that the power `m` of the twist at `t` puts to the right of a generator ending
+at `s`. -/
+def rightFactor (t s : V) (m : ℤ) : FreeGroup (V ⊕ V × V) :=
+  if t &lt; s ∧ G.Adj s t then (β t s)⁻¹ * α t ^ (-m) * β t s else 1</code></pre></details><p class="used">Used in <a href="#B54667ab4">Definition DJ 1.5</a>, <a href="#B123b0f77">Proposition DJ 1.12</a>.</p></div><div class="item definition"><div class="env definition" id="B54667ab4"><span class="env-head">Definition DJ 1.5.</span> <p>Let \(V\), \(\Gamma\), \(t\) and \(m\) be as above. The <em>images of the generators under the power \(m\) of the twist at \(t\)</em> assign an element of \(F_V\) to each free generator of \(F_V\), as follows. They use the left factors <a href="#B190b6bf3">Definition DJ 1.3</a> and right factors <a href="#B23d6f2b9">Definition DJ 1.4</a>.</p>
+<ol>
+<li>The loop \(\alpha_s\) goes to \(\lambda^{m}_{t}(s)\,\alpha_s\,\rho^{m}_{t}(s)\).</li>
+<li>The path \(\beta_{p,q}\) goes to \(\lambda^{m}_{t}(p)\,\beta_{p,q}\,\rho^{m}_{t}(q)\) if \(p&lt;t&lt;q\).</li>
+<li>The path \(\beta_{p,q}\) goes to \(\beta_{p,q}\) if \(p&lt;t&lt;q\) fails.</li>
+</ol></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.twistGen</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:46–50</span></summary><pre><code>/-- The images of the generators under the power `m` of the twist at `t`. -/
+def twistGen (t : V) (m : ℤ) : V ⊕ V × V → FreeGroup (V ⊕ V × V) :=
+  Sum.elim (fun s =&gt; leftFactor G t s m * α s * rightFactor G t s m) fun p =&gt;
+    if p.1 &lt; t ∧ t &lt; p.2 then leftFactor G t p.1 m * β p.1 p.2 * rightFactor G t p.2 m
+    else β p.1 p.2</code></pre></details><p class="used">Used in <a href="#B780a925a">Definition DJ 1.6</a>.</p></div><div class="item definition"><div class="env definition" id="B780a925a"><span class="env-head">Definition DJ 1.6.</span> <p>The <em>twist endomorphism</em> \(\theta^{m}_{t}\) is the endomorphism of \(F_V\) that sends each free generator to its image under the power \(m\) of the twist at \(t\) <a href="#B54667ab4">Definition DJ 1.5</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.twistHom</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:52–54</span></summary><pre><code>/-- The endomorphism of the free group given by the power `m` of the twist at `t`. -/
+def twistHom (t : V) (m : ℤ) : FreeGroup (V ⊕ V × V) →* FreeGroup (V ⊕ V × V) :=
+  FreeGroup.lift (twistGen G t m)</code></pre></details><p class="used">Used in <a href="#B13d2dbfd">Definition DJ 1.7</a>.</p></div><div class="item definition"><div class="env definition" id="B13d2dbfd"><span class="env-head">Definition DJ 1.7.</span> <p>The <em>power \(m\) of the twist at \(t\)</em> is the automorphism \(\tau^{m}_{t}\) of \(F_V\) that agrees with the twist endomorphism \(\theta^{m}_{t}\) <a href="#B780a925a">Definition DJ 1.6</a>. Its inverse is \(\theta^{-m}_{t}\). Write \(\tau_t\) for \(\tau^{1}_{t}\).</p>
+<p>It is verified that \(\theta^{-m}_{t}\) is a two-sided inverse of \(\theta^{m}_{t}\). Automorphisms of \(F_V\) are composed as maps, so the right-hand factor of a product acts first.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.Tits.twist</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/FreeRepresentation.lean:131–135</span></summary><pre><code>/-- The power `m` of the twist at `t`, as an automorphism of the free group. -/
+def twist (t : V) (m : ℤ) : MulAut (FreeGroup (V ⊕ V × V)) :=
+  MonoidHom.toMulEquiv (twistHom G t m) (twistHom G t (-m))
+    (by rw [twistHom_comp, add_neg_cancel, twistHom_zero])
+    (by rw [twistHom_comp, neg_add_cancel, twistHom_zero])</code></pre></details><p class="used">Used in <a href="#B123b0f77">Proposition DJ 1.12</a>, <a href="#Bab530306">Proposition DJ 1.13</a>, <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div></section></section><section class="sec" id="art-dj-1-2"><h3 class="mj"><span class="no">1.2</span> Squares in images of reduced words</h3><div class="mj"><div class="glue"><p>To show that a product of twists acts non-trivially, one needs a feature of reduced words that can be followed from one automorphism to the next. The feature chosen here is <a href="#B433d7c4d">Definition DJ 1.8</a>. The section does not cite the construction of the twists: it works with the conditions collected in <a href="#B07ce9d70">Definition DJ 1.9</a>, and <a href="#Bbd7c4a54">Proposition DJ 1.10</a> is its one result. All three items are prepared for <a href="#art-dj-1-4">Section 1.4</a>, where the twists themselves are treated.</p></div></div><section class="sub mj"><h4>Squares of generators in images of reduced words</h4><p class="pre">This section defines when an element of a free group has a square of a generator. It defines twist-like automorphisms of a free group. It states how squares of a generator outside the predicate arise under a twist-like automorphism.</p><div class="item definition"><div class="env definition" id="B433d7c4d"><span class="env-head">Definition DJ 1.8.</span> <p>Let \(X\) be a set with decidable equality, let \(s\in X\), and let \(g\) be an element of the free group \(F(X)\). The reduced word of \(g\) is a list of letters, each a generator of \(F(X)\) or the inverse of one.</p>
+<p>The element \(g\) <em>has a square of \(s\)</em> when two consecutive letters of the reduced word of \(g\) both come from the generator \(s\). Consecutive means adjacent in the list, not cyclically.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CrispParis.HasSquare</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Squares.lean:34–37</span></summary><pre><code>/-- The reduced word of `g` has two adjacent letters which both come from the generator `s`; as
+the word is reduced these two letters are equal. -/
+def HasSquare (s : X) (g : FreeGroup X) : Prop :=
+  ¬ IsChain (fun a b : X × Bool =&gt; a.1 = s → b.1 ≠ s) g.toWord</code></pre></details><p class="used">Used in <a href="#B07ce9d70">Definition DJ 1.9</a>, <a href="#Bbd7c4a54">Proposition DJ 1.10</a>, <a href="#B123b0f77">Proposition DJ 1.12</a>, <a href="#Bab530306">Proposition DJ 1.13</a>.</p></div><div class="item definition"><div class="env definition" id="B07ce9d70"><span class="env-head">Definition DJ 1.9.</span> <p>Let \(X\) be a set with decidable equality. Let \(\varphi\) be an automorphism of \(F(X)\), let \(P\) be a predicate on \(X\), let \(a_x,b_x\in F(X)\) for each \(x\in X\), and let \(t\in X\).</p>
+<p>The automorphism \(\varphi\) is <em>twist-like at \(t\) for \(P\)</em> with the families \(a\) and \(b\) when the following seven conditions hold for every \(x\in X\).</p>
+<ol>
+<li>If \(P(x)\) holds, then every letter of the reduced word of \(\varphi(x)\) comes from a generator \(y\) with \(P(y)\).</li>
+<li>If \(P(x)\) fails, then \(\varphi(x)=a_x\,x\,b_x\).</li>
+<li>If \(P(x)\) fails, then every letter of the reduced word of \(a_x\) comes from a generator \(y\) with \(P(y)\).</li>
+<li>If \(P(x)\) fails, then every letter of the reduced word of \(b_x\) comes from a generator \(y\) with \(P(y)\).</li>
+<li>If \(P(x)\) fails, then \(\varphi(a_x)=a_x\).</li>
+<li>If \(P(x)\) fails, then \(\varphi(b_x)=b_x\).</li>
+<li>If \(P(x)\) fails and \(a_xb_x\ne1\), then \(a_xb_x\) has a square of \(t\) <a href="#B433d7c4d">Definition DJ 1.8</a>.</li>
+</ol></div><details class="lean tex2jax_ignore"><summary>Lean structure · <code>CrispParis.IsTwistLike</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Squares.lean:96–106</span></summary><pre><code>/-- What is needed of a power of a twist: the generators in `P` go into their span, the others
+get factors from that span which are fixed, and a nontrivial product of these factors has a
+square of `t`. -/
+structure IsTwistLike : Prop where
+  image_mem : ∀ x, P x → ∀ l ∈ (φ (of x)).toWord, P l.1
+  apply_of : ∀ x, ¬ P x → φ (of x) = a x * of x * b x
+  left_mem : ∀ x, ¬ P x → ∀ l ∈ (a x).toWord, P l.1
+  right_mem : ∀ x, ¬ P x → ∀ l ∈ (b x).toWord, P l.1
+  apply_left : ∀ x, ¬ P x → φ (a x) = a x
+  apply_right : ∀ x, ¬ P x → φ (b x) = b x
+  hasSquare : ∀ x, ¬ P x → a x * b x ≠ 1 → HasSquare t (a x * b x)</code></pre></details><p class="used">Used in <a href="#Bbd7c4a54">Proposition DJ 1.10</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bbd7c4a54"><span class="env-head">Proposition DJ 1.10.</span> <p>Let \(X\) be a set with decidable equality, let \(\varphi\) be an automorphism of \(F(X)\), let \(P\) be a predicate on \(X\), let \(a_x,b_x\in F(X)\) for each \(x\in X\), and let \(t\in X\). Suppose \(\varphi\) is twist-like at \(t\) for \(P\) <a href="#B07ce9d70">Definition DJ 1.9</a>.</p>
+<p>Let \(s\in X\) be such that \(P(s)\) fails. Let \(g\in F(X)\) be an element with no square of \(t\). Suppose \(\varphi(g)\) has a square of \(s\) <a href="#B433d7c4d">Definition DJ 1.8</a>.</p>
+<p>Then \(a_sb_s=1\) and \(g\) has a square of \(s\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CrispParis.hasSquare_of_hasSquare_apply</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Squares.lean:294–314</span></summary><pre><code>/-- Proposition 4.2 of Crisp and Paris in word form: if `x` has no square of `t` and its image
+under a twist-like automorphism has a square of a generator `s` outside `P`, then the twist
+does not cross `s` and `x` has a square of `s` already. -/
+theorem hasSquare_of_hasSquare_apply (h : IsTwistLike φ P a b t) {s : X} (hs : ¬ P s)
+    {g : FreeGroup X} (ht : ¬ HasSquare t g) (hg : HasSquare s (φ g)) :
+    a s * b s = 1 ∧ HasSquare s g :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(w\) be the reduced word of \(g\).</p>
+<p>By definition <a href="#B433d7c4d">Definition DJ 1.8</a>, the element \(g\) has no square of \(t\) exactly when no two adjacent letters of \(w\) both come from \(t\).</p>
+<p>Since \(P(s)\) fails, the word-shape result for images under a twist-like automorphism <code class="lo">CrispParis.exists_image_word</code> applies to \(w\).</p>
+<p>It gives a reduced word \(R\) with five properties.</p>
+<p>The first letter of \(R\) is the first letter of \(w\) outside \(P\), if there is one.</p>
+<p>Let \(k\) be the image of the part of \(w\) before that letter, multiplied by the left factor of the letter <code class="lo">CrispParis.leftFactor</code>.</p>
+<p>Then every letter of the reduced word of \(k\) satisfies \(P\).</p>
+<p>The image \(\varphi(g)\) equals \(k\cdot R\), where \(R\) is read as an element of \(F(X)\).</p>
+<p>Finally, if \(R\) has a square of \(s\), then \(a_sb_s=1\) and \(w\) has a square of \(s\).</p>
+<p>We show that \(R\) has a square of \(s\), which finishes the proof, since \(w\) is the reduced word of \(g\).</p>
+<p>Suppose instead that \(R\) has no square of \(s\).</p>
+<p>The first letter of \(R\), if any, does not satisfy \(P\), because it is the first letter of \(w\) outside \(P\).</p>
+<p>So the reduced word of \(\varphi(g)=k\cdot R\) is the concatenation of the reduced word of \(k\) with \(R\), by <code class="lo">CrispParis.toWord_mul_mk</code>.</p>
+<p>No letter of the reduced word of \(k\) comes from \(s\), because all of them satisfy \(P\) and \(P(s)\) fails.</p>
+<p>So the reduced word of \(k\) has no square of \(s\), by the lemma that a list without letters of \(s\) has no adjacent pair from \(s\) <code class="lo">CrispParis.isChain_of_forall_mem_not</code>.</p>
+<p>The reduced word of \(R\) has no square of \(s\) by assumption.</p>
+<p>At the junction, the last letter of the reduced word of \(k\) does not come from \(s\).</p>
+<p>So no adjacent pair at the junction comes from \(s\).</p>
+<p>Therefore the concatenated word has no square of \(s\).</p>
+<p>This contradicts the assumption that \(\varphi(g)\) has a square of \(s\).</p>
+<p>So \(R\) has a square of \(s\), and the conclusion \(a_sb_s=1\) together with a square of \(s\) in \(g\) follows.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Squares.lean:294–314</span></summary><pre><code> by
+  classical
+  unfold HasSquare at ht hg ⊢
+  obtain ⟨R, hR, hhead, hmem, himg, hsquare⟩ :=
+    exists_image_word h hs g.toWord isReduced_toWord (not_not.1 ht)
+  have hRP : ∀ z ∈ R.head?, ¬ P z.1 := by
+    intro z hz
+    rw [hhead] at hz
+    have := head?_dropWhile_not (fun l : X × Bool =&gt; decide (P l.1)) g.toWord
+    simp only [Option.mem_def] at hz
+    simpa [hz] using this
+  rw [mk_toWord] at himg
+  rw [himg, toWord_mul_mk hmem hR hRP] at hg
+  refine hsquare fun hc =&gt; hg (isChain_append.2 ⟨?_, hc, fun l hl z _ hls =&gt; ?_⟩)
+  · exact isChain_of_forall_mem_not fun l hl e =&gt; hs (e ▸ hmem l hl)
+  · exact absurd (hls ▸ hmem l (mem_of_mem_getLast? hl)) hs</code></pre></details><p class="used">Used in <a href="#B123b0f77">Proposition DJ 1.12</a>.</p></div></section></section><section class="sec" id="art-dj-1-3"><h3 class="mj"><span class="no">1.3</span> A faithfulness criterion for partially commuting elements</h3><div class="mj"><div class="glue"><p>The single result of this section, <a href="#B2c011738">Proposition DJ 1.11</a>, is the general step in the proof of faithfulness. It concerns permutations of a set and cites neither the twists of <a href="#art-dj-1-1">Section 1.1</a> nor the word combinatorics of <a href="#art-dj-1-2">Section 1.2</a>, so it can be read on its own. Its use comes in <a href="#art-dj-1-4">Section 1.4</a>, where it is combined with what is known there about squares of loops to give the first principal result of the chapter.</p></div></div><section class="sub mj"><h4>A faithfulness criterion for groups generated by partially commuting elements</h4><p class="pre">This section states a criterion for a homomorphism from a group to the group of permutations of a set to be injective. The criterion uses generators of the group and a predicate that records squares at indices.</p><div class="item proposition"><div class="env proposition" id="B2c011738"><span class="env-head">Proposition DJ 1.11.</span> <p>Let \(V\) and \(\Omega\) be types, let \(H\) be a group, and let \(g_s\in H\) for each \(s\in V\). Let \(C\) be a binary relation on \(V\). Let \(\mathrm{Sq}(s,x)\) be a predicate for \(s\in V\) and \(x\in\Omega\). Let \(\varphi\colon H\to\mathrm{Sym}(\Omega)\) be a homomorphism.</p>
+<p>Suppose the elements \(g_s\) generate \(H\). Suppose \(g_s\) and \(g_t\) commute whenever \(C(s,t)\) holds.</p>
+<p>Suppose the following holds for all \(s,t\in V\), all \(x\in\Omega\) and all integers \(n\ne0\). If \(\mathrm{Sq}(t,x)\) fails and \(\mathrm{Sq}(s,\varphi(g_t^{n})(x))\) holds, then \(s=t\), or both \(C(s,t)\) and \(\mathrm{Sq}(s,x)\) hold.</p>
+<p>Suppose that for every \(t\in V\) there is \(x\in\Omega\) such that \(\mathrm{Sq}(s,x)\) fails for every \(s\in V\), and such that \(\mathrm{Sq}(t,\varphi(g_t^{n})(x))\) holds for every integer \(n\ne0\).</p>
+<p>Then \(\varphi\) is injective.</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>TitsConjecture.injective_of_squares</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Criterion.lean:88–124</span></summary><pre><code>/-- The faithfulness criterion: `φ` is injective if powers of a generator create squares only
+in their own index, or keep them in commuting indices, and each index has a point without
+squares on which the powers of its generator create a square in it. -/
+theorem injective_of_squares (hg : Subgroup.closure (Set.range g) = ⊤)
+    (hC : ∀ s t, C s t → Commute (g s) (g t))
+    (hstep : ∀ s t x, ∀ n : ℤ, n ≠ 0 → ¬Sq t x → Sq s (φ (g t ^ n) x) →
+      s = t ∨ C s t ∧ Sq s x)
+    (hbase : ∀ t, ∃ x, (∀ s, ¬Sq s x) ∧ ∀ n : ℤ, n ≠ 0 → Sq t (φ (g t ^ n) x)) :
+    Function.Injective φ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>A homomorphism is injective when only the identity maps to the identity.</p>
+<p>So suppose \(h\ne1\) satisfies \(\varphi(h)=1\), and we derive a contradiction.</p>
+<p>An expression is a list of pairs \((s,p)\) with \(s\in V\) and \(p\in\mathbb Z\), with value \(g_{s_1}^{p_1}\cdots g_{s_r}^{p_r}\) <code class="lo">TitsConjecture.exprProd</code>.</p>
+<p>Since the \(g_s\) generate \(H\), the element \(h\) is the value of some expression <code class="lo">TitsConjecture.exists_exprProd_eq</code>.</p>
+<p>Choose an expression \(W\) of minimal length with value \(h\).</p>
+<p><em>The shape of \(W\).</em></p>
+<p>If \(W\) were empty, its value would be \(1\), contradicting \(h\ne1\).</p>
+<p>So \(W=(s,p)::W_1\) for a pair \((s,p)\) and a shorter expression \(W_1\).</p>
+<p>The value of \(W\) is \(g_s^{p}\) times the value of \(W_1\) <code class="lo">TitsConjecture.exprProd_cons</code>.</p>
+<p>If \(p=0\), then \(W_1\) has value \(h\) and is shorter than \(W\).</p>
+<p>This contradicts minimality, so \(p\ne0\).</p>
+<p><em>A square created by the tail.</em></p>
+<p>By the last hypothesis there is \(x\) with no squares at all, such that \(\mathrm{Sq}(s,\varphi(g_s^{n})(x))\) holds for every \(n\ne0\).</p>
+<p>From \(\varphi(h)=1\) we get \(\varphi(g_s^{p})\varphi(\mathrm{val}\,W_1)=1\).</p>
+<p>So \(\varphi(\mathrm{val}\,W_1)=\varphi(g_s^{-p})\).</p>
+<p>Applying this to \(x\) with \(n=-p\ne0\) shows that \(\mathrm{Sq}(s,\varphi(\mathrm{val}\,W_1)(x))\) holds.</p>
+<p><em>Shortening the expression.</em></p>
+<p>The expression \(W_1\) has minimal length among expressions with its value.</p>
+<p>Indeed, an expression \(W_2\) with the same value gives \((s,p)::W_2\) with value \(h\), so \(W\) is no longer than \((s,p)::W_2\).</p>
+<p>Hence \(W_1\) is no longer than \(W_2\).</p>
+<p>Apply the result that a minimal expression starts, after commutations, with a power of the generator at a square <code class="lo">TitsConjecture.exists_leading_of_square</code>.</p>
+<p>It needs the commutation hypothesis, the step hypothesis, the point \(x\) without squares, the minimality of \(W_1\), and the square just found.</p>
+<p>It gives an integer \(q\) and an expression \(W_3\), one syllable shorter than \(W_1\), with \(\mathrm{val}\,W_1=g_s^{q}\,\mathrm{val}\,W_3\).</p>
+<p>Then \(h=g_s^{p}g_s^{q}\,\mathrm{val}\,W_3=g_s^{p+q}\,\mathrm{val}\,W_3\).</p>
+<p>So \((s,p+q)::W_3\) is an expression with value \(h\).</p>
+<p>Its length is that of \(W_1\), which is one less than that of \(W\).</p>
+<p>This contradicts the minimality of \(W\).</p>
+<p>So \(h=1\), and \(\varphi\) is injective.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Criterion.lean:88–124</span></summary><pre><code> by
+  classical
+  refine (injective_iff_map_eq_one φ).2 fun h hh =&gt; by_contra fun hne =&gt; ?_
+  have hex : ∃ k W, exprProd g W = h ∧ W.length = k := by
+    obtain ⟨W, hW⟩ := exists_exprProd_eq g hg h
+    exact ⟨_, W, hW, rfl⟩
+  obtain ⟨W, hW, hlen⟩ := Nat.find_spec hex
+  have hmin : ∀ W', exprProd g W' = h → W.length ≤ W'.length := fun W' h' =&gt;
+    hlen ▸ Nat.find_min' hex ⟨W', h', rfl⟩
+  match W, hW, hmin with
+  | [], hW, _ =&gt; exact hne (by simpa [exprProd] using hW.symm)
+  | (s, p) :: W, hW, hmin =&gt;
+    have hp : p ≠ 0 := fun h0 =&gt; by
+      have := hmin W (by rw [← hW, exprProd_cons, h0, zpow_zero, one_mul])
+      simp only [List.length_cons] at this
+      omega
+    obtain ⟨x, hx, hxs⟩ := hbase s
+    have hval : φ (exprProd g W) = φ (g s ^ (-p)) := by
+      rw [← hW, exprProd_cons, map_mul] at hh
+      rw [zpow_neg, map_inv]
+      exact (inv_eq_of_mul_eq_one_right hh).symm
+    have hsq : Sq s (φ (exprProd g W) x) := hval ▸ hxs (-p) (neg_ne_zero.2 hp)
+    obtain ⟨q, W', hlen', heq⟩ := exists_leading_of_square hC hstep hx W (fun W' h' =&gt; by
+      have := hmin ((s, p) :: W') (by rw [← hW, exprProd_cons, exprProd_cons, h'])
+      simpa using this) s hsq
+    have := hmin ((s, p + q) :: W')
+      (by rw [← hW, exprProd_cons, exprProd_cons, heq, zpow_add, mul_assoc])
+    simp only [List.length_cons] at this
+    omega</code></pre></details><p class="used">Used in <a href="#Bab530306">Proposition DJ 1.13</a>.</p></div></section></section><section class="sec" id="art-dj-1-4"><h3 class="mj"><span class="no">1.4</span> Faithfulness on products of twists</h3><div class="mj"><div class="glue"><p>Here the three preceding sections meet: the twists come from <a href="#art-dj-1-1">Section 1.1</a>, the study of squares from <a href="#art-dj-1-2">Section 1.2</a>, and the criterion for injectivity from <a href="#art-dj-1-3">Section 1.3</a>. The two propositions are to be read in order, since <a href="#B123b0f77">Proposition DJ 1.12</a> is combined with the criterion to obtain <a href="#Bab530306">Proposition DJ 1.13</a>. This completes the first half of the chapter. The next place where the section is used is <a href="#art-dj-2-4">Section 2.4</a>, which contains the theorem of Crisp and Paris.</p></div></div><section class="sub mj"><h4>Faithfulness on products of powers of twists</h4><p class="pre">This section states two results on the twists of the free group on loops and paths. The first says how a power of a twist creates squares of loops. The second gives injectivity for homomorphisms that send generators to squares of products of twists.</p><div class="item proposition"><div class="env proposition" id="B123b0f77"><span class="env-head">Proposition DJ 1.12.</span> <p>Let \(V\) be linearly ordered and let \(\Gamma\) be a simple graph on \(V\) with decidable adjacency. Let \(F_V\) be the free group on \(V\sqcup(V\times V)\), with loops \(\alpha_s\) <a href="#Bcc826a41">Definition DJ 1.1</a>.</p>
+<p>Let \(t,s\in V\) and let \(m\) be an integer with \(2\le|m|\). Let \(x\in F_V\) be an element with no square of \(\alpha_t\) <a href="#B433d7c4d">Definition DJ 1.8</a>. Suppose \(\tau^{m}_{t}(x)\) has a square of \(\alpha_s\), where \(\tau^{m}_{t}\) is the power of the twist <a href="#B13d2dbfd">Definition DJ 1.7</a>.</p>
+<p>Then \(s=t\), or \(s\) and \(t\) are not adjacent in \(\Gamma\) and \(x\) has a square of \(\alpha_s\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Crisp and Paris in the paper <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (2000, published 2001), as Proposition 7, for the fundamental groupoid of a surface. It is written here for explicit free group automorphisms.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.Tits.twist_step</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Faithfulness.lean:121–132</span></summary><pre><code>/-- A power (exponent at least two in absolute value) of the twist at `t`, applied to a point
+without squares of `t`, has a square of `s` only if `s = t`, or `s` is not joined to `t` and the
+point had a square of `s`. -/
+theorem twist_step {t s : V} {m : ℤ} (hm : 2 ≤ m.natAbs) {x : FreeGroup (V ⊕ V × V)}
+    (hx : ¬HasSquare (Sum.inl t) x) (h : HasSquare (Sum.inl s) (twist G t m x)) :
+    s = t ∨ ¬G.Adj s t ∧ HasSquare (Sum.inl s) x :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Assume \(s\ne t\).</p>
+<p>We show that \(s\) and \(t\) are not adjacent and that \(x\) has a square of \(\alpha_s\).</p>
+<p>A power \(\tau^{m}_{t}\) with \(2\le|m|\) is twist-like at \(\alpha_t\), for the property of being spanned at \(t\) <code class="lo">CoxeterMatrix.Tits.IsSpanned</code>, by <code class="lo">CoxeterMatrix.Tits.isTwistLike_twist</code>.</p>
+<p>Its left and right factors on the loop \(\alpha_r\) are the factors \(\lambda^{m}_{t}(r)\) and \(\rho^{m}_{t}(r)\) <a href="#B190b6bf3">Definition DJ 1.3</a>, <a href="#B23d6f2b9">Definition DJ 1.4</a>, and on paths they are \(1\).</p>
+<p>The loop \(\alpha_s\) is not spanned at \(t\), because \(s\ne t\).</p>
+<p>Also \(x\) has no square of \(\alpha_t\), and \(\tau^{m}_{t}(x)\) has a square of \(\alpha_s\).</p>
+<p>So the result on squares under a twist-like automorphism <a href="#Bbd7c4a54">Proposition DJ 1.10</a> applies.</p>
+<p>It gives \(\lambda^{m}_{t}(s)\,\rho^{m}_{t}(s)=1\) and a square of \(\alpha_s\) in \(x\).</p>
+<p>It remains to show that \(s\) and \(t\) are not adjacent.</p>
+<p>Suppose they were adjacent.</p>
+<p>Then \(\lambda^{m}_{t}(s)\rho^{m}_{t}(s)\) has a square of \(\alpha_t\), by the lemma on the two factors at a neighbour of \(t\) <code class="lo">CoxeterMatrix.Tits.hasSquare_factors</code>.</p>
+<p>But this product is \(1\), and the trivial element has no square <code class="lo">CrispParis.not_hasSquare_one</code>.</p>
+<p>This is a contradiction, so \(s\) and \(t\) are not adjacent.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Faithfulness.lean:121–132</span></summary><pre><code> by
+  refine or_iff_not_imp_left.2 fun hst =&gt; ?_
+  obtain ⟨hab, hsq⟩ := hasSquare_of_hasSquare_apply (isTwistLike_twist G t hm)
+    (fun hP =&gt; hst (hP s rfl)) hx h
+  refine ⟨fun hadj =&gt; not_hasSquare_one (X := V ⊕ V × V) (Sum.inl t) ?_, hsq⟩
+  rw [← hab]
+  exact hasSquare_factors G hm hadj</code></pre></details></div><div class="item proposition"><div class="env proposition" id="Bab530306"><span class="env-head">Proposition DJ 1.13.</span> <p>Let \(S\) be an index set, let \(V\) be linearly ordered, let \(H\) be a group, and let \(\Gamma\) be a simple graph on \(V\) with decidable adjacency. Let \(F_V\) be the free group on \(V\sqcup(V\times V)\). Let \(M\) be a Coxeter matrix on \(S\).</p>
+<p>Let \(L_s\) be a list of elements of \(V\) for each \(s\in S\), and let \(g_s\in H\) for each \(s\in S\). Suppose the elements \(g_s\) generate \(H\). Suppose \(g_s\) and \(g_t\) commute whenever \(m_{s,t}=2\).</p>
+<p>Suppose that no list \(L_s\) has a repeated entry. Suppose that, for each \(s\), entries \(u\) and \(v\) of \(L_s\) with \(u\) before \(v\) are not adjacent in \(\Gamma\).</p>
+<p>Suppose that a vertex lying in both \(L_s\) and \(L_t\) forces \(s=t\). Suppose that, when \(s\ne t\) and \(m_{s,t}\ne2\), every \(v\) in \(L_s\) is adjacent in \(\Gamma\) to some \(u\) in \(L_t\).</p>
+<p>Suppose that for every \(s\) there are \(v\in V\), a list \(\mathrm{rest}\) and \(\omega\in V\) such that \(L_s\) is \(v\) followed by \(\mathrm{rest}\). Suppose also that \(\omega\) is adjacent to \(v\) and to no entry of \(\mathrm{rest}\).</p>
+<p>Let \(\varphi\colon H\to\mathrm{Aut}(F_V)\) be a homomorphism. Suppose that, for every \(s\in S\) with \(L_s=(u_1,\dots,u_r)\), we have \(\varphi(g_s)=(\tau_{u_1}\tau_{u_2}\cdots\tau_{u_r})^{2}\).</p>
+<p>Here \(\tau_u\) is the twist at \(u\) <a href="#B13d2dbfd">Definition DJ 1.7</a>, and products in \(\mathrm{Aut}(F_V)\) are compositions of maps. Then \(\varphi\) is injective.</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.Tits.injective_of_folding</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Faithfulness.lean:216–257</span></summary><pre><code>/-- Injectivity through a folding: if each index `s` of a Coxeter matrix stands for a list of
+pairwise non-adjacent vertices, with different lists disjoint, with every vertex of `s` having a
+neighbour among those of `t` when the entry of `s, t` is not `2`, and with a vertex that meets
+exactly the first one of the list, then every homomorphism from a group generated by elements
+commuting at the entries `2` which sends them to the squares of the products of twists is
+injective. -/
+theorem injective_of_folding (M : CoxeterMatrix S) (L : S → List W) (g : S → H)
+    (hgen : Subgroup.closure (Set.range g) = ⊤)
+    (hcomm : ∀ s t, M s t = 2 → Commute (g s) (g t))
+    (hnd : ∀ s, (L s).Nodup) (hpw : ∀ s, (L s).Pairwise fun u v =&gt; ¬G.Adj u v)
+    (hdisj : ∀ s t v, v ∈ L s → v ∈ L t → s = t)
+    (hnb : ∀ s t, s ≠ t → M s t ≠ 2 → ∀ v ∈ L s, ∃ u ∈ L t, G.Adj v u)
+    (hbase : ∀ s, ∃ v rest ω, L s = v :: rest ∧ G.Adj ω v ∧ ∀ u ∈ rest, ¬G.Adj ω u)
+    (φ : H →* MulAut (FreeGroup (W ⊕ W × W)))
+    (hφ : ∀ s, φ (g s) = ((L s).map (twist G · 1)).prod ^ (2 : ℤ)) :
+    Function.Injective φ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(\pi\colon\mathrm{Aut}(F_V)\to\mathrm{Sym}(F_V)\) be the homomorphism that regards an automorphism as a permutation.</p>
+<p>It suffices to show that \(\pi\circ\varphi\) is injective, since \(\varphi\) is injective whenever a composite \(\pi\circ\varphi\) is.</p>
+<p>The plan is to apply the injectivity criterion <a href="#B2c011738">Proposition DJ 1.11</a> to \(\pi\circ\varphi\) with the generators \(g_s\).</p>
+<p>In the criterion let \(C(s,t)\) mean \(m_{s,t}=2\).</p>
+<p>Let \(\mathrm{Sq}(s,y)\) mean that some \(v\in L_s\) has \(y\) containing a square of \(\alpha_v\) <a href="#B433d7c4d">Definition DJ 1.8</a>.</p>
+<p>The generation hypothesis and the commutation hypothesis are assumed.</p>
+<p><em>Powers of \(\varphi(g_t)\).</em></p>
+<p>For an integer \(n\), we have \(\varphi(g_t^{n})=\varphi(g_t)^{n}=\bigl((\tau_{u_1}\cdots\tau_{u_r})^{2}\bigr)^{n}=(\tau_{u_1}\cdots\tau_{u_r})^{2n}\), where \(L_t=(u_1,\dots,u_r)\).</p>
+<p>The entries of \(L_t\) are pairwise non-adjacent.</p>
+<p>So this power is the product of the powers \(\tau_{u_i}^{2n}\), by the lemma on powers of commuting twists <code class="lo">CoxeterMatrix.Tits.twistProd_zpow</code>.</p>
+<p>If \(n\ne0\), then \(2\le|2n|\).</p>
+<p><em>The step hypothesis.</em></p>
+<p>Let \(n\ne0\), and let \(x\) be such that \(\mathrm{Sq}(t,x)\) fails.</p>
+<p>Suppose \(\mathrm{Sq}(s,\varphi(g_t^{n})(x))\) holds, witnessed by \(v\in L_s\).</p>
+<p>Then \(x\) has no square of \(\alpha_u\) for any \(u\in L_t\).</p>
+<p>Apply the step result for a product of twist powers at different vertices <code class="lo">CoxeterMatrix.Tits.twistProd_step</code>, with exponent \(2n\) and the list \(L_t\), which has no repeated entry.</p>
+<p>It says that either \(v\in L_t\), or \(v\) is adjacent to no entry of \(L_t\) and \(x\) has a square of \(\alpha_v\).</p>
+<p>In the first case \(v\) lies in \(L_s\) and in \(L_t\), so \(s=t\).</p>
+<p>In the second case assume \(s\ne t\).</p>
+<p>If \(m_{s,t}\ne2\), some \(u\in L_t\) is adjacent to \(v\), by the neighbour hypothesis, which is a contradiction.</p>
+<p>So \(m_{s,t}=2\), that is \(C(s,t)\).</p>
+<p>Also \(\mathrm{Sq}(s,x)\) holds, witnessed by \(v\).</p>
+<p><em>The base hypothesis.</em></p>
+<p>Fix \(t\) and take \(v\), \(\mathrm{rest}\) and \(\omega\) with \(L_t=v::\mathrm{rest}\).</p>
+<p>Here \(\omega\) is adjacent to \(v\) and to no entry of \(\mathrm{rest}\).</p>
+<p>Take \(x=\alpha_\omega\).</p>
+<p>A single generator has no square, by <code class="lo">CrispParis.not_hasSquare_of</code>.</p>
+<p>So \(\mathrm{Sq}(s,x)\) fails for all \(s\).</p>
+<p>Let \(n\ne0\).</p>
+<p>By the computation of the powers, \(\varphi(g_t^{n})\) is \(\tau_v^{2n}\) composed with the product of the \(\tau_u^{2n}\) for \(u\in\mathrm{rest}\).</p>
+<p>The rest acts first.</p>
+<p>It fixes \(\alpha_\omega\), because the entries of \(\mathrm{rest}\) are not adjacent to \(\omega\) <code class="lo">CoxeterMatrix.Tits.twistProd_α_of_not_adj</code>.</p>
+<p>Then \(\tau_v^{2n}(\alpha_\omega)\) has a square of \(\alpha_v\), because \(\omega\) is adjacent to \(v\) and \(2\le|2n|\) <code class="lo">CoxeterMatrix.Tits.hasSquare_twist_α</code>.</p>
+<p>Since \(v\in L_t\), this shows \(\mathrm{Sq}(t,\varphi(g_t^{n})(x))\).</p>
+<p>All hypotheses of the criterion hold.</p>
+<p>So \(\pi\circ\varphi\) is injective, and Mathlib's <code>Function.Injective.of_comp</code> shows that \(\varphi\) is injective.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Faithfulness.lean:216–257</span></summary><pre><code> by
+  let toPerm : MulAut (FreeGroup (W ⊕ W × W)) →* Equiv.Perm (FreeGroup (W ⊕ W × W)) :=
+    MulAut.toPerm _
+  have hpow : ∀ t x, ∀ n : ℤ,
+      toPerm.comp φ (g t ^ n) x = ((L t).map (twist G · (2 * n))).prod x := fun t x n =&gt; by
+    rw [MonoidHom.comp_apply, map_zpow φ, hφ, ← zpow_mul, twistProd_zpow G _ _ (hpw t)]
+    rfl
+  have hm : ∀ n : ℤ, n ≠ 0 → 2 ≤ (2 * n).natAbs := fun n hn =&gt; by omega
+  refine Function.Injective.of_comp (f := toPerm) ?_
+  rw [← MonoidHom.coe_comp]
+  refine TitsConjecture.injective_of_squares (C := fun s t =&gt; M s t = 2)
+    (Sq := fun s x =&gt; ∃ v ∈ L s, HasSquare (Sum.inl v) x) hgen hcomm ?_ ?_
+  · intro s t x n hn hx ⟨v, hv, hsq⟩
+    rw [hpow] at hsq
+    rcases twistProd_step G (hm n hn) (L t) (hnd t) (fun u hu h =&gt; hx ⟨u, hu, h⟩) v hsq with
+      hvt | ⟨hadj, hsq'⟩
+    · exact Or.inl (hdisj s t v hv hvt)
+    · refine or_iff_not_imp_left.2 fun hst =&gt; ⟨by_contra fun h2 =&gt; ?_, v, hv, hsq'⟩
+      obtain ⟨u, hu, hvu⟩ := hnb s t hst h2 v hv
+      exact hadj u hu hvu
+  · intro t
+    obtain ⟨v, rest, ω, hL, hωv, hrest⟩ := hbase t
+    refine ⟨α ω, fun s ⟨u, _, h⟩ =&gt; not_hasSquare_of _ _ h, fun n hn =&gt; ⟨v, ?_, ?_⟩⟩
+    · rw [hL]; exact List.mem_cons_self
+    · rw [hpow, hL, List.map_cons, List.prod_cons, MulAut.mul_apply,
+        twistProd_α_of_not_adj G _ rest hrest]
+      exact hasSquare_twist_α G (hm n hn) hωv</code></pre></details><p class="used">Used in <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div></section></section><section class="sec" id="art-dj-1-5"><h3 class="mj"><span class="no">1.5</span> Inversions and reduced words of permutations</h3><div class="mj"><div class="glue"><p>The second half of the chapter begins here, and nothing from the sections on free groups is needed. Two descriptions of a permutation are set side by side: one counts its inversions, <a href="#B506bd876">Definition DJ 1.15</a>, and the other writes it as a word, <a href="#B69077944">Definition DJ 1.17</a>. The notion of a reduced word, <a href="#B2211e23e">Definition DJ 1.18</a>, then leads to the closing result <a href="#Beb93616a">Proposition DJ 1.19</a>. The section serves <a href="#art-dj-1-6">Section 1.6</a>, where an identity between products in a monoid is required.</p></div></div><section class="sub mj"><h4>Inversions of permutations and reduced words</h4><p class="pre">This section defines inversions of permutations, adjacent transpositions, the permutation of a word, and reduced words. It states Matsumoto's lemma for the symmetric group. In a monoid satisfying the braid relations, two reduced words of one permutation have the same product.</p><div class="item definition"><div class="env definition" id="B62568c28"><span class="env-head">Definition DJ 1.14.</span> <p>Let \(n\) be a natural number and let \(v\) be a permutation of \(\{0,\dots,n-1\}\). The <em>set of inversions</em> of \(v\) is the set of pairs \((a,b)\) with \(a,b\in\{0,\dots,n-1\}\), \(a&lt;b\) and \(v(b)&lt;v(a)\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.Perm.inversions</code> <span class="loc">Canon/Lemmas/Garside/Inversion.lean:34–36</span></summary><pre><code>/-- The set of inversions of a permutation `v` of `Fin n`: the pairs `a &lt; b` with `v b &lt; v a`. -/
+def inversions (v : Equiv.Perm (Fin n)) : Finset (Fin n × Fin n) :=
+  Finset.univ.filter fun p =&gt; p.1 &lt; p.2 ∧ v p.2 &lt; v p.1</code></pre></details><p class="used">Used in <a href="#B506bd876">Definition DJ 1.15</a>.</p></div><div class="item definition"><div class="env definition" id="B506bd876"><span class="env-head">Definition DJ 1.15.</span> <p>Let \(v\) be a permutation of \(\{0,\dots,n-1\}\). The <em>number of inversions</em> \(\operatorname{inv}(v)\) is the number of elements of the set of inversions of \(v\) <a href="#B62568c28">Definition DJ 1.14</a>. It is the Coxeter length of \(v\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.Perm.invCount</code> <span class="loc">Canon/Lemmas/Garside/Inversion.lean:38–39</span></summary><pre><code>/-- The number of inversions of a permutation of `Fin n`, its Coxeter length. -/
+def invCount (v : Equiv.Perm (Fin n)) : ℕ := (inversions v).card</code></pre></details><p class="used">Used in <a href="#B2211e23e">Definition DJ 1.18</a>.</p></div><div class="item definition"><div class="env definition" id="B08de1504"><span class="env-head">Definition DJ 1.16.</span> <p>Let \(m\) be a natural number and let \(i\in\{0,\dots,m-1\}\). The <em>adjacent transposition</em> \(s_i\) is the permutation of \(\{0,\dots,m\}\) that exchanges \(i\) and \(i+1\) and fixes every other point.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.Perm.adjSwap</code> <span class="loc">Canon/Lemmas/Garside/Inversion.lean:54–55</span></summary><pre><code>/-- The adjacent transposition exchanging `i` and `i + 1`. -/
+def adjSwap (i : Fin m) : Equiv.Perm (Fin (m + 1)) := swap i.castSucc i.succ</code></pre></details><p class="used">Used in <a href="#B69077944">Definition DJ 1.17</a>.</p></div><div class="item definition"><div class="env definition" id="B69077944"><span class="env-head">Definition DJ 1.17.</span> <p>Let \(m\) be a natural number and let \(w=(i_1,\dots,i_k)\) be a list of elements of \(\{0,\dots,m-1\}\). The <em>permutation of the word</em> \(w\) is the product \(\pi_w=s_{i_1}s_{i_2}\cdots s_{i_k}\) of adjacent transpositions <a href="#B08de1504">Definition DJ 1.16</a>.</p>
+<p>The product is taken in the symmetric group on \(\{0,\dots,m\}\), with permutations composed as maps, so the last letter acts first. For the empty word it is the identity.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.Perm.wordPerm</code> <span class="loc">Canon/Lemmas/Garside/Inversion.lean:213–214</span></summary><pre><code>/-- The permutation of a word in the generators: the product of its adjacent transpositions. -/
+def wordPerm (w : List (Fin m)) : Equiv.Perm (Fin (m + 1)) := (w.map adjSwap).prod</code></pre></details><p class="used">Used in <a href="#B2211e23e">Definition DJ 1.18</a>.</p></div><div class="item definition"><div class="env definition" id="B2211e23e"><span class="env-head">Definition DJ 1.18.</span> <p>Let \(w\) be a list of elements of \(\{0,\dots,m-1\}\) of length \(k\). The word \(w\) is <em>reduced</em> when \(\operatorname{inv}(\pi_w)=k\), where \(\operatorname{inv}\) is the number of inversions <a href="#B506bd876">Definition DJ 1.15</a> and \(\pi_w\) is the permutation of the word <a href="#B69077944">Definition DJ 1.17</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.Perm.IsReduced</code> <span class="loc">Canon/Lemmas/Garside/Inversion.lean:251–253</span></summary><pre><code>/-- A word in the generators is reduced when its length is the number of inversions of its
+permutation. -/
+def IsReduced (w : List (Fin m)) : Prop := invCount (wordPerm w) = w.length</code></pre></details><p class="used">Used in <a href="#Beb93616a">Proposition DJ 1.19</a>.</p></div><div class="item proposition"><div class="env proposition" id="Beb93616a"><span class="env-head">Proposition DJ 1.19.</span> <p>Let \(m\) be a natural number, let \(G\) be a monoid, and let \(\sigma_0,\dots,\sigma_{m-1}\) be elements of \(G\). Suppose \(\sigma_i\sigma_j=\sigma_j\sigma_i\) for all indices \(i,j\) with \(i+2\le j\).</p>
+<p>Suppose \(\sigma_i\sigma_j\sigma_i=\sigma_j\sigma_i\sigma_j\) for all indices \(i,j\) with \(i+1=j\).</p>
+<p>Let \(u\) and \(w\) be reduced words <a href="#B2211e23e">Definition DJ 1.18</a> in \(\{0,\dots,m-1\}\) with \(\pi_u=\pi_w\). Then the product of \(\sigma\) over the letters of \(u\) equals the product of \(\sigma\) over the letters of \(w\).</p>
+<p>Both products are taken in the order of the words.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Matsumoto in the paper <em>Générateurs et relations des groupes de Weyl généralisés</em> (1964), for all Coxeter groups; Tits treated the word problem by related means in 1969. The statement here is the case of the symmetric group.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Garside.Perm.matsumoto</code> <span class="loc">Canon/Lemmas/Garside/Inversion.lean:436–464</span></summary><pre><code>/-- **Matsumoto's lemma** for the symmetric group: in a monoid whose elements `σ i` satisfy the
+braid relations, two reduced words with the same permutation have the same product. -/
+theorem matsumoto
+    (hcomm : ∀ i j : Fin m, (i : ℕ) + 2 ≤ j → σ i * σ j = σ j * σ i)
+    (hbraid : ∀ i j : Fin m, (i : ℕ) + 1 = j → σ i * σ j * σ i = σ j * σ i * σ j)
+    {u v : List (Fin m)} (hu : IsReduced u) (hv : IsReduced v)
+    (h : wordPerm u = wordPerm v) : (u.map σ).prod = (v.map σ).prod :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We prove the claim by induction on the common length \(k\) of \(u\), for all reduced words \(u\) and \(w\) with \(\pi_u=\pi_w\).</p>
+<p><em>The case \(k=0\).</em></p>
+<p>Here \(u\) is empty, so \(\pi_u\) is the identity, by the computation of the permutation of the empty word <code class="lo">Garside.Perm.wordPerm_nil</code>.</p>
+<p>Because \(w\) is reduced, its length is \(\operatorname{inv}(\pi_w)\) <a href="#B2211e23e">Definition DJ 1.18</a>.</p>
+<p>This equals \(\operatorname{inv}\) of the identity, which is \(0\) by <code class="lo">Garside.Perm.invCount_one</code>.</p>
+<p>So \(w\) is empty as well, and both products equal the identity.</p>
+<p><em>The case \(k+1\).</em></p>
+<p>Since \(u\) and \(w\) are reduced with the same permutation, both have length \(\operatorname{inv}(\pi_u)=k+1\).</p>
+<p>Write \(u=(i,u')\) and \(w=(j,w')\), where \(u'\) and \(w'\) have length \(k\).</p>
+<p>The induction hypothesis says that two reduced words of length \(k\) with the same permutation have equal products.</p>
+<p>Compare \(i\) and \(j\).</p>
+<p>If \(i&lt;j\), the inductive step of Matsumoto's lemma <code class="lo">Garside.Perm.matsumoto_step</code> applies.</p>
+<p>It uses the induction hypothesis, the hypotheses on \(\sigma\), and the fact that \(u\) and \(w\) are reduced with the same permutation.</p>
+<p>It gives \(\sigma_i\cdot\prod\sigma(u')=\sigma_j\cdot\prod\sigma(w')\), which is the claim.</p>
+<p>If \(i=j\), the tails \(u'\) and \(w'\) are reduced, since a tail of a reduced word is reduced <code class="lo">Garside.Perm.IsReduced.of_cons</code>.</p>
+<p>The permutation of a word with first letter \(i\) is \(s_i\) times the permutation of the tail <code class="lo">Garside.Perm.wordPerm_cons</code>.</p>
+<p>Cancelling \(s_i\) from \(\pi_u=\pi_w\) gives \(\pi_{u'}=\pi_{w'}\).</p>
+<p>The induction hypothesis then gives equal products over \(u'\) and \(w'\), and multiplying by \(\sigma_i\) gives the claim.</p>
+<p>If \(i&gt;j\), the inductive step applies with the roles of \(u\) and \(w\) exchanged, using \(\pi_w=\pi_u\).</p>
+<p>It gives \(\sigma_j\cdot\prod\sigma(w')=\sigma_i\cdot\prod\sigma(u')\).</p>
+<p>Reading this equality backwards gives the claim.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Garside/Inversion.lean:436–464</span></summary><pre><code> by
+  induction hk : u.length generalizing u v with
+  | zero =&gt;
+    have hu' : u = [] := List.length_eq_zero_iff.1 hk
+    subst hu'
+    have hv' : v = [] := by
+      rw [IsReduced, ← h, wordPerm_nil, invCount_one] at hv
+      exact List.length_eq_zero_iff.1 hv.symm
+    rw [hv']
+  | succ k ih =&gt;
+    have hvlen : v.length = k + 1 := by rw [← hv, ← h, hu, hk]
+    obtain ⟨i, u, rfl⟩ := List.exists_cons_of_length_eq_add_one hk
+    obtain ⟨j, v, rfl⟩ := List.exists_cons_of_length_eq_add_one hvlen
+    have hk' : u.length = k := by simpa using hk
+    have IH : ∀ u v : List (Fin m), u.length = k → IsReduced u → IsReduced v →
+        wordPerm u = wordPerm v → (u.map σ).prod = (v.map σ).prod :=
+      fun u v hl hu hv h =&gt; ih hu hv h hl
+    simp only [List.map_cons, List.prod_cons]
+    rcases lt_trichotomy i j with hij | rfl | hij
+    · exact matsumoto_step hcomm hbraid IH hij hu hv hk' h
+    · rw [IH u v hk' hu.of_cons hv.of_cons (by simpa using h)]
+    · have hvk : v.length = k := by simpa using hvlen
+      exact (matsumoto_step hcomm hbraid IH hij hv hu hvk h.symm).symm</code></pre></details><p class="used">Used in <a href="#Bd5e9f694">Proposition DJ 1.21</a>.</p></div></section></section><section class="sec" id="art-dj-1-6"><h3 class="mj"><span class="no">1.6</span> The bipartite form of the fundamental braid</h3><div class="mj"><div class="glue"><p>This section links the combinatorics of permutations in <a href="#art-dj-1-5">Section 1.5</a> to the folding construction in <a href="#art-dj-1-7">Section 1.7</a>. It has one definition and one result: <a href="#B5e2f4225">Definition DJ 1.20</a> separates the indices by parity, and <a href="#Bd5e9f694">Proposition DJ 1.21</a> is the identity, found in Brieskorn and Saito (1972), for the products formed from the two classes. The main theorem does not cite this identity directly; it enters through the folding, which draws on this section twice.</p></div></div><section class="sub mj"><h4>The bipartite form of Garside's fundamental braid</h4><p class="pre">This section defines the list of indices of a given parity below a bound. It states the bipartite braid identity. For elements satisfying the braid relations of type \(A_n\), the products over the two parity classes satisfy a braid relation of length \(n+1\).</p><div class="item definition"><div class="env definition" id="B5e2f4225"><span class="env-head">Definition DJ 1.20.</span> <p>Let \(n\) and \(e\) be natural numbers. The <em>parity layer</em> of \(n\) and \(e\) is the list of those \(i\in\{0,\dots,n-1\}\) for which \(i+e\) is even, in increasing order.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.Perm.parityLayer</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/BipartiteBraid.lean:26–28</span></summary><pre><code>/-- The indices `i` of `Fin n` with `i + e` even, in increasing order. -/
+def parityLayer (n e : ℕ) : List (Fin n) :=
+  (List.finRange n).filter fun i : Fin n =&gt; ((i : ℕ) + e) % 2 = 0</code></pre></details><p class="used">Used in <a href="#Bd5e9f694">Proposition DJ 1.21</a>, <a href="#Bd166b6af">Proposition DJ 1.22</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bd5e9f694"><span class="env-head">Proposition DJ 1.21.</span> <p>Let \(n\) be a natural number, let \(G\) be a monoid, and let \(x_0,\dots,x_{n-1}\) be elements of \(G\). Suppose \(x_ix_j=x_jx_i\) for all indices \(i,j\) with \(i+2\le j\).</p>
+<p>Suppose \(x_ix_jx_i=x_jx_ix_j\) for all indices \(i,j\) with \(i+1=j\). Let \(e\) be a natural number.</p>
+<p>Let \(P\) be the product of the \(x_i\) over the parity layer of \(n\) and \(e\) <a href="#B5e2f4225">Definition DJ 1.20</a>. Let \(Q\) be the product of the \(x_i\) over the parity layer of \(n\) and \(e+1\). Both products are taken in the order of the list.</p>
+<p>Write \(\mathrm{alt}_{k}(P,Q)\) for the product in \(G\) of the list <code>alternatingWord</code> \(P\,Q\,k\), the alternating word of length \(k\) in the elements \(P\) and \(Q\).</p>
+<p>Then \(\mathrm{alt}_{n+1}(P,Q)=\mathrm{alt}_{n+1}(Q,P)\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Brieskorn and Saito in the paper <em>Artin-Gruppen und Coxeter-Gruppen</em> (1972), as part of their description of the fundamental element of an Artin group of finite type. The statement here is the braid group case, carried over to any monoid satisfying the braid relations.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Garside.Perm.alternatingWord_prod_parityLayer</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/BipartiteBraid.lean:286–298</span></summary><pre><code>/-- **The bipartite braid identity.** For elements `x i` satisfying the braid relations of type
+`A_n`, the products `P`, `Q` over the indices of the two parities satisfy the braid relation of
+length `n + 1`. -/
+theorem alternatingWord_prod_parityLayer (x : Fin n → G)
+    (hcomm : ∀ i j : Fin n, (i : ℕ) + 2 ≤ j → x i * x j = x j * x i)
+    (hbraid : ∀ i j : Fin n, (i : ℕ) + 1 = j → x i * x j * x i = x j * x i * x j) (e : ℕ) :
+    (alternatingWord ((parityLayer n e).map x).prod ((parityLayer n (e + 1)).map x).prod
+        (n + 1)).prod =
+      (alternatingWord ((parityLayer n (e + 1)).map x).prod ((parityLayer n e).map x).prod
+        (n + 1)).prod :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The word of \(n+1\) alternating layers is reduced, for every parity, by <code class="lo">Garside.Perm.isReduced_layeredWord</code>.</p>
+<p>Take the layered word <code class="lo">Garside.Perm.layeredWord</code> of \(n+1\) layers ending in the layer of parity \(e+1\), and the one ending in the layer of parity \(e\).</p>
+<p>Both words are reduced.</p>
+<p>After \(n+1\) layers both words have the same permutation, because each reverses the order of the points <code class="lo">Garside.Perm.wordPerm_layeredWord</code>.</p>
+<p>So Matsumoto's lemma <a href="#Beb93616a">Proposition DJ 1.19</a> applies to the family \(x\), using the two hypotheses on \(x\).</p>
+<p>It says that the products of \(x\) over the two layered words are equal.</p>
+<p>By <code class="lo">Garside.Perm.prod_map_layeredWord</code>, the product over a layered word of \(n+1\) layers is an alternating product of the two layer products.</p>
+<p>For the word ending in parity \(e+1\) it is \(\mathrm{alt}_{n+1}\) of the product over the layer of parity \(e+2\) and the product over the layer of parity \(e+1\).</p>
+<p>For the word ending in parity \(e\) it is \(\mathrm{alt}_{n+1}(Q,P)\).</p>
+<p>A parity layer depends only on the parity of its label <code class="lo">Garside.Perm.parityLayer_add_two</code>.</p>
+<p>So the layer of parity \(e+2\) is the layer of parity \(e\), and its product is \(P\).</p>
+<p>The equality of the two products becomes \(\mathrm{alt}_{n+1}(P,Q)=\mathrm{alt}_{n+1}(Q,P)\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/BipartiteBraid.lean:286–298</span></summary><pre><code> by
+  have h := matsumoto hcomm hbraid (isReduced_layeredWord n (e + 1)) (isReduced_layeredWord n e)
+    (by rw [wordPerm_layeredWord, wordPerm_layeredWord])
+  rwa [prod_map_layeredWord, prod_map_layeredWord, parityLayer_add_two] at h</code></pre></details><p class="used">Used in <a href="#Bd166b6af">Proposition DJ 1.22</a>.</p></div></section></section><section class="sec" id="art-dj-1-7"><h3 class="mj"><span class="no">1.7</span> Folding a Coxeter matrix</h3><div class="mj"><div class="glue"><p>The folding allows the main theorem to be treated for a general Coxeter matrix by way of a graph of small type. The section first extends the identity of <a href="#art-dj-1-6">Section 1.6</a> to blocks in <a href="#Bd166b6af">Proposition DJ 1.22</a>, then uses the fold widths <a href="#Ba60e77ae">Definition DJ 1.23</a> to build the graph <a href="#B3847cb65">Definition DJ 1.24</a>, and ends with the second principal result, <a href="#B6d022261">Proposition DJ 1.25</a>. It also relies on <a href="#B6468ce0f">Definition DJ 2.2</a>, which stands in the next chapter and should be read first. <a href="#art-dj-2-4">Section 2.4</a> uses the folding in its proofs.</p></div></div><section class="sub mj"><h4>Folding a small type Coxeter graph onto an arbitrary one</h4><p class="pre">This section states a braid identity for products over blocks. It defines block lengths and the folding graph of a Coxeter matrix. It states that a family satisfying the braid relations of the folding graph gives products satisfying the braid relations of the Coxeter matrix.</p><div class="item proposition"><div class="env proposition" id="Bd166b6af"><span class="env-head">Proposition DJ 1.22.</span> <p>Let \(G\) be a monoid, let \(g,h\colon\mathbb N\to G\) be functions, and let \(d\) and \(k\) be natural numbers. Divisions \(i/d\) are divisions of natural numbers.</p>
+<p>Suppose \(g_i\) and \(g_j\) commute for all \(i,j\). Suppose \(h_i\) and \(h_j\) commute for all \(i,j\).</p>
+<p>Suppose \(g_i\) and \(h_j\) commute for all \(i,j\) for which it is not the case that \(i/d=j/d\) and \(|i-j|=1\).</p>
+<p>Suppose \(g_ih_jg_i=h_jg_ih_j\) for all \(i,j&lt;kd\) with \(i/d=j/d\) and \(|i-j|=1\).</p>
+<p>Let \(\bar g\) be the product of \(g_i\) for \(0\le i&lt;kd\), and let \(\bar h\) be the product of \(h_i\) for \(0\le i&lt;kd\). Both products are taken in increasing order of \(i\).</p>
+<p>Write \(\mathrm{alt}_{k}(P,Q)\) for the product in \(G\) of the list <code>alternatingWord</code> \(P\,Q\,k\), the alternating word of length \(k\) in the elements \(P\) and \(Q\).</p>
+<p>Then \(\mathrm{alt}_{d+1}(\bar g,\bar h)=\mathrm{alt}_{d+1}(\bar h,\bar g)\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print in this form; it is a step of the reduction to small type in the proof of Tits' conjecture by Crisp and Paris in the paper <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (2000, published 2001).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Garside.Perm.alternatingWord_prod_blocks</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Folding.lean:122–207</span></summary><pre><code>/-- Two sequences in which the only non-commuting pairs are consecutive inside blocks of length
+`d`, where they satisfy the braid relation, have products over `k` blocks that satisfy the braid
+relation of length `d + 1`. -/
+theorem alternatingWord_prod_blocks (g h : ℕ → G) (d k : ℕ)
+    (hgg : ∀ i j, Commute (g i) (g j)) (hhh : ∀ i j, Commute (h i) (h j))
+    (hgh : ∀ i j, ¬ (i / d = j / d ∧ (i + 1 = j ∨ j + 1 = i)) → Commute (g i) (h j))
+    (hbr : ∀ i j, i &lt; k * d → j &lt; k * d → i / d = j / d → (i + 1 = j ∨ j + 1 = i) →
+      g i * h j * g i = h j * g i * h j) :
+    (alternatingWord ((List.range (k * d)).map g).prod ((List.range (k * d)).map h).prod
+        (d + 1)).prod =
+      (alternatingWord ((List.range (k * d)).map h).prod ((List.range (k * d)).map g).prod
+        (d + 1)).prod :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The idea is to cut the indices below \(kd\) into \(k\) blocks of length \(d\) and cut each block into two parity layers.</p>
+<p>The bipartite braid identity then applies block by block.</p>
+<p>Let \(\mathrm{idx}\) be the list of pairs \((b,c)\) with \(b&lt;k\) and \(c\in\{0,1\}\), ordered by \(b\) first and then \(c\).</p>
+<p>For a pair \(p=(b,c)\) let \(P_p\) be the product of \(g_{bd+i}\) over the parity layer of \(d\) and \(c\).
+Let \(Q_p\) be the product of \(h_{bd+i}\) over the parity layer of \(d\) and \(c+1\) <a href="#B5e2f4225">Definition DJ 1.20</a>.</p>
+<p><em>Step 1: rewriting the two products.</em></p>
+<p>The \(g_i\) commute pairwise.</p>
+<p>So their product over \(0\le i&lt;kd\) equals the product of the \(P_p\) over \(\mathrm{idx}\), by the splitting of a product into blocks and layers <code class="lo">Garside.Perm.prod_blocks_parityLayer</code>, with label \(0\).</p>
+<p>The \(h_i\) also commute pairwise.</p>
+<p>The same splitting with label \(1\) gives that the product of the \(h_i\) equals the product of the \(Q_p\) over \(\mathrm{idx}\).</p>
+<p>So it suffices to show that the alternating words of length \(d+1\) in these two products agree.</p>
+<p>By the lemma on alternating products over a list of pairs <code class="lo">CoxeterSystem.alternatingWord_prod_listProd</code>, it suffices to prove two things.</p>
+<p>The first is the braid relation for each pair \((P_p,Q_p)\).</p>
+<p>The second is that different pairs commute.</p>
+<p><em>Step 2: the braid relation for one pair.</em></p>
+<p>Let \(p=(b,c)\) lie in \(\mathrm{idx}\), so \(b&lt;k\).</p>
+<p>For \(0\le i&lt;d\) put \(x_i=g_{bd+i}\) if \(i+c\) is even and \(x_i=h_{bd+i}\) otherwise.</p>
+<p>An index \(i\) lies in the layer of \(d\) and \(c\) exactly when \(i+c\) is even, by the description of membership in a parity layer <code class="lo">Garside.Perm.mem_parityLayer</code>.</p>
+<p>So \(P_p\) is the product of the \(x_i\) over that layer.</p>
+<p>An index of the layer of \(d\) and \(c+1\) has \(i+c\) odd.</p>
+<p>So \(Q_p\) is the product of the \(x_i\) over the layer of \(c+1\).</p>
+<p>We check the two hypotheses of the bipartite braid identity <a href="#Bd5e9f694">Proposition DJ 1.21</a> for the family \(x\).</p>
+<p>Let \(i+2\le j\).</p>
+<p>If \(x_i\) and \(x_j\) are both of the form \(g\), they commute because the \(g\) commute pairwise.</p>
+<p>If both are of the form \(h\), they commute for the same reason.</p>
+<p>If one is a \(g\) and the other is an \(h\), the indices \(bd+i\) and \(bd+j\) are not adjacent, since they differ by at least \(2\).</p>
+<p>So they commute by the hypothesis on \(g\) and \(h\).</p>
+<p>Now let \(j=i+1\).</p>
+<p>Then \(i+c\) and \(j+c\) have different parity, so one of \(x_i,x_j\) is a \(g\) and the other is an \(h\).</p>
+<p>All indices involved are below \(kd\), because \(b&lt;k\) and \(i&lt;d\).</p>
+<p>Both indices \(bd+i\) and \(bd+j\) lie in block \(b\), since \((bd+i)/d=b\) for \(i&lt;d\).</p>
+<p>So the braid hypothesis on \(g\) and \(h\) gives the relation \(x_ix_jx_i=x_jx_ix_j\).</p>
+<p>If \(x_i=h_{bd+i}\) and \(x_j=g_{bd+j}\), we use that hypothesis with the roles of the two indices exchanged and read the equality backwards.</p>
+<p>The bipartite braid identity, with label \(c\), now gives the braid relation of length \(d+1\) for \(P_p\) and \(Q_p\).</p>
+<p><em>Step 3: different pairs commute.</em></p>
+<p>The list \(\mathrm{idx}\) has no repeated entry.</p>
+<p>Pairs with different \(b\) are different, and the two pairs with the same \(b\) differ in their second entry.</p>
+<p>Let \(p=(b,c)\) and \(q=(b',c')\) be different entries.</p>
+<p>We show that \(P_p\) commutes with \(Q_q\).</p>
+<p>It is enough to show that each factor \(g_{bd+i}\) of \(P_p\) commutes with each factor \(h_{b'd+j}\) of \(Q_q\).</p>
+<p>By the hypothesis on \(g\) and \(h\), this holds unless the two indices lie in one block and are adjacent.</p>
+<p>Suppose they do.</p>
+<p>Then \(b=b'\), and \(j=i+1\) or \(i=j+1\).</p>
+<p>Here \(i+c\) is even and \(j+c'+1\) is even.</p>
+<p>In both cases of adjacency this forces \(c\) and \(c'\) to have the same parity, so \(c=c'\), since both are below \(2\).</p>
+<p>Then \(p=q\), a contradiction.</p>
+<p>So \(P_p\) commutes with \(Q_q\), and the same argument exchanges the roles of \(p\) and \(q\).</p>
+<p>The elements \(P_p,P_q\) commute since every factor is a \(g\).</p>
+<p>The elements \(Q_p,Q_q\) commute since every factor is an \(h\).</p>
+<p>This proves the second requirement of Step 1 and the proposition.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Folding.lean:122–207</span></summary><pre><code> by
+  let idx : List (ℕ × ℕ) := (List.range k).flatMap fun b =&gt; [(b, 0), (b, 1)]
+  let P : ℕ × ℕ → G := fun p =&gt; ((parityLayer d p.2).map fun i : Fin d =&gt; g (p.1 * d + (i : ℕ))).prod
+  let Q : ℕ × ℕ → G := fun p =&gt; ((parityLayer d (p.2 + 1)).map fun i : Fin d =&gt; h (p.1 * d + (i : ℕ))).prod
+  have hP : ((List.range (k * d)).map g).prod = (idx.map P).prod := by
+    rw [← prod_blocks_parityLayer g hgg d k 0, List.map_flatMap]
+    rfl
+  have hQ : ((List.range (k * d)).map h).prod = (idx.map Q).prod := by
+    rw [← prod_blocks_parityLayer h hhh d k 1, List.map_flatMap]
+    rfl
+  rw [hP, hQ]
+  have hdiv : ∀ (b : ℕ) (i : Fin d), (b * d + i) / d = b := fun b i =&gt; by
+    rw [Nat.add_comm, Nat.add_mul_div_right _ _ i.pos, Nat.div_eq_of_lt i.2, Nat.zero_add]
+  have hidx : ∀ p ∈ idx, p.1 &lt; k ∧ p.2 &lt; 2 := fun p hp =&gt; by
+    obtain ⟨b, hb, hp⟩ := List.mem_flatMap.1 hp
+    have := List.mem_range.1 hb
+    rcases List.mem_cons.1 hp with rfl | hp
+    · exact ⟨this, by omega⟩
+    · rw [List.mem_singleton.1 hp]; exact ⟨this, by omega⟩
+  apply alternatingWord_prod_listProd
+  · intro p hp
+    obtain ⟨hb, -⟩ := hidx p hp
+    let x : Fin d → G := fun i =&gt;
+      if ((i : ℕ) + p.2) % 2 = 0 then g (p.1 * d + i) else h (p.1 * d + i)
+    have hPx : P p = ((parityLayer d p.2).map x).prod := by
+      refine congrArg List.prod (List.map_congr_left fun i hi =&gt; ?_)
+      exact (if_pos (mem_parityLayer.1 hi)).symm
+    have hQx : Q p = ((parityLayer d (p.2 + 1)).map x).prod := by
+      refine congrArg List.prod (List.map_congr_left fun i hi =&gt; ?_)
+      refine (if_neg ?_).symm
+      have := mem_parityLayer.1 hi
+      omega
+    rw [hPx, hQx]
+    refine alternatingWord_prod_parityLayer x (fun i j hij =&gt; ?_) (fun i j hij =&gt; ?_) p.2
+    · simp only [x]
+      split_ifs
+      · exact hgg _ _
+      · exact hgh _ _ (by omega)
+      · exact (hgh _ _ (by omega)).symm
+      · exact hhh _ _
+    · have hlt : ∀ i : Fin d, p.1 * d + i &lt; k * d := fun i =&gt;
+        lt_of_lt_of_le (Nat.add_lt_add_left i.2 _)
+          (by rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right d hb)
+      have hd := (hdiv p.1 i).trans (hdiv p.1 j).symm
+      simp only [x]
+      split_ifs
+      · exfalso; omega
+      · exact hbr _ _ (hlt i) (hlt j) hd (Or.inl (by omega))
+      · exact (hbr _ _ (hlt j) (hlt i) hd.symm (Or.inr (by omega))).symm
+      · exfalso; omega
+  · have hnd : idx.Pairwise (· ≠ ·) := by
+      refine List.pairwise_flatMap.2 ⟨fun b _ =&gt; by simp, List.pairwise_lt_range.imp ?_⟩
+      intro b b' hbb' x hx y hy
+      simp at hx hy
+      rcases hx with rfl | rfl &lt;;&gt; rcases hy with rfl | rfl &lt;;&gt; simp &lt;;&gt; omega
+    refine hnd.imp_of_mem fun {p q} hp hq hne =&gt; ?_
+    have hp2 := (hidx p hp).2
+    have hq2 := (hidx q hq).2
+    have key : ∀ p q : ℕ × ℕ, p ≠ q → p.2 &lt; 2 → q.2 &lt; 2 → Commute (P p) (Q q) := by
+      intro p q hne hp2 hq2
+      refine Commute.list_prod_left _ _ fun y hy =&gt; Commute.list_prod_right _ _ fun z hz =&gt; ?_
+      obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hy
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hz
+      rw [mem_parityLayer] at hi hj
+      refine hgh _ _ fun ⟨hdd, hadj⟩ =&gt; ?_
+      rw [hdiv, hdiv] at hdd
+      refine hne (Prod.ext hdd ?_)
+      rw [hdd] at hadj
+      omega
+    refine ⟨?_, key q p hne.symm hq2 hp2, (key p q hne hp2 hq2).symm, ?_⟩ &lt;;&gt;
+      refine Commute.list_prod_left _ _ fun y hy =&gt; Commute.list_prod_right _ _ fun z hz =&gt; ?_ &lt;;&gt;
+      obtain ⟨i, -, rfl⟩ := List.mem_map.1 hy &lt;;&gt;
+      obtain ⟨j, -, rfl⟩ := List.mem_map.1 hz
+    · exact hgg _ _
+    · exact hhh _ _</code></pre></details><p class="used">Used in <a href="#B6d022261">Proposition DJ 1.25</a>.</p></div><div class="item definition"><div class="env definition" id="Ba60e77ae"><span class="env-head">Definition DJ 1.23.</span> <p>Let \(M=(m_{s,t})\) be a Coxeter matrix on \(S\) and let \(s,t\in S\). The <em>fold width</em> \(\ell_{s,t}\) is the natural number \(2\) if \(m_{s,t}=0\), and \(m_{s,t}-1\) otherwise.</p>
+<p>The subtraction is subtraction of natural numbers. In particular \(\ell_{s,s}=0\), because \(m_{s,s}=1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.foldWidth</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Folding.lean:215–217</span></summary><pre><code>/-- The block length used for a pair `s`, `t`: one less than `M s t`, and `2` when there is no
+relation between the two generators. -/
+def foldWidth (s t : S) : ℕ := if M s t = 0 then 2 else M s t - 1</code></pre></details><p class="used">Used in <a href="#B3847cb65">Definition DJ 1.24</a>, <a href="#B6d022261">Proposition DJ 1.25</a>, <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div><div class="item definition"><div class="env definition" id="B3847cb65"><span class="env-head">Definition DJ 1.24.</span> <p>Let \(M\) be a Coxeter matrix on \(S\) and let \(N\) be a natural number. The <em>folding graph</em> \(\Gamma^{\mathrm{fold}}_N\) is the simple graph with vertex set \(S\times\{0,\dots,N-1\}\).</p>
+<p>Two vertices \((s,i)\) and \((t,j)\) are adjacent exactly when the following four conditions hold. Here \(\ell_{s,t}\) is the fold width <a href="#Ba60e77ae">Definition DJ 1.23</a>.</p>
+<ol>
+<li>\(s\ne t\).</li>
+<li>\(m_{s,t}\ne2\).</li>
+<li>\(\lfloor i/\ell_{s,t}\rfloor=\lfloor j/\ell_{s,t}\rfloor\).</li>
+<li>\(i+1=j\) or \(j+1=i\).</li>
+</ol>
+<p>An entry \(0\), which stands for \(\infty\), is different from \(2\) and so counts like an entry at least \(3\). Symmetry of the adjacency relation and absence of loops are verified.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.foldGraph</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Folding.lean:229–237</span></summary><pre><code>/-- The small type graph on `S × Fin N` that folds onto the Coxeter matrix `M`: `(s, i)` and
+`(t, j)` are adjacent when `s ≠ t`, `M s t ≠ 2` and `i`, `j` are consecutive in one block. -/
+def foldGraph (N : ℕ) : SimpleGraph (S × Fin N) where
+  Adj u v := u.1 ≠ v.1 ∧ M u.1 v.1 ≠ 2 ∧
+    (u.2 : ℕ) / M.foldWidth u.1 v.1 = (v.2 : ℕ) / M.foldWidth u.1 v.1 ∧
+    ((u.2 : ℕ) + 1 = v.2 ∨ (v.2 : ℕ) + 1 = u.2)
+  symm := ⟨fun u v h =&gt; ⟨h.1.symm, by rw [M.symmetric]; exact h.2.1,
+    by rw [M.foldWidth_comm]; exact h.2.2.1.symm, h.2.2.2.symm⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre></details><p class="used">Used in <a href="#B6d022261">Proposition DJ 1.25</a>, <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div><div class="item proposition"><div class="env proposition" id="B6d022261"><span class="env-head">Proposition DJ 1.25.</span> <p>Let \(M\) be a Coxeter matrix on \(S\), let \(N\) be a natural number, let \(G\) be a monoid, and let \(\sigma\) assign an element \(\sigma_u\in G\) to each vertex \(u\in S\times\{0,\dots,N-1\}\).</p>
+<p>Suppose \(\ell_{s,t}\) divides \(N\) whenever \(s\ne t\) and \(m_{s,t}\ne2\). Suppose \(\sigma_u\) and \(\sigma_v\) commute for all vertices \(u,v\) that are not adjacent in the folding graph <a href="#B3847cb65">Definition DJ 1.24</a>.</p>
+<p>Suppose \(\sigma_u\sigma_v\sigma_u=\sigma_v\sigma_u\sigma_v\) for all vertices \(u,v\) that are adjacent in the folding graph.</p>
+<p>For \(s\in S\) let \(f(s)=\sigma_{(s,0)}\sigma_{(s,1)}\cdots\sigma_{(s,N-1)}\). Then \(f\) satisfies the braid relations of \(M\) <a href="#B6468ce0f">Definition DJ 2.2</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is the monoid form, for one explicit graph, of Proposition 13 of Crisp and Paris in the paper <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (2000, published 2001). They note that their map is an example of the foldings described by Crisp in <em>Injective maps between Artin groups</em> (1999).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.braidRelationsHold_foldProd</code> <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Folding.lean:281–328</span></summary><pre><code>/-- **Folding.** If a family on `S × Fin N` satisfies the braid relations of the folding graph
+and all block lengths divide `N`, then the products over `Fin N` satisfy the braid relations
+of `M`. -/
+theorem braidRelationsHold_foldProd {G : Type*} [Monoid G] {N : ℕ} (σ : S × Fin N → G)
+    (hN : ∀ s t, s ≠ t → M s t ≠ 2 → M.foldWidth s t ∣ N)
+    (hcomm : ∀ u v, ¬ (M.foldGraph N).Adj u v → Commute (σ u) (σ v))
+    (hbraid : ∀ u v, (M.foldGraph N).Adj u v → σ u * σ v * σ u = σ v * σ u * σ v) :
+    M.BraidRelationsHold fun s =&gt; (List.ofFn fun i =&gt; σ (s, i)).prod :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(f(s)=\sigma_{(s,0)}\cdots\sigma_{(s,N-1)}\).</p>
+<p>Fix \(s,t\in S\).</p>
+<p>We must show that the two alternating products of length \(m_{s,t}\) in the letters \(s,t\) agree after applying \(f\).</p>
+<p>Since \(m_{t,s}=m_{s,t}\), and because the image of an alternating word under a map is the alternating word of the images <code class="lo">CoxeterSystem.map_alternatingWord</code>, this says the following.</p>
+<p>The alternating product of \(f(s)\) and \(f(t)\) of length \(m_{s,t}\) equals the alternating product of \(f(t)\) and \(f(s)\) of the same length.</p>
+<p><em>Case \(s=t\).</em></p>
+<p>The two alternating words coincide, so the products coincide.</p>
+<p><em>Case \(m_{s,t}=0\).</em></p>
+<p>Both alternating words are empty, so both products are the identity.</p>
+<p><em>Case \(m_{s,t}=2\).</em></p>
+<p>Take a factor \(\sigma_{(s,i)}\) of \(f(s)\) and a factor \(\sigma_{(t,j)}\) of \(f(t)\).</p>
+<p>The vertices \((s,i)\) and \((t,j)\) are not adjacent in the folding graph, since adjacency needs \(m_{s,t}\ne2\) <a href="#B3847cb65">Definition DJ 1.24</a>.</p>
+<p>So the two factors commute by hypothesis.</p>
+<p>Hence \(f(s)\) and \(f(t)\) commute.</p>
+<p>Both alternating words of length \(2\) are then equal, because \(f(s)f(t)=f(t)f(s)\).</p>
+<p><em>The remaining case.</em></p>
+<p>Now \(s\ne t\), \(m_{s,t}\ne0\) and \(m_{s,t}\ne2\).</p>
+<p>Write \(\ell=\ell_{s,t}\) for the fold width <a href="#Ba60e77ae">Definition DJ 1.23</a>.</p>
+<p>By hypothesis \(\ell\) divides \(N\), so \(N=\ell k\) for some \(k\).</p>
+<p>Since the off-diagonal entry \(m_{s,t}\) is nonzero, the definition of \(\ell\) gives \(\ell+1=m_{s,t}\).</p>
+<p>For a vertex \(r\in S\) and \(i\in\mathbb N\) let \(x_r(i)=\sigma_{(r,i)}\) if \(i&lt;N\) and \(x_r(i)=1\) otherwise.</p>
+<p>The elements \(x_r(i)\) and \(x_r(j)\) commute.</p>
+<p>Either one of them is \(1\), or \((r,i)\) and \((r,j)\) are not adjacent in the folding graph, because adjacency needs two different first coordinates.</p>
+<p>The elements \(x_s(i)\) and \(x_t(j)\) commute unless \(i/\ell=j/\ell\) and \(|i-j|=1\).</p>
+<p>Indeed, otherwise one of them is \(1\) or the four conditions for adjacency in the folding graph fail.</p>
+<p>The first two conditions, \(s\ne t\) and \(m_{s,t}\ne2\), hold here.</p>
+<p>Now let \(i,j&lt;k\ell\) lie in one block with \(|i-j|=1\).</p>
+<p>Then \(i,j&lt;N\), and \((s,i)\), \((t,j)\) are adjacent in the folding graph.</p>
+<p>So the braid hypothesis gives \(x_s(i)x_t(j)x_s(i)=x_t(j)x_s(i)x_t(j)\).</p>
+<p>These are the hypotheses of the block identity <a href="#Bd166b6af">Proposition DJ 1.22</a> with \(g=x_s\), \(h=x_t\) and \(d=\ell\).</p>
+<p>It gives the braid relation of length \(\ell+1\) for the products of \(x_s(i)\) and of \(x_t(i)\) over \(i&lt;k\ell=N\).</p>
+<p>Each of these products equals the product of \(\sigma_{(s,i)}\), respectively \(\sigma_{(t,i)}\), over \(\{0,\dots,N-1\}\), since \(x_s(i)=\sigma_{(s,i)}\) and \(x_t(i)=\sigma_{(t,i)}\) for every \(i&lt;N\) <code class="lo">CoxeterMatrix.prod_range_extend_one</code>.</p>
+<p>These are \(f(s)\) and \(f(t)\), and \(\ell+1=m_{s,t}\), which is the required relation.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/TitsConjecture/Folding.lean:281–328</span></summary><pre><code> by
+  intro s t
+  rw [CoxeterSystem.braidWord, CoxeterSystem.braidWord, M.symmetric t s, map_alternatingWord,
+    map_alternatingWord]
+  by_cases hst : s = t
+  · rw [hst]
+  by_cases h0 : M s t = 0
+  · simp [h0, alternatingWord]
+  by_cases h2 : M s t = 2
+  · have hc : Commute (List.ofFn fun i =&gt; σ (s, i)).prod (List.ofFn fun i =&gt; σ (t, i)).prod := by
+      refine Commute.list_prod_left _ _ fun y hy =&gt; Commute.list_prod_right _ _ fun z hz =&gt; ?_
+      obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hy
+      obtain ⟨j, rfl⟩ := List.mem_ofFn.1 hz
+      exact hcomm _ _ fun hadj =&gt; hadj.2.1 h2
+    simp [h2, alternatingWord, hc.eq]
+  obtain ⟨k, hk⟩ := hN s t hst h2
+  have hd : M.foldWidth s t + 1 = M s t := by
+    have := M.off_diagonal s t hst
+    rw [foldWidth, if_neg h0]
+    omega
+  let x : S → ℕ → G := fun r i =&gt; if h : i &lt; N then σ (r, ⟨i, h⟩) else 1
+  have hsame : ∀ r i j, Commute (x r i) (x r j) := fun r i j =&gt; by
+    simp only [x]
+    split_ifs
+    · exact hcomm _ _ fun hadj =&gt; hadj.1 rfl
+    all_goals simp
+  have hgh : ∀ i j, ¬ (i / M.foldWidth s t = j / M.foldWidth s t ∧ (i + 1 = j ∨ j + 1 = i)) →
+      Commute (x s i) (x t j) := fun i j hij =&gt; by
+    simp only [x]
+    split_ifs
+    · exact hcomm _ _ fun hadj =&gt; hij hadj.2.2
+    all_goals simp
+  have key := Garside.Perm.alternatingWord_prod_blocks (x s) (x t) (M.foldWidth s t) k
+    (hsame s) (hsame t) hgh fun i j hi hj hij hadj =&gt; by
+      have hi' : i &lt; N := by rw [hk, Nat.mul_comm]; exact hi
+      have hj' : j &lt; N := by rw [hk, Nat.mul_comm]; exact hj
+      simp only [x, dif_pos hi', dif_pos hj']
+      exact hbraid _ _ ⟨hst, h2, hij, hadj⟩
+  rw [Nat.mul_comm k, ← hk, hd, prod_range_extend_one fun i =&gt; σ (s, i),
+    prod_range_extend_one fun i =&gt; σ (t, i)] at key
+  exact key</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["CoxeterMatrix.commutationGraph", "B0def5678", "Definition 1.1"], ["CoxeterMatrix.BraidRelationsHold", "B6468ce0f", "Definition 1.2"], ["CoxeterMatrix.BraidGroup", "Bdf2e87b8", "Definition 1.3"], ["CoxeterMatrix.braidGenerator", "Be343d232", "Definition 1.4"], ["SimpleGraph.RightAngledArtinGroup", "Bde25bbc4", "Definition 1.5"], ["SimpleGraph.artinGenerator", "B94445f1f", "Definition 1.6"], ["CoxeterMatrix.braidGenerator_sq_commute", "B3da219c8", "Lemma 1.7"], ["CoxeterMatrix.tits_conjecture", "B397fa79e", "Theorem 1.8"], ["CoxeterMatrix.subgroup_squares_equiv_rightAngledArtinGroup", "Bc14d47df", "Proposition 1.9"], ["CoxeterMatrix.braidGenerator_commute", "B24d59744", "Lemma 1.10"], ["CoxeterMatrix.braidGenerator_sq_commute_proved", "B019da914", "Lemma 1.11"], ["CoxeterMatrix.injective_of_apply_eq_sq", "Bba4b40c8", "Proposition 1.12"], ["CoxeterMatrix.exists_mulEquiv_closure_squares", "B2217f474", "Proposition 1.13"], ["CoxeterMatrix.tits_conjecture_proved", "B5865623e", "Theorem 1.14"], ["CoxeterMatrix.subgroup_squares_equiv_rightAngledArtinGroup_proved", "Bc4903f23", "Proposition 1.15"], ["CoxeterMatrix.Tits.α", "Bcc826a41", "Definition 2.1"], ["CoxeterMatrix.Tits.β", "B53ad8bd3", "Definition 2.2"], ["CoxeterMatrix.Tits.leftFactor", "B190b6bf3", "Definition 2.3"], ["CoxeterMatrix.Tits.rightFactor", "B23d6f2b9", "Definition 2.4"], ["CoxeterMatrix.Tits.twistGen", "B54667ab4", "Definition 2.5"], ["CoxeterMatrix.Tits.twistHom", "B780a925a", "Definition 2.6"], ["CoxeterMatrix.Tits.twist", "B13d2dbfd", "Definition 2.7"], ["CrispParis.HasSquare", "B433d7c4d", "Definition 2.8"], ["CrispParis.IsTwistLike", "B07ce9d70", "Definition 2.9"], ["CrispParis.hasSquare_of_hasSquare_apply", "Bbd7c4a54", "Proposition 2.10"], ["TitsConjecture.injective_of_squares", "B2c011738", "Proposition 2.11"], ["CoxeterMatrix.Tits.twist_step", "B123b0f77", "Proposition 2.12"], ["CoxeterMatrix.Tits.injective_of_folding", "Bab530306", "Proposition 2.13"], ["Garside.Perm.inversions", "B62568c28", "Definition 2.14"], ["Garside.Perm.invCount", "B506bd876", "Definition 2.15"], ["Garside.Perm.adjSwap", "B08de1504", "Definition 2.16"], ["Garside.Perm.wordPerm", "B69077944", "Definition 2.17"], ["Garside.Perm.IsReduced", "B2211e23e", "Definition 2.18"], ["Garside.Perm.matsumoto", "Beb93616a", "Proposition 2.19"], ["Garside.Perm.parityLayer", "B5e2f4225", "Definition 2.20"], ["Garside.Perm.alternatingWord_prod_parityLayer", "Bd5e9f694", "Proposition 2.21"], ["Garside.Perm.alternatingWord_prod_blocks", "Bd166b6af", "Proposition 2.22"], ["CoxeterMatrix.foldWidth", "Ba60e77ae", "Definition 2.23"], ["CoxeterMatrix.foldGraph", "B3847cb65", "Definition 2.24"], ["CoxeterMatrix.braidRelationsHold_foldProd", "B6d022261", "Proposition 2.25"]]</script><p class="used">Used in <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div></section></section></section><section class="chap" id="ch-dj-2"><h2 class="mj"><span class="no">Chapter DJ 2.</span> Tits's conjecture on squares of Artin generators <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This chapter holds all three main results of the book: the first is standard, and the other two are due to Crisp and Paris (2001). The first, <a href="#B019da914">Lemma DJ 2.11</a>, concerns the squares of commuting generators and needs only the definitions that open the chapter. The other two, <a href="#B5865623e">Theorem DJ 2.14</a> and <a href="#Bc4903f23">Proposition DJ 2.15</a>, identify the subgroup generated by all the squares. They are reached in <a href="#art-dj-2-4">Section 2.4</a>, which relies on <a href="#ch-dj-1">Chapter DJ 1</a> for the twists of a free group, the faithfulness criterion and the folding of a Coxeter matrix.</p><p>The two chapters cite each other. Most of the references go back from this chapter to <a href="#ch-dj-1">Chapter DJ 1</a>, but <a href="#art-dj-1-7">Section 1.7</a> already uses <a href="#B6468ce0f">Definition DJ 2.2</a> from <a href="#art-dj-2-1">Section 2.1</a>. A reader who takes the chapters in order should therefore look at that definition before reading <a href="#art-dj-1-7">Section 1.7</a>.</p><p>Besides the main results, two definitions deserve attention from the start: the commutation graph, <a href="#B0def5678">Definition DJ 2.1</a>, and the right-angled Artin group of a graph, <a href="#Bde25bbc4">Definition DJ 2.5</a>. Together they give the group with which the subgroup generated by the squares is compared.</p></div><div class="intro"><p>This chapter states Tits's conjecture on squares of Artin generators, in the form proved by Crisp and Paris. It deduces the statement from faithfulness results of Chapter <a href="#ch-dj-1">DJ 1</a>. The conjecture says that the squares of the Artin generators generate a right-angled Artin group, and that the graph of this group is the commutation graph of the Coxeter matrix.</p>
+<p>The chapter first recalls the objects. For a Coxeter matrix \(M\) on \(S\), the Artin group \(\mathrm{Art}(M)\) <a href="#Bdf2e87b8">Definition DJ 2.3</a> has Artin generators \(\sigma_s\) <a href="#Be343d232">Definition DJ 2.4</a>. The commutation graph \(\Gamma_M\) <a href="#B0def5678">Definition DJ 2.1</a> joins \(s\) and \(t\) exactly when \(m_{s,t}=2\). The right-angled Artin group \(A(\Gamma)\) <a href="#Bde25bbc4">Definition DJ 2.5</a> has standard generators \(x_v\) <a href="#B94445f1f">Definition DJ 2.6</a>.</p>
+<p>The first principal result says that \(\sigma_i^{2}\) and \(\sigma_j^{2}\) commute whenever \(m_{i,j}=2\) <a href="#B3da219c8">Lemma DJ 2.7</a>. It rests on the fact that \(\sigma_s\) and \(\sigma_t\) commute when \(m_{s,t}=2\) <a href="#B24d59744">Lemma DJ 2.10</a>. So \(x_s\mapsto\sigma_s^{2}\) respects every relation of \(A(\Gamma_M)\).</p>
+<p>The second principal result is Tits's conjecture itself <a href="#B397fa79e">Theorem DJ 2.8</a>. For a finite set \(S\), there is exactly one homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) with \(\varphi(x_s)=\sigma_s^{2}\). Every such homomorphism is injective. Hence the squares generate a subgroup isomorphic to \(A(\Gamma_M)\). The third principal result gives an injective such homomorphism and the same isomorphism for the index set \(\{0,\dots,n-1\}\) with \(n\ge1\) <a href="#Bc14d47df">Proposition DJ 2.9</a>.</p>
+<p>Injectivity is deduced from the faithfulness criterion for products of powers of twists <a href="#Bab530306">Proposition DJ 1.13</a>. That criterion uses the twists of a free group <a href="#B13d2dbfd">Definition DJ 1.7</a> and their commutation <code class="lo">CoxeterMatrix.Tits.twist_commute</code> and braid behaviour <code class="lo">CoxeterMatrix.Tits.twist_braid</code>. The chapter applies it to the folding graph <a href="#B3847cb65">Definition DJ 1.24</a> with its fold widths <a href="#Ba60e77ae">Definition DJ 1.23</a>. It uses a number of levels divisible by all fold widths <code class="lo">CoxeterMatrix.exists_foldWidth_dvd</code>. It uses a result on adjacency in the folding graph <code class="lo">CoxeterMatrix.foldGraph_exists_adj</code>. It also uses the fact that the folded products satisfy the braid relations of \(M\) <a href="#B6d022261">Proposition DJ 1.25</a>.</p>
+<p>The standing notation is as follows. The letter \(S\) is the index set of \(M\), with entries \(m_{s,t}\), and the entry \(0\) stands for \(\infty\). The group \(\mathrm{Art}(M)\) has generators \(\sigma_s\), and \(A(\Gamma_M)\) has generators \(x_s\). The homomorphism is \(\varphi\) and the isomorphism onto the subgroup generated by the squares is \(\psi\). Indices start at \(0\).</p></div></div><section class="sec" id="art-dj-2-1"><h3 class="mj"><span class="no">2.1</span> Artin groups, right-angled Artin groups and the commutation graph</h3><div class="mj"><div class="glue"><p>The definitions collected here serve every later section of the chapter, and <a href="#art-dj-1-7">Section 1.7</a> in the preceding chapter uses one of them, <a href="#B6468ce0f">Definition DJ 2.2</a>. They depend on no other section, so they can be read first. The first subsection attaches a graph to a Coxeter matrix, and the second attaches a group to the same matrix. The third starts from an arbitrary simple graph; applied to the graph of the first subsection, it gives the second of the two groups that the main results relate.</p></div></div><section class="sub mj"><h4>The commutation graph of a Coxeter matrix</h4><p class="pre">This section defines the commutation graph of a Coxeter matrix. Its edges are the pairs of indices whose Artin generators are required to commute. Its right-angled Artin group is compared with the subgroup generated by the squares of the Artin generators.</p><div class="item definition"><div class="env definition" id="B0def5678"><span class="env-head">Definition DJ 2.1.</span> <p>Let \(M=(m_{s,t})_{s,t\in S}\) be a Coxeter matrix on \(S\). The <em>commutation graph</em> \(\Gamma_M\) of \(M\) is the simple graph with vertex set \(S\) in which \(s\) and \(t\) are adjacent exactly when \(m_{s,t}=2\).</p>
+<p>An entry \(0\), which stands for \(\infty\), gives no edge. Symmetry of the adjacency relation and absence of loops are verified.</p></div><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.commutationGraph</code> <span class="loc">Canon/Coxeter/TitsConjecture.lean:21–31</span></summary><pre><code>/-- The **commutation graph** of a Coxeter matrix `M`: its vertices are the indices, and two
+indices are adjacent when their entry is `2`. So the edges are the pairs of generators of the
+Artin group which are required to commute, and the graph is the complement of the Coxeter graph.
+It is the defining graph of the right-angled Artin group with these commutations.
+
+See more: standard textbooks
+Convention: The edges are the pairs with entry 2, not the edges of the Coxeter graph; an entry 0 stands for ∞ and gives no edge. -/
+def commutationGraph : SimpleGraph B where
+  Adj i i' := M i i' = 2
+  symm := ⟨fun i i' h =&gt; (M.symmetric i' i).trans h⟩
+  loopless := ⟨fun i h =&gt; by simp at h⟩</code></pre></details><p class="used">Used in <a href="#B397fa79e">Theorem DJ 2.8</a>, <a href="#Bc14d47df">Proposition DJ 2.9</a>, <a href="#Bba4b40c8">Proposition DJ 2.12</a>, <a href="#B5865623e">Theorem DJ 2.14</a>, <a href="#Bc4903f23">Proposition DJ 2.15</a>.</p></div></section><section class="sub mj"><h4>Basic</h4><p class="pre">This section defines what it means for a family of elements to satisfy the braid relations of a Coxeter matrix. It then defines the Artin group of a Coxeter matrix and its generators.</p><div class="item definition"><div class="env definition" id="B6468ce0f"><aside class="flag"><b>Hypotheses.</b> The target \(G\) is only a monoid, so it need not be a group.</aside><span class="env-head">Definition DJ 2.2.</span> <p>Let \(M=(m_{s,t})_{s,t\in S}\) be a Coxeter matrix on \(S\). Its entry \(0\) stands for \(\infty\). Let \(G\) be a monoid and let \(f\colon S\to G\) be a function.</p>
+<p>For \(s,t\in S\) let \(w_{s,t}\) be the alternating word in \(s\) and \(t\) of length \(m_{s,t}\). It is empty when \(m_{s,t}=0\).</p>
+<p>The family \(f\) <em>satisfies the braid relations</em> of \(M\) when, for all \(s,t\in S\), the product of \(f\) over the letters of \(w_{s,t}\) equals the product of \(f\) over the letters of \(w_{t,s}\). Both products are taken in the order of the word.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.BraidRelationsHold</code> <span class="loc">Canon/GroupTheory/Coxeter/Basic.lean:19–23</span></summary><pre><code>/-- Every braid relation of the Coxeter matrix holds for the family `f`, the relations for
+infinite entries being empty. -/
+def BraidRelationsHold {G : Type*} [Monoid G] (f : B → G) : Prop :=
+  ∀ i i', ((CoxeterSystem.braidWord M i i').map f).prod =
+    ((CoxeterSystem.braidWord M i' i).map f).prod</code></pre></details><p class="used">Used in <a href="#B6d022261">Proposition DJ 1.25</a>, <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div><div class="item definition"><div class="env definition" id="Bdf2e87b8"><aside class="flag"><b>Notation.</b> The Lean version calls the Artin group of any Coxeter matrix the braid group. No finiteness is assumed.</aside><span class="env-head">Definition DJ 2.3.</span> <p>Let \(M\) be a Coxeter matrix on \(S\). The <em>Artin group</em> \(\mathrm{Art}(M)\) is the free group on \(S\) modulo the normal subgroup generated by the elements \(w_{s,t}\,w_{t,s}^{-1}\) for \(s,t\in S\).</p>
+<p>Here \(w_{s,t}\) is the alternating word in \(s\) and \(t\) of length \(m_{s,t}\), read in the free group. It is empty when \(m_{s,t}=0\). No finiteness is assumed.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.BraidGroup</code> <span class="loc">Canon/GroupTheory/Coxeter/Basic.lean:31–32</span></summary><pre><code>def BraidGroup : Type _ := PresentedGroup M.braidRelationsSet
+deriving Group</code></pre></details><p class="used">Used in <a href="#B24d59744">Lemma DJ 2.10</a>.</p></div><div class="item definition"><div class="env definition" id="Be343d232"><span class="env-head">Definition DJ 2.4.</span> <p>Let \(M\) be a Coxeter matrix on \(S\) and let \(s\in S\). The <em>Artin generator</em> \(\sigma_s\) of index \(s\) is the image of \(s\) in \(\mathrm{Art}(M)\) under the quotient map from the free group on \(S\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>CoxeterMatrix.braidGenerator</code> <span class="loc">Canon/GroupTheory/Coxeter/Basic.lean:34–34</span></summary><pre><code>def braidGenerator (i : B) : M.BraidGroup := PresentedGroup.of i</code></pre></details><p class="used">Used in <a href="#B3da219c8">Lemma DJ 2.7</a>, <a href="#B24d59744">Lemma DJ 2.10</a>, <a href="#B019da914">Lemma DJ 2.11</a>.</p></div></section><section class="sub mj"><h4>Right-angled Artin groups</h4><p class="pre">This section defines the right-angled Artin group of a simple graph and its standard generators. Such a group has one generator for each vertex and one commutation relation for each edge. These groups are used to describe subgroups of Artin groups.</p><div class="item definition"><div class="env definition" id="Bde25bbc4"><span class="env-head">Definition DJ 2.5.</span> <p>Let \(\Gamma\) be a simple graph with vertex set \(V\). The <em>right-angled Artin group</em> \(A(\Gamma)\) is the free group on \(V\) modulo the normal subgroup generated by the commutators \(uvu^{-1}v^{-1}\) for the edges \(\{u,v\}\) of \(\Gamma\).</p>
+<p>So two generators commute when they are joined by an edge, and there is no other relation. The vertex set may be infinite or empty.</p></div><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>SimpleGraph.RightAngledArtinGroup</code> <span class="loc">Canon/GroupTheory/RightAngledArtinGroup.lean:28–35</span></summary><pre><code>/-- The **right-angled Artin group** of a simple graph `G`: the group generated by the vertices,
+in which two generators are required to commute when they are joined by an edge, with no other
+relation.
+
+See more: standard textbooks
+Convention: An edge means that the two generators commute; the vertex set may be infinite or empty. -/
+def RightAngledArtinGroup : Type _ := PresentedGroup G.edgeCommutators
+deriving Group</code></pre></details><p class="used">Used in <a href="#B94445f1f">Definition DJ 2.6</a>, <a href="#B397fa79e">Theorem DJ 2.8</a>, <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p></div><div class="item definition"><div class="env definition" id="B94445f1f"><span class="env-head">Definition DJ 2.6.</span> <p>Let \(\Gamma\) be a simple graph with vertex set \(V\), and let \(v\in V\). The <em>standard generator</em> \(x_v\) of \(A(\Gamma)\) at \(v\) is the image of \(v\) in <a href="#Bde25bbc4">Definition DJ 2.5</a> under the quotient map from the free group on \(V\).</p></div><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>SimpleGraph.artinGenerator</code> <span class="loc">Canon/GroupTheory/RightAngledArtinGroup.lean:37–40</span></summary><pre><code>/-- The generator of the right-angled Artin group of `G` at the vertex `v`.
+
+See more: standard textbooks -/
+def artinGenerator (v : V) : G.RightAngledArtinGroup := PresentedGroup.of v</code></pre></details><p class="used">Used in <a href="#B397fa79e">Theorem DJ 2.8</a>.</p></div></section></section><section class="sec" id="art-dj-2-2"><h3 class="mj"><span class="no">2.2</span> The statement of the theorem</h3><div class="mj"><div class="glue"><p>This section sets out the goal of the chapter before the arguments are given. Its single subsection uses the vocabulary of <a href="#art-dj-2-1">Section 2.1</a> and refers forward for its support: to <a href="#art-dj-2-3">Section 2.3</a> for the commutation of squares, and to <a href="#art-dj-2-4">Section 2.4</a> for the subgroup they generate. No other section cites it. A reader may therefore take <a href="#B397fa79e">Theorem DJ 2.8</a> as a guide to what follows and return to the section once the two later ones have been read.</p></div></div><section class="sub mj"><h4>The squares of the generators of an Artin group</h4><p class="pre">This section states three results on the squares of the Artin generators of an Artin group. The squares of two generators with entry 2 commute. The squares generate a copy of the right-angled Artin group of the commutation graph, as Tits conjectured. This is stated for finite index sets and for the indices \(0,\dots,n-1\).</p><div class="item lemma"><div class="env lemma" id="B3da219c8"><aside class="flag"><b>Hypotheses.</b> The hypotheses \(n\ge1\) and \(i\ne j\) are not used in the statement. The index set in the Lean is \(\{0,\dots,n-1\}\).</aside><span class="env-head">Lemma DJ 2.7.</span> <p>Let \(n\ge1\) be a natural number and let \(M\) be a Coxeter matrix on \(\{0,\dots,n-1\}\). Let \(i\) and \(j\) be indices with \(i\ne j\) and \(m_{i,j}=2\).</p>
+<p>Then \(\sigma_i^{2}\sigma_j^{2}=\sigma_j^{2}\sigma_i^{2}\) in \(\mathrm{Art}(M)\), with its Artin generators <a href="#Be343d232">Definition DJ 2.4</a>.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print as a result; it is the immediate observation, used in the proof of Tits' conjecture by Crisp and Paris in the paper <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (2000, published 2001), that squares of commuting generators commute.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.braidGenerator_sq_commute</code> <span class="loc">Canon/Coxeter/TitsConjecture/Statements.lean:16–23</span></summary><pre><code>/-- In the Artin group of a Coxeter matrix on `{1, …, n}` the squares of two generators with
+entry `2` commute.
+
+Catalogue: qt-thm-w-squares-of-commuting-standard-generators-commute
+First proved or stated (we believe): Standard. -/
+theorem braidGenerator_sq_commute {n : ℕ} (hn : 1 ≤ n) (M : CoxeterMatrix (Fin n))
+    (i j : Fin n) (hij : i ≠ j) (h : M i j = 2) :
+    M.braidGenerator i ^ 2 * M.braidGenerator j ^ 2 =
+      M.braidGenerator j ^ 2 * M.braidGenerator i ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B019da914">Lemma DJ 2.11</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B397fa79e"><span class="env-head">Theorem DJ 2.8.</span> <p>Let \(S\) be a finite set and let \(M\) be a Coxeter matrix on \(S\). Let \(\Gamma_M\) be its commutation graph <a href="#B0def5678">Definition DJ 2.1</a>. Write \(x_s\) for the standard generators <a href="#B94445f1f">Definition DJ 2.6</a> of \(A(\Gamma_M)\) <a href="#Bde25bbc4">Definition DJ 2.5</a>. Then the following three statements hold.</p>
+<ol>
+<li>There is exactly one homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) with \(\varphi(x_s)=\sigma_s^{2}\) for every \(s\in S\).</li>
+<li>Every homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) with \(\varphi(x_s)=\sigma_s^{2}\) for every \(s\in S\) is injective.</li>
+<li>There is an isomorphism \(\psi\) from \(A(\Gamma_M)\) onto the subgroup of \(\mathrm{Art}(M)\) generated by the elements \(\sigma_s^{2}\) with \(s\in S\), such that \(\psi(x_s)=\sigma_s^{2}\) for every \(s\in S\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was conjectured by Tits and first proved in full by Crisp and Paris in the paper <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (2000, published 2001), who allow any exponents at least \(2\). Collins had proved the braid group case in 1994.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.tits_conjecture</code> <span class="loc">Canon/Coxeter/TitsConjecture/Statements.lean:25–40</span></summary><pre><code>/-- Tits' conjecture, proved by Crisp and Paris: for a finite Coxeter matrix there is exactly one
+homomorphism from the right-angled Artin group of the commutation graph to the Artin group
+that sends each generator to the square of the generator of the same index; it is injective, and
+it identifies the right-angled Artin group with the subgroup generated by these squares.
+
+Catalogue: qt-thm-w-tits-s-conjecture-crispparis-squares-of-artin-ge
+First proved or stated (we believe): Crisp, Paris (2001), The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group. -/
+theorem tits_conjecture {S : Type*} [Finite S] (M : CoxeterMatrix S) :
+    (∃! φ : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup,
+        ∀ s, φ (M.commutationGraph.artinGenerator s) = M.braidGenerator s ^ 2) ∧
+      (∀ φ : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup,
+        (∀ s, φ (M.commutationGraph.artinGenerator s) = M.braidGenerator s ^ 2) →
+          Function.Injective φ) ∧
+      ∃ e : M.commutationGraph.RightAngledArtinGroup ≃*
+          Subgroup.closure (Set.range fun s =&gt; M.braidGenerator s ^ 2),
+        ∀ s, (e (M.commutationGraph.artinGenerator s) : M.BraidGroup) =
+          M.braidGenerator s ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B5865623e">Theorem DJ 2.14</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item proposition"><div class="env proposition" id="Bc14d47df"><aside class="flag"><b>Hypotheses.</b> The hypothesis \(n\ge1\) is not used in the statement. The index set is \(\{0,\dots,n-1\}\).</aside><span class="env-head">Proposition DJ 2.9.</span> <p>Let \(n\ge1\) be a natural number and let \(M\) be a Coxeter matrix on \(\{0,\dots,n-1\}\). Let \(\Gamma_M\) be its commutation graph <a href="#B0def5678">Definition DJ 2.1</a>. Then the following two statements hold.</p>
+<ol>
+<li>There is a homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) that is injective and satisfies \(\varphi(x_i)=\sigma_i^{2}\) for every index \(i\).</li>
+<li>There is an isomorphism \(\psi\) from \(A(\Gamma_M)\) onto the subgroup of \(\mathrm{Art}(M)\) generated by the elements \(\sigma_i^{2}\), such that \(\psi(x_i)=\sigma_i^{2}\) for every index \(i\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by John Crisp and Luis Paris in <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (first posted in 2000, published in 2001), where it is stated on page 2 of the preprint. It settled a conjecture of Tits, of which special cases were known before.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.subgroup_squares_equiv_rightAngledArtinGroup</code> <span class="loc">Canon/Coxeter/TitsConjecture/Statements.lean:42–56</span></summary><pre><code>/-- Crisp and Paris: for a Coxeter matrix on `{1, …, n}` the assignment of the square of the
+`i`-th Artin generator to the `i`-th generator of the right-angled Artin group of the commutation
+graph extends to an injective homomorphism, so the subgroup generated by the squares is
+presented by them with the commutations of the pairs with entry `2` as its relations.
+
+Catalogue: qt-thm-w-crispparis-the-subgroup-generated-by-squares-of
+First proved or stated (we believe): Crisp, Paris (2001), The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group. -/
+theorem subgroup_squares_equiv_rightAngledArtinGroup {n : ℕ} (hn : 1 ≤ n)
+    (M : CoxeterMatrix (Fin n)) :
+    (∃ φ : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup,
+        (∀ i, φ (M.commutationGraph.artinGenerator i) = M.braidGenerator i ^ 2) ∧
+          Function.Injective φ) ∧
+      ∃ e : M.commutationGraph.RightAngledArtinGroup ≃*
+          Subgroup.closure (Set.range fun i =&gt; M.braidGenerator i ^ 2),
+        ∀ i, (e (M.commutationGraph.artinGenerator i) : M.BraidGroup) =
+          M.braidGenerator i ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#Bc4903f23">Proposition DJ 2.15</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section></section><section class="sec" id="art-dj-2-3"><h3 class="mj"><span class="no">2.3</span> Squares of commuting generators commute</h3><div class="mj"><div class="glue"><p>Here the first main result, <a href="#B019da914">Lemma DJ 2.11</a>, is obtained. The section draws only on the definitions of <a href="#art-dj-2-1">Section 2.1</a>, so it can be read without the twists and foldings of <a href="#ch-dj-1">Chapter DJ 1</a>. The first subsection deals with the generators themselves, in <a href="#B24d59744">Lemma DJ 2.10</a>, and the second passes to their squares. <a href="#B019da914">Lemma DJ 2.11</a> proves the first statement of <a href="#art-dj-2-2">Section 2.2</a>, and <a href="#B24d59744">Lemma DJ 2.10</a> is what allows the squaring homomorphism to be defined in <a href="#art-dj-2-4">Section 2.4</a>.</p></div></div><section class="sub mj"><h4>The braid group of a Coxeter matrix (Artin–Tits group)</h4><p class="pre">This section states that two Artin generators commute when their entry in the Coxeter matrix is 2. This is the basic commutation used for the commutation graph.</p><div class="item lemma"><div class="env lemma" id="B24d59744"><span class="env-head">Lemma DJ 2.10.</span> <p>Let \(M\) be a Coxeter matrix on \(S\) and let \(s,t\in S\) with \(m_{s,t}=2\). Then the Artin generators \(\sigma_s\) and \(\sigma_t\) of \(\mathrm{Art}(M)\) <a href="#Be343d232">Definition DJ 2.4</a> commute.</p>
+<p>That is, \(\sigma_s\sigma_t=\sigma_t\sigma_s\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print as a separate result; it is the defining relation of an Artin group in the case \(m_{s,t}=2\), and is used as a standard fact throughout the subject, for example by Crisp and Paris (2001).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.braidGenerator_commute</code> <span class="loc">Canon/Lemmas/Coxeter/ArtinTits.lean:75–83</span></summary><pre><code>/-- Two generators whose entry is `2` commute in the braid group. -/
+theorem braidGenerator_commute {i i' : B} (h : M i i' = 2) :
+    Commute (M.braidGenerator i) (M.braidGenerator i') :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The braid relation of the Artin group holds for every pair of indices, by the lemma that the two alternating words in the Artin generators have equal products <code class="lo">CoxeterMatrix.braidGenerator_braidWord</code>.</p>
+<p>Apply it to the pair \((s,t)\).</p>
+<p>The symmetry of the Coxeter matrix gives \(m_{t,s}=m_{s,t}=2\).</p>
+<p>So both alternating words have length \(2\).</p>
+<p>The first word is \(s,t\) and the second word is \(t,s\).</p>
+<p>Evaluating the products of the two words in \(\mathrm{Art}(M)\) <a href="#Bdf2e87b8">Definition DJ 2.3</a> gives \(\sigma_s\sigma_t=\sigma_t\sigma_s\).</p>
+<p>This is a direct computation once the two words are written out.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Coxeter/ArtinTits.lean:75–83</span></summary><pre><code> by
+  have h' : M i' i = 2 := (M.symmetric i' i).trans h
+  have e := M.braidGenerator_braidWord i i'
+  simp only [CoxeterSystem.braidWord, h, h', CoxeterSystem.alternatingWord,
+    List.concat_eq_append, List.nil_append, List.cons_append, List.map_cons, List.map_nil,
+    List.prod_cons, List.prod_nil, mul_one] at e
+  exact e</code></pre></details><p class="used">Used in <a href="#B019da914">Lemma DJ 2.11</a>.</p></div></section><section class="sub mj"><h4>Squares of commuting generators commute</h4><p class="pre">This section states that the squares of two Artin generators with entry 2 commute, for a Coxeter matrix on \(\{0,\dots,n-1\}\). It is the same statement as the first result of the statements file.</p><div class="item lemma"><div class="env lemma" id="B019da914"><aside class="flag"><b>Hypotheses.</b> The hypotheses \(n\ge1\) and \(i\ne j\) are not used in the statement.</aside><span class="env-head">Lemma DJ 2.11.</span> <p>Let \(n\ge1\) be a natural number and let \(M\) be a Coxeter matrix on \(\{0,\dots,n-1\}\). Let \(i\) and \(j\) be indices with \(i\ne j\) and \(m_{i,j}=2\).</p>
+<p>Then \(\sigma_i^{2}\sigma_j^{2}=\sigma_j^{2}\sigma_i^{2}\) in \(\mathrm{Art}(M)\), with its Artin generators <a href="#Be343d232">Definition DJ 2.4</a>.</p></div><p class="srcl"><span class="lead">See more.</span> Crisp, Paris (2001), The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group, p. 1 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this is a standard fact with no separate first proof: generators with \(m_{i,j}=2\) commute by definition, so their squares do too. Crisp and Paris (2001) use it on page 1 of the preprint in setting out the conjecture of Tits.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.braidGenerator_sq_commute_proved</code> <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresCommute.lean:12–20</span></summary><pre><code>/-- The squares of two standard generators with entry `2` commute.
+
+Route: the relation of the entry `2` (`CoxeterMatrix.braidGenerator_commute`), raised to powers;
+this is the obvious relation that the paper starts from. -/
+theorem braidGenerator_sq_commute_proved {n : ℕ} (_hn : 1 ≤ n) (M : CoxeterMatrix (Fin n))
+    (i j : Fin n) (_hij : i ≠ j) (h : M i j = 2) :
+    M.braidGenerator i ^ 2 * M.braidGenerator j ^ 2 =
+      M.braidGenerator j ^ 2 * M.braidGenerator i ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(m_{i,j}=2\), the Artin generators \(\sigma_i\) and \(\sigma_j\) commute, by <a href="#B24d59744">Lemma DJ 2.10</a>.</p>
+<p>Mathlib's <code>Commute.pow_pow</code> says that commuting elements have commuting powers, for any two exponents.</p>
+<p>Take the exponents \(2\) and \(2\).</p>
+<p>Then \(\sigma_i^{2}\) and \(\sigma_j^{2}\) commute.</p>
+<p>Commutation of these two elements is the claimed equality \(\sigma_i^{2}\sigma_j^{2}=\sigma_j^{2}\sigma_i^{2}\).</p>
+<p>The hypotheses \(n\ge1\) and \(i\ne j\) are not needed.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresCommute.lean:12–20</span></summary><pre><code>  ((M.braidGenerator_commute h).pow_pow 2 2).eq</code></pre></details><p class="used">Used in <a href="#B3da219c8">Lemma DJ 2.7</a>.</p></div></section></section><section class="sec" id="art-dj-2-4"><h3 class="mj"><span class="no">2.4</span> The squares generate a right-angled Artin group</h3><div class="mj"><div class="glue"><p>The remaining two main results, <a href="#B5865623e">Theorem DJ 2.14</a> and <a href="#Bc4903f23">Proposition DJ 2.15</a>, are reached here, and <a href="#art-dj-2-2">Section 2.2</a> relies on this section. It is the only section of the chapter that draws on the preceding one: besides the definitions of <a href="#art-dj-2-1">Section 2.1</a> and, for the existence of the squaring homomorphism, <a href="#B24d59744">Lemma DJ 2.10</a>, it uses <a href="#art-dj-1-1">Section 1.1</a>, <a href="#art-dj-1-4">Section 1.4</a> and, most often, <a href="#art-dj-1-7">Section 1.7</a>. Its one subsection begins with two propositions, <a href="#Bba4b40c8">Proposition DJ 2.12</a> and <a href="#B2217f474">Proposition DJ 2.13</a>, and ends with the main results.</p></div></div><section class="sub mj"><h4>Tits' conjecture: the squares of the Artin generators</h4><p class="pre">This section states that a homomorphism from the right-angled Artin group of the commutation graph, sending generators to squares, is injective. It states that the squares generate a copy of this group. It repeats the two main statements on the squares of Artin generators.</p><div class="item proposition"><div class="env proposition" id="Bba4b40c8"><span class="env-head">Proposition DJ 2.12.</span> <p>Let \(S\) be a finite set and let \(M\) be a Coxeter matrix on \(S\). Let \(f\colon A(\Gamma_M)\to\mathrm{Art}(M)\) be a homomorphism, where \(A(\Gamma_M)\) is the right-angled Artin group <a href="#Bde25bbc4">Definition DJ 2.5</a> of the commutation graph <a href="#B0def5678">Definition DJ 2.1</a>.</p>
+<p>Suppose \(f(x_s)=\sigma_s^{2}\) for every \(s\in S\). Then \(f\) is injective.</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by John Crisp and Luis Paris in <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (first posted in 2000, published in 2001), where it is Proposition 15, for any exponents at least \(2\). It settled a conjecture of Tits.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.injective_of_apply_eq_sq</code> <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:32–98</span></summary><pre><code>/-- A homomorphism on the right-angled Artin group of the commutation graph that takes the squares
+of the Artin generators as values on the generators is injective. -/
+theorem injective_of_apply_eq_sq {S : Type*} [Finite S] (M : CoxeterMatrix S)
+    (f : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup)
+    (hf : ∀ s, f (M.commutationGraph.artinGenerator s) = M.braidGenerator s ^ 2) :
+    Function.Injective f :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(\Gamma=\Gamma_M\).</p>
+<p>The idea is to compose \(f\) with a homomorphism from \(\mathrm{Art}(M)\) into the automorphisms of a free group.</p>
+<p>This composite is injective by <a href="#Bab530306">Proposition DJ 1.13</a>, so \(f\) is injective.</p>
+<p><em>Step 1: a common block length.</em></p>
+<p>Since \(S\) is finite, there is a natural number \(N\ge1\) divisible by every \(\ell_{s,t}\) with \(s\ne t\) and \(m_{s,t}\ne2\), by <code class="lo">CoxeterMatrix.exists_foldWidth_dvd</code>.</p>
+<p>The fold width \(\ell_{s,t}\) is the one of <a href="#Ba60e77ae">Definition DJ 1.23</a>.</p>
+<p><em>Step 2: a graph with two copies of each folded vertex.</em></p>
+<p>Let \(W=(S\times\{0,\dots,N-1\})\times\{\mathrm{false},\mathrm{true}\}\).</p>
+<p>Define a graph \(G\) on \(W\) with two kinds of edges.</p>
+<p>The first kind joins \(((s,i),\mathrm{false})\) and \(((t,j),\mathrm{false})\) when \((s,i)\) and \((t,j)\) are adjacent in the folding graph <a href="#B3847cb65">Definition DJ 1.24</a>.</p>
+<p>The second kind joins \(((s,i),\mathrm{false})\) and \(((s,i),\mathrm{true})\).</p>
+<p>Adjacency is symmetric by construction.</p>
+<p>There are no loops, because the folding graph has none and the second kind joins two different points.</p>
+<p>Choose any linear order on \(W\), which exists by the well-ordering theorem.</p>
+<p>Let \(F_W\) be the free group on \(W\sqcup(W\times W)\).</p>
+<p><em>Step 3: a family of twists with the braid relations.</em></p>
+<p>For \(v\in S\times\{0,\dots,N-1\}\) put \(\sigma_v=\tau_{(v,\mathrm{false})}\), the twist of \(F_W\) at \((v,\mathrm{false})\) <a href="#B13d2dbfd">Definition DJ 1.7</a>.</p>
+<p>Let \(u,v\) be vertices that are not adjacent in the folding graph.</p>
+<p>Then \((u,\mathrm{false})\) and \((v,\mathrm{false})\) are not adjacent in \(G\), since neither kind of edge applies.</p>
+<p>So the twists \(\sigma_u\) and \(\sigma_v\) commute, by the lemma that twists at non-adjacent vertices commute <code class="lo">CoxeterMatrix.Tits.twist_commute</code>.</p>
+<p>Let \(u,v\) be adjacent in the folding graph.</p>
+<p>Then the two points are adjacent in \(G\) by the first kind of edge.</p>
+<p>So \(\sigma_u\sigma_v\sigma_u=\sigma_v\sigma_u\sigma_v\), by the lemma that twists at adjacent vertices satisfy the braid relation <code class="lo">CoxeterMatrix.Tits.twist_braid</code>.</p>
+<p>The divisibility of Step 1 together with these two facts is the hypothesis of the folding result <a href="#B6d022261">Proposition DJ 1.25</a>.</p>
+<p>It shows that the family sending \(s\) to \(\sigma_{(s,0)}\sigma_{(s,1)}\cdots\sigma_{(s,N-1)}\) satisfies the braid relations of \(M\) <a href="#B6468ce0f">Definition DJ 2.2</a>.</p>
+<p><em>Step 4: the homomorphism \(\rho\).</em></p>
+<p>By the universal property of the Artin group <code class="lo">CoxeterMatrix.BraidGroup.lift</code>, there is a homomorphism \(\rho\colon\mathrm{Art}(M)\to\mathrm{Aut}(F_W)\) sending \(\sigma_s\) to that product.</p>
+<p>For \(s\in S\) let \(L_s=(((s,0),\mathrm{false}),\dots,((s,N-1),\mathrm{false}))\).</p>
+<p>Then \(\rho(\sigma_s)\) is the product of the twists \(\tau_u\) for \(u\) in the list \(L_s\), by the evaluation rule of \(\rho\) on generators <code class="lo">CoxeterMatrix.BraidGroup.lift_braidGenerator</code>.</p>
+<p><em>Step 5: reduction to \(\rho\circ f\).</em></p>
+<p>Mathlib's <code>Function.Injective.of_comp</code> says that \(f\) is injective once \(\rho\circ f\) is injective.</p>
+<p>So it suffices to check the hypotheses of <a href="#Bab530306">Proposition DJ 1.13</a> for \(\rho\circ f\), the group \(H=A(\Gamma)\) and the generators \(g_s=x_s\).</p>
+<p><em>Step 6: the hypotheses.</em></p>
+<p>The \(x_s\) generate \(A(\Gamma)\), by Mathlib's <code>PresentedGroup.closure_range_of</code>, which says the generators of a presented group generate it.</p>
+<p>Next let \(m_{s,t}=2\).</p>
+<p>Then \(s\) and \(t\) are adjacent in \(\Gamma\), so \(sts^{-1}t^{-1}\) is one of the relators of \(A(\Gamma)\) <code class="lo">SimpleGraph.edgeCommutators</code>.</p>
+<p>Hence \(x_sx_tx_s^{-1}x_t^{-1}=1\), and so \(x_s\) and \(x_t\) commute.</p>
+<p>The list \(L_s\) has no repeated entry, because its entries have different indices \(i\).</p>
+<p>Two entries of \(L_s\) are never adjacent in \(G\).</p>
+<p>The first kind of edge would need \((s,i)\) and \((s,j)\) adjacent in the folding graph, which has no such edges.</p>
+<p>The second kind of edge needs different last coordinates, and both are false.</p>
+<p>A vertex lying in \(L_s\) and \(L_t\) has first coordinate \(s\) and also \(t\), so \(s=t\).</p>
+<p>Now let \(s\ne t\) and \(m_{s,t}\ne2\), and let \(((s,i),\mathrm{false})\) lie in \(L_s\).</p>
+<p>Because \(\ell_{s,t}\) divides \(N\), there is \(j\) with \((s,i)\) adjacent to \((t,j)\) in the folding graph, by <code class="lo">CoxeterMatrix.foldGraph_exists_adj</code>.</p>
+<p>Then \(((t,j),\mathrm{false})\in L_t\) is adjacent to \(((s,i),\mathrm{false})\) by the first kind of edge.</p>
+<p>For the last hypothesis fix \(s\).</p>
+<p>Write \(N=k+1\), which is possible since \(N\ge1\).</p>
+<p>Put \(v=((s,0),\mathrm{false})\), let \(\mathrm{rest}\) be the list of \(((s,i+1),\mathrm{false})\) for \(i&lt;k\), and put \(\omega=((s,0),\mathrm{true})\).</p>
+<p>Then \(L_s\) is \(v\) followed by \(\mathrm{rest}\).</p>
+<p>The point \(\omega\) is adjacent to \(v\) by the second kind of edge.</p>
+<p>It is adjacent to no entry of \(\mathrm{rest}\).</p>
+<p>The first kind of edge fails because the last coordinate of \(\omega\) is true.</p>
+<p>The second kind fails because \((s,0)\ne(s,i+1)\).</p>
+<p>Finally we need \(\rho(f(x_s))\) to be the square of the product of the twists over \(L_s\).</p>
+<p>By hypothesis \(f(x_s)=\sigma_s^{2}\), so \(\rho(f(x_s))=\rho(\sigma_s)^{2}\).</p>
+<p>By Step 4 this is the square of the product of the twists \(\tau_u\) over \(u\in L_s\).</p>
+<p>All hypotheses hold, so \(\rho\circ f\) is injective, and hence \(f\) is injective.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:32–98</span></summary><pre><code> by
+  classical
+  obtain ⟨N, hN0, hN⟩ := M.exists_foldWidth_dvd
+  let W := (S × Fin N) × Bool
+  let G : SimpleGraph W :=
+    { Adj := fun p q =&gt; (p.2 = false ∧ q.2 = false ∧ (M.foldGraph N).Adj p.1 q.1) ∨
+        (p.1 = q.1 ∧ p.2 ≠ q.2)
+      symm := ⟨fun p q h =&gt; h.imp (fun h =&gt; ⟨h.2.1, h.1, h.2.2.symm⟩)
+        fun h =&gt; ⟨h.1.symm, h.2.symm⟩⟩
+      loopless := ⟨fun p h =&gt; h.elim (fun h =&gt; (M.foldGraph N).irrefl h.2.2) fun h =&gt; h.2 rfl⟩ }
+  let : LinearOrder W := linearOrderOfSTO WellOrderingRel
+  let σ : S × Fin N → MulAut (FreeGroup (W ⊕ W × W)) := fun v =&gt; Tits.twist G (v, false) 1
+  have hrel : M.BraidRelationsHold fun s =&gt; (List.ofFn fun i =&gt; σ (s, i)).prod :=
+    M.braidRelationsHold_foldProd σ hN
+      (fun u v h =&gt; Tits.twist_commute G (by
+        rintro (⟨-, -, h'⟩ | ⟨-, h'⟩)
+        exacts [h h', h' rfl]))
+      (fun u v h =&gt; Tits.twist_braid G (Or.inl ⟨rfl, rfl, h⟩))
+  let ρ := BraidGroup.lift (M := M) _ hrel
+  let L : S → List W := fun s =&gt; List.ofFn fun i : Fin N =&gt; ((s, i), false)
+  have hL : ∀ s v, v ∈ L s → ∃ i, ((s, i), false) = v := fun s v h =&gt; List.mem_ofFn.1 h
+  have hgen : Subgroup.closure (Set.range M.commutationGraph.artinGenerator) = ⊤ :=
+    PresentedGroup.closure_range_of _
+  refine Function.Injective.of_comp (f := ρ) ?_
+  rw [← MonoidHom.coe_comp]
+  refine Tits.injective_of_folding G M L M.commutationGraph.artinGenerator
+    hgen (fun s t h =&gt; ?_)
+    (fun s =&gt; List.nodup_ofFn.2 fun i j h =&gt; congrArg (fun p : W =&gt; p.1.2) h) (fun s =&gt; ?_)
+    ?_ ?_ ?_ _ (fun s =&gt; ?_)
+  · have e := PresentedGroup.one_of_mem (rels := M.commutationGraph.edgeCommutators)
+      (show FreeGroup.of s * FreeGroup.of t * (FreeGroup.of s)⁻¹ * (FreeGroup.of t)⁻¹ ∈
+        M.commutationGraph.edgeCommutators from ⟨s, t, h, rfl⟩)
+    simp only [map_mul, map_inv] at e
+    exact mul_inv_eq_iff_eq_mul.mp (mul_inv_eq_one.mp e)
+  · refine List.pairwise_of_forall_mem_list fun u hu v hv =&gt; ?_
+    obtain ⟨i, rfl⟩ := hL s u hu
+    obtain ⟨j, rfl⟩ := hL s v hv
+    rintro (⟨-, -, h'⟩ | ⟨-, h'⟩)
+    exacts [h'.1 rfl, h' rfl]
+  · intro s t v hs ht
+    obtain ⟨i, rfl⟩ := hL s v hs
+    obtain ⟨j, hj⟩ := hL t _ ht
+    simp only [Prod.mk.injEq] at hj
+    exact hj.1.1.symm
+  · intro s t hst h2 v hv
+    obtain ⟨i, rfl⟩ := hL s v hv
+    obtain ⟨j, hj⟩ := M.foldGraph_exists_adj hst h2 (hN s t hst h2) i
+    exact ⟨((t, j), false), List.mem_ofFn.2 ⟨j, rfl⟩, Or.inl ⟨rfl, rfl, hj⟩⟩
+  · intro s
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN0.ne'
+    refine ⟨((s, 0), false), List.ofFn fun i : Fin k =&gt; ((s, i.succ), false), ((s, 0), true),
+      List.ofFn_succ .., Or.inr ⟨rfl, by simp⟩, fun u hu =&gt; ?_⟩
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hu
+    rintro (⟨h', -, -⟩ | ⟨h', -⟩)
+    · exact Bool.false_ne_true h'.symm
+    · exact Fin.succ_ne_zero i (congrArg Prod.snd h').symm
+  · change ρ (f (M.commutationGraph.artinGenerator s)) = _
+    have hs : ρ (M.braidGenerator s) = ((L s).map fun v =&gt; Tits.twist G v 1).prod := by
+      rw [List.map_ofFn]
+      exact BraidGroup.lift_braidGenerator _ hrel s
+    rw [hf, map_pow, hs]
+    rfl</code></pre></details><p class="used">Used in <a href="#B2217f474">Proposition DJ 2.13</a>, <a href="#B5865623e">Theorem DJ 2.14</a>, <a href="#Bc4903f23">Proposition DJ 2.15</a>.</p></div><div class="item proposition"><div class="env proposition" id="B2217f474"><span class="env-head">Proposition DJ 2.13.</span> <p>Let \(S\) be a finite set and let \(M\) be a Coxeter matrix on \(S\). There is an isomorphism \(\psi\) from \(A(\Gamma_M)\) onto the subgroup of \(\mathrm{Art}(M)\) generated by the elements \(\sigma_s^{2}\) with \(s\in S\).</p>
+<p>It satisfies \(\psi(x_s)=\sigma_s^{2}\) for every \(s\in S\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by John Crisp and Luis Paris in <em>The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group</em> (first posted in 2000, published in 2001), where it is stated on page 2 of the preprint. It settled a conjecture of Tits, of which special cases were known before.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.exists_mulEquiv_closure_squares</code> <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:100–114</span></summary><pre><code>/-- The squaring homomorphism identifies the right-angled Artin group of the commutation graph
+with the subgroup of the Artin group generated by the squares of the generators. -/
+theorem exists_mulEquiv_closure_squares {S : Type*} [Finite S] (M : CoxeterMatrix S) :
+    ∃ e : M.commutationGraph.RightAngledArtinGroup ≃*
+        Subgroup.closure (Set.range fun s =&gt; M.braidGenerator s ^ 2),
+      ∀ s, (e (M.commutationGraph.artinGenerator s) : M.BraidGroup) =
+        M.braidGenerator s ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By the existence and uniqueness of the squaring homomorphism <code class="lo">CoxeterMatrix.existsUnique_squaringHom</code>, there is a homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) with \(\varphi(x_s)=\sigma_s^{2}\) for every \(s\).</p>
+<p>The standard generators \(x_s\) generate \(A(\Gamma_M)\), by Mathlib's <code>PresentedGroup.closure_range_of</code>.</p>
+<p>The image of \(\varphi\) is the image of the subgroup generated by the \(x_s\).</p>
+<p>It is therefore the subgroup generated by the images \(\varphi(x_s)\).</p>
+<p>Since \(\varphi(x_s)=\sigma_s^{2}\), this is the subgroup generated by the squares \(\sigma_s^{2}\).</p>
+<p>The homomorphism \(\varphi\) is injective by <a href="#Bba4b40c8">Proposition DJ 2.12</a>.</p>
+<p>Mathlib's <code>MonoidHom.ofInjective</code> turns an injective homomorphism into an isomorphism onto its image.</p>
+<p>So \(A(\Gamma_M)\) is isomorphic to the image of \(\varphi\).</p>
+<p>Composing with the equality of the image with the subgroup generated by the squares gives the isomorphism \(\psi\).</p>
+<p>It sends \(x_s\) to \(\varphi(x_s)=\sigma_s^{2}\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:100–114</span></summary><pre><code> by
+  obtain ⟨φ, hφ, -⟩ := existsUnique_squaringHom M
+  have hgen : Subgroup.closure (Set.range M.commutationGraph.artinGenerator) = ⊤ :=
+    PresentedGroup.closure_range_of _
+  have hrange : φ.range = Subgroup.closure (Set.range fun s =&gt; M.braidGenerator s ^ 2) := by
+    rw [MonoidHom.range_eq_map, ← hgen, MonoidHom.map_closure, ← Set.range_comp]
+    exact congrArg _ (congrArg Set.range (funext hφ))
+  exact ⟨(MonoidHom.ofInjective (injective_of_apply_eq_sq M φ hφ)).trans
+    (MulEquiv.subgroupCongr hrange), hφ⟩</code></pre></details><p class="used">Used in <a href="#B5865623e">Theorem DJ 2.14</a>, <a href="#Bc4903f23">Proposition DJ 2.15</a>.</p></div><div class="item theorem"><div class="env theorem" id="B5865623e"><span class="env-head">Theorem DJ 2.14.</span> <p>Let \(S\) be a finite set and let \(M\) be a Coxeter matrix on \(S\). Let \(\Gamma_M\) be its commutation graph <a href="#B0def5678">Definition DJ 2.1</a>. Then the following three statements hold.</p>
+<ol>
+<li>There is exactly one homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) with \(\varphi(x_s)=\sigma_s^{2}\) for every \(s\in S\).</li>
+<li>Every homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) with \(\varphi(x_s)=\sigma_s^{2}\) for every \(s\in S\) is injective.</li>
+<li>There is an isomorphism \(\psi\) from \(A(\Gamma_M)\) onto the subgroup of \(\mathrm{Art}(M)\) generated by the elements \(\sigma_s^{2}\) with \(s\in S\), such that \(\psi(x_s)=\sigma_s^{2}\) for every \(s\in S\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Crisp, Paris (2001), The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group, p. 2 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Crisp and Paris (2001), in work first posted in 2000; it is stated on page 2 of the preprint. It settled a conjecture of Tits, of which special cases were known before.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.tits_conjecture_proved</code> <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:116–139</span></summary><pre><code>/-- Tits' conjecture for every Artin group on a finite set of generators.
+
+Route: Crisp and Paris's proof, with departures; P1 to P13 are the labels of their propositions in
+the source. Their action through Dehn twists on a surface (P1 to P3) is replaced by twist formulas
+on a free group (`CoxeterMatrix.Tits.twist_commute`, `CoxeterMatrix.Tits.twist_braid`). P4 and P5
+are `CoxeterMatrix.Tits.isTwistLike_twist` and `CrispParis.hasSquare_of_hasSquare_apply`; P6 and P7
+are `TitsConjecture.exists_leading_of_square` and `TitsConjecture.injective_of_squares`, on
+expressions of minimal length in place of their lemma on reduced expressions. P10, the lemma of
+Brieskorn and Saito, is `Garside.Perm.alternatingWord_prod_parityLayer`; the homomorphism P11 is
+`CoxeterMatrix.braidRelationsHold_foldProd`, with infinite entries read as 3; P12 and P13 are
+merged in `CoxeterMatrix.Tits.injective_of_folding`, which needs no split into connected
+components. -/
+theorem tits_conjecture_proved {S : Type*} [Finite S] (M : CoxeterMatrix S) :
+    (∃! φ : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup,
+        ∀ s, φ (M.commutationGraph.artinGenerator s) = M.braidGenerator s ^ 2) ∧
+      (∀ φ : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup,
+        (∀ s, φ (M.commutationGraph.artinGenerator s) = M.braidGenerator s ^ 2) →
+          Function.Injective φ) ∧
+      ∃ e : M.commutationGraph.RightAngledArtinGroup ≃*
+          Subgroup.closure (Set.range fun s =&gt; M.braidGenerator s ^ 2),
+        ∀ s, (e (M.commutationGraph.artinGenerator s) : M.BraidGroup) =
+          M.braidGenerator s ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The first statement is the existence and uniqueness of the squaring homomorphism <code class="lo">CoxeterMatrix.existsUnique_squaringHom</code>.</p>
+<p>The second statement is <a href="#Bba4b40c8">Proposition DJ 2.12</a>, applied to the given homomorphism \(\varphi\).</p>
+<p>The third statement is <a href="#B2217f474">Proposition DJ 2.13</a>.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:116–139</span></summary><pre><code>  ⟨existsUnique_squaringHom M, fun φ hφ =&gt; injective_of_apply_eq_sq M φ hφ,
+    exists_mulEquiv_closure_squares M⟩</code></pre></details><p class="used">Used in <a href="#B397fa79e">Theorem DJ 2.8</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bc4903f23"><aside class="flag"><b>Hypotheses.</b> The hypothesis \(n\ge1\) is not used in the statement.</aside><span class="env-head">Proposition DJ 2.15.</span> <p>Let \(n\ge1\) be a natural number and let \(M\) be a Coxeter matrix on \(\{0,\dots,n-1\}\). Let \(\Gamma_M\) be its commutation graph <a href="#B0def5678">Definition DJ 2.1</a>. Then the following two statements hold.</p>
+<ol>
+<li>There is a homomorphism \(\varphi\colon A(\Gamma_M)\to\mathrm{Art}(M)\) that is injective and satisfies \(\varphi(x_i)=\sigma_i^{2}\) for every index \(i\).</li>
+<li>There is an isomorphism \(\psi\) from \(A(\Gamma_M)\) onto the subgroup of \(\mathrm{Art}(M)\) generated by the elements \(\sigma_i^{2}\), such that \(\psi(x_i)=\sigma_i^{2}\) for every index \(i\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Crisp, Paris (2001), The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group, p. 2 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Crisp and Paris (2001), in work first posted in 2000; it is stated on page 2 of the preprint. It settled a conjecture of Tits, of which special cases were known before.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>CoxeterMatrix.subgroup_squares_equiv_rightAngledArtinGroup_proved</code> <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:141–166</span></summary><pre><code>/-- The subgroup generated by the squares of the Artin generators is the right-angled Artin
+group of the commutation graph.
+
+Route: Crisp and Paris's proof, with departures; P1 to P13 are the labels of their propositions in
+the source. Their action through Dehn twists on a surface (P1 to P3) is replaced by twist formulas
+on a free group (`CoxeterMatrix.Tits.twist_commute`, `CoxeterMatrix.Tits.twist_braid`). P4 and P5
+are `CoxeterMatrix.Tits.isTwistLike_twist` and `CrispParis.hasSquare_of_hasSquare_apply`; P6 and P7
+are `TitsConjecture.exists_leading_of_square` and `TitsConjecture.injective_of_squares`, on
+expressions of minimal length in place of their lemma on reduced expressions. P10, the lemma of
+Brieskorn and Saito, is `Garside.Perm.alternatingWord_prod_parityLayer`; the homomorphism P11 is
+`CoxeterMatrix.braidRelationsHold_foldProd`, with infinite entries read as 3; P12 and P13 are
+merged in `CoxeterMatrix.Tits.injective_of_folding`, which needs no split into connected
+components. That the squares satisfy the commutations is `CoxeterMatrix.existsUnique_squaringHom`,
+that they satisfy no others is `CoxeterMatrix.injective_of_apply_eq_sq`, and the subgroup they
+generate is identified by `CoxeterMatrix.exists_mulEquiv_closure_squares`. -/
+theorem subgroup_squares_equiv_rightAngledArtinGroup_proved {n : ℕ} (_hn : 1 ≤ n)
+    (M : CoxeterMatrix (Fin n)) :
+    (∃ φ : M.commutationGraph.RightAngledArtinGroup →* M.BraidGroup,
+        (∀ i, φ (M.commutationGraph.artinGenerator i) = M.braidGenerator i ^ 2) ∧
+          Function.Injective φ) ∧
+      ∃ e : M.commutationGraph.RightAngledArtinGroup ≃*
+          Subgroup.closure (Set.range fun i =&gt; M.braidGenerator i ^ 2),
+        ∀ i, (e (M.commutationGraph.artinGenerator i) : M.BraidGroup) =
+          M.braidGenerator i ^ 2 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The set \(\{0,\dots,n-1\}\) is finite.</p>
+<p>By the existence of the squaring homomorphism <code class="lo">CoxeterMatrix.existsUnique_squaringHom</code>, choose \(\varphi\) with \(\varphi(x_i)=\sigma_i^{2}\) for every \(i\).</p>
+<p>This \(\varphi\) is injective by <a href="#Bba4b40c8">Proposition DJ 2.12</a>, which gives the first statement.</p>
+<p>The second statement is <a href="#B2217f474">Proposition DJ 2.13</a>.</p>
+<p>The hypothesis \(n\ge1\) is not used.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Coxeter/TitsConjecture/Proofs/SquaresSubgroup.lean:141–166</span></summary><pre><code> by
+  obtain ⟨φ, hφ, -⟩ := existsUnique_squaringHom M
+  exact ⟨⟨φ, hφ, injective_of_apply_eq_sq M φ hφ⟩, exists_mulEquiv_closure_squares M⟩</code></pre></details><p class="used">Used in <a href="#Bc14d47df">Proposition DJ 2.9</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>6 of the 40 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>adjacent transposition <a href="#B08de1504">DJ 1.16</a></li><li>Artin generator <a href="#Be343d232">DJ 2.4</a></li><li>Artin group <a href="#Bdf2e87b8">DJ 2.3</a></li><li>commutation graph <a href="#B0def5678">DJ 2.1</a></li><li>folding graph <a href="#B3847cb65">DJ 1.24</a></li><li>fold width <a href="#Ba60e77ae">DJ 1.23</a></li><li>has a square of \(s\) <a href="#B433d7c4d">DJ 1.8</a></li><li>images of the generators under the power \(m\) of the twist at \(t\) <a href="#B54667ab4">DJ 1.5</a></li><li>left factor <a href="#B190b6bf3">DJ 1.3</a></li><li>loop <a href="#Bcc826a41">DJ 1.1</a></li><li>number of inversions <a href="#B506bd876">DJ 1.15</a></li><li>parity layer <a href="#B5e2f4225">DJ 1.20</a></li><li>path <a href="#B53ad8bd3">DJ 1.2</a></li><li>permutation of the word <a href="#B69077944">DJ 1.17</a></li><li>power \(m\) of the twist at \(t\) <a href="#B13d2dbfd">DJ 1.7</a></li><li>reduced <a href="#B2211e23e">DJ 1.18</a></li><li>right-angled Artin group <a href="#Bde25bbc4">DJ 2.5</a></li><li>right factor <a href="#B23d6f2b9">DJ 1.4</a></li><li>satisfies the braid relations <a href="#B6468ce0f">DJ 2.2</a></li><li>set of inversions <a href="#B62568c28">DJ 1.14</a></li><li>standard generator <a href="#B94445f1f">DJ 2.6</a></li><li>twist endomorphism <a href="#B780a925a">DJ 1.6</a></li><li>twist-like at \(t\) for \(P\) <a href="#B07ce9d70">DJ 1.9</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

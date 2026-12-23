@@ -1,0 +1,183 @@
+/-
+The stabiliser of a cusp of a lattice of the upper half-space.
+-/
+import Canon.Lemmas.Hyperbolic.Rigidity.FiniteVolume.Lattice
+
+/-!
+# The stabiliser of a cusp
+
+In the chart of a cusp its stabiliser acts on the horospheres by isometries of `ℝⁿ`. The orbit of
+a single isometry of `ℝⁿ` stays at bounded distance from a line, so for `n ≥ 2` the stabiliser of
+a cusp is not cyclic.
+
+## Main results
+
+* `Hyperbolic.HalfSpaceModel.IsCuspSystem.exists_notMem_zpowers`: the stabiliser is not cyclic.
+* `Hyperbolic.HalfSpaceModel.IsCuspSystem.fixedBoundary_eq_singleton`: a nontrivial element of the
+  stabiliser fixes the cusp point only.
+* `Hyperbolic.HalfSpaceModel.IsCuspSystem.eq_of_boundaryMap_cuspPoint`: different cusps are not
+  equivalent under the group.
+-/
+
+open OnePoint
+open scoped RealInnerProductSpace
+
+noncomputable section
+
+namespace Hyperbolic.HalfSpaceModel
+
+variable {n k : ℕ}
+
+/-- An isometry `a ↦ L a + b` of a Euclidean space is the conjugate by a translation of one with
+translation part fixed by `L`. -/
+theorem exists_translation_part_fixed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] (L : E ≃ₗᵢ[ℝ] E) (b : E) :
+    ∃ b₀ w : E, L b₀ = b₀ ∧ b = L w - w + b₀ := by
+  set K := LinearMap.range (L.toLinearEquiv.toLinearMap - LinearMap.id)
+  obtain ⟨_, ⟨w, rfl⟩, b₀, hb₀, hb⟩ := K.exists_add_mem_mem_orthogonal b
+  refine ⟨b₀, w, ext_inner_left ℝ fun v => ?_, by simpa using hb⟩
+  obtain ⟨v, rfl⟩ := L.surjective v
+  rw [L.inner_map_map]
+  have h := (Submodule.mem_orthogonal K b₀).1 hb₀ (L v - v) ⟨v, by simp⟩
+  rw [inner_sub_left, sub_eq_zero] at h
+  exact h.symm
+
+/-- The orbit of an isometry of a Euclidean space stays at constant distance from the arithmetic
+progression of its translation part. -/
+theorem norm_orbit_add_sub_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (L : E ≃ₗᵢ[ℝ] E) {f : ℤ → E} {b₀ w : E} (hb₀ : L b₀ = b₀)
+    (hf : ∀ m, f (m + 1) = L (f m) + (L w - w + b₀)) (m : ℤ) :
+    ‖f m + w - (m : ℝ) • b₀‖ = ‖f 0 + w‖ := by
+  have key : ∀ m : ℤ, ‖f (m + 1) + w - ((m + 1 : ℤ) : ℝ) • b₀‖ = ‖f m + w - (m : ℝ) • b₀‖ := by
+    intro m
+    rw [← L.norm_map (f m + w - (m : ℝ) • b₀), map_sub, map_add, map_smul, hb₀, hf]
+    congr 1
+    push_cast
+    module
+  induction m using Int.induction_on with
+  | zero => simp
+  | succ i hi => rw [key, hi]
+  | pred i hi =>
+    rw [← key (-(i : ℤ) - 1)]
+    simpa using hi
+
+/-- An isometry carrying one boundary point to another is a similarity in charts that take these
+points to `∞`. -/
+theorem exists_similarity_of_boundaryMap_cuspPoint {a b γ : HalfSpaceModel n ≃ᵢ HalfSpaceModel n}
+    (h : boundaryMap γ (cuspPoint a) = cuspPoint b) :
+    ∃ (s : ℝ) (hs : 0 < s) (L : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+      (v : EuclideanSpace ℝ (Fin n)), ∀ x, b (γ x) = similarity s hs L v (a x) := by
+  have hT : boundaryMap ((a.symm.trans γ).trans b) ∞ = ∞ := by
+    rw [boundaryMap_trans, boundaryMap_trans, ← cuspPoint, h, boundaryMap_cuspPoint]
+  obtain ⟨s, hs, L, v, hg⟩ := exists_eq_similarity_of_boundaryMap_infty hT
+  refine ⟨s, hs, L, v, fun x => ?_⟩
+  rw [← hg]
+  simp
+
+variable {Γ : Subgroup (HalfSpaceModel n ≃ᵢ HalfSpaceModel n)}
+  {a : Fin k → (HalfSpaceModel n ≃ᵢ HalfSpaceModel n)} {p0 : HalfSpaceModel n} {R : ℝ}
+
+/-- The cusp points of different cusps lie in different orbits. -/
+theorem IsCuspSystem.eq_of_boundaryMap_cuspPoint (hc : IsCuspSystem Γ a p0 R) {i j : Fin k}
+    {γ : HalfSpaceModel n ≃ᵢ HalfSpaceModel n} (hγ : γ ∈ Γ)
+    (h : boundaryMap γ (cuspPoint (a i)) = cuspPoint (a j)) : i = j := by
+  obtain ⟨s, hs, L, v, hT⟩ := exists_similarity_of_boundaryMap_cuspPoint h
+  have he : Real.exp (-3) ≤ 1 := Real.exp_le_one_iff.2 (by norm_num)
+  have hy : (0 : ℝ) < 1 + s⁻¹ := add_pos one_pos (inv_pos.2 hs)
+  refine (hc.separated i j γ hγ ((a i).symm (mk' 0 (1 + s⁻¹) hy)) ?_ ?_).1
+  · rw [IsometryEquiv.apply_symm_apply, height_mk']
+    have := inv_pos.2 hs
+    linarith
+  · rw [hT, IsometryEquiv.apply_symm_apply, height_similarity, height_mk', mul_add, mul_one,
+      mul_inv_cancel₀ hs.ne']
+    linarith
+
+/-- In the chart of a cusp its stabiliser consists of isometries of `ℝⁿ` at every height. -/
+theorem IsCuspSystem.exists_eq_similarity (hc : IsCuspSystem Γ a p0 R) {i : Fin k}
+    {g : HalfSpaceModel n ≃ᵢ HalfSpaceModel n} (hg : g ∈ cuspStab Γ (a i)) :
+    ∃ (L : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+      (v : EuclideanSpace ℝ (Fin n)), ∀ x, a i (g x) = similarity 1 one_pos L v (a i x) := by
+  obtain ⟨s, hs, L, v, hT⟩ := exists_similarity_of_boundaryMap_cuspPoint (mem_cuspStab.1 hg).2
+  obtain rfl : s = 1 := by
+    have h := hc.height_eq i g hg ((a i).symm (mk' 0 1 one_pos))
+    rwa [hT, IsometryEquiv.apply_symm_apply, height_similarity, height_mk', mul_one] at h
+  exact ⟨L, v, hT⟩
+
+/-- For `n ≥ 2` the stabiliser of a cusp is not contained in a cyclic group generated by one of its
+elements. -/
+theorem IsCuspSystem.exists_notMem_zpowers (hn : 2 ≤ n) (hc : IsCuspSystem Γ a p0 R) {i : Fin k}
+    {g : HalfSpaceModel n ≃ᵢ HalfSpaceModel n} (hg : g ∈ cuspStab Γ (a i)) :
+    ∃ h ∈ cuspStab Γ (a i), h ∉ Subgroup.zpowers g := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨L, v, hT⟩ := hc.exists_eq_similarity hg
+  obtain ⟨b₀, w, hb₀, rfl⟩ := exists_translation_part_fixed L v
+  set f : ℤ → EuclideanSpace ℝ (Fin n) :=
+    fun m => horiz (a i ((g ^ m) ((a i).symm (mk' 0 1 one_pos)))) with hf
+  have hrec : ∀ m, f (m + 1) = L (f m) + (L w - w + b₀) := fun m => by
+    rw [hf]
+    simp only [add_comm m 1, zpow_add, zpow_one, IsometryEquiv.mul_apply, hT, horiz_similarity,
+      one_smul]
+  have hf0 : f 0 = 0 := by simp [hf]
+  obtain ⟨u, hu, hu0⟩ : ∃ u : EuclideanSpace ℝ (Fin n), ‖u‖ = 1 ∧ ⟪u, b₀⟫ = 0 := by
+    have hne : (ℝ ∙ b₀)ᗮ ≠ ⊥ := by
+      intro hbot
+      rw [Submodule.orthogonal_eq_bot_iff] at hbot
+      have h1 := finrank_span_le_card (R := ℝ) ({b₀} : Set (EuclideanSpace ℝ (Fin n)))
+      rw [hbot, finrank_top, finrank_euclideanSpace_fin] at h1
+      simp only [Set.toFinset_singleton, Finset.card_singleton] at h1
+      omega
+    obtain ⟨u, hu, hu'⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+    refine ⟨‖u‖⁻¹ • u, norm_smul_inv_norm hu', ?_⟩
+    rw [real_inner_smul_left, real_inner_comm,
+      Submodule.mem_orthogonal_singleton_iff_inner_right.1 hu, mul_zero]
+  obtain ⟨g', hg', hle⟩ := hc.cocompact i ((R + 2 * ‖w‖ + 1) • u)
+  obtain ⟨m, rfl⟩ := Subgroup.mem_zpowers_iff.1 (hcon g' hg')
+  change ‖f m - (R + 2 * ‖w‖ + 1) • u‖ ≤ R at hle
+  have hd : ‖f m + w - (m : ℝ) • b₀‖ = ‖w‖ := by
+    rw [norm_orbit_add_sub_eq L hb₀ hrec, hf0, zero_add]
+  have h1 := abs_real_inner_le_norm u (f m - (R + 2 * ‖w‖ + 1) • u)
+  have h2 := abs_real_inner_le_norm u (f m + w - (m : ℝ) • b₀)
+  have h3 := abs_real_inner_le_norm u w
+  rw [inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hu, abs_le] at h1
+  rw [inner_sub_right, inner_add_right, real_inner_smul_right, hu0, hd, hu, abs_le] at h2
+  rw [hu, abs_le] at h3
+  linarith [h1.1, h2.2, h3.1]
+
+/-- The stabiliser of a cusp is nontrivial. -/
+theorem IsCuspSystem.exists_ne_one (hn : 2 ≤ n) (hc : IsCuspSystem Γ a p0 R) (i : Fin k) :
+    ∃ g ∈ cuspStab Γ (a i), g ≠ 1 := by
+  obtain ⟨g, hg, hg1⟩ := hc.exists_notMem_zpowers hn (cuspStab Γ (a i)).one_mem
+  exact ⟨g, hg, fun h => hg1 (by rw [h]; exact Subgroup.one_mem _)⟩
+
+/-- An isometry without fixed point that is a Euclidean isometry in a chart fixes only the boundary
+point that the chart takes to `∞`. -/
+theorem fixedBoundary_eq_singleton_of_similarity {a g : HalfSpaceModel n ≃ᵢ HalfSpaceModel n}
+    {L : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)} {v : EuclideanSpace ℝ (Fin n)}
+    (hT : ∀ x, a (g x) = similarity 1 one_pos L v (a x)) (hfree : ∀ x, g x ≠ x) :
+    fixedBoundary g = {cuspPoint a} := by
+  have hconj : ∀ ξ, boundaryMap a (boundaryMap g ξ) =
+      boundaryMap (similarity 1 one_pos L v) (boundaryMap a ξ) := fun ξ => by
+    rw [← boundaryMap_trans, ← boundaryMap_trans]
+    exact congrArg (boundaryMap · ξ) (IsometryEquiv.ext hT)
+  refine Set.eq_singleton_iff_unique_mem.2 ⟨(boundaryMap_bijective a).injective ?_, fun ξ hξ => ?_⟩
+  · rw [hconj, boundaryMap_cuspPoint, boundaryMap_similarity_infty]
+  have hfix := hconj ξ
+  rw [mem_fixedBoundary.1 hξ] at hfix
+  induction h : boundaryMap a ξ using OnePoint.rec with
+  | infty => rw [cuspPoint, ← h, boundaryMap_symm_apply]
+  | coe u =>
+    rw [h, boundaryMap_similarity_coe, OnePoint.coe_eq_coe, one_smul] at hfix
+    refine absurd ?_ (hfree (a.symm (mk' u 1 one_pos)))
+    apply a.injective
+    rw [hT, IsometryEquiv.apply_symm_apply]
+    exact ext_horiz (by simp [← hfix]) (by simp)
+
+/-- A nontrivial element of the stabiliser of a cusp fixes no other boundary point. -/
+theorem IsCuspSystem.fixedBoundary_eq_singleton (hΓ : IsTorsionFreeLattice Γ)
+    (hc : IsCuspSystem Γ a p0 R) {i : Fin k} {g : HalfSpaceModel n ≃ᵢ HalfSpaceModel n}
+    (hg : g ∈ cuspStab Γ (a i)) (hg1 : g ≠ 1) : fixedBoundary g = {cuspPoint (a i)} := by
+  obtain ⟨L, v, hT⟩ := hc.exists_eq_similarity hg
+  exact fixedBoundary_eq_singleton_of_similarity hT fun x hx => hg1 (hΓ.free g hg.1 x hx)
+
+end Hyperbolic.HalfSpaceModel

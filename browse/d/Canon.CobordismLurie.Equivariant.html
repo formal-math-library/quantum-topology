@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CobordismLurie.Equivariant</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CobordismLurie.Equivariant</h1><p class="quiet">5 declarations. <a href="../../library/Canon/CobordismLurie/Equivariant.lean">Lean file</a></p><section id="CobordismLurie.IsLevelwiseFree"><h2>Levelwise freeness of a monoid action on a simplicial set</h2><p class="lean">definition <code>CobordismLurie.IsLevelwiseFree</code></p><p>An action of a simplicial monoid <code>G</code> on a simplicial set <code>P</code> is levelwise free when, for every dimension and every simplex <code>p</code> of <code>P</code> of that dimension, different simplices of <code>G</code> of that dimension move <code>p</code> to different simplices. For a simplicial group this says that in every dimension only the unit fixes a simplex.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>stated for a simplicial monoid by injectivity of <code>g ↦ g • p</code>; for a simplicial group this is triviality of all stabilisers.</dd></dl><pre><code>def IsLevelwiseFree (G P : SSet.{u}) [MonObj G] [ModObj G P] : Prop :=
+  ∀ (c : SimplexCategoryᵒᵖ) (p : P.obj c), Function.Injective fun g : G.obj c =&gt; smulApp G P g p</code></pre><details><summary>In English</summary><p>Arguments: simplicial sets G and P. There is an instance argument making G a monoid object (<code>MonObj</code>) in simplicial sets, with the cartesian monoidal structure, so the tensor is the levelwise product. There is a second instance argument giving a left action (<code>ModObj</code>) of that monoid on P. This action is a map G × P → P satisfying the unit and associativity laws. The proposition says the following. For every object c of Δ<sup>op</sup> and every c-simplex p of P, the map G<sub>c</sub> → P<sub>c</sub>, g ↦ g·p, is injective. Here g·p is the component at c of the action morphism, applied to the pair (g, p). In words, at each simplicial level every orbit map is injective. Only a monoid structure on G is required, not a group structure. Nothing is required beyond injectivity levelwise. In particular the Lean does not ask for freeness in any homotopical sense, and it does not ask that a quotient exist or be well behaved.</p></details></section><section id="CobordismLurie.equivariantPostcompose"><h2>Postcomposition on equivariant mapping spaces</h2><p class="lean">definition <code>CobordismLurie.equivariantPostcompose</code></p><p>The map <code>Map_G(P, Y) → Map_G(P, Y&#x27;)</code> induced by an equivariant map <code>f : Y → Y&#x27;</code>: an equivariant map, or a simplex of equivariant maps, is followed by <code>f</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><pre><code>def equivariantPostcompose {Y Y' : SSet.{u}} [ModObj G Y] [ModObj G Y'] (f : Y ⟶ Y')
+    [IsModHom G f] : (equivariantHom G P Y).toSSet ⟶ (equivariantHom G P Y').toSSet :=
+  CobordismLow.equivariantPostcomp P f</code></pre><details><summary>In English</summary><p>Arguments: implicitly a simplicial set G with a group-object instance (<code>GrpObj</code>). A simplicial set P with a G-action (<code>ModObj</code>). Implicitly, simplicial sets Y and Y' with G-actions. A morphism of simplicial sets f : Y → Y'. An instance <code>IsModHom</code> G f, saying that f commutes with the two G-actions. The result is a map of simplicial sets from the underlying simplicial set of <code>equivariantHom</code> G P Y to that of <code>equivariantHom</code> G P Y'. It is obtained as follows. First include <code>equivariantHom</code> G P Y into the internal hom P ⟹ Y. Then apply the internal-hom functor P ⟹ (–) to f, which is postcomposition with f. On an n-simplex a = (a<sub>c,b</sub>) this gives (f<sub>c</sub> ∘ a<sub>c,b</sub>). Finally, factor the result through the subcomplex <code>equivariantHom</code> G P Y'. This is possible because f is equivariant. So the map is "compose with f" on equivariant maps. It is not claimed to be an equivalence or an isomorphism.</p></details></section><section id="CobordismLurie.equivariantPrecompose"><h2>Precomposition on equivariant mapping spaces</h2><p class="lean">definition <code>CobordismLurie.equivariantPrecompose</code></p><p>The map <code>Map_G(P, Y) → Map_G(P&#x27;, Y)</code> induced by an equivariant map <code>v : P&#x27; → P</code>: an equivariant map, or a simplex of equivariant maps, is preceded by <code>v</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><pre><code>def equivariantPrecompose (v : P' ⟶ P) [IsModHom G v] (Y : SSet.{u}) [ModObj G Y] :
+    (equivariantHom G P Y).toSSet ⟶ (equivariantHom G P' Y).toSSet :=
+  equivariantHom.precomp (CobordismLow.equivariantVertex v)</code></pre><details><summary>In English</summary><p>Arguments: implicitly a simplicial set G with a group-object instance (<code>GrpObj</code>). Implicitly, simplicial sets P' and P with G-actions (<code>ModObj</code>). A morphism v : P' → P with an instance <code>IsModHom</code> G v, meaning v commutes with the actions. A simplicial set Y with a G-action. The result is a map of simplicial sets from the underlying simplicial set of <code>equivariantHom</code> G P Y to that of <code>equivariantHom</code> G P' Y. Construction: v determines a 0-simplex of <code>equivariantHom</code> G P' P. That is the family whose component at every (c, b) is v<sub>c</sub> : P'<sub>c</sub> → P<sub>c</sub>. Given an n-simplex y of <code>equivariantHom</code> G P Y, first pull this 0-simplex back along the unique map [n] → [0]. This gives the n-simplex with the same components v<sub>c</sub>. Then compose componentwise, taking v first and y second. The image of y is the family (c, b) ↦ y<sub>c,b</sub> ∘ v<sub>c</sub> : P'<sub>c</sub> → Y<sub>c</sub>, which is again equivariant. So the map is "precompose with v" on equivariant maps. It is natural in n. Nothing further, such as an equivalence, is asserted.</p></details></section><section id="CobordismLurie.equivariantCurryIso"><h2>Equivariant currying isomorphism for mapping spaces</h2><p class="lean">definition <code>CobordismLurie.equivariantCurryIso</code></p><p>The exponential law for equivariant maps: an isomorphism between the simplicial set of equivariant maps from the product <code>Q × P</code>, with the diagonal action, to <code>Y</code> and the simplicial set of equivariant maps from <code>Q</code> to the mapping space <code>Map(P, Y)</code>, with the conjugation action. A map <code>φ</code> goes to <code>q ↦ (p ↦ φ (q, p))</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><details><summary>Lean code <span class="count">90 lines</span></summary><pre><code>def equivariantCurryIso :
+    letI := tensorModObj G Q P
+    letI := mappingSpaceModObj G P Y
+    (equivariantHom G (Q ⊗ P) Y).toSSet ≅
+      (equivariantHom G Q ((ihom P).obj Y)).toSSet :=
+  letI := tensorModObj G Q P
+  letI := mappingSpaceModObj G P Y
+  { hom :=
+      { app := fun n =&gt; ↾fun a =&gt;
+          ⟨{ app := fun c b =&gt; ↾fun q =&gt;
+              { app := fun d b' =&gt; ↾fun p =&gt; a.1.app d (b ≫ b') (Q.map b' q, p)
+                naturality := fun {d e} θ b' =&gt; by
+                  ext p
+                  refine Eq.trans ?_
+                    (congrArg (fun φ =&gt; φ (Q.map b' q, p)) (a.1.naturality θ (b ≫ b')))
+                  change a.1.app e (b ≫ b' ≫ θ) (Q.map (b' ≫ θ) q, P.map θ p) =
+                    a.1.app e ((b ≫ b') ≫ θ) (Q.map θ (Q.map b' q), P.map θ p)
+                  rw [Category.assoc, Functor.map_comp_apply] }
+             naturality := fun {c d} θ b =&gt; by
+              ext q
+              refine Functor.HomObj.ext (funext fun e =&gt; funext fun b' =&gt; ?_)
+              ext p
+              change a.1.app e ((b ≫ θ) ≫ b') (Q.map b' (Q.map θ q), p) =
+                a.1.app e (b ≫ θ ≫ b') (Q.map (θ ≫ b') q, p)
+              rw [Category.assoc, Functor.map_comp_apply] },
+            fun c b g q =&gt; by
+              refine Functor.HomObj.ext (funext fun d =&gt; funext fun b' =&gt; ?_)
+              ext p
+              have h : a.1.app d (b ≫ b') (smulApp G Q (G.map b' g) (Q.map b' q),
+                    smulApp G P (G.map b' g) (smulApp G P (invApp G (G.map b' g)) p)) =
+                  smulApp G Y (G.map b' g) (a.1.app d (b ≫ b')
+                    (Q.map b' q, smulApp G P (invApp G (G.map b' g)) p)) :=
+                a.2 d (b ≫ b') (G.map b' g)
+                  (Q.map b' q, smulApp G P (invApp G (G.map b' g)) p)
+              rw [← mulApp_smulApp, mulApp_invApp, oneApp_smulApp] at h
+              change a.1.app d (b ≫ b') (Q.map b' (smulApp G Q g q), p) = _
+              rw [map_smulApp]
+              exact h⟩
+        naturality := fun n m θ =&gt; by
+          ext a
+          refine Subtype.ext (Functor.HomObj.ext (funext fun c =&gt; funext fun b =&gt; ?_))
+          ext q
+          refine Functor.HomObj.ext (funext fun d =&gt; funext fun b' =&gt; ?_)
+          ext p
+          exact congrArg (fun β =&gt; a.1.app d β (Q.map b' q, p)) (Category.assoc θ b b').symm }
+    inv :=
+      { app := fun n =&gt; ↾fun h =&gt;
+          ⟨{ app := fun c b =&gt; ↾fun x =&gt; (h.1.app c b x.1).app c (𝟙 c) x.2
+             naturality := fun {c d} θ b =&gt; by
+              ext x
+              have h₁ : h.1.app d (b ≫ θ) (Q.map θ x.1) =
+                  ((ihom P).obj Y).map θ (h.1.app c b x.1) :=
+                congrArg (fun φ =&gt; φ x.1) (h.1.naturality θ b)
+              change (h.1.app d (b ≫ θ) (Q.map θ x.1)).app d (𝟙 d) (P.map θ x.2) =
+                Y.map θ ((h.1.app c b x.1).app c (𝟙 c) x.2)
+              rw [h₁]
+              refine Eq.trans ?_
+                (congrArg (fun φ =&gt; φ x.2) ((h.1.app c b x.1).naturality θ (𝟙 c)))
+              exact congrArg (fun β =&gt; (h.1.app c b x.1).app d β (P.map θ x.2))
+                ((Category.comp_id θ).trans (Category.id_comp θ).symm) },
+            fun c b g x =&gt; by
+              change (h.1.app c b (smulApp G Q g x.1)).app c (𝟙 c) (smulApp G P g x.2) = _
+              rw [h.2 c b g x.1]
+              change smulApp G Y (G.map (𝟙 c) g) ((h.1.app c b x.1).app c (𝟙 c)
+                (smulApp G P (invApp G (G.map (𝟙 c) g)) (smulApp G P g x.2))) = _
+              rw [Functor.map_id_apply, ← mulApp_smulApp, invApp_mulApp, oneApp_smulApp]
+              rfl⟩
+        naturality := fun n m θ =&gt; by
+          ext h
+          refine Subtype.ext (Functor.HomObj.ext (funext fun c =&gt; funext fun b =&gt; ?_))
+          ext x
+          rfl }
+    hom_inv_id := by
+      ext n a
+      refine Subtype.ext (Functor.HomObj.ext (funext fun c =&gt; funext fun b =&gt; ?_))
+      ext x
+      change a.1.app c (b ≫ 𝟙 c) (Q.map (𝟙 c) x.1, x.2) = a.1.app c b x
+      rw [Category.comp_id, Functor.map_id_apply]
+      exact congrArg (fun y : (Q ⊗ P).obj c =&gt; a.1.app c b y) (Prod.mk.eta (p := (x : Q.obj c × P.obj c)))
+    inv_hom_id := by
+      ext n h
+      refine Subtype.ext (Functor.HomObj.ext (funext fun c =&gt; funext fun b =&gt; ?_))
+      ext q
+      refine Functor.HomObj.ext (funext fun d =&gt; funext fun b' =&gt; ?_)
+      ext p
+      change (h.1.app d (b ≫ b') (Q.map b' q)).app d (𝟙 d) p = (h.1.app c b q).app d b' p
+      have h₁ : h.1.app d (b ≫ b') (Q.map b' q) = ((ihom P).obj Y).map b' (h.1.app c b q) :=
+        congrArg (fun φ =&gt; φ q) (h.1.naturality b' b)
+      refine (congrArg (fun z : ((ihom P).obj Y).obj d =&gt; z.app d (𝟙 d) p) h₁).trans ?_
+      exact congrArg (fun β =&gt; (h.1.app c b q).app d β p) (Category.comp_id b') }</code></pre></details><details><summary>In English</summary><p>Arguments: a simplicial set G with an instance making it a group object (<code>GrpObj</code>) in simplicial sets. Simplicial sets Q, P and Y, each with an instance giving a left G-action (<code>ModObj</code>). Two further G-actions are put in place inside the statement.</p><ul><li class="n">(i) The product Q × P (the monoidal product in simplicial sets, levelwise the cartesian product) gets the diagonal action. On c-simplices it is g·(q, p) = (g·q, g·p), with each factor using its own given action.</li><li class="n">(ii) The internal hom P ⟹ Y gets the action <code>mappingSpaceModObj</code> G P Y. The declaration is an isomorphism of simplicial sets. The source is the simplicial set underlying the subcomplex <code>equivariantHom</code> G (Q × P) Y of the internal hom (Q × P) ⟹ Y. The target is the simplicial set underlying the subcomplex <code>equivariantHom</code> G Q (P ⟹ Y) of Q ⟹ (P ⟹ Y). Explicitly, an n-simplex of an internal hom A ⟹ B is a family of maps A<sub>c</sub> → B<sub>c</sub>. It is indexed by objects c of Δ<sup>op</sup> and morphisms b : n → c of Δ<sup>op</sup>, that is, maps of ordinals c → n in Δ. The family is natural in c. The forward map at level n sends such a family a to the family h defined as follows. For a c-simplex q of Q, h<sub>c,b</sub>(q) is the c-simplex of P ⟹ Y whose component at (d, b' : c → d) sends p ∈ P<sub>d</sub> to a<sub>d, b∘b'</sub>(Q(b')(q), p). Here b∘b' is composition in Δ<sup>op</sup>, first b then b'. The inverse at level n sends h to the family a with a<sub>c,b</sub>(q, p) = (h<sub>c,b</sub>(q))<sub>c, id<sub>c</sub></sub>(p). These maps are natural in n, preserve the equivariant subcomplexes, and are mutually inverse. This is ordinary currying P × Q → Y versus Q → (P ⟹ Y), restricted to the equivariant parts. The group structure (inverses) of G is required.</li></ul></details></section><section id="CobordismLurie.toHomotopyFixedPointsMappingSpace"><h2>Comparison map from equivariant maps to homotopy fixed points of the mapping space</h2><p class="lean">definition <code>CobordismLurie.toHomotopyFixedPointsMappingSpace</code></p><p>The map <code>Map_G(P, Y) → Map(P, Y)^{hG}</code> given by the projection <code>EG × P → P</code>: restriction of equivariant maps along the projection, followed by the exponential law <code>Map_G(EG × P, Y) ≅ Map_G(EG, Map(P, Y))</code>, the right-hand side being by definition the homotopy fixed points of the mapping space with the conjugation action.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd><code>EG</code> is the library's universal space and <code>Map(P, Y)</code> the internal hom with the conjugation action.</dd></dl><pre><code>def toHomotopyFixedPointsMappingSpace :
+    letI := mappingSpaceModObj G P Y
+    (equivariantHom G P Y).toSSet ⟶ homotopyFixedPoints G ((ihom P).obj Y) :=
+  letI := tensorModObj G (homotopyFixedPoints.universalSpace G) P
+  letI := mappingSpaceModObj G P Y
+  haveI := isModHom_snd_tensorModObj (G := G) (homotopyFixedPoints.universalSpace G) P
+  equivariantPrecompose (snd (homotopyFixedPoints.universalSpace G) P) Y ≫
+    (equivariantCurryIso G (homotopyFixedPoints.universalSpace G) P Y).hom</code></pre><details><summary>In English</summary><p>Arguments: a simplicial set G with a group-object instance (<code>GrpObj</code>). Simplicial sets P and Y, each with a G-action (<code>ModObj</code>). The internal hom P ⟹ Y is given the G-action <code>mappingSpaceModObj</code> G P Y. The result is a map of simplicial sets. Its source is the underlying simplicial set of <code>equivariantHom</code> G P Y. Its target is <code>homotopyFixedPoints</code> G (P ⟹ Y). An auxiliary simplicial set EG is used (<code>homotopyFixedPoints.universalSpace</code> G). Its n-simplices are the functions from {0,…,n} to G<sub>n</sub>. For a morphism θ in Δ<sup>op</sup> whose underlying Δ-map is θ° : [m] → [n], the structure map sends g to the function i ↦ G(θ)(g(θ°(i))). EG carries the left G-action by pointwise left multiplication: (γ·g)(i) = γ · g(i), using the monoid multiplication of G at level n. The product EG × P is given the diagonal action, γ·(e, p) = (γ·e, γ·p). The second projection EG × P → P is equivariant. The map is the composite of two steps.</p><ul><li class="n">(1) <code>equivariantPrecompose</code> along the second projection EG × P → P, with target Y.</li><li class="n">(2) The forward direction of <code>equivariantCurryIso</code> with Q = EG. This lands in the underlying simplicial set of <code>equivariantHom</code> G EG (P ⟹ Y). The Lean accepts that simplicial set as <code>homotopyFixedPoints</code> G (P ⟹ Y). Concretely, an equivariant family a = (a<sub>c,b</sub>) goes to the family that sends every e ∈ EG<sub>c</sub> to the simplex of P ⟹ Y with components (d, b') ↦ (p ↦ a<sub>d, b∘b'</sub>(p)). This does not depend on e. A reader might expect a statement that this map is a weak equivalence, or that EG is contractible. Neither is asserted here. Only the map is defined.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

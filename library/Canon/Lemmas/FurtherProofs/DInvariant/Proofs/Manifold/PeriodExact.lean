@@ -1,0 +1,121 @@
+import Canon.Manifold.Period
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+/-!
+# One-forms with the same periods
+
+On a path connected, locally path connected manifold, two closed one-forms with the same
+integral periods (`Manifold.HasPeriods`) differ by the differential of a smooth real function:
+the two maps to the circle behind them differ by a factor `exp (2 π i g)`, the real function `g`
+is smooth because its exponential is, and the angular form of `exp (2 π i g)` is `dg`.
+
+## Main results
+
+* `FurtherProofs.DInvariant.Manifold.contMDiff_of_contMDiff_exp`: a continuous real function `g`
+  with `exp (2 π i g)` smooth is smooth.
+* `FurtherProofs.DInvariant.Manifold.angularForm_exp_apply`: the angular form of `exp (2 π i g)`
+  is `dg`.
+-/
+
+universe u
+
+open CategoryTheory
+
+open scoped Manifold ContDiff Topology
+
+namespace FurtherProofs.DInvariant.Manifold
+
+open _root_.Manifold
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+
+/-- A continuous real function `g` on a manifold for which `exp (2 π i g)` is smooth is
+smooth. -/
+theorem contMDiff_of_contMDiff_exp {g : M → ℝ} (hg : Continuous g)
+    (h : ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x => Complex.exp (2 * Real.pi * g x * Complex.I)) :
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ g := by
+  intro x₀
+  have hloc : g =ᶠ[𝓝 x₀] fun x => g x₀ + (2 * Real.pi)⁻¹ *
+      (Complex.log (Complex.exp (2 * Real.pi * g x * Complex.I) *
+        (Complex.exp (2 * Real.pi * g x₀ * Complex.I))⁻¹)).im := by
+    have hnear : ∀ᶠ x in 𝓝 x₀, dist (g x) (g x₀) < 1 / 4 :=
+      hg.continuousAt.eventually (Metric.ball_mem_nhds _ (by norm_num))
+    filter_upwards [hnear] with x hx
+    rw [Real.dist_eq] at hx
+    have hx' := abs_lt.1 hx
+    have h1 : Complex.exp (2 * Real.pi * g x * Complex.I) *
+        (Complex.exp (2 * Real.pi * g x₀ * Complex.I))⁻¹ =
+        Complex.exp (((2 * Real.pi * (g x - g x₀) : ℝ) : ℂ) * Complex.I) := by
+      rw [← Complex.exp_neg, ← Complex.exp_add]
+      congr 1
+      push_cast
+      ring
+    have h2 : (((2 * Real.pi * (g x - g x₀) : ℝ) : ℂ) * Complex.I).im =
+        2 * Real.pi * (g x - g x₀) := by
+      rw [Complex.mul_I_im, Complex.ofReal_re]
+    rw [h1, Complex.log_exp, h2]
+    · field_simp
+      ring
+    · rw [h2]
+      nlinarith [Real.pi_pos]
+    · rw [h2]
+      nlinarith [Real.pi_pos]
+  have h1 : ContMDiffAt I 𝓘(ℝ, ℂ) ∞ (fun x => Complex.exp (2 * Real.pi * g x * Complex.I) *
+      (Complex.exp (2 * Real.pi * g x₀ * Complex.I))⁻¹) x₀ :=
+    (contDiff_id.mul contDiff_const).comp_contMDiffAt (h x₀)
+  have h2 : ContDiffAt ℝ ∞ Complex.log (Complex.exp (2 * Real.pi * g x₀ * Complex.I) *
+      (Complex.exp (2 * Real.pi * g x₀ * Complex.I))⁻¹) := by
+    rw [mul_inv_cancel₀ (Complex.exp_ne_zero _)]
+    exact (Complex.contDiffAt_log Complex.one_mem_slitPlane).restrict_scalars ℝ
+  have h3 : ContMDiffAt I 𝓘(ℝ, ℂ) ∞ (fun x => Complex.log
+      (Complex.exp (2 * Real.pi * g x * Complex.I) *
+        (Complex.exp (2 * Real.pi * g x₀ * Complex.I))⁻¹)) x₀ :=
+    ContDiffAt.comp_contMDiffAt (f := fun x => Complex.exp (2 * Real.pi * g x * Complex.I) *
+      (Complex.exp (2 * Real.pi * g x₀ * Complex.I))⁻¹) (x := x₀) h2 h1
+  have h4 : ContDiff ℝ ∞ fun z : ℂ => g x₀ + (2 * Real.pi)⁻¹ * z.im :=
+    contDiff_const.add (contDiff_const.mul Complex.imCLM.contDiff)
+  exact (h4.comp_contMDiffAt h3).congr_of_eventuallyEq hloc
+
+/-- The angular form of `exp (2 π i g)`, for a real function `g` differentiable at a point, is
+there the differential of `g`. -/
+theorem angularForm_exp_apply {g : M → ℝ} {x : M} (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x)
+    (v : Fin 1 → TangentSpace I x) :
+    angularForm I (fun y => Complex.exp (2 * Real.pi * g y * Complex.I)) x v =
+      mfderiv I 𝓘(ℝ, ℝ) g x (v 0) := by
+  obtain ⟨d, hd⟩ : ∃ d : E →L[ℝ] ℝ, HasMFDerivAt I 𝓘(ℝ, ℝ) g x d := ⟨_, hg.hasMFDerivAt⟩
+  have h1 : HasDerivAt (fun t : ℝ => Complex.exp (2 * Real.pi * t * Complex.I))
+      (Complex.exp (2 * Real.pi * g x * Complex.I) * (2 * Real.pi * Complex.I)) (g x) := by
+    have h0 : HasDerivAt (fun t : ℝ => (2 * Real.pi * t * Complex.I : ℂ))
+        (2 * Real.pi * Complex.I) (g x) := by
+      have h0' := (((hasDerivAt_id (g x)).ofReal_comp).const_mul
+        (2 * Real.pi : ℂ)).mul_const Complex.I
+      simpa using h0'
+    exact h0.cexp
+  have h2 : HasMFDerivAt I 𝓘(ℝ, ℂ) (fun y => Complex.exp (2 * Real.pi * g y * Complex.I)) x
+      ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ)
+        (Complex.exp (2 * Real.pi * g x * Complex.I) * (2 * Real.pi * Complex.I))).comp d) :=
+    h1.hasFDerivAt.hasMFDerivAt.comp x hd
+  have h4 : starRingEnd ℂ (Complex.exp (2 * Real.pi * g x * Complex.I)) *
+      Complex.exp (2 * Real.pi * g x * Complex.I) = 1 := by
+    rw [← Complex.exp_conj, ← Complex.exp_add]
+    have h5 : starRingEnd ℂ (2 * Real.pi * g x * Complex.I) + 2 * Real.pi * g x * Complex.I =
+        0 := by
+      simp [Complex.conj_ofReal, map_ofNat]
+    rw [h5, Complex.exp_zero]
+  unfold angularForm
+  rw [h2.mfderiv, hd.mfderiv]
+  show (2 * Real.pi)⁻¹ * (starRingEnd ℂ (Complex.exp (2 * Real.pi * g x * Complex.I)) *
+    ((d (v 0) : ℝ) • (Complex.exp (2 * Real.pi * g x * Complex.I) *
+      (2 * Real.pi * Complex.I)))).im = d (v 0)
+  have h6 : starRingEnd ℂ (Complex.exp (2 * Real.pi * g x * Complex.I)) *
+      ((d (v 0) : ℝ) • (Complex.exp (2 * Real.pi * g x * Complex.I) *
+        (2 * Real.pi * Complex.I))) = ((d (v 0) * (2 * Real.pi) : ℝ) : ℂ) * Complex.I := by
+    rw [Complex.real_smul]
+    push_cast
+    linear_combination ((d (v 0) : ℂ) * (2 * Real.pi * Complex.I)) * h4
+  rw [h6, Complex.im_ofReal_mul, Complex.I_im, mul_one]
+  field_simp
+
+end FurtherProofs.DInvariant.Manifold

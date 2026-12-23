@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherTheory.StolzTeichner.UnderlyingSpectrum</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherTheory.StolzTeichner.UnderlyingSpectrum</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherTheory/StolzTeichner/UnderlyingSpectrum.lean">Lean file</a></p><section id="FurtherTheory.underlyingSpectrum"><h2>the underlying sequential spectrum functor on commutative orthogonal ring spectra</h2><p class="lean">definition <code>FurtherTheory.underlyingSpectrum</code></p><p>The functor that sends a commutative orthogonal ring spectrum <code>A</code> to the spectrum with the same spaces <code>A<sub>n</sub></code>, whose structure maps <code>S¹ ∧ A<sub>n</sub> → A<sub>n+1</sub></code> multiply with the unit map <code>S¹ → A₁</code>.</p><dl><dt>See more</dt><dd><a href="../s/hss-symmetric-spectra.html">Hovey, Shipley, Smith (2000)</a> p.7, schwede-symmetric-spectra p.12</dd><dt>Convention</dt><dd>the spectrum of topological spaces under a commutative orthogonal ring spectrum; the group actions are ignored and the circle stands on the left.</dd></dl><pre><code>def underlyingSpectrum : CommutativeRingSpectrum ⥤ SequentialSpectrum.{0} where
+  obj A :=
+    { space := A.obj.X
+      base := A.obj.base
+      structMap n := ⟨fun p =&gt; A.obj.μ 1 n (n + 1) (Nat.add_comm 1 n)
+          (A.obj.σ 0 1 1 rfl A.obj.ι (SymmetricSpectrum.circleCoord.1 p.1)) p.2,
+        (continuous_unit_mul A.obj n).comp
+          ((SymmetricSpectrum.circleCoord.1.continuous.comp continuous_fst).prodMk
+            continuous_snd)⟩
+      structMap_zero n x := by
+        refine (congrArg (fun v =&gt; A.obj.μ 1 n _ _ (A.obj.σ 0 1 1 rfl A.obj.ι v) x)
+          SymmetricSpectrum.circleCoord.2.1).trans ?_
+        rw [A.obj.σ_infty]
+        exact (A.obj.μ_base 1 n _ _ (A.obj.base 1) x).1
+      structMap_one n x := by
+        refine (congrArg (fun v =&gt; A.obj.μ 1 n _ _ (A.obj.σ 0 1 1 rfl A.obj.ι v) x)
+          SymmetricSpectrum.circleCoord.2.2).trans ?_
+        rw [A.obj.σ_infty]
+        exact (A.obj.μ_base 1 n _ _ (A.obj.base 1) x).1
+      structMap_base n t := (A.obj.μ_base 1 n _ _ _ (A.obj.base n)).2 }
+  map φ :=
+    { app n := ⟨φ.hom.f n, φ.hom.continuous_f n⟩
+      app_base := φ.hom.f_base
+      app_structMap n t x := by
+        refine (φ.hom.f_μ 1 n (n + 1) _ _ x).trans ?_
+        rw [φ.hom.f_σ, φ.hom.f_ι]
+        rfl }</code></pre><details><summary>In English</summary><p>This defines a functor from <a href="../d/Canon.FurtherNotions.CommutativeRingSpectrum.html#FurtherNotions.CommutativeRingSpectrum"><code>FurtherNotions.CommutativeRingSpectrum</code></a> to <a href="../d/Canon.AlgebraicTopology.StableHomotopy.Spectrum.html#SequentialSpectrum"><code>SequentialSpectrum</code></a> (in universe level 0). It takes no further arguments or assumptions.</p><p>On objects, a commutative orthogonal ring spectrum A is sent to the sequential spectrum with the same spaces A<sub>n</sub> and the same base points. The structure map at level n is a continuous map from the product of the unit interval with A<sub>n</sub> to A<sub>n+1</sub>. It sends (t, x) to the product u(c(t)) · x. Here c is <code>SymmetricSpectrum.circleCoord</code>, a continuous map from the interval to the circle, the one-point compactification <code>OnePoint</code> of R<sup>1</sup>. It sends both endpoints to the point at infinity. The map u from the circle to A<sub>1</sub> applies the structure map of A, from level 0 to level 1, to the unit point of A<sub>0</sub>. The product is the multiplication of A from levels 1 and n to level n+1, with the circle factor on the left. The structure map sends (0, x), (1, x) and (t, base point) to the base point, so it encodes a based map from the smash product of the circle with A<sub>n</sub> to A<sub>n+1</sub>.</p><p>On morphisms, a map of ring spectra is sent to its levelwise continuous maps. These preserve base points and commute with the structure maps.</p><p>The orthogonal group actions and the ring multiplication are not kept as data on the result. The result is not required to be an Omega-spectrum. No fibrant or cofibrant replacement is made, and the functor is between categories of actual spectra, not homotopy categories.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

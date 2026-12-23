@@ -1,0 +1,6 @@
+import Canon.AlgebraicTopology.SimplicialSpace.InternalCategory
+import Canon.AlgebraicTopology.SimplicialSpace.InternalCategory.Sanity
+
+namespace QT.Witnesses.AlgebraicTopology.SimplicialSpace.InternalCategory
+
+end QT.Witnesses.AlgebraicTopology.SimplicialSpace.InternalCategory

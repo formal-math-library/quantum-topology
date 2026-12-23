@@ -1,0 +1,200 @@
+import Canon.AlgebraicGeometry.Group.Reductive
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Topology.KrullDimension
+
+universe u
+
+open CategoryTheory MeasureTheory TensorProduct Topology
+
+noncomputable section
+
+/-- The twisted action `h · g = ι_l(h) g ι_r(h)⁻¹` of `H` on `Γ` via `ι = (ι_l, ι_r) : H → Γ × Γ`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, §12.7, eq. (12.7.1), p. 64.
+Catalogue: nt-con-twisted-action-of-h-g-x-g-on-g. -/
+@[instance_reducible] def MonoidHom.twistedMulAction {H Γ : Type*} [Group H] [Group Γ]
+    (ι : H →* Γ × Γ) : MulAction H Γ where
+  smul h g := (ι h).1 * g * (ι h).2⁻¹
+  one_smul g := show (ι 1).1 * g * (ι 1).2⁻¹ = g by
+    simp only [map_one, Prod.fst_one, one_mul, Prod.snd_one, inv_one, mul_one]
+  mul_smul a b g := show (ι (a * b)).1 * g * (ι (a * b)).2⁻¹ =
+    (ι a).1 * ((ι b).1 * g * (ι b).2⁻¹) * (ι a).2⁻¹ by
+    simp only [map_mul, Prod.fst_mul, mul_assoc, Prod.snd_mul, mul_inv_rev]
+
+/-- Haar measures `dh` on `H` and `dt` on `S ≤ H` (Borel σ-algebra), and the quotient measure
+`dh/dt` on `S \ H` (right cosets `S h`), characterised by Weil's formula
+`∫_H φ = ∫_{S\H} ∫_S φ(th)` on `C_c(H)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.19, p. 65.
+Catalogue: nt-def-relative-orbital-integral. -/
+structure MeasureTheory.QuotientHaarData (H : Type*) [Group H] [TopologicalSpace H]
+    [MeasurableSpace H] [BorelSpace H] (S : Subgroup H) where
+  /-- The Haar measure `dh` on `H`. -/
+  dh : Measure H
+  isHaarMeasure_dh : dh.IsHaarMeasure
+  /-- The Haar measure `dt` on the subgroup `S`. -/
+  dt : Measure S
+  isHaarMeasure_dt : dt.IsHaarMeasure
+  /-- The quotient measure `dh/dt` on the right cosets `S \ H`. -/
+  quot : Measure (Quotient (QuotientGroup.rightRel S))
+  weil : ∀ φ : H → ℂ, Continuous φ → HasCompactSupport φ →
+    ∫ h, φ h ∂dh = ∫ q, ∫ t, φ (↑t * q.out) ∂dt ∂quot
+
+/-- `∫_{S\H} χ(h) f(h⁻¹ · γ) dh/dt`, `h⁻¹ · γ = ι_l(h)⁻¹ γ ι_r(h)` (well defined if the integrand
+is left `S`-invariant: for `S = H°_γ`, if `γ` is relevant).
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.19, p. 65.
+Catalogue: nt-def-relative-orbital-integral. -/
+def MonoidHom.twistedOrbitalIntegral {H Γ : Type*} [Group H] [Group Γ] [TopologicalSpace H]
+    [MeasurableSpace H] [BorelSpace H] (ι : H →* Γ × Γ) {S : Subgroup H}
+    (μ : QuotientHaarData H S) (χ : H →* ℂˣ) (γ : Γ) (f : Γ → ℂ) : ℂ :=
+  letI := ι.twistedMulAction; ∫ q, (χ q.out : ℂ) * f (q.out⁻¹ • γ) ∂μ.quot
+
+namespace AlgebraicGroup
+
+variable {F : Type u} [Field F] {G H : CommAlgCat.{u} F ⥤ GrpCat.{u}} (ιₗ ιᵣ : H ⟶ G)
+
+/-- The diagonal embedding `Δ : G(R) → G(R) × G(R)`, `g ↦ (g, g)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, §12.7, prose, p. 64.
+Catalogue: nt-con-diagonal-embedding. -/
+def diagonal (R : CommAlgCat.{u} F) : G.obj R →* G.obj R × G.obj R :=
+  (MonoidHom.id _).prod (MonoidHom.id _)
+
+/-- `(ι_l, ι_r) : H(R) → G(R) × G(R)`, through which `H(R)` acts on `G(R)` by `twistedMulAction`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, §12.7, eq. (12.7.1), p. 64.
+Catalogue: nt-con-twisted-action-of-h-g-x-g-on-g. -/
+def pairHom (R : CommAlgCat.{u} F) : H.obj R →* G.obj R × G.obj R :=
+  (ιₗ.app R).hom.prod (ιᵣ.app R).hom
+
+/-- The group case: `ι_l = ι_r` is an isomorphism, i.e. `H = Δ(G) ≤ G × G` acting by conjugation.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, §12.7, prose, p. 65.
+Catalogue: nt-not-the-group-case-h-delta-g-g-x-g. -/
+def IsGroupCase : Prop := IsIso ιₗ ∧ ιₗ = ιᵣ
+
+/-- The orbit `O(γ)(S) = H(S) · γ_S ⊆ G(S)` of `γ ∈ G(R)`, for `f : R ⟶ S`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, §12.7, prose, p. 64.
+Catalogue: nt-con-orbit. -/
+def relOrbit {R S : CommAlgCat.{u} F} (γ : G.obj R) (f : R ⟶ S) : Set (G.obj S) :=
+  letI := (pairHom ιₗ ιᵣ S).twistedMulAction; MulAction.orbit (H.obj S) ((G.map f).hom γ)
+
+/-- The stabilizer `H_γ(S) ≤ H(S)` of `γ_S`, for `γ ∈ G(R)` and `f : R ⟶ S`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, §12.7, prose, p. 64.
+Catalogue: nt-con-stabilizer. -/
+def relStabilizer {R S : CommAlgCat.{u} F} (γ : G.obj R) (f : R ⟶ S) : Subgroup (H.obj S) :=
+  letI := (pairHom ιₗ ιᵣ S).twistedMulAction; MulAction.stabilizer (H.obj S) ((G.map f).hom γ)
+
+variable (G) [(G ⋙ forget GrpCat).IsCorepresentable] in
+/-- The coordinates `x^* : 𝒪(G) → S` of a point `x ∈ G(S)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.15, p. 64.
+Catalogue: nt-def-relatively-semisimple-element. -/
+def coordHom {S : CommAlgCat.{u} F} (x : G.obj S) : (G ⋙ forget GrpCat).coreprX →ₐ[F] S :=
+  ((G ⋙ forget GrpCat).corepresentableBy.homEquiv.symm x).hom
+
+variable (G) [(G ⋙ forget GrpCat).IsCorepresentable] in
+/-- The Zariski topology on `G(Ω)`, generated by `{x | x(a) ≠ 0}` for `a ∈ Ω ⊗_F 𝒪(G)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.15, p. 64.
+Catalogue: nt-def-relatively-semisimple-element. -/
+@[instance_reducible] def zariskiTopology (Ω : Type u) [CommRing Ω] [Algebra F Ω] :
+    TopologicalSpace (G.obj (CommAlgCat.of F Ω)) :=
+  .generateFrom (Set.range fun a => {x | Algebra.TensorProduct.productMap (AlgHom.id F Ω)
+    (coordHom G x) a ≠ 0})
+
+/-- `γ` is relatively semisimple: `O(γ)(Ω)` is Zariski closed in `G(Ω)` for all `R → Ω`, `Ω = Ω̄`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.15, p. 64.
+Catalogue: nt-def-relatively-semisimple-element. -/
+def IsRelSemisimple [(G ⋙ forget GrpCat).IsCorepresentable] {R : CommAlgCat.{u} F}
+    (γ : G.obj R) : Prop :=
+  ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] (f : R ⟶ CommAlgCat.of F Ω),
+    IsClosed[zariskiTopology G Ω] (relOrbit ιₗ ιᵣ γ f)
+
+/-- `γ` is relatively connected semisimple: relatively semisimple with `H_γ` connected.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.15, p. 65.
+Catalogue: nt-def-relatively-connected-semisimple-element. -/
+def IsRelConnectedSemisimple [(G ⋙ forget GrpCat).IsCorepresentable]
+    [(H ⋙ forget GrpCat).IsCorepresentable] {R : CommAlgCat.{u} F} (γ : G.obj R) : Prop :=
+  IsRelSemisimple ιₗ ιᵣ γ ∧ ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] [Algebra F Ω]
+    (f : R ⟶ CommAlgCat.of F Ω), @IsConnected _ (zariskiTopology H Ω) (relStabilizer ιₗ ιᵣ γ f)
+
+/-- `γ` is relatively elliptic: `H_γ` is anisotropic modulo `Z_H ∩ Δ(Z_G)`: every cocharacter
+`𝔾_m → H_γ` over `R` (natural `c_S : Sˣ → H_γ(S)`) lands in `Z_H ∩ Δ(Z_G)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.15, p. 65.
+Catalogue: nt-def-relatively-elliptic-element. -/
+def IsRelElliptic {R : CommAlgCat.{u} F} (γ : G.obj R) : Prop :=
+  ∀ c : ∀ S : CommAlgCat.{u} F, (R ⟶ S) → Sˣ →* H.obj S,
+    (∀ S f, (c S f).range ≤ relStabilizer ιₗ ιᵣ γ f) →
+    (∀ S S' f (g : S ⟶ S') u, (H.map g).hom (c S f u) =
+      c S' (f ≫ g) (Units.map g.hom.toRingHom.toMonoidHom u)) →
+    ∀ S f, (c S f).range ≤ center H S ⊓ ((center G S).map (diagonal S)).comap (pairHom ιₗ ιᵣ S)
+
+/-- `γ` is relatively regular: `dim O(γ)` is maximal among `dim O(γ')`, `γ' ∈ G(F)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.15, p. 65.
+Catalogue: nt-def-relatively-regular-element. -/
+def IsRelRegular [(G ⋙ forget GrpCat).IsCorepresentable] {R : CommAlgCat.{u} F}
+    (γ : G.obj R) : Prop :=
+  ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] (f : R ⟶ CommAlgCat.of F Ω)
+    (γ' : G.obj (CommAlgCat.of F F)), letI := zariskiTopology G Ω
+    topologicalKrullDim (relOrbit ιₗ ιᵣ γ' (CommAlgCat.ofHom (Algebra.ofId F Ω))) ≤
+      topologicalKrullDim (relOrbit ιₗ ιᵣ γ f)
+
+/-- `H°_γ(K)`: generated by the `h ∈ H_γ(K)` in the identity component of `H_γ(K̄)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.18, p. 65.
+Catalogue: nt-def-relevant-element. -/
+def relStabilizerIdentityComponent [(H ⋙ forget GrpCat).IsCorepresentable] {K : Type u} [Field K]
+    [Algebra F K] (γ : G.obj (CommAlgCat.of F K)) : Subgroup (H.obj (CommAlgCat.of F K)) :=
+  letI := zariskiTopology H (AlgebraicClosure K)
+  let i := CommAlgCat.ofHom (IsScalarTower.toAlgHom F K (AlgebraicClosure K))
+  Subgroup.closure {h | h ∈ relStabilizer ιₗ ιᵣ γ (𝟙 _) ∧
+    (H.map i).hom h ∈ connectedComponentIn (relStabilizer ιₗ ιᵣ γ i : Set _) 1}
+
+/-- `γ ∈ G(K)` is relevant for `χ : H(K) → ℂˣ`: relatively semisimple with `χ` trivial on `H°_γ(K)`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.18, p. 65.
+Catalogue: nt-def-relevant-element. -/
+def IsRelevant [(G ⋙ forget GrpCat).IsCorepresentable] [(H ⋙ forget GrpCat).IsCorepresentable]
+    {K : Type u} [Field K] [Algebra F K] (χ : H.obj (CommAlgCat.of F K) →* ℂˣ)
+    (γ : G.obj (CommAlgCat.of F K)) : Prop :=
+  IsRelSemisimple ιₗ ιᵣ γ ∧ relStabilizerIdentityComponent ιₗ ιᵣ γ ≤ χ.ker
+
+/-- `γ ∈ G(A)` is relevant if each `γ_v = π_v(γ) ∈ G(K_v)` is relevant for `χ_v` (`A = 𝔸_F`).
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.18, p. 65.
+Catalogue: nt-def-relevant-element. -/
+def IsRelevantAtPlaces [(G ⋙ forget GrpCat).IsCorepresentable]
+    [(H ⋙ forget GrpCat).IsCorepresentable] {V : Type*} {A : CommAlgCat.{u} F} (K : V → Type u)
+    [∀ v, Field (K v)] [∀ v, Algebra F (K v)] (π : ∀ v, A ⟶ CommAlgCat.of F (K v))
+    (χ : ∀ v, H.obj (CommAlgCat.of F (K v)) →* ℂˣ) (γ : G.obj A) : Prop :=
+  ∀ v, IsRelevant ιₗ ιᵣ (χ v) ((G.map (π v)).hom γ)
+
+/-- The relative classes `Γ_r(R) = H(R) \ G(R)`, the orbits of the twisted action.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.16, p. 65.
+Catalogue: nt-def-relative-class. -/
+def RelClass (R : CommAlgCat.{u} F) : Type u :=
+  letI := (pairHom ιₗ ιᵣ R).twistedMulAction; MulAction.orbitRel.Quotient (H.obj R) (G.obj R)
+
+/-- The `H`-invariant functions `𝒪(G)^H = 𝒪(H \ G)`: `a(ι_l(h) g ι_r(h)⁻¹) = a(g)` on all points.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.16, p. 65.
+Catalogue: nt-def-geometric-relative-class. -/
+def relInvariants [(G ⋙ forget GrpCat).IsCorepresentable] :
+    Subalgebra F (G ⋙ forget GrpCat).coreprX where
+  carrier := {a | ∀ (S : CommAlgCat.{u} F) (h : H.obj S) (g : G.obj S),
+    coordHom G ((ιₗ.app S).hom h * g * ((ιᵣ.app S).hom h)⁻¹) a = coordHom G g a}
+  mul_mem' ha hb S h g := by simp only [map_mul, ha S h g, hb S h g]
+  add_mem' ha hb S h g := by simp only [map_add, ha S h g, hb S h g]
+  algebraMap_mem' r S h g := by simp only [AlgHom.commutes]
+
+/-- The geometric relative classes `Γ_r^geom(R) = Im(G(R) → (H \ G)(R))`, `H \ G = Spec 𝒪(G)^H`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.16, p. 65.
+Catalogue: nt-def-geometric-relative-class. -/
+def geomRelClasses [(G ⋙ forget GrpCat).IsCorepresentable] (R : CommAlgCat.{u} F) :
+    Set (relInvariants ιₗ ιᵣ →ₐ[F] R) :=
+  Set.range fun g : G.obj R => (coordHom G g).comp (relInvariants ιₗ ιᵣ).val
+
+/-- The local relative orbital integral `RO^χ_γ(f) = ∫_{H°_γ(K)\H(K)} χ(h) f(h_l⁻¹ γ h_r) dh/dt_γ`.
+See more: Getz–Hahn, An Introduction to Automorphic Representations, Definition 12.19, p. 65.
+Catalogue: nt-def-relative-orbital-integral. -/
+def relOrbitalIntegral [(H ⋙ forget GrpCat).IsCorepresentable] {K : Type u} [Field K]
+    [Algebra F K] [TopologicalSpace (H.obj (CommAlgCat.of F K))]
+    [MeasurableSpace (H.obj (CommAlgCat.of F K))] [BorelSpace (H.obj (CommAlgCat.of F K))]
+    (χ : H.obj (CommAlgCat.of F K) →* ℂˣ)
+    (γ : G.obj (.of F K)) (μ : QuotientHaarData _ (relStabilizerIdentityComponent ιₗ ιᵣ γ))
+    (f : G.obj (CommAlgCat.of F K) → ℂ) : ℂ :=
+  (pairHom ιₗ ιᵣ _).twistedOrbitalIntegral μ χ γ f
+
+end AlgebraicGroup

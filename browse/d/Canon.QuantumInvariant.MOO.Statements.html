@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.QuantumInvariant.MOO.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.QuantumInvariant.MOO.Statements</h1><p class="quiet">3 declarations. <a href="../../library/Canon/QuantumInvariant/MOO/Statements.lean">Lean file</a></p><section id="MurakamiOhtsukiOkada.normalisedGaussSum_invariant"><h2>surgery invariance of the normalised Murakami–Ohtsuki–Okada Gauss sum</h2><p class="lean">statement <code>MurakamiOhtsukiOkada.normalisedGaussSum_invariant</code></p><p>The theorem of Murakami, Ohtsuki and Okada.  Let <code>N ≥ 2</code>, and let <code>q : ℂ</code> have exact multiplicative order <code>N</code> when <code>N</code> is odd and <code>2 N</code> when <code>N</code> is even; <code>root N</code>, which is <code>exp (2πi / N)</code> in the first case and <code>exp (πi / N)</code> in the second, is such a number.  For an integer symmetric matrix <code>A</code> the terms <code>q ^ (xᵀ A x)</code> depend only on <code>x</code> modulo <code>N</code>; the Gauss sums <code>γ₊</code>, <code>γ₋</code> of <code>(1)</code> and <code>(-1)</code> are not zero; and the value <code>Z<sub>N</sub>(L) = G<sub>N</sub>(A) / (γ₊ ^ σ₊ * γ₋ ^ σ₋)</code> of a framed link <code>L</code> in the 3-sphere, with linking matrix <code>A</code>,</p><ul><li>does not change when components are reversed;</li><li>is the same for Kirby equivalent links;</li><li>is the same for links whose surgery manifolds are orientation-preservingly homeomorphic;</li><li>so gives every closed connected oriented 3-manifold exactly one value.</li></ul><dl><dt>See more</dt><dd><a href="../s/bbc-spin-modular-categories.html">Beliakova, Blanchet, Contreras (2014)</a> p.28</dd><dt>Catalogue</dt><dd>qt-thm-w-murakamiohtsukiokada-gauss-sum-invariant-of-surg</dd><dt>First proved or stated (we believe)</dt><dd>Murakami, Ohtsuki, Okada (1992), Invariants of three-manifolds derived from linking matrices of framed links.</dd><dt>Convention</dt><dd>the text has <code>q = root N</code>; here <code>q</code> is any number of the same exact order, as on the cited page. Manifolds are smooth, and the surgered manifold is any one in the relation <a href="../d/Canon.Kirby.Surgery.html#Kirby.IsSurgery"><code>Kirby.IsSurgery</code></a> with the link; that to be given a value is connected, as surgery on links in the 3-sphere gives exactly those.</dd></dl><details><summary>Lean code <span class="count">33 lines</span></summary><pre><code>theorem normalisedGaussSum_invariant (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
+    IsPrimitiveRoot (root N) (if Odd N then N else 2 * N) ∧
+    ∀ q : ℂ, IsPrimitiveRoot q (if Odd N then N else 2 * N) →
+    let Z := fun {m : ℕ} (L : Knot.IntFramedLink (𝓡 3)
+        (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m) =&gt;
+      normalisedGaussSum N q (L.toLink.linkingMatrix L.framing)
+    (∀ (m : ℕ) (A : Matrix (Fin m) (Fin m) ℤ), A.IsSymm → ∀ x y : Fin m → ℤ,
+      (∀ i, (x i : ZMod N) = y i) →
+        q ^ dotProduct x (A.mulVec x) = q ^ dotProduct y (A.mulVec y)) ∧
+    gaussSum N q (1 : Matrix (Fin 1) (Fin 1) ℤ) ≠ 0 ∧
+    gaussSum N q (-1 : Matrix (Fin 1) (Fin 1) ℤ) ≠ 0 ∧
+    (∀ (m : ℕ) (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m)
+      (ε : Fin m → Bool), Z ⟨L.toLink.reorient ε, L.framing⟩ = Z L) ∧
+    (∀ (m n : ℕ) (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m)
+      (L' : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n),
+      Kirby.Equivalent L L' → Z L = Z L') ∧
+    (∀ (m n : ℕ) (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m)
+      (L' : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+      (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+      [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M]
+      [BoundarylessManifold (𝓡∂ 3) M] (o : Manifold.Orientation (𝓡∂ 3) M)
+      (M' : Type) [TopologicalSpace M'] [T2Space M'] [SecondCountableTopology M']
+      [ChartedSpace (EuclideanHalfSpace 3) M'] [IsManifold (𝓡∂ 3) ∞ M'] [CompactSpace M']
+      [BoundarylessManifold (𝓡∂ 3) M'] (o' : Manifold.Orientation (𝓡∂ 3) M'),
+      Kirby.IsSurgery L M o → Kirby.IsSurgery L' M' o' →
+        (∃ h : M ≃ₜ M', o.HomeomorphPreserves o' h) → Z L = Z L') ∧
+    ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+      [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M]
+      [BoundarylessManifold (𝓡∂ 3) M] [ConnectedSpace M] (o : Manifold.Orientation (𝓡∂ 3) M),
+      ∃! z : ℂ, ∃ (m : ℕ)
+        (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m),
+        Kirby.IsSurgery L M o ∧ z = Z L :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let N be a natural number with N ≥ 2. Put r = N if N is odd, and r = 2N if N is even. Then <code>root N</code> is a primitive r-th root of unity. Now let q be any complex primitive r-th root of unity. For an integer-framed link L in the 3-sphere, let Z(L) be the value of <code>normalisedGaussSum</code> at N, q and the linking matrix of L with its framing. Then the following all hold. (1) Let A be a symmetric integer matrix, and let x and y be integer vectors that are congruent modulo N in every entry. Then q<sup>(x·Ax)</sup> = q<sup>(y·Ay)</sup>. (2) The Gauss sums <code>gaussSum</code> at N and q of the 1×1 matrices (1) and (-1) are both nonzero. (3) Z(L) does not change when the orientations of any set of components of L are reversed and the framing integers are kept. (4) If L and L' are Kirby equivalent, then Z(L) = Z(L'). (5) Let M and M' be closed oriented smooth 3-manifolds, not assumed connected, that are obtained by surgery on L and L' respectively. If there is an orientation-preserving homeomorphism from M to M', then Z(L) = Z(L'). (6) Let M be a closed connected oriented smooth 3-manifold. Then there is exactly one complex number z such that z = Z(L) for some framed link L in the 3-sphere with M obtained by surgery on L.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/murakami-ohtsuki-okada-abelian.html">Murakami–Ohtsuki–Okada Gauss-sum invariants of 3-manifolds</a></li></ul></details></section><section id="MurakamiOhtsukiOkada.normalisedGaussSum_determined_by_linkingPairing"><h2>determination of the normalised Gauss sum by homology and linking pairing</h2><p class="lean">statement <code>MurakamiOhtsukiOkada.normalisedGaussSum_determined_by_linkingPairing</code></p><p>The invariant of Murakami, Ohtsuki and Okada is determined by the first homology group and the linking pairing.  Let <code>N ≥ 2</code> with <code>N ≢ 2</code> modulo <code>4</code>, and let <code>q = exp (2πi d / N)</code> where <code>d</code> is prime to <code>N</code>, so that <code>d = 1</code> gives <code>exp (2πi / N)</code> and every primitive <code>N</code>-th root of unity occurs.  The terms <code>q ^ (xᵀ A x)</code> depend only on <code>x</code> modulo <code>N</code>, the Gauss sums of <code>(1)</code> and <code>(-1)</code> are not zero, the empty link has value <code>1</code>, and every closed oriented 3-manifold, connected or not, has a linking pairing, which is symmetric and nondegenerate.  If an isomorphism <code>φ</code> of the first homology groups of the surgery manifolds of two framed links carries one linking pairing to the other, the links have the same value; in particular the value depends only on the oriented homeomorphism type.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-gauss-sum-moo-invariants-are-determined-by-homol</dd><dt>Convention</dt><dd>the text is the case <code>d = 1</code>; the values at other <code>d</code> are its Galois conjugates. The linking pairing is <a href="../d/Canon.Manifold3.LinkingPairing.html#Manifold3.IsLinkingPairing"><code>Manifold3.IsLinkingPairing</code></a>, bilinear by its type; closed oriented 3-manifolds are smooth; the surgery manifold is any manifold in the relation <a href="../d/Canon.Kirby.Surgery.html#Kirby.IsSurgery"><code>Kirby.IsSurgery</code></a> with the link.</dd><dt>First proved or stated (we believe)</dt><dd>Murakami, Ohtsuki, Okada (1992), Invariants of three-manifolds derived from linking matrices of framed links.</dd></dl><details><summary>Lean code <span class="count">44 lines</span></summary><pre><code>theorem normalisedGaussSum_determined_by_linkingPairing (N : ℕ) [NeZero N] (hN : 2 ≤ N)
+    (hN' : N % 4 ≠ 2) (d : ℕ) (hd : d.Coprime N) :
+    let q : ℂ := Complex.exp (2 * Real.pi * Complex.I * (d / N))
+    let Z := fun {m : ℕ} (L : Knot.IntFramedLink (𝓡 3)
+        (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m) =&gt;
+      normalisedGaussSum N q (L.toLink.linkingMatrix L.framing)
+    (∀ (m : ℕ) (A : Matrix (Fin m) (Fin m) ℤ), A.IsSymm → ∀ x y : Fin m → ℤ,
+      (∀ i, (x i : ZMod N) = y i) →
+        q ^ dotProduct x (A.mulVec x) = q ^ dotProduct y (A.mulVec y)) ∧
+    gaussSum N q (1 : Matrix (Fin 1) (Fin 1) ℤ) ≠ 0 ∧
+    gaussSum N q (-1 : Matrix (Fin 1) (Fin 1) ℤ) ≠ 0 ∧
+    (∀ L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 0, Z L = 1) ∧
+    (∀ M : BordismB.ClosedOrientedManifold 3,
+      ∃ l, Manifold3.IsLinkingPairing M.orientation l ∧ (∀ a b, l a b = l b a) ∧
+        ∀ a, (∀ b, l a b = 0) → a = 0) ∧
+    ∀ (m n : ℕ) (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m)
+      (L' : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+      (M M' : BordismB.ClosedOrientedManifold 3),
+      Kirby.IsSurgery L M.carrier M.orientation → Kirby.IsSurgery L' M'.carrier M'.orientation →
+        (∀ (φ : (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M.carrier)) ≃+
+            (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M'.carrier)))
+            (l : AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M.carrier)) →+
+              AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M.carrier)) →+
+              AddCircle (1 : ℚ))
+            (l' : AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M'.carrier)) →+
+              AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M'.carrier)) →+
+              AddCircle (1 : ℚ)),
+          Manifold3.IsLinkingPairing M.orientation l →
+          Manifold3.IsLinkingPairing M'.orientation l' →
+          (∀ (a b : AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M.carrier)))
+              (a' b' : AddCommGroup.torsion (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
+              (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of M'.carrier))),
+            φ a = a' → φ b = b' → l' a' b' = l a b) →
+          Z L = Z L') ∧
+        ((∃ h : M.carrier ≃ₜ M'.carrier,
+          M.orientation.HomeomorphPreserves M'.orientation h) → Z L = Z L') :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let N be a natural number with N ≥ 2 and N not congruent to 2 modulo 4. Let d be a natural number coprime to N, and put q = exp(2πi d/N). For an integer-framed link L in the 3-sphere, let Z(L) be the value of <code>normalisedGaussSum</code> at N, q and the linking matrix of L with its framing. Then the following all hold. (1) Let A be a symmetric integer matrix, and let x and y be integer vectors that are congruent modulo N in every entry. Then q<sup>(x·Ax)</sup> = q<sup>(y·Ay)</sup>. (2) The Gauss sums <code>gaussSum</code> at N and q of the 1×1 matrices (1) and (-1) are both nonzero. (3) Z(L) = 1 for every framed link L with no components. (4) Every closed oriented 3-manifold has a linking pairing l that is symmetric and nondegenerate. Nondegenerate means that if l(a, b) = 0 for all b, then a = 0. (5) Let M and M' be closed oriented 3-manifolds obtained by surgery on framed links L and L' respectively. Let φ be a group isomorphism from the first integral singular homology of M to that of M'. Let l and l' be linking pairings of M and M', defined on the torsion subgroups of first homology with values in Q/Z. If l'(φ(a), φ(b)) = l(a, b) for all torsion classes a and b of M, then Z(L) = Z(L'). (6) For L, L', M and M' as in (5), if there is an orientation-preserving homeomorphism from M to M', then Z(L) = Z(L').</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/murakami-ohtsuki-okada-abelian.html">Murakami–Ohtsuki–Okada Gauss-sum invariants of 3-manifolds</a></li></ul></details></section><section id="MurakamiOhtsukiOkada.normalisedGaussSum_eq_reshetikhinTuraev"><h2>comparison of the normalised Gauss sum with the Reshetikhin–Turaev invariant</h2><p class="lean">statement <code>MurakamiOhtsukiOkada.normalisedGaussSum_eq_reshetikhinTuraev</code></p><p>Deloup's theorem.  Let <code>N ≥ 2</code>, let <code>ζ = root N</code> and let <code>g₊</code>, <code>g₋</code> be the Gauss sums of <code>(1)</code> and <code>(-1)</code>.  The terms <code>ζ ^ (xᵀ A x)</code> depend only on <code>x</code> modulo <code>N</code>, <code>g₊</code> and <code>g₋</code> are not zero and <code>g₊ * g₋ = N</code>.  There is a ribbon fusion category over <code>ℂ</code> whose simple objects are invertible of dimension <code>1</code> and form the group <code>ℤ/N</code> by <code>x ↦ V x</code>, the twist of <code>V x</code> being <code>ζ ^ (x²)</code>; every such category is modular of dimension <code>N</code>.  For such a category every framed link <code>L</code> in the 3-sphere has exactly one sum <code>F = ∑<sub>x</sub> F(L; V x₁, …, V x<sub>m</sub>)</code> over its colourings (its colour sum, the weights of which are <code>1</code> as all the dimensions are), and with <code>p± = ∑<sub>y</sub> θ<sub>V y</sub> ^ (±1)</code>, <code>ν = m - σ₊ - σ₋</code>, <code>D = √N</code> and <code>τ = F / (p₊ ^ σ₊ * p₋ ^ σ₋ * D ^ ν)</code>,</p><p><code>Z<sub>N</sub>(L) = D ^ ν * τ</code>,</p><p>and the power of <code>D</code> drops out when the linking matrix is nonsingular, that is, when the surgery manifold is a rational homology sphere.  Here <code>τ</code> is the Reshetikhin–Turaev invariant of the surgery manifold, in the normalisation with the value <code>1</code> on the 3-sphere.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-deloup-the-murakamiohtsukiokada-gauss-sum-invari</dd><dt>Convention</dt><dd><code>τ</code>, <code>1</code> on the 3-sphere, is <code>D</code> times <code>IsInvariant</code>; the sum of the scalars of the Reshetikhin–Turaev functor is the relation <a href="../d/Canon.ReshetikhinTuraev.ColourSum.html#ReshetikhinTuraev.IsColourSum"><code>ReshetikhinTuraev.IsColourSum</code></a>, which reads the functor on framed closures of braids; its weights, the products of the dimensions of the colours, are <code>1</code> here.</dd><dt>First proved or stated (we believe)</dt><dd>Murakami, Ohtsuki, Okada (1992), Invariants of three-manifolds derived from linking matrices of framed links; Deloup (1999), Linking forms, reciprocity for Gauss sums and invariants of 3-manifolds.</dd></dl><details><summary>Lean code <span class="count">46 lines</span></summary><pre><code>theorem normalisedGaussSum_eq_reshetikhinTuraev (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
+    (∀ (m : ℕ) (A : Matrix (Fin m) (Fin m) ℤ), A.IsSymm → ∀ x y : Fin m → ℤ,
+      (∀ i, (x i : ZMod N) = y i) →
+        root N ^ dotProduct x (A.mulVec x) = root N ^ dotProduct y (A.mulVec y)) ∧
+    gaussSum N (root N) (1 : Matrix (Fin 1) (Fin 1) ℤ) ≠ 0 ∧
+    gaussSum N (root N) (-1 : Matrix (Fin 1) (Fin 1) ℤ) ≠ 0 ∧
+    gaussSum N (root N) (1 : Matrix (Fin 1) (Fin 1) ℤ) *
+      gaussSum N (root N) (-1 : Matrix (Fin 1) (Fin 1) ℤ) = N ∧
+    (∃ (C : Type 1) (_ : Category.{0} C) (_ : Preadditive C) (_ : Linear ℂ C)
+      (_ : MonoidalCategory C) (_ : BraidedCategory C) (_ : RightRigidCategory C)
+      (_ : Limits.HasFiniteBiproducts C) (θ : 𝟭 C ≅ 𝟭 C) (V : ZMod N → C),
+      TensorCat.IsPremodular ℂ θ ∧
+        (∀ S : C, Simple S →
+          TensorCat.IsInvertible S ∧ TensorCat.ribbonScalarDim ℂ θ S = 1) ∧
+        (∀ x, Simple (V x)) ∧ (∀ S : C, Simple S → ∃! x, Nonempty (S ≅ V x)) ∧
+        (∀ x y, Nonempty (V x ⊗ V y ≅ V (x + y))) ∧
+        ∀ x, TensorCat.twistScalar ℂ θ (V x) = root N ^ (x.val ^ 2)) ∧
+    ∀ (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+      [BraidedCategory C] [RightRigidCategory C] [Limits.HasFiniteBiproducts C]
+      (θ : 𝟭 C ≅ 𝟭 C) (V : ZMod N → C),
+      TensorCat.IsPremodular ℂ θ →
+      (∀ S : C, Simple S →
+        TensorCat.IsInvertible S ∧ TensorCat.ribbonScalarDim ℂ θ S = 1) →
+      (∀ x, Simple (V x)) → (∀ S : C, Simple S → ∃! x, Nonempty (S ≅ V x)) →
+      (∀ x y, Nonempty (V x ⊗ V y ≅ V (x + y))) →
+      (∀ x, TensorCat.twistScalar ℂ θ (V x) = root N ^ (x.val ^ 2)) →
+      TensorCat.IsModular ℂ θ ∧ TensorCat.premodularDim ℂ θ = N ∧
+      ∀ (m : ℕ) (L : Knot.IntFramedLink (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) m),
+        let A := L.toLink.linkingMatrix L.framing
+        let σp := (A.map (Int.cast : ℤ → ℝ)).posInertia
+        let σm := (A.map (Int.cast : ℤ → ℝ)).negInertia
+        let D : ℂ := (Real.sqrt N : ℂ)
+        (∃! F : ℂ, ReshetikhinTuraev.IsColourSum ℂ θ V L F) ∧
+        ∀ F : ℂ, ReshetikhinTuraev.IsColourSum ℂ θ V L F →
+          let τ : ℂ := F /
+            ((∑ y, TensorCat.twistScalar ℂ θ (V y)) ^ σp *
+              (∑ y, (TensorCat.twistScalar ℂ θ (V y))⁻¹) ^ σm * D ^ (m - σp - σm))
+          normalisedGaussSum N (root N) A = D ^ (m - σp - σm) * τ ∧
+          (A.det ≠ 0 → normalisedGaussSum N (root N) A = τ) ∧
+          ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+            [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M]
+            [BoundarylessManifold (𝓡∂ 3) M] (o : Manifold.Orientation (𝓡∂ 3) M),
+            Kirby.IsSurgery L M o →
+              (∀ z : ℂ, ReshetikhinTuraev.IsInvariant ℂ θ D M o z ↔ D * z = τ) ∧
+              (A.det ≠ 0 ↔ Manifold3.IsRationalHomologySphere (𝓡∂ 3) M) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let N be a natural number with N ≥ 2, and write ζ for <code>root N</code>. Then the following all hold. (1) Let A be a symmetric integer matrix, and let x and y be integer vectors that are congruent modulo N in every entry. Then ζ<sup>(x·Ax)</sup> = ζ<sup>(y·Ay)</sup>. (2) The Gauss sums <code>gaussSum</code> at N and ζ of the 1×1 matrices (1) and (-1) are both nonzero, and their product is N. (3) There is a premodular category C over the complex numbers with twist θ, together with a family of objects V(x) indexed by x in Z/N, with these properties. Every simple object is invertible and has dimension 1. Every V(x) is simple. Every simple object is isomorphic to V(x) for exactly one x. The product V(x) ⊗ V(y) is isomorphic to V(x + y) for all x and y. The twist scalar of V(x) is ζ<sup>(k^2)</sup>, where k is the representative of x with 0 ≤ k &lt; N. (4) Let C, θ and V be any data with all the properties in (3). Then C is modular and its dimension is N. Moreover, let L be an integer-framed link in the 3-sphere with m components, and let A be its linking matrix with its framing. Let σp and σm be the positive and negative indices of inertia of A over the reals. Put D = √N and n = m - σp - σm. Then there is exactly one complex number F that is a colour sum of L for θ and V, in the sense of <a href="../d/Canon.ReshetikhinTuraev.ColourSum.html#ReshetikhinTuraev.IsColourSum"><code>ReshetikhinTuraev.IsColourSum</code></a>. Let p be the sum of the twist scalars of all V(y), and let p' be the sum of their inverses. Put τ = F / (p<sup>σp</sup> · p'<sup>σm</sup> · D<sup>n</sup>). Then the value of <code>normalisedGaussSum</code> at N, ζ and A is D<sup>n</sup> · τ. If det A is nonzero, this value is τ. Finally, let M be a closed oriented smooth 3-manifold obtained by surgery on L. Then a complex number z is a Reshetikhin–Turaev invariant of M for θ and D, in the sense of <a href="../d/Canon.ReshetikhinTuraev.Invariant.html#ReshetikhinTuraev.IsInvariant"><code>ReshetikhinTuraev.IsInvariant</code></a>, if and only if D · z = τ. Also, det A is nonzero if and only if M is a rational homology sphere.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/murakami-ohtsuki-okada-abelian.html">Murakami–Ohtsuki–Okada Gauss-sum invariants of 3-manifolds</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

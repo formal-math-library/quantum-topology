@@ -1,0 +1,136 @@
+import Canon.Skein.Planar.Examples
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Algebra.FreeMonoid.Basic
+import Mathlib.GroupTheory.FreeGroup.Basic
+
+noncomputable section
+
+namespace FreeMonoid
+
+variable {α : Type*}
+
+/-- The alternating-product map `alt : S(Δ) → F(Δ)`, `alt(γ₁γ₂ ⋯ γ_m) = γ₁γ₂⁻¹γ₃γ₄⁻¹ ⋯ γ_m^{±1}`
+(the last exponent `+1` for `m` odd, `-1` for `m` even; `alt` of the empty word is `1`).
+See more: jones-planar-algebras-i, Example 2.7, unnumbered (p.39).
+Catalogue: qt-def-the-alternating-product-map-alt-s-f. -/
+def alternatingProd (w : FreeMonoid α) : FreeGroup α :=
+  (w.toList.map FreeGroup.of).alternatingProd
+
+end FreeMonoid
+
+namespace FreeGroup
+
+variable {α : Type*} [DecidableEq α]
+
+/-- `μ : F(Δ) → F(Δ \ {e})`, the homomorphism with `μ(e) = 1` and `μ(δ) = δ` for `δ ≠ e`.
+See more: jones-planar-algebras-i, p. 42, prose.
+Catalogue: qt-con-the-map-f-f-e. -/
+def deleteGenerator (e : α) : FreeGroup α →* FreeGroup {a // a ≠ e} :=
+  FreeGroup.lift fun a => if h : a = e then 1 else FreeGroup.of ⟨a, h⟩
+
+end FreeGroup
+
+namespace PlanarAlgebra
+
+variable (K : Type*) [Field K] {Δ : Type*} {Γ : Type*} [Group Γ]
+
+/-- The basic tensor of a labelling `f` of the `2k` marks of a `k`-box by `Δ`: the tensor of
+`P_k^⊗` with entry `1` at `f` and `0` elsewhere.
+See more: jones-planar-algebras-i, §2.6, unnumbered (p.39).
+Catalogue: qt-not-basic-tensors-and-boundary-words. -/
+def basicTensor [DecidableEq Δ] {k : ℕ} (f : Fin (2 * k) → Δ) : Tensor K Δ k :=
+  Pi.single f 1
+
+/-- The labelling of Jones's two-row symbol (top row `γ₁ ⋯ γ_k`, bottom row `δ₁ ⋯ δ_k`): mark
+`a < k` (top, left to right) gets `γ_{a+1}`, mark `a ≥ k` (bottom, right to left) `δ_{2k-a}`.
+See more: jones-planar-algebras-i, §2.6, unnumbered (p.39).
+Catalogue: qt-not-basic-tensors-and-boundary-words. -/
+def boxLabelling {k : ℕ} (γ δ : Fin k → Δ) : Fin (2 * k) → Δ := fun a =>
+  if h : (a : ℕ) < k then γ ⟨a, h⟩ else δ ⟨2 * k - 1 - a, by have := a.isLt; omega⟩
+
+/-- The boundary word `∂T ∈ S(Δ)` of the basic tensor of `f`, read around the boundary of the
+box from the star: `γ₁ γ₂ ⋯ γ_k δ_k ⋯ δ₁` for the two-row symbol.
+See more: jones-planar-algebras-i, §2.6, unnumbered (p.39).
+Catalogue: qt-not-basic-tensors-and-boundary-words. -/
+def boundaryWord {k : ℕ} (f : Fin (2 * k) → Δ) : FreeMonoid Δ :=
+  FreeMonoid.ofList (List.ofFn f)
+
+/-- The top word `∂⁺T = γ₁ ⋯ γ_k`, read along the top of the box, so `∂T = ∂⁺T (∂⁻T)*`.
+See more: jones-planar-algebras-i, §2.6, unnumbered (p.39).
+Catalogue: qt-not-basic-tensors-and-boundary-words. -/
+def topWord {k : ℕ} (f : Fin (2 * k) → Δ) : FreeMonoid Δ :=
+  FreeMonoid.ofList (List.ofFn fun i : Fin k => f ⟨i, by omega⟩)
+
+/-- `P_k^{Γ,Δ} ⊆ P_k^⊗`: the span of the basic tensors `T` with `φ(alt(∂T)) = 1` in `Γ`, where
+`φ : F(Δ) → Γ` is induced by `δ ↦ δ̃` (`tilde`).
+See more: jones-planar-algebras-i, §2.7, unnumbered definition (p.40).
+Catalogue: qt-def-the-group-indexed-planar-algebra-p. -/
+def groupIndexed [DecidableEq Δ] (tilde : Δ → Γ) (k : ℕ) : Submodule K (Tensor K Δ k) :=
+  Submodule.span K {t | ∃ f : Fin (2 * k) → Δ,
+    FreeGroup.lift tilde (boundaryWord f).alternatingProd = 1 ∧ t = basicTensor K f}
+
+/-- `G ⊆ Γ`: the values `φ(alt(∂⁺T))` over basic tensors `T` of `P_{2k}^{Γ,Δ}`, `k ∈ ℕ`.
+See more: jones-planar-algebras-i, p. 41, prose.
+Catalogue: qt-def-the-groups-g-and-g-of-alt-images-of-boundary-words. -/
+def evenTopImages (tilde : Δ → Γ) : Set Γ :=
+  {g | ∃ (k : ℕ) (f : Fin (2 * (2 * k)) → Δ),
+    FreeGroup.lift tilde (boundaryWord f).alternatingProd = 1 ∧
+      FreeGroup.lift tilde (topWord f).alternatingProd = g}
+
+/-- `G′ ⊆ Γ`: the values `φ(alt(∂⁺T))` over basic tensors `T` of `P_k^{Γ,Δ}`, every `k ∈ ℕ`.
+See more: jones-planar-algebras-i, p. 41, prose.
+Catalogue: qt-def-the-groups-g-and-g-of-alt-images-of-boundary-words. -/
+def topImages (tilde : Δ → Γ) : Set Γ :=
+  {g | ∃ (k : ℕ) (f : Fin (2 * k) → Δ),
+    FreeGroup.lift tilde (boundaryWord f).alternatingProd = 1 ∧
+      FreeGroup.lift tilde (topWord f).alternatingProd = g}
+
+/-- The normalisation behind ⸢`e ∈ Δ`⸣: `δ ↦ δ̃ ẽ⁻¹`, the labels composed with right
+multiplication by `ẽ⁻¹`, so that `e` goes to `1 ∈ Γ`.
+See more: jones-planar-algebras-i, p. 41, prose.
+Catalogue: qt-not-the-convention-e. -/
+def normalizeLabels (tilde : Δ → Γ) (e : Δ) : Δ → Γ := fun δ => tilde δ * (tilde e)⁻¹
+
+/-- A box representing `r ∈ F(Δ \ {e})`: a `k`-box labelling whose boundary word satisfies
+`μ(alt(∂r)) = r` (`e` may be inserted to make the word alternate).
+See more: jones-planar-algebras-i, p. 42, prose.
+Catalogue: qt-con-a-box-representing-a-relator. -/
+structure RelatorBox [DecidableEq Δ] (e : Δ) (r : FreeGroup {δ // δ ≠ e}) where
+  /-- The size `k` of the box. -/
+  k : ℕ
+  /-- The labels of its `2k` marks. -/
+  labels : Fin (2 * k) → Δ
+  /-- `μ(alt(∂r)) = r`. -/
+  represents : FreeGroup.deleteGenerator e (boundaryWord labels).alternatingProd = r
+
+/-- The planar subalgebra of `P^⊗` generated by `S ⊆ ⋃ₖ P_k^⊗`: the least family of subspaces
+containing `S` and closed under the contraction `Z(T)` of every planar tangle `T`.
+See more: jones-planar-algebras-i, p. 43, prose (Definition before Theorem 2.7.6).
+Catalogue: qt-def-the-planar-subalgebra-r-and-the-subgroup-h. -/
+def tensorGenerated [Fintype Δ] (S : Set (Σ j, Tensor K Δ j)) (k : ℕ) :
+    Submodule K (Tensor K Δ k) :=
+  ⨅ (C : ∀ j, Submodule K (Tensor K Δ j)) (_ : ∀ x ∈ S, x.2 ∈ C x.1)
+    (_ : ∀ (T : PlanarTangle) (x : ∀ i : Fin T.diagram.n, Tensor K Δ (T.diagram.colour i.succ)),
+      (∀ i, x i ∈ C _) → tensorContraction T x ∈ C _), C k
+
+/-- `R = ⋃ₖ R_k`: the planar subalgebra generated by the diagonal `1`-boxes `δ` (both marks `δ`),
+boxes `rᵢ` representing the relators and boxes representing their inverses `rᵢ⁻¹`.
+See more: jones-planar-algebras-i, p. 43, prose (Definition before Theorem 2.7.6).
+Catalogue: qt-def-the-planar-subalgebra-r-and-the-subgroup-h. -/
+def relatorSubalgebra [Fintype Δ] [DecidableEq Δ] (e : Δ) {ι : Type*}
+    (r : ι → FreeGroup {δ // δ ≠ e}) (box : ∀ i, RelatorBox e (r i))
+    (boxInv : ∀ i, RelatorBox e (r i)⁻¹) (k : ℕ) : Submodule K (Tensor K Δ k) :=
+  tensorGenerated K ((Set.range fun δ : Δ => ⟨1, basicTensor K fun _ : Fin (2 * 1) => δ⟩) ∪
+    (Set.range fun i => ⟨(box i).k, basicTensor K (box i).labels⟩) ∪
+    Set.range fun i => ⟨(boxInv i).k, basicTensor K (boxInv i).labels⟩) k
+
+/-- `H ⊆ F(Δ \ {e})`: the values `μ(alt(∂T))` over basic tensors `T` lying in `R`.
+See more: jones-planar-algebras-i, p. 43, prose (Definition before Theorem 2.7.6).
+Catalogue: qt-def-the-planar-subalgebra-r-and-the-subgroup-h. -/
+def relatorWords [Fintype Δ] [DecidableEq Δ] (e : Δ) {ι : Type*}
+    (r : ι → FreeGroup {δ // δ ≠ e}) (box : ∀ i, RelatorBox e (r i))
+    (boxInv : ∀ i, RelatorBox e (r i)⁻¹) : Set (FreeGroup {δ // δ ≠ e}) :=
+  {w | ∃ (k : ℕ) (f : Fin (2 * k) → Δ), basicTensor K f ∈ relatorSubalgebra K e r box boxInv k ∧
+    FreeGroup.deleteGenerator e (boundaryWord f).alternatingProd = w}
+
+end PlanarAlgebra

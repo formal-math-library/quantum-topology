@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TuraevViro.IdealTriangulation.Euclidean</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TuraevViro.IdealTriangulation.Euclidean</h1><p class="quiet">1 declaration. <a href="../../library/Canon/TuraevViro/IdealTriangulation/Euclidean.lean">Lean file</a></p><section id="ComparisonTheorems.IdealTriangulation"><h2>ideal triangulation of a 3-manifold by truncated Euclidean tetrahedra</h2><p class="lean">definition <code>ComparisonTheorems.IdealTriangulation</code></p><p>An <b>ideal triangulation</b> of <code>M</code>, a 3-manifold whose boundary is not empty, builds <code>M</code> from finitely many tetrahedra in <code>ℝ³</code> with their corners cut off.  Each hexagonal face is glued to one other by an affine homeomorphism, nothing is glued to the triangles at the corners, and <code>M</code> is the quotient space.</p><ul><li><code>piece t</code> is the truncated tetrahedron <code>t</code>, what is left of the tetrahedron with the vertices <code>vertex t</code>.</li><li><code>first i</code> and <code>second i</code> are the two hexagonal faces of the pair <code>i</code>; every hexagonal face belongs to exactly one pair, and the two faces of a pair are different.</li><li><code>glue i</code> is the affine homeomorphism by which the two faces are identified.</li><li><code>proj</code> is the projection from the disjoint union of the truncated tetrahedra onto <code>M</code>: a quotient map that takes two points to the same point of <code>M</code> exactly when the gluings identify them.</li></ul><dl><dt>See more</dt><dd><a href="../s/detcherry-kalfagianni-yang-tv-volume.html">Detcherry, Kalfagianni, Yang (2018)</a> p.9; <a href="../s/detcherry-kalfagianni-yang-tv-volume.html">Detcherry, Kalfagianni, Yang (2018)</a> p.9</dd><dt>Convention</dt><dd>the affine maps carry the vertices of one face of a tetrahedron to those of the other, so that sides cut off at vertices are glued to such sides (a turned regular hexagon would not do); the corners are cut off by any four planes that make them disjoint; the empty manifold is admitted.</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>structure IdealTriangulation (M : Type*) [TopologicalSpace M] where
+  /-- The indices of the tetrahedra. -/
+  Tet : Type
+  [finite_tet : Finite Tet]
+  /-- The four vertices of a tetrahedron. -/
+  vertex : Tet → AffineBasis (Fin 4) ℝ (EuclideanSpace ℝ (Fin 3))
+  /-- The truncated tetrahedra. -/
+  piece : Tet → Set (EuclideanSpace ℝ (Fin 3))
+  /-- What is left of each tetrahedron when its corners are cut off. -/
+  isTruncatedTetrahedron : ∀ t, IdealTriangulation.IsTruncatedTetrahedron (vertex t) (piece t)
+  /-- The indices of the pairs of hexagonal faces. -/
+  Pair : Type
+  /-- The first face of a pair. -/
+  first : Pair → Tet × Fin 4
+  /-- The second face of a pair. -/
+  second : Pair → Tet × Fin 4
+  /-- Every hexagonal face is a face of exactly one pair, and only once. -/
+  bijective_face : Function.Bijective (Sum.elim first second)
+  /-- The homeomorphism of the first face of a pair onto the second. -/
+  glue : ∀ i, IdealTriangulation.hexagon vertex piece (first i) ≃ₜ
+    IdealTriangulation.hexagon vertex piece (second i)
+  /-- The homeomorphisms are affine, and match the vertices of the faces of the tetrahedra. -/
+  isAffine_glue : ∀ i, ∃ A : EuclideanSpace ℝ (Fin 3) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3),
+    (∀ x, (glue i x : EuclideanSpace ℝ (Fin 3)) = A x) ∧
+      ∀ b ≠ (first i).2, ∃ c, A (vertex (first i).1 b) = vertex (second i).1 c
+  /-- The projection of the truncated tetrahedra to `M`. -/
+  proj : (Σ t, piece t) → M
+  /-- The space `M` has the quotient topology. -/
+  isQuotientMap_proj : Topology.IsQuotientMap proj
+  /-- Two points become the same point of `M` exactly when the gluings identify them. -/
+  proj_eq_proj_iff : ∀ x y,
+    proj x = proj y ↔ Relation.EqvGen (IdealTriangulation.Glued glue) x y
+  /-- The space `M` is a 3-manifold, possibly with boundary. -/
+  isManifold : TopManifold.IsTopologicalManifold 3 M
+  /-- The boundary of `M` is not empty, unless `M` itself is. -/
+  boundary_nonempty : Nonempty M → (TopManifold.boundary 3 M).Nonempty</code></pre></details><details><summary>In English</summary><p>Let M be a topological space. An ideal triangulation of M is a structure consisting of the following data and conditions. There is a finite set of tetrahedra in Euclidean 3-space, each with four affinely independent, labelled vertices. From each one a truncated tetrahedron is given, in the sense of <code>ComparisonTheorems.IdealTriangulation.IsTruncatedTetrahedron</code>: each vertex is cut off by a plane, and the closed corners cut off are pairwise disjoint. The part of a truncated tetrahedron in the face opposite a vertex is its hexagonal face there, <code>ComparisonTheorems.IdealTriangulation.hexagon</code>. The hexagonal faces are arranged in ordered pairs, so that each face occurs exactly once, in one pair and one position. For each pair, a homeomorphism from the first face onto the second is given. It is the restriction of an affine map of 3-space. This map sends each of the three vertices of the first original triangular face to a vertex of the tetrahedron containing the second face. A quotient map from the disjoint union of the truncated tetrahedra to M is also given. Two points have the same image exactly when they are related by the equivalence relation generated by the face gluings, <code>ComparisonTheorems.IdealTriangulation.Glued</code>. Finally, M must be a topological 3-manifold, possibly with boundary, in the sense of <code>ComparisonTheorems.TopManifold.IsTopologicalManifold</code>. If M is nonempty, its boundary <code>ComparisonTheorems.TopManifold.boundary</code> must be nonempty. The empty space is allowed, with no tetrahedra. M need not be connected or orientable, and the gluings need not reverse orientation. Two faces of the same tetrahedron may be glued together. The tetrahedra need not be regular, and the gluing maps need not be isometries.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

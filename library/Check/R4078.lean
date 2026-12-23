@@ -1,0 +1,8 @@
+/-
+The proof has the type of its statement; its axioms are printed.
+-/
+import Canon.FurtherTheorems.HigherCentralCharges.Statements
+import Canon.FurtherTheorems.HigherCentralCharges.Proofs.SuperSignature
+
+example : type_of% @FurtherTheorems.HigherCentralCharges.existsUnique_superWittGroup_monoidHom_dimensionSignature := @FurtherTheorems.HigherCentralCharges.existsUnique_superWittGroup_monoidHom_dimensionSignature_proved
+#print axioms FurtherTheorems.HigherCentralCharges.existsUnique_superWittGroup_monoidHom_dimensionSignature_proved

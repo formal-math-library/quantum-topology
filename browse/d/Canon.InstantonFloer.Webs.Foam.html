@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.InstantonFloer.Webs.Foam</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.InstantonFloer.Webs.Foam</h1><p class="quiet">4 declarations. <a href="../../library/Canon/InstantonFloer/Webs/Foam.lean">Lean file</a></p><section id="InstantonWeb.Foam"><h2>foam between two webs, with optional dots</h2><p class="lean">definition <code>InstantonWeb.Foam</code></p><p>A foam from the web <code>K₀</code> to the web <code>K₁</code>, decorated with <code>dots</code>, by default none: a compact subset of <code>[0, 1] × ℝ³</code>, equal to <code>{0} × K₀</code> and to <code>{1} × K₁</code> at the ends and a product near them, which at each inner point has one of the three local models: a smooth surface, three half-planes along a seam, or a tetrahedral point.  The dots are finitely many marked points on the facets.</p><dl><dt>See more</dt><dd><a href="../s/kronheimer-mrowka-tait-colorings-instanton.html">Kronheimer, Mrowka (2015)</a> p.3; <a href="../s/kronheimer-mrowka-tait-colorings-instanton.html">Kronheimer, Mrowka (2015)</a> p.2; <a href="../s/kronheimer-mrowka-tait-colorings-instanton.html">Kronheimer, Mrowka (2015)</a> p.24</dd><dt>Convention</dt><dd>the dots are a set of points; <code>Foam K₀ K₁</code> is a foam without dots, the case in which the functor is defined first (p.24) and which the result on isotopy classes uses; the half-planes at a seam are any three distinct ones with a common boundary line.</dd></dl><pre><code>@[ext]
+structure Foam (K₀ K₁ : Web) (dots : Set (ℝ × EuclideanSpace ℝ (Fin 3)) := ∅) where
+  /-- The points of the foam. -/
+  carrier : Set SpaceTime
+  /-- A foam is compact. -/
+  isCompact_carrier : IsCompact carrier
+  /-- It lies in `[0, 1] × ℝ³`. -/
+  subset_slab : carrier ⊆ Icc 0 1 ×ˢ univ
+  /-- It is a product near the ends. -/
+  exists_collar : ∃ ε &gt; 0, ∀ (t : ℝ) (x : Space),
+    (0 ≤ t → t &lt; ε → ((t, x) ∈ carrier ↔ x ∈ K₀.carrier)) ∧
+      (1 - ε &lt; t → t ≤ 1 → ((t, x) ∈ carrier ↔ x ∈ K₁.carrier))
+  /-- Inner points have the local models of a foam. -/
+  model : ∀ q ∈ carrier, 0 &lt; q.1 → q.1 &lt; 1 → HasFoamModel carrier q
+  /-- There are finitely many dots. -/
+  finite_dots : dots.Finite := by exact Set.finite_empty
+  /-- Each dot lies on a facet. -/
+  isFacetPoint : ∀ q ∈ dots, HasLocalModel carrier q facetModel := by exact fun _ h =&gt; h.elim</code></pre><details><summary>In English</summary><p>Let <code>K₀</code> and <code>K₁</code> be webs, and let <code>dots</code> be a set of points of ℝ × ℝ³, empty by default. A foam from <code>K₀</code> to <code>K₁</code> with dots <code>dots</code> is a compact subset <code>carrier</code> of [0, 1] × ℝ³ with the following properties. There is an ε &gt; 0 such that, for every point x of ℝ³, the point (t, x) lies in the foam exactly when x lies in <code>K₀</code> if 0 ≤ t &lt; ε, and exactly when x lies in <code>K₁</code> if 1 - ε &lt; t ≤ 1. At each point of the foam with time strictly between 0 and 1, some smooth local change of coordinates of ℝ × ℝ³ takes the point to the origin and the foam to one of three models. The first model is a plane. The second is three half-planes with a common boundary line, the product of the time line with three distinct rays from the origin in ℝ³. The third is the cone, in {0} × ℝ³, on six great-circle arcs joining four distinct points of the unit sphere in pairs, one arc for each pair. These arcs have length at most π and meet only at common ends. The set <code>dots</code> is finite, and at each of its points the foam has the plane as local model.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.DottedFoams.DottedCobordism.html#FurtherTheorems.DottedFoams.DottedFoam.ofFoam">A foam regarded as a foam with no dots</a> <code>FurtherTheorems.DottedFoams.DottedFoam.ofFoam</code></li><li><a href="../d/Canon.FurtherTheorems.DottedFoams.DottedFoam.html#FurtherTheorems.DottedFoams.DottedFoam">foam with dots between two webs</a> <code>FurtherTheorems.DottedFoams.DottedFoam</code></li></ul></details></section><section id="InstantonWeb.Foam.cylinder"><h2>Product (identity) foam on a web</h2><p class="lean">definition <code>InstantonWeb.Foam.cylinder</code></p><p>The cylinder <code>[0, 1] × K</code>.</p><dl><dt>See more</dt><dd><a href="../s/kronheimer-mrowka-tait-colorings-instanton.html">Kronheimer, Mrowka (2015)</a> p.3; standard</dd></dl><pre><code>def cylinder (K : Web) : Foam K K where
+  carrier := Icc 0 1 ×ˢ K.carrier
+  isCompact_carrier := isCompact_Icc.prod K.isCompact_carrier
+  subset_slab := prod_mono subset_rfl (subset_univ _)
+  exists_collar := ⟨1, one_pos, fun t x =&gt;
+    ⟨fun h0 h1 =&gt; ⟨fun h =&gt; h.2, fun h =&gt; ⟨⟨h0, h1.le⟩, h⟩⟩,
+      fun h0 h1 =&gt; ⟨fun h =&gt; h.2, fun h =&gt; ⟨⟨by linarith, h1⟩, h⟩⟩⟩⟩
+  model q hq h0 h1 := by
+    refine (K.hasFoamModel_line_prod q.1 hq.2).congr (isOpen_Ioo.prod isOpen_univ)
+      (V := Ioo (0 : ℝ) 1 ×ˢ univ) ⟨⟨h0, h1⟩, mem_univ _⟩ fun x hx =&gt; ?_
+    exact ⟨fun h =&gt; ⟨Ioo_subset_Icc_self hx.1, h⟩, fun h =&gt; h.2⟩</code></pre><details><summary>In English</summary><p>Argument. A <code>Web</code> K.</p><p>The cylinder on K is the <code>Foam</code> from K to K whose carrier is [0,1] × (carrier of K) ⊆ ℝ × ℝ³, the set of pairs (t, x) with 0 ≤ t ≤ 1 and x in the carrier of K. The collar condition is witnessed with ε = 1. The remaining foam conditions are supplied by proofs and add no data.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.DottedFoams.DottedFoam.html#FurtherTheorems.DottedFoams.DottedFoam.IsEdgeDot">cylinder on a web with one dot over a given edge</a> <code>FurtherTheorems.DottedFoams.DottedFoam.IsEdgeDot</code></li></ul></details></section><section id="InstantonWeb.Foam.stack"><h2>Vertical composition (stacking) of foams</h2><p class="lean">definition <code>InstantonWeb.Foam.stack</code></p><p>The composite <code>G ∘ F</code>: the foam <code>F</code> on <code>[0, 1/2]</code> and the foam <code>G</code> on <code>[1/2, 1]</code>, each rescaled to half the time.</p><dl><dt>See more</dt><dd><a href="../s/kronheimer-mrowka-tait-colorings-instanton.html">Kronheimer, Mrowka (2015)</a> p.3</dd></dl><details><summary>Lean code <span class="count">84 lines</span></summary><pre><code>def stack (G : Foam K₁ K₂) (F : Foam K₀ K₁) : Foam K₀ K₂ where
+  carrier := rescale 0 ⁻¹' F.carrier ∪ rescale 1 ⁻¹' G.carrier
+  isCompact_carrier :=
+    ((rescale 0).isCompact_preimage.2 F.isCompact_carrier).union
+      ((rescale 1).isCompact_preimage.2 G.isCompact_carrier)
+  subset_slab := by
+    rintro q (hq | hq)
+    · have := (F.subset_slab hq).1
+      rw [rescale_apply, mem_Icc] at this
+      exact ⟨⟨by linarith [this.1], by linarith [this.2]⟩, mem_univ _⟩
+    · have := (G.subset_slab hq).1
+      rw [rescale_apply, mem_Icc] at this
+      exact ⟨⟨by linarith [this.1], by linarith [this.2]⟩, mem_univ _⟩
+  exists_collar := by
+    obtain ⟨ε, hε, hF⟩ := F.exists_collar
+    obtain ⟨δ, hδ, hG⟩ := G.exists_collar
+    refine ⟨min (min ε δ) 1 / 2, by positivity, fun t x =&gt; ⟨fun h0 h1 =&gt; ?_, fun h0 h1 =&gt; ?_⟩⟩
+    · have e : min (min ε δ) 1 ≤ ε ∧ min (min ε δ) 1 ≤ 1 :=
+        ⟨(min_le_left _ _).trans (min_le_left _ _), min_le_right _ _⟩
+      simp only [mem_union, mem_preimage, rescale_apply]
+      constructor
+      · rintro (h | h)
+        · exact ((hF (2 * t + -0) x).1 (by linarith) (by linarith [e.1])).1 h
+        · linarith [(G.subset_slab h).1.1, e.2]
+      · exact fun h =&gt; Or.inl (((hF (2 * t + -0) x).1 (by linarith) (by linarith [e.1])).2 h)
+    · have e : min (min ε δ) 1 ≤ δ ∧ min (min ε δ) 1 ≤ 1 :=
+        ⟨(min_le_left _ _).trans (min_le_right _ _), min_le_right _ _⟩
+      simp only [mem_union, mem_preimage, rescale_apply]
+      constructor
+      · rintro (h | h)
+        · linarith [(F.subset_slab h).1.2, e.2]
+        · exact ((hG (2 * t + -1) x).2 (by linarith [e.1]) (by linarith)).1 h
+      · exact fun h =&gt; Or.inr (((hG (2 * t + -1) x).2 (by linarith [e.1]) (by linarith)).2 h)
+  model q hq h0 h1 := by
+    rcases lt_trichotomy q.1 (1 / 2) with hlt | heq | hgt
+    · have hF : q ∈ rescale 0 ⁻¹' F.carrier := by
+        refine hq.resolve_right fun h =&gt; ?_
+        linarith [(G.subset_slab h).1.1, rescale_apply 1 q ▸ (G.subset_slab h).1.1]
+      refine ((F.model _ hF (by rw [rescale_apply]; linarith)
+        (by rw [rescale_apply]; linarith)).rescale (c := 0) (p := q)).congr
+        (isOpen_Iio.prod isOpen_univ) (V := Iio (1 / 2 : ℝ) ×ˢ univ) ⟨hlt, mem_univ _⟩
+        fun x hx =&gt; ?_
+      refine ⟨Or.inl, fun h =&gt; h.resolve_right fun h' =&gt; ?_⟩
+      have e := (G.subset_slab h').1.1
+      rw [rescale_apply] at e
+      have : x.1 &lt; 1 / 2 := hx.1
+      linarith
+    · obtain ⟨ε, hε, hF⟩ := F.exists_collar
+      obtain ⟨δ, hδ, hG⟩ := G.exists_collar
+      set V : Set SpaceTime :=
+        Ioo (1 / 2 - min (min ε δ) 1 / 2) (1 / 2 + min (min ε δ) 1 / 2) ×ˢ univ
+      have hm : (0 : ℝ) &lt; min (min ε δ) 1 := by positivity
+      have hmε : min (min ε δ) 1 ≤ ε := (min_le_left _ _).trans (min_le_left _ _)
+      have hmδ : min (min ε δ) 1 ≤ δ := (min_le_left _ _).trans (min_le_right _ _)
+      have hm1 : min (min ε δ) 1 ≤ 1 := min_le_right _ _
+      have key : ∀ x ∈ V, x ∈ rescale 0 ⁻¹' F.carrier ∪ rescale 1 ⁻¹' G.carrier ↔
+          x.2 ∈ K₁.carrier := by
+        rintro ⟨t, y⟩ ⟨⟨ha, hb⟩, -⟩
+        simp only [mem_union, mem_preimage, rescale_apply]
+        constructor
+        · rintro (h | h)
+          · exact ((hF (2 * t + -0) y).2 (by linarith) (F.subset_slab h).1.2).1 h
+          · exact ((hG (2 * t + -1) y).1 (G.subset_slab h).1.1 (by linarith)).1 h
+        · intro h
+          rcases le_total t (1 / 2) with ht | ht
+          · exact Or.inl (((hF (2 * t + -0) y).2 (by linarith) (by linarith)).2 h)
+          · exact Or.inr (((hG (2 * t + -1) y).1 (by linarith) (by linarith)).2 h)
+      have hqV : q ∈ V := ⟨⟨by rw [heq]; linarith, by rw [heq]; linarith⟩, mem_univ _⟩
+      exact (K₁.hasFoamModel_line_prod q.1 ((key q hqV).1 hq)).congr
+        (isOpen_Ioo.prod isOpen_univ) hqV fun x hx =&gt; (key x hx).symm
+    · have hG : q ∈ rescale 1 ⁻¹' G.carrier := by
+        refine hq.resolve_left fun h =&gt; ?_
+        have e := (F.subset_slab h).1.2
+        rw [rescale_apply] at e
+        linarith
+      refine ((G.model _ hG (by rw [rescale_apply]; linarith)
+        (by rw [rescale_apply]; linarith)).rescale (c := 1) (p := q)).congr
+        (isOpen_Ioi.prod isOpen_univ) (V := Ioi (1 / 2 : ℝ) ×ˢ univ) ⟨hgt, mem_univ _⟩
+        fun x hx =&gt; ?_
+      refine ⟨Or.inr, fun h =&gt; h.resolve_left fun h' =&gt; ?_⟩
+      have e := (F.subset_slab h').1.2
+      rw [rescale_apply] at e
+      have : 1 / 2 &lt; x.1 := hx.1
+      linarith</code></pre></details><details><summary>In English</summary><p>Arguments. Implicit <code>Web</code>s K₀, K₁ and K₂; a <code>Foam</code> G from K₁ to K₂; and a <code>Foam</code> F from K₀ to K₁. G is the first explicit argument and F the second.</p><p>The result is a <code>Foam</code> from K₀ to K₂. For a real number c, the helper rescale<sub>c</sub> is the homeomorphism (t, x) ↦ (2t − c, x) of ℝ × ℝ³. The carrier of the result is the union of two sets:</p><ul><li>the preimage of carrier(F) under rescale<sub>0</sub>, namely {(t, x) : (2t, x) ∈ carrier(F)};</li><li>the preimage of carrier(G) under rescale<sub>1</sub>, namely {(t, x) : (2t − 1, x) ∈ carrier(G)}. Thus F is compressed into times [0, 1/2] and G into times [1/2, 1]. The two pieces meet at time 1/2, where both restrict to carrier(K₁) through their collars. The compactness, slab, collar and local-model conditions are supplied by proofs and add no data. The collar for the result uses min(min(ε, δ), 1)/2, where ε and δ are collar widths for F and G.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.FurtherTheorems.DottedFoams.DottedFoam.html#FurtherTheorems.DottedFoams.DottedFoam.stack">composition of foams with dots by stacking</a> <code>FurtherTheorems.DottedFoams.DottedFoam.stack</code></li></ul></details></section><section id="InstantonWeb.Foam.IsIsotopic"><h2>Isotopy of foams rel boundary</h2><p class="lean">definition <code>InstantonWeb.Foam.IsIsotopic</code></p><p>Two foams between the same webs are isotopic: a smooth family of diffeomorphisms of <code>[0, 1] × ℝ³</code>, each the identity on the boundary, starts at the identity and at time one carries the first foam onto the second.</p><dl><dt>See more</dt><dd><a href="../s/kronheimer-mrowka-tait-colorings-instanton.html">Kronheimer, Mrowka (2015)</a> p.27; standard</dd></dl><pre><code>def IsIsotopic (F F' : Foam K₀ K₁) : Prop :=
+  ∃ h k : ℝ × SpaceTime → SpaceTime, ContDiffOn ℝ ∞ h (univ ×ˢ slab) ∧
+    ContDiffOn ℝ ∞ k (univ ×ˢ slab) ∧
+    (∀ s, MapsTo (fun q =&gt; h (s, q)) slab slab ∧ MapsTo (fun q =&gt; k (s, q)) slab slab ∧
+      ∀ q ∈ slab, k (s, h (s, q)) = q ∧ h (s, k (s, q)) = q ∧
+        (q.1 = 0 ∨ q.1 = 1 → h (s, q) = q)) ∧
+    (∀ q ∈ slab, h (0, q) = q) ∧ (fun q =&gt; h (1, q)) '' F.carrier = F'.carrier</code></pre><details><summary>In English</summary><p>Arguments. Implicit <code>Web</code>s K₀ and K₁, and two <code>Foam</code>s F and F′ from K₀ to K₁. Let the slab be [0,1] × ℝ³ ⊆ ℝ × ℝ³.</p><p>F is isotopic to F′ when there exist maps h, k : ℝ × (ℝ × ℝ³) → ℝ × ℝ³ with the following properties. Write h<sub>s</sub> = h(s, ·) and k<sub>s</sub> = k(s, ·).</p><ul><li class="n">(1) Both h and k are <code>ContDiffOn</code> of order ∞ on the set ℝ × slab. This set is closed, not open.</li><li class="n">(2) For every real s (all of ℝ, not only s ∈ [0,1]):</li><li>h<sub>s</sub> and k<sub>s</sub> both map the slab into the slab;</li><li>for every q in the slab, k<sub>s</sub>(h<sub>s</sub>(q)) = q and h<sub>s</sub>(k<sub>s</sub>(q)) = q;</li><li>for every q in the slab whose time coordinate is 0 or 1, h<sub>s</sub>(q) = q.</li></ul><ul><li class="n">(3) h<sub>0</sub> is the identity on the slab.</li><li class="n">(4) The image of carrier(F) under h<sub>1</sub> equals carrier(F′).</li></ul><p>Not required:</p><ul><li>k is not required to fix the boundary slices; this follows only through being inverse to h there;</li><li>h is required to fix the time-0 and time-1 slices pointwise, not a neighbourhood of them;</li><li>no condition is placed on h<sub>s</sub> for s outside the intervals mentioned, beyond (1) and (2);</li><li>the smoothness is C<sup>∞</sup> on the closed set ℝ × slab, in the sense of <code>ContDiffOn</code>.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

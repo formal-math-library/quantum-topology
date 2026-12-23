@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Export.TQFT.ExistsBHMVTQFTOf.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Export.TQFT.ExistsBHMVTQFTOf.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Export/TQFT/ExistsBHMVTQFTOf/Statements.lean">Lean file</a></p><section id="Export.exists_bhmv_tqft_of"><h2>existence and properties of the field theory of theta<sub>p</sub></h2><p class="lean">statement <code>Export.exists_bhmv_tqft_of</code></p><p>The field theory of <code>θ<sub>p</sub></code>.</p><p>Let <code>p ≥ 3</code> and let <code>A</code> be a primitive root of unity of order <code>2p</code>.  Then:</p><ul><li>every closed weighted 3-manifold with a framed link has exactly one value of <code>θ<sub>p</sub></code>, and there is exactly one admissible invariant, <code>θ<sub>p</sub></code>;</li><li>every space <code>V<sub>p</sub>(S)</code> of the universal construction of <code>θ<sub>p</sub></code> has finite dimension;</li><li>these spaces carry a field theory with framed links in which the map of a bordism sends the vector of a filling to the vector of the glued filling, disjoint unions go to tensor products, and the vector of a closed manifold goes to its value of <code>θ<sub>p</sub></code>;</li><li>the skein module of a filling that is a handlebody maps onto <code>V<sub>p</sub>(S)</code> by <code>L ↦ [H, L]</code>;</li><li><code>V<sub>p</sub>(S)</code> has a sesquilinear form given by <code>θ<sub>p</sub></code> of the double.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-export-exists-bhmv-tqft-of</dd><dt>Convention</dt><dd>the surgery axiom is not a hypothesis, being a theorem about <code>θ<sub>p</sub></code>; weights and Lagrangians as in Walker's form; surfaces <code>empty</code> are surfaces without points; the further compatibilities of the field theory are taken to be the tensor, handlebody and form clauses.</dd></dl><details><summary>Lean code <span class="count">56 lines</span></summary><pre><code>theorem exists_bhmv_tqft_of (p : ℕ) (hp : 3 ≤ p) (A : ℂˣ)
+    (hA : IsPrimitiveRoot (A : ℂ) (2 * p)) :
+    (∀ (E E' : ExtendedSurface) [IsEmpty E.surface.carrier] [IsEmpty E'.surface.carrier]
+        (X : ExtendedBordismB E E') (L : Skein.FramedLink (𝓡∂ (2 + 1)) X.toBordismB.carrier),
+        ∃! z : ℂ, WRT.IsExtendedValue p A X L z) ∧
+    (∃! θ : LinkedClosedManifold → ℂ, IsAdmissibleInvariant p hp A hA θ) ∧
+    ∀ θ : LinkedClosedManifold → ℂ, IsAdmissibleInvariant p hp A hA θ →
+      (∀ S : ExtendedSurface, Module.Finite ℂ (invariantSpace θ S)) ∧
+      (∃ Z : ExtendedLinkTQFT (invariantSpace θ),
+        (∀ (S S' : ExtendedSurface) (W : ExtendedBordismB S S')
+            (LW : Skein.FramedLink (𝓡∂ (2 + 1)) W.toBordismB.carrier) (E : ExtendedSurface)
+            [IsEmpty E.surface.carrier] (M : ExtendedBordismB E S)
+            (LM : Skein.FramedLink (𝓡∂ (2 + 1)) M.toBordismB.carrier) (X : ExtendedBordismB E S')
+            (LX : Skein.FramedLink (𝓡∂ (2 + 1)) X.toBordismB.carrier)
+            (j₁ : M.toBordismB.carrier → X.toBordismB.carrier)
+            (j₂ : W.toBordismB.carrier → X.toBordismB.carrier),
+            M.IsGluing W X j₁ j₂ →
+            (LX : Set X.toBordismB.carrier) =
+              j₁ '' (LM : Set M.toBordismB.carrier) ∪ j₂ '' (LW : Set W.toBordismB.carrier) →
+            Z.linkMap W LW (invariantVector θ M LM) = invariantVector θ X LX) ∧
+        (∀ (S S' E E' : ExtendedSurface) [IsEmpty E.surface.carrier]
+            [IsEmpty E'.surface.carrier] (M : ExtendedBordismB E S)
+            (L : Skein.FramedLink (𝓡∂ (2 + 1)) M.toBordismB.carrier) (M' : ExtendedBordismB E' S')
+            (L' : Skein.FramedLink (𝓡∂ (2 + 1)) M'.toBordismB.carrier)
+            (L'' : Skein.FramedLink (𝓡∂ (2 + 1)) (M.sum M').toBordismB.carrier),
+            (L'' : Set (M.sum M').toBordismB.carrier) =
+              Sum.inl '' (L : Set M.toBordismB.carrier) ∪
+                Sum.inr '' (L' : Set M'.toBordismB.carrier) →
+            Z.tensor S S' (invariantVector θ M L ⊗ₜ[ℂ] invariantVector θ M' L') =
+              invariantVector θ (M.sum M') L'') ∧
+        ∀ (E : ExtendedSurface) [IsEmpty E.surface.carrier]
+          (X : ExtendedBordismB E ExtendedSurface.empty)
+          (L : Skein.FramedLink (𝓡∂ (2 + 1)) X.toBordismB.carrier),
+          Z.unit (invariantVector θ X L) = θ (LinkedClosedManifold.of X L)) ∧
+      (∀ (S E : ExtendedSurface) [IsEmpty E.surface.carrier] (H : ExtendedBordismB E S) (g : ℕ),
+        Nonempty (H.toBordismB.carrier ≃ₜ Manifold3.handlebody g) →
+        ∃ f : Skein.SkeinModule H.toBordismB.orientation ℂ A →ₗ[ℂ] invariantSpace θ S,
+          Function.Surjective f ∧
+          ∀ L : Skein.FramedLink (𝓡∂ (2 + 1)) H.toBordismB.carrier,
+            f (Skein.SkeinModule.mk H.toBordismB.orientation ℂ A L) = invariantVector θ H L) ∧
+      ∀ S : ExtendedSurface,
+        ∃ B : invariantSpace θ S →ₗ[ℂ] invariantSpace θ S →ₗ⋆[ℂ] ℂ,
+          ∀ (E₁ E₂ : ExtendedSurface) [IsEmpty E₁.surface.carrier] [IsEmpty E₂.surface.carrier]
+            (M₁ : ExtendedBordismB E₁ S)
+            (L₁ : Skein.FramedLink (𝓡∂ (2 + 1)) M₁.toBordismB.carrier)
+            (M₂ : ExtendedBordismB E₂ S)
+            (L₂ : Skein.FramedLink (𝓡∂ (2 + 1)) M₂.toBordismB.carrier)
+            (X : ExtendedBordismB E₁ E₂) (L : Skein.FramedLink (𝓡∂ (2 + 1)) X.toBordismB.carrier)
+            (j₁ : M₁.toBordismB.carrier → X.toBordismB.carrier)
+            (j₂ : M₂.toBordismB.carrier → X.toBordismB.carrier),
+            M₁.IsGluing M₂.reverse X j₁ j₂ →
+            (L : Set X.toBordismB.carrier) =
+              j₁ '' (L₁ : Set M₁.toBordismB.carrier) ∪ j₂ '' (L₂ : Set M₂.toBordismB.carrier) →
+            B (invariantVector θ M₁ L₁) (invariantVector θ M₂ L₂) =
+              θ (LinkedClosedManifold.of X L) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let p be a natural number with p at least 3. Let A be a nonzero complex number that is a primitive root of unity of order 2p. Call an extended surface empty if its underlying surface has no points. A filling of an extended surface S is an extended bordism (<code>ExtendedBordismB</code>) from an empty extended surface to S. All links below are framed links in the carriers of the bordisms. Then the following three statements hold.</p><p>First, let X be an extended bordism between two empty extended surfaces, and let L be a framed link in X. Then there is exactly one complex number z such that <code>WRT.IsExtendedValue p A X L z</code> holds.</p><p>Second, there is exactly one function θ from <code>LinkedClosedManifold</code> to the complex numbers that satisfies <code>IsAdmissibleInvariant</code> for p and A.</p><p>Third, every such function θ has the following properties. Here <code>invariantSpace θ S</code> is the complex vector space attached to θ and S, and <code>invariantVector θ M L</code> is the vector in it attached to a filling M of S with a framed link L.</p><ul><li class="n">(1) For every extended surface S, the space <code>invariantSpace θ S</code> is finite-dimensional over the complex numbers.</li></ul><ul><li class="n">(2) There is an <code>ExtendedLinkTQFT</code> structure Z on the spaces <code>invariantSpace θ</code> with the following three properties.</li></ul><p>(2a) Gluing: Let W be an extended bordism from S to S' with a framed link LW. Let M be a filling of S with a framed link LM, starting at an empty extended surface E. Let X be an extended bordism from the same E to S' with a framed link LX. Suppose that maps j₁ from M to X and j₂ from W to X exhibit X as a gluing of M and W in the sense of <code>IsGluing</code>. Suppose also that the underlying set of LX is the union of the image of LM under j₁ and the image of LW under j₂. Then <code>Z.linkMap W LW</code> sends the vector of (M, LM) to the vector of (X, LX).</p><p>(2b) Disjoint unions: Let M and M' be fillings of S and S' with framed links L and L'. Let L'' be a framed link in the sum of M and M' whose underlying set is the union of the copies of L and L'. Then <code>Z.tensor S S&#x27;</code> sends the tensor product of the vectors of (M, L) and (M', L') to the vector of the sum with L''.</p><p>(2c) Closed manifolds: Let X be a filling of <code>ExtendedSurface.empty</code> with a framed link L. Then <code>Z.unit</code> sends the vector of (X, L) to the value of θ at <code>LinkedClosedManifold.of X L</code>.</p><ul><li class="n">(3) Let H be a filling of an extended surface S, and let g be a natural number. Suppose that the carrier of H is homeomorphic to <code>Manifold3.handlebody g</code>. Then there is a surjective complex-linear map from the skein module of H, with complex coefficients and parameter A, to <code>invariantSpace θ S</code>. This map sends the class of each framed link L in H to the vector of (H, L).</li></ul><ul><li class="n">(4) For every extended surface S there is a form B on <code>invariantSpace θ S</code> with complex values. It is linear in the first variable and conjugate-linear in the second. It has the following property. Let M₁ and M₂ be fillings of S with framed links L₁ and L₂, starting at empty extended surfaces E₁ and E₂. Let X be an extended bordism from E₁ to E₂ with a framed link L. Suppose that maps j₁ from M₁ to X and j₂ from M₂ to X exhibit X as a gluing of M₁ and the reverse of M₂ in the sense of <code>IsGluing</code>. Suppose also that the underlying set of L is the union of the image of L₁ under j₁ and the image of L₂ under j₂. Then the value of B on the vectors of (M₁, L₁) and (M₂, L₂), in this order, is the value of θ at <code>LinkedClosedManifold.of X L</code>.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Bravyi–König bound on protected logical gates of local stabilizer codes</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>The Bravyi–König bound on protected logical gates of local stabilizer codes</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="bravyi-koenig-protected-gates-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> A logical gate of a quantum code is protected when it is carried out by a circuit of bounded depth whose gates have bounded range. The Bravyi–König bound restricts the protected gates of local stabilizer codes in terms of the dimension of the lattice. We present a complete statement of the bound in two forms. In the first, the code has one qubit at each site of a periodic lattice of dimension D, its generators have bounded diameter, and its distance tends to infinity with the lattice size. For all large lattices, the encoded gate of a code-preserving circuit of bounded depth and range lies in level D of the Clifford hierarchy. In the second, the lattice is a two-dimensional grid or torus with boundedly many qubits at each site. Under the same conditions on the generators, the distance and the circuit, the encoded gate lies in the Clifford group for all large lattices. The proof bounds the light cone of the circuit, colours the torus with D+1 colours so that each coloured region carries no nontrivial logical operator, even after thickening, and takes iterated commutators with logical Pauli operators.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><strong>The question.</strong> A stabilizer code stores logical qubits in a subspace of the state space of many physical qubits. Suppose that the physical qubits sit on a lattice and that the code is generated by operators of bounded diameter. A circuit of bounded depth, with gates of bounded range, may map the code space onto itself, and it then acts on the logical qubits by an encoded gate. Which encoded gates can arise in this way? The answer presented here is due to Bravyi and König (2013): the dimension of the lattice bounds the level of the Clifford hierarchy in which the encoded gate can lie. The statements below are readings of Theorem 1 of that work.</p>
+<p><strong>What is proved.</strong> There are two main results. Theorem A, which is <a class="own" href="#r-B987f9761">Theorem BZ 2.11</a>, treats a torus of any dimension \(D\ge1\) with one qubit at each site. If the distance of the code tends to infinity with the linear size \(L\), then for all large \(L\) the encoded gate of a code-preserving circuit of bounded depth and range lies in level \(D\) of the Clifford hierarchy. Theorem B, which is <a class="own" href="#r-Ba664bc6d">Theorem BZ 2.12</a>, treats dimension two. It allows a grid with boundary as well as a torus, and it allows boundedly many qubits at each site. Its conclusion is that the encoded gate lies in the Clifford group, defined as the normaliser of the Pauli group.</p>
+<p><strong>Relation to the literature.</strong> Both theorems are precise readings of the theorem of Bravyi and König (2013), and we claim no priority for them. The readings make the following choices.</p><ul><li>In Theorem A, a topological stabilizer code is read as a family of qubit codes on the periodic lattice \((\mathbb Z/L)^D\), with generators of range \(r\) and with distance tending to infinity. Constant depth means that the depth and the range are fixed while \(L\) grows. The conclusion holds beyond a threshold \(L_0\).</li><li>Theorem A allows \(D\ge1\), whereas the source has \(D\ge2\). The case \(D=1\) adds nothing for large \(L\): by a bound of Bravyi and Terhal (2009), the distance of a local stabilizer code on a one-dimensional lattice stays bounded.</li><li>The levels of the hierarchy allow phases. They are taken in a basis of the code for which encoded Pauli operators are physical Pauli operators.</li><li>Theorem B is the case \(D=2\) of Theorem 1 of the source. As in the source, the codes have local generators and a growing distance. The source has one qubit at each site, and Theorem B allows boundedly many.</li><li>The source also covers circuits that map one code to another, and it indicates how large the depth and the ranges may be relative to the distance. Neither extension is treated here.</li></ul><p>The source gives its argument in detail for \(D=2\) and sketches it for larger \(D\). The proof here follows the same induction, with four changes. The coloured regions come from shifted cuts of the coordinates, not from a triangulation. Bounds on the supports of conjugated operators replace the removal of gates outside a light cone. The induction starts from the circuit \(U\) itself, not from \(UPU^{\dagger}\) with \(P\) a logical Pauli operator. Only one code is involved. The second and third changes follow Pastawski and Yoshida (2015), who derive the bound again in every dimension in <em>Fault-tolerant logical gates in quantum error-correcting codes</em>. So does the choice, made in Section 6, to let the levels of gates start from the scalars.</p><p>Theorem A is narrower than Theorem B in its layout, since it has one qubit at each site. It is stated on a torus, but it also applies to codes and circuits that are local on a grid with boundary, because the cyclic distance is at most the grid distance. Neither theorem says anything about lattices below the threshold.</p>
+<p><strong>Strategy.</strong> The argument has three stages, and the first two prepare the third.</p><ol><li><em>Light cones.</em> A circuit of depth \(t\) and range \(w\) spreads the support of an operator by at most \(tw\), by <a class="own" href="#r-Bc0d9b377">Lemma BZ 1.11</a>. So its commutator with an operator \(P\) is supported near the support of \(P\), under the hypotheses of <a class="own" href="#r-Bf349157a">Lemma BZ 1.10</a>.</li><li><em>Coloured regions.</em> The torus is coloured with \(D+1\) colours so that each colour class, even after thickening, is organised into separated cells of bounded size, by <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a>. On a region without nontrivial logical operators, a code-preserving unitary encodes to a scalar, by <a class="own" href="#r-Ba75aa21f">Lemma BZ 1.1</a>.</li><li><em>Iterated commutators.</em> An induction over the colours, <a class="own" href="#r-B6195e021">Proposition BZ 1.2</a>, places the encoded gate in a prescribed sequence of levels. Its form on the torus is <a class="own" href="#r-B0c5e1f50">Proposition BZ 1.3</a>.</li></ol><p>Informally, each commutator with a logical Pauli operator removes one colour from the support of the gate. After \(D\) commutators one colour is left, and what remains acts on the code as a scalar.</p>
+<p><strong>Organisation.</strong> Section 2 fixes the conventions. Section 3 states the two main results, with remarks on their hypotheses. Sections 4, 5 and 6 outline the three stages of the formal proof, and Section 6 also outlines how the main results are deduced. Section 7 is a guide to the two papers that carry out the work, <a class="ext" href="../index.html#paper-bz-commutators">[1]</a> and <a class="ext" href="../index.html#paper-bz-bound">[2]</a>. A few intermediate steps have no numbered statement of their own. Where a proof rests on such a step, we describe what it gives and say that it is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>Throughout, \(\iota\) is a finite set of physical qubits and \(\kappa\) is a finite set of logical qubits. We write \(\mathrm{Fin}\,n=\{0,\dots,n-1\}\), and we replace the index set \(\mathrm{Fin}\,k\) by \(k\) in the notation. The group of unitaries on a space \(\mathcal H\) is \(\mathrm U(\mathcal H)\), and \(\mathbf 1\) is the identity operator. Natural numbers include \(0\). A distance function on qubits is a function on pairs of qubits with values in \(\mathbb N\). It need not be a metric, and any further property is stated where it is needed.</p><p>We begin with operators and codes.</p>
+<div class="recall"><p>The <em>qubit space</em> \(\mathcal H_\iota\) is the space of complex-valued functions on the bit strings \(\iota\to\mathbb Z/2\), with the basis states \(|x\rangle\) orthonormal. For \(\iota=\mathrm{Fin}\,n\) it is written \(\mathcal H_n\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 21; <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 2; <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 26.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4e004772">[1, Definition BZ 1.7]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type. The <em>qubit space</em> \(\mathcal H_\iota\) is the Euclidean space of complex-valued functions on the bit strings \(x\colon\iota\to\mathbb Z/2\).</p>
+<p>The basis states \(|x\rangle\), one for each bit string \(x\), are orthonormal. Each vector is the function of its coefficients on the bit strings. For \(\iota=\mathrm{Fin}\,n\) the space is written \(\mathcal H_n\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.QubitSpace</code> <span class="loc">Canon/Quantum/QubitSpace.lean:19–30</span></summary><pre><code>/-- The Hilbert space of a register of qubits indexed by a finite type `ι`, one qubit for each
+`i : ι`: the tensor product of one copy of `ℂ²` for each `i`, written in its product basis. A bit
+string `x : ι → ZMod 2` is a basis state, and a vector is the function of its coefficients on the
+bit strings, with the inner product for which the basis states are orthonormal. For `n` qubits
+the dimension is `2 ^ n`. When the qubits sit on the edges of a graph or of a cell decomposition
+of a surface, `ι` is the set of edges and the basis states are the labellings of the edges by
+`0` and `1`.
+
+See more: rowell-wang-math-tqc p.21 ; rowell-wang-math-tqc p.2 ; rowell-wang-math-tqc p.26
+Convention: the qubits are indexed by any finite type, `n` qubits being the case `Fin n`; the factor of each qubit has its preferred basis labelled by `ZMod 2`; a vector is given by its coefficients in the basis of bit strings. -/
+abbrev QubitSpace (ι : Type*) [Fintype ι] : Type _ :=
+  EuclideanSpace ℂ (ι → ZMod 2)</code></pre></details></div>
+<div class="recall"><p>An operator \(O\) on \(\mathcal H_\iota\) is <em>supported on</em> a finite set \(A\) of qubits when \(O=M_A\otimes\mathbf 1\) for some matrix \(M\) indexed by the bit strings on \(A\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4558aedc">[1, Definition BZ 1.6]</a></summary><div class="stmt exact"><p>Let \(A\) be a finite set of qubits and let \(O\) be an operator on \(\mathcal H_\iota\). The operator \(O\) is <em>supported on</em> \(A\) when there is a matrix \(M\) indexed by the bit strings on \(A\) with \(O=M_A\otimes\mathbf 1\). Here \(M_A\otimes\mathbf 1\) is the operator of <a class="ext" href="../index.html#Bd1f56070">[1, Definition BZ 1.5]</a>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.SupportedOn</code> <span class="loc">Canon/Quantum/LocalOperator.lean:27–32</span></summary><pre><code>/-- An operator `O` on a register of qubits indexed by `ι` is supported on the finite set `S` of
+qubits when it is of the form `A ⊗ Id` for an operator `A` on the qubits in `S`, that is, when it
+acts as the identity on all the qubits outside `S`. -/
+def SupportedOn (S : Finset ι)
+    (O : EuclideanSpace ℂ (ι → ZMod 2) →L[ℂ] EuclideanSpace ℂ (ι → ZMod 2)) : Prop :=
+  ∃ A : Matrix (S → ZMod 2) (S → ZMod 2) ℂ, O = localOp S A</code></pre></details></div>
+<div class="recall"><p>The <em>support</em> \(\operatorname{supp}(O)\) is the set of sites that lie in every finite set \(A\) for which \(O\) has the form \(M_A\otimes\mathbf 1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-rowell-wang-math-tqc">Rowell and Wang (2018)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B825241fc">[1, Definition BZ 1.17]</a></summary><div class="stmt exact"><p>In the setting of the extension <a class="ext" href="../index.html#Bbfa36622">[1, Definition BZ 1.16]</a>, let \(O\) be an operator on \(\mathcal H\). The <em>support</em> \(\operatorname{supp}(O)\) of \(O\) is a set of sites.</p>
+<p>A site \(x\in X\) belongs to \(\operatorname{supp}(O)\) when the following holds. For every finite set \(A\subseteq X\) for which some matrix \(M\) satisfies \(O=M_A\otimes\mathbf 1\), the site \(x\) lies in \(A\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.support</code> <span class="loc">Canon/Quantum/SiteOperator.lean:37–47</span></summary><pre><code>/-- The support of an operator `O` on a system with sites `X` and basis states `L x` at the site
+`x`: the set of the sites that belong to every set `S` of sites for which `O` is of the form
+`A ⊗ Id`, with an operator `A` on the tensor factors in `S` and the identity on the others. It is
+the smallest such set: the operator acts only on the tensor factors in its support, and it is
+of the form `A ⊗ Id` for a set `S` of sites exactly when `S` contains its support. A multiple of
+the identity has empty support.
+
+See more: rowell-wang-math-tqc p.30
+Convention: an operator is supported on a set S of sites when it is A ⊗ Id for an operator A on the tensor factors in S; its support is the smallest such set. -/
+def support (O : EuclideanSpace ℂ (∀ x, L x) →L[ℂ] EuclideanSpace ℂ (∀ x, L x)) : Set X :=
+  {x | ∀ S : Finset X, (∃ A : Matrix (∀ i : S, L i) (∀ i : S, L i) ℂ, O = localOpOn S A) → x ∈ S}</code></pre></details></div>
+<div class="recall"><p>The <em>Pauli group</em> \(\mathcal P_\iota\) consists of the unitaries \(i^{a}X(x)Z(z)\) with \(a\in\mathbb N\) and bit strings \(x,z\). Here \(X(x)\) and \(Z(z)\) are the strings of <a class="ext" href="../index.html#Bb1a200a4">[1, Definition BZ 1.14]</a> and <a class="ext" href="../index.html#B6481cbbe">[1, Definition BZ 1.15]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4ad248dc">[1, Definition BZ 1.18]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. The <em>Pauli group</em> \(\mathcal P_\iota\) is a subgroup of \(\mathrm U(\mathcal H_\iota)\). It consists of the unitaries \(P\) for which the following holds.</p>
+<p>There are a natural number \(a\) and bit strings \(x,z\colon\iota\to\mathbb Z/2\) with \(P=i^{a}X(x)Z(z)\). Here \(X(x)\) and \(Z(z)\) are the strings <a class="ext" href="../index.html#Bb1a200a4">[1, Definition BZ 1.14]</a> and <a class="ext" href="../index.html#B6481cbbe">[1, Definition BZ 1.15]</a>.</p>
+<p>The definition includes proofs that this set contains the identity and is closed under products and inverses.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.pauliGroup</code> <span class="loc">Canon/Quantum/Stabilizer.lean:32–51</span></summary><pre><code>variable (ι) in
+/-- The Pauli group of the register of qubits indexed by `ι`: the group of the unitary operators
+`i ^ a • X(x) Z(z)`, where `X(x)` is the product of the `σˣ` on the qubits `j` with `x j = 1` and
+`Z(z)` that of the `σᶻ` on the qubits with `z j = 1`. Since `σʸ = i σˣ σᶻ`, these are the operators
+`λ P₁ ⊗ … ⊗ Pₙ` with `λ ∈ {1, i, -1, -i}` and each `Pⱼ` one of `I, σˣ, σʸ, σᶻ`: the subgroup
+generated by `i I` and all `σˣ` and `σᶻ` on single qubits.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+def pauliGroup : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) where
+  carrier := {P | ∃ (a : ℕ) (x z : ι → ZMod 2),
+    (P : QubitSpace ι →L[ℂ] QubitSpace ι) = Complex.I ^ a • (pauliXString x * pauliZString z)}
+  one_mem' := ⟨0, 0, 0, by simp [pauliXString_zero, pauliZString_zero]⟩
+  mul_mem' := by
+    rintro P P' ⟨a, x, z, hP⟩ ⟨a', x', z', hP'⟩
+    obtain ⟨b, hb⟩ := exists_I_pow_smul_pauliString_mul a a' x z x' z'
+    exact ⟨b, x + x', z + z', by rw [Submonoid.coe_mul, hP, hP', hb]⟩
+  inv_mem' := by
+    rintro P ⟨a, x, z, hP⟩
+    obtain ⟨b, hb⟩ := exists_star_I_pow_smul_pauliString a x z
+    exact ⟨b, x, z, by rw [← Unitary.star_eq_inv, Unitary.coe_star, hP, hb]⟩</code></pre></details></div>
+<div class="recall"><p>A subgroup \(S\) of \(\mathrm U(\mathcal H_\iota)\) is a <em>stabilizer group</em> when it is contained in \(\mathcal P_\iota\), is commutative, and does not contain \(-\mathbf 1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Badda2e67">[1, Definition BZ 1.20]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type and let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\). The subgroup \(S\) is a <em>stabilizer group</em> when three conditions hold.</p>
+<ol><li>\(S\) is contained in the Pauli group \(\mathcal P_\iota\) of <a class="ext" href="../index.html#B4ad248dc">[1, Definition BZ 1.18]</a>.</li>
+<li>Any two elements \(s,s'\) of \(S\) commute, that is, \(ss'=s's\).</li>
+<li>The operator \(-1\) is not an element of \(S\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Quantum.IsStabilizerGroup</code> <span class="loc">Canon/Quantum/Stabilizer.lean:62–72</span></summary><pre><code>/-- A stabilizer group on a register of qubits: a group of Pauli operators that is abelian and does
+not contain `-I`.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+structure IsStabilizerGroup (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) : Prop where
+  /-- The elements are Pauli operators. -/
+  le_pauliGroup : S ≤ pauliGroup ι
+  /-- Any two elements commute. -/
+  commute : ∀ s ∈ S, ∀ t ∈ S, Commute s t
+  /-- The operator `-I` is not an element. -/
+  neg_one_notMem : (-1 : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) ∉ S</code></pre></details></div>
+<div class="recall"><p>The <em>code space</em> \(\mathcal C_S\) is the space of vectors \(\psi\in\mathcal H_\iota\) with \(s\psi=\psi\) for every \(s\in S\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc32e6fa0">[1, Definition BZ 1.21]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type and let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\). The <em>code space</em> \(\mathcal C_S\) of \(S\) is a subspace of \(\mathcal H_\iota\). It consists of the vectors \(\psi\) with \(s\psi=\psi\) for every \(s\in S\).</p>
+<p>The definition makes sense for every subgroup \(S\), not only for a stabilizer group.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.stabilizerCodeSpace</code> <span class="loc">Canon/Quantum/Stabilizer.lean:74–82</span></summary><pre><code>/-- The code space of a stabilizer group `S`: the subspace of the vectors `ψ` with `s ψ = ψ` for
+every `s` in `S`, the joint eigenspace of eigenvalue `1`. The formula is kept for every group of
+unitary operators.
+
+See more: bravyi-terhal-no-go-theorem p.3 -/
+noncomputable def stabilizerCodeSpace (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) :
+    Submodule ℂ (QubitSpace ι) :=
+  ⨅ s ∈ S, Module.End.eigenspace
+    ((s : QubitSpace ι →L[ℂ] QubitSpace ι) : QubitSpace ι →ₗ[ℂ] QubitSpace ι) 1</code></pre></details></div>
+<div class="recall"><p>The <em>distance</em> \(d(S)\in\mathbb N\cup\{\infty\}\) is the infimum of the weights of the nontrivial logical operators of \(S\). It is \(\infty\) when there are none. Weights are those of <a class="ext" href="../index.html#B110a79df">[1, Definition BZ 1.19]</a>, and nontrivial logical operators are those of <a class="ext" href="../index.html#B45effc4d">[1, Definition BZ 1.22]</a>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-terhal-no-go-theorem">Bravyi and Terhal (2009)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bea9a7152">[1, Definition BZ 1.23]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type and let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\). The <em>distance</em> \(d(S)\) of \(S\) is an element of \(\mathbb N\cup\{\infty\}\). It is the infimum of the weights \(|P|\), taken over all nontrivial logical operators \(P\) of \(S\).</p>
+<p>The weight is that of <a class="ext" href="../index.html#B110a79df">[1, Definition BZ 1.19]</a> and the operators are those of <a class="ext" href="../index.html#B45effc4d">[1, Definition BZ 1.22]</a>. If \(S\) has no nontrivial logical operator, the infimum is \(\infty\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.stabilizerDistance</code> <span class="loc">Canon/Quantum/Stabilizer.lean:96–103</span></summary><pre><code>/-- The distance of the stabilizer code of `S`: the least weight of a nontrivial logical operator.
+
+See more: bravyi-terhal-no-go-theorem p.4
+Convention: the distance is `⊤` when there is no nontrivial logical operator, that is, when the code encodes no qubit. -/
+noncomputable def stabilizerDistance
+    (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))) : ℕ∞ :=
+  ⨅ (P : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) (_ : IsNontrivialLogical S P),
+    (weight (P : QubitSpace ι →L[ℂ] QubitSpace ι) : ℕ∞)</code></pre></details></div>
+<p>We call a finite set of qubits <em>correctable</em> for \(S\) when no nontrivial logical operator of \(S\) is supported on it.</p><p>Next come the lattices and the circuits. For \(u\in\mathbb Z/L\) we write \(\lVert u\rVert_L\) for the absolute value of the integer of least absolute value in the class \(u\).</p>
+<div class="recall"><p>The <em>cyclic distance</em> of two sites \(a,b\) of the torus \((\mathbb Z/L)^D\) is \(d_{\mathbb T}(a,b)=\max_i\lVert a_i-b_i\rVert_L\), with the value \(0\) when \(D=0\).</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba2496970">[2, Definition BZ 2.1]</a></summary><div class="stmt exact"><p>Let \(D\) and \(L\) be natural numbers and let \(a,b\colon\mathrm{Fin}\,D\to\mathbb Z/L\) be two sites of the torus \((\mathbb Z/L)^D\). For \(u\in\mathbb Z/L\), write \(\lVert u\rVert_L\) for the absolute value of the integer of least absolute value in the class \(u\).</p>
+<p>The <em>cyclic distance</em> \(d_{\mathbb T}(a,b)\) is the maximum over \(i\in\{0,\dots,D-1\}\) of \(\lVert a_i-b_i\rVert_L\). The maximum over an empty set is \(0\), so the distance is \(0\) when \(D=0\). For \(L=0\) the class is an integer and \(\lVert u\rVert_L=|u|\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.torusDist</code> <span class="loc">Canon/Quantum/LatticeDist.lean:22–29</span></summary><pre><code>/-- The cyclic `ℓ∞` distance between two sites of the discrete torus `(ℤ/Lℤ)^D`: the largest, over
+the `D` coordinates, of the distance between the two coordinates around the cycle of length `L`,
+that is, of the least absolute value of an integer in the class of their difference modulo `L`.
+
+See more: standard textbooks
+Convention: for `L = 0` the torus is the lattice `ℤ^D` with its `ℓ∞` distance; for `D = 0` the distance is `0`. -/
+def torusDist (a b : Fin D → ZMod L) : ℕ :=
+  Finset.univ.sup fun i =&gt; (a i - b i).valMinAbs.natAbs</code></pre></details></div>
+<div class="recall"><p>The <em>grid distance</em> of two sites \(a,b\) of \(\{0,\dots,L-1\}^D\) is \(d_{\mathrm{grid}}(a,b)=\max_i|a_i-b_i|\), with the same convention for \(D=0\).</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B7405517a">[2, Definition BZ 2.2]</a></summary><div class="stmt exact"><p>Let \(D\) and \(L\) be natural numbers and let \(a,b\colon\mathrm{Fin}\,D\to\mathrm{Fin}\,L\) be two sites of the grid \(\{0,\dots,L-1\}^D\). The <em>grid distance</em> \(d_{\mathrm{grid}}(a,b)\) is the maximum over \(i\in\{0,\dots,D-1\}\) of \(|a_i-b_i|\).</p>
+<p>Here \(|a_i-b_i|\) is the absolute difference of the two natural numbers. The maximum over an empty set is \(0\), so the distance is \(0\) when \(D=0\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.gridDist</code> <span class="loc">Canon/Quantum/LatticeDist.lean:31–37</span></summary><pre><code>/-- The `ℓ∞` distance between two sites of the grid `{0, …, L - 1}^D` with open boundary: the
+largest, over the `D` coordinates, of the absolute difference of the two coordinates.
+
+See more: standard textbooks
+Convention: the coordinates of a grid of linear size `L` run from `0` to `L - 1`; for `D = 0` the distance is `0`. -/
+def gridDist (a b : Fin D → Fin L) : ℕ :=
+  Finset.univ.sup fun i =&gt; Nat.dist (a i) (b i)</code></pre></details></div>
+<div class="recall"><p>A unitary is a <em>layer</em> of range at most \(w\) for a distance function \(d\) when it is a product \(g_1\cdots g_m\) of unitaries supported on pairwise disjoint finite sets \(A_1,\dots,A_m\), where any two qubits \(a,b\) of the same set satisfy \(d(a,b)\le w\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0701e109">[2, Definition BZ 2.3]</a></summary><div class="stmt exact"><p>Let \(d\) be a function on pairs of qubits with values in \(\mathbb N\), let \(w\) be a natural number, and let \(U\) be a unitary on \(\mathcal H_\iota\). The unitary \(U\) is a <em>layer</em> of range at most \(w\) when the following data exist.</p>
+<p>There are a natural number \(m\), unitaries \(g_1,\dots,g_m\) on \(\mathcal H_\iota\), and finite sets \(A_1,\dots,A_m\) of qubits. The sets \(A_i\) and \(A_j\) are disjoint whenever \(i\ne j\).</p>
+<p>Each \(g_j\) is supported on \(A_j\), in the sense of <a class="ext" href="../index.html#B4558aedc">[1, Definition BZ 1.6]</a>. For every \(j\) and all \(a,b\in A_j\) we have \(d(a,b)\le w\). Finally \(U=g_1g_2\cdots g_m\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsCircuitLayer</code> <span class="loc">Canon/Quantum/LocalCircuit.lean:22–31</span></summary><pre><code>/-- One layer of a circuit whose gates have range at most `w`: a product of unitary operators, each
+supported on a set of qubits of diameter at most `w`, these sets being pairwise disjoint, so that
+the factors commute and the product is their tensor product. -/
+def IsCircuitLayer (dist : ι → ι → ℕ) (w : ℕ)
+    (U : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : Prop :=
+  ∃ (m : ℕ) (g : Fin m → unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) (A : Fin m → Finset ι),
+    Pairwise (fun i j =&gt; Disjoint (A i) (A j)) ∧
+      (∀ i, SupportedOn (A i) (g i : QubitSpace ι →L[ℂ] QubitSpace ι)) ∧
+      (∀ i, ∀ a ∈ A i, ∀ b ∈ A i, dist a b ≤ w) ∧
+      U = (List.ofFn g).prod</code></pre></details></div>
+<div class="recall"><p>A unitary \(U\) is a <em>circuit</em> of depth at most \(t\) and range at most \(w\) for \(d\) when \(U=\ell_t\cdots\ell_1\) with layers \(\ell_j\) of range at most \(w\). A layer may be the identity, so both numbers are upper bounds.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-konig-classification-topologically-protected">Bravyi and König (2013)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B4bd45107">[2, Definition BZ 2.4]</a></summary><div class="stmt exact"><p>Let \(d\) be a function on pairs of qubits with values in \(\mathbb N\), let \(w\) and \(t\) be natural numbers. Let \(U\) be a unitary on \(\mathcal H_\iota\), where \(\iota\) is a finite type. The unitary \(U\) is a <em>circuit</em> of depth at most \(t\) and range at most \(w\) for \(d\) when the following holds. A layer may be the identity, so depth and range are upper bounds.</p>
+<p>There are unitaries \(\ell_1,\dots,\ell_t\) on \(\mathcal H_\iota\) such that each \(\ell_j\) is a layer of range at most \(w\) for \(d\), in the sense of <a class="ext" href="../index.html#B0701e109">[2, Definition BZ 2.3]</a>. Moreover \(U=\ell_t\ell_{t-1}\cdots\ell_1\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.IsLocalCircuit</code> <span class="loc">Canon/Quantum/LocalCircuit.lean:33–44</span></summary><pre><code>/-- The unitary operator `U` on a register of qubits is implemented by a circuit of depth `t` with
+gates of range `w`, for the function `dist` that gives the distance between two qubits: it is a
+product `U = V_t ⋯ V_1` of `t` layers, the layer `V_1` acting first, each layer being a tensor
+product of unitary operators that act on pairwise disjoint sets of qubits of diameter at most `w`.
+A layer may be the identity, so a circuit of smaller depth counts, and so do gates of smaller range.
+
+See more: bravyi-konig-classification-topologically-protected p.3
+Convention: depth and range are upper bounds; the gates are any unitary operators; the range of a gate is the largest distance between two of the qubits of a set that it acts on. -/
+def IsLocalCircuit (dist : ι → ι → ℕ) (w t : ℕ)
+    (U : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) : Prop :=
+  ∃ V : Fin t → unitary (QubitSpace ι →L[ℂ] QubitSpace ι),
+    (∀ j, IsCircuitLayer dist w (V j)) ∧ U = (List.ofFn V).reverse.prod</code></pre></details></div>
+<p>The proof also uses the neighbourhood \(N_\rho(A)\) of radius \(\rho\) of a set \(A\), defined in <a class="ext" href="../index.html#Bbbaf8cbf">[1, Definition BZ 1.8]</a>, and the notion of a unitary or operator that <em>spreads operators by at most</em> \(\rho\), defined in <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>. The second notion means that, whenever an operator \(P\) is supported on a set \(B\), both \(KPK^{\dagger}\) and \(K^{\dagger}PK\) are supported on \(N_\rho(B)\). The proof of <a class="own" href="#r-Bf349157a">Lemma BZ 1.10</a> uses the first of these. Both are needed in <a class="own" href="#r-B6195e021">Proposition BZ 1.2</a>, to bound how far a commutator spreads operators.</p><p>Finally we recall how a physical unitary acts on the logical qubits, and the classes of logical gates in the main results.</p>
+<div class="recall"><p>For a subspace \(C\) of \(\mathcal H_\iota\), the <em>preserver subgroup</em> \(\mathrm U(\mathcal H_\iota)_C\) is the group of unitaries \(U\) with \(U\psi\in C\) for every \(\psi\in C\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality and let \(C\) be a subspace of \(\mathcal H_\iota\). The <em>preserver subgroup</em> \(\mathrm U(\mathcal H_\iota)_C\) is a subgroup of \(\mathrm U(\mathcal H_\iota)\). It consists of the unitaries \(U\) with \(U\psi\in C\) for every \(\psi\in C\).</p>
+<p>The definition includes proofs that the identity belongs to this set and that the set is closed under products and inverses. The proof for inverses uses the finite dimension of \(\mathcal H_\iota\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.preserverSubgroup</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Encoded.lean:22–44</span></summary><pre><code>/-- The group of the unitaries that map the subspace `C` into itself; as the space is finite
+dimensional they map it onto itself. -/
+def preserverSubgroup (C : Submodule ℂ (QubitSpace ι)) :
+    Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) where
+  carrier := {U | ∀ ψ ∈ C, (U : QubitSpace ι →L[ℂ] QubitSpace ι) ψ ∈ C}
+  one_mem' := fun ψ hψ =&gt; by simpa using hψ
+  mul_mem' := fun {U U'} hU hU' ψ hψ =&gt; by
+    simpa using hU _ (hU' ψ hψ)
+  inv_mem' := fun {U} hU ψ hψ =&gt; by
+    have hid : ∀ φ, ((U⁻¹ : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :
+        QubitSpace ι →L[ℂ] QubitSpace ι) ((U : QubitSpace ι →L[ℂ] QubitSpace ι) φ) = φ := fun φ =&gt;
+      congrArg (fun W : unitary (QubitSpace ι →L[ℂ] QubitSpace ι) =&gt;
+        (W : QubitSpace ι →L[ℂ] QubitSpace ι) φ) (inv_mul_cancel U)
+    set f := ((U : QubitSpace ι →L[ℂ] QubitSpace ι) : QubitSpace ι →ₗ[ℂ] QubitSpace ι)
+    have hinj : Function.Injective f := Function.LeftInverse.injective hid
+    have hmap : C.map f = C := Submodule.eq_of_le_of_finrank_le
+      (Submodule.map_le_iff_le_comap.mpr hU)
+      (Submodule.equivMapOfInjective f hinj C).finrank_eq.le
+    rw [← hmap] at hψ
+    obtain ⟨φ, hφ, rfl⟩ := hψ
+    change ((U⁻¹ : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :
+      QubitSpace ι →L[ℂ] QubitSpace ι) ((U : QubitSpace ι →L[ℂ] QubitSpace ι) φ) ∈ C
+    rwa [hid]</code></pre></details></div>
+<div class="recall"><p>Let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry with image \(C\). The <em>encoded gate</em> of \(U\in\mathrm U(\mathcal H_\iota)_C\) is \(V^{\dagger}UV\). It is unitary, and \(U\mapsto V^{\dagger}UV\) is a group homomorphism to \(\mathrm U(\mathcal H_\kappa)\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a></summary><div class="stmt exact"><p>Let \(\iota\) and \(\kappa\) be finite types with decidable equality. Let \(C\) be a subspace of \(\mathcal H_\iota\) and let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry whose image equals \(C\).</p>
+<p>The <em>encoded gate homomorphism</em> is the group homomorphism from \(\mathrm U(\mathcal H_\iota)_C\), the group of <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a>, to \(\mathrm U(\mathcal H_\kappa)\). It sends \(U\) to \(V^{\dagger}UV\), the composite of \(V\), then \(U\), then the adjoint \(V^{\dagger}\) of \(V\).</p>
+<p>The definition includes proofs that \(V^{\dagger}UV\) is unitary, that the identity goes to the identity, and that products go to products.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.encodeHom</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Encoded.lean:63–92</span></summary><pre><code>/-- The homomorphism sending a unitary that preserves the image `C` of an isometry `V` to the
+encoded unitary `V† U V`. -/
+noncomputable def encodeHom :
+    preserverSubgroup C →* unitary (QubitSpace κ →L[ℂ] QubitSpace κ) :=
+  have key : ∀ U : preserverSubgroup C,
+      ∀ x, V ((V.toContinuousLinearMap.adjoint ∘L
+        ((U.1 : QubitSpace ι →L[ℂ] QubitSpace ι) ∘L V.toContinuousLinearMap)) x) =
+          (U.1 : QubitSpace ι →L[ℂ] QubitSpace ι) (V x) := fun U =&gt; apply_adjoint_comp V hV U.2
+  let f : preserverSubgroup C → (QubitSpace κ →L[ℂ] QubitSpace κ) := fun U =&gt;
+    V.toContinuousLinearMap.adjoint ∘L
+      ((U.1 : QubitSpace ι →L[ℂ] QubitSpace ι) ∘L V.toContinuousLinearMap)
+  have hmul : ∀ U U', f (U * U') = f U * f U' := fun U U' =&gt; by
+    ext1 x
+    apply V.injective
+    rw [key, mul_apply_eq_comp, key, key]
+    rfl
+  have hone : f 1 = 1 := by
+    ext1 x
+    apply V.injective
+    rw [key]
+    rfl
+  have hstar : ∀ U, star (f U) = f U⁻¹ := fun U =&gt; by
+    simp only [f, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_comp,
+      ContinuousLinearMap.adjoint_adjoint, Subgroup.coe_inv, ← Unitary.star_eq_inv,
+      Unitary.coe_star, ContinuousLinearMap.comp_assoc]
+  { toFun := fun U =&gt; ⟨f U, by
+      rw [Unitary.mem_iff, hstar, ← hmul, ← hmul, inv_mul_cancel, mul_inv_cancel, hone]
+      exact ⟨rfl, rfl⟩⟩
+    map_one' := Subtype.ext hone
+    map_mul' := fun U U' =&gt; Subtype.ext (hmul U U') }</code></pre></details></div>
+<div class="recall"><p>A linear isometry \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) is an <em>encoding</em> of \(S\) when \(S\) is a stabilizer group, the image of \(V\) is \(\mathcal C_S\), and encoded Pauli operators are exactly the restrictions of physical ones. The last condition means that a unitary \(P\) on \(\mathcal H_\kappa\) lies in \(\mathcal P_\kappa\) if and only if \(QV=VP\) for some \(Q\in\mathcal P_\iota\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-konig-classification-topologically-protected">Bravyi and König (2013)</a>, p. 6; <a class="lit" href="#lit-bravyi-konig-classification-topologically-protected">Bravyi and König (2013)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a></summary><div class="stmt exact"><p>Let \(\iota\) and \(\kappa\) be finite types with decidable equality. Let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\) and let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry. The isometry \(V\) is an <em>encoding</em> of \(S\) when three conditions hold.</p>
+<ol><li>\(S\) is a stabilizer group, in the sense of <a class="ext" href="../index.html#Badda2e67">[1, Definition BZ 1.20]</a>.</li>
+<li>The image of \(V\) equals the code space \(\mathcal C_S\) of <a class="ext" href="../index.html#Bc32e6fa0">[1, Definition BZ 1.21]</a>.</li>
+<li>For every unitary \(P\) on \(\mathcal H_\kappa\), the following are equivalent. First, \(P\in\mathcal P_\kappa\). Second, there is \(Q\in\mathcal P_\iota\) with \(QV\psi=VP\psi\) for all \(\psi\in\mathcal H_\kappa\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Quantum.IsPauliEncoding</code> <span class="loc">Canon/Quantum/PauliEncoding.lean:19–37</span></summary><pre><code>/-- The linear isometry `V` from the space of a register of logical qubits, indexed by `κ`, into
+the space of the physical register is an encoding of the stabilizer code of `S`: the group `S` is
+a stabilizer group, the image of `V` is its code space, and the Pauli group on `κ` consists
+exactly of the operators that physical Pauli operators encode. A physical Pauli operator `Q`
+encodes the operator `P` when `Q V = V P`; it then preserves the code space and `P = V† Q V`.
+
+See more: bravyi-konig-classification-topologically-protected p.6 ; bravyi-konig-classification-topologically-protected p.3
+Convention: the logical qubits are indexed by any finite type `κ`, `k` qubits being the case `Fin k`; both Pauli groups have the phases `±1, ±i`. -/
+structure IsPauliEncoding (S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)))
+    (V : QubitSpace κ →ₗᵢ[ℂ] QubitSpace ι) : Prop where
+  /-- the code is a stabilizer code -/
+  isStabilizerGroup : IsStabilizerGroup S
+  /-- the image is the code space -/
+  range_eq : V.toLinearMap.range = stabilizerCodeSpace S
+  /-- the encoded Pauli group is that of the logical qubits -/
+  mem_pauliGroup_iff : ∀ P : unitary (QubitSpace κ →L[ℂ] QubitSpace κ),
+    P ∈ pauliGroup κ ↔ ∃ Q ∈ pauliGroup ι, ∀ ψ : QubitSpace κ,
+      (Q : QubitSpace ι →L[ℂ] QubitSpace ι) (V ψ) =
+        V ((P : QubitSpace κ →L[ℂ] QubitSpace κ) ψ)</code></pre></details></div>
+<div class="recall"><p>The set \(\mathbb T\mathcal P_\iota\) of <em>Pauli operators up to phase</em> consists of the unitaries \(zP\) with \(z\in\mathbb C\) and \(P\in\mathcal P_\iota\).</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Ba121a876">[2, Definition BZ 2.8]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. The set of <em>Pauli operators up to phase</em> \(\mathbb T\mathcal P_\iota\) is a set of unitaries on \(\mathcal H_\iota\). It consists of the unitaries \(W\) for which there are a complex number \(z\) and \(P\in\mathcal P_\iota\) with \(W=zP\). Here \(\mathcal P_\iota\) is the Pauli group of <a class="ext" href="../index.html#B4ad248dc">[1, Definition BZ 1.18]</a>.</p>
+<p>Necessarily \(|z|=1\), because \(W\) and \(P\) are unitary.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.phasedPauli</code> <span class="loc">Canon/Quantum/CliffordHierarchy.lean:30–34</span></summary><pre><code>/-- The unitary operators `z P` with `z` a complex number, necessarily of absolute value `1`, and
+`P` in the Pauli group: the Pauli operators up to an arbitrary overall phase. -/
+def phasedPauli : Set (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :=
+  {W | ∃ z : ℂ, ∃ P ∈ pauliGroup ι,
+    (W : QubitSpace ι →L[ℂ] QubitSpace ι) = z • (P : QubitSpace ι →L[ℂ] QubitSpace ι)}</code></pre></details></div>
+<div class="recall"><p>The <em>Clifford hierarchy</em> is the sequence of sets \(\mathcal C_j(\iota)\) of unitaries with \(\mathcal C_0(\iota)=\emptyset\) and \(\mathcal C_1(\iota)=\mathbb T\mathcal P_\iota\). For \(j\ge1\), the set \(\mathcal C_{j+1}(\iota)\) consists of the unitaries \(W\) with \(WQW^{-1}\in\mathcal C_j(\iota)\) for every \(Q\in\mathbb T\mathcal P_\iota\). The hierarchy was introduced by Gottesman and Chuang (1999) in <em>Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations</em>.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-konig-classification-topologically-protected">Bravyi and König (2013)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3c46682c">[2, Definition BZ 2.9]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. The <em>Clifford hierarchy</em> is a sequence of sets \(\mathcal C_j(\iota)\) of unitaries on \(\mathcal H_\iota\), for \(j\in\mathbb N\). It is defined by recursion on \(j\).</p>
+<ol><li>The set \(\mathcal C_0(\iota)\) is empty.</li>
+<li>The set \(\mathcal C_1(\iota)\) is \(\mathbb T\mathcal P_\iota\), as in <a class="ext" href="../index.html#Ba121a876">[2, Definition BZ 2.8]</a>.</li>
+<li>For \(j\ge1\), the set \(\mathcal C_{j+1}(\iota)\) consists of the unitaries \(W\) with \(WQW^{-1}\in\mathcal C_j(\iota)\) for every \(Q\in\mathbb T\mathcal P_\iota\). Here \(W^{-1}\) is the inverse in \(\mathrm U(\mathcal H_\iota)\).</li></ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.cliffordHierarchy</code> <span class="loc">Canon/Quantum/CliffordHierarchy.lean:36–46</span></summary><pre><code>/-- The Clifford hierarchy on a register of qubits. Level `1` consists of the Pauli operators up to
+an arbitrary overall phase: the unitary operators `z P` with `z` a complex number and `P` in the
+Pauli group. Level `j + 1`, for `j ≥ 1`, consists of the unitary operators `W` with `W Q W†` in
+level `j` for every `Q` of level `1`.
+
+See more: bravyi-konig-classification-topologically-protected p.2
+Convention: overall phases are allowed in every level; level `0`, which the source does not define, is empty. -/
+def cliffordHierarchy : ℕ → Set (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))
+  | 0 =&gt; ∅
+  | 1 =&gt; phasedPauli ι
+  | j + 2 =&gt; {W | ∀ Q ∈ phasedPauli ι, W * Q * W⁻¹ ∈ cliffordHierarchy (j + 1)}</code></pre></details></div>
+<div class="recall"><p>The <em>Clifford group</em> \(\mathcal C\!\ell_\iota\) is the normaliser of \(\mathcal P_\iota\) in \(\mathrm U(\mathcal H_\iota)\). Thus \(W\) belongs to it when, for every unitary \(P\), we have \(P\in\mathcal P_\iota\) if and only if \(WPW^{-1}\in\mathcal P_\iota\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bravyi-konig-classification-topologically-protected">Bravyi and König (2013)</a>, p. 2.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B2eaba025">[2, Definition BZ 2.7]</a></summary><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality. The <em>Clifford group</em> \(\mathcal C\!\ell_\iota\) is the normalizer of the Pauli group \(\mathcal P_\iota\) of <a class="ext" href="../index.html#B4ad248dc">[1, Definition BZ 1.18]</a> in \(\mathrm U(\mathcal H_\iota)\).</p>
+<p>That is, a unitary \(W\) belongs to \(\mathcal C\!\ell_\iota\) when the following holds. For every unitary \(P\), we have \(P\in\mathcal P_\iota\) if and only if \(WPW^{-1}\in\mathcal P_\iota\). Here \(W^{-1}\) is the inverse in \(\mathrm U(\mathcal H_\iota)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Quantum.cliffordGroup</code> <span class="loc">Canon/Quantum/CliffordHierarchy.lean:21–28</span></summary><pre><code>/-- The Clifford group of a register of qubits: the unitary operators `W` with `W P W†` in the
+Pauli group for every element `P` of the Pauli group, written as the normalizer of the Pauli group
+in the group of unitary operators. As the Pauli group is finite, the two descriptions agree.
+
+See more: bravyi-konig-classification-topologically-protected p.2
+Convention: the overall phase of a Clifford operator is arbitrary: every scalar of absolute value `1` is a member. -/
+noncomputable def cliffordGroup : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :=
+  Subgroup.normalizer (pauliGroup ι : Set (unitary (QubitSpace ι →L[ℂ] QubitSpace ι)))</code></pre></details></div>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We state the bound first in every dimension and then in dimension two. Both theorems are due to Bravyi and König (2013), in the readings described in the Introduction.</p>
+<div class="res theorem" id="r-B987f9761"><p class="rhead"><b>Theorem A <span class="alt">(Theorem BZ 2.11)</span>.</b></p><div class="stmt"><p>Let \(D,r,t,w\ge1\) be integers and let \(d\colon\mathbb N\to\mathbb N\) tend to infinity. Then there is \(L_0\in\mathbb N\) such that the following holds for every \(L\ge2\) with \(L\ge L_0\).</p><p>Let \(\iota=(\mathbb Z/L)^D\), and let \(S\) be a stabilizer group on \(\mathcal H_\iota\) such that</p><ul><li>\(S\) is generated by a set \(G\) of unitaries with \(d_{\mathbb T}(a,b)\le r\) for all \(g\in G\) and \(a,b\in\operatorname{supp}(g)\);</li><li>\(\dim\mathcal C_S=2^k\) with \(k\ge1\);</li><li>\(d(S)=d(L)\).</li></ul><p>Let \(V\colon\mathcal H_k\to\mathcal H_\iota\) be an encoding of \(S\). Suppose that for every \(Q\in\mathcal P_\iota\) commuting with every element of \(S\) there is \(P\in\mathcal P_k\) with \(QV=VP\). Let \(U\) be a circuit of depth at most \(t\) and range at most \(w\) for \(d_{\mathbb T}\), with \(U\mathcal C_S=\mathcal C_S\).</p><p>Then \(W=V^{\dagger}UV\) is a unitary on \(\mathcal H_k\), and \(W\in\mathcal C_D(k)\).</p></div></div><p class="srcl"><span class="lead">See more.</span> Bravyi, König (2013), Classification of topologically protected gates for local stabilizer codes, p. 3 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Bravyi and König (2013) in <em>Classification of topologically protected gates for local stabilizer codes</em>, where the argument is given in detail for \(D=2\) and sketched for larger \(D\). A derivation for every \(D\) is given by Pastawski and Yoshida in <em>Fault-tolerant logical gates in quantum error-correcting codes</em> (2014, published 2015). Here it is stated for one qubit at each site of a discrete torus, for all lattice sizes \(L\) from some threshold \(L_0\) on.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D,r,t,w\) be natural numbers with \(D\ge1\), \(r\ge1\), \(t\ge1\) and \(w\ge1\). Let \(d\colon\mathbb N\to\mathbb N\) be a function that tends to infinity. Then there is a natural number \(L_0\) with the following property.</p>
+<p>Let \(L\) be a nonzero natural number with \(L\ge2\) and \(L\ge L_0\). Write \(\iota=(\mathbb Z/L)^D\) for the set of qubits, one qubit at each site. Let \(d_{\mathbb T}\) be the cyclic distance of <a class="ext" href="../index.html#Ba2496970">[2, Definition BZ 2.1]</a>. Let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\) and let \(k\) be a natural number.</p>
+<p>Suppose the following conditions hold.</p>
+<ol><li>\(S\) is a stabilizer group, in the sense of <a class="ext" href="../index.html#Badda2e67">[1, Definition BZ 1.20]</a>.</li>
+<li>\(S\) is the subgroup generated by a set \(G\) of unitaries on \(\mathcal H_\iota\). For every \(g\in G\) and all \(a,b\in\operatorname{supp}(g)\), we have \(d_{\mathbb T}(a,b)\le r\).</li>
+<li>\(k\ge1\) and the dimension of \(\mathcal C_S\) is \(2^k\).</li>
+<li>The distance \(d(S)\) of <a class="ext" href="../index.html#Bea9a7152">[1, Definition BZ 1.23]</a> equals \(d(L)\), the value of the function \(d\) at \(L\).</li></ol>
+<p>Let \(V\colon\mathcal H_k\to\mathcal H_\iota\) be a linear isometry that is an encoding of \(S\), in the sense of <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a>. Suppose that for every \(Q\in\mathcal P_\iota\) commuting with every element of \(S\), there is \(P\in\mathcal P_k\) with \(QV\psi=VP\psi\) for all \(\psi\in\mathcal H_k\).</p>
+<p>Let \(U\) be a unitary on \(\mathcal H_\iota\) that is a circuit of depth at most \(t\) and range at most \(w\) for \(d_{\mathbb T}\), in the sense of <a class="ext" href="../index.html#B4bd45107">[2, Definition BZ 2.4]</a>. Suppose that the image of \(\mathcal C_S\) under \(U\) equals \(\mathcal C_S\).</p>
+<p>Then there is a unitary \(W\) on \(\mathcal H_k\) with \(W=V^{\dagger}UV\). Moreover \(W\) lies in the level \(\mathcal C_D(\mathrm{Fin}\,k)\) of the Clifford hierarchy of <a class="ext" href="../index.html#B3c46682c">[2, Definition BZ 2.9]</a>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The proof takes the hypotheses \(r\ge1\), \(t\ge1\) and \(w\ge1\) but does not use them. The statement is the same as that of the statements file.</p><p class="src"><a href="../index.html#B987f9761">Open Theorem BZ 2.11 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.bravyiKoenig_cliffordHierarchy_proved</code> <span class="loc">Canon/Quantum/ProtectedGates/Proofs/CliffordHierarchy.lean:12–91</span></summary><pre><code>/-- The encoded gate of a circuit of bounded depth and range that preserves a local stabilizer code
+of large distance on the `D`-dimensional torus lies in level `D` of the Clifford hierarchy.
+
+Route: the inductive argument of Bravyi and König for `D` dimensions. The cleaning lemma and the
+union lemma that it cites are `Quantum.exists_mul_supportedOn_compl` and
+`Quantum.not_supportedOn_of_separated`; that an operator on a correctable set is a scalar on the
+code space is `Quantum.exists_apply_eq_smul_of_supportedOn`; the causality argument is
+`Quantum.spreads_reverse_prod_layers` with `Quantum.Spreads.supportedOn_commutator`; the induction
+on the commutators is `Quantum.encodeHom_mem_level_of_regions`; the climb through the levels is
+`Quantum.ProtectedGate.mem_phasePauliGroup_of_commutator` and
+`Quantum.ProtectedGate.mem_level_succ`. Departures: the regions come from `D + 1` shifted families
+of cuts of each coordinate (`Quantum.ProtectedGate.exists_colouring`) in place of a triangulation;
+supports of conjugated operators replace the removal of gates outside a light cone; the induction
+starts from `U` itself in place of `U P U†`; only one code is used, not a morphism of two codes. -/
+theorem bravyiKoenig_cliffordHierarchy_proved (D r t w : ℕ) (hD : 1 ≤ D) (_hr : 1 ≤ r) (_ht : 1 ≤ t)
+    (_hw : 1 ≤ w) (d : ℕ → ℕ) (hd : Filter.Tendsto d Filter.atTop Filter.atTop) :
+    ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], 2 ≤ L → L₀ ≤ L →
+      ∀ (S : Subgroup
+          (unitary (QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L)))) (k : ℕ),
+        IsStabilizerGroup S →
+        (∃ G : Set (unitary (QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L))),
+          Subgroup.closure G = S ∧
+            ∀ g ∈ G, ∀ a ∈ support (g : QubitSpace (Fin D → ZMod L) →L[ℂ]
+                QubitSpace (Fin D → ZMod L)),
+              ∀ b ∈ support (g : QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L)),
+                torusDist a b ≤ r) →
+        1 ≤ k → Module.finrank ℂ (stabilizerCodeSpace S) = 2 ^ k →
+        stabilizerDistance S = d L →
+        ∀ V : QubitSpace (Fin k) →ₗᵢ[ℂ] QubitSpace (Fin D → ZMod L),
+          IsPauliEncoding S V →
+          (∀ Q ∈ pauliGroup (Fin D → ZMod L), (∀ s ∈ S, Commute Q s) →
+            ∃ P ∈ pauliGroup (Fin k), ∀ ψ : QubitSpace (Fin k),
+              (Q : QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L)) (V ψ) =
+                V ((P : QubitSpace (Fin k) →L[ℂ] QubitSpace (Fin k)) ψ)) →
+          ∀ U : unitary (QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L)),
+            IsLocalCircuit torusDist w t U →
+            (stabilizerCodeSpace S).map
+                (U : QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L)).toLinearMap =
+              stabilizerCodeSpace S →
+            ∃ W : unitary (QubitSpace (Fin k) →L[ℂ] QubitSpace (Fin k)),
+              (W : QubitSpace (Fin k) →L[ℂ] QubitSpace (Fin k)) =
+                  ContinuousLinearMap.adjoint V.toContinuousLinearMap ∘L
+                    (U : QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L)) ∘L
+                      V.toContinuousLinearMap ∧
+                W ∈ cliffordHierarchy (Fin k) D :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The circuit spreads operators by at most \(tw\), by <a class="own" href="#r-Bc0d9b377">Lemma BZ 1.11</a> (Section 4). The proof then applies a descent statement on the torus. It gives a number \(d_0\), depending only on \(D,r,t,w\), such that the encoded gate lies in level \(D\) once every nontrivial logical operator has weight at least \(d_0\). Since \(d\) tends to infinity, this holds for all large \(L\).</p><p>The descent statement has no number and is not set out here. Through it the theorem is reduced to the commutator bound <a class="own" href="#r-B0c5e1f50">Proposition BZ 1.3</a> (Section 6), whose proof uses the colouring <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a> (Section 5).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Apply <a class="ref leanonly">Quantum.encodeHom_mem_levels_of_torus</a> with \(D,r,t,w\) and with \(c=1\). It gives a number \(d_0\). We use it to fix the threshold \(L_0\).</p>
+<p>Since \(d\) tends to infinity, there is \(L_0\) such that \(d(L)\ge d_0\) for all \(L\ge L_0\). Now let \(L\), \(S\), \(k\), \(G\), \(V\) and \(U\) be as in the statement.</p>
+<p>By the definition of a circuit, there are layers \(\ell_1,\dots,\ell_t\) with \(U=\ell_t\cdots\ell_1\). Each layer is a product of gates on disjoint sets, with range at most \(w\).</p>
+<p><em>The gate preserves the code.</em> By assumption the image of \(\mathcal C_S\) under \(U\) equals \(\mathcal C_S\). So \(U\psi\in\mathcal C_S\) for every \(\psi\in\mathcal C_S\). Thus \(U\) lies in the group \(\mathrm U(\mathcal H_\iota)_{\mathcal C_S}\).</p>
+<p><em>The unitary \(W\).</em> Let \(W\) be the encoded gate of \(U\), for the encoding \(V\), whose image is \(\mathcal C_S\) by the definition <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a>. By <a class="ref leanonly">Quantum.coe_encodeHom</a>, the operator \(W\) equals \(V^{\dagger}UV\). So \(W\) exists, and it remains to show \(W\in\mathcal C_D(\mathrm{Fin}\,k)\).</p>
+<p><em>Using the descent lemma.</em> We apply <a class="ref leanonly">Quantum.encodeHom_mem_levels_of_torus</a>, with the identity as position map. The identity has at most one qubit at each site, because the fibres of an injective map are single points.</p>
+<p>Its hypotheses are checked as follows. For \(g\in G\) and \(a,b\in\operatorname{supp}(g)\), each coordinate distance is at most \(d_{\mathbb T}(a,b)\), which is at most \(r\) by the locality assumption.</p>
+<p>Every nontrivial logical operator has weight at least \(d_0\). Indeed \(d_0\le d(L)=d(S)\). So the lemma that a lower bound on the distance bounds the weight of every nontrivial logical operator, <a class="ref leanonly">Quantum.ProtectedGate.le_weight_of_le_stabilizerDistance</a>, applies.</p>
+<p>An encoded Pauli operator is the restriction of a physical one. This is the third condition of an encoding, in the direction from \(\mathcal P_\kappa\) to \(\mathcal P_\iota\).</p>
+<p><em>The spreading hypothesis.</em> The distance used in the lemma is the maximum over coordinates of the cyclic norms of the coordinate differences. This equals \(d_{\mathbb T}\), because a residue and its negative have the same norm. So we must show that \(U\) spreads by \(tw\) for \(d_{\mathbb T}\).</p>
+<p>We write \(U\) as the product of the layers in the order \(\ell_t,\dots,\ell_1\), and apply <a class="own" href="#r-Bc0d9b377">Lemma BZ 1.11</a> with \(d_{\mathbb T}\). Its hypotheses are as follows.</p>
+<p>First, \(d_{\mathbb T}(a,a)=0\). Second, \(d_{\mathbb T}\) satisfies the triangle inequality. For this, the difference of two positions is the sum of two differences. By Mathlib's <code>ZMod.natAbs_valMinAbs_add_le</code> and the triangle inequality for integers, its norm is at most the sum of the two norms, and each is at most \(d_{\mathbb T}\).</p>
+<p>Third, each layer has the required form. This is exactly what the definition <a class="ext" href="../index.html#B0701e109">[2, Definition BZ 2.3]</a> of a layer provides, with the data listed in a different order.</p>
+<p><em>The levels.</em> Let the sequence of levels be \(\mathcal C_j(\mathrm{Fin}\,k)\) of <a class="ext" href="../index.html#B3c46682c">[2, Definition BZ 2.9]</a>. The lemma asks that the first level is the group of <a class="ref leanonly">Quantum.ProtectedGate.phasePauliGroup</a>. This group is the set of Pauli operators up to phase of <a class="ext" href="../index.html#Ba121a876">[2, Definition BZ 2.8]</a>, so the condition is the definition of level one.</p>
+<p>It asks also that level \(j+2\) consists of those \(W\) with \(WQW^{-1}\) in level \(j+1\) for every \(Q\) in that group. That is the definition of the next level.</p>
+<p>So the lemma gives that the encoded gate of \(U\) lies in level \(D\). That gate is \(W\), which is what we had to show.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/ProtectedGates/Proofs/CliffordHierarchy.lean:12–91</span></summary><pre><code> by
+  obtain ⟨d₀, hd₀⟩ := encodeHom_mem_levels_of_torus D r t w 1 hD
+  obtain ⟨L₀, hL₀⟩ := Filter.eventually_atTop.mp (Filter.tendsto_atTop.mp hd d₀)
+  refine ⟨L₀, fun L _ _ hL S k hS hloc _ _ hdist V henc _ U hcirc hUC =&gt; ?_⟩
+  obtain ⟨G, hG, hdiam⟩ := hloc
+  obtain ⟨layers, hlayers, hU⟩ := hcirc
+  have hmem : U ∈ preserverSubgroup (stabilizerCodeSpace S) := fun ψ hψ =&gt;
+    hUC.le (Submodule.mem_map_of_mem hψ)
+  refine ⟨encodeHom V henc.range_eq ⟨U, hmem⟩, coe_encodeHom V henc.range_eq _, ?_⟩
+  have hle : ∀ (a b : Fin D → ZMod L) i, (b i - a i).valMinAbs.natAbs ≤ torusDist b a :=
+    fun a b i =&gt; Finset.le_sup (f := fun i =&gt; (b i - a i).valMinAbs.natAbs) (Finset.mem_univ i)
+  refine hd₀ L id (fun x =&gt; Finset.card_le_one.mpr fun a ha b hb =&gt;
+      ((Finset.mem_filter.mp ha).2 : a = x).trans ((Finset.mem_filter.mp hb).2 : b = x).symm)
+    hS G hG (fun g hg a ha b hb i =&gt; (hle a b i).trans (hdiam g hg b hb a ha))
+    (fun P hP =&gt; ProtectedGate.le_weight_of_le_stabilizerDistance
+      (hdist ▸ Nat.cast_le.mpr (hL₀ L hL) : (d₀ : ℕ∞) ≤ stabilizerDistance S) hP)
+    V henc.range_eq (fun P =&gt; (henc.mem_pauliGroup_iff P).mp) ⟨U, hmem⟩ ?_ _ ?_
+      (fun j =&gt; by rw [cliffordHierarchy.eq_3]; rfl)
+  · have hs : (fun a b : Fin D → ZMod L =&gt; Finset.univ.sup fun i =&gt;
+        (id b i - id a i).valMinAbs.natAbs) = torusDist := by
+      funext a b
+      exact Finset.sup_congr rfl fun i _ =&gt; by rw [← ZMod.natAbs_valMinAbs_neg, neg_sub]; rfl
+    rw [hs]
+    change Spreads torusDist (t * w)
+      (U : QubitSpace (Fin D → ZMod L) →L[ℂ] QubitSpace (Fin D → ZMod L))
+    rw [hU]
+    refine spreads_reverse_prod_layers (dist := torusDist)
+      (fun a =&gt; Nat.le_zero.mp (Finset.sup_le fun i _ =&gt; by simp))
+      (fun a b c =&gt; Finset.sup_le fun i _ =&gt; by
+        rw [show a i - c i = (a i - b i) + (b i - c i) by ring]
+        exact (ZMod.natAbs_valMinAbs_add_le _ _).trans ((Int.natAbs_add_le _ _).trans
+          (Nat.add_le_add (hle b a i) (hle c b i)))) layers fun s =&gt; ?_
+    obtain ⟨m, g, A, hA, hg, hrange, hs⟩ := hlayers s
+    exact ⟨m, g, A, hs, hA, hg, hrange⟩
+  · rw [cliffordHierarchy.eq_2]
+    rfl</code></pre></details>
+<p><strong>Remarks on Theorem A.</strong></p><ol><li>The conditions \(r\ge1\), \(t\ge1\) and \(w\ge1\) are part of the statement, but the proof does not use them.</li><li>The distance is required to equal \(d(L)\) exactly. In particular it is finite.</li><li>That \(S\) is a stabilizer group is also part of the definition of an encoding, so this hypothesis occurs twice.</li><li>The hypothesis on Pauli operators commuting with \(S\) is listed separately, but it follows from the definition <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a> of an encoding. Indeed, such a \(Q\) maps \(\mathcal C_S\) onto itself. Hence \(P=V^{\dagger}QV\) is unitary and satisfies \(QV=VP\), and the last condition on an encoding gives \(P\in\mathcal P_k\).</li><li>The same statement also appears as <a class="ext" href="../index.html#Be13efe66">[2, Theorem BZ 2.13]</a>.</li></ol>
+<div class="res theorem" id="r-Ba664bc6d"><p class="rhead"><b>Theorem B <span class="alt">(Theorem BZ 2.12)</span>.</b></p><div class="stmt"><p>Let \(c,r,t,w\ge1\) be integers and let \(I\) be an infinite set of positive integers. For each \(L\in\mathbb N\) let \(\mathsf Q_L\) be a finite set of qubits with a distance function \(d_L\), let \(S_L\) be a subgroup of \(\mathrm U(\mathcal H_{\mathsf Q_L})\), and let \(k(L)\in\mathbb N\). Suppose that the following hold for every \(L\in I\).</p><ul><li>There is a map \(\mathrm{pos}\) from \(\mathsf Q_L\) to the grid \(\{0,\dots,L-1\}^2\) or to the torus \((\mathbb Z/L)^2\), with at most \(c\) qubits at each site, such that \(d_L(a,b)\) is the grid distance, respectively the cyclic distance, of \(\mathrm{pos}(a)\) and \(\mathrm{pos}(b)\) for all \(a,b\).</li><li>\(S_L\) is a stabilizer group, generated by a set \(G\) of unitaries with \(d_L(a,b)\le r\) for all \(g\in G\) and \(a,b\in\operatorname{supp}(g)\).</li><li>\(k(L)\ge1\) and \(\dim\mathcal C_{S_L}=2^{k(L)}\).</li></ul><p>Suppose also that \(d(S_L)\to\infty\) along \(I\): for every \(n\in\mathbb N\) there is \(L_1\) with \(d(S_L)\ge n\) for all \(L\in I\) with \(L\ge L_1\).</p><p>Then there is \(L_0\in\mathbb N\) such that the following holds for every \(L\in I\) with \(L\ge L_0\). Let \(U\) be a circuit of depth at most \(t\) and range at most \(w\) for \(d_L\), with \(U\mathcal C_{S_L}=\mathcal C_{S_L}\), and let \(V\colon\mathcal H_{k(L)}\to\mathcal H_{\mathsf Q_L}\) be an encoding of \(S_L\). Then \(W=V^{\dagger}UV\) is a unitary on \(\mathcal H_{k(L)}\), and \(W\in\mathcal C\!\ell_{k(L)}\).</p></div></div><p class="srcl"><span class="lead">See more.</span> Bravyi, König (2013), Classification of topologically protected gates for local stabilizer codes, p. 3 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this two-dimensional result was first proved by Bravyi and König (2013) in <em>Classification of topologically protected gates for local stabilizer codes</em>, for one qubit at each site. Here it is stated for a family of codes on grids or tori with a bounded number of qubits at each site.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(c,r,t,w\) be natural numbers with \(c\ge1\), \(r\ge1\), \(t\ge1\) and \(w\ge1\). Let \(I\) be an infinite set of natural numbers, each of them positive.</p>
+<p>For each natural number \(L\) let \(\mathsf Q_L\) be a finite type with decidable equality, the type of qubits. Let \(d_L\) be a function on pairs of elements of \(\mathsf Q_L\) with values in \(\mathbb N\). Suppose that for every \(L\in I\) one of two layouts holds.</p>
+<ol><li>There is \(\mathrm{pos}\colon\mathsf Q_L\to\mathrm{Fin}\,2\to\mathrm{Fin}\,L\) such that at most \(c\) qubits \(a\) have \(\mathrm{pos}(a)=x\), for each \(x\). Moreover \(d_L(a,b)=d_{\mathrm{grid}}(\mathrm{pos}(a),\mathrm{pos}(b))\) for all \(a,b\), with the grid distance of <a class="ext" href="../index.html#B7405517a">[2, Definition BZ 2.2]</a>.</li>
+<li>There is \(\mathrm{pos}\colon\mathsf Q_L\to\mathrm{Fin}\,2\to\mathbb Z/L\) such that at most \(c\) qubits \(a\) have \(\mathrm{pos}(a)=x\), for each \(x\). Moreover \(d_L(a,b)=d_{\mathbb T}(\mathrm{pos}(a),\mathrm{pos}(b))\) for all \(a,b\), with the cyclic distance of <a class="ext" href="../index.html#Ba2496970">[2, Definition BZ 2.1]</a>.</li></ol>
+<p>For each \(L\) let \(S_L\) be a subgroup of \(\mathrm U(\mathcal H_{\mathsf Q_L})\). Let \(k\colon\mathbb N\to\mathbb N\) be a function. Suppose that the following hold for every \(L\in I\).</p>
+<ol><li>\(S_L\) is a stabilizer group, in the sense of <a class="ext" href="../index.html#Badda2e67">[1, Definition BZ 1.20]</a>.</li>
+<li>\(S_L\) is the subgroup generated by a set \(G\) of unitaries on \(\mathcal H_{\mathsf Q_L}\). For every \(g\in G\) and all \(a,b\in\operatorname{supp}(g)\), we have \(d_L(a,b)\le r\).</li>
+<li>\(k(L)\ge1\).</li>
+<li>The dimension of \(\mathcal C_{S_L}\) is \(2^{k(L)}\).</li></ol>
+<p>Suppose also that for every natural number \(n\) there is \(L_1\) such that \(n\le d(S_L)\) for all \(L\in I\) with \(L\ge L_1\). Here \(d(S_L)\) is the distance of <a class="ext" href="../index.html#Bea9a7152">[1, Definition BZ 1.23]</a>, taken in \(\mathbb N\cup\{\infty\}\).</p>
+<p>Then there is a natural number \(L_0\) with the following property. Let \(L\in I\) with \(L\ge L_0\). Let \(U\) be a unitary on \(\mathcal H_{\mathsf Q_L}\) that is a circuit of depth at most \(t\) and range at most \(w\) for \(d_L\), in the sense of <a class="ext" href="../index.html#B4bd45107">[2, Definition BZ 2.4]</a>. Suppose that the image of \(\mathcal C_{S_L}\) under \(U\) equals \(\mathcal C_{S_L}\).</p>
+<p>Let \(V\colon\mathcal H_{k(L)}\to\mathcal H_{\mathsf Q_L}\) be a linear isometry that is an encoding of \(S_L\), in the sense of <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a>. Then there is a unitary \(W\) on \(\mathcal H_{k(L)}\) with \(W=V^{\dagger}UV\). Moreover \(W\) lies in the Clifford group \(\mathcal C\!\ell_{k(L)}\) of <a class="ext" href="../index.html#B2eaba025">[2, Definition BZ 2.7]</a>.</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The proof does not use the hypotheses \(c\ge1\), \(r\ge1\), \(t\ge1\) and \(w\ge1\), the infinitude of \(I\), \(k(L)\ge1\), or the dimension \(2^{k(L)}\). Its statement is the same as that of the statements file.</p><p class="src"><a href="../index.html#Ba664bc6d">Open Theorem BZ 2.12 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.bravyiKoenig_two_dimensional_proved</code> <span class="loc">Canon/Quantum/ProtectedGates/Proofs/TwoDimensional.lean:13–84</span></summary><pre><code>/-- Proof of `Quantum.bravyiKoenig_two_dimensional`.
+
+Route: the cleaning lemma is `exists_mul_supportedOn_compl`, the union lemma
+`not_supportedOn_of_separated`; that a set with fewer qubits than the distance is correctable is
+`le_weight_of_le_stabilizerDistance` with `SupportedOn.ncard_support_le`, and that an operator on a
+correctable set is a scalar on the code is `exists_apply_eq_smul_of_supportedOn`.
+Departures: the causality argument is replaced by the bound `spreads_reverse_prod_layers` on how far
+conjugation moves supports, passed to commutators by `Spreads.supportedOn_commutator`; the three
+regions come from shifted cuts of the coordinate circles (`ProtectedGate.exists_colouring`) in place
+of a triangulation; the grid is embedded in the torus, the cyclic distance being at most that of
+the grid, so that local data stay local; that commuting up to scalars with all Pauli operators
+gives a Pauli operator is `ProtectedGate.mem_phasePauliGroup_of_commutator`. -/
+theorem bravyiKoenig_two_dimensional_proved (c r t w : ℕ) (_hc : 1 ≤ c) (_hr : 1 ≤ r) (_ht : 1 ≤ t)
+    (_hw : 1 ≤ w) (I : Set ℕ) (_hI : I.Infinite) (hpos : ∀ L ∈ I, 0 &lt; L)
+    (Q : ℕ → Type) [∀ L, Fintype (Q L)] [∀ L, DecidableEq (Q L)]
+    (dist : ∀ L, Q L → Q L → ℕ)
+    (hlayout : ∀ L ∈ I,
+      (∃ pos : Q L → Fin 2 → Fin L, (∀ x, {a | pos a = x}.ncard ≤ c) ∧
+          ∀ a b, dist L a b = gridDist (pos a) (pos b)) ∨
+        ∃ pos : Q L → Fin 2 → ZMod L, (∀ x, {a | pos a = x}.ncard ≤ c) ∧
+          ∀ a b, dist L a b = torusDist (pos a) (pos b))
+    (S : ∀ L, Subgroup (unitary (QubitSpace (Q L) →L[ℂ] QubitSpace (Q L))))
+    (hS : ∀ L ∈ I, IsStabilizerGroup (S L))
+    (hlocal : ∀ L ∈ I, ∃ G : Set (unitary (QubitSpace (Q L) →L[ℂ] QubitSpace (Q L))),
+      Subgroup.closure G = S L ∧
+        ∀ g ∈ G, ∀ a ∈ support (g : QubitSpace (Q L) →L[ℂ] QubitSpace (Q L)),
+          ∀ b ∈ support (g : QubitSpace (Q L) →L[ℂ] QubitSpace (Q L)), dist L a b ≤ r)
+    (k : ℕ → ℕ) (_hk : ∀ L ∈ I, 1 ≤ k L)
+    (_hdim : ∀ L ∈ I, Module.finrank ℂ (stabilizerCodeSpace (S L)) = 2 ^ k L)
+    (hd : ∀ n : ℕ, ∃ L₁, ∀ L ∈ I, L₁ ≤ L → (n : ℕ∞) ≤ stabilizerDistance (S L)) :
+    ∃ L₀ : ℕ, ∀ L ∈ I, L₀ ≤ L →
+      ∀ U : unitary (QubitSpace (Q L) →L[ℂ] QubitSpace (Q L)),
+        IsLocalCircuit (dist L) w t U →
+        (stabilizerCodeSpace (S L)).map
+            (U : QubitSpace (Q L) →L[ℂ] QubitSpace (Q L)).toLinearMap =
+          stabilizerCodeSpace (S L) →
+        ∀ V : QubitSpace (Fin (k L)) →ₗᵢ[ℂ] QubitSpace (Q L),
+          IsPauliEncoding (S L) V →
+          ∃ W : unitary (QubitSpace (Fin (k L)) →L[ℂ] QubitSpace (Fin (k L))),
+            (W : QubitSpace (Fin (k L)) →L[ℂ] QubitSpace (Fin (k L))) =
+                ContinuousLinearMap.adjoint V.toContinuousLinearMap ∘L
+                  (U : QubitSpace (Q L) →L[ℂ] QubitSpace (Q L)) ∘L V.toContinuousLinearMap ∧
+              W ∈ cliffordGroup (Fin (k L)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A grid is first placed on the torus by reducing coordinates modulo \(L\). This is injective on sites and does not increase distances, so both layouts are treated together. The proof then applies a two-dimensional descent statement. It gives a number \(d_0\), depending only on \(r,t,w,c\), such that the encoded gate normalises the Pauli group once every nontrivial logical operator has weight at least \(d_0\). The growth of the distance provides the threshold \(L_0\).</p><p>The descent statement has no number and is not set out here. It is deduced from the case \(D=2\) of the one used for Theorem A, and through it the theorem is reduced to the commutator bound of Section 6. The argument also uses the light cones of Section 4 and the colouring of Section 5.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Apply <a class="ref leanonly">Quantum.ProtectedGate.exists_encoded_normalizes_pauliGroup</a> with \(r,t,w,c\). It gives a number \(d_0\). By the assumption on the distance, with \(n=d_0\), there is \(L_0\) such that \(d_0\le d(S_L)\) for all \(L\in I\) with \(L\ge L_0\). This is our threshold.</p>
+<p>Let \(L\in I\) with \(L\ge L_0\), and let \(U\) and \(V\) be as in the statement. Since \(L\) is positive, \(\mathbb Z/L\) is a cyclic group with \(L\) elements. By the definition of a circuit there are layers \(\ell_1,\dots,\ell_t\) with \(U=\ell_t\cdots\ell_1\). Let \(G\) be the set of generators of \(S_L\) given by the assumption.</p>
+<p><em>Positions on the torus.</em> We produce \(\mathrm{pos}\colon\mathsf Q_L\to(\mathbb Z/L)^2\) with at most \(c\) qubits at each site. It has the property that \(\lVert\mathrm{pos}(b)_i-\mathrm{pos}(a)_i\rVert_L\le d_L(a,b)\) for every coordinate \(i\). There are two layouts.</p>
+<p>In the first layout, \(\mathrm{pos}_0\) maps the qubits to the grid \(\{0,\dots,L-1\}^2\), and \(d_L\) is the grid distance. Let \(\mathrm{pos}\) be \(\mathrm{pos}_0\) followed by reduction of each coordinate modulo \(L\).</p>
+<p>Reduction modulo \(L\) is injective on \(\{0,\dots,L-1\}\), by <a class="ref leanonly">Quantum.ProtectedGate.natCast_fin_injective</a>. An injective change of positions keeps the bound on the number of qubits at a position, by <a class="ref leanonly">Quantum.ProtectedGate.card_fibre_comp_le</a>. So at most \(c\) qubits lie at each site of the torus.</p>
+<p>Now let \(a,b\) be qubits. By <a class="ref leanonly">Quantum.ProtectedGate.natAbs_valMinAbs_natCast_sub_le</a>, the cyclic distance of two natural numbers is at most their distance. So \(\lVert\mathrm{pos}(b)_i-\mathrm{pos}(a)_i\rVert_L\le|\mathrm{pos}_0(a)_i-\mathrm{pos}_0(b)_i|\). The right side is at most the maximum over coordinates, which is \(d_L(a,b)\).</p>
+<p>In the second layout, \(\mathrm{pos}\) already maps to the torus and \(d_L=d_{\mathbb T}\). The bound on the number of qubits at a site is assumed. The coordinate distance is at most the maximum over coordinates. Here we use that a residue and its negative have the same norm, to reverse the difference.</p>
+<p><em>The descent.</em> We apply <a class="ref leanonly">Quantum.ProtectedGate.exists_encoded_normalizes_pauliGroup</a> with \(\mathrm{pos}\), with the distance \(d_L\), and with the generators \(G\). Its hypotheses are as follows.</p>
+<p>The group \(S_L\) is a stabilizer group and is generated by \(G\), with supports of diameter at most \(r\) for \(d_L\). Both are assumed.</p>
+<p>Every nontrivial logical operator has weight at least \(d_0\). Indeed \(d_0\le d(S_L)\). So <a class="ref leanonly">Quantum.ProtectedGate.le_weight_of_le_stabilizerDistance</a> applies.</p>
+<p>The encoding satisfies the condition on the image of \(V\), by its definition. An element of \(\mathcal P_{k(L)}\) is carried by \(V\) to an element of \(\mathcal P_\iota\), by the third condition of <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a>.</p>
+<p>The unitary \(U\) preserves the code space. Indeed the image of \(\mathcal C_{S_L}\) under \(U\) equals \(\mathcal C_{S_L}\), so every code vector goes to a code vector.</p>
+<p>Finally \(U\) is the product of the layers in the order \(\ell_t,\dots,\ell_1\). Each layer has the form required, with the data of the definition <a class="ext" href="../index.html#B0701e109">[2, Definition BZ 2.3]</a> listed in a different order.</p>
+<p>The lemma gives a unitary \(W\) with \(W=V^{\dagger}UV\) that normalises \(\mathcal P_{k(L)}\). It also gives that \(W\) conjugates each Pauli operator to a Pauli operator. We use only the first two facts.</p>
+<p>By the definition <a class="ext" href="../index.html#B2eaba025">[2, Definition BZ 2.7]</a>, the Clifford group is the normaliser of the Pauli group. So \(W\) lies in \(\mathcal C\!\ell_{k(L)}\), as required.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Quantum/ProtectedGates/Proofs/TwoDimensional.lean:13–84</span></summary><pre><code> by
+  classical
+  obtain ⟨d₀, hd₀⟩ := ProtectedGate.exists_encoded_normalizes_pauliGroup r t w c
+  obtain ⟨L₀, hL₀⟩ := hd d₀
+  refine ⟨L₀, fun L hL hle U hU hUC V hV =&gt; ?_⟩
+  have : NeZero L := ⟨(hpos L hL).ne'⟩
+  obtain ⟨layers, hlayers, hUl⟩ := hU
+  obtain ⟨G, hG, hdiam⟩ := hlocal L hL
+  obtain ⟨pos, hfib, hle'⟩ : ∃ pos : Q L → Fin 2 → ZMod L,
+      (∀ x, (Finset.univ.filter fun a =&gt; pos a = x).card ≤ c) ∧
+        ∀ a b i, (pos b i - pos a i).valMinAbs.natAbs ≤ dist L a b := by
+    rcases hlayout L hL with ⟨pos, hfib, hdist⟩ | ⟨pos, hfib, hdist⟩
+    · refine ⟨fun a i =&gt; ((pos a i : ℕ) : ZMod L), fun x =&gt; ?_, fun a b i =&gt; ?_⟩
+      · exact ProtectedGate.card_fibre_comp_le (ProtectedGate.natCast_fin_injective 2 L)
+          (fun y =&gt; (le_of_eq (by rw [← Set.ncard_coe_finset]; simp)).trans (hfib y)) x
+      · rw [hdist, gridDist]
+        refine (ProtectedGate.natAbs_valMinAbs_natCast_sub_le L _ _).trans ?_
+        rw [Nat.dist_comm]
+        exact Finset.le_sup (f := fun i =&gt; Nat.dist (pos a i : ℕ) (pos b i)) (Finset.mem_univ i)
+    · refine ⟨pos, fun x =&gt; (le_of_eq (by rw [← Set.ncard_coe_finset]; simp)).trans (hfib x),
+        fun a b i =&gt; ?_⟩
+      rw [hdist, torusDist, ← ZMod.natAbs_valMinAbs_neg, neg_sub]
+      exact Finset.le_sup (f := fun i =&gt; (pos a i - pos b i).valMinAbs.natAbs) (Finset.mem_univ i)
+  obtain ⟨W, hW, hWn, -⟩ := hd₀ L pos hfib (dist L) hle' (hS L hL) G hG hdiam
+    (fun P hP =&gt; ProtectedGate.le_weight_of_le_stabilizerDistance (hL₀ L hL hle) hP) V hV.range_eq
+      (fun P =&gt; (hV.mem_pauliGroup_iff P).mp)
+    U (fun ψ hψ =&gt; hUC ▸ Submodule.mem_map_of_mem hψ) layers hUl fun s =&gt; by
+      obtain ⟨m, g, A, hA, hg, hgw, hs⟩ := hlayers s
+      exact ⟨m, g, A, hs, hA, hg, hgw⟩
+  exact ⟨W, hW, hWn⟩</code></pre></details>
+<p><strong>Remarks on Theorem B.</strong></p><ol><li>The proof does not use the conditions \(c,r,t,w\ge1\), the infinitude of \(I\), the condition \(k(L)\ge1\), or the dimension \(2^{k(L)}\) of the code space.</li><li>There is no separate hypothesis on Pauli operators commuting with \(S_L\).</li><li>The function \(d_L\) need not be a metric. For instance, distinct qubits at the same site are at distance \(0\).</li><li>The distance of the code is only bounded from below. It is finite, because \(k(L)\ge1\). In Theorem A it is prescribed.</li><li>The conclusion is membership in the Clifford group of <a class="ext" href="../index.html#B2eaba025">[2, Definition BZ 2.7]</a>, not in a level of the hierarchy of <a class="ext" href="../index.html#B3c46682c">[2, Definition BZ 2.9]</a>.</li><li>The same statement also appears as <a class="ext" href="../index.html#B10fb0cce">[2, Theorem BZ 2.14]</a>.</li></ol>
+</section>
+<section class="mj"><h2><span class="no">4.</span> First stage: light cones of circuits</h2>
+<p>The main results leave us to turn a statement about depth and range into one about supports. Together with the preservation of the code space, this is the information on the circuit that the commutator bound <a class="own" href="#r-B0c5e1f50">Proposition BZ 1.3</a> needs. This stage is carried out in <a class="ext" href="../index.html#paper-bz-commutators">[1]</a>. The notions of layer and circuit are defined in <a class="ext" href="../index.html#paper-bz-bound">[2]</a>, and the light-cone lemma below states the data of a layer directly.</p>
+<div class="res lemma" id="r-Bc0d9b377"><p class="rhead"><b>Lemma BZ 1.11.</b></p><div class="stmt"><p>Let \(d\) be a distance function on \(\iota\) with \(d(a,a)=0\) and \(d(a,c)\le d(a,b)+d(b,c)\) for all qubits \(a,b,c\). Let \(\ell_1,\dots,\ell_t\) be layers of range at most \(w\) for \(d\). Then \(\ell_t\cdots\ell_1\) spreads operators by at most \(tw\) for \(d\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print in this form; it is a standard fact about light cones of shallow circuits, used as a step of the proof of the bound on topologically protected gates by Bravyi and König in the paper <em>Classification of topologically protected gates for local stabilizer codes</em> (2012, published 2013).</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality and let \(d\) be a function on pairs of qubits with values in \(\mathbb N\). Suppose that \(d(a,a)=0\) and \(d(a,c)\le d(a,b)+d(b,c)\) for all qubits \(a,b,c\).</p>
+<p>Let \(w\) and \(t\) be natural numbers and let \(\ell_1,\dots,\ell_t\) be unitaries on \(\mathcal H_\iota\). Suppose that for every \(s\) the following data exist. They are a natural number \(m\), unitaries \(g_1,\dots,g_m\), and pairwise disjoint finite sets \(A_1,\dots,A_m\) of qubits.</p>
+<p>These satisfy \(\ell_s=g_1\cdots g_m\). Each \(g_j\) is supported on \(A_j\), in the sense of <a class="ext" href="../index.html#B4558aedc">[1, Definition BZ 1.6]</a>. For every \(j\) and all \(a,b\in A_j\), we have \(d(a,b)\le w\).</p>
+<p>Then the product \(\ell_t\cdots\ell_1\) spreads operators by at most \(tw\) for \(d\), in the sense of <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>.</p></div><p class="src"><a href="../index.html#Bc0d9b377">Open Lemma BZ 1.11 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.spreads_reverse_prod_layers</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/CircuitSpread.lean:14–32</span></summary><pre><code>/-- A product of `t` layers of gates on pairwise disjoint sets of diameter at most `w`, the first
+layer acting first, spreads supports by at most `t * w`. -/
+theorem spreads_reverse_prod_layers (hself : ∀ a, dist a a = 0)
+    (htri : ∀ a b c, dist a c ≤ dist a b + dist b c) {w t : ℕ}
+    (layers : Fin t → unitary (QubitSpace ι →L[ℂ] QubitSpace ι))
+    (h : ∀ s, ∃ (m : ℕ) (g : Fin m → unitary (QubitSpace ι →L[ℂ] QubitSpace ι))
+      (A : Fin m → Finset ι), layers s = (List.ofFn g).prod ∧
+        (Pairwise fun i j =&gt; Disjoint (A i) (A j)) ∧
+        (∀ j, SupportedOn (A j) (g j : QubitSpace ι →L[ℂ] QubitSpace ι)) ∧
+        ∀ j, ∀ a ∈ A j, ∀ b ∈ A j, dist a b ≤ w) :
+    Spreads dist (t * w)
+      (((List.ofFn layers).reverse.prod : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :
+        QubitSpace ι →L[ℂ] QubitSpace ι) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A single layer is a product of gates on disjoint sets of diameter at most \(w\). Such a product spreads operators by at most \(w\), which uses \(d(a,a)=0\). A product of unitaries that each spread by \(w\) spreads by \(w\) times their number, which uses the triangle inequality. Applied to the \(t\) layers, this gives the bound \(tw\). The two facts about single layers and about products have no number and are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We first show that each layer \(\ell_s\) spreads operators by at most \(w\). Fix \(s\) and take the data \(m\), \(g_1,\dots,g_m\) and \(A_1,\dots,A_m\) for it. Then \(\ell_s=g_1\cdots g_m\).</p>
+<p>The gates \(g_j\) are supported on pairwise disjoint sets \(A_j\), and any two qubits of one set are at distance at most \(w\). A layer of gates on disjoint sets of diameter at most \(w\) spreads supports by at most \(w\). So \(\ell_s\) spreads operators by at most \(w\). This uses that \(d(a,a)=0\).</p>
+<p>Next we use the lemma that a product of unitaries, each spreading by \(w\), spreads by \(w\) times their number. It is applied to the list of layers in the order \(\ell_t,\dots,\ell_1\), with \(\rho=w\), using \(d(a,a)=0\) and the triangle inequality for \(d\).</p>
+<p>Every member of this list is a layer \(\ell_s\), so it spreads by \(w\), as shown above. The list has \(t\) members. So the product \(\ell_t\cdots\ell_1\) spreads by \(tw\), in the sense of <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/CircuitSpread.lean:14–32</span></summary><pre><code> by
+  have key := spreads_list_prod (ρ := w) hself htri (List.ofFn layers).reverse fun u hu =&gt; by
+    obtain ⟨s, rfl⟩ := List.mem_ofFn.mp (List.mem_reverse.mp hu)
+    obtain ⟨m, g, A, hs, hA, hg, hw⟩ := h s
+    rw [hs]
+    exact spreads_ofFn_prod hself g A hA hg hw
+  simpa using key</code></pre></details>
+<p>The bound does not depend on the number of qubits. This is one reason why the constants in the main results can be fixed before the lattice size. The next lemma shows what the bound gives for commutators.</p>
+<div class="res lemma" id="r-Bf349157a"><p class="rhead"><b>Lemma BZ 1.10.</b></p><div class="stmt"><p>Let \(d\) be a distance function on \(\iota\) with \(d(a,a)=0\) for every qubit \(a\), and let \(\rho\in\mathbb N\). Let \(K\) and \(P\) be operators on \(\mathcal H_\iota\) such that</p><ul><li>for every finite set \(A'\) of qubits and every operator \(O\) supported on \(A'\), the operator \(P^{\dagger}OP\) is supported on \(A'\);</li><li>\(K\) spreads operators by at most \(\rho\) for \(d\).</li></ul><p>If \(K\) is supported on a finite set \(A\) and \(P\) on a finite set \(B\), then \(P^{\dagger}KPK^{\dagger}\) is supported on \(A\cap N_\rho(B)\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print as a separate result; it is a step of the proof of the bound on topologically protected gates by Bravyi and König in the paper <em>Classification of topologically protected gates for local stabilizer codes</em> (2012, published 2013), which controls the supports of successive commutators. In this form, for a unitary that spreads supports by a bounded amount, the inclusion is used by Pastawski and Yoshida in <em>Fault-tolerant logical gates in quantum error-correcting codes</em> (2014, published 2015), Appendix B.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\iota\) be a finite type with decidable equality, let \(d\) be a function on pairs of qubits with values in \(\mathbb N\), and let \(\rho\) be a natural number. Suppose that \(d(a,a)=0\) for every qubit \(a\). Let \(K\) and \(P\) be operators on \(\mathcal H_\iota\).</p>
+<p>Suppose that for every finite set \(A\) of qubits and every operator \(O\) supported on \(A\), the operator \(P^{\dagger}OP\) is supported on \(A\). Suppose that \(K\) spreads operators by at most \(\rho\) for \(d\), in the sense of <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>.</p>
+<p>Let \(A\) and \(B\) be finite sets of qubits. Suppose that \(K\) is supported on \(A\) and that \(P\) is supported on \(B\). Then \(P^{\dagger}KPK^{\dagger}\) is supported on \(A\cap N_\rho(B)\).</p></div><p class="src"><a href="../index.html#Bf349157a">Open Lemma BZ 1.10 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.Spreads.supportedOn_commutator</code> <span class="loc">Canon/Lemmas/Quantum/OperatorSpreading.lean:287–301</span></summary><pre><code>/-- For `K` supported on `S` and spreading by at most `ρ`, and `P` supported on `T` such that
+conjugation by `P` keeps supports, the commutator of the two is supported on the part of `S`
+within distance `ρ` of `T`. -/
+theorem Spreads.supportedOn_commutator (hself : ∀ a, dist a a = 0)
+    (hP : ∀ (A : Finset ι) (O : QubitSpace ι →L[ℂ] QubitSpace ι),
+      SupportedOn A O → SupportedOn A (Star.star P * O * P))
+    (hK : Spreads dist ρ K) {S T : Finset ι} (hKS : SupportedOn S K) (hPT : SupportedOn T P) :
+    SupportedOn (S ∩ ballOf dist ρ T) (Star.star P * K * P * Star.star K) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The sets on which an operator is supported are closed under intersection, so it suffices to treat \(A\) and \(N_\rho(B)\) separately. For \(A\), bracket the commutator as \((P^{\dagger}KP)K^{\dagger}\). The first factor is supported on \(A\) by the assumption on \(P\), and the second because \(K\) is. For \(N_\rho(B)\), bracket it as \(P^{\dagger}(KPK^{\dagger})\). The second factor is supported on \(N_\rho(B)\) by the definition of spreading <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>, and the first is supported on \(B\), which lies in \(N_\rho(B)\) because \(d(a,a)=0\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The commutator \(P^{\dagger}KPK^{\dagger}\) is supported on \(A\) and on \(N_\rho(B)\). By <a class="ref leanonly">Quantum.SupportedOn.inter</a>, the sets on which an operator is supported are closed under intersection. So it suffices to prove both claims.</p>
+<p><em>Support on \(A\).</em> By assumption on \(P\), the operator \(P^{\dagger}KP\) is supported on \(A\), because \(K\) is. By <a class="ref leanonly">Quantum.SupportedOn.star</a>, the adjoint \(K^{\dagger}\) is supported on \(A\).</p>
+<p>By <a class="ref leanonly">Quantum.SupportedOn.mul</a>, the product \(P^{\dagger}KP\cdot K^{\dagger}\) is supported on \(A\cup A\). This set equals \(A\), and monotonicity of support, <a class="ref leanonly">Quantum.SupportedOn.mono</a>, gives the claim.</p>
+<p><em>Support on \(N_\rho(B)\).</em> By associativity, \(P^{\dagger}KPK^{\dagger}=P^{\dagger}(KPK^{\dagger})\).</p>
+<p>The adjoint \(P^{\dagger}\) is supported on \(B\), by <a class="ref leanonly">Quantum.SupportedOn.star</a>. The operator \(P\) is supported on \(B\), and \(K\) spreads by \(\rho\). So, by the definition <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>, the conjugate \(KPK^{\dagger}\) is supported on \(N_\rho(B)\).</p>
+<p>By <a class="ref leanonly">Quantum.SupportedOn.mul</a>, the product \(P^{\dagger}(KPK^{\dagger})\) is supported on \(B\cup N_\rho(B)\). We have \(B\subseteq N_\rho(B)\), because \(d(a,a)=0\) for every qubit \(a\). So this union is \(N_\rho(B)\), and monotonicity of support gives the claim.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/OperatorSpreading.lean:287–301</span></summary><pre><code> by
+  refine SupportedOn.inter ?_ ?_
+  · exact ((hP S K hKS).mul hKS.star).mono (by simp)
+  · have e : Star.star P * K * P * Star.star K = Star.star P * (K * P * Star.star K) := by
+      simp only [mul_assoc]
+    rw [e]
+    exact (hPT.star.mul (hK T P hPT).1).mono
+      (Finset.union_subset (subset_ballOf hself ρ T) subset_rfl)</code></pre></details>
+<p>The lemma confines the commutator in two ways at once. It stays inside the support of \(K\), and it stays near the support of \(P\). Informally, if \(P\) can be chosen far from a region, then the commutator avoids that region. To use this we need regions from which logical Pauli operators can be moved away.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Second stage: coloured and correctable regions</h2>
+<p>The first stage confines commutators but leaves open which regions of the lattice to use. This stage supplies them, and it shows what happens to a gate confined to a single one. It is carried out in <a class="ext" href="../index.html#paper-bz-commutators">[1]</a>, which uses the preserver subgroup and the encoded gate of <a class="ext" href="../index.html#paper-bz-bound">[2]</a>.</p>
+<div class="res lemma" id="r-Bfd553d50"><p class="rhead"><b>Lemma BZ 1.4.</b></p><div class="stmt"><p>Let \(D,R,r\in\mathbb N\). Then there is \(B\in\mathbb N\) such that for every \(L\ge1\) there are a colouring \(\mathrm{colour}\colon(\mathbb Z/L)^D\to\{0,\dots,D\}\) and, for each colour \(j\), a map \(\mathrm{cell}_j\colon(\mathbb Z/L)^D\to\mathbb N^D\) with the following properties.</p><ol><li>For every \(j\) and every \(v\in\mathbb N^D\), at most \(B\) sites \(x\) have \(\mathrm{cell}_j(x)=v\).</li><li>Let \(x,x'\) be sites of colour \(j\), and let \(y,y'\) be sites with \(d_{\mathbb T}(x,y)\le R\), \(d_{\mathbb T}(x',y')\le R\) and \(d_{\mathbb T}(y,y')\le r\). Then \(\mathrm{cell}_j(y)=\mathrm{cell}_j(y')\).</li></ol></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is not stated in print in this form; it is a step of the proof of the bound on topologically protected gates by Bravyi and König in the paper <em>Classification of topologically protected gates for local stabilizer codes</em> (2012, published 2013), where the lattice is divided into \(D+1\) regions made of small, well-separated pieces.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\), \(R\) and \(r\) be natural numbers. For \(u\in\mathbb Z/L\), write \(\lVert u\rVert_L\) for the absolute value of the integer of least absolute value in the class \(u\).</p>
+<p>Then there is a natural number \(B\) with the following property. Let \(L\) be a nonzero natural number. Then there are two functions.</p>
+<ol><li>A function \(\mathrm{colour}\) from \((\mathbb Z/L)^D\) to \(\mathrm{Fin}(D+1)\), the set of \(D+1\) colours.</li>
+<li>A function \(\mathrm{cell}\) that assigns to each colour \(j\) and each site \(y\) a vector \(\mathrm{cell}(j,y)\in\mathbb N^D\).</li></ol>
+<p>These functions satisfy two conditions. First, for every colour \(j\) and every \(v\in\mathbb N^D\), at most \(B\) sites \(x\) have \(\mathrm{cell}(j,x)=v\).</p>
+<p>Second, let \(j\) be a colour and let \(x,x',y,y'\) be sites. Suppose \(\mathrm{colour}(x)=j\) and \(\mathrm{colour}(x')=j\). Suppose \(\lVert y_i-x_i\rVert_L\le R\) and \(\lVert y'_i-x'_i\rVert_L\le R\) for every coordinate \(i\). Suppose \(\lVert y'_i-y_i\rVert_L\le r\) for every \(i\). Then \(\mathrm{cell}(j,y)=\mathrm{cell}(j,y')\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The cell of a site is an element of \(\mathbb N^D\). So the cells are labels given by a function, and they are not stated to form a partition.</p><p class="src"><a href="../index.html#Bfd553d50">Open Lemma BZ 1.4 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.ProtectedGate.exists_colouring</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/TorusColouring.lean:168–217</span></summary><pre><code>/-- For each `D`, `R` and `r` there are a bound `B` and, for each `L`, a colouring of the torus
+`(ZMod L) ^ D` by `D + 1` colours and for each colour a division of the torus into cells of at most
+`B` points, such that two points within `R` of points of one colour, and within `r` of each other,
+lie in the same cell of that colour. -/
+theorem exists_colouring (D R r : ℕ) :
+    ∃ B : ℕ, ∀ (L : ℕ) [NeZero L], ∃ (colour : (Fin D → ZMod L) → Fin (D + 1))
+      (cell : Fin (D + 1) → (Fin D → ZMod L) → Fin D → ℕ),
+      (∀ j v, (Finset.univ.filter fun x =&gt; cell j x = v).card ≤ B) ∧
+      ∀ (j : Fin (D + 1)) (x x' y y' : Fin D → ZMod L), colour x = j → colour x' = j →
+        (∀ i, (y i - x i).valMinAbs.natAbs ≤ R) → (∀ i, (y' i - x' i).valMinAbs.natAbs ≤ R) →
+        (∀ i, (y' i - y i).valMinAbs.natAbs ≤ r) → cell j y = cell j y' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Put \(h=2(R+r)+1\) and \(B=(2(D+1)h)^D\). Cut the circle \(\mathbb Z/L\) into arcs of length \((D+1)h\), the last arc absorbing the remainder. The cell of a site for colour \(j\) records the arc of each coordinate, with the cuts shifted by \(jh\). Cuts belonging to different colours are then at distance at least \(h\) from each other.</p><p>The colour of a site is chosen so that, in every coordinate, no cut of that colour comes within \(R+r\) of the site. Informally, each of the \(D\) coordinates rules out at most one of the \(D+1\) colours, so a colour is always left.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Put \(h=2(R+r)+1\) and take \(B=(2(D+1)h)^D\). Let \(L\) be nonzero. For a positive integer \(N\) and \(a\in\mathbb Z/L\), let \(\mathrm{arc}_N(a)\) be the number of the arc of \(a\). Here the circle \(\mathbb Z/L\) is cut at the multiples of \(N\) below \(\lfloor L/N\rfloor N\). The last arc absorbs the remainder, so \(\mathrm{arc}_N(a)\) is the smaller of \(\lfloor a/N\rfloor\) and \(\lfloor L/N\rfloor-1\), where \(a\) is read in \(\{0,\dots,L-1\}\).</p>
+<p>Define the cells by \(\mathrm{cell}(j,x)_i=\mathrm{arc}_{(D+1)h}(x_i-jh)\). Thus colour \(j\) uses the cuts shifted by \(jh\). The cuts of the \(D+1\) colours are at distance \(h\) from each other.</p>
+<p>We first choose the colours. We claim that every site \(x\) has a colour \(j\) with the following property. For every coordinate \(i\) and every \(b\in\mathbb Z/L\) with \(\lVert b-x_i\rVert_L\le R+r\), the points \(b\) and \(x_i\) lie in the same arc of the \(j\)-th cuts. That is, \(\mathrm{arc}_{(D+1)h}(b-jh)=\mathrm{cell}(j,x)_i\).</p>
+<p>Suppose the claim fails for \(x\). Then for each of the \(D+1\) colours \(j\) there are a coordinate \(f(j)\) and a point \(b_j\) with \(\lVert b_j-x_{f(j)}\rVert_L\le R+r\) and different arcs for \(b_j\) and \(x_{f(j)}\).</p>
+<p>There are \(D+1\) colours and only \(D\) coordinates. By the pigeonhole principle there are colours \(j\ne j'\) with \(f(j)=f(j')=i\).</p>
+<p>Now use the lemma that a point of the circle is near at most one family of cuts. Here \(2(R+r)&lt; h\), the point is \(x_i\), and the two points \(b_j\) and \(b_{j'}\) lie within \(R+r\) of it. The lemma says that \(x_i\) cannot be within \(R+r\) of a change of arc in both families. Yet it is, by the choice of \(b_j\) and \(b_{j'}\). So \(j=j'\), which is a contradiction. This proves the claim.</p>
+<p>Let \(\mathrm{colour}(x)\) be a colour given by the claim for \(x\). We check the two conditions on the cells.</p>
+<p>First, the size of a cell. Fix \(j\) and \(v\in\mathbb N^D\). A site \(x\) with \(\mathrm{cell}(j,x)=v\) has, in every coordinate \(i\), its coordinate \(x_i\) in the set of \(a\in\mathbb Z/L\) with \(\mathrm{arc}_{(D+1)h}(a-jh)=v_i\). So the cell lies in the product over \(i\) of these \(D\) sets.</p>
+<p>By the lemma that an arc has at most twice as many points as the spacing of the cuts, each factor has at most \(2(D+1)h\) elements. The product therefore has at most \((2(D+1)h)^D=B\) elements. This bounds the cell.</p>
+<p>Second, the separation property. Let \(\mathrm{colour}(x)=j\), and take \(y,y'\) with \(\lVert y_i-x_i\rVert_L\le R\) and \(\lVert y'_i-y_i\rVert_L\le r\) for all \(i\). Fix a coordinate \(i\).</p>
+<p>Write \(y'_i-x_i=(y_i-x_i)+(y'_i-y_i)\). By Mathlib's <code>ZMod.natAbs_valMinAbs_add_le</code>, the norm of a sum is at most the absolute value of the sum of the representatives of least absolute value. By the triangle inequality for integers this is at most the sum of the two norms. Hence \(\lVert y'_i-x_i\rVert_L\le R+r\).</p>
+<p>The colour \(j\) of \(x\) now applies to the point \(y_i\), which is within \(R\le R+r\) of \(x_i\). It also applies to \(y'_i\). So \(\mathrm{arc}(y_i-jh)=\mathrm{cell}(j,x)_i=\mathrm{arc}(y'_i-jh)\).</p>
+<p>This says \(\mathrm{cell}(j,y)_i=\mathrm{cell}(j,y')_i\) for every coordinate \(i\). Hence \(\mathrm{cell}(j,y)=\mathrm{cell}(j,y')\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/TorusColouring.lean:168–217</span></summary><pre><code> by
+  classical
+  refine ⟨(2 * ((D + 1) * (2 * (R + r) + 1))) ^ D, fun L _ =&gt; ?_⟩
+  set h := 2 * (R + r) + 1
+  let cell : Fin (D + 1) → (Fin D → ZMod L) → Fin D → ℕ :=
+    fun j x i =&gt; arc ((D + 1) * h) (x i - (((j : ℕ) * h : ℕ) : ZMod L))
+  have hgood : ∀ x : Fin D → ZMod L, ∃ j : Fin (D + 1), ∀ i, ∀ b : ZMod L,
+      (b - x i).valMinAbs.natAbs ≤ R + r →
+      arc ((D + 1) * h) (b - (((j : ℕ) * h : ℕ) : ZMod L)) = cell j x i := by
+    intro x
+    by_contra hcon
+    simp only [not_exists, not_forall, exists_prop] at hcon
+    choose f b hb hne using hcon
+    obtain ⟨j, j', hjj, hf⟩ := Fintype.exists_ne_map_eq_of_card_lt f (by simp)
+    refine hjj (Fin.ext (eq_of_arc_not_const (s := R + r) (a := x (f j)) (b' := b j') (by omega)
+      j.isLt j'.isLt
+      (hb j) ?_ (hne j) ?_))
+    · rw [hf]
+      exact hb j'
+    · rw [hf]
+      exact hne j'
+  choose colour hcolour using hgood
+  refine ⟨colour, cell, fun j v =&gt; ?_, fun j x x' y y' hx _ hyx _ hyy =&gt; funext fun i =&gt; ?_⟩
+  · calc (Finset.univ.filter fun x =&gt; cell j x = v).card
+        ≤ (Fintype.piFinset fun i =&gt; Finset.univ.filter fun a : ZMod L =&gt;
+            arc ((D + 1) * h) (a - (((j : ℕ) * h : ℕ) : ZMod L)) = v i).card := by
+          refine Finset.card_le_card fun x hx =&gt; Fintype.mem_piFinset.mpr fun i =&gt; ?_
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, congrFun (Finset.mem_filter.mp hx).2 i⟩
+      _ ≤ (2 * ((D + 1) * h)) ^ D := by
+          rw [Fintype.card_piFinset]
+          refine (Finset.prod_le_pow_card _ _ _ fun i _ =&gt;
+            card_arc_fibre_le (Nat.mul_pos D.succ_pos (by omega)) _ (v i)).trans ?_
+          simp
+  · subst hx
+    have hy' : (y' i - x i).valMinAbs.natAbs ≤ R + r := by
+      refine le_trans ?_ (add_le_add (hyx i) (hyy i))
+      rw [show y' i - x i = (y i - x i) + (y' i - y i) by ring]
+      exact (ZMod.natAbs_valMinAbs_add_le _ _).trans (Int.natAbs_add_le _ _)
+    show arc _ _ = arc _ _
+    rw [hcolour x i (y i) ((hyx i).trans (Nat.le_add_right R r)), hcolour x i (y' i) hy']</code></pre></details>
+<p><strong>Remark.</strong> The cells are labels given by a function on the sites. The lemma does not state separately that they form a partition. Its second property says that the thickened region of one colour falls into pieces, and that sites at distance at most \(r\) lie in the same piece. Informally, a generator of diameter at most \(r\) never meets two pieces at once.</p>
+<p>Two further results turn such a colouring into information on the code. The union lemma <a class="ext" href="../index.html#B33ca713f">[1, Proposition BZ 1.13]</a> combines correctable sets across the fibres of a map, and the cleaning lemma <a class="ext" href="../index.html#Bc71923c9">[1, Proposition BZ 1.12]</a> moves logical Pauli operators off correctable sets. Informally, one piece is too small to carry a nontrivial logical operator once the distance is large, and the whole thickened region of one colour then inherits this property. The next lemma treats a gate supported on a correctable set.</p>
+<div class="res lemma" id="r-Ba75aa21f"><p class="rhead"><b>Lemma BZ 1.1.</b></p><div class="stmt"><p>Let \(S\) be a stabilizer group on \(\mathcal H_\iota\) and let \(A\) be a correctable set for \(S\). Let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry with image \(\mathcal C_S\), and let \(K\in\mathrm U(\mathcal H_\iota)_{\mathcal C_S}\) be supported on \(A\). Then the encoded gate of \(K\) is \(z\mathbf 1\) for some \(z\in\mathbb C\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a variant of the error-detection condition for stabilizer codes, which goes back to Gottesman in <em>Class of quantum error-correcting codes saturating the quantum Hamming bound</em> (1996) and to Calderbank, Rains, Shor and Sloane in <em>Quantum error correction and orthogonal geometry</em> (1996, published 1997). Here it is stated for unitaries that preserve the code space.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\iota\) and \(\kappa\) be finite types with decidable equality and let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\). Suppose that \(S\) is a stabilizer group. Let \(A\) be a finite set of qubits such that no nontrivial logical operator of \(S\) is supported on \(A\).</p>
+<p>Let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry whose image equals \(\mathcal C_S\). Let \(K\) be an element of the group \(\mathrm U(\mathcal H_\iota)_{\mathcal C_S}\) of <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a>. Suppose that \(K\) is supported on \(A\).</p>
+<p>Then there is \(z\in\mathbb C\) such that the image of \(K\) under the homomorphism of <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a> equals \(z\mathbf 1\).</p></div><p class="src"><a href="../index.html#Ba75aa21f">Open Lemma BZ 1.1 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.encodeHom_scalar_of_supportedOn</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Main.lean:27–37</span></summary><pre><code>/-- A unitary that preserves the code space and is supported on a correctable set encodes to a
+scalar. -/
+theorem encodeHom_scalar_of_supportedOn (hS : IsStabilizerGroup S) {M : Finset ι}
+    (hM : ∀ P, IsNontrivialLogical S P → ¬ SupportedOn M (P : QubitSpace ι →L[ℂ] QubitSpace ι))
+    (V : QubitSpace κ →ₗᵢ[ℂ] QubitSpace ι) (hV : V.toLinearMap.range = stabilizerCodeSpace S)
+    (K : preserverSubgroup (stabilizerCodeSpace S))
+    (hK : SupportedOn M (K.1 : QubitSpace ι →L[ℂ] QubitSpace ι)) :
+    ∃ z : ℂ, (encodeHom V hV K : QubitSpace κ →L[ℂ] QubitSpace κ) = z • 1 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>An operator that is supported on a correctable set and preserves the code space acts on the code space as a scalar \(z\). This step has no number and is not set out here. For \(x\in\mathcal H_\kappa\) the vector \(Vx\) lies in \(\mathcal C_S\), so \(KVx=zVx=V(zx)\). This determines the encoded gate of <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a>, which is therefore \(z\mathbf 1\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By the lemma that an operator supported on a correctable set acts as a scalar on the code space, there is \(z\in\mathbb C\) with \(K\psi=z\psi\) for every \(\psi\in\mathcal C_S\). Its hypotheses are that \(S\) lies in \(\mathcal P_\iota\), which holds because \(S\) is a stabilizer group, and that no nontrivial logical operator is supported on \(A\). It also uses that \(K\) is supported on \(A\) and preserves \(\mathcal C_S\).</p>
+<p>We show that the encoded gate of \(K\) equals \(z\mathbf 1\). By <a class="ref leanonly">Quantum.encodeHom_eq_of_apply</a>, it suffices to show \(K(V x)=V(z x)\) for every \(x\in\mathcal H_\kappa\).</p>
+<p>The vector \(Vx\) lies in the image of \(V\), which is \(\mathcal C_S\). So \(K(Vx)=z\,Vx\). Since \(V\) is linear, \(z\,Vx=V(zx)\). This proves the claim.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Main.lean:27–37</span></summary><pre><code> by
+  obtain ⟨z, hz⟩ := exists_apply_eq_smul_of_supportedOn hS.le_pauliGroup hM hK K.2
+  refine ⟨z, encodeHom_eq_of_apply V hV fun x =&gt; ?_⟩
+  simp [hz _ (hV ▸ LinearMap.mem_range_self _ x : V x ∈ stabilizerCodeSpace S)]</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Third stage: iterated commutators and the end of the proof</h2>
+<p>The second stage settles gates confined to one correctable region, and it leaves the general gate, whose support may be the whole lattice. The third stage reduces the general case to the confined one by an induction over the colours. The induction is carried out in <a class="ext" href="../index.html#paper-bz-commutators">[1]</a>, and the deduction of the main results in <a class="ext" href="../index.html#paper-bz-bound">[2]</a>.</p><p>The induction is stated for an arbitrary sequence of sets of logical unitaries, called levels, subject to two closure conditions. Scalars must belong to level \(0\). A unitary whose commutators with all logical Pauli operators lie in one level must belong to the next. We give the two results in their exact form.</p>
+<div class="res proposition" id="r-B6195e021"><p class="rhead"><b>Proposition BZ 1.2.</b></p><div class="stmt"><p>Let \(\iota\) and \(\kappa\) be finite types with decidable equality and let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\). Suppose that \(S\) is a stabilizer group. Let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry whose image equals \(\mathcal C_S\).</p>
+<p>Suppose that for every \(P\in\mathcal P_\kappa\) there is \(Q\in\mathcal P_\iota\) with \(QV\psi=VP\psi\) for all \(\psi\in\mathcal H_\kappa\). Let \(d\) be a function on pairs of qubits with values in \(\mathbb N\). Suppose that \(d(a,a)=0\), that \(d(a,b)=d(b,a)\), and that \(d(a,c)\le d(a,b)+d(b,c)\), for all qubits \(a,b,c\).</p>
+<p>Let \(D,R,\rho\) be natural numbers with \(2^D\rho\le R\). Let \(\mathrm{region}\) assign to each qubit an element of \(\mathrm{Fin}(D+1)\). Suppose that for every \(j\in\mathrm{Fin}(D+1)\), no nontrivial logical operator of \(S\) is supported on the neighbourhood \(N_R(A_j)\) of <a class="ext" href="../index.html#Bbbaf8cbf">[1, Definition BZ 1.8]</a>. Here \(A_j\) is the set of qubits \(a\) with \(\mathrm{region}(a)=j\), and the neighbourhood is taken for \(d\).</p>
+<p>Let \(\mathrm{level}\) assign to each natural number a set of unitaries on \(\mathcal H_\kappa\). Suppose the following two conditions.</p>
+<ol><li>For every unitary \(W\) on \(\mathcal H_\kappa\) that is a scalar multiple \(z\mathbf 1\) with \(z\in\mathbb C\), we have \(W\in\mathrm{level}(0)\).</li>
+<li>For every \(m\) and every unitary \(W\) on \(\mathcal H_\kappa\) the following holds. If \(P^{-1}WPW^{-1}\in\mathrm{level}(m)\) for every \(P\in\mathcal P_\kappa\), then \(W\in\mathrm{level}(m+1)\).</li></ol>
+<p>Then the following holds for all natural numbers \(m\) and \(j\) with \(j+m=D\). Let \(K\) be an element of \(\mathrm U(\mathcal H_\iota)_{\mathcal C_S}\) of <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a>. Let \(A\) be a finite set of qubits.</p>
+<p>Suppose that \(K\) spreads operators by at most \(2^j\rho\), in the sense of <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>. Suppose that \(K\) is supported on \(A\). Suppose that \(j\le\mathrm{region}(a)\) for every \(a\in A\), where the regions are read as numbers.</p>
+<p>Then the image of \(K\) under the homomorphism of <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a> lies in \(\mathrm{level}(m)\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a variant of Lemma 8 of Pastawski and Yoshida in <em>Fault-tolerant logical gates in quantum error-correcting codes</em> (2014, published 2015), which isolates the induction in the proof of the bound on topologically protected gates by Bravyi and König in <em>Classification of topologically protected gates for local stabilizer codes</em> (2012, published 2013). Here the code is a stabilizer code, the distance is abstract, one radius serves all regions, and the levels are any sequence with two closure properties.</p><details class="fold"><summary>Source</summary><p class="src"><a href="../index.html#B6195e021">Open Proposition BZ 1.2 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.encodeHom_mem_level_of_regions</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Main.lean:39–130</span></summary><pre><code>/-- The induction on iterated commutators: if `K` preserves the code space, spreads supports by
+`2 ^ j * ρ` and is supported away from the first `j` regions, then its encoded operator is in
+level `m` when `j + m` regions besides the last one are left in all. -/
+theorem encodeHom_mem_level_of_regions (hS : IsStabilizerGroup S)
+    (V : QubitSpace κ →ₗᵢ[ℂ] QubitSpace ι) (hV : V.toLinearMap.range = stabilizerCodeSpace S)
+    (henc : ∀ P ∈ pauliGroup κ, ∃ Q ∈ pauliGroup ι, ∀ x,
+      (Q : QubitSpace ι →L[ℂ] QubitSpace ι) (V x) =
+        V ((P : QubitSpace κ →L[ℂ] QubitSpace κ) x))
+    {dist : ι → ι → ℕ} (hself : ∀ a, dist a a = 0) (hsymm : ∀ a b, dist a b = dist b a)
+    (htri : ∀ a b c, dist a c ≤ dist a b + dist b c)
+    {D R ρ : ℕ} (hR : 2 ^ D * ρ ≤ R) (region : ι → Fin (D + 1))
+    (hcorr : ∀ j, ∀ P, IsNontrivialLogical S P →
+      ¬ SupportedOn (ballOf dist R (Finset.univ.filter fun a =&gt; region a = j))
+        (P : QubitSpace ι →L[ℂ] QubitSpace ι))
+    (level : ℕ → Set (unitary (QubitSpace κ →L[ℂ] QubitSpace κ)))
+    (hzero : ∀ k : unitary (QubitSpace κ →L[ℂ] QubitSpace κ),
+      (∃ z : ℂ, (k : QubitSpace κ →L[ℂ] QubitSpace κ) = z • 1) → k ∈ level 0)
+    (hsucc : ∀ m, ∀ k : unitary (QubitSpace κ →L[ℂ] QubitSpace κ),
+      (∀ P ∈ pauliGroup κ, P⁻¹ * k * P * k⁻¹ ∈ level m) → k ∈ level (m + 1)) :
+    ∀ m j, j + m = D → ∀ (K : preserverSubgroup (stabilizerCodeSpace S)) (A : Finset ι),
+      Spreads dist (2 ^ j * ρ) (K.1 : QubitSpace ι →L[ℂ] QubitSpace ι) →
+      SupportedOn A (K.1 : QubitSpace ι →L[ℂ] QubitSpace ι) →
+      (∀ a ∈ A, j ≤ (region a : ℕ)) → encodeHom V hV K ∈ level m :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The proof is by induction on \(m\), for all colours \(j\) with \(j+m=D\) at once. When \(m=0\), the gate is supported on qubits of the last region \(A_D\). This region lies in its own neighbourhood \(N_R(A_D)\), which is correctable. So the encoded gate is a scalar by <a class="own" href="#r-Ba75aa21f">Lemma BZ 1.1</a>, and it lies in level \(0\).</p><p>The inductive step may be read informally as follows. A logical Pauli operator is represented by a physical one, which is cleaned off a neighbourhood of \(A_j\), as in <a class="ext" href="../index.html#Bc71923c9">[1, Proposition BZ 1.12]</a>. Its commutator with the gate then avoids \(A_j\), by <a class="own" href="#r-Bf349157a">Lemma BZ 1.10</a>, and the claim for \(m\) applies to the commutator. The condition \(2^D\rho\le R\) leaves room for the spreading to double at each step.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We argue by induction on \(m\), and we prove the claim for all \(j\) with \(j+m=D\) at once. Throughout, \(N_\rho\) is the neighbourhood of <a class="ext" href="../index.html#Bbbaf8cbf">[1, Definition BZ 1.8]</a> for \(d\), and \(A_j\) is the set of qubits of region \(j\).</p>
+<p><em>Base case \(m=0\).</em> Then \(j=D\). Let \(a\in A\). We have \(D\le\mathrm{region}(a)\) and \(\mathrm{region}(a)\le D\), so \(\mathrm{region}(a)=D\). Thus \(A\subseteq A_D\).</p>
+<p>Because \(d(a,a)=0\), the set \(A_D\) lies in its own neighbourhood \(N_R(A_D)\). So \(K\) is supported on \(N_R(A_D)\), by monotonicity of support.</p>
+<p>By assumption no nontrivial logical operator of \(S\) is supported on \(N_R(A_D)\). So <a class="own" href="#r-Ba75aa21f">Lemma BZ 1.1</a> applies and gives a scalar \(z\) with the encoded gate of \(K\) equal to \(z\mathbf 1\). Condition 1 on the levels then puts this gate in \(\mathrm{level}(0)\).</p>
+<p><em>Inductive step.</em> Assume the claim for \(m\) and all \(j\) with \(j+m=D\). Let \(j+m+1=D\), let \(K\) and \(A\) be as in the claim. Write \(k\) for the encoded gate of \(K\).</p>
+<p>By condition 2, it suffices to show that \(P^{-1}kPk^{-1}\in\mathrm{level}(m)\) for every \(P\in\mathcal P_\kappa\). Fix such a \(P\). Let \(j_f\) be the colour \(j\), which is allowed since \(j\le D\). Put \(M=N_R(A_{j_f})\).</p>
+<p><em>Lifting \(P\) to the code.</em> By hypothesis there is \(Q\in\mathcal P_\iota\) with \(QV\psi=VP\psi\) for all \(\psi\). Then \(Q\) maps the code space into itself. Indeed a vector of \(\mathcal C_S\) has the form \(Vx\), and \(Q(Vx)=V(Px)\) lies in the image of \(V\), which is \(\mathcal C_S\).</p>
+<p>The code space is not zero. The isometry \(V\) sends a basis vector to a vector of norm one. So \(\mathcal C_S\ne0\).</p>
+<p>A Pauli operator that preserves a nonzero code space commutes with every element of \(S\). Suppose \(Q\) anticommuted with some \(s\in S\), and take a nonzero \(\psi\in\mathcal C_S\). Then \(Q\psi\) lies in \(\mathcal C_S\), so \(sQ\psi=Q\psi\). But \(sQ\psi=-Qs\psi=-Q\psi\), so \(Q\psi=0\). This is impossible because \(Q\) is unitary. Hence \(Q\) commutes with every element of \(S\).</p>
+<p>Now apply the cleaning lemma <a class="ext" href="../index.html#Bc71923c9">[1, Proposition BZ 1.12]</a> to \(Q\), with the correctable set \(M\) given by the assumption on the regions. It gives \(s\in S\) such that \(Qs\) is supported on the complement \(M^{c}\).</p>
+<p>Next we check that \(Qs\) encodes \(P\). For a vector \(Vx\) we have \(s(Vx)=Vx\), because \(Vx\in\mathcal C_S\). So \((Qs)(Vx)=Q(Vx)=V(Px)\).</p>
+<p>The product \(Qs\) lies in \(\mathcal P_\iota\), since both factors do. It also preserves \(\mathcal C_S\). For \(\psi\in\mathcal C_S\) we have \(s\psi=\psi\), and then \(Q\psi\in\mathcal C_S\). So \(Qs\) defines an element \(Q'\) of the group \(\mathrm U(\mathcal H_\iota)_{\mathcal C_S}\) of <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a>.</p>
+<p>By <a class="ref leanonly">Quantum.encodeHom_eq_of_apply</a> and the computation above, the encoded gate of \(Q'\) is \(P\).</p>
+<p><em>The commutator.</em> Put \(K'=Q'^{-1}KQ'K^{-1}\). As an operator, \(K'=Q'^{\dagger}KQ'K^{\dagger}\). Write \(Q'\) as \(i^{a_0}X(x_0)Z(z_0)\) with \(a_0\in\mathbb N\) and bit strings \(x_0,z_0\), which is possible because \(Q'\in\mathcal P_\iota\).</p>
+<p><em>Spreading of \(K'\).</em> A phase times a product of an \(X\)-string and a \(Z\)-string does not spread supports. So \(Q'\) spreads by \(0\).</p>
+<p>The commutator of \(K\) with an operator that does not spread spreads by at most twice the spreading of \(K\). Here \(K\) spreads by \(2^{j}\rho\). So \(K'\) spreads by \(2\cdot2^{j}\rho=2^{j+1}\rho\).</p>
+<p><em>Support of \(K'\).</em> Conjugation by \(Q'\) keeps every support, because \(Q'\) is a phase times a Pauli string. We now apply <a class="own" href="#r-Bf349157a">Lemma BZ 1.10</a> with \(K\) in the role of \(K\) and \(Q'\) in the role of \(P\). The set \(S\) there is \(A\) and the set \(T\) there is \(M^{c}\). The operator \(K\) is supported on \(A\) and spreads by \(2^{j}\rho\). The operator \(Q'\) is supported on \(M^{c}\).</p>
+<p>We obtain that \(K'\) is supported on \(A\cap N_{2^{j}\rho}(M^{c})\).</p>
+<p><em>Regions.</em> Let \(a\) lie in \(A\cap N_{2^{j}\rho}(M^{c})\). We show \(j+1\le\mathrm{region}(a)\). We know \(j\le\mathrm{region}(a)\) because \(a\in A\). So it is enough to rule out \(\mathrm{region}(a)=j\).</p>
+<p>Suppose \(\mathrm{region}(a)=j\), so \(a\in A_{j_f}\). Since \(a\in N_{2^j\rho}(M^c)\) there is \(b\in M^{c}\) with \(d(b,a)\le2^{j}\rho\).</p>
+<p>By symmetry \(d(a,b)\le2^j\rho\). Since \(j\le D\) we have \(2^j\rho\le2^D\rho\le R\). So \(b\) is within \(R\) of \(a\in A_{j_f}\), and therefore \(b\in M\). This contradicts \(b\in M^{c}\).</p>
+<p><em>Conclusion.</em> The induction hypothesis applies to \(K'\), with \(j+1\) in place of \(j\) and \(A\cap N_{2^{j}\rho}(M^{c})\) in place of \(A\). It gives that the encoded gate of \(K'\) lies in \(\mathrm{level}(m)\).</p>
+<p>The encoding is a group homomorphism. So the encoded gate of \(K'\) is \(P^{-1}kPk^{-1}\), because the encoded gate of \(Q'\) is \(P\). This is what we had to show.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Main.lean:39–130</span></summary><pre><code> by
+  intro m
+  induction m with
+  | zero =&gt;
+    intro j hj K A _ hKA hA
+    refine hzero _ (encodeHom_scalar_of_supportedOn hS (hcorr (Fin.last D)) V hV K
+      (hKA.mono fun a ha =&gt; subset_ballOf hself R _ ?_))
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact Fin.ext (le_antisymm (Nat.le_of_lt_succ (region a).2) (by simpa [← hj] using hA a ha))
+  | succ m ih =&gt;
+    intro j hj K A hKs hKA hA
+    refine hsucc m _ fun P hP =&gt; ?_
+    set jf : Fin (D + 1) := ⟨j, by omega⟩
+    set M := ballOf dist R (Finset.univ.filter fun a =&gt; region a = jf)
+    obtain ⟨Q, hQ, hQV⟩ := henc P hP
+    have hQC : ∀ ψ ∈ stabilizerCodeSpace S,
+        (Q : QubitSpace ι →L[ℂ] QubitSpace ι) ψ ∈ stabilizerCodeSpace S := by
+      intro ψ hψ
+      obtain ⟨x, rfl⟩ := hV.symm ▸ hψ
+      change (Q : QubitSpace ι →L[ℂ] QubitSpace ι) (V x) ∈ _
+      rw [hQV, ← hV]
+      exact LinearMap.mem_range_self _ _
+    have hne : stabilizerCodeSpace S ≠ ⊥ := by
+      intro h0
+      have h1 : V (EuclideanSpace.single 0 1) ∈ stabilizerCodeSpace S :=
+        hV ▸ LinearMap.mem_range_self _ _
+      rw [h0, Submodule.mem_bot] at h1
+      simpa using congrArg norm h1
+    obtain ⟨s, hs, hQs⟩ := exists_mul_supportedOn_compl hS.le_pauliGroup (hcorr jf) hQ
+      (commute_of_mapsTo hS.le_pauliGroup hne hQ hQC)
+    have hQsV : ∀ x, ((Q * s : unitary (QubitSpace ι →L[ℂ] QubitSpace ι)) :
+        QubitSpace ι →L[ℂ] QubitSpace ι) (V x) =
+          V ((P : QubitSpace κ →L[ℂ] QubitSpace κ) x) := fun x =&gt; by
+      rw [Submonoid.coe_mul, mul_apply_eq_comp,
+        (mem_stabilizerCodeSpace_iff _).mp (hV ▸ LinearMap.mem_range_self _ x : V x ∈ _) s hs, hQV]
+    have hQ'mem : Q * s ∈ pauliGroup ι := mul_mem hQ (hS.le_pauliGroup hs)
+    let Q' : preserverSubgroup (stabilizerCodeSpace S) :=
+      ⟨Q * s, mul_mem hQC fun ψ hψ =&gt; by
+        rw [(mem_stabilizerCodeSpace_iff _).mp hψ s hs]; exact hψ⟩
+    have hQ'P : encodeHom V hV Q' = P := Subtype.ext (encodeHom_eq_of_apply V hV hQsV)
+    set K' := Q'⁻¹ * K * Q' * K⁻¹
+    have hcoe : (K'.1 : QubitSpace ι →L[ℂ] QubitSpace ι) =
+        star (Q'.1 : QubitSpace ι →L[ℂ] QubitSpace ι) * K.1 * Q'.1 *
+          star (K.1 : QubitSpace ι →L[ℂ] QubitSpace ι) := by
+      simp only [K', Subgroup.coe_mul, Subgroup.coe_inv, ← Unitary.star_eq_inv, Submonoid.coe_mul,
+        Unitary.coe_star]
+    obtain ⟨a₀, x₀, z₀, hQ'str⟩ := hQ'mem
+    have hspread : Spreads dist (2 ^ (j + 1) * ρ) (K'.1 : QubitSpace ι →L[ℂ] QubitSpace ι) := by
+      rw [hcoe, show 2 ^ (j + 1) * ρ = 2 * (2 ^ j * ρ) by ring]
+      refine Spreads.commutator htri ?_ hKs
+      rw [show (Q'.1 : QubitSpace ι →L[ℂ] QubitSpace ι) = _ from hQ'str]
+      exact spreads_pauli hself htri _ _ _
+    have hsupp : SupportedOn (A ∩ ballOf dist (2 ^ j * ρ) Mᶜ)
+        (K'.1 : QubitSpace ι →L[ℂ] QubitSpace ι) := by
+      rw [hcoe]
+      refine hKs.supportedOn_commutator hself (fun B O hO =&gt; ?_) hKA hQs
+      rw [show (Q'.1 : QubitSpace ι →L[ℂ] QubitSpace ι) = _ from hQ'str]
+      exact supportedOn_pauli_conj hO _ _ _
+    have key := ih (j + 1) (by omega) K' _ hspread hsupp fun a ha =&gt; by
+      obtain ⟨ha, hb⟩ := Finset.mem_inter.mp ha
+      refine Nat.lt_of_le_of_ne (hA a ha) fun heq =&gt; ?_
+      obtain ⟨b, hb, hba⟩ := mem_ballOf.mp hb
+      rw [Finset.mem_compl, mem_ballOf] at hb
+      refine hb ⟨a, by simpa [jf, Fin.ext_iff] using heq.symm, ?_⟩
+      rw [hsymm]
+      exact hba.trans ((Nat.mul_le_mul_right ρ
+        (Nat.pow_le_pow_right two_pos (by omega))).trans hR)
+    rw [MonoidHom.map_mul, MonoidHom.map_mul, MonoidHom.map_mul, MonoidHom.map_inv,
+      MonoidHom.map_inv, hQ'P] at key
+    exact key</code></pre></details>
+<p>The proposition assumes that the neighbourhoods of the regions are correctable. On a torus this can be secured by a lower bound on the weight of nontrivial logical operators, as the next result shows.</p>
+<div class="res proposition" id="r-B0c5e1f50"><p class="rhead"><b>Proposition BZ 1.3.</b></p><div class="stmt"><p>Let \(D,r,t,w,c\) be natural numbers. Then there is a natural number \(d_0\) with the following property. Let \(L\) be a nonzero natural number. Let \(\iota\) and \(\kappa\) be finite types in the lowest universe with decidable equality. Let \(\mathrm{pos}\colon\iota\to(\mathbb Z/L)^D\) be a function.</p>
+<p>Write \(\lVert u\rVert_L\) for the absolute value of the integer of least absolute value in the class \(u\in\mathbb Z/L\). Write \(d_{\mathrm{pos}}(a,b)=\max_i\lVert\mathrm{pos}(b)_i-\mathrm{pos}(a)_i\rVert_L\) for qubits \(a,b\).</p>
+<p>Suppose that at most \(c\) qubits \(a\) have \(\mathrm{pos}(a)=x\), for each \(x\). Let \(S\) be a subgroup of \(\mathrm U(\mathcal H_\iota)\) that is a stabilizer group. Let \(G\) be a set of unitaries with \(S\) the subgroup generated by \(G\).</p>
+<p>Suppose that for every \(g\in G\), all \(a,b\in\operatorname{supp}(g)\) and every coordinate \(i\), we have \(\lVert\mathrm{pos}(b)_i-\mathrm{pos}(a)_i\rVert_L\le r\). Suppose that every nontrivial logical operator \(P\) of \(S\) has weight at least \(d_0\).</p>
+<p>Let \(V\colon\mathcal H_\kappa\to\mathcal H_\iota\) be a linear isometry whose image equals \(\mathcal C_S\). Suppose that for every \(P\in\mathcal P_\kappa\) there is \(Q\in\mathcal P_\iota\) with \(QV\psi=VP\psi\) for all \(\psi\in\mathcal H_\kappa\).</p>
+<p>Let \(U\) be an element of \(\mathrm U(\mathcal H_\iota)_{\mathcal C_S}\) that spreads operators by at most \(tw\) for the distance \(d_{\mathrm{pos}}\), in the sense of <a class="ext" href="../index.html#Bebdf40ab">[1, Definition BZ 1.9]</a>. Let \(\mathrm{level}\) assign to each natural number a set of unitaries on \(\mathcal H_\kappa\). Suppose the following two conditions.</p>
+<ol><li>For every unitary \(W\) on \(\mathcal H_\kappa\) that is a scalar multiple \(z\mathbf 1\) with \(z\in\mathbb C\), we have \(W\in\mathrm{level}(0)\).</li>
+<li>For every \(m\) and every unitary \(W\) on \(\mathcal H_\kappa\) the following holds. If \(P^{-1}WPW^{-1}\in\mathrm{level}(m)\) for every \(P\in\mathcal P_\kappa\), then \(W\in\mathrm{level}(m+1)\).</li></ol>
+<p>Then the image of \(U\) under the homomorphism of <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a> lies in \(\mathrm{level}(D)\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a variant of the theorem on topologically protected gates first proved by Bravyi and König in <em>Classification of topologically protected gates for local stabilizer codes</em> (2012, published 2013). Here the code is only required to satisfy a fixed lower bound on the weight of nontrivial logical operators, and the Clifford hierarchy is replaced by any sequence of levels with two closure properties.</p><details class="fold"><summary>Source</summary><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The lower bound \(d_0\) on the weight of nontrivial logical operators is chosen before the lattice size \(L\) and the code. The level function is arbitrary, subject to the two closure conditions.</p><p class="src"><a href="../index.html#B0c5e1f50">Open Proposition BZ 1.3 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>Quantum.encodeHom_mem_level_of_torus</code> <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Main.lean:133–204</span></summary><pre><code>open scoped Classical in
+/-- For a local stabilizer code on the torus with large enough distance, a unitary with a light
+cone of radius `t * w` that preserves the code space encodes to an element of level `D`, for every
+sequence of levels containing the scalars at `0` and closed under the descent by commutators. -/
+theorem encodeHom_mem_level_of_torus (D r t w c : ℕ) :
+    ∃ d₀ : ℕ, ∀ (L : ℕ) [NeZero L] {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
+      [DecidableEq κ] (pos : ι → Fin D → ZMod L),
+      (∀ x, (Finset.univ.filter fun a =&gt; pos a = x).card ≤ c) →
+      ∀ {S : Subgroup (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))}, IsStabilizerGroup S →
+      ∀ (G : Set (unitary (QubitSpace ι →L[ℂ] QubitSpace ι))), Subgroup.closure G = S →
+      (∀ g ∈ G, ∀ a ∈ support (g : QubitSpace ι →L[ℂ] QubitSpace ι),
+        ∀ b ∈ support (g : QubitSpace ι →L[ℂ] QubitSpace ι), ∀ i,
+          (pos b i - pos a i).valMinAbs.natAbs ≤ r) →
+      (∀ P, IsNontrivialLogical S P → d₀ ≤ weight (P : QubitSpace ι →L[ℂ] QubitSpace ι)) →
+      ∀ (V : QubitSpace κ →ₗᵢ[ℂ] QubitSpace ι) (hV : V.toLinearMap.range = stabilizerCodeSpace S),
+      (∀ P ∈ pauliGroup κ, ∃ Q ∈ pauliGroup ι, ∀ x,
+        (Q : QubitSpace ι →L[ℂ] QubitSpace ι) (V x) =
+          V ((P : QubitSpace κ →L[ℂ] QubitSpace κ) x)) →
+      ∀ (U : preserverSubgroup (stabilizerCodeSpace S)),
+      Spreads (fun a b =&gt; Finset.univ.sup fun i =&gt; (pos b i - pos a i).valMinAbs.natAbs) (t * w)
+        (U.1 : QubitSpace ι →L[ℂ] QubitSpace ι) →
+      ∀ (level : ℕ → Set (unitary (QubitSpace κ →L[ℂ] QubitSpace κ))),
+      (∀ k : unitary (QubitSpace κ →L[ℂ] QubitSpace κ),
+        (∃ z : ℂ, (k : QubitSpace κ →L[ℂ] QubitSpace κ) = z • 1) → k ∈ level 0) →
+      (∀ m, ∀ k : unitary (QubitSpace κ →L[ℂ] QubitSpace κ),
+        (∀ P ∈ pauliGroup κ, P⁻¹ * k * P * k⁻¹ ∈ level m) → k ∈ level (m + 1)) →
+      encodeHom V hV U ∈ level D :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Let \(B\) be the bound of the colouring lemma <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a> for \(D\), for the radius \(R=2^Dtw\) and for \(r\), and put \(d_0=cB+1\). The distance \(d_{\mathrm{pos}}\) is reflexive, symmetric and satisfies the triangle inequality.</p><p>The rest may be read informally as follows. A cell has at most \(B\) sites, so it holds at most \(cB\) qubits, which is too few for a nontrivial logical operator. By <a class="ext" href="../index.html#B33ca713f">[1, Proposition BZ 1.13]</a> the thickened region of each colour is then correctable. So <a class="own" href="#r-B6195e021">Proposition BZ 1.2</a> applies with \(\rho=tw\).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Let \(B\) be the number given by <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a> for \(D\), for \(R=2^{D}tw\) and for \(r\). Put \(d_0=cB+1\). Let all the data of the statement be given.</p>
+<p>Fix the colouring and the cells given by <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a> for this \(L\). Write \(d(a,b)=d_{\mathrm{pos}}(a,b)\). We check that \(d\) is reflexive, symmetric and satisfies the triangle inequality.</p>
+<p>First, \(d(a,a)=0\), because every coordinate difference is zero. Second, \(d(a,b)=d(b,a)\), because a residue and its negative have the same norm, by Mathlib's <code>ZMod.natAbs_valMinAbs_neg</code>.</p>
+<p>Third, let \(a,b,e\) be qubits. In each coordinate write \(\mathrm{pos}(e)_i-\mathrm{pos}(a)_i\) as the sum of \(\mathrm{pos}(b)_i-\mathrm{pos}(a)_i\) and \(\mathrm{pos}(e)_i-\mathrm{pos}(b)_i\). By Mathlib's <code>ZMod.natAbs_valMinAbs_add_le</code> and the triangle inequality for integers, the norm is at most the sum of the two norms. Each of these is at most the corresponding maximum over coordinates. So \(d(a,e)\le d(a,b)+d(b,e)\).</p>
+<p>Now apply <a class="own" href="#r-B6195e021">Proposition BZ 1.2</a> with \(\rho=tw\), \(R=2^D tw\), the regions \(\mathrm{colour}\circ\mathrm{pos}\), with \(m=D\), \(j=0\), \(K=U\) and \(A\) the set of all qubits. Then \(2^D\rho\le R\) holds with equality.</p>
+<p>The remaining hypotheses are as follows. The operator \(U\) spreads by \(2^0\rho=tw\), by assumption. It is supported on the set of all qubits, by <a class="ref leanonly">Quantum.supportedOn_univ</a>. The condition \(0\le\mathrm{region}(a)\) is trivial. The two conditions on the levels are those of the statement. The conclusion is that the encoded gate of \(U\) lies in \(\mathrm{level}(D)\), which is our claim.</p>
+<p>So it remains to prove the assumption on correctable sets. Fix a colour \(j\). We must show that no nontrivial logical operator of \(S\) is supported on \(M=N_R(A_j)\). Here \(S\) is the subgroup generated by \(G\).</p>
+<p>Let \(P\) be a nontrivial logical operator. We use the union lemma <a class="ext" href="../index.html#B33ca713f">[1, Proposition BZ 1.13]</a> with the map \(f(a)=\mathrm{cell}(j,\mathrm{pos}(a))\). It has two hypotheses.</p>
+<p><em>Separation.</em> Let \(g\in G\). Take for the finite set \(A\) the support of \(g\). The operator \(g\) is supported on its support, by <a class="ref leanonly">Quantum.supportedOn_iff_support_subset</a>. We must show that \(f(a)=f(b)\) for all \(a,b\in A\cap M\).</p>
+<p>Since \(a\in M\), there is a qubit \(x\) with colour \(j\) and \(d(x,a)\le R\). Likewise there is \(x'\) of colour \(j\) with \(d(x',b)\le R\). In each coordinate \(i\), the norm \(\lVert\mathrm{pos}(a)_i-\mathrm{pos}(x)_i\rVert_L\) is at most \(d(x,a)\), hence at most \(R\). The same holds for \(b\) and \(x'\).</p>
+<p>By assumption the positions of \(a\) and \(b\) differ by at most \(r\) in every coordinate, because both lie in the support of \(g\). So the separation property of <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a> applies to \(\mathrm{pos}(x)\), \(\mathrm{pos}(x')\), \(\mathrm{pos}(a)\) and \(\mathrm{pos}(b)\). It gives \(\mathrm{cell}(j,\mathrm{pos}(a))=\mathrm{cell}(j,\mathrm{pos}(b))\).</p>
+<p><em>No logical operator on a cell.</em> Fix a value \(v\) of the cell and suppose that \(P\) is supported on \(\{a\in M:f(a)=v\}\). We derive a contradiction.</p>
+<p>By assumption the weight of \(P\) is at least \(d_0=cB+1\). On the other hand, by <a class="ref leanonly">Quantum.SupportedOn.ncard_support_le</a>, the weight of \(P\) is at most the size of the set on which \(P\) is supported. That set lies in \(T_v=\{a:\mathrm{cell}(j,\mathrm{pos}(a))=v\}\).</p>
+<p>We count \(T_v\) by sorting its qubits by position. Each position \(x\) with \(\mathrm{cell}(j,x)=v\) carries at most \(c\) qubits, by assumption. There are at most \(B\) such positions, by the first property of <a class="own" href="#r-Bfd553d50">Lemma BZ 1.4</a>.</p>
+<p>So \(T_v\) has at most \(cB\) elements. Then the weight of \(P\) is at most \(cB&lt; cB+1\), which contradicts the lower bound. Hence \(P\) is not supported there.</p>
+<p>Both hypotheses of the union lemma hold. So \(P\) is not supported on \(M\). This finishes the proof.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Quantum/ProtectedGate/Main.lean:133–204</span></summary><pre><code> by
+  obtain ⟨B, hB⟩ := ProtectedGate.exists_colouring D (2 ^ D * (t * w)) r
+  refine ⟨c * B + 1, fun L _ ι κ _ _ _ _ pos hfib S hS G hG hdiam hdist V hV henc U hU level hzero
+    hsucc =&gt; ?_⟩
+  obtain ⟨colour, cell, hcard, hcell⟩ := hB L
+  set dist : ι → ι → ℕ := fun a b =&gt; Finset.univ.sup fun i =&gt; (pos b i - pos a i).valMinAbs.natAbs
+  have hself : ∀ a, dist a a = 0 := fun a =&gt; Nat.le_zero.mp &lt;| Finset.sup_le fun i _ =&gt; by simp
+  have hsymm : ∀ a b, dist a b = dist b a := fun a b =&gt; Finset.sup_congr rfl fun i _ =&gt; by
+    rw [← ZMod.natAbs_valMinAbs_neg, neg_sub]
+  have htri : ∀ a b d, dist a d ≤ dist a b + dist b d := fun a b d =&gt; Finset.sup_le fun i _ =&gt; by
+    rw [show pos d i - pos a i = (pos b i - pos a i) + (pos d i - pos b i) by ring]
+    refine (ZMod.natAbs_valMinAbs_add_le _ _).trans (le_trans (Int.natAbs_add_le _ _) ?_)
+    exact Nat.add_le_add (Finset.le_sup (f := fun i =&gt; (pos b i - pos a i).valMinAbs.natAbs)
+      (Finset.mem_univ i)) (Finset.le_sup (f := fun i =&gt; (pos d i - pos b i).valMinAbs.natAbs)
+      (Finset.mem_univ i))
+  refine encodeHom_mem_level_of_regions hS V hV henc hself hsymm htri le_rfl (colour ∘ pos)
+    (fun j =&gt; ?_) level hzero hsucc D 0 (zero_add D) U Finset.univ (by simpa using hU)
+    (supportedOn_univ _) fun a _ =&gt; Nat.zero_le _
+  subst hG
+  intro P hP
+  refine not_supportedOn_of_separated hS.le_pauliGroup (cell j ∘ pos) (fun g hg =&gt; ?_)
+    (fun v P hP hsupp =&gt; ?_) hP
+  · refine ⟨(support (g : QubitSpace ι →L[ℂ] QubitSpace ι)).toFinset,
+      (supportedOn_iff_support_subset _ _).mpr (Set.coe_toFinset _).ge, fun a hga ha b hgb hb =&gt; ?_⟩
+    simp only [Set.mem_toFinset, mem_ballOf, Finset.mem_filter,
+      Finset.mem_univ, true_and] at hga hgb ha hb
+    obtain ⟨x, hx, hxa⟩ := ha
+    obtain ⟨x', hx', hxb⟩ := hb
+    exact hcell j (pos x) (pos x') (pos a) (pos b) hx hx'
+      (fun i =&gt; (Finset.le_sup (f := fun i =&gt; (pos a i - pos x i).valMinAbs.natAbs)
+        (Finset.mem_univ i)).trans hxa)
+      (fun i =&gt; (Finset.le_sup (f := fun i =&gt; (pos b i - pos x' i).valMinAbs.natAbs)
+        (Finset.mem_univ i)).trans hxb)
+      (hdiam g hg a hga b hgb)
+  · refine absurd (hdist P hP) (Nat.not_le.mpr (Nat.lt_succ_of_le ?_))
+    refine hsupp.ncard_support_le.trans ?_
+    refine (Finset.card_le_card (t := Finset.univ.filter fun a =&gt; cell j (pos a) = v)
+      fun a ha =&gt; ?_).trans ?_
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ha).2⟩
+    · rw [Finset.card_eq_sum_card_fiberwise
+        (t := Finset.univ.filter fun x =&gt; cell j x = v) (f := pos) fun a ha =&gt; by simpa using ha]
+      refine (Finset.sum_le_card_nsmul _ _ c fun x _ =&gt; ?_).trans ?_
+      · exact (Finset.card_le_card fun a ha =&gt; by simpa using (Finset.mem_filter.mp ha).2).trans
+          (hfib x)
+      · rw [smul_eq_mul, mul_comm]
+        exact Nat.mul_le_mul_left c (hcard j v)</code></pre></details>
+<p><strong>Remark.</strong> The number \(d_0\) is chosen before the lattice size and before the code. This order is what produces a threshold \(L_0\) that serves all codes of the family. The sequence of levels is arbitrary, subject to the two closure conditions.</p>
+<p><strong>From commutators to the hierarchy.</strong> The hierarchy of <a class="ext" href="../index.html#B3c46682c">[2, Definition BZ 2.9]</a> is defined by conjugates \(WQW^{-1}\), while the induction works with commutators \(P^{-1}WPW^{-1}\). Moreover \(\mathcal C_0(\kappa)\) is empty, while level \(0\) in <a class="own" href="#r-B6195e021">Proposition BZ 1.2</a> contains the scalars. So the hierarchy cannot simply be inserted as it stands, and the scalars are taken as level \(0\) in place of the empty set. The proof of <a class="own" href="#r-B987f9761">Theorem BZ 2.11</a> uses a descent statement adapted to the hierarchy: its first level is \(\mathbb T\mathcal P_\kappa\), and each later level is defined from the one before by conjugation. The two descriptions are related as follows. From level \(0\) to level \(1\), one uses that a unitary whose commutators with all Pauli operators are scalars is itself a Pauli operator up to phase. For the later levels, one uses the identity \(P\cdot P^{-1}WPW^{-1}=WPW^{-1}\) and the fact that each level is closed under left multiplication by Pauli operators. The descent statement, through which the theorem is reduced to <a class="own" href="#r-B0c5e1f50">Proposition BZ 1.3</a>, is not set out here.</p>
+<p><strong>End of the proof of Theorem A.</strong> The descent statement is applied with \(c=1\) and with the identity as position map, since there is one qubit at each site. It gives \(d_0\), and \(L_0\) is chosen so that \(d(L)\ge d_0\) for all \(L\ge L_0\). The remaining hypotheses are checked in the proof of <a class="own" href="#r-B987f9761">Theorem BZ 2.11</a>, as follows.</p><ul><li>The circuit maps \(\mathcal C_S\) onto itself, so it lies in the preserver subgroup of <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a>. Its encoded gate \(W=V^{\dagger}UV\) is therefore defined and unitary, by <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a>.</li><li>The generators have diameter at most \(r\) in each coordinate, because a coordinate distance is at most \(d_{\mathbb T}\).</li><li>Every nontrivial logical operator has weight at least \(d_0\), because \(d_0\le d(L)=d(S)\).</li><li>Every logical Pauli operator is the restriction of a physical one, by the definition of an encoding <a class="ext" href="../index.html#B925a0d64">[2, Definition BZ 2.10]</a>.</li><li>The circuit spreads operators by at most \(tw\), by <a class="own" href="#r-Bc0d9b377">Lemma BZ 1.11</a>.</li></ul><p>The conclusion is that \(W\) lies in \(\mathcal C_D(k)\).</p>
+<p><strong>End of the proof of Theorem B.</strong> Here the qubits are first given positions on the torus \((\mathbb Z/L)^2\). On a torus these positions are assumed. On a grid they are obtained by reducing each coordinate modulo \(L\). Distinct sites stay distinct, so there are still at most \(c\) qubits at each site. The cyclic distance of two reduced coordinates is at most their distance on the grid, so each coordinate distance on the torus is bounded by \(d_L\). This bound is all that the descent statement asks of \(d_L\) in relation to the positions.</p><p>The descent statement in dimension two takes the layers of the circuit directly. It yields a unitary \(W=V^{\dagger}UV\) that normalises the Pauli group \(\mathcal P_{k(L)}\), and this is membership in the Clifford group by <a class="ext" href="../index.html#B2eaba025">[2, Definition BZ 2.7]</a>. These steps are carried out in the proof of <a class="own" href="#r-Ba664bc6d">Theorem BZ 2.12</a>, apart from the descent statement itself, which is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> A guide to the background</h2>
+<p>Two papers carry out the work, and each uses notions of the other.</p><p><a class="ext" href="../index.html#paper-bz-commutators">[1]</a> supplies all three stages up to the commutator bound. It develops qubit registers, the Pauli group, stabilizer groups and the distance of a code, and it proves the light-cone estimates of Section 4. It also contains the colouring of the torus and the cleaning of logical operators used in Section 5, and the induction over colours of Section 6. A reader who wants the heart of the argument should begin with <a class="own" href="#r-B6195e021">Proposition BZ 1.2</a> and then read <a class="own" href="#r-B0c5e1f50">Proposition BZ 1.3</a>.</p><p><a class="ext" href="../index.html#paper-bz-bound">[2]</a> supplies the statements of the main results and their reduction to the commutator bound, which is the last part of Section 6. It defines the lattice distances, layers and circuits, encodings, the Clifford group and the Clifford hierarchy. Its preserver subgroup <a class="ext" href="../index.html#B1d291aa5">[2, Definition BZ 2.5]</a> and encoded gate <a class="ext" href="../index.html#Bc2aa72aa">[2, Definition BZ 2.6]</a>, with one lemma about that gate, are also used in the other paper.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>The Bravyi–König bound for local stabilizer codes</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-bz-commutators"><em>Iterated commutators and the cleaning of logical operators on a local stabilizer code</em></a></li><li value="2"><a href="../index.html#paper-bz-bound"><em>The Bravyi–König bound and its reduction to the commutator bound</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bravyi-konig-classification-topologically-protected">Bravyi, König (2013), Classification of topologically protected gates for local stabilizer codes. <a href="https://arxiv.org/abs/1206.1609">https://arxiv.org/abs/1206.1609</a></li><li id="lit-bravyi-terhal-no-go-theorem">Bravyi, Terhal (2009), A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes. <a href="https://arxiv.org/abs/0810.1983">https://arxiv.org/abs/0810.1983</a></li><li id="lit-rowell-wang-math-tqc">Rowell, Wang (2018), Mathematics of topological quantum computing. <a href="https://arxiv.org/abs/1705.06206">https://arxiv.org/abs/1705.06206</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Bravyi, König (2013), Classification of topologically protected gates for local stabilizer codes</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

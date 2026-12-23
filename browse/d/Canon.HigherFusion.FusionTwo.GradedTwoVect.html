@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.HigherFusion.FusionTwo.GradedTwoVect</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.HigherFusion.FusionTwo.GradedTwoVect</h1><p class="quiet">3 declarations. <a href="../../library/Canon/HigherFusion/FusionTwo/GradedTwoVect.lean">Lean file</a></p><section id="HigherFusion.GradedTwoVect"><h2>Finite G-labelled set (object of "G-graded 2-vector spaces")</h2><p class="lean">definition <code>HigherFusion.GradedTwoVect</code></p><p>A *<code>G</code>-graded 2-vector space* over <code>k</code>, in coordinates: the finite semisimple category <code>⊕ₓ Vect</code> on a finite set <code>ι</code> of simple summands, the summand <code>x</code> of degree <code>deg x</code>. These are the objects of the 2-category of <code>G</code>-graded finite semisimple categories, grading-preserving linear functors and natural transformations: a 1-morphism is given by finite-dimensional vector spaces indexed by the pairs of summands of one degree, here through chosen bases, and a 2-morphism by linear maps between them, here matrices.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.34</dd><dt>Convention</dt><dd>finite semisimple categories are taken in coordinates, by a finite set of simple summands, and finite-dimensional vector spaces by a finite basis; the degree set <code>G</code> need not be finite.</dd></dl><pre><code>structure GradedTwoVect (k : Type u) (G : Type v) where
+  /-- The simple summands. -/
+  ι : Type
+  /-- There are finitely many summands. -/
+  [fintype : Fintype ι]
+  /-- The degree of a summand. -/
+  deg : ι → G</code></pre><details><summary>In English</summary><p>Parameters: a type k (universe u) and a type G (universe v). No structure is assumed on either: there is no field on k and no group or monoid on G. The type k does not occur in any field. It is a phantom parameter that only tags the type. An element X of GradedTwoVect k G consists of three fields:</p><ul><li class="n">(1) a type ι, taken in the lowest universe Type;</li><li class="n">(2) an instance <code>Fintype</code> ι, so ι is a finite type carrying a chosen enumeration;</li><li class="n">(3) a function deg : ι → G, which assigns to each element of ι a label in G. So an object is exactly a finite set of "simples", each with a degree in G. There is no extra condition, such as injectivity of deg or nonemptiness of ι. Two objects with bijective index sets are different elements unless the data are literally equal. A reader might expect more than this. It is not required that G be a group, that k be a field, or that the object be a category, a semisimple k-linear category or a graded vector space of any kind. The object is only a finitely indexed family of elements of G.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.pentagonator">Pentagonator of graded 2-vector spaces twisted by a function ω of four degrees</a> <code>HigherFusion.GradedTwoVect.pentagonator</code></li><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.tensor">Tensor product pseudofunctor on G-graded 2-vector spaces</a> <code>HigherFusion.GradedTwoVect.tensor</code></li><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.monoidal">The monoidal bicategory of G-graded 2-vector spaces twisted by a normalized 4-cocycle ω</a> <code>HigherFusion.GradedTwoVect.monoidal</code></li></ul></details></section><section id="HigherFusion.GradedTwoVect.Hom"><h2>Degree-preserving finite span (1-morphism)</h2><p class="lean">definition <code>HigherFusion.GradedTwoVect.Hom</code></p><p>A grading-preserving linear functor between graded 2-vector spaces: a finite family of basis vectors, each from a summand of the source to a summand of the target of the same degree. The vectors from <code>x</code> to <code>y</code> are a basis of the vector space of <code>y</code> in the image of <code>x</code>.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.34</dd><dt>Convention</dt><dd>a functor between finite semisimple categories is given in coordinates by its matrix of finite-dimensional vector spaces, each through a finite basis.</dd></dl><pre><code>structure Hom (X Y : GradedTwoVect k G) where
+  /-- The basis vectors of all the matrix entries together. -/
+  basis : Type
+  /-- The matrix entries are finite-dimensional. -/
+  [fintype : Fintype basis]
+  /-- The row of a basis vector. -/
+  src : basis → X.ι
+  /-- The column of a basis vector. -/
+  tgt : basis → Y.ι
+  /-- The functor preserves degrees. -/
+  deg_tgt : ∀ b, Y.deg (tgt b) = X.deg (src b)</code></pre><details><summary>In English</summary><p>Parameters: implicit types k and G (no assumptions), and two objects X and Y of GradedTwoVect k G. A Hom X Y (a type in universe 1) consists of five fields:</p><ul><li class="n">(1) a type basis in Type;</li><li class="n">(2) an instance <code>Fintype</code> basis;</li><li class="n">(3) a map src : basis → X.ι;</li><li class="n">(4) a map tgt : basis → Y.ι;</li><li class="n">(5) the law that for every b in basis, deg<sub>Y</sub>(tgt b) = deg<sub>X</sub>(src b). Thus a 1-morphism is a finite set of arrows. Each arrow goes from a simple of X to a simple of Y of the same G-degree, and any pair may occur several times or not at all. Informally it is a matrix of natural numbers indexed by X.ι × Y.ι, supported on equal-degree pairs. The Lean keeps the labelled arrow set itself, not merely the multiplicities. Hom values with bijective bases are distinct unless literally equal. A reader might expect more than this. There is no shift or twist of degrees (the degrees must be equal, with no group action). The object is not a k-linear functor or bimodule: k plays no role. It is not identified up to isomorphism.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.html#HigherFusion.GradedTwoVect.bicategory">Bicategory of G-graded 2-vector spaces (matrix model)</a> <code>HigherFusion.GradedTwoVect.bicategory</code></li><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.pentagonator">Pentagonator of graded 2-vector spaces twisted by a function ω of four degrees</a> <code>HigherFusion.GradedTwoVect.pentagonator</code></li><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.monoidal">The monoidal bicategory of G-graded 2-vector spaces twisted by a normalized 4-cocycle ω</a> <code>HigherFusion.GradedTwoVect.monoidal</code></li></ul></details></section><section id="HigherFusion.GradedTwoVect.bicategory"><h2>Bicategory of G-graded 2-vector spaces (matrix model)</h2><p class="lean">definition <code>HigherFusion.GradedTwoVect.bicategory</code></p><p>The 2-category of <code>G</code>-graded finite semisimple categories, grading-preserving linear functors and natural transformations, in coordinates: functors compose by multiplying matrices of vector spaces, natural transformations by multiplying scalar matrices.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.34</dd><dt>Convention</dt><dd>composites are written in diagrammatic order, and the associator and unitors relabel bases.</dd></dl><details><summary>Lean code <span class="count">110 lines</span></summary><pre><code>noncomputable instance bicategory : Bicategory (GradedTwoVect k G) where
+  homCategory := homCategory
+  whiskerLeft f _ _ η := whiskerLeftHom f η
+  whiskerRight η g := whiskerRightHom η g
+  associator f g h := relabel (assocEquiv f g h) (assocEquiv_src f g h) (assocEquiv_tgt f g h)
+  leftUnitor f := relabel (idCompEquiv f) (idCompEquiv_src f) (idCompEquiv_tgt f)
+  rightUnitor f := relabel (compIdEquiv f) (compIdEquiv_src f) (compIdEquiv_tgt f)
+  whiskerLeft_id f g := by
+    rw [id_eq_monoHom, id_eq_monoHom, whiskerLeftHom_monoHom]
+    exact monoHom_congr (fun _ =&gt; rfl) (fun _ =&gt; rfl)
+  whiskerLeft_comp f _ _ _ η θ := by
+    ext p q
+    simp only [whiskerLeftHom, Hom₂.mat, comp_mat]
+    by_cases hp : p.fst = q.fst
+    · rw [if_pos hp]
+      refine Finset.sum_bij_ne_zero (fun c _ hne =&gt; Meet.mk p.fst c (p.meet.trans
+          (η.ends (left_ne_zero_of_mul hne)).1)) (by simp) ?_ ?_ ?_
+      · intro a _ _ b _ _ hab
+        exact congrArg Meet.snd hab
+      · intro c _ hc
+        have h₁ : p.fst = c.fst := by by_contra h₁; simp [h₁] at hc
+        have h₂ : c.fst = q.fst := h₁.symm.trans hp
+        refine ⟨c.snd, Finset.mem_univ _, by simpa [h₁, h₂] using hc, ?_⟩
+        exact (Meet.ext h₁ rfl)
+      · intro c _ _
+        simp [hp]
+    · rw [if_neg hp]
+      refine (Finset.sum_eq_zero fun c _ =&gt; ?_).symm
+      split_ifs &lt;;&gt; simp_all
+  id_whiskerLeft η := by
+    ext p q
+    simp only [monoIso_hom, monoIso_inv, Units.val_one, inv_one]
+    rw [monoHom_comp_mat, comp_monoHom_mat]
+    simp only [one_mul, mul_one, Equiv.symm_symm, whiskerLeftHom, Hom₂.mat]
+    split_ifs with hpq
+    · rfl
+    · by_contra hne
+      exact hpq (p.meet.trans ((η.ends (Ne.symm hne)).1.trans q.meet.symm))
+  comp_whiskerLeft f g _ _ η := by
+    ext p q
+    simp only [monoIso_hom, monoIso_inv, Units.val_one, inv_one]
+    rw [monoHom_comp_mat, comp_monoHom_mat]
+    simp only [one_mul, mul_one, Equiv.symm_symm, whiskerLeftHom, Hom₂.mat, assocEquiv, Equiv.coe_fn_mk]
+    by_cases hp : p.fst = q.fst
+    · simp [hp]
+    · rw [if_neg hp]
+      by_cases h₁ : p.fst.fst = q.fst.fst
+      · rw [if_pos h₁, if_neg fun h₂ =&gt; hp (Meet.ext h₁ h₂)]
+      · rw [if_neg h₁]
+  id_whiskerRight f g := by
+    rw [id_eq_monoHom, id_eq_monoHom, whiskerRightHom_monoHom]
+    exact monoHom_congr (fun _ =&gt; rfl) (fun _ =&gt; rfl)
+  comp_whiskerRight η θ i := by
+    ext p q
+    simp only [whiskerRightHom, Hom₂.mat, comp_mat]
+    by_cases hp : p.snd = q.snd
+    · rw [if_pos hp]
+      refine Finset.sum_bij_ne_zero (fun d _ hne =&gt; Meet.mk d p.snd
+          ((η.ends (left_ne_zero_of_mul hne)).2.symm.trans p.meet)) (by simp) ?_ ?_ ?_
+      · intro a _ _ b _ _ hab
+        exact congrArg Meet.fst hab
+      · intro d _ hd
+        have h₁ : p.snd = d.snd := by by_contra h₁; simp [h₁] at hd
+        have h₂ : d.snd = q.snd := h₁.symm.trans hp
+        refine ⟨d.fst, Finset.mem_univ _, by simpa [h₁, h₂] using hd, ?_⟩
+        exact (Meet.ext rfl h₁)
+      · intro d _ _
+        simp [hp]
+    · rw [if_neg hp]
+      refine (Finset.sum_eq_zero fun d _ =&gt; ?_).symm
+      split_ifs &lt;;&gt; simp_all
+  whiskerRight_id η := by
+    ext p q
+    simp only [monoIso_hom, monoIso_inv, Units.val_one, inv_one]
+    rw [monoHom_comp_mat, comp_monoHom_mat]
+    simp only [one_mul, mul_one, Equiv.symm_symm, whiskerRightHom, Hom₂.mat]
+    split_ifs with hpq
+    · rfl
+    · by_contra hne
+      exact hpq (p.meet.symm.trans ((η.ends (Ne.symm hne)).2.trans q.meet))
+  whiskerRight_comp η g h := by
+    ext p q
+    simp only [monoIso_hom, monoIso_inv, Units.val_one, inv_one]
+    rw [monoHom_comp_mat, comp_monoHom_mat]
+    simp only [one_mul, mul_one, whiskerRightHom, Hom₂.mat, assocEquiv,
+      Equiv.coe_fn_symm_mk]
+    by_cases hp : p.snd = q.snd
+    · simp [hp]
+    · rw [if_neg hp]
+      by_cases h₁ : p.snd.snd = q.snd.snd
+      · rw [if_pos h₁, if_neg fun h₂ =&gt; hp (Meet.ext h₂ h₁)]
+      · rw [if_neg h₁]
+  whisker_assoc f _ _ η h := by
+    ext p q
+    simp only [monoIso_hom, monoIso_inv, Units.val_one, inv_one]
+    rw [monoHom_comp_mat, comp_monoHom_mat]
+    simp only [one_mul, mul_one, Equiv.symm_symm, whiskerLeftHom, Hom₂.mat, whiskerRightHom, assocEquiv,
+      Equiv.coe_fn_mk]
+    split_ifs &lt;;&gt; rfl
+  whisker_exchange η θ := by
+    ext p q
+    exact (sum_whisker p q η θ).1.trans (sum_whisker p q η θ).2.symm
+  pentagon f g h i := by
+    simp only [monoIso_hom, Units.val_one, whiskerLeftHom_monoHom, whiskerRightHom_monoHom,
+      monoHom_comp]
+    exact monoHom_congr (fun _ =&gt; rfl) (fun _ =&gt; by simp)
+  triangle f g := by
+    simp only [monoIso_hom, Units.val_one, whiskerLeftHom_monoHom, whiskerRightHom_monoHom,
+      monoHom_comp]
+    exact monoHom_congr (fun _ =&gt; rfl) (fun _ =&gt; by simp)</code></pre></details><details><summary>In English</summary><p>Arguments: implicit types k (universe u) and G (universe v), and an instance <code>Field</code> k. No assumption is made on G. The declaration is a noncomputable instance of <code>CategoryTheory.Bicategory</code> on GradedTwoVect k G, built as follows. Objects: elements of GradedTwoVect k G, that is, finite sets ι with a map deg : ι → G. 1-morphisms X → Y: the <a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.html#HigherFusion.GradedTwoVect.Hom"><code>HigherFusion.GradedTwoVect.Hom</code></a> X Y values, that is, finite sets of degree-preserving arrows with src into X.ι and tgt into Y.ι. Identity 1-morphism on X: basis = X.ι, with src and tgt both the identity map. Composition, written f ≫ g for f : X → Y and g : Y → Z in diagrammatic order (f first):</p><ul><li>basis = the set of pairs (a, c), with a in basis(f) and c in basis(g), such that f.tgt a = g.src c (the fibre product of f.tgt and g.src);</li></ul><ul><li>the finiteness instance is obtained noncomputably from finiteness;</li><li>src(a, c) = f.src a and tgt(a, c) = g.tgt c. Here fst and snd denote the two components of such a pair. 2-morphisms from f to g (f, g : X → Y): functions m : basis(f) × basis(g) → k with m(b, c) = 0 whenever it is not the case that both f.src b = g.src c and f.tgt b = g.tgt c. These are k-matrices supported on pairs of arrows with the same two endpoints. The rows are indexed by the source 1-morphism and the columns by the target. Identity 2-cell on f: m(b, c) = 1 if b = c, else 0. Vertical composite of η : f ⇒ g then θ : g ⇒ h: the matrix product in diagrammatic order, (b, d) ↦ Σ over c in basis(g) of η(b, c)·θ(c, d). Left whiskering of f : X → Y with η : g ⇒ g' (g, g' : Y → Z) gives a 2-cell f ≫ g ⇒ f ≫ g'. Its entry at (p, q) is η(p.snd, q.snd) if p.fst = q.fst, and 0 otherwise. Right whiskering of η : f ⇒ f' with g gives a 2-cell f ≫ g ⇒ f' ≫ g. Its entry at (p, q) is η(p.fst, q.fst) if p.snd = q.snd, and 0 otherwise. Associator, unitors and "relabelling": several coherence 2-cells are built as relabelling isomorphisms. For a bijection e from basis(f) to basis(g) that preserves src and tgt, the forward cell is the 0/1 matrix (b, d) ↦ 1 if e(b) = d, else 0. The inverse cell is the same construction for e⁻¹, with coefficient 1⁻¹ = 1. These cells are:</li><li>Associator (f ≫ g) ≫ h ≅ f ≫ (g ≫ h): relabelling along ((a, b), c) ↦ (a, (b, c)), whose inverse is (a, (b, c)) ↦ ((a, b), c).</li></ul><ul><li>Left unitor 𝟙 ≫ f ≅ f: relabelling along (x, b) ↦ b. Here x = f.src b, and the inverse is b ↦ (f.src b, b).</li></ul><ul><li>Right unitor f ≫ 𝟙 ≅ f: relabelling along (b, y) ↦ b. Here y = f.tgt b, and the inverse is b ↦ (b, f.tgt b).</li></ul><p>Laws: all fields of <code>CategoryTheory.Bicategory</code> are proved for these data. They are: whiskerLeft_id, whiskerLeft_comp, id_whiskerLeft, comp_whiskerLeft, id_whiskerRight, comp_whiskerRight, whiskerRight_id, whiskerRight_comp, whisker_assoc, whisker_exchange, pentagon and triangle. The category laws of each hom-category (associativity and unit laws of matrix product) are also proved. A reader might expect more than this. G need not be a group, and there is no monoidal or fusion structure. There is no 3-cocycle twisting the associator: it is a plain relabelling with coefficients 1. k need not be algebraically closed. 2-cells are arbitrary matrices satisfying the endpoint-support condition, with no degree-wise block form beyond that condition. 1-morphisms are not taken up to isomorphism.</p></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.pentagonator">Pentagonator of graded 2-vector spaces twisted by a function ω of four degrees</a> <code>HigherFusion.GradedTwoVect.pentagonator</code></li><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.tensor">Tensor product pseudofunctor on G-graded 2-vector spaces</a> <code>HigherFusion.GradedTwoVect.tensor</code></li><li><a href="../d/Canon.HigherFusion.FusionTwo.GradedTwoVect.Monoidal.html#HigherFusion.GradedTwoVect.monoidal">The monoidal bicategory of G-graded 2-vector spaces twisted by a normalized 4-cocycle ω</a> <code>HigherFusion.GradedTwoVect.monoidal</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

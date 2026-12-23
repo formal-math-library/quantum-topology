@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherTheory.StolzTeichner.CohomologyRing</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherTheory.StolzTeichner.CohomologyRing</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FurtherTheory/StolzTeichner/CohomologyRing.lean">Lean file</a></p><section id="FurtherTheory.functionRing"><h2>Function ring spectrum functor sending (A, L) to A<sup>L</sup></h2><p class="lean">definition <code>FurtherTheory.functionRing</code></p><p>The functor <code>(A, L) ↦ A<sup>L</sup></code>, covariant in the ring spectrum <code>A</code> by composition and contravariant in the space <code>L</code> by precomposition.</p><dl><dt>See more</dt><dd><a href="../s/schwede-symmetric-spectra.html">Schwede (2012)</a> p.54</dd><dt>Convention</dt><dd>ring spectra are orthogonal.</dd></dl><pre><code>def functionRing : OrthogonalRing ⥤ TopCat.{0}ᵒᵖ ⥤ OrthogonalRing where
+  obj A :=
+    { obj L := functionRingObj A L.unop
+      map g :=
+        { f n f := f.comp ⟨g.unop, g.unop.hom.continuous.continuousGeneratedBy⟩
+          continuous_f n := MapSpace.continuous_iff.2 fun p =&gt;
+            MapSpace.continuous_iff.1 continuous_id (g.unop.hom.comp p)
+          f_base n := rfl
+          f_act n C x := rfl
+          f_σ n m k h x v := rfl
+          f_μ n m k h x y := rfl
+          f_ι := rfl } }
+  map φ :=
+    { app L :=
+        { f n := .comp ⟨φ.f n, (φ.continuous_f n).continuousGeneratedBy⟩
+          continuous_f n := MapSpace.continuous_iff.2 fun p =&gt;
+            (φ.continuous_f n).comp (MapSpace.continuous_iff.1 continuous_id p)
+          f_base n := MapSpace.ext fun _ =&gt; φ.f_base n
+          f_act n C x := MapSpace.ext fun _ =&gt; φ.f_act n C _
+          f_σ n m k h x v := MapSpace.ext fun _ =&gt; φ.f_σ n m k h _ v
+          f_μ n m k h x y := MapSpace.ext fun _ =&gt; φ.f_μ n m k h _ _
+          f_ι := MapSpace.ext fun _ =&gt; φ.f_ι } }</code></pre><details><summary>In English</summary><p>There are no arguments or hypotheses. This defines a functor from orthogonal ring spectra, <a href="../d/Canon.FurtherNotions.OrthogonalRing.html#FurtherNotions.OrthogonalRing"><code>FurtherNotions.OrthogonalRing</code></a>, to functors from the opposite category of topological spaces to orthogonal ring spectra. (The namespace of <code>OrthogonalRing</code> is inferred from the open command, since its definition is not in this file.)</p><p>On objects, it sends A and a space L to <code>FurtherTheory.functionRingObj</code> A L, written A<sup>L</sup>. The n-th space of A<sup>L</sup> is <code>FurtherTheory.MapSpace</code> L A<sub>n</sub>. Its points are the functions f from L to A<sub>n</sub> such that f composed with p is continuous for every continuous map p from a compact Hausdorff space K to L. A map from a space T into this mapping space is continuous exactly when, for every such p, the induced map from T × K to A<sub>n</sub> is continuous. The group actions, structure maps and multiplication are pointwise. The base points and the unit are constant maps.</p><p>A continuous map g from L' to L induces the morphism from A<sup>L</sup> to A<sup>L</sup>' given at each level by precomposition with g. A morphism φ from A to B induces the morphism from A<sup>L</sup> to B<sup>L</sup> given at level n by postcomposition with φ<sub>n</sub>.</p><p>The space L is any topological space in the lowest universe. It need not be compact, Hausdorff, compactly generated or a CW complex. It has no base point, and the maps are unbased. The points of the mapping space need not be continuous on L in the ordinary sense. A need not be commutative or an Omega-spectrum. Nothing is asserted about homotopy invariance.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

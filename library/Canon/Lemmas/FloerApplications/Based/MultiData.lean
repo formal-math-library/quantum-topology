@@ -1,0 +1,101 @@
+/-
+Lemmas on holomorphic discs for diagrams without a count of circles.
+-/
+import Canon.Lemmas.FloerApplications.Based.HS.PairData
+import Canon.Lemmas.FloerAnalysis.Diag.AnalyticDataExists
+
+/-!
+# Data of a multi-diagram, for based diagrams
+
+The result of
+`Canon.Lemmas.FloerAnalysis.Diagram.MultiDiagramData`
+that concerns the diagram, for a
+`FarFloer.Based.MultiDiagram`, whose circles need not be `genus + k - 1` in number.
+-/
+
+open scoped Manifold ContDiff Topology
+open Set HeegaardFloer
+
+noncomputable section
+
+namespace FarFloer.Based
+
+open FloerAnalysis
+
+/-- Every multi-diagram has data. -/
+theorem nonempty_multiAnalyticData {n : ℕ} (D : MultiDiagram n) :
+    Nonempty (MultiAnalyticData D) := by
+  set C := ⋃ i, ⋃ c, range (D.curve i c) with hC
+  have hclosed : ∀ i, IsClosed (⋃ c, range (D.curve i c)) := fun i => isClosed_iUnion_of_finite
+    fun c => (isCompact_range ((D.isCurveFamily_curve i).continuous c)).isClosed
+  have hlocal : ∀ p : D.Surface, ∃ U ∈ 𝓝 p, ∃ P : Bool × Bool → Set D.Surface,
+      (∀ σ, IsPreconnected (P σ) ∧ P σ ⊆ Cᶜ) ∧ U \ C ⊆ ⋃ σ, P σ := fun p => by
+    obtain ⟨i, j, hij, hothers⟩ : ∃ i j, i ≠ j ∧
+        ∀ l, l ≠ i → l ≠ j → p ∉ ⋃ c, range (D.curve l c) := by
+      have hn : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 D.two_le
+      by_cases h : ∃ i, p ∈ ⋃ c, range (D.curve i c)
+      · obtain ⟨i, hi⟩ := h
+        by_cases h' : ∃ j, j ≠ i ∧ p ∈ ⋃ c, range (D.curve j c)
+        · obtain ⟨j, hji, hj⟩ := h'
+          refine ⟨i, j, hji.symm, fun l hli hlj hl => ?_⟩
+          obtain ⟨a, ha⟩ := mem_iUnion.1 hi
+          obtain ⟨b, hb⟩ := mem_iUnion.1 hj
+          obtain ⟨c, hc⟩ := mem_iUnion.1 hl
+          exact (D.no_triple_point i j l hji.symm hlj.symm hli.symm a b c).le ⟨⟨ha, hb⟩, hc⟩
+        · obtain ⟨j, hj⟩ := exists_ne i
+          exact ⟨i, j, hj.symm, fun l hli _ hl => h' ⟨l, hli, hl⟩⟩
+      · obtain ⟨i, j, hij⟩ := exists_pair_ne (Fin n)
+        exact ⟨i, j, hij, fun l _ _ hl => h ⟨l, hl⟩⟩
+    refine Diag.exists_preconnected_cover_of_eventually (D.isCurveFamily_curve i)
+      (D.isCurveFamily_curve j) (D.transverse i j hij) ?_
+    have hev : ∀ᶠ x in 𝓝 p, ∀ l, l ≠ i → l ≠ j → x ∉ ⋃ c, range (D.curve l c) := by
+      refine Filter.eventually_all.2 fun l => ?_
+      by_cases hl : l ≠ i ∧ l ≠ j
+      · filter_upwards [(hclosed l).isOpen_compl.mem_nhds (hothers l hl.1 hl.2)]
+          with x hx _ _ using hx
+      · exact Filter.Eventually.of_forall fun x h h' => absurd ⟨h, h'⟩ hl
+    filter_upwards [hev] with x hx hxC
+    obtain ⟨l, hl⟩ := mem_iUnion.1 hxC
+    by_cases hli : l = i
+    · exact Or.inl (hli ▸ hl)
+    by_cases hlj : l = j
+    · exact Or.inr (hlj ▸ hl)
+    exact absurd hl (hx l hli hlj)
+  obtain ⟨B, hB, hWB, hoff, hmeet⟩ := Diag.exists_finite_meets_compl (W := range D.w) hlocal
+    (finite_range D.w) (disjoint_left.2 (by
+      rintro _ ⟨m, rfl⟩ h
+      obtain ⟨i, hi⟩ := mem_iUnion.1 h
+      exact D.w_notMem m i hi))
+  obtain ⟨g, hg⟩ := Diag.exists_hermitianMetric (S := D.Surface)
+  have hB' : ∀ i k, Disjoint B (range (D.curve i k)) := fun i k =>
+    hoff.mono_right fun x hx => mem_iUnion₂.2 ⟨i, k, hx⟩
+  have hsep : ∀ i, ∃ V : Set (SymmetricProductSpace D.Surface D.d),
+      (∃ J, IsNearlySymmetric (range ∘ D.curve i) (range ∘ D.curve i) B V g J) ∧
+      Disjoint (closure V) (torus (range ∘ D.curve i) ∪ torus (range ∘ D.curve i)) := fun i =>
+    exists_isNearlySymmetric_disjoint_closure
+      (fun k => (isCompact_range ((D.isCurveFamily_curve i).continuous k)).isClosed)
+      (fun k => (isCompact_range ((D.isCurveFamily_curve i).continuous k)).isClosed)
+      (D.curve_disjoint i) (D.curve_disjoint i) hB
+      (disjoint_iUnion_right.2 fun k => disjoint_union_right.2 ⟨hB' i k, hB' i k⟩) g hg
+  choose V hJ hdis using hsep
+  have hdis' : ∀ i, Disjoint (closure (⋂ l, V l)) (torus (range ∘ D.curve i)) := fun i =>
+    ((hdis i).mono_left (closure_mono (iInter_subset V i))).mono_right subset_union_left
+  have hdiag : ∀ l, SymmetricProductSpace.mk ''
+      {p : Fin D.d → D.Surface | ¬ Function.Injective p} ⊆ V l := fun l => by
+    obtain ⟨-, ⟨-, -, -, h, -⟩, -⟩ := hJ l
+    exact h
+  refine ⟨⟨B, ⋂ l, V l, g, ⟨_, fun i j => ⟨⟨hB,
+    disjoint_iUnion_right.2 fun k => disjoint_union_right.2 ⟨hB' i k, hB' j k⟩,
+    isOpen_iInter_of_finite fun l => ?_, subset_iInter hdiag, subset_iInter fun l => ?_,
+    disjoint_union_right.2 ⟨(hdis' i).mono_left subset_closure,
+      (hdis' j).mono_left subset_closure⟩, hg⟩,
+    ComplexStructurePath.isNearlySymmetricPathFor_smul_I (subset_iInter hdiag) g⟩⟩,
+    hmeet, fun m => hWB (mem_range_self m), hdis'⟩⟩
+  · obtain ⟨-, ⟨-, -, h, -⟩, -⟩ := hJ l
+    exact h
+  · obtain ⟨-, ⟨-, -, -, -, h, -⟩, -⟩ := hJ l
+    exact h
+
+end FarFloer.Based
+
+end

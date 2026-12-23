@@ -1,0 +1,8 @@
+/-
+The proof has the type of its statement; its axioms are printed.
+-/
+import Canon.FurtherTheorems.TangleHypothesis.Statements
+import Canon.FurtherTheorems.TangleHypothesis.Proofs.AllFunctors
+
+example : type_of% @FurtherTheorems.TangleHypothesis.isEssentiallyConstant_functorCategory_iff_and_isWeakEquivalence_evPair := @FurtherTheorems.TangleHypothesis.isEssentiallyConstant_functorCategory_iff_and_isWeakEquivalence_evPair_proved
+#print axioms FurtherTheorems.TangleHypothesis.isEssentiallyConstant_functorCategory_iff_and_isWeakEquivalence_evPair_proved

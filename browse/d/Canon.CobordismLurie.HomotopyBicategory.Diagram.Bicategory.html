@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CobordismLurie.HomotopyBicategory.Diagram.Bicategory</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CobordismLurie.HomotopyBicategory.Diagram.Bicategory</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CobordismLurie/HomotopyBicategory/Diagram/Bicategory.lean">Lean file</a></p><section id="CobordismLurie.IsSegalDiagram.bicategory"><h2>bicategory on the objects of an n-fold Segal space</h2><p class="lean">definition <code>CobordismLurie.IsSegalDiagram.bicategory</code></p><p>The bicategory on the objects of an n-fold Segal space <code>X</code>, <code>n ≥ 2</code>, of the Segal conditions in the first direction. The category of 1-morphisms from <code>a</code> to <code>b</code> is h₁ of the fibre of <code>X<sub>1, •</sub></code> over <code>(a, b)</code>. Composition is a quasi-inverse of the restriction of the fibre of <code>X<sub>2, •</sub></code> over three objects to the two short edges, followed by the long edge; the identity of <code>a</code> is the degenerate point at <code>a</code>; the associator compares the two readings of a 3-simplex, and the unitors read the degeneracies.</p><dl><dt>See more</dt><dd><a href="../s/calaque-scheimbauer-infinity-n-cobordisms.html">Calaque, Scheimbauer (2019)</a> p.14; <a href="../s/lurie-classification-tft-cobordism-hypothesis.html">Lurie (2009)</a> p.30</dd><dt>Convention</dt><dd>h₂ of an n-fold Segal space, complete or not: objects are points, hom categories h₁ of homotopy fibres, so 2-morphisms are path components; composition is the inverse of the Segal equivalence, one quasi-inverse chosen, then the long edge; <code>f ≫ g</code> is <code>f</code> then <code>g</code>.</dd></dl><details><summary>Lean code <span class="count">37 lines</span></summary><pre><code>@[reducible]
+noncomputable def IsSegalDiagram.bicategory (hX : IsNFoldSegal X) :
+    Bicategory.{u, u} X.Obj :=
+  let hP := isSegalDiagram_simplexDiagram hX
+  let base := HomotopyBicategory.basePoint hX
+  { Hom a b := level (simplexDiagram hX).toFunctor (pair a b)
+    id a := IsSegalDiagram.unitObj base a
+    comp {a b c} f g := (hP.compFunctor a b c).obj (f, g)
+    homCategory a b := inferInstanceAs (Category (level (simplexDiagram hX).toFunctor (pair a b)))
+    whiskerLeft {a b c} f _ _ ψ := (hP.compFunctor a b c).map (𝟙 f ×ₘ ψ)
+    whiskerRight {a b c} _ _ φ g := (hP.compFunctor a b c).map (φ ×ₘ 𝟙 g)
+    associator f g k := hP.assocIso f g k
+    leftUnitor f := hP.leftIso base f
+    rightUnitor f := hP.rightIso base f
+    whiskerLeft_id {a b c} f g := (hP.compFunctor a b c).map_id (f, g)
+    whiskerLeft_comp {a b c} f _ _ _ ψ ψ' := by
+      rw [← Functor.map_comp]
+      exact congrArg _ (CategoryTheory.Prod.hom_ext (Category.id_comp _).symm rfl)
+    id_whiskerLeft {a b} f f' ψ := hP.map_unit_left (x := f) (x' := f') base ψ
+    comp_whiskerLeft {a b c d} f g k k' χ :=
+      hP.map_assoc_left (x := f) (y := g) (z := k) (z' := k') χ
+    id_whiskerRight {a b c} f g := (hP.compFunctor a b c).map_id (f, g)
+    comp_whiskerRight {a b c} _ _ _ φ φ' g := by
+      rw [← Functor.map_comp]
+      exact congrArg _ (CategoryTheory.Prod.hom_ext rfl (Category.id_comp _).symm)
+    whiskerRight_id {a b} f f' φ := hP.map_unit_right (x := f) (x' := f') base φ
+    whiskerRight_comp {a b c d} f f' φ g k :=
+      hP.map_assoc_right (x := f) (x' := f') (y := g) (z := k) φ
+    whisker_assoc {a b c d} f g g' ψ k :=
+      hP.map_assoc_middle (x := f) (y := g) (y' := g') (z := k) ψ
+    whisker_exchange {a b c f g h i} φ ψ := by
+      rw [← Functor.map_comp, ← Functor.map_comp]
+      exact congrArg _ (CategoryTheory.Prod.hom_ext
+        ((Category.id_comp _).trans (Category.comp_id _).symm)
+        ((Category.comp_id _).trans (Category.id_comp _).symm))
+    pentagon f g k l := hP.pentagon f g k l
+    triangle f g := hP.triangle base f g }</code></pre></details><details><summary>In English</summary><p>Let n be a natural number, let <code>X</code> be an (n + 2)-uple simplicial space, and let <code>hX</code> be a proof that <code>X</code> satisfies <code>IsNFoldSegal</code>. This defines a bicategory structure on the type <code>X.Obj</code> of objects of <code>X</code>, with 1-morphisms and 2-morphisms both in the universe u. The category of 1-morphisms from a to b is the level of the diagram <code>simplexDiagram hX</code> at <code>pair a b</code>, and the 2-morphisms are the morphisms of this category. The identity 1-morphism of a is <code>IsSegalDiagram.unitObj</code> at a, formed from the chosen objects <code>HomotopyBicategory.basePoint hX</code>. The composite of f from a to b with g from b to c, in the order f then g, is the value at the pair (f, g) of the functor <code>compFunctor a b c</code> that belongs to the Segal diagram property <code>isSegalDiagram_simplexDiagram hX</code>. Left whiskering of a 2-morphism by f applies this functor to the pair of the identity of f and the 2-morphism. Right whiskering of a 2-morphism by g applies it to the pair of the 2-morphism and the identity of g. The associator is given by <code>assocIso</code>, the left unitor by <code>leftIso</code>, and the right unitor by <code>rightIso</code>, where both unitors are taken with respect to the same chosen objects <code>HomotopyBicategory.basePoint hX</code>.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>This statement builds a two-level structure on the objects of a higher category, in which isomorphic 2-morphisms should become equal. In some admitted cases with a third level of arrows and no completeness property they stay different. With only two levels, the case the source defines precisely, it is right.</p></li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CobordismLurie.HomotopyBicategory.html#CobordismLurie.HomotopyBicategory.bicategory">Bicategory structure on the homotopy bicategory of an n-fold Segal space</a> <code>CobordismLurie.HomotopyBicategory.bicategory</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

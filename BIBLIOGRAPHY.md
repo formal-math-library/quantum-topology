@@ -1,0 +1,2251 @@
+# Bibliography
+
+This file lists the works named after `See more:` in the Lean files, some by key as in `See more: khovanov-seidel p.8`.
+A † marks a source identified from its key alone.
+Many comments also cite a book or paper by name rather than by key, and
+not all of those works are listed here.
+Works without a link are those for which we know no freely available authorized copy, or have not recorded one.
+
+Three keys stand for no publication: `standard` is a textbook notion, `none` is a notion of our own, and `entries` is
+the project's own catalogue of results.
+
+- `aaltonen-monodromy-representations`: Aaltonen, Monodromy representations of completed coverings <https://arxiv.org/abs/1406.6484>
+- `abdiel-frohman-frobenius`: Abdiel, Frohman (2017), The localized skein algebra is Frobenius <https://arxiv.org/abs/1501.02631>
+- `abedin-burban-algebraic-geometry-lie`: Abedin, Burban, Algebraic geometry of Lie bialgebras defined by solutions of the classical Yang-Baxter equation <https://arxiv.org/abs/2012.05678>
+- `abedin-burban-algebraic-geometry-lie-bialgebras`: Abedin, Burban, Algebraic geometry of Lie bialgebras defined by solutions of the classical Yang–Baxter equation <https://link.springer.com/content/pdf/10.1007/s00220-021-04188-7.pdf>
+- `abedin-geometrization-solutions-generalized`: Abedin (2021), Geometrization of solutions of the generalized classical Yang-Baxter equation and a new proof of the Belavin-Drinfeld trichotomy <https://arxiv.org/abs/2107.10722>
+- `abert-glasner-generic-groups`: Abért, Glasner, Generic groups acting on regular trees <https://arxiv.org/abs/math/0702736>
+- `abghr-infinity-categorical-thom`: Ando, Blumberg, Gepner, Hopkins, Rezk (2014), An ∞-categorical approach to R-line bundles, R-module Thom spectra, and twisted R-homology <https://arxiv.org/abs/1403.4325>
+- `abn-nlts-hamiltonians-good`: Anshu, Breuckmann, Nirkhe (2022), NLTS Hamiltonians from good quantum codes <https://arxiv.org/abs/2206.13228>
+- `abouzaid-manolescu-sheaf-theoretic-model`: Abouzaid, Manolescu (2020), A sheaf-theoretic model for SL(2,C) Floer homology <https://arxiv.org/abs/1708.00289>
+- `abouzaid-smith-khovanov-homology-floer`: Abouzaid, Smith (2019), Khovanov homology from Floer cohomology <https://arxiv.org/abs/1504.01230>
+- `abramovich-birational-geometry`: Abramovich, Birational geometry for number theorists <https://arxiv.org/abs/math/0701105>
+- `achinger-fundamental-groups`: Achinger, Fundamental groups in algebraic geometry <https://achinger.impan.pl/pi1/notes.pdf>
+- `achinger-wild-ramification`: Achinger, Wild ramification and K(π,1) spaces <https://arxiv.org/abs/1701.03197>
+- `adamaszek-adams-gasparovic-gommel-purvine-sazdanovic-wang-wang-ziegelmeier-homotopy-types-vietoris`: Adamaszek, Adams, Gasparovic, Gommel, Purvine, Sazdanovic, Wang, Wang, Ziegelmeier, On Homotopy Types of Vietoris-Rips Complexes of Metric Gluings <https://arxiv.org/abs/1712.06224>
+- `adamek-herrlich-strecker-abstract-concrete-categories`: Adámek, Herrlich, Strecker, Abstract and Concrete Categories: The Joy of Cats <https://www.tac.mta.ca/tac/reprints/articles/17/tr17.pdf>
+- `adams-florou-homeomorphisms-homotopy-equivalences`: Adams-Florou, Homeomorphisms, homotopy equivalences and chain complexes <https://arxiv.org/abs/1205.3024>
+- `adiprasito-benedetti-barycentric-subdivisions`: Adiprasito, Benedetti, Barycentric subdivisions of convex complexes are collapsible <https://arxiv.org/abs/1709.07930>
+- `aenv-topological-strings-d`: Aganagic, Ekholm, Ng, Vafa (2013), Topological Strings, D-Model, and Knot Contact Homology <https://arxiv.org/abs/1304.5778>
+- `afw-3-manifold-groups`: Aschenbrenner, Friedl, Wilton (2012), 3-manifold groups <https://arxiv.org/abs/1205.0202>
+- `aganagic-shakirov-knot-homology-refined`: Aganagic, Shakirov (2015), Knot homology and refined Chern-Simons index <https://arxiv.org/abs/1105.5117>
+- `aganagic-vafa-large-n-duality`: Aganagic, Vafa (2012), Large N Duality, Mirror Symmetry, and a Q-deformed A-polynomial for Knots <https://arxiv.org/abs/1204.4709>
+- `agkrrv-restricted-variation`: Arinkin, Gaitsgory, Kazhdan, Raskin, Rozenblyum, Varshavsky (2020), The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support <https://arxiv.org/abs/2010.01906>
+- `agol-groves-manning-residual-finiteness-qcerf`: Agol, Groves, Manning, Residual finiteness, QCERF, and fillings of hyperbolic groups <https://arxiv.org/abs/0802.0709>
+- `agol-hass-thurston-knot-genus`: Agol, Hass, Thurston (2002), The computational complexity of knot genus and spanning area <https://arxiv.org/abs/math/0205057>
+- `agostini-sinn-riemann-surfaces-algebraic`: Agostini, Sinn, Riemann Surfaces and Algebraic Curves, WiSe 2020/21, exercise sheet 2 <https://personal-homepages.mis.mpg.de/agostini/Teaching/MPI-MiS/2020%20WS/Riemann%20Surfaces/Exercises/RiemannSurfaces_2.pdf>
+- `aharonov-jones-landau`: Aharonov, Jones, Landau (2005), A polynomial quantum algorithm for approximating the Jones polynomial <https://arxiv.org/abs/quant-ph/0511096>
+- `ahmadi-remark-stability-topology`: Ahmadi, A remark on stability and the D-topology of mapping spaces <https://arxiv.org/abs/2305.18129>
+- `ahr-sigma-orientation-ko-tmf`: Ando, Hopkins, Rezk (2010), Multiplicative orientations of KO-theory and of the spectrum of topological modular forms <https://rezk.web.illinois.edu/koandtmf.pdf>
+- `ahrens-north-shulman-tsementzis-univalence-principle`: Ahrens, North, Shulman, Tsementzis, The Univalence Principle <https://arxiv.org/abs/2102.06275>
+- `ahs-sigma-orientation-hinfty`†: Ando, Hopkins, Strickland (2004), The sigma orientation is an H∞ map <https://arxiv.org/abs/math/0204053>
+- `aiston-morton-idempotents-hecke`: Aiston, Morton (1998), Idempotents of Hecke algebras of type A <https://arxiv.org/abs/q-alg/9702017>
+- `akkn-goldman-turaev-lie`: Alekseev, Kawazumi, Kuno, Naef (2017), The Goldman-Turaev Lie bialgebra in genus zero and the Kashiwara-Vergne problem <https://arxiv.org/abs/1703.05813>
+- `akmal-williams-majority-3sat`: Akmal, Williams, MAJORITY-3SAT (and Related Problems) in Polynomial Time <https://arxiv.org/abs/2107.02748>
+- `akmv-topological-vertex`: Aganagic, Klemm, Marino, Vafa (2003), The Topological Vertex <https://arxiv.org/abs/hep-th/0305132>
+- `aks-primes-in-p`: Agrawal, Kayal, Saxena (2004), PRIMES is in P <https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p12.pdf>
+- `alekseev-grosse-schomerus-i`: Alekseev, Grosse, Schomerus (1995), Combinatorial quantization of the Hamiltonian Chern-Simons theory I <https://arxiv.org/abs/hep-th/9403066>
+- `alekseev-schomerus-representation-theory-chern`: Alekseev, Schomerus (1995), Representation Theory of Chern Simons Observables <https://arxiv.org/abs/q-alg/9503016>
+- `alekseev-torossian-kashiwara-vergne-drinfeld-associators`: Alekseev, Torossian (2008), The Kashiwara-Vergne conjecture and Drinfeld's associators <https://arxiv.org/abs/0802.4300>
+- `alexander-kapovitch-petrunin-alexandrov-geometry`: Alexander, Kapovitch, Petrunin, Alexandrov geometry: foundations <https://arxiv.org/abs/1903.08539>
+- `alexander-kapovitch-petrunin-invitation-alexandrov-geometry`: Alexander, Kapovitch, Petrunin, An invitation to Alexandrov geometry: CAT(0) spaces <https://arxiv.org/abs/1701.03483>
+- `allcock-alternative-vinberg-algorithm`: Allcock, An alternative to Vinberg's algorithm <https://arxiv.org/abs/2110.03784>
+- `allcock-spherical-space-forms`: Allcock, Spherical space forms revisited <https://arxiv.org/abs/1509.00906>
+- `alonso-coquand-lombardi-zariski-main-theorem`: Alonso, Coquand, Lombardi, Revisiting Zariski Main Theorem from a constructive point of view <https://arxiv.org/abs/1602.00597>
+- `altenberg-strict-log-convexity`: Altenberg, A Sharpened Condition for Strict Log-Convexity of the Spectral Radius via the Bipartite Graph <https://arxiv.org/abs/1208.1036>
+- `altschuler-freidel-vassiliev-knot-invariants`: Altschuler, Freidel (1996), Vassiliev knot invariants and Chern-Simons perturbation theory to all orders <https://arxiv.org/abs/q-alg/9603010>
+- `alvarez-consul-king-functorial-construction-moduli`: Álvarez-Cónsul, King, A functorial construction of moduli of sheaves <https://arxiv.org/abs/math/0602032>
+- `amm-lie-group-valued`: Alekseev, Malkin, Meinrenken (1997), Lie Group Valued Moment Maps <https://arxiv.org/abs/dg-ga/9707021>
+- `amp-classification-subfactors-index`: Afzaly, Morrison, Penneys (2015), The classification of subfactors with index at most $5 \frac{1}{4}$ <https://arxiv.org/abs/1509.00038>
+- `amrw-koszul-tilting`: Achar, Makisumi, Riche, Williamson (2019), Koszul duality for Kac–Moody groups and characters of tilting modules <https://arxiv.org/abs/1706.00183>
+- `an-wang-nonabelian-cohomology-coefficients`: An, Wang, Nonabelian cohomology with coefficients in Lie groups <https://arxiv.org/abs/math/0506625>
+- `ananthakrishna-conway-ergen-kosanovic-kremer-nonino-powell-ray-ruppik-topological-manifolds`: Ananthakrishna, Conway, Ergen, Kosanović, Kremer, Nonino, Powell, Ray, Ruppik, Topological manifolds (lecture notes) <https://www.maths.gla.ac.uk/~mpowell/topological-manifolds-lecture-notes.pdf>
+- `anantharaman-popa-introduction-ii1-factors`: Anantharaman, Popa, An introduction to II1 factors (draft) <https://www.math.ucla.edu/~popa/Books/IIun.pdf>
+- `ancel-starbird-shrinkability-bing`: Ancel, Starbird (1989), The shrinkability of Bing–Whitehead decompositions <https://www.sciencedirect.com/science/article/pii/0040938389900104>
+- `andersen-asymptotic-faithfulness`: Andersen (2006), Asymptotic faithfulness of the quantum SU(n) representations of the mapping class groups <https://arxiv.org/abs/math/0204084>
+- `andersen-bgg-categories`: Andersen, BGG categories in prime characteristics <https://arxiv.org/abs/2106.00057>
+- `andersen-finite-order`: Andersen (2011), The Witten-Reshetikhin-Turaev invariants of finite order mapping tori I <https://arxiv.org/abs/1104.5576>
+- `andersen-himpel-finite-order`: Andersen, Himpel (2011), The Witten-Reshetikhin-Turaev invariants of finite order mapping tori II <https://arxiv.org/abs/1107.1813>
+- `andersen-jantzen-soergel`: Andersen, Jantzen, Soergel (1994), Representations of quantum groups at a p-th root of unity and of semisimple groups in characteristic p: independence of p <https://www.numdam.org/item/AST_1994__220__1_0.pdf>
+- `andersen-kashaev-new-formulation-teichmuller`: Andersen, Kashaev (2013), A new formulation of the Teichmüller TQFT <https://arxiv.org/abs/1305.4291>
+- `andersen-kashaev-tqft-quantum-teichmuller`: Andersen, Kashaev (2011), A TQFT from quantum Teichmüller theory <https://arxiv.org/abs/1109.6295>
+- `andersen-stroppel-tubbenhauer-cellular-structures`: Andersen, Stroppel, Tubbenhauer, Cellular structures using $\textbf{U}_q$-tilting modules <https://arxiv.org/abs/1503.00224>
+- `andersen-tensor-products`: Andersen (1992), Tensor products of quantized tilting modules <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-149/issue-1/Tensor-products-of-quantized-tilting-modules/cmp/1104251142.pdf>
+- `andersen-ueno-abelian-conformal`: Andersen, Ueno (2003), Abelian conformal field theories and determinant bundles <https://arxiv.org/abs/math/0304135v2>
+- `andersen-ueno-geometric-modular-functors`: Andersen, Ueno, Geometric construction of modular functors from Conformal Field Theory <https://arxiv.org/abs/math/0306235>
+- `andersen-ueno-rt-from-cft`: Andersen, Ueno (2015), Construction of the Witten-Reshetikhin-Turaev TQFT from conformal field theory <https://arxiv.org/abs/1110.5027>
+- `anderson-falk-tukia-conformal-measures-ends`: Anderson, Falk, Tukia, Conformal measures associated to ends of hyperbolic n-manifolds <https://arxiv.org/abs/math/0409582>
+- `ando-blumberg-units-ring-spectra`: Ando, Blumberg, Gepner, Hopkins, Rezk, Units of ring spectra and Thom spectra <https://arxiv.org/abs/0810.4535>
+- `andruskiewitsch-schneider-pointed-hopf`: Andruskiewitsch, Schneider (2002), Pointed Hopf algebras <https://arxiv.org/abs/math/0110136>
+- `angeltveit-rognes-hopf-algebra-structure`: Angeltveit, Rognes, Hopf algebra structure on topological Hochschild homology <https://arxiv.org/abs/math/0502195>
+- `anschutz-etale-cohomology`: Anschütz, Lecture notes on étale cohomology <https://janschuetz.perso.math.cnrs.fr/skripte/lecture_notes_etale_cohomology.pdf>
+- `anschutz-lubin-tate-spaces`: Anschütz, Lecture notes on Lubin-Tate spaces <https://janschuetz.perso.math.cnrs.fr/skripte/lecture_notes_lubin_tate.pdf>
+- `antieau-elmanto-primer-unstable-motivic`: Antieau, Elmanto (2017), A primer for unstable motivic homotopy theory <https://arxiv.org/abs/1605.00929>
+- `antolin-camarena-barthel-nine-model-structures`: Antolín-Camarena, Barthel, The nine model category structures on the category of sets <https://arxiv.org/abs/2508.15731>
+- `aougab-jitsukawa-ruane-quasi-isometric-rigidity`: Aougab, Jitsukawa, Ruane, Quasi-isometric rigidity of the integers: an elementary primer <https://arxiv.org/abs/2601.17929>
+- `apollonius-conic-sections`: Apollonius of Perga (1896), Treatise on conic sections <https://archive.org/details/treatiseonconics00apolrich>
+- `aps-categorification-kauffman-bracket`: Asaeda, Przytycki, Sikora (2004), Categorification of the Kauffman bracket skein module of I-bundles over surfaces <https://arxiv.org/abs/math/0409414>
+- `aramayona-souto-homomorphisms-mapping-class`: Aramayona, Souto, Homomorphisms between mapping class groups <https://arxiv.org/abs/1011.1855>
+- `arapura-finite-subgroups-rotation`: Arapura, Algebra notes, Chapter 14: Finite subgroups of the rotation group <https://www.math.purdue.edu/~arapura/algebra/algebra14.pdf>
+- `araujo-kollar-rational-curves`: Araujo, Kollár, Rational Curves on Varieties <https://arxiv.org/abs/math/0203173>
+- `araujo-massarenti-rischter-non-secant-defectivity`: Araujo, Massarenti, Rischter, On non-secant defectivity of Segre-Veronese varieties <https://arxiv.org/abs/1611.01674>
+- `ardonne-cheng-rowell-wang-metaplectic`: Ardonne, Cheng, Rowell, Wang (2016), Classification of metaplectic modular categories <https://arxiv.org/abs/1601.05460>
+- `arendt-kreuter-mapping-theorems-sobolev`: Arendt, Kreuter, Mapping theorems for Sobolev-spaces of vector-valued functions <https://arxiv.org/abs/1611.06161>
+- `arias-de-reyna-dieulefait-wiese-classification-subgroups-symplectic`: Arias-de-Reyna, Dieulefait, Wiese, Classification of subgroups of symplectic groups over finite fields containing a transvection <https://arxiv.org/abs/1405.1258>
+- `arias-de-reyna-gajda-petersen-big-monodromy-theorem`: Arias-de-Reyna, Gajda, Petersen, Big monodromy theorem for abelian varieties over finitely generated fields <https://arxiv.org/abs/1201.2335>
+- `arinkin-gaitsgory-kazhdan-raskin-rozenblyum-varshavsky-automorphic-functions`: Arinkin, Gaitsgory, Kazhdan, Raskin, Rozenblyum, Varshavsky (2021), Automorphic functions as the trace of Frobenius <https://arxiv.org/abs/2102.07906>
+- `arinkin-gaitsgory-singular-support`: Arinkin, Gaitsgory (2015), Singular support of coherent sheaves and the geometric Langlands conjecture <https://arxiv.org/abs/1201.6343>
+- `arkor-mcdermott-formal-theory-relative`: Arkor, McDermott, The formal theory of relative monads <https://arxiv.org/abs/2302.14014>
+- `armond-head-tail-conjecture`: Armond (2013), The head and tail conjecture for alternating knots <https://arxiv.org/abs/1112.3995>
+- `armstrong-generalized-noncrossing`: Armstrong (2006), Generalized noncrossing partitions and combinatorics of Coxeter groups <https://arxiv.org/abs/math/0611106>
+- `arthamonov-shakirov-genus-two-generalization`: Arthamonov, Shakirov (2017), Genus Two Generalization of $A_1$ spherical DAHA <https://arxiv.org/abs/1704.02947>
+- `arthur-intro-trace-formula`†: Arthur (2005), An introduction to the trace formula <https://www.claymath.org/library/cw/arthur/pdf/62.pdf>
+- `artigue-discrete-continuous-dynamics`: Artigue, Discrete and continuous topological dynamics: fields of cross sections and expansive flows <https://arxiv.org/abs/1502.02691>
+- `arzhantsev-zaidenberg-borel-subalgebras`: Arzhantsev, Zaidenberg, Borel subalgebras of Lie algebras of vector fields <https://arxiv.org/abs/2510.17223>
+- `asaeda-haagerup-exotic-subfactors`: Asaeda, Haagerup (1998), Exotic subfactors of finite depth with Jones indices (5+√13)/2 and (5+√17)/2 <https://arxiv.org/abs/math/9803044>
+- `ascari-fine-property-whitehead`: Ascari, A fine property of Whitehead's algorithm <https://arxiv.org/abs/2110.11936>
+- `asok-fasel-hopkins-localization-nilpotent-spaces`: Asok, Fasel, Hopkins, Localization and nilpotent spaces in A^1-homotopy theory <https://arxiv.org/abs/1909.05185>
+- `asok-jouanolou-thomason-homotopy`: Asok, The Jouanolou-Thomason homotopy lemma <https://dornsife.usc.edu/aravind-asok/wp-content/uploads/sites/213/2023/06/Jouanolou.pdf>
+- `asok-ostvaer-homotopy-contractible-varieties`: Asok, Østvær, A^1-homotopy theory and contractible varieties: a survey <https://arxiv.org/abs/1903.07851>
+- `athanasiadis-brady-watt-shellability-noncrossing`: Athanasiadis, Brady, Watt (2007), Shellability of noncrossing partition lattices <https://arxiv.org/abs/math/0503007>
+- `athanasiadis-survey-subdivisions-local`: Athanasiadis, A survey of subdivisions and local $h$-vectors <https://arxiv.org/abs/1403.7144>
+- `athorne-coalgebraic-structure`: Athorne, The Coalgebraic Structure of Cell Complexes <https://arxiv.org/abs/1202.6034>
+- `atiyah-tqft-1988`: Atiyah (1988), Topological quantum field theory <https://www.numdam.org/item/PMIHES_1988__68__175_0.pdf>
+- `auel-brussel-garibaldi-vishne-open-problems-central`: Auel, Brussel, Garibaldi, Vishne, Open Problems on Central Simple Algebras <https://arxiv.org/abs/1006.3304>
+- `auroux-beginners-introduction-fukaya`: Auroux, A beginner's introduction to Fukaya categories <https://arxiv.org/abs/1301.7056>
+- `avron-fraas-graf-grech-adiabatic-theorems`: Avron, Fraas, Graf, Grech, Adiabatic theorems for generators of contracting evolutions <https://arxiv.org/abs/1106.4661>
+- `axelrod-singer-chern-simons-perturbation`: Axelrod, Singer (1993), Chern-Simons perturbation theory II <https://arxiv.org/abs/hep-th/9304087>
+- `ayala-francis-cobordism-hypothesis`: Ayala, Francis (2017), The cobordism hypothesis <https://arxiv.org/abs/1705.02240>
+- `ayala-francis-factorization-homology`: Ayala, Francis (2015), Factorization homology of topological manifolds <https://arxiv.org/abs/1206.5522>
+- `ayala-francis-fibrations-categories`: Ayala, Francis, Fibrations of ∞-categories <https://arxiv.org/abs/1702.02681>
+- `ayala-francis-primer`: Ayala, Francis (2020), A factorization homology primer <https://arxiv.org/abs/1903.10961>
+- `ayala-francis-tanaka-stratified`: Ayala, Francis, Tanaka (2017), Factorization homology of stratified spaces <https://arxiv.org/abs/1409.0848>
+- `bachman-geometric-approach-differential-forms`: Bachman, A Geometric Approach to Differential Forms <https://arxiv.org/abs/math/0306194>
+- `bachman-note-kneser-haken`: Bachman (2002), A note on Kneser-Haken finiteness <https://arxiv.org/abs/math/0210215>
+- `bader-caprace-gelander-mozes-lattices-amenable-groups`: Bader, Caprace, Gelander, Mozes, Lattices in amenable groups <https://arxiv.org/abs/1612.06220>
+- `baez-dolan-higher-dimensional-algebra-tqft`: Baez, Dolan (1995), Higher-dimensional algebra and topological quantum field theory <https://arxiv.org/abs/q-alg/9503002>
+- `baez-the-octonions`: Baez, The Octonions <https://arxiv.org/abs/math/0105155>
+- `bagarello-trapani-triolo-representable-states`: Bagarello, Trapani, Triolo, Representable states on quasi-local quasi *-algebras <https://arxiv.org/abs/1012.1421>
+- `bai-symplectic-formula-casson`: Bai, A symplectic formula of generalized Casson invariants <https://arxiv.org/abs/2102.03665>
+- `bakalov-kirillov-lego-teichmuller-game`: Bakalov, Kirillov (1998), On the Lego-Teichmuller game <https://arxiv.org/abs/math/9809057>
+- `baker-buck-lens-space-surgeries`: Baker, Buck, Lecuona, Some knots in S^1 x S^2 with lens space surgeries <https://arxiv.org/abs/1302.7011>
+- `baker-calculating-topological`: Baker, Calculating with topological Andr\'e-Quillen theory, I: Homotopical properties of universal derivations and free commutative $S$-algebras <https://arxiv.org/abs/1208.1868>
+- `baker-homotopy-theory-modules`: Baker, Homotopy theory of modules over a commutative S-algebra: some tools and examples <https://arxiv.org/abs/2003.12003>
+- `baker-notes-hopf-algebras`: Baker, Notes on Hopf algebras over fields <https://www.maths.gla.ac.uk/~ajb/SMSTC/HopfAlgebrasNotes.pdf>
+- `baker-power-operations-coactions`: Baker, Power operations and coactions in highly commutative homology theories <https://arxiv.org/abs/1309.2323>
+- `balagovic-chevalley-restriction-theorem`: Balagović, Chevalley restriction theorem for vector-valued functions on quantum groups <https://arxiv.org/abs/1004.0371>
+- `balagovic-kolb-universal-k-matrix`: Balagovic, Kolb (2015), Universal K-matrix for quantum symmetric pairs <https://arxiv.org/abs/1507.06276>
+- `balchin-garner-bousfield-localisation`: Balchin, Garner, Bousfield localisation and colocalisation of one-dimensional model structures <https://arxiv.org/abs/1801.02775>
+- `baldwin-dowlin-levine-lidman-sazdanovic-khovanov-homology`: Baldwin, Dowlin, Levine, Lidman, Sazdanovic (2020), Khovanov homology detects the figure-eight knot <https://arxiv.org/abs/2007.01269>
+- `baldwin-lidman-wong-lagrangian-cobordisms`: Baldwin, Lidman, Wong, Lagrangian cobordisms and Legendrian invariants in knot Floer homology <https://arxiv.org/abs/1907.09654>
+- `banica-principles-operator-algebras`: Banica (2022), Principles of operator algebras <https://arxiv.org/abs/2208.03600>
+- `banyaga-twisted-morse-complexes`: Banyaga, Hurtubise, Spaeth, Twisted Morse complexes <https://arxiv.org/abs/1911.07818>
+- `bar-ballmann-boundary-value-problems`: Bär, Ballmann, Guide to Boundary Value Problems for Dirac-Type Operators <https://arxiv.org/abs/1307.3021>
+- `bar-differential-geometry`: Bär, Differential Geometry (lecture notes, Summer Term 2013) <https://www.math.uni-potsdam.de/fileadmin/user_upload/Prof-Geometrie/Dokumente/Lehre/Lehrmaterialien/skript-DiffGeo-engl.pdf>
+- `bar-natan-dancso-w-knotted-i`: Bar-Natan, Dancso (2014), Finite type invariants of w-knotted objects I: w-knots and the Alexander polynomial <https://arxiv.org/abs/1405.1956>
+- `bar-natan-dancso-w-knotted-ii`: Bar-Natan, Dancso (2014), Finite type invariants of w-knotted objects II: tangles, foams and the Kashiwara–Vergne problem (with corrigendum) <https://arxiv.org/abs/1405.1955>
+- `bar-natan-gassner-invariant`: Bar-Natan (2014), A note on the unitarity property of the Gassner invariant <https://arxiv.org/abs/1406.7632>
+- `bar-natan-khovanov-2002`: Bar-Natan (2002), On Khovanov's categorification of the Jones polynomial <https://arxiv.org/abs/math/0201043>
+- `bar-natan-lawrence-rational-surgery-formula`: Bar-Natan, Lawrence (2000), A Rational Surgery Formula for the LMO Invariant <https://arxiv.org/abs/math/0007045>
+- `bar-natan-le-thurston-wheels`: Bar-Natan, Le, Thurston (2003), Two applications of elementary knot theory to Lie algebras and Vassiliev invariants <https://arxiv.org/abs/math/0204311>
+- `bar-natan-tangles-cobordisms`: Bar-Natan (2005), Khovanov's homology for tangles and cobordisms <https://arxiv.org/abs/math/0410495>
+- `bar-natan-vassiliev-invariants`: Bar-Natan (1995), On the Vassiliev knot invariants <https://www.math.toronto.edu/drorbn/papers/OnVassiliev/OnVassiliev.pdf>
+- `bar-shalom-margaliot-compound-matrices-systems`: Bar-Shalom, Margaliot, Compound matrices in systems and control theory <https://arxiv.org/abs/2103.15097>
+- `barbensi-buck-double-branched-covers`: Barbensi, Buck, Harrington, Lackenby, Double branched covers of knotoids <https://arxiv.org/abs/1811.09121>
+- `barber-dobson-finding-automorphism-groups`: Barber, Dobson, Finding automorphism groups of double coset graphs and Cayley graphs are equivalent <https://arxiv.org/abs/2407.02316>
+- `bareiss-sylvesters-identity`: Bareiss (1968), Sylvester's identity and multistep integer-preserving Gaussian elimination <https://www.ams.org/journals/mcom/1968-22-103/S0025-5718-1968-0226829-0/>
+- `barenco-elementary-gates`: Barenco et al. (1995), Elementary gates for quantum computation <https://arxiv.org/abs/quant-ph/9503016v1>
+- `barenz-barrett-dichromatic-state-sum`: Bärenz, Barrett (2016), Dichromatic state sum models for four-manifolds from pivotal functors <https://arxiv.org/abs/1601.03580>
+- `baril-boudreau-perucca-kummer-theory`: Baril Boudreau, Perucca, Kummer theory for function fields <https://arxiv.org/abs/2407.10783>
+- `barnes-roitzheim-bousfield-localisations`: Barnes, Roitzheim, Stable left and right Bousfield localisations <https://arxiv.org/abs/1204.5384>
+- `barnes-sikora-spectral-sequences`: Barnes, On Sikora's spectral sequences <https://arxiv.org/abs/math/0607246>
+- `barnet-lamb-gee-geraghty-taylor-potential-automorphy`: Barnet-Lamb, Gee, Geraghty, Taylor (2010), Potential automorphy and change of weight <https://arxiv.org/abs/1010.2561>
+- `barrett-westbury-pl-invariants`: Barrett, Westbury (1996), Invariants of piecewise-linear 3-manifolds <https://arxiv.org/abs/hep-th/9311155>
+- `barry-power-central-elements`: Barry, Power-Central Elements in Tensor Products of Symbol Algebras <https://arxiv.org/abs/1310.5423>
+- `bartel-binary-quadratic-forms`: Bartel, Binary quadratic forms (LMS Undergraduate Summer School 2022) <https://www.maths.gla.ac.uk/~abartel/docs/binquad.pdf>
+- `bartels-douglas-henriques-conformal-nets`: Bartels, Douglas, Henriques (2013), Conformal nets III <https://arxiv.org/abs/1310.8263>
+- `bartels-douglas-henriques-conformal-nets-2`: Bartels, Douglas, Henriques (2013), Conformal nets I: coordinate-free nets <https://arxiv.org/abs/1302.2604>
+- `barthel-may-riehl-six-model-structures`: Barthel, May, Riehl, Six model structures for DG-modules over DGAs: Model category theory in homological action <https://arxiv.org/abs/1310.1159>
+- `bartlett-thesis-categorical-aspects-tqft`: Bartlett (2005), Categorical aspects of topological quantum field theories <https://arxiv.org/abs/math/0512103>
+- `bartmann-keller-complex-property`: Bartmann, Keller, The complex property of the boundary operator on simplicial complexes <https://arxiv.org/abs/2605.21069>
+- `barwick-dotto-glasman-nardin-shah-parametrized-higher`: Barwick, Dotto, Glasman, Nardin, Shah (2016), Parametrized higher category theory and higher algebra: A general introduction <https://arxiv.org/abs/1608.03654>
+- `barwick-k-theory-higher-categories`: Barwick (2016), On the algebraic K-theory of higher categories <https://arxiv.org/abs/1204.3607>
+- `barwick-left-bousfield-localization`: Barwick, On (Enriched) Left Bousfield Localization of Model Categories <https://arxiv.org/abs/0708.2067>
+- `barwick-q-construction`: Barwick, On the Q construction for exact ∞-categories <https://arxiv.org/abs/1301.4725>
+- `barwick-schommer-pries-unicity-homotopy-theory`: Barwick, Schommer-Pries, On the Unicity of the Homotopy Theory of Higher Categories <https://arxiv.org/abs/1112.0040>
+- `barwick-spectral-mackey`: Barwick (2014), Spectral Mackey functors and equivariant algebraic K-theory (I) <https://arxiv.org/abs/1404.0108>
+- `baseilhac-benedetti-classical-quantum-dilogarithmic`: Baseilhac, Benedetti (2005), Classical and quantum dilogarithmic invariants of flat PSL(2,C)-bundles over 3-manifolds <https://arxiv.org/abs/math/0306283>
+- `baseilhac-benedetti-quantum-hyperbolic-invariants`: Baseilhac, Benedetti (2003), Quantum Hyperbolic Invariants Of 3-Manifolds With PSL(2,C)-Characters <https://arxiv.org/abs/math/0306280>
+- `baseilhac-roche-unrestricted-quantum-moduli`: Baseilhac, Roche, Unrestricted quantum moduli algebras, II: Noetherianity and simple fraction rings at roots of 1 <https://arxiv.org/abs/2106.04136>
+- `basterra-mandell-homology-cohomology`: Basterra, Mandell, Homology and cohomology of E∞ ring spectra <https://arxiv.org/abs/math/0407209>
+- `bataille-quantum-circuits-cnot`: Bataille, Quantum circuits of CNOT gates <https://arxiv.org/abs/2009.13247>
+- `batson-seed-link-splitting-spectral`: Batson, Seed (2015), A link-splitting spectral sequence in Khovanov homology <https://arxiv.org/abs/1303.6240>
+- `bauer-characteristic-classes-topology`: Bauer, Characteristic classes in topology, geometry, and algebra <https://www.math.kth.se/math/GRU/2018.2019/char_class/characteristic-classes.pdf>
+- `baumann-kamnitzer-preprojective-algebras`: Baumann, Kamnitzer (2010), Preprojective algebras and MV polytopes <https://arxiv.org/abs/1009.2469>
+- `baumann-riche-geometric-satake-equivalence`: Baumann, Riche, Notes on the geometric Satake equivalence <https://arxiv.org/abs/1703.07288>
+- `bavula-filter-dimension`: Bavula, Filter Dimension <https://arxiv.org/abs/math/0506066>
+- `bavuma-russo-peter-weyl-theorem`: Bavuma, Russo, Stevenson, A Note on the Peter-Weyl Theorem <https://arxiv.org/abs/2603.07105>
+- `bayer-fluckiger-isometries-lattices`: Bayer-Fluckiger, Isometries of lattices and Hasse principles <https://arxiv.org/abs/2001.07094>
+- `bays-geometrische-gruppentheorie`: Bays, Geometrische Gruppentheorie I <https://people.maths.ox.ac.uk/bays/GGI22/script.pdf>
+- `bbc-spin-modular-categories`: Beliakova, Blanchet, Contreras (2014), Spin Modular Categories <https://arxiv.org/abs/1411.4232>
+- `bbcw-symmetry-fractionalization-defects`: Barkeshli, Bonderson, Cheng, Wang (2014), Symmetry Fractionalization, Defects, and Gauging of Topological Phases <https://arxiv.org/abs/1410.4540>
+- `bbd-faisceaux-pervers`: Beilinson, Bernstein, Deligne (1982), Faisceaux pervers <https://www.numdam.org/item/AST_1982__100__1_0.pdf>
+- `bbrp-algebraic-presentation-4`: Beliakova, Bobtcheva, De Renzi, Piergallini (2023), Algebraic Presentation of $4$-Dimensional $2$-Handlebodies and $3$-Dimensional Cobordisms <https://arxiv.org/abs/2312.15986>
+- `bcgp-non-semisimple-tqft`: Blanchet, Costantino, Geer, Patureau-Mirand (2016), Non-semi-simple TQFTs, Reidemeister torsion and Kashaev's invariants <https://arxiv.org/abs/1404.7289>
+- `bdh-conformal-nets-iv`: Bartels, Douglas, Henriques (2016), Conformal nets IV: The 3-category <https://arxiv.org/abs/1605.00662>
+- `bdh-conformal-nets-v`: Bartels, Douglas, Henriques (2019), Conformal nets V: dualizability <https://arxiv.org/abs/1905.03393>
+- `bdky-growth-quantum-6j`: Belletti, Detcherry, Kalfagianni, Yang (2018), Growth of quantum 6j-symbols and applications to the Volume Conjecture <https://arxiv.org/abs/1807.03327>
+- `bdsv-extended-3d-bordism-modular-objects`: Bartlett, Douglas, Schommer-Pries, Vicary (2014), Extended 3-dimensional bordism as the theory of modular objects <https://arxiv.org/abs/1411.0945>
+- `bdsv-modular-categories-bordism`: Bartlett, Douglas, Schommer-Pries, Vicary (2015), Modular categories as representations of the 3-dimensional bordism 2-category <https://arxiv.org/abs/1509.06811>
+- `bdv-ergodic-coactions-with`: Bichon, De Rijdt, Vaes (2006), Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups <https://arxiv.org/abs/math/0502018>
+- `beattie-bulacu-braided-hopf-algebras`: Beattie, Bulacu, Braided Hopf algebras obtained from coquasitriangular Hopf algebras <https://arxiv.org/abs/math/0702337>
+- `beaudry-campbell-stable-homotopy-groups`: Beaudry, Campbell, A guide for computing stable homotopy groups <https://arxiv.org/abs/1801.07530>
+- `beauville-laszlo-conformal-blocks`: Beauville, Laszlo (1993), Conformal blocks and generalized theta functions <https://arxiv.org/abs/alg-geom/9309003>
+- `beauville-laszlo-sorger-picard-group`: Beauville, Laszlo, Sorger (1996), The Picard group of the moduli of G-bundles on a curve <https://arxiv.org/html/alg-geom/9608002>
+- `beauville-luroth-problem`: Beauville, The Lüroth problem <https://arxiv.org/abs/1507.02476>
+- `beck-braid-group`: Beck (1994), Braid group action and quantum affine algebras <https://dml.mathdoc.fr/item/1104271413/>
+- `beck-nakajima-crystal-bases`: Beck, Nakajima, Crystal bases and two-sided cells of quantum affine algebras <https://arxiv.org/abs/math/0212253>
+- `becker-seiberg-witten-moduli`: Becker, On the Riemannian geometry of Seiberg-Witten moduli spaces <https://arxiv.org/abs/0709.2084>
+- `behrens-lawson-topological-automorphic`: Behrens, Lawson (2007), Topological automorphic forms <https://arxiv.org/abs/math/0702719v4>
+- `behrens-topological-modular`: Behrens (2019), Topological modular and automorphic forms <https://arxiv.org/abs/1901.07990>
+- `behzadan-holst-sobolev-slobodeckij-spaces`: Behzadan, Holst, Sobolev-Slobodeckij Spaces on Compact Manifolds, Revisited <https://arxiv.org/abs/1704.07930>
+- `bei-poincare-duality-hilbert`: Bei, Poincar\'e duality, Hilbert complexes and geometric applications <https://arxiv.org/abs/1209.3528>
+- `beilinson-drinfeld-hitchin`: Beilinson, Drinfeld (1991), Quantization of Hitchin's integrable system and Hecke eigensheaves <https://math.uchicago.edu/~drinfeld/langlands/QuantizationHitchin.pdf>
+- `beke-hayden-tour-dimension-four`: Beke, Hayden (2025), A knot-theoretic tour of dimension four <https://arxiv.org/abs/2501.03219>
+- `bekka-harpe-unitary-representations-groups`: Bekka, de la Harpe, Unitary representations of groups, duals, and characters <https://arxiv.org/abs/1912.07262>
+- `belavin-gepner-li-tessler-solvable-lattice-models`: Belavin, Gepner, Li, Tessler, The 4-CB algebra and solvable lattice models <https://arxiv.org/abs/1909.02472>
+- `beliakova-de-renzi-kerler-lyubashenko`: Beliakova, De Renzi (2021), Kerler–Lyubashenko functors on 4-dimensional 2-handlebodies <https://arxiv.org/abs/2105.02789>
+- `belotto-da-silva-curmi-rond-rank-theorem`: Belotto da Silva, Curmi, Rond, A proof of A. Gabrielov's rank Theorem <https://arxiv.org/abs/2008.13130>
+- `bem-torus-knots-mirror`: Brini, Eynard, Marino (2011), Torus knots and mirror symmetry <https://arxiv.org/abs/1105.2012>
+- `ben-zvi-francis-nadler-integral-transforms`: Ben-Zvi, Francis, Nadler (2010), Integral transforms and Drinfeld centers in derived algebraic geometry <https://arxiv.org/abs/0805.0157>
+- `ben-zvi-nadler-betti`: Ben-Zvi, Nadler (2016), Betti Geometric Langlands <https://arxiv.org/abs/1606.08523>
+- `ben-zvi-nadler-betti-spectral`: Ben-Zvi, Nadler (2016), Betti spectral gluing <https://arxiv.org/abs/1602.07379>
+- `ben-zvi-nadler-loop-spaces`: Ben-Zvi, Nadler (2010), Loop spaces and connections <https://arxiv.org/abs/1002.3636>
+- `ben-zvi-sakellaridis-venkatesh-relative`: Ben-Zvi, Sakellaridis, Venkatesh (2024), Relative Langlands Duality <https://arxiv.org/abs/2409.04677>
+- `bene-chord-diagrammatic`: Bene (2008), A chord diagrammatic presentation of the mapping class group of a once bordered surface <https://arxiv.org/abs/0802.2747>
+- `benedetti-lectures-differential-topology`: Benedetti, Lectures on Differential Topology <https://arxiv.org/abs/1907.10297>
+- `benson-campagnolo-ranicki-rovi-signature-cocycles-mapping`: Benson, Campagnolo, Ranicki, Rovi, Signature Cocycles on the Mapping Class Group and Symplectic Groups <https://arxiv.org/abs/1811.09357>
+- `bento-ferreira-oliveira-proximal-point-hadamard`: Bento, Ferreira, Oliveira, Local convergence of the proximal point method for a special class of nonconvex functions on Hadamard manifolds <https://arxiv.org/abs/0812.2201>
+- `beran-rott-gluing-constructions`: Beran, Rott, Gluing constructions for Lorentzian length spaces <https://arxiv.org/abs/2201.09695>
+- `berenstein-fomin-zelevinsky-cluster-algebras`: Berenstein, Fomin, Zelevinsky (2003), Cluster algebras III: Upper bounds and double Bruhat cells <https://arxiv.org/abs/math/0305434>
+- `berenstein-zelevinsky-quantum-cluster`: Berenstein, Zelevinsky (2005), Quantum cluster algebras <https://arxiv.org/abs/math/0404446>
+- `berenstein-zwicknagl-braided-symmetric`: Berenstein, Zwicknagl (2005), Braided symmetric and exterior algebras <https://arxiv.org/abs/math/0504155>
+- `berest-samuelson-double-affine-hecke`: Berest, Samuelson (2014), Double affine Hecke algebras and generalized Jones polynomials <https://arxiv.org/abs/1402.6032>
+- `berge-knots-nontrivial`: Berge (1991), The knots in D² × S¹ which have nontrivial Dehn surgeries that yield D² × S¹ <https://www.sciencedirect.com/science/article/pii/016686419190037M>
+- `berger-gueye-klamti-generalized-subspace-subcodes`: Berger, Gueye, Klamti, Generalized subspace subcodes with application in cryptology <https://arxiv.org/abs/1704.07882>
+- `bergner-rezk-comparison-models`: Bergner, Rezk, Comparison of models for $(\infty, n)$-categories, I <https://arxiv.org/abs/1204.2013>
+- `bergsaker-homotopy-theory-presheaves`: Bergsaker, Homotopy theory of presheaves of Gamma-spaces <https://arxiv.org/abs/0805.1529>
+- `bernstein-algebraic-d-modules`: Bernstein (1983), Algebraic Theory of D-modules <https://www.math.tau.ac.il/~bernstei/Unpublished_texts/unpublished_texts/Bernstein82-dmod-from-chicago.pdf>
+- `bernstein-gelfand-ponomarev-coxeter-functors`: Bernstein, Gelfand, Ponomarev (1973), Coxeter functors and Gabriel's theorem <https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/BGG-CoxeterF-Usp.pdf>
+- `bernstein-stacks-representation-theory`: Bernstein, Stacks in Representation Theory <https://arxiv.org/abs/1410.0435>
+- `bernstein-zelevinsky-induced`†: Bernstein, Zelevinsky (1977), Induced representations of reductive p-adic groups I <https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/>
+- `berrick-chatterji-mislin-homotopy-idempotents`: Berrick, Chatterji, Mislin, Homotopy idempotents on manifolds and Bass' conjectures <https://msp.org/gtm/2007/10/gtm-2007-10-002p.pdf>
+- `bertapelle-gonzalez-aviles-greenberg-functor`: Bertapelle, González-Avilés, The Greenberg functor revisited <https://arxiv.org/abs/1311.0051>
+- `bertram-glockner-neeb-differential-calculus`: Bertram, Glöckner, Neeb (2004), Differential calculus over general base fields and rings <https://arxiv.org/abs/math/0303300>
+- `berwick-evans-hirani-schubel-discrete-vector-bundles`: Berwick-Evans, Hirani, Schubel, Discrete Vector Bundles with Connection <https://arxiv.org/abs/2104.10277>
+- `bessieres-besson-boileau-maillot-porti-geometrisation-manifolds`: Bessières, Besson, Boileau, Maillot, Porti (2010), Geometrisation of 3-manifolds <https://www.math.u-bordeaux.fr/~labessie/book.pdf>
+- `bessieres-besson-maillot-ricci-flow-open`: Bessières, Besson, Maillot, Ricci flow on open 3-manifolds and positive scalar curvature <https://arxiv.org/abs/1001.1458>
+- `bessis-dual-braid`: Bessis (2001), The dual braid monoid <https://arxiv.org/abs/math/0101158>
+- `bestvina-feighn-handel-tits-alternative`: Bestvina, Feighn, Handel (1997), The Tits alternative for Out(Fₙ) I <https://arxiv.org/abs/math/9712217>
+- `bettin-drappeau-modularity-value-distribution`: Bettin, Drappeau (2019), Modularity and value distribution of quantum invariants of hyperbolic knots <https://arxiv.org/abs/1905.02045>
+- `bezrukavnikov-finkelberg-equivariant-satake`†: Bezrukavnikov, Finkelberg (2008), Equivariant Satake category and Kostant–Whittaker reduction <https://arxiv.org/abs/0707.3799>
+- `bezrukavnikov-finkelberg-ostrik-character-dmodules`: Bezrukavnikov, Finkelberg, Ostrik (2009), Character D-modules via Drinfeld center of Harish-Chandra bimodules <https://arxiv.org/abs/0902.1493>
+- `bezrukavnikov-mirkovic-noncommutative-springer`: Bezrukavnikov, Mirkovic (2013), Representations of semisimple Lie algebras in prime characteristic and noncommutative Springer resolution <https://arxiv.org/abs/1001.2562>
+- `bezrukavnikov-mirkovic-rumynin-localization`†: Bezrukavnikov, Mirković, Rumynin (2008), Localization of modules for a semisimple Lie algebra in prime characteristic <https://arxiv.org/abs/math/0205144>
+- `bezrukavnikov-two-realizations-affine-hecke`: Bezrukavnikov (2016), On two geometric realizations of an affine Hecke algebra <https://arxiv.org/abs/1209.0403>
+- `bfn-measurement-only-interferometry`: Bonderson, Freedman, Nayak (2009), Measurement-Only Topological Quantum Computation via Anyonic Interferometry <https://arxiv.org/abs/0808.1933>
+- `bfn-measurement-only-topological`: Bonderson, Freedman, Nayak (2008), Measurement-only topological quantum computation <https://arxiv.org/abs/0802.0279>
+- `bgrt-aarhus-integral-rational`: Bar-Natan, Garoufalidis, Rozansky, Thurston (1998), The Aarhus integral of rational homology 3-spheres II: Invariance and universality <https://arxiv.org/abs/math/9801049>
+- `bgrt-aarhus-integral-rational-2`: Bar-Natan, Garoufalidis, Rozansky, Thurston (1998), The Aarhus integral of rational homology 3-spheres III: The Relation with the Le-Murakami-Ohtsuki Invariant <https://arxiv.org/abs/math/9808013>
+- `bgt-universal-k-theory`: Blumberg, Gepner, Tabuada (2013), A universal characterization of higher algebraic K-theory <https://arxiv.org/abs/1001.2282>
+- `bgw-l-spaces-left`: Boyer, Gordon, Watson (2013), On L-spaces and left-orderable fundamental groups <https://arxiv.org/abs/1107.5016>
+- `bhargava-density-discriminants-quintic`: Bhargava, The density of discriminants of quintic rings and fields <https://arxiv.org/abs/1005.5578>
+- `bhargava-higher-composition`: Bhargava (2004), Higher composition laws I: A new view on Gauss composition, and quadratic generalizations <https://annals.math.princeton.edu/wp-content/uploads/annals-v159-n1-p03.pdf>
+- `bhatnagar-projective-varieties-isotrivial`: Bhatnagar, Projective varieties covered by isotrivial families <https://arxiv.org/abs/1110.5661>
+- `bhatt-abelian-varieties`: Bhatt, Abelian varieties <https://websites.umich.edu/~bhattb/teaching/mat731f17/lectures.pdf>
+- `bhatt-scholze-prisms`: Bhatt, Scholze (2022), Prisms and prismatic cohomology <https://arxiv.org/abs/1905.08229>
+- `bhatt-scholze-proetale-topology`: Bhatt, Scholze (2013), The pro-étale topology for schemes <https://arxiv.org/abs/1309.1198>
+- `bhm-topological-quantum-order`: Bravyi, Hastings, Michalakis (2010), Topological quantum order: stability under local perturbations <https://arxiv.org/abs/1001.0344>
+- `bichon-dubois-violette-quantum-group-preregular`: Bichon, Dubois-Violette, The quantum group of a preregular multilinear form <https://arxiv.org/abs/1210.5337>
+- `bigelow-braid-groups-linear`: Bigelow (2001), Braid groups are linear <https://arxiv.org/abs/math/0005038>
+- `bigelow-burau-representation-not`: Bigelow (1999), The Burau representation is not faithful for n = 5 <https://arxiv.org/abs/math/9904100>
+- `bigelow-homological-definition-jones`: Bigelow (2002), A homological definition of the Jones polynomial <https://arxiv.org/abs/math/0201221>
+- `bigelow-penneys-principal-graph`: Bigelow, Penneys (2012), Principal graph stability and the jellyfish algorithm <https://arxiv.org/abs/1208.1564>
+- `biglari-coniveau-filtration`: Biglari, On coniveau filtration of Grothendieck group of a scheme <https://arxiv.org/abs/1308.1307>
+- `billey-gao-pawlowski-cohomology-flag-variety`: Billey, Gao, Pawlowski, Introduction to the cohomology of the flag variety <https://arxiv.org/abs/2506.21064>
+- `bing-kline-sphere`: Bing (1946), The Kline sphere characterization problem <https://projecteuclid.org/journalArticle/Download?urlid=bams%2F1183509570>
+- `birman-brendle-braids-survey`: Birman, Brendle (2004), Braids: a survey <https://arxiv.org/abs/math/0409205>
+- `birman-ko-lee-word-conjugacy`: Birman, Ko, Lee (1997), A new approach to the word and conjugacy problems in the braid groups <https://arxiv.org/abs/math/9712211>
+- `birman-kofman-lorenz-links`: Birman, Kofman, A new twist on Lorenz links <https://arxiv.org/abs/0707.4331>
+- `birman-menasco-studying-links`: Birman, Menasco (1990), Studying links via closed braids IV: composite links and split links <https://www.math.columbia.edu/~jb/slvcb-iv.pdf>
+- `bisch-subfactors-planar-algebras`: Bisch (2003), Subfactors and planar algebras <https://arxiv.org/abs/math/0304340>
+- `bjss-invertible-braided-tensor-categories`: Brochier, Jordan, Safronov, Snyder (2021), Invertible braided tensor categories <https://arxiv.org/abs/2003.13812>
+- `blanc-furter-topologies-cremona-groups`: Blanc, Furter, Topologies and structures of the Cremona groups <https://arxiv.org/abs/1210.6960>
+- `blanchet-hecke-algebras-modular`: Blanchet (1998), Hecke algebras, modular categories and 3-manifolds quantum invariants <https://arxiv.org/abs/math/9803114>
+- `blanchet-invariants-three`: Blanchet (1992), Invariants on three-manifolds with spin structure <https://eudml.org/doc/140278>
+- `bloch-karp-two-notions-positivity`: Bloch, Karp, On two notions of total positivity for partial flag varieties <https://arxiv.org/abs/2206.05806>
+- `bloom-odd-khovanov-homology`: Bloom (2009), Odd Khovanov homology is mutation invariant <https://arxiv.org/abs/0903.3746>
+- `blum-smith-finite-groups-quotients`: Blum-Smith, Two inquiries about finite groups and well-behaved quotients <https://arxiv.org/abs/1803.08417>
+- `blumberg-cohen-schlichtkrull-topological-hochschild-homology`: Blumberg, Cohen, Schlichtkrull, Topological Hochschild homology of Thom spectra and the free loop space <https://arxiv.org/abs/0811.0553>
+- `blumberg-hill-operadic-norms`: Blumberg, Hill (2015), Operadic multiplications in equivariant spectra, norms, and transfers <https://arxiv.org/abs/1309.1750>
+- `blumberg-mandell-abstract-homotopy-theory`: Blumberg, Mandell, Algebraic K-theory and abstract homotopy theory <https://arxiv.org/abs/0708.0206>
+- `blumberg-mandell-localization-sequence`: Blumberg, Mandell, The localization sequence for the algebraic K-theory of topological K-theory <https://arxiv.org/abs/math/0606513>
+- `blumberg-mandell-localization-thh-ku`: Blumberg, Mandell, Localization for THH(ku) and the topological Hochschild and cyclic homology of Waldhausen categories <https://arxiv.org/abs/1111.4003>
+- `blumberg-riehl-homotopical-resolutions`: Blumberg, Riehl, Homotopical resolutions associated to deformable adjunctions <https://arxiv.org/abs/1208.2844>
+- `bmns-automorphic-equivalence-within`: Bachmann, Michalakis, Nachtergaele, Sims (2011), Automorphic Equivalence within Gapped Phases of Quantum Lattice Systems <https://arxiv.org/abs/1102.0842>
+- `bms-integral-padic-hodge`: Bhatt, Morrow, Scholze (2018), Integral p-adic Hodge theory <https://arxiv.org/abs/1602.03148>
+- `bmw-thurston-s-theorem`: Belk, Margalit, Winarski (2023), Thurston's theorem and the Nielsen-Thurston classification via Teichmüller's theorem <https://arxiv.org/abs/2309.06993>
+- `boardman-cone-operator`: Boardman, The Cone Operator in Singular Homology (course note, Rev. C, 2006) <https://math.jhu.edu/~jmb/note/coneop.pdf>
+- `boardman-graded-algebra`: Boardman, Graded Algebra (course note) <https://math.jhu.edu/~jmb/note/gradalg.pdf>
+- `bobb-convex-projective-manifolds`: Bobb, Convex projective manifolds with a cusp of any non-diagonalizable type <https://arxiv.org/abs/1808.02779>
+- `bobtcheva-messia-hkr-type-invariants`: Bobtcheva, Messia, HKR-type invariants of 4-thickenings of 2-dimensional CW complexes <https://arxiv.org/abs/math/0206307>
+- `bobtcheva-piergallini-covering-moves-kirby`: Bobtcheva, Piergallini, Covering moves and Kirby calculus <https://arxiv.org/abs/math/0407032>
+- `bochi-potrie-sambarino-anosov-representations`: Bochi, Potrie, Sambarino (2019), Anosov representations and dominated splittings <https://arxiv.org/abs/1605.01742>
+- `boden-chrisman-karimi-gordon-litherland-pairing`: Boden, Chrisman, Karimi, The Gordon-Litherland pairing for links in thickened surfaces <https://arxiv.org/abs/2107.00426>
+- `boden-chrisman-virtual-concordance-generalized`: Boden, Chrisman (2019), Virtual concordance and the generalized Alexander polynomial <https://arxiv.org/abs/1903.08737>
+- `boden-karimi-classical-results-alternating`: Boden, Karimi (2022), Classical results for alternating virtual links <https://arxiv.org/abs/2204.09767>
+- `bogachev-kolpakov-thin-hyperbolic-reflection`: Bogachev, Kolpakov, Thin hyperbolic reflection groups <https://arxiv.org/abs/2112.14642>
+- `bohn-intro-sw-3-manifolds`: Bohn (2007), An introduction to Seiberg–Witten theory on closed 3-manifolds <https://arxiv.org/abs/0706.3604>
+- `bohr-lifting-obstructions`: Bohr, On the relation between lifting obstructions and ordinary obstructions <https://arxiv.org/abs/math/9812054>
+- `boileau-zieschang-nombre-ponts`: Boileau, Zieschang (1985), Nombre de ponts et générateurs méridiens des entrelacs de Montesinos <https://eudml.org/doc/140012>
+- `bokstedt-madsen-cobordism-category-waldhausen`: Bökstedt, Madsen (2014), The cobordism category and Waldhausen's K-theory <https://arxiv.org/abs/1102.4155>
+- `bonahon-liu-quantum-teichmuller-representations`: Bonahon, Liu (2007), Representations of the quantum Teichmuller space and invariants of surface diffeomorphisms <https://arxiv.org/abs/math/0407086>
+- `bonahon-wong-quantum-traces`: Bonahon, Wong (2011), Quantum traces for representations of surface groups in SL2(C) <https://arxiv.org/abs/1003.5250>
+- `bonahon-wong-representations-I`: Bonahon, Wong (2016), Representations of the Kauffman bracket skein algebra I: Invariants and miraculous cancellations <https://arxiv.org/abs/1206.1638>
+- `bonahon-wong-representations-II`: Bonahon, Wong (2017), Representations of the Kauffman bracket skein algebra II: Punctured surfaces <https://arxiv.org/abs/1206.1639>
+- `bonahon-wong-representations-III`: Bonahon, Wong (2019), Representations of the Kauffman bracket skein algebra III: closed surfaces and naturality <https://arxiv.org/abs/1505.01522>
+- `bondal-van-den-bergh-generators-representability`: Bondal, Van den Bergh (2002), Generators and representability of functors in commutative and noncommutative geometry <https://arxiv.org/abs/math/0204218>
+- `bonk-hlushchanka-iseli-eliminating-thurston-obstructions`: Bonk, Hlushchanka, Iseli, Eliminating Thurston obstructions and controlling dynamics on curves <https://arxiv.org/abs/2105.06938>
+- `bonnafe-caracteres-groupes-reductifs`: Bonnafé, Sur les caractères des groupes réductifs finis : applications aux groupes spéciaux linéaires et unitaires <https://arxiv.org/abs/math/0504078>
+- `bonnafe-dat-rouquier-derived-categories`: Bonnafé, Dat, Rouquier, Derived categories and Deligne-Lusztig varieties II <https://arxiv.org/abs/1511.04714>
+- `bonnafe-rouquier-categories-derivees`: Bonnafé, Rouquier (2003), Catégories dérivées et variétés de Deligne–Lusztig <https://www.numdam.org/item/PMIHES_2003__97__1_0/>
+- `bonsante-schlenker-fixed-points-earthquakes`: Bonsante, Schlenker, Fixed points of compositions of earthquakes <https://arxiv.org/abs/0812.3471>
+- `booher-brauer-groups-talk`: Booher, Brauer Groups: Talk 1 <https://people.clas.ufl.edu/jeremybooher/files/brauer1.pdf>
+- `booher-viewing-modular-forms`: Booher, Viewing modular forms as automorphic representations <https://people.clas.ufl.edu/jeremybooher/files/adelic_mod_forms.pdf>
+- `borcherds-automorphic-forms-singularities`: Borcherds, Automorphic forms with singularities on Grassmannians <https://arxiv.org/abs/alg-geom/9609022>
+- `borel-tits-groupes-reductifs`: Borel, Tits (1965), Groupes réductifs <https://www.numdam.org/article/PMIHES_1965__27__55_0.pdf>
+- `borodzik-dai-mallick-stoffregen-reidemeister-movie-moves`: Borodzik, Dai, Mallick, Stoffregen, Reidemeister and movie moves for involutive links <https://arxiv.org/abs/2604.26369>
+- `borodzik-nemethi-ranicki-morse-theory-boundary`: Borodzik, Némethi, Ranicki, Morse theory for manifolds with boundary <https://arxiv.org/abs/1207.3066>
+- `borodzik-zarzycki-real-seifert-forms`: Borodzik, Zarzycki (2019), Real Seifert forms, Hodge numbers and Blanchfield pairings <https://arxiv.org/abs/1912.07690>
+- `borot-eynard-all-order-asymptotics`: Borot, Eynard (2012), All-order asymptotics of hyperbolic knot invariants from non-perturbative topological recursion of A-polynomials <https://arxiv.org/abs/1205.2261>
+- `borovoi-equivariant-models-spherical`: Borovoi, Equivariant models of spherical varieties <https://arxiv.org/abs/1710.02471>
+- `borovoi-gornitskii-quotient-unipotent-group`: Borovoi, Gornitskii, Taking quotient by a unipotent group induces a homotopy equivalence <https://arxiv.org/abs/2105.04441>
+- `bosche-tits-compact`: Bosché, Tits compact CAT(0) spaces <https://arxiv.org/abs/1106.0149>
+- `bottinelli-kaiser-uniformly-finite-homology`: Bottinelli, Kaiser, The first uniformly finite homology group with coefficients in Z and a characterisation of its vanishing in the transitive case <https://arxiv.org/abs/2001.04857>
+- `botvinnik-notes-algebraic-topology`: Botvinnik, Notes on the course "Algebraic Topology" <https://darkwing.uoregon.edu/~botvinn/section20.pdf>
+- `bourgain-demeter-guth-proof-main-conjecture`: Bourgain, Demeter, Guth, Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three <https://arxiv.org/abs/1512.01565>
+- `bourke-garner-algebraic-weak-factorisation`: Bourke, Garner, Algebraic weak factorisation systems I: accessible AWFS <https://arxiv.org/abs/1412.6559>
+- `bourke-lack-accessible-infinity-cosmoi`: Bourke, Lack, Accessible $\infty$-cosmoi <https://arxiv.org/abs/2111.00147>
+- `bousfield-cosimplicial-resolutions`: Bousfield, Cosimplicial resolutions and homotopy spectral sequences in model categories <https://arxiv.org/abs/math/0312531>
+- `boyer-clay-foliations-orders-representations`: Boyer, Clay (2017), Foliations, orders, representations, L-spaces and graph manifolds <https://arxiv.org/html/1401.7726>
+- `boyer-simply-connected`: Boyer (1986), Simply-connected 4-manifolds with a given boundary <https://www.ams.org/journals/tran/1986-298-01/S0002-9947-1986-0857447-6/S0002-9947-1986-0857447-6.pdf>
+- `boyer-zhang-exceptional-surgery-knots`: Boyer, Zhang (1994), Exceptional surgery on knots <https://arxiv.org/abs/math/9410215>
+- `boysal-kumar-explicit-determination-picard`: Boysal, Kumar, Explicit determination of the Picard group of moduli spaces of semistable G-bundles on curves <https://arxiv.org/abs/math/0403141>
+- `bpt-tradeoffs-reliable-quantum`: Bravyi, Poulin, Terhal (2010), Tradeoffs for reliable quantum information storage in 2D systems <https://arxiv.org/abs/0909.5200>
+- `bpw-quantum-link-homology`: Beliakova, Putyra, Wehrli (2019), Quantum link homology via trace functor I <https://arxiv.org/abs/1605.03523>
+- `brady-mccammond-braids-posets-orthoschemes`: Brady, McCammond (2009), Braids, posets and orthoschemes <https://arxiv.org/abs/0909.4778>
+- `bratteli-jorgensen-iterated-function`: Bratteli, Jorgensen (1996), Iterated function systems and permutation representations of the Cuntz algebra <https://arxiv.org/abs/funct-an/9612002>
+- `bratteli-jorgensen-price-endomorphisms-of-bh`: Bratteli, Jorgensen, Price, Endomorphisms of B(H) <https://arxiv.org/abs/funct-an/9408001>
+- `brav-bussi-dupont-joyce-szendroi-symmetries-stabilization`: Brav, Bussi, Dupont, Joyce, Szendrői, Symmetries and stabilization for sheaves of vanishing cycles <https://arxiv.org/abs/1211.3259>
+- `braverman-gaitsgory-crystals-affine-grassmannian`: Braverman, Gaitsgory, Crystals via the affine Grassmannian <https://arxiv.org/abs/math/9909077>
+- `bravyi-hastings-short-proof-stability`: Bravyi, Hastings (2011), A short proof of stability of topological order under local perturbations <https://arxiv.org/abs/1001.4363>
+- `bravyi-konig-classification-topologically-protected`: Bravyi, König (2013), Classification of topologically protected gates for local stabilizer codes <https://arxiv.org/abs/1206.1609>
+- `bravyi-terhal-no-go-theorem`: Bravyi, Terhal (2009), A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes <https://arxiv.org/abs/0810.1983>
+- `brenner-vector-bundles`: Brenner, Vector bundles and ideal closure operations <https://library.slmath.org/books/Book67/files/150123-Brenner.pdf>
+- `brent-polynomial-interpolation-modular`: Brent, Polynomial interpolation of modular forms for Hecke groups <https://arxiv.org/abs/2007.13844>
+- `bridson-kielak-kudlinska-stallings-fibring`: Bridson, Kielak, Kudlinska (2023), Stallings's Fibring Theorem and PD^3-pairs <https://arxiv.org/abs/2307.10725>
+- `bright-anosova-kurlin-formula-linking-number`: Bright, Anosova, Kurlin, A Proof of the Invariant Based Formula for the Linking Number and its Asymptotic Behaviour <https://arxiv.org/abs/2011.04631>
+- `brinon-conrad-cmi`: Brinon, Conrad (2009), CMI summer school notes on p-adic Hodge theory <https://math.stanford.edu/~conrad/papers/notes.pdf>
+- `brion-anti-affine`: Brion (2007), Anti-affine algebraic groups <https://arxiv.org/abs/0710.5211>
+- `brion-structure-theorems`: Brion, Some structure theorems for algebraic groups <https://arxiv.org/abs/1509.03059>
+- `brochier-jordan-snyder-dualizability`: Brochier, Jordan, Snyder (2021), On dualizability of braided tensor categories <https://arxiv.org/abs/1804.07538>
+- `brochier-virtual-tangles`: Brochier, Virtual tangles and fiber functors <https://arxiv.org/abs/1602.03080>
+- `brooke-taylor-products-cw-complexes`: Brooke-Taylor, Products of CW complexes <https://arxiv.org/abs/1710.05296>
+- `broue-1990-isometries-parfaites`†: Broué (1990), Isométries parfaites, types de blocs, catégories dérivées <https://www.numdam.org/item/AST_1990__181-182__61_0/>
+- `brouwer-beweis-invarianz`: Brouwer (1911), Beweis der Invarianz der Dimensionenzahl <https://eudml.org/doc/158491>
+- `brown-gray-vector-cross`: Brown, Gray (1967), Vector cross products <https://eudml.org/doc/139340>
+- `brown-schoenflies-theorem`: Brown (1960), A proof of the generalized Schoenflies theorem <https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society-new-series/volume-66/issue-2/A-proof-of-the-generalized-Schoenflies-theorem/bams/1183523455.full>
+- `browning-overview-manins-conjecture`: Browning, An overview of Manin's conjecture for del Pezzo surfaces <https://arxiv.org/abs/math/0511041>
+- `bruguieres-double-braidings-twists`: Bruguières, Double braidings, twists and tangle invariants <https://arxiv.org/abs/math/0407217>
+- `bruguieres-lack-virelizier-hopf-monads`: Bruguières, Lack, Virelizier (2010), Hopf monads on monoidal categories <https://arxiv.org/abs/1003.1920>
+- `bruguieres-virelizier-quantum-double-hopf`: Bruguières, Virelizier (2012), Quantum double of Hopf monads and categorical centers <https://arxiv.org/abs/0812.2443>
+- `bruillard-ng-rowell-wang-classification-modular`: Bruillard, Ng, Rowell, Wang (2015), On classification of modular categories by rank <https://arxiv.org/abs/1507.05139>
+- `brunault-sturm-bounds-congruence`: Brunault, Sturm bounds for general congruence subgroups <https://perso.ens-lyon.fr/francois.brunault/recherche/Sturm-bound-general.pdf>
+- `brundan-oriented-skein-category`: Brundan, Representations of the oriented skein category <https://arxiv.org/abs/1712.08953>
+- `bruner-rognes-ass-tmf`: Bruner, Rognes (2021), The Adams Spectral Sequence for Topological Modular Forms <https://www.mn.uio.no/math/personer/vit/rognes/papers/surv-253.pdf>
+- `brustle-dupont-perotin-maximal-green`: Brüstle, Dupont, Pérotin (2012), On maximal green sequences <https://arxiv.org/abs/1205.2050>
+- `bu-explicit-generating-functions`: Bu, Explicit Generating Functions for the Sum of the Areas Under Dyck and Motzkin Paths (and for Their Powers) <https://arxiv.org/abs/2310.17026>
+- `budney-jsj-knot-complements`: Budney (2005), JSJ-decompositions of knot and link complements in S^3 <https://arxiv.org/abs/math/0506523>
+- `bugeaud-laurent-sturmian-words`: Bugeaud, Laurent, Combinatorial structure of Sturmian words and continued fraction expansions of Sturmian numbers <https://arxiv.org/abs/2104.09239>
+- `bulacu-torrecillas-frobenius-separable-extensions`: Bulacu, Torrecillas, On Frobenius and separable algebra extensions in monoidal categories. Applications to wreaths <https://arxiv.org/abs/1303.0802>
+- `bullock-characters`: Bullock (1997), Rings of SL2(C)-characters and the Kauffman bracket skein module <https://arxiv.org/abs/q-alg/9604014>
+- `bullock-frohman-kania-bartoszynska-understanding`: Bullock, Frohman, Kania-Bartoszynska (1999), Understanding the Kauffman bracket skein module <https://arxiv.org/abs/q-alg/9604013>
+- `bullock-przytycki-multiplicative`: Bullock, Przytycki (2000), Multiplicative structure of Kauffman bracket skein module quantizations <https://arxiv.org/abs/math/9902117>
+- `bunk-categorical-localisation-functor`: Bunk, An $\infty$-categorical localisation functor for diagrams of simplicial sets <https://arxiv.org/abs/2207.14608>
+- `burban-schiffmann-hall-algebra-elliptic`: Burban, Schiffmann (2012), On the Hall algebra of an elliptic curve, I <https://arxiv.org/abs/math/0505148>
+- `burghelea-haller-euler-structures`: Burghelea, Haller (2003), Euler structures, the variety of representations and the Milnor-Turaev torsion <https://arxiv.org/abs/math/0310154>
+- `burton-face-pairing`: Burton (2003), Face pairing graphs and 3-manifold enumeration <https://arxiv.org/abs/math/0307382>
+- `burton-homfly-pt-fpt`: Burton (2017), The HOMFLY-PT polynomial is fixed-parameter tractable <https://arxiv.org/abs/1712.05776>
+- `bzbj-integrating-quantum-groups`: Ben-Zvi, Brochier, Jordan (2018), Integrating quantum groups over surfaces <https://arxiv.org/abs/1501.04652>
+- `bzbj-quantum-character-varieties`: Ben-Zvi, Brochier, Jordan (2018), Quantum character varieties and braided module categories <https://arxiv.org/abs/1606.04769>
+- `cabanes-spath-mckay`†: Cabanes, Späth, The McKay conjecture on character degrees <https://arxiv.org/abs/2410.20392>
+- `cais-canonical-extensions-neron`: Cais, Canonical extensions of Néron models of Jacobians <https://arxiv.org/abs/0909.1849>
+- `calaque-scheimbauer-infinity-n-cobordisms`: Calaque, Scheimbauer (2019), A note on the (infinity,n)-category of cobordisms <https://arxiv.org/abs/1509.08906>
+- `calderbank-noppakaew-parabolic-subalgebras`: Calderbank, Noppakaew, Parabolic subalgebras, parabolic buildings and parabolic projection <https://arxiv.org/abs/1607.00370>
+- `calderbank-rains-shor-sloane-quantum-error`: Calderbank, Rains, Shor, Sloane (1998), Quantum error correction via codes over GF(4) <https://arxiv.org/abs/quant-ph/9608006>
+- `calegari-dimitrov-tang-unbounded-denominators`: Calegari, Dimitrov, Tang (2021), The unbounded denominators conjecture <https://arxiv.org/abs/2109.09040>
+- `calegari-poincare-conjecture`: Calegari, The 4 dimensional Poincaré conjecture <https://math.uchicago.edu/%7Edannyc/courses/poincare_2018/4d_poincare_conjecture_notes.pdf>
+- `calmes-fasel-groupes-classiques`: Calmès, Fasel, Groupes Classiques <https://arxiv.org/abs/1401.1992>
+- `calvo-geometric-knot-spaces`: Calvo, Geometric Knot Spaces and Polygonal Isotopy <https://arxiv.org/abs/math/9904037>
+- `canary-mccullough-homotopy-equivalences`: Canary, McCullough, Homotopy Equivalences of 3-Manifolds and Deformation Theory of Kleinian Groups <https://dept.math.lsa.umich.edu/~canary/cm.pdf>
+- `cannas-da-silva-symplectic-geometry`: Cannas da Silva, Symplectic Geometry <https://arxiv.org/abs/math/0505366>
+- `cao-xu-chen-vortices-magnetic`: Cao, Xu, Chen, Vortices for the magnetic Ginzburg-Landau theory in curved space <https://arxiv.org/abs/2502.01151>
+- `cao-zhu-hamilton-perelman-proof`: Cao, Zhu, Hamilton-Perelman's Proof of the Poincar\'e Conjecture and the Geometrization Conjecture <https://arxiv.org/abs/math/0612069>
+- `cappell-deturck-gluck-miller-cohomology-harmonic-forms`: Cappell, DeTurck, Gluck, Miller, Cohomology of Harmonic Forms on Riemannian Manifolds With Boundary <https://arxiv.org/abs/math/0508372>
+- `caraiani-scholze-generic-part`: Caraiani, Scholze (2017), On the generic part of the cohomology of compact unitary Shimura varieties <https://arxiv.org/abs/1511.02418>
+- `carbone-feingold-freyn-lightcone-embedding`: Carbone, Feingold, Freyn, A Lightcone Embedding of the Twin Building of a Hyperbolic Kac-Moody Group <https://arxiv.org/abs/1606.05638>
+- `carlisle-laufer-toroidal-mosaic`: Carlisle, Laufer (2012), On upper bounds for toroidal mosaic numbers <https://arxiv.org/abs/1206.4227>
+- `carne-riemann-surfaces`: Carne, Complex analysis / Riemann surfaces notes (2007), Chapter 7: Constructing harmonic functions <https://www.dpmms.cam.ac.uk/%7Etkc/complex_2007/Chapter7.pdf>
+- `carqueville-meusburger-schaumann-3d-defect-tqft`: Carqueville, Meusburger, Schaumann (2020), 3-dimensional defect TQFTs and their tricategories <https://arxiv.org/abs/1603.01171>
+- `carqueville-runkel-introductory-lectures-tqft`: Carqueville, Runkel (2018), Introductory lectures on topological quantum field theory <https://arxiv.org/abs/1705.05734>
+- `carqueville-runkel-schaumann-orbifolds-defect-tqft`: Carqueville, Runkel, Schaumann (2019), Orbifolds of n-dimensional defect TQFTs <https://arxiv.org/abs/1705.06085>
+- `carron-l2-harmonics-forms`: Carron, L^2 harmonics forms on non compact manifolds <https://arxiv.org/abs/0704.3194>
+- `carter-kamada-saito-stable-equivalence`: Carter, Kamada, Saito (2000), Stable equivalence of knots on surfaces and virtual knot cobordisms <https://arxiv.org/abs/math/0008118>
+- `carter-silver-williams-knot-coloring`: Carter, Silver, Williams (2013), Three dimensions of knot coloring <https://arxiv.org/abs/1301.5378>
+- `carter-survey-quandle-ideas`: Carter, A Survey of Quandle Ideas <https://arxiv.org/abs/1002.4429>
+- `casali-cristofori-kirby-diagrams-trisections`: Casali, Cristofori, Kirby diagrams, trisections and gems of PL 4-manifolds: relationships, results and open problems <https://arxiv.org/abs/2502.01757>
+- `casselman-admissible-representations`†: Casselman (1995), Introduction to the theory of admissible representations of p-adic reductive groups <https://personal.math.ubc.ca/~cass/research/pdf/p-adic-book.pdf>
+- `casselman-compact-groups-algebraic`: Casselman, Compact groups as algebraic groups <https://personal.math.ubc.ca/~cass/research/pdf/Compact-algebraic.pdf>
+- `cassou-nogues-chinburg-morin-taylor-trace-form-galois`: Cassou-Noguès, Chinburg, Morin, Taylor, On the trace form of Galois algebras <https://arxiv.org/abs/1707.05049>
+- `castellani-giuli-local-cone-approximations`: Castellani, Giuli, Nobakhtian, Pappalardo, Local cone approximations in mathematical programming <https://arpi.unipi.it/bitstream/11568/876542/2/GOPT40%20-%20CGNP.pdf>
+- `cautis-kamnitzer-knot-homology-derived`: Cautis, Kamnitzer (2007), Knot homology via derived categories of coherent sheaves I, sl(2) case <https://arxiv.org/abs/math/0701194>
+- `cautis-lauda-implicit-structure`: Cautis, Lauda (2011), Implicit structure in 2-representations of quantum groups <https://arxiv.org/abs/1111.1431>
+- `cavallo-sattler-algebraic-small-object`: Cavallo, Sattler, The algebraic small object argument as a saturation <https://arxiv.org/abs/2506.02759>
+- `ccc-4-manifold-invariants`: Chaidez, Cotler, Cui (2019), 4-Manifold Invariants From Hopf Algebras <https://arxiv.org/abs/1910.14662>
+- `cdm-vassiliev-book`: Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants <https://arxiv.org/abs/1103.5628>
+- `cesnavicius-problems-about-torsors`: Česnavičius, Problems about torsors over regular rings (with an appendix by Yifei Zhao) <https://arxiv.org/abs/2201.06424>
+- `cfw-positivity-universal-pairing`: Calegari, Freedman, Walker (2008), Positivity of the universal pairing in 3 dimensions <https://arxiv.org/abs/0802.3208>
+- `cgal-generalized-maps`: The CGAL Project, CGAL User Manual: Generalized Maps <https://doc.cgal.org/latest/Generalized_map/index.html>
+- `cha-powell-casson-towers`: Cha, Powell, Casson towers and slice links <https://arxiv.org/abs/1411.1621>
+- `chacholski-scherer-representations-spaces`: Chachólski, Scherer, Representations of spaces <https://arxiv.org/abs/math/0511577>
+- `chambert-loir-de-frutos-fernandez-formalizing-polynomial-laws`: Chambert-Loir, de Frutos-Fernández, Formalizing Polynomial Laws and the Universal Divided Power Algebra <https://arxiv.org/abs/2512.05750>
+- `chapman-efrat-filtrations-free-groups`: Chapman, Efrat, Filtrations of free groups arising from the lower central series <https://arxiv.org/abs/1601.08006>
+- `chari-a-n-pressley-quantum-affine-algebras`: Chari, A.N.Pressley (1994), Quantum Affine Algebras and their Representations <https://arxiv.org/abs/hep-th/9411145>
+- `charles-marche-multicurves`: Charles, Marche (2012), Multicurves and regular functions on the representation variety of a surface in SU(2) <https://arxiv.org/abs/0901.3064>
+- `charney-martin-acylindrical-hyperbolicity-artin`: Charney, Martin, Morris-Wright, Acylindrical hyperbolicity for Artin groups with a visual splitting <https://arxiv.org/abs/2404.11393>
+- `charollois-dasgupta-greenberg-integral-eisenstein`: Charollois, Dasgupta, Greenberg (2014), Integral Eisenstein cocycles on GL_n, II: Shintani's method <https://arxiv.org/abs/1411.0954>
+- `chayet-garibaldi-continuous-non-associative`: Chayet, Garibaldi, A class of continuous non-associative algebras arising from algebraic groups including $E_8$ <https://arxiv.org/abs/2005.07618>
+- `chekhov-fock-quantum-teichmuller`: Chekhov, Fock (1999), Quantum Teichmuller space <https://arxiv.org/abs/math/9908165>
+- `chen-chen-orthogonal-quantum-group`: Chen, Chen, Orthogonal quantum group invariants of links <https://arxiv.org/abs/1007.1656>
+- `chen-circle-action`: Chen, Circle action of the punctured mapping class group and cross homomorphism <https://arxiv.org/abs/2301.06247>
+- `chen-deng-du-stanley-yan-crossings-nestings`: Chen, Deng, Du, Stanley, Yan (2005), Crossings and nestings of matchings and partitions <https://arxiv.org/abs/math/0501230v3>
+- `chen-geometric-representation-theory`: Chen, Geometric Representation Theory I, Lecture 11 (Spring 2024) <https://windshower.github.io/linchen/teaching/s2024/lecture11.pdf>
+- `chen-mann-structure-theorems`: Chen, Mann, Structure theorems for actions of homeomorphism groups <https://arxiv.org/abs/1902.05117>
+- `chen-salter-birman-exact-sequence`: Chen, Salter, The Birman exact sequence does not virtually split <https://arxiv.org/abs/1804.11235>
+- `chen-standard-lambda-lattices`: Chen (2020), Standard λ-lattices, rigid C* tensor categories, and (bi)modules <https://arxiv.org/abs/2009.09273>
+- `chen-vanishing-euler-class`: Chen, Vanishing of the Euler class in Power subgroups of the punctured mapping class group <https://arxiv.org/abs/2002.06729>
+- `chen-yang-volume-conjectures-rt-tv`: Chen, Yang (2018), Volume conjectures for the Reshetikhin-Turaev and the Turaev-Viro invariants <https://arxiv.org/abs/1503.02547>
+- `cherednik-jones-polynomials-torus`: Cherednik (2011), Jones polynomials of torus knots via DAHA <https://arxiv.org/abs/1111.6195>
+- `chesebro-closed-surfaces-character-varieties`: Chesebro (2012), Closed surfaces and character varieties <https://arxiv.org/abs/1201.2131>
+- `chipchakov-fields-dimension-one`: Chipchakov, Fields of dimension one algebraic over a global or local field need not be of type C₁ <https://arxiv.org/abs/1905.06701>
+- `chirvasitu-kanda-projective-discrete-modules`: Chirvasitu, Kanda, Projective discrete modules over profinite groups <https://arxiv.org/abs/1907.12496>
+- `chl-knot-concordance-higher`: Cochran, Harvey, Leidy (2007), Knot Concordance and Higher-Order Blanchfield Duality <https://arxiv.org/abs/0710.3082>
+- `chm-functorial-lmo-invariant`: Cheptea, Habiro, Massuyeau (2007), A functorial LMO invariant for Lagrangian cobordisms <https://arxiv.org/abs/math/0701277>
+- `chmutov-duzhin-kontsevich-integral`: Chmutov, Duzhin (2001), The Kontsevich integral <https://arxiv.org/abs/math/0501040>
+- `chmutov-pak-kauffman-bracket-virtual`: Chmutov, Pak, The Kauffman bracket of virtual links and the Bollob\'as-Riordan polynomial <https://arxiv.org/abs/math/0609012>
+- `chmutov-polyak-combinatorics-homflypt-polynomial`: Chmutov, Polyak, Elementary combinatorics of the HOMFLYPT polynomial <https://arxiv.org/abs/0810.4105>
+- `chmutov-topological-tutte-polynomial`: Chmutov, Topological Tutte Polynomial <https://arxiv.org/abs/1708.08132>
+- `christensen-frankland-higher-toda-brackets`: Christensen, Frankland, Higher Toda brackets and the Adams spectral sequence in triangulated categories <https://arxiv.org/abs/1510.09216>
+- `christensen-ideals-triangulated-categories`: Christensen, Ideals in triangulated categories: phantoms, ghosts and skeleta <https://arxiv.org/abs/math/9807071>
+- `christensen-localization-homotopy-type`: Christensen, Opie, Rijke, Scoccola, Localization in Homotopy Type Theory <https://arxiv.org/abs/1807.04155>
+- `christensen-thomsen-kms-states-crossed`: Christensen, Thomsen, KMS states on crossed products by abelian groups <https://arxiv.org/abs/2006.14443>
+- `church-farb-thibault-characteristic-classes`: Church, Farb, Thibault, On the geometric nature of characteristic classes of surface bundles <https://arxiv.org/abs/1103.0218>
+- `ciappara-williamson-lectures-geometry-modular`: Ciappara, Williamson, Lectures on the Geometry and Modular Representation Theory of Algebraic Groups <https://arxiv.org/abs/2004.14791>
+- `cimasoni-reshetikhin-dimers-surface-graphs`: Cimasoni, Reshetikhin, Dimers on surface graphs and spin structures. I <https://arxiv.org/abs/math-ph/0608070>
+- `cimasoni-studying-multivariable-alexander`: Cimasoni (2004), Studying the multivariable Alexander polynomial by means of Seifert surfaces <https://arxiv.org/abs/math/0406150>
+- `cimasoni-turaev-lagrangian-representation`: Cimasoni, Turaev (2004), A Lagrangian representation of tangles <https://arxiv.org/abs/math/0406269>
+- `cisinski-hcha`: Cisinski (2019), Higher Categories and Homotopical Algebra
+- `cisinski-nguyen-universal-cocartesian-fibration`: Cisinski, Nguyen, The universal coCartesian fibration <https://arxiv.org/abs/2210.08945>
+- `cisinski-univalent-universes`: Cisinski, Univalent universes for elegant models of homotopy types <https://arxiv.org/abs/1406.0058>
+- `cjkls-quandle-cohomology-state`: Carter, Jelsovsky, Kamada, Langford, Saito (1999), Quandle Cohomology and State-sum Invariants of Knotted Curves and Surfaces <https://arxiv.org/abs/math/9903135>
+- `ckm-webs-quantum-skew`: Cautis, Kamnitzer, Morrison (2012), Webs and quantum skew Howe duality <https://arxiv.org/abs/1210.6437>
+- `cks-relation-between-wrt`: Chen, Kuppum, Srinivasan (2007), On the relation between the WRT invariant and the Hennings invariant <https://arxiv.org/abs/0709.2318>
+- `clark-algebraic-curves`: Clark, Algebraic Curves: An Algebraic Approach <https://plclark.github.io/PeteLClark/Expositions/8320_2020.pdf>
+- `clark-hill-wang-quantum-supergroups-foundations`: Clark, Hill, Wang, Quantum Supergroups I. Foundations <https://arxiv.org/abs/1301.1665>
+- `clark-morrison-walker-functoriality`: Clark, Morrison, Walker (2007), Fixing the functoriality of Khovanov homology <https://arxiv.org/abs/math/0701339>
+- `clark-noncommutative-algebra`: Clark, Noncommutative Algebra <https://plclark.github.io/PeteLClark/Expositions/noncommutativealgebra.pdf>
+- `clark-quadratic-forms`: Clark, Quadratic forms, Chapter I: Witt's theory <https://plclark.github.io/PeteLClark/Expositions/quadraticforms.pdf>
+- `clark-quadratic-forms-valuation`: Clark, Quadratic forms over discrete valuation fields <https://plclark.github.io/PeteLClark/Expositions/qforms4.pdf>
+- `clay-harmonic-analysis-trace-formula`: Arthur, Ellwood, Kottwitz (2005), Harmonic Analysis, the Trace Formula, and Shimura Varieties <https://www.claymath.org/library/proceedings/cmip04.pdf>
+- `clay-rolfsen-ordered-groups`: Clay, Rolfsen (2015), Ordered groups and topology <https://arxiv.org/abs/1511.05088>
+- `cleary-riley-finitely-presented-group`: Cleary, Riley, A finitely presented group with unbounded dead-end depth <https://arxiv.org/abs/math/0406443>
+- `clingman-moser-bi-initial-objects`: clingman, Moser, Bi-initial objects and bi-representations are not so different <https://arxiv.org/abs/2009.05545>
+- `clop-cruz-weighted-estimates-beltrami`: Clop, Cruz, Weighted estimates for Beltrami equations <https://arxiv.org/abs/1112.5573>
+- `clop-faraco-beltrami-equations`: Clop, Faraco, Mateu, Orobitg, Zhong, Beltrami equations with coefficient in the Sobolev space $W^{1,p}$ <https://arxiv.org/abs/math/0703680>
+- `cmmn-complexity-non-orientable`: Cattabriga, Matveev, Mulazzani, Nasybullov (2017), On the complexity of non-orientable Seifert fibre spaces <https://arxiv.org/abs/1704.06721>
+- `cmr-classical-bv-theories`: Cattaneo, Mnev, Reshetikhin (2014), Classical BV theories on manifolds with boundary <https://arxiv.org/abs/1201.0290>
+- `cmr-perturbative-quantum-gauge`: Cattaneo, Mnev, Reshetikhin (2015), Perturbative quantum gauge theories on manifolds with boundary <https://arxiv.org/abs/1507.01221>
+- `cmrss-reshetikhin-turaev-tqfts`: Carqueville, Mulevicius, Runkel, Schaumann, Scherl (2021), Reshetikhin-Turaev TQFTs close under generalised orbifolds <https://arxiv.org/abs/2109.04754>
+- `cohen-bundles-homotopy-manifolds`: Cohen, Bundles, Homotopy, and Manifolds <https://virtualmath1.stanford.edu/~ralph/book.pdf>
+- `cohen-bundles-manifolds-homotopy`: Cohen, Bundles, Manifolds, and Homotopy <https://math.stanford.edu/~ralph/bookR4.pdf>
+- `cohen-introduction-modular-forms`: Cohen, An Introduction to Modular Forms <https://arxiv.org/abs/1809.10907>
+- `cohen-komendarczyk-koytcheff-shonkwiler-homotopy-string-links`: Cohen, Komendarczyk, Koytcheff, Shonkwiler, Homotopy string links and the $\kappa$-invariant <https://arxiv.org/abs/1504.03233>
+- `cohen-relative-regular-neighborhoods`: Cohen, A general theory of relative regular neighborhoods <https://www.ams.org/journals/tran/1969-136-00/S0002-9947-1969-0248802-6/S0002-9947-1969-0248802-6.pdf>
+- `cohen-stevenhagen-computational-class-field`: Cohen, Stevenhagen, Computational class field theory <https://arxiv.org/abs/0802.3843>
+- `colin-de-verdiere-computational-topology-graphs`: Colin de Verdière, Computational topology of graphs on surfaces <https://arxiv.org/abs/1702.05358>
+- `colliot-thelene-skorobogatov-brauer-grothendieck-group`: Colliot-Thélène, Skorobogatov, The Brauer–Grothendieck group (31 Oct 2019 draft) <https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/BGgroup_book.pdf>
+- `coman-ma-marinescu-tians-theorem-moishezon`: Coman, Ma, Marinescu, Tian's theorem for Moishezon spaces <https://arxiv.org/abs/2407.03193>
+- `conant-schneiderman-teichner-geometric-filtrations`: Conant, Schneiderman, Teichner, Geometric Filtrations of Classical Link Concordance <https://arxiv.org/abs/1101.3477>
+- `conley-easton-isolated-invariant`: Conley, Easton (1971), Isolated invariant sets and isolating blocks <https://www.ams.org/journals/tran/1971-158-01/S0002-9947-1971-0279830-1/S0002-9947-1971-0279830-1.pdf>
+- `connes-noncommutative-differential`: Connes (1985), Non-commutative differential geometry <https://www.numdam.org/article/PMIHES_1985__62__41_0.pdf>
+- `conrad-fermats-last-theorem`: Conrad, Fermat's Last Theorem for regular primes <https://kconrad.math.uconn.edu/blurbs/gradnumthy/fltreg.pdf>
+- `conrad-finite-fields`: Conrad, Finite fields <https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf>
+- `conrad-finiteness-theorems-algebraic`: Conrad, Finiteness theorems for algebraic groups over function fields <https://math.stanford.edu/~conrad/papers/cosetfinite.pdf>
+- `conrad-galois-descent`: Conrad, Galois descent <https://kconrad.math.uconn.edu/blurbs/galoistheory/galoisdescent.pdf>
+- `conrad-history-class-field`: Conrad, History of class field theory <https://kconrad.math.uconn.edu/blurbs/gradnumthy/cfthistory.pdf>
+- `conrad-infinite-series`: Conrad, Infinite series in p-adic fields <https://kconrad.math.uconn.edu/blurbs/gradnumthy/infseriespadic.pdf>
+- `conrad-recognizing-galois-groups`: Conrad, Recognizing Galois groups S_n and A_n <https://kconrad.math.uconn.edu/blurbs/galoistheory/galoisSnAn.pdf>
+- `conrad-reductive-group-schemes`: Conrad, Reductive group schemes <https://math.stanford.edu/~conrad/papers/luminysga3.pdf>
+- `conrad-reductive-group-schemes-2`: Conrad, Reductive group schemes <https://math.stanford.edu/conrad/papers/luminysga3.pdf>
+- `conrad-symmetric-polynomials`: Conrad, Symmetric polynomials <https://kconrad.math.uconn.edu/blurbs/galoistheory/symmfunction.pdf>
+- `conrad-tensor-products`: Conrad, Tensor products <https://kconrad.math.uconn.edu/blurbs/linmultialg/tensorprod.pdf>
+- `conrad-tensor-products-ii`: Conrad, Tensor products II <https://kconrad.math.uconn.edu/blurbs/linmultialg/tensorprod2.pdf>
+- `conrey-farmer-hecke-converse-theorem`: Conrey, Farmer, An extension of Hecke's converse theorem <https://arxiv.org/abs/math/9502209>
+- `conti-hong-szymanski-endomorphisms-cuntz-algebras`: Conti, Hong, Szymański, Endomorphisms of the Cuntz Algebras <https://arxiv.org/abs/1102.4875>
+- `conway-friedl-herrmann-linking-forms-revisited`: Conway, Friedl, Herrmann, Linking forms revisited <https://arxiv.org/abs/1708.03754>
+- `conway-levine-tristram-signature`: Conway, The Levine-Tristram signature: a survey <https://arxiv.org/abs/1903.04477>
+- `cook-reckhow-time-bounded`: Cook, Reckhow (1973), Time bounded random access machines <https://www.cs.toronto.edu/~sacook/homepage/rams.pdf>
+- `cooke-excision-skein-categories`: Cooke (2023), Excision of skein categories and factorisation homology <https://arxiv.org/abs/1910.02630>
+- `cooke-samuelson-genus-two-skein`: Cooke, Samuelson (2020), On the genus two skein algebra <https://arxiv.org/abs/2008.12695>
+- `cooper-krushkal-categorification-jones-wenzl-projectors`: Cooper, Krushkal (2012), Categorification of the Jones–Wenzl projectors <https://arxiv.org/abs/1005.5117>
+- `cordier-porter-homotopy-coherent-category`: Cordier, Porter, Homotopy coherent category theory <https://www.ams.org/journals/tran/1997-349-01/S0002-9947-97-01752-2/S0002-9947-97-01752-2.pdf>
+- `costantino-6j-hyperbolic-volume`: Costantino (2007), 6j-symbols, hyperbolic structures and the volume conjecture <https://arxiv.org/abs/math/0611399>
+- `costantino-geer-haioun-patureau-mirand-skein-tqfts`: Costantino, Geer, Haïoun, Patureau-Mirand (2023), Skein (3+1)-TQFTs from Non-Semisimple Ribbon Categories <https://arxiv.org/abs/2306.03225>
+- `costantino-geer-patureau-mirand-unrolled-quantum-group`: Costantino, Geer, Patureau-Mirand, Some remarks on the unrolled quantum group of sl(2) <https://arxiv.org/abs/1406.0410>
+- `costantino-geer-patureau-surgery-non-semisimple`: Costantino, Geer, Patureau-Mirand (2012), Quantum invariants of 3-manifolds via link surgery presentations and non-semi-simple categories <https://arxiv.org/abs/1202.3553>
+- `costantino-le-stated-skein`: Costantino, Le (2022), Stated skein algebras of surfaces <https://arxiv.org/abs/1907.11400>
+- `costello-factorization-algebras`: Costello, Gwilliam, Factorization algebras in quantum field theory, Volume 2 (draft of 27 October 2020) <https://people.math.umass.edu/~gwilliam/factorization2.pdf>
+- `costello-geometric-witten-genus`: Costello, A geometric construction of the Witten genus, II <https://arxiv.org/abs/1112.0816>
+- `costello-gwilliam-factorization-algebra`: Costello, Gwilliam (2023), Factorization algebra <https://arxiv.org/abs/2310.06137>
+- `costello-renormalisation-batalin-vilkovisky`: Costello, Renormalisation and the Batalin-Vilkovisky formalism <https://arxiv.org/abs/0706.1533>
+- `costello-tcft-calabi-yau`: Costello (2007), Topological conformal field theories and Calabi-Yau categories <https://arxiv.org/abs/math/0412149>
+- `cot-knot-concordance-whitney`: Cochran, Orr, Teichner (1999), Knot concordance, Whitney towers and L^2 signatures <https://arxiv.org/abs/math/9908117>
+- `coward-lackenby-upper-bound`: Coward, Lackenby (2011), An upper bound on Reidemeister moves <https://arxiv.org/abs/1104.1882>
+- `cox-von-renesse-primitive-collections`: Cox, von Renesse, Primitive Collections and Toric Varieties <https://arxiv.org/abs/0808.1836>
+- `crainic-differential-geometry`: Crainic, Differential Geometry lecture notes (2016), Chapter 1: Vector bundles and connections <https://webspace.science.uu.nl/~crain101/DG-2016/chapter1.pdf>
+- `crampe-d-andecy-fused-braids-centralisers`: Crampe, d'Andecy (2020), Fused braids and centralisers of tensor representations of $U_q(gl_N)$ <https://arxiv.org/abs/2001.11372>
+- `crane-kauffman-yetter-state-sum`: Crane, Kauffman, Yetter (1994), State-sum invariants of 4-manifolds <https://arxiv.org/abs/hep-th/9409167>
+- `crane-yetter-deformations-tensor-categories`: Crane, Yetter (1996), Deformations of (bi)tensor categories <https://arxiv.org/abs/q-alg/9612011>
+- `crisp-paris-solution-conjecture-tits`: Crisp, Paris (2001), The solution to a conjecture of Tits on the subgroup generated by the squares of the generators of an Artin group
+- `crowell-derived-module`: Crowell (1971), The derived module of a homomorphism <https://www.sciencedirect.com/science/article/pii/0001870871900168>
+- `crs-orbifolds-reshetikhin-turaev`: Carqueville, Runkel, Schaumann (2019), Orbifolds of Reshetikhin-Turaev TQFTs <https://arxiv.org/abs/1809.01483>
+- `cui-wang-universal-quantum-computation`: Cui, Wang (2014), Universal Quantum Computation with Metaplectic Anyons <https://arxiv.org/abs/1405.7778>
+- `culler-shalen-knots-two-surfaces`: Culler, Shalen, Knots with only two strict essential surfaces <https://arxiv.org/abs/math/0404195>
+- `culler-shalen-volumes-hyperbolic-haken`: Culler, Shalen, Volumes of hyperbolic Haken manifolds, I <https://homepages.math.uic.edu/~culler/papers/HyperHakenI/nonsep.pdf>
+- `cuntz-simple-algebras`: Cuntz (1977), Simple C*-algebras generated by isometries <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-57/issue-2/Simple-C-algebras-generated-by-isometries/cmp/1103901288.full>
+- `curtis-ingerman-morrow-resistor-networks`: Curtis, Ingerman, Morrow (1998), Circular planar graphs and resistor networks <https://sites.math.washington.edu/~curtis/cim.pdf>
+- `cutler-h-spaces`: Cutler, H-Spaces I <https://www.math.uni-bielefeld.de/~tcutler/pdf/H-Spaces.pdf>
+- `dalawat-primary-units-cyclotomic`: Dalawat, Primary units in cyclotomic fields <https://arxiv.org/abs/0911.2566>
+- `dalfo-fiol-spectra-eigenspaces-lifts`: Dalfó, Fiol, Pavlíková, Širáň, Spectra and eigenspaces of arbitrary lifts of graphs <https://arxiv.org/abs/1903.10776>
+- `damaskinsky-kulish-sokolov-gauss-decomposition`: Damaskinsky, Kulish, Sokolov, Gauss Decomposition for Quantum Groups and Supergroups <https://arxiv.org/abs/q-alg/9505001>
+- `damiand-combinatorial-maps`: Damiand, Combinatorial Maps, CGAL User Manual <https://doc.cgal.org/latest/Combinatorial_map/index.html>
+- `damiand-gonzalez-diaz-peltier-removal-contraction-operations`: Damiand, Gonzalez-Diaz, Peltier, Removal and Contraction Operations in $n$D Generalized Maps for Efficient Homology Computation <https://arxiv.org/abs/1403.3683>
+- `dancso-halacheva-robertson-circuit-algebras`: Dancso, Halacheva, Robertson (2020), Circuit algebras are wheeled props <https://arxiv.org/abs/2009.09738>
+- `dangovski-drensky-findik-weitzenboeck-derivations`: Dangovski, Drensky, Fındık, Weitzenboeck derivations of free metabelian associative algebras <https://arxiv.org/abs/1308.6596>
+- `darmon-diamond-taylor-flt`: Darmon, Diamond, Taylor (1995), Fermat's Last Theorem <https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf>
+- `darne-milnor-invariants`: Darné, Milnor invariants of braids and welded braids up to homotopy <https://msp.org/agt/2024/24-3/agt-v24-n3-p02-s.pdf>
+- `darondeau-pragacz-flag-bundles`: Darondeau, Pragacz, Flag bundles, Segre polynomials and push-forwards <https://arxiv.org/abs/1802.09039>
+- `dasbach-lin-volume-ish-theorem`: Dasbach, Lin (2007), A volume-ish theorem for the Jones polynomial of alternating knots <https://msp.org/pjm/2007/231-2/pjm-v231-n2-p02-p.pdf>
+- `daskalopoulos-wentworth-harmonic-maps`: Daskalopoulos, Wentworth, Harmonic Maps and Teichmueller Theory <https://arxiv.org/abs/math/0604403>
+- `dat-helm-kurinczuk-moss-moduli-langlands`: Dat, Helm, Kurinczuk, Moss (2020), Moduli of Langlands Parameters <https://arxiv.org/abs/2009.06708>
+- `davies-characterising-trees-hyperbolic`: Davies, Characterising trees and hyperbolic spaces by their boundaries <https://arxiv.org/abs/2308.15124>
+- `davis-edmonds-euler-characteristics-haken`: Davis, Edmonds, Euler characteristics of generalized Haken manifolds <https://arxiv.org/abs/1402.7096>
+- `davis-kirk`: Davis, Kirk (2001), Lecture Notes in Algebraic Topology
+- `davis-kropholler-right-angularity-flag`: Davis, Kropholler, Right-angularity, flag complexes, asphericity. \ Criteria for asphericity: corrigenda for "Right-angularity, flag complexes, asphericity" <https://arxiv.org/abs/1102.4670>
+- `davison-mandel-strong-positivity`: Davison, Mandel (2019), Strong positivity for quantum theta bases of quantum cluster algebras <https://arxiv.org/abs/1910.12915>
+- `day-pastro-frobenius-monoidal-functors`: Day, Pastro, Note on Frobenius monoidal functors <https://arxiv.org/abs/0801.4107>
+- `de-cataldo-perverse-leray-filtration`: de Cataldo, Perverse Leray filtration and specialization with applications to the Hitchin morphism <https://arxiv.org/abs/2102.02264>
+- `de-concini-kac-procesi-quantum-coadjoint`: De Concini, Kac, Procesi (1992), Quantum coadjoint action <https://pubs.ams.org/JAMS/1992-05-01/S0894-0347-1992-1124981-X>
+- `de-luca-fici-digital-segments`: De Luca, Fici, Some results on digital segments and balanced words <https://arxiv.org/abs/2211.09417>
+- `de-wolf-quantum-computing`: de Wolf, Quantum Computing: Lecture Notes <https://arxiv.org/abs/1907.09415>
+- `debarre-mori-theory`: Debarre, Introduction to Mori theory <https://www.math.ens.psl.eu/~debarre/M2.pdf>
+- `debarre-rational-curves`: Debarre, Rational curves on algebraic varieties (GAeL) <https://www.math.ens.psl.eu/~debarre/NotesGAEL.pdf>
+- `deblois-delaunay-tessellation-hyperbolic`: DeBlois, The Delaunay tessellation in hyperbolic space <https://arxiv.org/abs/1308.4899>
+- `deblois-trigonometry-truncated-triangles`: DeBlois, Trigonometry of partially truncated triangles and tetrahedra <https://arxiv.org/abs/2403.04494>
+- `decataldo-migliorini-decomposition`: de Cataldo, Migliorini (2009), The decomposition theorem, perverse sheaves and the topology of algebraic maps <https://arxiv.org/abs/0712.0349>
+- `decoppet-finite-semisimple`: Décoppet (2021), Finite Semisimple Module 2-Categories <https://arxiv.org/abs/2107.11037>
+- `decoppet-morita-theory`: Décoppet (2022), The Morita theory of fusion 2-categories <https://arxiv.org/abs/2208.08722>
+- `decoppet-multifusion-categories`: Décoppet (2020), Multifusion categories and finite semisimple 2-categories <https://arxiv.org/abs/2012.15774>
+- `dehornoy-digne-godelle-krammer-michel-foundations-garside`: Dehornoy, Digne, Godelle, Krammer, Michel (2014), Foundations of Garside Theory <https://dehornoy.lmno.cnrs.fr/Books/Garside/Text.pdf>
+- `del-rio-guerra-seiberg-witten-einstein`: del Rio Guerra, Seiberg-Witten invariants of non-simple type and Einstein metrics <https://arxiv.org/abs/math/0002243>
+- `deligne-1980-weil-ii`†: Deligne (1980), La conjecture de Weil II <https://www.numdam.org/article/PMIHES_1980__52__137_0.pdf>
+- `deligne-bourbaki-355`†: Deligne (1969), Formes modulaires et représentations ℓ-adiques, Séminaire Bourbaki 355 <https://www.numdam.org/item/SB_1968-1969__11__139_0.pdf>
+- `deligne-milne-tannakian-categories`: Deligne, Milne (1982), Tannakian categories <https://www.jmilne.org/math/xnotes/tc2018.pdf>
+- `deligne-serre-poids-1`†: Deligne, Serre (1974), Formes modulaires de poids 1 <https://www.numdam.org/item/ASENS_1974_4_7_4_507_0/>
+- `deligne-theorie-hodge`: Deligne (1974), Théorie de Hodge III <https://www.numdam.org/article/PMIHES_1974__44__5_0.pdf>
+- `deligne-theorie-hodge-2`: Deligne (1971), Théorie de Hodge : II <https://www.numdam.org/item/PMIHES_1971__40__5_0/>
+- `deligne-travaux-de-shimura`: Deligne (1971), Travaux de Shimura <https://www.numdam.org/item/SB_1970-1971__13__123_0.pdf>
+- `deligne-weil-1`†: Deligne (1974), La conjecture de Weil I <https://eudml.org/doc/103930>
+- `delius-gould-quantum-lie-algebras`: Delius, Gould, Quantum Lie algebras; their existence, uniqueness and $q$-antisymmetry <https://arxiv.org/abs/q-alg/9605025>
+- `deloup-linking-forms`: Deloup (1999), Linking forms, reciprocity for Gauss sums and invariants of 3-manifolds <https://www.ams.org/journals/tran/1999-351-05/S0002-9947-99-02304-1/>
+- `deloup-massuyeau-quadratic-functions`: Deloup, Massuyeau (2002), Quadratic functions and complex spin structures on three-manifolds <https://arxiv.org/abs/math/0207188>
+- `derdzinski-conformal-flatness`: Derdzinski, Conformal Flatness (Math 7711 notes) <https://people.math.osu.edu/derdzinski.1/courses/7711/cf.pdf>
+- `derezinski-representations-canonical-commutation`: Dereziński, Introduction to representations of the canonical commutation and anticommutation relations <https://arxiv.org/abs/math-ph/0511030>
+- `detcherry-kalfagianni-gromov-norm`: Detcherry, Kalfagianni (2020), Gromov norm and Turaev-Viro invariants of 3-manifolds <https://arxiv.org/abs/1705.09964>
+- `detcherry-kalfagianni-sikora-small-manifolds`: Detcherry, Kalfagianni, Sikora (2023), Kauffman bracket skein modules of small 3-manifolds <https://arxiv.org/abs/2305.16188>
+- `detcherry-kalfagianni-yang-tv-volume`: Detcherry, Kalfagianni, Yang (2018), Turaev-Viro invariants, colored Jones polynomials and volume <https://arxiv.org/abs/1701.07818>
+- `dey-dhanwani-patil-rajeevsarathy-liftable-mapping-class`: Dey, Dhanwani, Patil, Rajeevsarathy, Generating the liftable mapping class groups of regular cyclic covers <https://arxiv.org/abs/2111.01626>
+- `dey-doga-combinatorial-description`: Dey, Doğa, A Combinatorial Description of the Knot Concordance Invariant Epsilon <https://arxiv.org/abs/2010.08505>
+- `dfkls-jones-polynomial-graphs`: Dasbach, Futer, Kalfagianni, Lin, Stoltzfus (2008), The Jones polynomial and graphs on surfaces <https://arxiv.org/abs/math/0605571>
+- `dgg-3-manifolds-3d`: Dimofte, Gaiotto, Gukov (2014), Gauge theories labelled by three-manifolds <https://arxiv.org/abs/1108.4389>
+- `dgno-braided-fusion-i`: Drinfeld, Gelaki, Nikshych, Ostrik (2010), On braided fusion categories I <https://arxiv.org/abs/0906.0620>
+- `dhjnppry-classification-fusion-2`: Décoppet, Huston, Johnson-Freyd, Nikshych, Penneys, Plavnik, Reutter, Yu (2024), The Classification of Fusion 2-Categories <https://arxiv.org/abs/2411.05907>
+- `di-francesco-golinelli-guitter-meanders-temperley`: Di Francesco, Golinelli, Guitter (1996), Meanders and the Temperley–Lieb algebra <https://arxiv.org/abs/hep-th/9602025>
+- `di-giacomo-liotta-sketched-representations`: Di Giacomo, Liotta, Montecchiani, Sketched Representations and Orthogonal Planarity of Bounded Treewidth Graphs <https://arxiv.org/abs/1908.05015>
+- `dicks-graph-theoretic-proof`: Dicks, A graph-theoretic proof for Whitehead's second free-group algorithm <https://arxiv.org/abs/1706.09679>
+- `diederich-sukhov-plurisubharmonic-exhaustion-functions`: Diederich, Sukhov, Plurisubharmonic exhaustion functions and almost complex Stein structures <https://arxiv.org/abs/math/0603417>
+- `diekert-weiss-context-free-groups`: Diekert, Weiß, Context-Free Groups and Bass-Serre Theory <https://arxiv.org/abs/1307.8297>
+- `dijkgraaf-geometrical-approach`: Dijkgraaf (1989), A Geometrical Approach to Two-Dimensional Conformal Field Theory <https://dspace.library.uu.nl/handle/1874/210872>
+- `dijkgraaf-thesis-geometrical-approach-2d-cft`: Dijkgraaf (1989), A geometrical approach to two-dimensional conformal field theory <https://dspace.library.uu.nl/bitstreams/15112372-3345-4a36-8840-b2f6bbb218d0/download>
+- `dijkgraaf-witten-topological-gauge-theories`: Dijkgraaf, Witten (1990), Topological gauge theories and group cohomology <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-129/issue-2/Topological-gauge-theories-and-group-cohomology/cmp/1104180750.pdf>
+- `dimca-papadima-suciu-alexander-polynomials`: Dimca, Papadima, Suciu, Alexander polynomials: Essential variables and multiplicities <https://arxiv.org/abs/0706.2499>
+- `dimofte-garoufalidis-quantum-content-gluing`: Dimofte, Garoufalidis (2012), The quantum content of the gluing equations <https://arxiv.org/abs/1202.6268>
+- `dinh-nguyen-mixed-hodge`: Dinh, Nguyên (2005), The mixed Hodge–Riemann bilinear relations for compact Kähler manifolds <https://webdoc.sub.gwdg.de/ebook/serien/e/mpi_mathematik/2005/31.pdf>
+- `dinur-meshulam-near-coverings`: Dinur, Meshulam, Near Coverings and Cosystolic Expansion -- an example of topological property testing <https://arxiv.org/abs/1909.08507>
+- `dklp-topological-quantum-memory`: Dennis, Kitaev, Landahl, Preskill (2001), Topological quantum memory <https://arxiv.org/abs/quant-ph/0110143>
+- `dmno-witt-group-non`: Davydov, Müger, Nikshych, Ostrik (2013), The Witt group of non-degenerate braided fusion categories <https://arxiv.org/abs/1009.2117>
+- `dno-structure-witt-group`: Davydov, Nikshych, Ostrik (2013), On the structure of the Witt group of braided fusion categories <https://arxiv.org/abs/1109.5558>
+- `donagi-pantev-langlands-hitchin`†: Donagi, Pantev (2012), Langlands duality for Hitchin systems <https://arxiv.org/abs/math/0604617v3>
+- `donaldson-casson-meng-taubes`: Donaldson (1999), Topological field theories and formulae of Casson and Meng–Taubes <https://arxiv.org/abs/math/9911248>
+- `dong-lin-ng-congruence-property`: Dong, Lin, Ng (2012), Congruence property in conformal field theory <https://arxiv.org/abs/1201.6644>
+- `doplicher-haag-roberts-local-observables`: Doplicher, Haag, Roberts (1971), Local observables and particle statistics I <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-23/issue-3/Local-observables-and-particle-statistics-I/cmp/1103857630.pdf>
+- `doty-giaquinto-cellular-bases`: Doty, Giaquinto, Cellular bases of generalized q-Schur algebras <https://arxiv.org/abs/1012.5983>
+- `douglas-quantum-traces-sl`: Douglas (2021), Quantum traces for SL_n(C): the case n = 3 <https://arxiv.org/abs/2101.06817>
+- `douglas-reutter-fusion-2-categories-4-manifolds`: Douglas, Reutter (2018), Fusion 2-categories and a state-sum invariant for 4-manifolds <https://arxiv.org/abs/1812.11933>
+- `douglas-schommer-pries-snyder-dualizable`: Douglas, Schommer-Pries, Snyder (2020), Dualizable tensor categories <https://arxiv.org/abs/1312.7188>
+- `dowdall-dilatation-self-intersection`: Dowdall, Dilatation versus self-intersection number for point-pushing pseudo-Anosov homeomorphisms <https://arxiv.org/abs/1004.3936>
+- `dowdall-kapovich-leininger-dynamics-free-by-cyclic`: Dowdall, Kapovich, Leininger, Dynamics on free-by-cyclic groups <https://arxiv.org/abs/1301.7739>
+- `dowlin-spectral-sequence-khovanov`: Dowlin (2018), A spectral sequence from Khovanov homology to knot Floer homology <https://arxiv.org/abs/1811.07848>
+- `doyle-leibon-symmetries-hyperbolic-tetrahedra`: Doyle, Leibon, 23040 symmetries of hyperbolic tetrahedra <https://arxiv.org/abs/math/0309187>
+- `drensky-weak-polynomial-identities`: Drensky, Weak polynomial identities and their applications <https://arxiv.org/abs/2007.13634>
+- `drinfeld-gaitsgory-braden`†: Drinfeld, Gaitsgory (2014), On a theorem of Braden <https://arxiv.org/abs/1308.3786>
+- `drinfeld-gaitsgory-finiteness-questions-stacks`: Drinfeld, Gaitsgory, On some finiteness questions for algebraic stacks <https://arxiv.org/abs/1108.5351>
+- `drinfeld-icm-1986`: Drinfeld (1987), Quantum groups <https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1986.1/ICM1986.1.ocr.pdf>
+- `drupieski-injective-modules-support`: Drupieski, On injective modules and support varieties for the small quantum group <https://arxiv.org/abs/0910.2965>
+- `drutu-kapovich-geometric-group-theory`: Druţu, Kapovich, Geometric Group Theory <https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf>
+- `dsps-dualizable-tensor-categories`: Douglas, Schommer-Pries, Snyder (2020), Dualizable tensor categories <https://arxiv.org/abs/1312.7188>
+- `dsv-large-n-duality`: Diaconescu, Shende, Vafa (2013), Large N duality, Lagrangian cycles, and algebraic knots <https://arxiv.org/abs/1111.6533>
+- `ducros-etale-cohomology`: Ducros, Étale cohomology of schemes and analytic spaces <https://arxiv.org/abs/1101.0683>
+- `dugger-combinatorial-model-categories`: Dugger, Combinatorial model categories have presentations <https://arxiv.org/abs/math/0007068>
+- `dugger-hocolim-primer`: Dugger (2008), A primer on homotopy colimits <https://pages.uoregon.edu/ddugger/hocolim.pdf>
+- `dugger-isaksen-hypercovers-topology`: Dugger, Isaksen, Hypercovers in topology <https://arxiv.org/abs/math/0111287>
+- `dugger-spivak-mapping-spaces`: Dugger, Spivak, Mapping spaces in Quasi-categories <https://arxiv.org/abs/0911.0469>
+- `dunajski-gavrea-elizabethan-vortices`: Dunajski, Gavrea, Elizabethan vortices <https://arxiv.org/abs/2301.06191>
+- `dunfield-alexander-thurston-norms`: Dunfield (1999), Alexander and Thurston norms of fibered 3-manifolds <https://arxiv.org/abs/math/9908050>
+- `dunfield-garoufalidis-yoon-loop-equals`: Dunfield, Garoufalidis, Yoon (2023), 1-loop equals torsion for fibered 3-manifolds <https://arxiv.org/abs/2304.00469>
+- `durhuus-jonsson-unitary-2d-tft`: Durhuus, Jonsson (1994), Classification and construction of unitary topological field theories in two dimensions <https://arxiv.org/abs/hep-th/9308043>
+- `dutta-homology-self-closeness`: Dutta, Homology self closeness number and cofibration sequence <https://arxiv.org/abs/2305.04089>
+- `dye-kauffman-virtual-crossing-number`: Dye, Kauffman (2009), Virtual crossing number and the arrow polynomial <https://arxiv.org/abs/0810.3858>
+- `dziewa-dawidczyk-pasternak-winiarski-differential-completions-compactifications`: Dziewa-Dawidczyk, Pasternak-Winiarski, On differential completions and compactifications of a differential space <https://arxiv.org/abs/1103.5567>
+- `ebert-randal-williams-semi-simplicial-spaces`: Ebert, Randal-Williams, Semi-simplicial spaces <https://arxiv.org/abs/1705.03774>
+- `edelsbrunner-computational-topology-simplicial`: Edelsbrunner, Computational Topology course notes <https://courses.cs.duke.edu/fall06/cps296.1/Lectures/sec-III-1.pdf>
+- `edelsbrunner-grayson-edgewise-subdivision`: Edelsbrunner, Grayson (1999), Edgewise subdivision of a simplex <https://dl.acm.org/doi/pdf/10.1145/304893.304897>
+- `edidin-moduli-space-curves`: Edidin, Notes on the construction of the moduli space of curves <https://arxiv.org/abs/math/9805101>
+- `edixhoven-couveignes-computational`: Couveignes, Edixhoven (2011), Computational aspects of modular forms and Galois representations: how one can compute in polynomial time the value of Ramanujan's tau at a prime <https://arxiv.org/abs/math/0605244>
+- `edixhoven-van-der-geer-moonen-abelian-varieties`: Edixhoven, van der Geer, Moonen, Abelian Varieties <https://gerard.vdgeer.net/AV.pdf>
+- `edixhoven-vdgeer-moonen-av`†: Edixhoven, van der Geer, Moonen, Abelian Varieties (preliminary version) <https://van-der-geer.nl/AV.pdf>
+- `edmonds-group-actions`: Edmonds (2009), A survey of group actions on 4-manifolds <https://arxiv.org/abs/0907.0454>
+- `eens-knot-contact-homology`: Ekholm, Etnyre, Ng, Sullivan (2011), Knot contact homology <https://arxiv.org/abs/1109.1542>
+- `egno-tensor-categories`: Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories <https://math.mit.edu/~etingof/egnobookfinal.pdf>
+- `egorov-vesnin-minimal-covolume-coxeter`: Egorov, Vesnin, The minimal covolume right-angled Coxeter group in hyperbolic 3-space <https://arxiv.org/abs/2509.09261>
+- `ehlers-porter-joins-simplicial-sets`: Ehlers, Porter, Joins for (Augmented) Simplicial Sets <https://arxiv.org/abs/math/9904039>
+- `ein-mustata-jet-schemes-singularities`: Ein, Mustață, Jet schemes and singularities <https://arxiv.org/abs/math/0612862>
+- `ekholm-shende-colored-homflypt-counts`: Ekholm, Shende (2021), Colored HOMFLYPT counts holomorphic curves <https://arxiv.org/abs/2101.00619>
+- `ekholm-shende-skeins-branes`: Ekholm, Shende (2019), Skeins on Branes <https://arxiv.org/abs/1901.08027>
+- `ekmm`: Elmendorf, Kriz, Mandell, May (1997), Rings, modules, and algebras in stable homotopy theory
+- `elhamdadi-hajij-istvan-framed-knots`: Elhamdadi, Hajij, Istvan, Framed Knots <https://arxiv.org/abs/1910.10257>
+- `elias-hogancamp-torus-link-homology`: Elias, Hogancamp (2016), On the computation of torus link homology <https://arxiv.org/abs/1603.00407>
+- `elias-khovanov-diagrammatics-soergel`: Elias, Khovanov (2010), Diagrammatics for Soergel categories <https://arxiv.org/abs/0902.4700>
+- `elias-williamson-hodge-soergel`: Elias, Williamson (2014), The Hodge theory of Soergel bimodules <https://arxiv.org/abs/1212.0791>
+- `elias-williamson-soergel-calculus`: Elias, Williamson (2016), Soergel calculus <https://arxiv.org/abs/1309.0865>
+- `eliashberg-mishachev-framed-functions`: Eliashberg, Mishachev (2012), The space of framed functions is contractible <https://arxiv.org/abs/1108.1000>
+- `ellenberg-venkatesh-westerland-ann-of-math-183-1-discriminant-of-a-funct`†: Ellenberg, Venkatesh, Westerland (2016), Homological stability for Hurwitz spaces and the Cohen–Lenstra conjecture over function fields <https://arxiv.org/abs/0912.0325>
+- `ellenberg-venkatesh-westerland-homological-stability-hurwitz`: Ellenberg, Venkatesh, Westerland, Homological stability for Hurwitz spaces and the Cohen-Lenstra conjecture over function fields <https://arxiv.org/abs/0912.0325>
+- `ellingham-zha-partial-duality`: Ellingham, Zha, Partial duality and closed 2-cell embeddings <https://arxiv.org/abs/1501.06043>
+- `elliott-asymptotic-freedom`: Elliott, Williams, Yoo, Asymptotic Freedom in the BV Formalism <https://arxiv.org/abs/1702.05973>
+- `elliott-safronov-topological-twists`: Elliott, Safronov (2018), Topological twists of supersymmetric algebras of observables <https://arxiv.org/abs/1805.10806>
+- `ellis-monaghan-merino-tutte`: Ellis-Monaghan, Merino (2008), Graph polynomials and their applications I: the Tutte polynomial <https://arxiv.org/abs/0803.3079>
+- `elmendorf-kriz-stable-homotopy-theory`: Elmendorf, Kriz, Mandell, May, Modern foundations for stable homotopy theory <https://www.math.uchicago.edu/~may/PAPERS/Newfirst.pdf>
+- `elmendorf-mandell-permutative-categories`: Elmendorf, Mandell, Permutative categories, multicategories, and algebraic K-theory <https://arxiv.org/abs/0710.0082>
+- `elstrodt-fundamental-domain`: Elstrodt, What is a fundamental domain? <https://arxiv.org/abs/2308.11997>
+- `engeldinger-drinfeld-kohno-equivalence`: Engeldinger, On the Drinfel'd-Kohno Equivalence of Groups and Quantum Groups <https://arxiv.org/abs/q-alg/9509001>
+- `eno-analogue-radford-s`: Etingof, Nikshych, Ostrik (2004), An analogue of Radford's S^4 formula for finite tensor categories <https://arxiv.org/abs/math/0404504>
+- `eno-fusion-categories`: Etingof, Nikshych, Ostrik (2005), On fusion categories <https://arxiv.org/abs/math/0203060>
+- `eno-weakly-group-theoretical`: Etingof, Nikshych, Ostrik (2011), Weakly group-theoretical and solvable fusion categories <https://arxiv.org/abs/0809.3031>
+- `enomoto-kashiwara-symmetric-crystals`: Enomoto, Kashiwara, Symmetric Crystals for $\gl_\infty$ <https://arxiv.org/abs/0704.2817>
+- `ens-complete-knot-invariant`: Ekholm, Ng, Shende (2016), A complete knot invariant from contact homology <https://arxiv.org/abs/1606.07050>
+- `eppstein-dynamic-generators`: Eppstein (2002), Dynamic generators of topologically embedded graphs <https://arxiv.org/abs/cs/0207082>
+- `erickson-computational-topology-planar`: Erickson, One-Dimensional Computational Topology, notes 9: Planar Graphs <https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/09-planar-graphs.html>
+- `erickson-nayyeri-tracing-compressed`: Erickson, Nayyeri (2013), Tracing compressed curves in triangulated surfaces <https://jeffe.cs.illinois.edu/pubs/pdf/tracing.pdf>
+- `erickson-surface-maps`: Erickson, One-Dimensional Computational Topology (CS 598 JGE, 2023), Surface Maps <https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/19-surface-maps.html>
+- `erlandsson-zakeri-margulis-cusps-hyperbolic`: Erlandsson, Zakeri, On Margulis cusps of hyperbolic 4-manifolds <https://arxiv.org/abs/1304.5316>
+- `ernst-cell-complexes-arrangements`: Ernst, Cell Complexes for Arrangements with Group Actions <https://arxiv.org/abs/0905.4434>
+- `etingof-gelaki-exponent-finite-dimensional`: Etingof, Gelaki (1999), On the exponent of finite-dimensional Hopf algebras <https://arxiv.org/abs/math/9812151>
+- `etingof-gelaki-nikshych-ostrik-tensor-categories`: Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor categories <https://klein.mit.edu/~etingof/egnobookfinal.pdf>
+- `etingof-gelaki-some-properties-finite`: Etingof, Gelaki (1998), Some properties of finite-dimensional semisimple Hopf algebras <https://arxiv.org/abs/q-alg/9712033>
+- `etingof-introduction-algebraic-d-modules`: Etingof, Introduction to algebraic D-modules <https://math.mit.edu/~etingof/dmodwien.pdf>
+- `etingof-introduction-representation-theory`: Etingof et al., Introduction to representation theory <https://arxiv.org/abs/0901.0827>
+- `etingof-kazhdan-kac-moody`: Etingof, Kazhdan (2000), Quantization of Lie bialgebras, part VI: quantization of generalized Kac-Moody algebras <https://arxiv.org/abs/math/0004042v3>
+- `etingof-kazhdan-quantization-lie`: Etingof, Kazhdan (1997), Quantization of Lie bialgebras, II <https://arxiv.org/abs/q-alg/9701038>
+- `etingof-kazhdan-quantization-lie-bialgebras`: Etingof, Kazhdan (1995), Quantization of Lie bialgebras, I <https://arxiv.org/abs/q-alg/9506005>
+- `etingof-lie-groups`: Etingof, Lie groups and Lie algebras <https://arxiv.org/abs/2201.09397>
+- `etingof-nikshych-ostrik-fusion-categories`: Etingof, Nikshych, Ostrik (2010), Fusion categories and homotopy theory <https://arxiv.org/abs/0909.3140>
+- `etingof-ostrik-finite-tensor-categories`: Etingof, Ostrik (2003), Finite tensor categories <https://arxiv.org/abs/math/0301027>
+- `etingof-ostrik-module-categories`: Etingof, Ostrik (2003), Module categories over representations of SL_q(2) and graphs <https://arxiv.org/abs/math/0302130v1>
+- `etingof-ostrik-semisimplification`: Etingof, Ostrik (2022), On semisimplification of tensor categories <https://arxiv.org/abs/1801.04409>
+- `etingof-schedler-schiffmann-explicit-quantization-dynamical`: Etingof, Schedler, Schiffmann, Explicit quantization of dynamical r-matrices for finite dimensional semisimple Lie algebras <https://arxiv.org/abs/math/9912009>
+- `etingof-semenyakin-quantum-groups`: Etingof, Semenyakin, A brief introduction to quantum groups <https://arxiv.org/abs/2106.05252>
+- `evans-gannon-exoticness-realisability-twisted`: Evans, Gannon, The exoticness and realisability of twisted Haagerup-Izumi modular data <https://arxiv.org/abs/1006.1326>
+- `evans-pugh-ocneanu-cells`: Evans, Pugh (2009), Ocneanu cells and Boltzmann weights for the SU(3) ADE graphs <https://arxiv.org/abs/0906.4307>
+- `evans-pugh-su3-goodman-subfactors`: Evans, Pugh, SU(3)-Goodman-de la Harpe-Jones subfactors and the realisation of SU(3) modular invariants <https://arxiv.org/abs/0906.4252>
+- `everitt-galois-theory-graphs`: Everitt, Galois theory, graphs and free groups <https://arxiv.org/abs/math/0606326>
+- `evertse-schlickewei-schmidt-linear-equations`: Evertse, Schlickewei, Schmidt (2002), Linear equations in variables which lie in a multiplicative group <https://arxiv.org/abs/math/0409604>
+- `eynard-compact-riemann-surfaces`: Eynard, Lectures notes on compact Riemann surfaces <https://arxiv.org/abs/1805.06405>
+- `eynard-orantin-invariants-curves`: Eynard, Orantin (2007), Invariants of algebraic curves and topological expansion <https://arxiv.org/abs/math-ph/0702045>
+- `eynard-orantin-topological-recursion`†: Eynard, Orantin (2009), Topological recursion in enumerative geometry and random matrices (arXiv title: Algebraic methods in random matrices and enumerative geometry) <https://arxiv.org/abs/0811.3531>
+- `faber-pandharipande-hodge-integrals-gromov`: Faber, Pandharipande (1998), Hodge integrals and Gromov-Witten theory <https://arxiv.org/abs/math/9810173>
+- `faddeev-algebraic-bethe`: Faddeev (1996), How the algebraic Bethe ansatz works for integrable models <https://arxiv.org/abs/hep-th/9605187v1>
+- `faddeev-discrete-heisenberg`: Faddeev (1995), Discrete Heisenberg–Weyl group and modular group <https://arxiv.org/abs/hep-th/9504111>
+- `faddeev-kashaev-quantum-dilogarithm`: Faddeev, Kashaev (1993), Quantum dilogarithm <https://arxiv.org/html/hep-th/9310070>
+- `fadell-neuwirth-configuration-spaces`: Fadell, Neuwirth (1962), Configuration spaces <https://journals.msp.org/mscand/article/view/2674>
+- `faergeman-raskin-non-vanishing`: Faergeman, Raskin (2022), Non-vanishing of geometric Whittaker coefficients for reductive groups <https://arxiv.org/abs/2207.02955>
+- `falorsi-de-haan-reparameterizing-distributions`: Falorsi, de Haan, Davidson, Forré, Reparameterizing Distributions on Lie Groups <https://arxiv.org/abs/1903.02958>
+- `fang-smith-white-wiggins-groupoid-normalizers-tensor`: Fang, Smith, White, Wiggins, Groupoid normalizers of tensor products <https://arxiv.org/abs/0810.0252>
+- `fang-zong-topological-recursion-conifold`: Fang, Zong (2016), Topological recursion for the conifold transition of a torus knot <https://arxiv.org/abs/1607.01208>
+- `farber-kappeler-latschev-zehnder-lyapunov-1-forms`: Farber, Kappeler, Latschev, Zehnder, Lyapunov 1-forms for flows <https://arxiv.org/abs/math/0210473>
+- `fargues-scholze-geometrization`: Fargues, Scholze (2021), Geometrization of the local Langlands correspondence <https://arxiv.org/abs/2102.13459>
+- `farinati-garcia-quantum-function-algebras`: Farinati, García, Quantum function algebras from finite-dimensional Nichols algebras <https://arxiv.org/abs/1805.11736>
+- `farmer-converse-theorem-selberg`: Farmer, A converse theorem for degree 2 elements of the Selberg class with restricted gamma factor <https://arxiv.org/abs/2110.00311>
+- `fayers-general-runner-removal`: Fayers, General runner removal and the Mullineux map <https://arxiv.org/abs/0712.2390>
+- `federer-curvature-measures`: Federer (1959), Curvature measures <https://www.ams.org/journals/tran/1959-093-03/S0002-9947-1959-0110078-1/S0002-9947-1959-0110078-1.pdf>
+- `fehm-javanpeykar-hilbert-properties`: Fehm, Javanpeykar, Hilbert properties of varieties <https://arxiv.org/abs/2511.18431>
+- `fehrenbach-los-roots-symmetries-conjugacy`: Fehrenbach, Los, Roots, symmetries and conjugacy of pseudo-Anosov mapping classes <https://arxiv.org/abs/0710.2043>
+- `fewster-rejzner-algebraic-quantum-field`: Fewster, Rejzner, Algebraic Quantum Field Theory -- an introduction <https://arxiv.org/abs/1904.04051>
+- `ffrs-tft-construction-rcft`: Fjelstad, Fuchs, Runkel, Schweigert (2005), TFT construction of RCFT correlators V: Proof of modular invariance and factorisation <https://arxiv.org/abs/hep-th/0503194>
+- `fghttw-galois-conjugates-topological`: Freedman, Gukelberger, Hastings, Trebst, Troyer, Wang (2011), Galois Conjugates of Topological Phases <https://arxiv.org/abs/1106.3267>
+- `fgkv-geometric-whittaker`†: Frenkel, Gaitsgory, Kazhdan, Vilonen (1998), Geometric realization of Whittaker functions and the Langlands conjecture <https://arxiv.org/abs/alg-geom/9703022>
+- `fgrrw-ordering-braid-groups`: Fenn, Greene, Rolfsen, Rourke, Wiest (1998), Ordering the braid groups <https://arxiv.org/abs/math/9809013>
+- `fgv-whittaker-patterns`†: Frenkel, Gaitsgory, Vilonen (2001), Whittaker patterns in the geometry of moduli spaces of bundles on curves <https://arxiv.org/abs/math/9907133>
+- `fhhw-topological-entanglement-renyi`: Flammia, Hamma, Hughes, Wen (2009), Topological Entanglement Renyi Entropy and Reduced Density Matrix Structure <https://arxiv.org/abs/0909.3305>
+- `fhlt-tqft-compact-lie-groups`: Freed, Hopkins, Lurie, Teleman (2010), Topological quantum field theories from compact Lie groups <https://arxiv.org/abs/0905.0731>
+- `fht-consistent-orientation-moduli`: Freed, Hopkins, Teleman (2010), Consistent orientation of moduli spaces <https://arxiv.org/abs/0711.1909>
+- `fiebig-quantum-tilting-modules`: Fiebig, Quantum tilting modules over local rings <https://arxiv.org/abs/2207.14516>
+- `fiebig-upper-bound-exceptional`: Fiebig (2012), An upper bound on the exceptional characteristics for Lusztig's character formula <https://arxiv.org/abs/0811.1674>
+- `fieker-kluners-computation-galois-groups`: Fieker, Klüners, Computation of Galois groups of rational polynomials <https://arxiv.org/abs/1211.3588>
+- `fillastre-fuchsian-convex-bodies`: Fillastre, Fuchsian convex bodies: basics of Brunn--Minkowski theory <https://arxiv.org/abs/1112.5353>
+- `first-highly-versal-torsors`: First, Highly Versal Torsors <https://arxiv.org/abs/2301.09426>
+- `fkl-dimension-trace`: Frohman, Kania-Bartoszynska, Le (2021), Dimension and trace of the Kauffman bracket skein algebra <https://arxiv.org/abs/1902.02002>
+- `fkl-unicity`: Frohman, Kania-Bartoszynska, Le (2019), Unicity for representations of the Kauffman bracket skein algebra <https://arxiv.org/abs/1707.09234>
+- `fknsww-universal-manifold-pairings`: Freedman, Kitaev, Nayak, Slingerland, Walker, Wang (2005), Universal manifold pairings and positivity <https://arxiv.org/abs/math/0503054>
+- `fkp-guts-surfaces-colored`: Futer, Kalfagianni, Purcell (2011), Guts of surfaces and the colored Jones polynomial <https://arxiv.org/abs/1108.3370>
+- `flake-laugwitz-posur-projection-formulas-induced`: Flake, Laugwitz, Posur, Projection formulas and induced functors on centers of monoidal categories <https://arxiv.org/abs/2402.10094>
+- `fleig-eisenstein-series`: Fleig, Gustafsson, Kleinschmidt, Persson, Eisenstein series and automorphic representations <https://arxiv.org/abs/1511.04265>
+- `flw-two-eigenvalue-problem`: Freedman, Larsen, Wang (2002), The two-eigenvalue problem and density of Jones representation of braid groups <https://arxiv.org/abs/math/0103200>
+- `fnop-foundations-four-manifolds`: Friedl, Nagel, Orson, Powell (2019), A survey of the foundations of four-manifold theory in the topological category <https://arxiv.org/abs/1910.07372>
+- `fock-goncharov-cluster-ensembles`: Fock, Goncharov (2009), Cluster ensembles, quantization and the dilogarithm <https://arxiv.org/abs/math/0311245>
+- `fock-goncharov-moduli-local-systems`: Fock, Goncharov (2006), Moduli spaces of local systems and higher Teichmuller theory <https://arxiv.org/abs/math/0311149>
+- `fock-goncharov-quantum-dilogarithm`: Fock, Goncharov (2009), The quantum dilogarithm and representations of quantum cluster varieties <https://arxiv.org/abs/math/0702397>
+- `fomin-shapiro-thurston-triangulated-surfaces`: Fomin, Shapiro, Thurston (2008), Cluster algebras and triangulated surfaces. Part I: Cluster complexes <https://arxiv.org/abs/math/0608367>
+- `fomin-zelevinsky-cluster-algebras`: Fomin, Zelevinsky (2006), Cluster algebras IV: Coefficients <https://arxiv.org/abs/math/0602259>
+- `fomin-zelevinsky-cluster-algebras-i`: Fomin, Zelevinsky (2002), Cluster algebras I: Foundations <https://arxiv.org/abs/math/0104151>
+- `fomin-zelevinsky-cluster-algebras-ii`: Fomin, Zelevinsky (2003), Cluster algebras II: Finite type classification <https://arxiv.org/abs/math/0208229>
+- `fontaine-corps-periodes`†: Fontaine (1994), Le corps des périodes p-adiques
+- `fontaine-ouyang`: Fontaine, Ouyang (2008), Theory of p-adic Galois Representations (draft) <https://www.imo.universite-paris-saclay.fr/~fontaine/galoisrep.pdf>
+- `fontaine-semistables`: Fontaine (1994), Représentations p-adiques semi-stables <https://www.numdam.org/item/AST_1994__223__113_0.pdf>
+- `forester-deformation-rigidity-simplicial`: Forester, Deformation and rigidity of simplicial group actions on trees <https://arxiv.org/abs/math/0107008>
+- `foth-bohr-sommerfeld-tori`: Foth, Bohr-Sommerfeld tori and relative Poincaré series on a complex hyperbolic space <https://arxiv.org/abs/math/9910183>
+- `fouvry-kowalski-applied-adic-cohomology`: Fouvry, Kowalski, Michel, Sawin, Lectures on Applied $\ell$-adic Cohomology <https://arxiv.org/abs/1712.03173>
+- `fox-milnor-singularities-cobordism`: Fox, Milnor (1966), Singularities of 2-spheres in 4-space and cobordism of knots <https://projecteuclid.org/euclid.ojm/1200691730>
+- `fox-neuwirth-braid-groups`: Fox and Neuwirth (1962), The braid groups <https://www.mscand.dk/article/view/10518>
+- `francis-jones-square-root-centre`: Francis, Jones, On the square root of the centre of the Hecke algebra of type A <https://arxiv.org/abs/0705.1567>
+- `franco-gonzalez-meneses-conjugacy-problem-braid`: Franco, González-Meneses, Conjugacy problem for braid groups and Garside groups <https://arxiv.org/abs/math/0112310>
+- `frank-larson-frames-hilbert`: Frank, Larson (2000), Frames in Hilbert C*-modules and C*-algebras <https://arxiv.org/abs/math/0010189>
+- `franzsen-howlett-muhlherr-reflections-coxeter-groups`: Franzsen, Howlett, Mühlherr, Reflections in abstract Coxeter groups <https://arxiv.org/abs/math/0506573>
+- `frappat-sciarrino-sorba-dictionary-lie-superalgebras`: Frappat, Sciarrino, Sorba, Dictionary on Lie Superalgebras <https://arxiv.org/abs/hep-th/9607161>
+- `frauenfelder-weber-local-gluing`: Frauenfelder, Weber, Local gluing <https://arxiv.org/abs/2401.10151>
+- `frauenfelder-zehmisch-gromov-compactness`: Frauenfelder, Zehmisch, Gromov compactness for holomorphic discs with totally real boundary conditions <https://arxiv.org/abs/1403.6139>
+- `fredman-willard-surpassing-information`: Fredman, Willard (1993), Surpassing the information theoretic bound with fusion trees <https://www.sciencedirect.com/science/article/pii/0022000093900404>
+- `freed-bordism-old-new`: Freed, Bordism: old and new <https://web.ma.utexas.edu/users/dafr/bordism.pdf>
+- `freed-classical-chern-simons`: Freed (1992), Classical Chern-Simons theory, Part 1 <https://arxiv.org/abs/hep-th/9206021>
+- `freed-cobordism-hypothesis`: Freed (2013), The cobordism hypothesis <https://arxiv.org/abs/1210.5100>
+- `freed-differential-geometry`: Freed, Differential Geometry (lecture notes) <https://people.math.harvard.edu/%7Edafr/diffgeom.pdf>
+- `freed-hopkins-reflection-positivity-invertible-phases`: Freed, Hopkins (2021), Reflection positivity and invertible topological phases <https://arxiv.org/abs/1604.06527>
+- `freed-moore-twisted-equivariant`: Freed, Moore (2012), Twisted equivariant matter <https://arxiv.org/abs/1208.5055>
+- `freed-quinn-finite-gauge-group`: Freed, Quinn (1993), Chern-Simons theory with finite gauge group <https://arxiv.org/abs/hep-th/9111004>
+- `freed-remarks-chern-simons`: Freed (2009), Remarks on Chern-Simons theory <https://arxiv.org/abs/0808.2507>
+- `freed-teleman-gapped-boundary-3d`: Freed, Teleman (2021), Gapped boundary theories in three dimensions <https://arxiv.org/abs/2006.10200>
+- `freedman-walker-wang`: Freedman, Walker, Wang (2002), Quantum SU(2) faithfully detects mapping class groups modulo center <https://arxiv.org/abs/math/0209150>
+- `frenkel-gaitsgory-local-geometric-langlands`: Frenkel, Gaitsgory (2006), Local geometric Langlands correspondence and affine Kac-Moody algebras <https://arxiv.org/abs/math/0508382>
+- `frenkel-gaitsgory-vilonen-geometric-langlands`: Frenkel, Gaitsgory, Vilonen (2002), On the geometric Langlands conjecture <https://www.ams.org/jams/2002-15-02/S0894-0347-01-00388-5/>
+- `frenkel-hernandez-baxter-s-relations`: Frenkel, Hernandez (2013), Baxter's Relations and Spectra of Quantum Integrable Models <https://arxiv.org/abs/1308.3444>
+- `frenkel-icm-1986`†: I. Frenkel (1986), Beyond affine Lie algebras, Proceedings of the ICM
+- `frenkel-langlands-loop-groups`: Frenkel (2007), Langlands Correspondence for Loop Groups <https://math.berkeley.edu/~frenkel/loop.pdf>
+- `frenkel-lectures-langlands-cft`: Frenkel (2007), Lectures on the Langlands Program and Conformal Field Theory <https://arxiv.org/abs/hep-th/0512172>
+- `frenkel-mukhin-combinatorics-q-characters`: Frenkel, Mukhin (1999), Combinatorics of q-characters of finite-dimensional representations of quantum affine algebras <https://arxiv.org/abs/math/9911112>
+- `frenkel-reshetikhin-q-characters-representations`: Frenkel, Reshetikhin (1998), The q-characters of representations of quantum affine algebras and deformations of W-algebras <https://arxiv.org/abs/math/9810055>
+- `friedl-algebraic-topology`: Friedl, Algebraic topology I-VI <https://friedl.app.uni-regensburg.de/papers/1at-uptodate.pdf>
+- `friedl-kim-thurston-norm-fibered`: Friedl, Kim, Thurston norm, fibered manifolds and twisted Alexander polynomials <https://arxiv.org/abs/math/0505594>
+- `friedl-powell-calculation-blanchfield-pairings`: Friedl, Powell (2015), A calculation of Blanchfield pairings of 3-manifolds and knots <https://arxiv.org/abs/1512.04603>
+- `friedl-realizations-seifert-matrices`: Friedl, Realizations of Seifert matrices by hyperbolic knots <https://arxiv.org/abs/0704.3390>
+- `friedl-vidussi-survey-twisted-alexander`: Friedl, Vidussi (2009), A survey of twisted Alexander polynomials <https://arxiv.org/abs/0905.0591>
+- `friedl-vidussi-twisted-alexander-fibered`: Friedl, Vidussi (2008), Twisted Alexander polynomials detect fibered 3-manifolds <https://arxiv.org/abs/0805.1234>
+- `friedlander-suslin-cohomology-finite`: Friedlander, Suslin (1997), Cohomology of finite group schemes over a field <https://dornsife.usc.edu/ericmfriedlander/wp-content/uploads/sites/233/2023/06/10.pdf>
+- `friedman-introduction-simplicial-sets`: Friedman, An elementary illustrated introduction to simplicial sets <https://arxiv.org/abs/0809.4221>
+- `friedman-knot-spinning`: Friedman, Knot spinning <https://arxiv.org/abs/math/0410606>
+- `friedman-mcclure-cup-cap-products`: Friedman, McClure, Cup and cap products in intersection (co)homology <https://arxiv.org/abs/1106.4799>
+- `friedman-singular-intersection-homology`: Friedman, Singular intersection homology <https://faculty.tcu.edu/gfriedman/IHbook.pdf>
+- `friedman-superperverse-intersection-cohomology`: Friedman, Superperverse intersection cohomology: stratification (in)dependence <https://arxiv.org/abs/math/0407302>
+- `friedrich-homological-stability-automorphism`: Friedrich, Homological Stability of automorphism groups of quadratic modules and manifolds <https://arxiv.org/abs/1612.04584>
+- `friedrichs-identity-weak`: Friedrichs (1944), The identity of weak and strong extensions of differential operators <https://www.ams.org/journals/tran/1944-055-00/S0002-9947-1944-0009701-0/S0002-9947-1944-0009701-0.pdf>
+- `frigerio-bounded-cohomology`: Frigerio (2016), Bounded Cohomology of Discrete Groups <https://arxiv.org/abs/1610.08339>
+- `frigerio-moraschini-gromov-theory-multicomplexes`: Frigerio, Moraschini, Gromov's theory of multicomplexes with applications to bounded cohomology and simplicial volume <https://arxiv.org/abs/1808.07307>
+- `frohman-gelca-lofaro-a-polynomial`: Frohman, Gelca, LoFaro (2002), The A-polynomial from the noncommutative viewpoint <https://arxiv.org/abs/math/9812048>
+- `frohman-gelca-torus`: Frohman, Gelca (2000), Skein modules and the noncommutative torus <https://arxiv.org/abs/math/9806107>
+- `frohman-kb-structure`: Frohman, Kania-Bartoszynska (2018), The structure of the Kauffman bracket skein algebra at roots of unity <https://arxiv.org/abs/1607.03424>
+- `frs-tft-construction-rcft`: Fuchs, Runkel, Schweigert (2002), TFT construction of RCFT correlators I: Partition functions <https://arxiv.org/abs/hep-th/0204148>
+- `fst-skew-symmetric-cluster`: Felikson, Shapiro, Tumarkin (2012), Skew-symmetric cluster algebras of finite mutation type <https://arxiv.org/abs/0811.1703>
+- `fsv-bicategories-boundary-conditions`: Fuchs, Schweigert, Valentino (2012), Bicategories for boundary conditions and for surface defects in 3-d TFT <https://arxiv.org/abs/1203.4568>
+- `fu-paired-root-systems`: Fu, On paired root systems of Coxeter groups <https://arxiv.org/abs/1301.3993>
+- `fujioka-regular-points-extremal`: Fujioka, Regular points of extremal subsets in Alexandrov spaces <https://arxiv.org/abs/1905.05480>
+- `fulton-pandharipande-stable-maps`: Fulton, Pandharipande (1996), Notes on stable maps and quantum cohomology <https://www.arxiv.org/abs/alg-geom/9608011v2>
+- `funar-torus-bundles-not`: Funar (2011), Torus bundles not distinguished by TQFT invariants <https://arxiv.org/abs/1101.0509>
+- `furusho-pentagon-hexagon-equations`: Furusho (2007), Pentagon and hexagon equations <https://arxiv.org/abs/math/0702128>
+- `futer-kalfagianni-purcell-dehn-filling`: Futer, Kalfagianni, Purcell (2006), Dehn filling, volume, and the Jones polynomial <https://arxiv.org/html/math/0612138>
+- `futer-kalfagianni-purcell-slopes`: Futer, Kalfagianni, Purcell (2010), Slopes and colored Jones polynomials of adequate knots <https://arxiv.org/abs/1002.0256>
+- `gainullin-knots-complements`: Gainullin (2015), Heegaard Floer homology and knots determined by their complements <https://arxiv.org/abs/1504.06180>
+- `gaiotto-johnson-freyd-condensations-higher-categories`: Gaiotto, Johnson-Freyd (2019), Condensations in higher categories <https://arxiv.org/abs/1905.09566>
+- `gaiotto-open-verlinde-line`: Gaiotto, Open Verlinde line operators <https://arxiv.org/abs/1404.0332>
+- `gaiotto-witten-knot-invariants-four`: Gaiotto, Witten (2012), Knot Invariants from Four-Dimensional Gauge Theory <https://arxiv.org/abs/1106.4789>
+- `gaitsgory-contractibility-rational-maps`: Gaitsgory (2013), Contractibility of the space of rational maps <https://arxiv.org/abs/1108.1741>
+- `gaitsgory-outline-gl2`: Gaitsgory (2015), Outline of the proof of the geometric Langlands conjecture for GL2 <https://arxiv.org/abs/1302.2506>
+- `gaitsgory-recent-progress-bourbaki`: Gaitsgory (2016), Recent progress in geometric Langlands theory <https://arxiv.org/abs/1606.09462>
+- `gaitsgory-rozenblyum-crystals-d-modules`: Gaitsgory, Rozenblyum, Crystals and D-modules <https://arxiv.org/abs/1111.2087>
+- `gaitsgory-rozenblyum-vol1`: Gaitsgory, Rozenblyum (2017), A study in derived algebraic geometry. Volume I: Correspondences and duality <https://people.mpim-bonn.mpg.de/gaitsgde/Book/Vol1.pdf>
+- `gaitsgory-seminar-notes-2009`†: Gaitsgory and others (2009–10), Seminar notes on geometric representation theory <https://people.mpim-bonn.mpg.de/gaitsgde/grad_2009/>
+- `gaitsgory-sheaves-of-categories`: Gaitsgory (2015), Sheaves of categories and the notion of 1-affineness <https://arxiv.org/abs/1306.4304>
+- `gaitsgory-vanishing-conjecture`†: Gaitsgory (2004), On a vanishing conjecture appearing in the geometric Langlands correspondence <https://arxiv.org/abs/math/0204081>
+- `galatius-randal-williams-monoids-moduli`: Galatius, Randal-Williams (2009), Monoids of moduli spaces of manifolds <https://arxiv.org/abs/0905.2855>
+- `gallier-classification-compact-surfaces`: Gallier, The Classification Theorem for Compact Surfaces And A Detour On Fractals <https://arxiv.org/abs/0805.0562>
+- `gallier-convex-sets-polytopes`: Gallier, Notes on Convex Sets, Polytopes, Polyhedra, Combinatorial Topology, Voronoi Diagrams and Delaunay Triangulations <https://arxiv.org/abs/0805.0292>
+- `gambardella-shaw-stability-kato-kuzumaki`: Gambardella, Shaw, Stability of the Kato–Kuzumaki's properties under field extensions <https://arxiv.org/abs/2511.05201>
+- `ganev-jordan-safronov`: Ganev, Jordan, Safronov (2024), The quantum Frobenius for character varieties and multiplicative quiver varieties <https://arxiv.org/abs/1901.11450>
+- `gannon-classification-automorphism-invariants`: Gannon, The Classification of SU(m)_{k} Automorphism Invariants <https://arxiv.org/abs/hep-th/9408119>
+- `garcia-barroso-plane-curve-singularities`: García Barroso, González Pérez, Popescu-Pampu, The combinatorics of plane curve singularities. How Newton polygons blossom into lotuses <https://arxiv.org/abs/1909.06974>
+- `garden-tillmann-culler-shalen-theory`: Garden, Tillmann, An invitation to Culler-Shalen theory in arbitrary characteristic <https://arxiv.org/abs/2411.06859>
+- `garner-homomorphisms-higher`: Garner (2010), Homomorphisms of higher categories <https://arxiv.org/abs/0810.4450>
+- `garner-small-object-argument`: Garner, Understanding the small object argument <https://arxiv.org/abs/0712.0724>
+- `garoufalidis-3d-index-ideal`: Garoufalidis (2016), The 3D index and the ideal triangulations <https://arxiv.org/abs/1208.1663>
+- `garoufalidis-applications-quantum`: Garoufalidis (1998), Applications of quantum invariants in low dimensional topology <https://www.sciencedirect.com/science/article/pii/S0040938397000098>
+- `garoufalidis-characteristic-deformation`: Garoufalidis (2003), On the characteristic and deformation varieties of a knot <https://arxiv.org/abs/math/0306230>
+- `garoufalidis-hodgson-hoffman-rubinstein-normal-surfaces`: Garoufalidis, Hodgson, Hoffman, Rubinstein (2016), The 3D-index and normal surfaces <https://arxiv.org/abs/1604.02688>
+- `garoufalidis-jones-slopes`: Garoufalidis (2009), The Jones slopes of a knot <https://arxiv.org/abs/0911.3627>
+- `garoufalidis-kashaev-evaluation-state-integrals`: Garoufalidis, Kashaev (2014), Evaluation of state integrals at rational points <https://arxiv.org/abs/1411.6062>
+- `garoufalidis-kricker-rational-noncommutative-invariant`: Garoufalidis, Kricker (2004), A rational noncommutative invariant of boundary links <https://arxiv.org/abs/math/0105028>
+- `garoufalidis-le-asymptotics-colored-jones`: Garoufalidis, Lê (2011), Asymptotics of the colored Jones function of a knot <https://arxiv.org/abs/math/0508100>
+- `garoufalidis-le-nahm-sums`: Garoufalidis, Lê (2015), Nahm sums, stability and the colored Jones polynomial <https://arxiv.org/abs/1112.3905>
+- `garoufalidis-le-q-holonomic`: Garoufalidis, Le (2005), The colored Jones function is q-holonomic <https://arxiv.org/abs/math/0309214>
+- `garoufalidis-levine-tree-level-invariants`: Garoufalidis, Levine (1999), Tree-level invariants of three-manifolds, Massey products and the Johnson homomorphism <https://arxiv.org/abs/math/9904106>
+- `garoufalidis-ohtsuki-finite-type-3`: Garoufalidis, Ohtsuki (1998), On finite type 3-manifold invariants III: manifold weight systems <https://arxiv.org/abs/q-alg/9705004>
+- `garoufalidis-rozansky-loop-expansion-kontsevich`: Garoufalidis, Rozansky (2000), The loop expansion of the Kontsevich integral, the null move and S-equivalence <https://arxiv.org/abs/math/0003187>
+- `garoufalidis-scholze-wheeler-zagier-habiro-ring`: Garoufalidis, Scholze, Wheeler, Zagier (2024), The Habiro ring of a number field <https://arxiv.org/abs/2412.04241>
+- `garoufalidis-yoon-1-loop-equals`: Garoufalidis, Yoon (2024), 1-loop equals torsion for two-bridge knots <https://arxiv.org/abs/2411.03801>
+- `garrett-artin-l-functions`: Garrett, Artin L-functions <https://www-users.cse.umn.edu/~garrett/m/v/artin_L_functions.pdf>
+- `garza-vargas-hubard-polytopality-maniplexes`: Garza-Vargas, Hubard, Polytopality of Maniplexes <https://arxiv.org/abs/1604.01164>
+- `gasbarri-differences-number-fields`: Gasbarri, On some differences between number fields and function fields <https://arxiv.org/abs/1606.06517>
+- `gasparim-holomorphic-bundles-algebraic`: Gasparim, Holomorphic bundles on O(-k) are algebraic <https://arxiv.org/abs/alg-geom/9608027>
+- `gathmann-algebraic-geometry`: Gathmann, Algebraic Geometry (class notes 2021) <https://agag-gathmann.math.rptu.de/class/alggeom-2021/alggeom-2021-c4.pdf>
+- `gathmann-algebraic-topology`: Gathmann, Algebraic Topology of Smooth Manifolds (class notes, 2026) <https://agag-gathmann.math.rptu.de/class/atsm-2026/atsm-2026.pdf>
+- `gathmann-plane-algebraic-curves`: Gathmann, Plane Algebraic Curves (class notes 2023) <https://agag-gathmann.math.rptu.de/class/curves-2023/curves-2023.pdf>
+- `gautam-toledano-laredo-meromorphic-tensor-equivalence`: Gautam, Toledano-Laredo (2014), Meromorphic tensor equivalence for Yangians and quantum loop algebras <https://arxiv.org/abs/1403.5251>
+- `gautam-toledano-laredo-yangians-quantum-loop`: Gautam, Toledano-Laredo (2013), Yangians, quantum loop algebras and abelian difference equations <https://arxiv.org/abs/1310.7318>
+- `gavarini-dual-affine-quantum`: Gavarini, Dual Affine Quantum Groups <https://arxiv.org/abs/q-alg/9712013>
+- `gavarini-quantum-duality`: Gavarini (1999), The quantum duality principle <https://arxiv.org/abs/math/9909071>
+- `gay-kirby-trisecting-manifolds`: Gay, Kirby (2016), Trisecting 4-manifolds <https://arxiv.org/abs/1205.1565>
+- `geer-patureau-virelizier-traces-ideals`: Geer, Patureau-Mirand, Virelizier (2013), Traces on ideals in pivotal categories <https://arxiv.org/abs/1103.1660>
+- `geiss-leclerc-schroer-cluster-structures`: Geiß, Leclerc, Schröer, Cluster structures on quantum coordinate rings <https://arxiv.org/abs/1104.0531>
+- `geiss-leclerc-schroer-semicanonical-bases`: Geiss, Leclerc, Schröer, Semicanonical bases and preprojective algebras <https://arxiv.org/abs/math/0402448>
+- `gelaki-nikshych-nilpotent-fusion-categories`: Gelaki, Nikshych (2008), Nilpotent fusion categories <https://arxiv.org/abs/math/0610726>
+- `genestier-ngo-lectures-shimura-varieties`: Genestier, Ngô, Lectures on Shimura varieties <https://www.math.uchicago.edu/~ngo/Shimura.pdf>
+- `genoud-spectral-theory`: Genoud, Spectral Theory (TU Delft lecture notes, 2017) <https://fa.ewi.tudelft.nl/~fgenoud/notes.pdf>
+- `gepner-groth-nikolaus-universality`: Gepner, Groth, Nikolaus (2015), Universality of multiplicative infinite loop space machines <https://arxiv.org/abs/1305.4550>
+- `gepner-haugseng-enriched`: Gepner, Haugseng (2015), Enriched ∞-categories via non-symmetric ∞-operads <https://arxiv.org/abs/1312.3178>
+- `gepner-heine-street-roberts`: Gepner, Heine (2026), An Oriented Street–Roberts Conjecture <https://arxiv.org/abs/2606.29373>
+- `gepner-meier-equivariant-tmf`: Gepner, Meier (2023), On equivariant topological modular forms <https://arxiv.org/abs/2004.10254>
+- `getz-hahn`: Getz, An introduction to automorphic representations (course notes) <https://services.math.duke.edu/~jgetz/aut_reps.pdf>
+- `ggm-resurgent-structure-quantum`: Garoufalidis, Gu, Marino (2020), The resurgent structure of quantum knot invariants <https://arxiv.org/abs/2007.10190>
+- `ggp-calculus-clovers-finite`: Garoufalidis, Goussarov, Polyak (2001), Calculus of clovers and finite type invariants of 3-manifolds <https://arxiv.org/abs/math/0005192>
+- `ghaswala-winarski-liftable-mapping-class`: Ghaswala, Winarski, The liftable mapping class group of balanced superelliptic covers <https://arxiv.org/abs/1604.03908>
+- `ghate-complex-multiplication`: Ghate, Complex Multiplication <https://mathweb.tifr.res.in/%7Eeghate/cm.pdf>
+- `ghiggini-genus-one-fibred`: Ghiggini (2006), Knot Floer homology detects genus-one fibred knots <https://arxiv.org/abs/math/0603445>
+- `ghkk-canonical-bases-cluster`: Gross, Hacking, Keel, Kontsevich (2014), Canonical bases for cluster algebras <https://arxiv.org/abs/1411.1394>
+- `ghm-tautological-classes-symmetry`: Gorsky, Hogancamp, Mellit (2021), Tautological classes and symmetry in Khovanov-Rozansky homology <https://arxiv.org/abs/2103.01212>
+- `ghmjehdm-three-manifolds-as`: G.Brumfiel, H.Hilden, M.T.Lozano, J.M.Montesinos--Amilibia, E.Ramirez--Losada, H.Short, D.Tejada, M.Toro (2007), Three manifolds as geometric branched coverings of the three sphere <https://arxiv.org/abs/0710.1960>
+- `ghosh-meyer-digraph-arborescences-determinants`: Ghosh, Meyer, Digraph arborescences and matrix determinants <https://arxiv.org/abs/2309.05827>
+- `ghrs-1-efficient-triangulations`: Garoufalidis, Hodgson, Rubinstein, Segerman (2013), 1-efficient triangulations and the index of a cusped hyperbolic 3-manifold <https://arxiv.org/abs/1303.5278>
+- `gillard-usevich-hankel-low-rank`: Gillard, Usevich, Hankel low-rank approximation and completion in time series analysis and forecasting: a brief review <https://arxiv.org/abs/2206.05103>
+- `gille-reductive-group-schemes`: Gille, Introduction to reductive group schemes over rings <https://math.univ-lyon1.fr/~gille/prenotes/reductive.pdf>
+- `gilmer-masbaum-integral-lattices-tqft`: Gilmer, Masbaum (2004), Integral Lattices in TQFT <https://arxiv.org/abs/math/0411029>
+- `gilmer-masbaum-skein-surface-times-circle`: Gilmer, Masbaum (2019), On the skein module of the product of a surface and a circle <https://arxiv.org/abs/1804.05746>
+- `ginzburg-global-nilpotent`: Ginzburg (1997), The global nilpotent variety is Lagrangian <https://arxiv.org/abs/alg-geom/9704005v3>
+- `ginzburg-lectures-noncommutative-geometry`: Ginzburg, Lectures on Noncommutative Geometry <https://arxiv.org/abs/math/0506603>
+- `ginzburg-perverse-loop-group`: Ginzburg (1995), Perverse sheaves on a loop group and Langlands' duality <https://arxiv.org/abs/alg-geom/9511007>
+- `gjs-cyclic-extensions-fusion`: Grossman, Jordan, Snyder (2012), Cyclic extensions of fusion categories via the Brauer-Picard groupoid <https://arxiv.org/abs/1211.6414>
+- `gjs-finiteness-skein-modules`: Gunningham, Jordan, Safronov (2023), The finiteness conjecture for skein modules <https://arxiv.org/abs/1908.05233>
+- `gjs-random-matrices-free`: Guionnet, Jones, Shlyakhtenko (2010), Random matrices, free probability, planar algebras and subfactors <https://arxiv.org/abs/0712.2904>
+- `glc-i-construction-functor`: Gaitsgory, Raskin (2024), Proof of the geometric Langlands conjecture I: construction of the functor <https://arxiv.org/abs/2405.03599>
+- `glc-ii-kac-moody-fle`: Arinkin, Beraldo, Chen, Færgeman, Gaitsgory, Lin, Raskin, Rozenblyum (2024), Proof of the geometric Langlands conjecture II: Kac-Moody localization and the FLE <https://arxiv.org/abs/2405.03648>
+- `glc-iii-parabolic-induction`†: Campbell, Chen, Færgeman, Gaitsgory, Lin, Raskin, Rozenblyum (2024), Proof of the geometric Langlands conjecture III: compatibility with parabolic induction <https://arxiv.org/abs/2409.07051>
+- `glc-iv-ambidexterity`†: Arinkin, Beraldo, Chen, Færgeman, Gaitsgory, Lin, Raskin, Rozenblyum (2024), Proof of the geometric Langlands conjecture IV: ambidexterity <https://arxiv.org/abs/2409.08670>
+- `glc-v-multiplicity-one`†: Gaitsgory, Raskin (2024), Proof of the geometric Langlands conjecture V: the multiplicity one theorem <https://arxiv.org/abs/2409.09856>
+- `gll-colored-homflypt-function`: Garoufalidis, Lauda, Lê (2018), The colored HOMFLYPT function is q-holonomic <https://arxiv.org/abs/1604.08502>
+- `glockner-direct-limit-lie`: Glöckner, Fundamentals of direct limit Lie theory <https://arxiv.org/abs/math/0403093>
+- `glockner-gramlich-hartnick-final-group-topologies`: Glöckner, Gramlich, Hartnick, Final group topologies, Kac-Moody groups and Pontryagin duality <https://arxiv.org/abs/math/0603537>
+- `gluck-two-spheres`: Gluck (1962), The embedding of two-spheres in the four-sphere <https://www.ams.org/journals/tran/1962-104-02/S0002-9947-1962-0146807-0/S0002-9947-1962-0146807-0.pdf>
+- `glw-annular-khovanov-homology`: Grigsby, Licata, Wehrli (2018), Annular Khovanov homology and knotted Schur–Weyl representations <https://arxiv.org/abs/1505.04386>
+- `gmtw-homotopy-type-cobordism`: Galatius, Madsen, Tillmann, Weiss (2009), The homotopy type of the cobordism category <https://arxiv.org/abs/math/0605249>
+- `gmw-integral-bases-tqft`: Gilmer, Masbaum, Wamelen (2002), Integral bases for TQFT modules and unimodular representations of mapping class groups <https://arxiv.org/abs/math/0207093>
+- `godin-unstable-integral`: Godin (2005), The unstable integral homology of the mapping class groups of a surface with boundary <https://arxiv.org/abs/math/0501304>
+- `goerss-quasi-coherent-sheaves`: Goerss (2008), Quasi-coherent sheaves on the moduli stack of formal groups <https://arxiv.org/abs/0802.0996>
+- `goerss-schemmerhorn-model-categories`: Goerss, Schemmerhorn, Model Categories and Simplicial Methods <https://arxiv.org/abs/math/0609537>
+- `goldberg-jerrum-inapproximability-tutte-polynomial`: Goldberg, Jerrum, Inapproximability of the Tutte polynomial <https://arxiv.org/abs/cs/0605140>
+- `goldman-invariant-functions`: Goldman (1986), Invariant functions on Lie groups and Hamiltonian flows of surface group representations <https://www.math.umd.edu/~wmg/InvariantFunctions.pdf>
+- `goldman-kauffman-rational-tangles`: Goldman, Kauffman (1997), Rational tangles <https://homepages.math.uic.edu/~kauffman/RTang.pdf>
+- `goldman-symplectic-nature`: Goldman (1984), The symplectic nature of fundamental groups of surfaces <https://www.math.umd.edu/~wmg/SymplecticNature.pdf>
+- `goldman-trace-coordinates`: Goldman (2009), Trace coordinates on Fricke spaces of some simple hyperbolic surfaces <https://arxiv.org/abs/0901.1404>
+- `goldsmith-motion-groups`: Goldsmith (1981), The theory of motion groups <https://projecteuclid.org/euclid.mmj/1029002454>
+- `gomez-algebraic-stacks`: Gómez, Algebraic stacks <https://arxiv.org/abs/math/9911199>
+- `gomi-freed-moore`: Gomi (2017), Freed-Moore K-theory <https://arxiv.org/abs/1705.09134>
+- `gompf-scharlemann-thompson-property-2r`: Gompf, Scharlemann, Thompson (2011), Fibered knots and potential counterexamples to the Property 2R and Slice-Ribbon Conjectures <https://arxiv.org/abs/1103.1601>
+- `goncharov-shen-donaldson-thomas-trasnsformations`: Goncharov, Shen (2016), Donaldson-Thomas trasnsformations of moduli spaces of G-local systems <https://arxiv.org/abs/1602.06479>
+- `gonzalez-aviles-remarks-descent-data`: González-Avilés, Some remarks on descent data with applications to Galois descent <https://arxiv.org/abs/1701.03688>
+- `gonzalez-meneses-basic-results`: González-Meneses (2010), Basic results on braid groups <https://arxiv.org/abs/1010.0321>
+- `gonzalez-meneses-manchon-silvero-geometric-description`: González-Meneses, Manchón, Silvero (2015), A geometric description of the extreme Khovanov cohomology <https://arxiv.org/abs/1511.05845>
+- `gonzalez-prieto-martinez-munoz-representations-knot-groups`: González-Prieto, Martínez, Muñoz, Representations of knot groups in $\textrm{AGL}_{1}(\mathbb{C})$ and Alexander invariants <https://arxiv.org/abs/2503.23364>
+- `goodman-hauschild-affine-bmw`: Goodman, Hauschild (2004), Affine Birman-Wenzl-Murakami algebras and tangles in the solid torus <https://arxiv.org/abs/math/0411155>
+- `gopakumar-vafa-gauge-theory-geometry`: Gopakumar, Vafa (1998), On the Gauge Theory/Geometry Correspondence <https://arxiv.org/abs/hep-th/9811131>
+- `gopakumar-vafa-m-theory-topological`: Gopakumar, Vafa (1998), M-theory and topological strings II <https://arxiv.org/html/hep-th/9812127v1>
+- `gordon-combinatorial-methods-dehn`: Gordon, Combinatorial methods in Dehn surgery <https://arxiv.org/abs/math/9704223>
+- `goren-algebraic-groups-ii`: Goren, Algebraic groups: Part II <https://www.math.mcgill.ca/goren/MATH722.2010/AlgebraicGroups.2.pdf>
+- `goren-algebraic-groups-iii`: Goren, Algebraic groups: Part III <https://www.math.mcgill.ca/goren/MATH722.2010/AlgebraicGroups.3.pdf>
+- `goresky-pardon-chern-classes`: Goresky, Pardon, Chern classes of modular varieties <https://arxiv.org/abs/math/9804117>
+- `goresky-sheaves-perverse-sheaves`: Goresky, Lecture notes on sheaves and perverse sheaves <https://arxiv.org/abs/2105.12045>
+- `gorodski-riemannian-geometry-connections`: Gorodski, Riemannian geometry lecture notes, Chapter 2: Connections <https://www.ime.usp.br/~gorodski/teaching/mat5771-2016/ch2.pdf>
+- `gorodski-riemannian-geometry-lecture`: Gorodski, Riemannian geometry lecture notes (MAT5771) <https://www.ime.usp.br/~gorodski/teaching/mat5771/ch5.pdf>
+- `gorsky-hogancamp-hilbert-schemes-y`: Gorsky, Hogancamp (2022), Hilbert schemes and y-ification of Khovanov-Rozansky homology <https://arxiv.org/abs/1712.03938>
+- `gorsky-negut-refined-knot-invariants`: Gorsky, Neguț (2013), Refined knot invariants and Hilbert schemes <https://arxiv.org/abs/1304.3328>
+- `gottesman-fault-tolerant-quantum`: Gottesman, Fault-tolerant quantum computation with higher-dimensional systems <https://arxiv.org/abs/quant-ph/9802007>
+- `goussarov-polyak-viro-virtual`: Goussarov, Polyak, Viro (2000), Finite type invariants of classical and virtual knots <https://arxiv.org/abs/math/9810073>
+- `gppv-bps-spectra-3`: Gukov, Pei, Putrov, Vafa (2017), BPS spectra and 3-manifold invariants <https://arxiv.org/abs/1701.06567>
+- `gpt-modified-6j-symbols`: Geer, Patureau-Mirand, Turaev (2009), Modified 6j-Symbols and 3-Manifold Invariants <https://arxiv.org/abs/0910.1624>
+- `gpv-fivebranes-3-manifold`: Gukov, Putrov, Vafa (2017), Fivebranes and 3-manifold homology <https://arxiv.org/abs/1602.05302>
+- `graber-pandharipande-localization-virtual`: Graber, Pandharipande (1997), Localization of virtual classes <https://arxiv.org/abs/alg-geom/9708001>
+- `grady-pavlov-extended-field-theories-local`: Grady, Pavlov (2020), Extended field theories are local and have classifying spaces <https://arxiv.org/abs/2011.01208>
+- `grady-pavlov-geometric-cobordism-hypothesis`: Grady, Pavlov (2021), The geometric cobordism hypothesis <https://arxiv.org/abs/2111.01095>
+- `green-tao-primes-ap`†: Green, Tao (2008), The primes contain arbitrarily long arithmetic progressions <https://arxiv.org/abs/math/0404188>
+- `greene-jabuka-slice-ribbon`: Greene, Jabuka (2007), The slice-ribbon conjecture for 3-stranded pretzel knots <https://arxiv.org/abs/0706.3398>
+- `greene-lens-space-realization`: Greene (2010), The lens space realization problem <https://arxiv.org/abs/1010.6257>
+- `greenlees-may-equivariant-handbook`: Greenlees, May (1995), Equivariant stable homotopy theory
+- `greenough-bimodule-categories`: Greenough (2009), Monoidal 2-structure of bimodule categories <https://arxiv.org/abs/0911.4979>
+- `greuel-pham-mather-yau-theorem`: Greuel, Pham, Mather-Yau theorem in positive characteristic <https://arxiv.org/abs/1308.5153>
+- `grigoriev-relations-characteristic-classes`: Grigoriev, Relations among characteristic classes of manifold bundles <https://arxiv.org/abs/1310.6804>
+- `grigsby-ni-sutured-khovanov-homology`: Grigsby, Ni (2013), Sutured Khovanov homology distinguishes braids from other tangles <https://arxiv.org/abs/1305.2183>
+- `grinberg-reiner-hopf-algebras-combinatorics`: Grinberg, Reiner, Hopf Algebras in Combinatorics <https://arxiv.org/abs/1409.8356>
+- `gritsenko-hulek-sankaran-abelianisation-orthogonal-groups`: Gritsenko, Hulek, Sankaran, Abelianisation of orthogonal groups and the fundamental group of modular varieties <https://arxiv.org/abs/0810.1614>
+- `groeger-compactness-holomorphic-supercurves`: Groeger, Compactness for Holomorphic Supercurves <https://arxiv.org/abs/1103.1796>
+- `gromov-bounded-cohomology`: Gromov (1982), Volume and bounded cohomology <https://www.numdam.org/article/PMIHES_1982__56__5_0.pdf>
+- `grossman-morrison-penneys-peters-snyder-extended-haagerup`: Grossman, Morrison, Penneys, Peters, Snyder, The Extended Haagerup fusion categories <https://arxiv.org/abs/1810.06076>
+- `groth-short-course`: Groth (2010), A short course on ∞-categories <https://arxiv.org/abs/1007.2925>
+- `grothendieck-elements-geometrie`: Grothendieck (1967), Éléments de géométrie algébrique IV, Quatrième partie <https://eudml.org/doc/103873>
+- `grothendieck-quelques-points`: Grothendieck (1957), Sur quelques points d'algèbre homologique <https://projecteuclid.org/journals/tohoku-mathematical-journal/volume-9/issue-2/Sur-quelques-points-dalg%C3%A8bre-homologique-I/10.2748/tmj/1178244839.full>
+- `grothendieck-revetements-etales`: Grothendieck (1971), Revêtements étales et groupe fondamental (SGA 1) <https://arxiv.org/abs/math/0206203v2>
+- `gsv-cluster-algebras-poisson`: Gekhtman, Shapiro, Vainshtein (2003), Cluster algebras and Poisson geometry <https://arxiv.org/abs/math/0208033>
+- `gsv-cluster-algebras-weil`: Gekhtman, Shapiro, Vainshtein (2005), Cluster algebras and Weil-Petersson forms <https://arxiv.org/abs/math/0309138>
+- `gtz-complex-volume-sl`: Garoufalidis, Thurston, Zickert (2011), The complex volume of SL(n,C)-representations of 3-manifolds <https://arxiv.org/abs/1111.2828>
+- `gueritaud-guichard-kassel-wienhard-anosov-representations`: Guéritaud, Guichard, Kassel, Wienhard (2015), Anosov representations and proper actions <https://arxiv.org/abs/1502.03811>
+- `guichard-wienhard-anosov-representations-domains`: Guichard, Wienhard, Anosov representations: Domains of discontinuity and applications <https://arxiv.org/abs/1108.0733>
+- `guilbault-ends-shapes-boundaries`: Guilbault, Ends, shapes, and boundaries in manifold topology and geometric group theory <https://arxiv.org/abs/1210.6741>
+- `guilbault-manifolds-infinity`: Guilbault (2000), Manifolds with non-stable fundamental groups at infinity <https://projecteuclid.org/euclid.gt/1513883296>
+- `guillermou-kashiwara-schapira-sheaf-quantization-hamiltonian`: Guillermou, Kashiwara, Schapira, Sheaf quantization of Hamiltonian isotopies and applications to non-displaceability problems <https://arxiv.org/abs/1005.1517>
+- `guillermou-sheaves-symplectic-geometry`: Guillermou, Sheaves and symplectic geometry of cotangent bundles <https://arxiv.org/abs/1905.07341>
+- `guillou-equivariant-homotopy-cohomology`: Guillou, Equivariant homotopy and cohomology (class notes, Math 751, Fall 2020) <https://www.ms.uky.edu/~guillou/F20/751Notes.pdf>
+- `guillou-may-enriched-model-categories`: Guillou, May, Enriched model categories and presheaf categories <https://arxiv.org/abs/1110.3567>
+- `guirardel-levitt-jsj-decompositions`: Guirardel, Levitt, JSJ decompositions of groups <https://arxiv.org/abs/1602.05139>
+- `gukov-a-polynomial`: Gukov (2005), Three-dimensional quantum gravity, Chern-Simons theory, and the A-polynomial <https://arxiv.org/abs/hep-th/0306165>
+- `gukov-manolescu-two-variable-series`: Gukov, Manolescu (2019), A two-variable series for knot complements <https://arxiv.org/abs/1904.06057>
+- `gunningham-spin-hurwitz-numbers`: Gunningham, Spin Hurwitz numbers and topological quantum field theory <https://arxiv.org/abs/1201.1273>
+- `gurau-ponzano-regge-asymptotic`: Gurau, The Ponzano-Regge asymptotic of the 6j symbol: an elementary proof <https://arxiv.org/abs/0808.3533>
+- `gurel-weierstrassian-zeta-functions`: Gürel, The theory of auxiliary Weierstrassian zeta functions and zeta differences <https://arxiv.org/abs/2504.12697>
+- `gurski-johnson-osorno-stephan-stable-postnikov-data`: Gurski, Johnson, Osorno, Stephan, Stable Postnikov data of Picard 2-categories <https://arxiv.org/abs/1606.07032>
+- `gustafson-rowell-ruan-metaplectic-property-f`: Gustafson, Rowell, Ruan (2018), Metaplectic categories, gauging and property F <https://arxiv.org/abs/1808.00698>
+- `gutev-constructing-selections-stepwise`: Gutev, Constructing Selections Stepwise Over Skeletons of Nerves of Covers <https://arxiv.org/abs/1809.07745>
+- `guthmann-tricategory-formal-composites`: Guthmann, The tricategory of formal composites and its strictification <https://arxiv.org/abs/1903.05777>
+- `gwilliam-scheimbauer-duals-adjoints`: Gwilliam, Scheimbauer (2018), Duals and adjoints in higher Morita categories <https://arxiv.org/abs/1804.10924>
+- `haagerup-standard-form`: Haagerup (1975), The standard form of von Neumann algebras <https://www.mscand.dk/article/view/11606>
+- `haah-local-stabilizer-codes`: Haah (2011), Local stabilizer codes in three dimensions without string logical operators <https://arxiv.org/abs/1101.1962>
+- `habegger-lin-classification-links`: Habegger, Lin (1990), The classification of links up to link-homotopy <https://www.ams.org/journals/jams/1990-03-02/S0894-0347-1990-1026062-0/S0894-0347-1990-1026062-0.pdf>
+- `habegger-masbaum-kontsevich-integral`: Habegger, Masbaum (2000), The Kontsevich integral and Milnor's invariants <https://www.sciencedirect.com/science/article/pii/S0040938399000415>
+- `habiro-bottom-tangles`: Habiro (2005), Bottom tangles and universal invariants <https://arxiv.org/abs/math/0505219>
+- `habiro-claspers`: Habiro (2000), Claspers and finite type invariants of links <https://arxiv.org/abs/math/0001185>
+- `habiro-cyclotomic-completions`: Habiro (2004), Cyclotomic completions of polynomial rings <https://arxiv.org/abs/math/0209324>
+- `habiro-le-unified-simple-lie`: Habiro, Le (2016), Unified quantum invariants for integral homology spheres associated with simple Lie algebras <https://arxiv.org/abs/1503.03549>
+- `habiro-massuyeau-mapping-class-groups`: Habiro, Massuyeau, From mapping class groups to monoids of homology cobordisms: a survey <https://arxiv.org/abs/1003.2512>
+- `habiro-massuyeau-symplectic-jacobi-diagrams`: Habiro, Massuyeau (2012), Symplectic Jacobi diagrams and the Lie algebra of homology cylinders <https://arxiv.org/abs/0712.0093>
+- `habiro-unified-wrt`: Habiro (2008), A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres <https://arxiv.org/abs/math/0605314>
+- `haefliger-quach-presentation-groupe`: Haefliger, Quach (1984), Une présentation du groupe fondamental d'une orbifold <https://www.numdam.org/item/AST_1984__116__98_0/>
+- `haglund-paulin-simplicite-groupes`: Haglund, Paulin (1998), Simplicité de groupes d'automorphismes d'espaces à courbure négative <https://arxiv.org/abs/math/9812167>
+- `hain-looijenga-mapping-class-groups`: Hain, Looijenga (1996), Mapping Class Groups and Moduli Spaces of Curves <https://arxiv.org/abs/alg-geom/9607004>
+- `haioun-wrt-boundary-crane-yetter`: Haïoun (2025), Unit inclusion in a (non-semisimple) braided tensor category and (non-compact) relative TQFTs <https://arxiv.org/abs/2304.12167>
+- `haken-theorie-normalflaechen`: Haken (1961), Theorie der Normalflächen: Ein Isotopiekriterium für den Kreisknoten <https://projecteuclid.org/euclid.acta/1485889192>
+- `halvorson-muger-algebraic-quantum-field`: Halvorson, Müger, Algebraic Quantum Field Theory <https://arxiv.org/abs/math-ph/0602036>
+- `hamilton-ricci-curvature`: Hamilton (1982), Three-manifolds with positive Ricci curvature <https://projecteuclid.org/journals/journal-of-differential-geometry/volume-17/issue-2/Three-manifolds-with-positive-Ricci-curvature/10.4310/jdg/1214436922.pdf>
+- `haney-mark-cylindrical-contact-homology`: Haney, Mark, Cylindrical contact homology of 3-dimensional Brieskorn manifolds <https://arxiv.org/abs/1910.07114>
+- `hanke-quadratic-automorphic-forms`: Hanke, Quadratic Forms and Automorphic Forms <https://arxiv.org/abs/1105.5759>
+- `hanselman-heegaard-floer-cosmetic`: Hanselman, Heegaard Floer homology and cosmetic surgeries in $S^3$ <https://arxiv.org/abs/1906.06773>
+- `hansen-reshetikhin-turaev-invariants`: Hansen, Reshetikhin-Turaev invariants of Seifert 3-manifolds and a rational surgery formula <https://arxiv.org/abs/math/0111057>
+- `hansen-takata-reshetikhin-turaev-invariants`: Hansen, Takata, Reshetikhin-Turaev invariants of Seifert 3-manifolds for classical simple Lie algebras, and their asymptotic expansions <https://arxiv.org/abs/math/0209403>
+- `hara-kitayama-character-varieties-splittings`: Hara, Kitayama (2014), Character varieties of higher dimensional representations and splittings of 3-manifolds <https://arxiv.org/abs/1410.4295>
+- `harpaz-cobordism-hypothesis-dimension-1`: Harpaz (2012), The cobordism hypothesis in dimension 1 <https://arxiv.org/abs/1210.0229>
+- `harr-vistrup-wahl-disordered-arcs`: Harr, Vistrup, Wahl (2022), Disordered arcs and Harer stability <https://arxiv.org/abs/2211.03858>
+- `hartshorne-rham-cohomology`: Hartshorne (1975), On the de Rham cohomology of algebraic varieties <https://www.numdam.org/item/PMIHES_1975__45__5_0.pdf>
+- `harvey-faster-integer-multiplication`: Harvey, van der Hoeven, Faster integer and polynomial multiplication using cyclotomic coefficient rings <https://arxiv.org/abs/1712.03693>
+- `hasegawa-honda-naokawa-umehara-yamada-intrinsic-invariants-cross`: Hasegawa, Honda, Naokawa, Umehara, Yamada, Intrinsic Invariants of Cross Caps <https://arxiv.org/abs/1207.3853>
+- `haslbeck-nipkow-hoare-logics-time`: Haslbeck, Nipkow, Hoare Logics for Time Bounds <https://www.isa-afp.org/browser_info/current/AFP/Hoare_Time/Big_StepT.html>
+- `hass-lagarias-pippenger-complexity`: Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems <https://arxiv.org/abs/math/9807016>
+- `hass-lagarias-reidemeister-moves-unknotting`: Hass, Lagarias, The number of Reidemeister moves needed for unknotting <https://arxiv.org/abs/math/9807012>
+- `hassett-tschinkel-abelian-fibrations`: Hassett, Tschinkel, Abelian fibrations and rational points on symmetric products <https://arxiv.org/abs/math/9909074>
+- `hastings-michalakis-quantization-hall-conductance`: Hastings, Michalakis (2009), Quantization of Hall Conductance For Interacting Electrons Without Averaging Assumptions <https://arxiv.org/abs/0911.4706>
+- `hatcher-1991-triangulations`: Hatcher (1991), On triangulations of surfaces <https://pi.math.cornell.edu/~hatcher/Papers/TriangSurf.pdf>
+- `hatcher-thurston-mapping-class`: Hatcher, Thurston (1980), A presentation for the mapping class group of a closed orientable surface <https://pi.math.cornell.edu/~hatcher/Papers/MCGpresentation.pdf>
+- `hatcher-topology-numbers`: Hatcher (2022), Topology of Numbers <https://pi.math.cornell.edu/~hatcher/TN/TNbookAMS.pdf>
+- `hatcher-vbkt`: Hatcher (2017), Vector Bundles and K-Theory
+- `hatcher-wahl-stabilization-mapping`: Hatcher, Wahl (2007), Stabilization for mapping class groups of 3-manifolds <https://arxiv.org/abs/0709.2173>
+- `hatzinikitas-doubly-warped-product`: Hatzinikitas, A note on doubly warped product spaces <https://arxiv.org/abs/1403.0204>
+- `haugseng-higher-morita`: Haugseng (2017), The Higher Morita Category of E_n-Algebras <https://arxiv.org/abs/1412.8459>
+- `haugseng-iterated-spans`: Haugseng (2014), Iterated spans and classical topological field theories <https://arxiv.org/abs/1409.0837>
+- `hayden-sundberg-khovanov-homology-exotic`: Hayden, Sundberg (2021), Khovanov homology and exotic surfaces in the 4-ball <https://arxiv.org/abs/2108.04810>
+- `hazewinkel-formal-groups`: Hazewinkel (1978), Formal groups and applications <https://bookstore.ams.org/chel-375-h>
+- `heckenberger-kolb-right-coideal-subalgebras`: Heckenberger, Kolb, Right coideal subalgebras of the Borel part of a quantized enveloping algebra <https://arxiv.org/abs/0910.3505>
+- `heckenberger-weyl-groupoid`: Heckenberger (2004), The Weyl groupoid of a Nichols algebra of diagonal type <https://arxiv.org/abs/math/0411477>
+- `hedden-ni-khovanov-module-detection`: Hedden, Ni (2013), Khovanov module and the detection of unlinks <https://arxiv.org/abs/1204.0960>
+- `hedden-ording-concordance-invariants`: Hedden, Ording (2005), The Ozsváth–Szabó and Rasmussen concordance invariants are not equal <https://arxiv.org/abs/math/0512348>
+- `heinloth-semistable-reduction`: Heinloth, Semistable reduction for G-bundles on curves <https://arxiv.org/abs/math/0602506>
+- `heinloth-uniformization-g-bundles`: Heinloth (2010), Uniformization of G-bundles <https://arxiv.org/abs/0711.4450>
+- `heitsch-lefschetz-principle`: Heitsch, The Lefschetz principle, fixed point theory, and index theory <https://homepages.math.uic.edu/~heitsch/HeitschBC.pdf>
+- `hendricks-manolescu-involutive-heegaard-floer`: Hendricks, Manolescu (2015), Involutive Heegaard Floer homology <https://arxiv.org/abs/1507.00383>
+- `heras-dirac-quantisation-condition`: Heras, Dirac quantisation condition: a comprehensive review <https://arxiv.org/abs/1810.13403>
+- `hernandez-hernandez-morales-valdez-alexander-method`: Hernández Hernández, Morales, Valdez, The Alexander method for infinite-type surfaces <https://arxiv.org/abs/1703.00407>
+- `hernandez-kirillov-reshetikhin-conjecture`: Hernandez (2005), The Kirillov-Reshetikhin conjecture and solutions of T-systems <https://arxiv.org/abs/math/0501202>
+- `hernandez-leclerc-cluster-algebras-quantum`: Hernandez, Leclerc (2009), Cluster algebras and quantum affine algebras <https://arxiv.org/abs/0903.1452>
+- `herzig-smooth-representations`: Herzig, Smooth representations of p-adic reductive groups <https://www.math.utoronto.ca/~herzig/smooth_representations.pdf>
+- `hesse-schweigert-valentino-frobenius-homotopy-fixed-points`: Hesse, Schweigert, Valentino (2017), Frobenius algebras and homotopy fixed points of group actions on bicategories <https://arxiv.org/abs/1607.05148>
+- `hesse-valentino-serre-automorphism`: Hesse, Valentino, The Serre automorphism via homotopy actions and the cobordism hypothesis for oriented manifolds <https://cahierstgdc.com/wp-content/uploads/2019/04/Hesse_Valentino-LX-2.pdf>
+- `hesselholt-nikolaus-tc`: Hesselholt, Nikolaus (2019), Topological cyclic homology <https://arxiv.org/abs/1905.08984>
+- `heunen-vicary-categorical-quantum-mechanics`: Heunen, Vicary, Categorical Quantum Mechanics: An Introduction (lecture notes) <https://www.cs.ox.ac.uk/files/10510/notes.pdf>
+- `heuts-moerdijk-left-fibrations`: Heuts, Moerdijk, Left fibrations and homotopy colimits <https://arxiv.org/abs/1308.0704>
+- `hhr-annals`: Hill, Hopkins, Ravenel (2016), On the non-existence of elements of Kervaire invariant one <https://arxiv.org/abs/0908.3724>
+- `hiai-concise-lectures`: Hiai, Concise lectures on selected topics of von Neumann algebras <https://arxiv.org/abs/2004.02383>
+- `hiatt-quantum-traces`: Hiatt (2010), Quantum traces in quantum Teichmuller theory <https://arxiv.org/abs/0809.5118>
+- `hikami-kirillov-torus-knot-minimal`: Hikami, Kirillov (2003), Torus Knot and Minimal Model <https://arxiv.org/abs/hep-th/0308152>
+- `hikami-quantum-invariant-brieskorn`: Hikami (2004), On the Quantum Invariant for the Brieskorn Homology Spheres <https://arxiv.org/abs/math-ph/0405028>
+- `hill-shintani-cocycles`: Hill (2007), Shintani cocycles on GL_n <https://arxiv.org/abs/0708.0114>
+- `hillman-livingston-naik-twisted-alexander-polynomials`: Hillman, Livingston, Naik, Twisted Alexander polynomials of periodic knots <https://arxiv.org/abs/math/0412380>
+- `hinich-localization-revisited`: Hinich, Dwyer-Kan localization revisited <https://arxiv.org/abs/1311.4128>
+- `hiraoka-tsunoda-limit-theorems-random`: Hiraoka, Tsunoda, Limit theorems for random cubical homology <https://arxiv.org/abs/1612.08485>
+- `hirschowitz-simpson-descente-n-champs`: Hirschowitz, Simpson, Descente pour les n-champs (Descent for n-stacks) <https://arxiv.org/abs/math/9807049>
+- `hitchman-topology-tile-invariants`: Hitchman, The Topology of Tile Invariants <https://arxiv.org/abs/1507.02315>
+- `hks-6-strand-braid`: Haettel, Kielak, Schwer (2013), The 6-strand braid group is CAT(0) <https://arxiv.org/abs/1304.5990>
+- `hogancamp-mellit-torus-link-homology`: Hogancamp, Mellit (2019), Torus link homology <https://arxiv.org/abs/1909.00418>
+- `honda-kazez-matic-contact-class`: Honda, Kazez, Matić (2006), On the contact class in Heegaard Floer homology <https://arxiv.org/abs/math/0609734>
+- `hong-rowell-grothendieck-rings`: Hong, Rowell (2009), On the classification of the Grothendieck rings of non-self-dual modular categories <https://arxiv.org/abs/0907.1051>
+- `hopf-abbildungen-sphaeren`: Hopf (1935), Über die Abbildungen von Sphären auf Sphären niedrigerer Dimension <https://eudml.org/doc/212801>
+- `hopkins-icm-2002`: Hopkins (2002), Algebraic Topology and Modular Forms <https://arxiv.org/abs/math/0212397>
+- `hopkins-lin-shi-xu-10-8`: Hopkins, Lin, Shi, Xu (2018), Intersection Forms of Spin 4-Manifolds and the Pin(2)-Equivariant Mahowald Invariant <https://arxiv.org/abs/1812.04052>
+- `hopkins-lurie-ambidexterity`: Hopkins, Lurie (2013), Ambidexterity in K(n)-Local Stable Homotopy Theory <https://www.math.ias.edu/~lurie/papers/Ambidexterity.pdf>
+- `hopkins-singer-quadratic-functions`: Hopkins, Singer (2005), Quadratic functions in geometry, topology, and M-theory <https://arxiv.org/abs/math/0211216>
+- `horowitz-induced-automorphisms`: Horowitz (1975), Induced automorphisms on Fricke characters of free groups <https://www.ams.org/journals/tran/1975-208-00/S0002-9947-1975-0369540-8/>
+- `horvat-gabrovsek-alexander-polynomial-links`: Horvat, Gabrovšek, On the Alexander polynomial of links in lens spaces <https://arxiv.org/abs/1606.03224>
+- `horvat-jablonowski-handle-attachments`: Horvat, Jabłonowski, On 4-dimensional 3-handle attachments <https://arxiv.org/abs/2510.20282>
+- `hoskins-moduli-problems`: Hoskins, Moduli problems and geometric invariant theory <https://userpage.fu-berlin.de/hoskins/M15_Lecture_notes.pdf>
+- `hoste-shanahan-twist-knots`: Hoste, Shanahan (2004), A formula for the A-polynomial of twist knots <https://digitalcommons.lmu.edu/math_fac/166/>
+- `hosten-maclagan-vertex-ideal-lattice`: Hoşten, Maclagan, The vertex ideal of a lattice <https://arxiv.org/abs/math/0012197>
+- `hovey-monoidal-model-categories`: Hovey, Monoidal model categories <https://arxiv.org/abs/math/9803002>
+- `hpw-slim-unicorns-uniform`: Hensel, Przytycki, Webb (2013), Slim unicorns and uniform hyperbolicity for arc graphs and curve graphs <https://arxiv.org/abs/1301.5577>
+- `hrrw-l-spaces-taut`: Hanselman, Rasmussen, Rasmussen, Watson (2015), L-spaces, taut foliations, and graph manifolds <https://arxiv.org/abs/1508.05911>
+- `hrw-bordered-floer-homology`: Hanselman, Rasmussen, Watson (2016), Bordered Floer homology for manifolds with torus boundary via immersed curves <https://arxiv.org/abs/1604.03466>
+- `hrw-kirby-color-khovanov`: Hogancamp, Rose, Wedrich (2022), A Kirby color for Khovanov homology <https://arxiv.org/abs/2210.05640>
+- `hss-symmetric-spectra`: Hovey, Shipley, Smith (2000), Symmetric spectra <https://arxiv.org/abs/math/9801077>
+- `hu-hu-double-bosonization-majids`: Hu, Hu, Double-bosonization and Majid's conjecture, (I): rank-induction of $ABCD$ <https://arxiv.org/abs/1505.02612>
+- `hu-hu-double-bosonization-majids-2`: Hu, Hu, Double-bosonization and Majid's Conjecture, (IV): Type-Crossings from $A$ to $BCD$ <https://arxiv.org/abs/1505.02620>
+- `hubard-mochan-polytopes-coset-geometries`: Hubard, Mochán, All polytopes are coset geometries: characterizing automorphism groups of k-orbit abstract polytopes <https://arxiv.org/abs/2208.00547>
+- `huh-combinatorial-applications`: Huh (2017), Combinatorial applications of the Hodge–Riemann relations <https://arxiv.org/abs/1711.11176>
+- `hunter-partial-differential-equations`: Hunter, Notes on Partial Differential Equations <https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf>
+- `hurder-langevin-dynamics-godbillon-vey`: Hurder, Langevin, Dynamics and the Godbillon-Vey Class of C^1 Foliations <https://arxiv.org/abs/1403.0494>
+- `hutchings-index-inequality`: Hutchings (2001), An index inequality for embedded pseudoholomorphic curves in symplectizations <https://arxiv.org/abs/math/0112165>
+- `hutchings-lee-circle-valued-morse-sw`: Hutchings, Lee (1996), Circle-valued Morse theory, Reidemeister torsion, and Seiberg–Witten invariants of 3-manifolds <https://arxiv.org/abs/dg-ga/9612004>
+- `hutchings-taubes-gluing-pseudoholomorphic`: Hutchings, Taubes (2007), Gluing pseudoholomorphic curves along branched covered cylinders II <https://ar5iv.arxiv.org/html/0705.2074>
+- `inoue-kabaya-quandle-homology`: Inoue, Kabaya (2010), Quandle homology and complex volume <https://arxiv.org/abs/1012.2923>
+- `ip-tensor-product-decomposition`: Ip, On tensor product decomposition of positive representations of U_{q q~}(sl(2,R)) <https://arxiv.org/abs/1511.07970>
+- `iriye-kishimoto-matsushita-relative-phantom-maps`: Iriye, Kishimoto, Matsushita, Relative phantom maps <https://arxiv.org/abs/1710.00475>
+- `irmer-existence-deformability`: Irmer, Existence and deformability of topological Morse functions <https://arxiv.org/abs/2508.03260>
+- `isaev-lectures-quantum-groups`: Isaev, Lectures on Quantum Groups and Yang-Baxter Equations <https://arxiv.org/abs/2206.08902>
+- `ishii-nikkuni-oshiro-twisted-alexander-ideals`: Ishii, Nikkuni, Oshiro, On calculations of the twisted Alexander ideals for spatial graphs, handlebody-knots and surface-links <https://arxiv.org/abs/1503.07969>
+- `izmestiev-joswig-branched-coverings-triangulations`: Izmestiev, Joswig (2001), Branched Coverings, Triangulations, and 3-Manifolds <https://arxiv.org/abs/math/0108202>
+- `izumi-classification-subfactors-fusion`: Izumi, The classification of $3^n$ subfactors and related fusion categories <https://arxiv.org/abs/1609.07604>
+- `j-s-ellenberg-a-venkatesh-c-westerland-homological-stability-for-hurwitz`†: Ellenberg, Venkatesh, Westerland (2016), Homological stability for Hurwitz spaces and the Cohen–Lenstra conjecture over function fields <https://arxiv.org/abs/0912.0325>
+- `jackson-kerler-lkb-representations-braid`: Jackson, Kerler (2011), The Lawrence–Krammer–Bigelow representations of the braid groups via U_q(sl_2) <https://arxiv.org/abs/0912.2114>
+- `jaco-heegaard-splittings`: Jaco (1969), Heegaard splittings and splitting homomorphisms <https://www.ams.org/journals/tran/1969-144-00/S0002-9947-1969-0253340-0/S0002-9947-1969-0253340-0.pdf>
+- `jacobsson-invariant-link-cobordisms`: Jacobsson, An invariant of link cobordisms from Khovanov homology <https://arxiv.org/abs/math/0206303>
+- `jacquet-langlands-gl2`†: Jacquet, Langlands (1970), Automorphic Forms on GL(2) <https://publications.ias.edu/sites/default/files/automorphic-forms-on-gl2_rpl_5.pdf>
+- `jansen-ruskai-seiler-bounds-adiabatic-approximation`: Jansen, Ruskai, Seiler, Bounds for the adiabatic approximation with applications to quantum computation <https://arxiv.org/abs/quant-ph/0603175>
+- `jara-martinez-lopez-pena-panaite-van-oystaeyen-iterated-twisted`: Jara Martínez, López Peña, Panaite, Van Oystaeyen (2005), On iterated twisted tensor products of algebras <https://arxiv.org/abs/math/0511280>
+- `jaramillo-quantized-coordinate-rings`: Jaramillo, Quantized coordinate rings of the unipotent radicals of the standard Borel subgroups in SL_{n+1} <https://arxiv.org/abs/1310.7539>
+- `javanpeykar-kamenova-demailly-algebraic-hyperbolicity`: Javanpeykar, Kamenova, Demailly's notion of algebraic hyperbolicity: geometricity, boundedness, moduli of maps <https://arxiv.org/abs/1807.03665>
+- `jeffrey-kirwan-intersection-theory-moduli`: Jeffrey, Kirwan (1998), Intersection theory on moduli spaces of holomorphic bundles of arbitrary rank on a Riemann surface <https://arxiv.org/abs/alg-geom/9608029>
+- `jeffrey-ramras-weitsman-prequantum-line-bundle`: Jeffrey, Ramras, Weitsman, The prequantum line bundle on the moduli space of flat SU(N) connections on a Riemann surface and the homotopy of the large N limit <https://arxiv.org/abs/1411.4360>
+- `jensen-2-braid-group`: Jensen (2015), The 2-braid group and Garside normal form <https://arxiv.org/abs/1505.05353>
+- `jeong-kang-kashiwara-crystal-bases`: Jeong, Kang, Kashiwara, Crystal Bases for Quantum Generalized Kac-Moody Algebras <https://arxiv.org/abs/math/0305390>
+- `jeong-kang-kashiwara-shin-abstract-crystals`: Jeong, Kang, Kashiwara, Shin, Abstract Crystals for Quantum Generalized Kac-Moody Algebras <https://arxiv.org/abs/math/0610714>
+- `jeong-seven-strand`: Jeong (2020), The seven-strand braid group is CAT(0) <https://arxiv.org/abs/2009.09350>
+- `jiang-ni-wang-zhou-embedding-cyclic-covers`: Jiang, Ni, Wang, Zhou, Embedding infinite cyclic covers of knot spaces into 3-space <https://arxiv.org/abs/math/0505206>
+- `jmz-knot-cobordisms-bridge`: Juhász, Miller, Zemke (2019), Knot cobordisms, bridge index, and torsion in Floer homology <https://arxiv.org/abs/1904.02735>
+- `johnson-freyd-classification-topological-orders`: Johnson-Freyd (2022), On the classification of topological orders <https://arxiv.org/abs/2003.06663>
+- `johnson-freyd-reutter-minimal-nondegenerate-extensions`: Johnson-Freyd, Reutter (2021), Minimal nondegenerate extensions <https://arxiv.org/abs/2105.15167>
+- `johnson-freyd-scheimbauer-oplax-transformations`: Johnson-Freyd, Scheimbauer (2017), (Op)lax natural transformations, twisted quantum field theories, and the "even higher" Morita categories <https://arxiv.org/abs/1502.06526>
+- `johnson-tran-walsberg-ye-etale-open-topology`: Johnson, Tran, Walsberg, Ye, The \'etale-open topology and the stable fields conjecture <https://arxiv.org/abs/2009.02319>
+- `johnson-yau-2-dimensional-categories`: Johnson, Yau, 2-Dimensional Categories <https://arxiv.org/abs/2002.06055>
+- `jones-annular-structure-subfactors`: Jones (2001), The annular structure of subfactors <https://arxiv.org/abs/math/0105071>
+- `jones-conjugacy-classes-reflections`: Jones, Conjugacy classes of reflections of maps <https://arxiv.org/abs/1412.1304>
+- `jones-dhr-bimodules`: Jones, DHR bimodules of quasi-local algebras and symmetric quantum cellular automata <https://arxiv.org/abs/2304.00068>
+- `jones-knot-invariants`: Jones (1989), On knot invariants related to some statistical mechanical models <https://projecteuclid.org/journals/pacific-journal-of-mathematics/volume-137/issue-2/On-knot-invariants-related-to-some-statistical-mechanical-models/pjm/1102650387.full>
+- `jones-maps-admitting-trialities`: Jones, Poulton, Maps admitting trialities but not dualities <https://arxiv.org/abs/0911.2672>
+- `jones-morrison-nikshych-rowell-g-crossed`: Jones, Morrison, Nikshych, Rowell (2019), Rank-finiteness for G-crossed braided fusion categories <https://arxiv.org/abs/1902.06165>
+- `jones-morrison-snyder-index-5`: Jones, Morrison, Snyder (2013), The classification of subfactors of index at most 5 <https://arxiv.org/abs/1304.6141>
+- `jones-penneys-embedding-theorem-finite`: Jones, Penneys (2011), The embedding theorem for finite depth subfactor planar algebras <https://arxiv.org/abs/1007.3173>
+- `jones-planar-algebras-i`: Jones (1999), Planar algebras, I <https://arxiv.org/abs/math/9909027>
+- `jones-reznikoff-hilbert-space-representations`: Jones, Reznikoff, Hilbert space representations of the annular Temperley–Lieb algebra <https://msp.org/pjm/2006/228-2/pjm-v228-n2-p02-p.pdf>
+- `jones-shlyakhtenko-walker-orthogonal-approach`: Jones, Shlyakhtenko, Walker (2008), An orthogonal approach to the subfactor of a planar algebra <https://arxiv.org/abs/0807.4146>
+- `jones-unstable-maps`: Jones, Unstable maps <https://arxiv.org/abs/1810.02143>
+- `jones-von-neumann-algebras`: Jones, Von Neumann Algebras (2009 notes) <https://math.berkeley.edu/~vfr/VonNeumann2009.pdf>
+- `jordan-quantum-d-modules`: Jordan (2009), Quantum D-modules, elliptic braid groups, and double affine Hecke algebras <https://arxiv.org/abs/0805.2766>
+- `jordan-skew-derivations-quantum`: Jordan, Skew derivations of quantum tori and quantum affine spaces <https://arxiv.org/abs/2405.10848>
+- `jordan-white-center-reflection-equation`: Jordan, White, The center of the reflection equation algebra via quantum minors <https://arxiv.org/abs/1709.09149>
+- `jordans-sl-n-type`: Jordans (2014), A classification of SU(d)-type C^*-tensor categories <https://arxiv.org/abs/1404.4204>
+- `joswig-witte-foldable-triangulations`: Joswig, Witte, Products of Foldable Triangulations <https://arxiv.org/abs/math/0508180>
+- `joyal-street-braided-tensor`: Joyal, Street (1993), Braided tensor categories <https://www.sciencedirect.com/science/article/pii/S0001870883710558>
+- `joyal-tierney-quasi-categories-segal`: Joyal, Tierney, Quasi-categories vs Segal spaces <https://arxiv.org/abs/math/0607820>
+- `joyce-classifying-invariant`: Joyce (1982), A classifying invariant of knots, the knot quandle <https://www.sciencedirect.com/science/article/pii/0022404982900779>
+- `jtz-naturality-mapping-class`: Juhász, Thurston, Zemke (2012), Naturality and mapping class groups in Heegaard Floer homology <https://arxiv.org/abs/1210.4996>
+- `juhasz-floer-homology-surface`: Juhasz (2006), Floer homology and surface decompositions <https://arxiv.org/abs/math/0609779>
+- `juhasz-holomorphic-discs-sutured`: Juhasz (2006), Holomorphic discs and sutured manifolds <https://arxiv.org/abs/math/0601443>
+- `juhasz-tqft-via-surgery`: Juhász (2018), Defining and classifying TQFTs via surgery <https://arxiv.org/abs/1408.0668>
+- `jung-koo-shin-class-fields`: Jung, Koo, Shin, Class fields generated by coordinates of elliptic curves <https://arxiv.org/abs/2111.01021>
+- `jurka-enriched-small-object`: Jurka, An enriched small object argument over a cofibrantly generated base <https://arxiv.org/abs/2401.05974>
+- `kabiraj-goldman-bracket`: Kabiraj, Goldman bracket and length equivalent filling curves <https://arxiv.org/abs/1511.06563>
+- `kadison-szlachanyi-dual-bialgebroids-depth`: Kadison, Szlachányi, Dual bialgebroids for depth two ring extensions <https://arxiv.org/abs/math/0108067>
+- `kahn-sujatha-birational-motives`: Kahn, Sujatha, Birational motives, I: pure birational motives <https://arxiv.org/abs/0902.4902>
+- `kajiwara-pinzari-watatani-jones-index-theory`: Kajiwara, Pinzari, Watatani, Jones index theory for Hilbert C*-bimodules and its equivalence with conjugation theory <https://arxiv.org/abs/math/0301259>
+- `kalfagianni-tran-knot-cabling`: Kalfagianni, Tran (2015), Knot cabling and the degree of the colored Jones polynomial <https://arxiv.org/abs/1501.01574>
+- `kallel-configuration-spaces-points`: Kallel, Configuration Spaces of Points: A User's Guide <https://arxiv.org/abs/2407.11092>
+- `kalman-meridian-twisting-closed`: Kálmán (2008), Meridian twisting of closed braids and the Homfly polynomial <https://arxiv.org/abs/0803.0103>
+- `kalmar-decomposition-space-theory`: Kalmár, Decomposition space theory <https://arxiv.org/abs/2103.02977>
+- `kamada-knot-invariants-derived`: Kamada (2002), Knot invariants derived from quandles and racks <https://arxiv.org/abs/math/0211096>
+- `kamada-oshiro-homology-symmetric-quandles`: Kamada, Oshiro, Homology Groups of Symmetric Quandles and Cocycle Invariants of Links and Surface-links <https://arxiv.org/abs/0902.4277>
+- `kamnitzer-tingley-crystal-commutor-r-matrix`: Kamnitzer, Tingley (2007), The crystal commutor and Drinfeld's unitarized R-matrix <https://arxiv.org/abs/0707.2248>
+- `kane-kim-theta-series-ternary`: Kane, Kim, Theta series of ternary quadratic lattice cosets <https://arxiv.org/abs/2211.03987>
+- `kang-kashiwara-kim-oh-monoidal-categorification-cluster`: Kang, Kashiwara, Kim, Oh, Monoidal categorification of cluster algebras (merged version) <https://arxiv.org/abs/1801.05145>
+- `kang-kashiwara-kim-oh-monoidal-categorification-ii`: Kang, Kashiwara, Kim, Oh, Monoidal categorification of cluster algebras II <https://arxiv.org/abs/1502.06714>
+- `kapovich-boundaries-hyperbolic-groups`: Kapovich, Benakli, Boundaries of hyperbolic groups <https://arxiv.org/abs/math/0202286>
+- `kapovich-leeb-porti-anosov-subgroups`: Kapovich, Leeb, Porti (2017), Anosov subgroups: dynamical and geometric characterizations <https://www.arxiv.org/abs/1703.01647>
+- `kapovich-pfaff-train-track-random-walk`: Kapovich, Pfaff, A train track directed random walk on $Out(F_r)$ <https://arxiv.org/abs/1409.8044>
+- `kapovich-properly-discontinuous-actions`: Kapovich, A note on properly discontinuous actions <https://arxiv.org/abs/2301.05325>
+- `kapranov-rozansky-witten-invariants`: Kapranov (1997), Rozansky-Witten invariants via Atiyah classes <https://arxiv.org/abs/alg-geom/9704009>
+- `kapranov-supergeometry-mathematics-physics`: Kapranov, Supergeometry in mathematics and physics <https://arxiv.org/abs/1512.07042>
+- `kapulkin-lumsdaine-simplicial-model-univalent`: Kapulkin, Lumsdaine, The Simplicial Model of Univalent Foundations (after Voevodsky) <https://arxiv.org/abs/1211.2851>
+- `kapustin-fidkowski-local-commuting-projector`: Kapustin, Fidkowski (2018), Local Commuting Projector Hamiltonians and the Quantum Hall Effect <https://arxiv.org/abs/1810.07756>
+- `karoui-vershinin-lie-algebras-associated`: Karoui, Vershinin, On the Lie algebras associated with pure mapping class groups <https://arxiv.org/abs/0902.1183>
+- `karuo-korinman-semi-weight`: Karuo, Korinman (2023), Classification of semi-weight representations of reduced stated skein algebras <https://arxiv.org/abs/2303.09433>
+- `kashaev-hyperbolic-volume-conjecture`: Kashaev (1997), The hyperbolic volume of knots from the quantum dilogarithm <https://arxiv.org/abs/q-alg/9601025>
+- `kashaev-quantization-teichmuller`: Kashaev (1998), Quantization of Teichmuller spaces and the quantum dilogarithm <https://arxiv.org/abs/q-alg/9705021>
+- `kashiwara-crystal-bases-categorifications`: Kashiwara, Crystal bases and categorifications <https://arxiv.org/abs/1809.00114>
+- `kashiwara-riemann-hilbert`: Kashiwara (1984), The Riemann–Hilbert problem for holonomic systems <https://www.kurims.kyoto-u.ac.jp/~kenkyubu/kashiwara/RiemannHilbert.pdf>
+- `kashiwara-saito-geometric-crystal`: Kashiwara, Saito (1997), Geometric construction of crystal bases <https://arxiv.org/abs/q-alg/9606009>
+- `kasprowski-powell-ray-teichner-embedding-surfaces`: Kasprowski, Powell, Ray, Teichner, Embedding surfaces in 4-manifolds <https://arxiv.org/abs/2201.03961>
+- `kasprowski-powell-shrinking-toroidal-decomposition`: Kasprowski, Powell, Shrinking of toroidal decomposition spaces <https://arxiv.org/abs/1307.0154>
+- `kasprzak-meyer-roy-woronowicz-braided-quantum-groups`: Kasprzak, Meyer, Roy, Woronowicz, Braided quantum SU(2) groups <https://arxiv.org/abs/1411.3218>
+- `katsura-ideal-structures-crossed`: Katsura, The ideal structures of crossed products of Cuntz algebras by quasi-free actions of abelian groups <https://arxiv.org/abs/math/0108047>
+- `katz-l-functions-monodromy`: Katz, L-functions and monodromy: four lectures on Weil II <https://www.math.arizona.edu/~swc/notes/files/00KatzN.pdf>
+- `kauffman-extended-bracket-polynomial`: Kauffman, An Extended Bracket Polynomial for Virtual Knots and Links <https://arxiv.org/abs/0712.2546>
+- `kauffman-lambropoulou-classification-rational-knots`: Kauffman, Lambropoulou, On the Classification of Rational Knots <https://arxiv.org/abs/math/0212011>
+- `kauffman-right-integrals-invariants`: Kauffman, Right integrals and invariants of three-manifolds <https://arxiv.org/abs/math/9911252>
+- `kaveh-khovanskii-newton-okounkov`: Kaveh, Khovanskii (2009), Newton–Okounkov bodies, semigroups of integral points, graded algebras and intersection theory <https://arxiv.org/html/0904.3350>
+- `kawahigashi-matrix-product-operator`: Kawahigashi, A remark on matrix product operator algebras, anyons and subfactors <https://arxiv.org/abs/1907.12169>
+- `kawarabayashi-mohar-nedela-zeman-automorphism-groups-maps`: Kawarabayashi, Mohar, Nedela, Zeman, Automorphism groups of maps in linear time <https://arxiv.org/abs/2008.01616>
+- `kawase-double-categories-profunctors`: Kawase, Double categories of profunctors <https://arxiv.org/abs/2504.11099>
+- `kaygun-jacobi-zariski`: Kaygun, Jacobi-Zariski Exact Sequence for Hochschild Homology and Cyclic (Co)Homology <https://arxiv.org/abs/1103.4377>
+- `kbs-three-dimensional-topological`: Keyserlingk, Burnell, Simon (2012), Three-dimensional topological lattice models with surface anyons <https://arxiv.org/abs/1208.5128>
+- `kedlaya-class-field-theory`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_zeta.html>
+- `kedlaya-class-field-theory-2`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_hilbert.html>
+- `kedlaya-class-field-theory-3`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_adeles-rel.html>
+- `kedlaya-class-field-theory-4`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_ideles.html>
+- `kedlaya-class-field-theory-5`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_existence.html>
+- `kedlaya-class-field-theory-6`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_abstractcft3.html>
+- `kedlaya-class-field-theory-7`: Kedlaya, Notes on class field theory <https://kskedlaya.org/cft/sec_brauer.html>
+- `kegel-legendrian-knot-complement`: Kegel (2016), The Legendrian knot complement problem <https://arxiv.org/abs/1604.05196>
+- `keller-periodicity-conjecture`: Keller (2010), The periodicity conjecture for pairs of Dynkin diagrams <https://arxiv.org/abs/1001.1531>
+- `keller-ressel-hyperbolic-prototype-learning`: Keller-Ressel, A Theory of Hyperbolic Prototype Learning <https://arxiv.org/abs/2010.07744>
+- `keller-triangulated-orbit`: Keller (2005), On triangulated orbit categories <https://arxiv.org/abs/math/0503240>
+- `kelly-schmitt-enriched-categories-colimits`: Kelly, Schmitt, Notes on enriched categories with colimits of some class <https://arxiv.org/abs/math/0501383>
+- `kendall-crossing-change-maps`: Kendall, Crossing change maps in filtered grid homology <https://arxiv.org/abs/2303.04227>
+- `kezuka-main-conjecture-iwasawa`: Kezuka, On the main conjecture of Iwasawa theory for certain non-cyclotomic ℤ_p-extensions <https://arxiv.org/abs/1711.07554>
+- `khandhawit-lin-sasahira-unfolded-seiberg-witten`: Khandhawit, Lin, Sasahira, Unfolded Seiberg-Witten Floer spectra, I: Definition and invariance <https://arxiv.org/abs/1604.08240>
+- `kharchenko-quantum-analogue`: Kharchenko (1999), A quantum analogue of the Poincaré–Birkhoff–Witt theorem <https://arxiv.org/abs/math/0005101>
+- `kharlamov-kulikov-deformation-inequivalent-complex`: Kharlamov, Kulikov, Deformation inequivalent complex conjugated complex structures and applications <https://arxiv.org/abs/math/0111126>
+- `khovanov-crossingless-matchings-cohomology`: Khovanov (2004), Crossingless matchings and the cohomology of (n,n) Springer varieties <https://arxiv.org/abs/math/0202110>
+- `khovanov-functor-valued-tangles`: Khovanov (2002), A functor-valued invariant of tangles <https://arxiv.org/abs/math/0103190>
+- `khovanov-lauda-i`: Khovanov, Lauda (2009), A diagrammatic approach to categorification of quantum groups I <https://arxiv.org/abs/0803.4121>
+- `khovanov-lauda-iii`: Khovanov, Lauda (2010), A diagrammatic approach to categorification of quantum groups III <https://arxiv.org/abs/0807.3250>
+- `khovanov-link-homology-frobenius`: Khovanov (2006), Link homology and Frobenius extensions <https://arxiv.org/abs/math/0411447>
+- `khovanov-qi-approach-categorification-some`: Khovanov, Qi (2012), An approach to categorification of some small quantum groups <https://arxiv.org/abs/1208.0616>
+- `khovanov-rozansky-matrix-factorizations-i`: Khovanov, Rozansky (2008), Matrix factorizations and link homology <https://arxiv.org/abs/math/0401268>
+- `khovanov-seidel`†: Khovanov, Seidel (2002), Quivers, Floer cohomology, and braid group actions <https://arxiv.org/abs/math/0006056>
+- `khovanov-seidel-quivers-floer-cohomology`: Khovanov, Seidel (2002), Quivers, Floer cohomology, and braid group actions <https://arxiv.org/abs/math/0006056>
+- `khovanov-sl3-link-homology`: Khovanov (2004), sl(3) link homology <https://arxiv.org/abs/math/0304375>
+- `khovanov-triply-graded`: Khovanov (2005), Triply-graded link homology and Hochschild homology of Soergel bimodules <https://arxiv.org/abs/math/0510265>
+- `kielak-residually-finite`: Kielak (2020), Residually finite rationally solvable groups and virtual fibring <https://arxiv.org/abs/1809.09386>
+- `kimura-quantum-unipotent-subgroup`: Kimura, Quantum unipotent subgroup and dual canonical basis <https://arxiv.org/abs/1010.4242>
+- `kindler-rulling-introductory-course`: Kindler, Rülling, Introductory course on $\ell$-adic sheaves and their ramification theory on curves <https://arxiv.org/abs/1409.6899>
+- `kindred-geometric-flyping`: Kindred (2020), A geometric proof of the flyping theorem <https://arxiv.org/abs/2008.06490>
+- `kindred-simple-proof-crowell`: Kindred (2022), A simple proof of the Crowell-Murasugi theorem <https://arxiv.org/abs/2209.09850>
+- `king-size-triangulations`: King, The size of triangulations supporting a given link <https://arxiv.org/abs/math/0007032>
+- `kirby-melvin-canonical-framings`: Kirby, Melvin, Canonical framings for 3-manifolds <https://arxiv.org/abs/math/9903056>
+- `kirby-melvin-manifold-invariants`: Kirby, Melvin (1991), The 3-manifold invariants of Witten and Reshetikhin-Turaev for sl(2, C) <https://pmelvin.blogs.brynmawr.edu/files/2021/09/1991KirbyMelvin2.pdf>
+- `kirillov-balsam-turaev-viro-extended-tqft`: Kirillov, Balsam (2010), Turaev-Viro invariants as an extended TQFT <https://arxiv.org/abs/1004.1533>
+- `kirillov-introduction-lie-groups`: Kirillov, Introduction to Lie Groups and Lie Algebras <https://www.math.stonybrook.edu/~kirillov/liegroups/liegroups.pdf>
+- `kirillov-jr-lie-groups-lie-algebras`: Kirillov (2008), An Introduction to Lie Groups and Lie Algebras <https://www.math.stonybrook.edu/~kirillov/mat552/liegroups.pdf>
+- `kirillov-modular-categories-orbifold`: Kirillov (2002), Modular categories and orbifold models <https://arxiv.org/abs/math/0104242>
+- `kirillov-ostrik-ade`: Kirillov, Ostrik (2002), On a q-analogue of the McKay correspondence and the ADE classification of sl2 conformal field theories <https://arxiv.org/abs/math/0101219>
+- `kirillov-reshetikhin-weyl-group`: Kirillov, Reshetikhin (1990), q-Weyl group and a multiplicative formula for universal R-matrices <https://projecteuclid.org/euclid.cmp/1104201738>
+- `kirillov-string-net-turaev-viro`: Kirillov (2011), String-net model of Turaev-Viro invariants <https://arxiv.org/abs/1106.6033>
+- `kirkman-kuzmanovich-zhang-noncommutative-complete-intersections`: Kirkman, Kuzmanovich, Zhang, Noncommutative Complete Intersections <https://arxiv.org/abs/1302.6209>
+- `kirtisoglu-yalcin-thomason-cohomology`: Kırtışoğlu, Yalçın, Thomason cohomology and Quillen's Theorem A <https://arxiv.org/abs/2503.14659>
+- `kitaev-anyons`: Kitaev (2006), Anyons in an exactly solved model and beyond <https://arxiv.org/abs/cond-mat/0506438>
+- `kitaev-fault-tolerant-quantum`: Kitaev (2003), Fault-tolerant quantum computation by anyons <https://arxiv.org/abs/quant-ph/9707021>
+- `kitaev-kong-models-gapped-boundaries`: Kitaev, Kong (2012), Models for gapped boundaries and domain walls <https://arxiv.org/abs/1104.5047>
+- `kitaev-periodic-table-topological`: Kitaev (2009), Periodic table for topological insulators and superconductors <https://arxiv.org/abs/0901.2686>
+- `kitaev-preskill-topological-entanglement-entropy`: Kitaev, Preskill (2006), Topological entanglement entropy <https://arxiv.org/abs/hep-th/0510092>
+- `kitano-twisted-alexander-polynomials`: Kitano, Introduction to twisted Alexander polynomials and related topics <https://arxiv.org/abs/1510.03216>
+- `kitayama-survey-thurston-norm`: Kitayama (2022), A survey of the Thurston norm <https://arxiv.org/abs/2108.08645>
+- `klazar-identities-crossings-nestings`: Klazar, On identities concerning the numbers of crossings and nestings of two edges in matchings <https://arxiv.org/abs/math/0503012>
+- `klee-fundamental-group-balanced`: Klee, The fundamental group of balanced simplicial complexes and posets <https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i2r7/pdf>
+- `kleiman-picard-scheme`: Kleiman, The Picard scheme <https://arxiv.org/abs/math/0504020>
+- `kleiner-lott-notes-perelmans`: Kleiner, Lott (2006), Notes on Perelman's papers <https://arxiv.org/abs/math/0605667>
+- `kleshchev-infinite-dimensional-lie`: Kleshchev, Lectures on Infinite Dimensional Lie Algebras <https://darkwing.uoregon.edu/~klesh/teaching/IDLALN1.pdf>
+- `kleshchev-infinite-dimensional-lie-2`: Kleshchev, Lectures on Infinite Dimensional Lie Algebras <https://darkwing.uoregon.edu/~klesh/teaching/IDLALN3.pdf>
+- `klt-hf-hm-i`: Kutluhan, Lee, Taubes (2020), HF=HM, I: Heegaard Floer homology and Seiberg–Witten Floer homology <https://arxiv.org/abs/1007.1979>
+- `klug-arf-proper-link`: Klug (2021), A relative version of Rochlin's theorem <https://arxiv.org/abs/2011.12418>
+- `kmos-monopoles-lens-space-surgeries`: Kronheimer, Mrowka, Ozsváth, Szabó (2003), Monopoles and lens space surgeries <https://arxiv.org/abs/math/0310164>
+- `kmrs-domain-walls-between`: Koppen, Mulevicius, Runkel, Schweigert (2021), Domain walls between 3d phases of Reshetikhin-Turaev TQFTs <https://arxiv.org/abs/2105.04613>
+- `knudsen-mumford-projectivity-moduli`: Knudsen, Mumford (1976), The projectivity of the moduli space of stable curves I: Preliminaries on "det" and "Div" <https://www.mscand.dk/article/view/11642>
+- `koberda-santharoubane-quotients-surface-groups-homology`: Koberda, Santharoubane (2016), Quotients of surface groups and homology of finite covers via quantum representations <https://arxiv.org/abs/1510.00677>
+- `kock-elementary-remarks`: Kock (2005), Elementary remarks on units in monoidal categories <https://arxiv.org/abs/math/0507349>
+- `kock-frobenius-algebras-2d-tqft-notes`: Kock, Frobenius algebras and 2D topological quantum field theories (short version) <https://mat.uab.cat/~kock/TQFT/FS.pdf>
+- `kock-spivak-decomposition-space-slices`: Kock, Spivak, Decomposition-space slices are toposes <https://arxiv.org/abs/1807.06000>
+- `koda-naoe-shadows-acyclic-manifolds`: Koda, Naoe, Shadows of acyclic 4-manifolds with sphere boundary <https://arxiv.org/abs/1905.00809>
+- `koenig-kuperberg-reichardt-tv-codes`: König, Kuperberg, Reichardt (2010), Quantum computation with Turaev-Viro codes <https://arxiv.org/abs/1002.2816>
+- `kolb-quantum-symmetric-kac`: Kolb (2012), Quantum symmetric Kac-Moody pairs <https://arxiv.org/abs/1207.6036>
+- `kong-anyon-condensation-tensor`: Kong (2013), Anyon condensation and tensor categories <https://arxiv.org/abs/1307.8244>
+- `kong-zheng-center-functor-fully`: Kong, Zheng (2015), The center functor is fully faithful <https://arxiv.org/abs/1507.00503>
+- `kong-zheng-semisimple-separable-algebras`: Kong, Zheng, Semisimple and separable algebras in multi-fusion categories <https://arxiv.org/abs/1706.06904>
+- `kontogeorgis-paramantzoglou-differential-module-alexander`: Kontogeorgis, Paramantzoglou, A non-commutative differential module approach to Alexander modules <https://arxiv.org/abs/1904.06665>
+- `koornwinder-compact-quantum-groups`: Koornwinder, General compact quantum groups, a tutorial <https://arxiv.org/abs/hep-th/9401114>
+- `koornwinder-special-functions-commuting`: Koornwinder, Special functions and q-commuting variables <https://arxiv.org/abs/q-alg/9608008>
+- `kopp-lagarias-ray-class-groups`: Kopp, Lagarias, Ray class groups and ray class fields for orders of number fields <https://arxiv.org/abs/2212.09177>
+- `korinman-decomposition-witten-representations`: Korinman, Decomposition of some Witten-Reshetikhin-Turaev Representations into Irreducible Factors <https://arxiv.org/abs/1406.4389>
+- `korinman-stated-skein-survey`: Korinman (2021), Stated skein algebras and their representations <https://arxiv.org/abs/2105.09563>
+- `korinman-unicity-reduced-stated`: Korinman (2021), Unicity for representations of reduced stated skein algebras <https://arxiv.org/abs/2001.00969>
+- `korkmaz-low-dimensional-homology`: Korkmaz (2003), Low-dimensional homology groups of mapping class groups: a survey <https://arxiv.org/abs/math/0307111>
+- `kotorii-mizusawa-implementation-habegger-lin`: Kotorii, Mizusawa (2026), Implementation of the Habegger--Lin decision algorithm <https://arxiv.org/abs/2605.04433>
+- `kotschwar-hamilton-gradient-estimate`: Kotschwar, Hamilton's gradient estimate for the heat kernel on complete manifolds <https://arxiv.org/abs/math/0701335>
+- `kottwitz-1992-jams`: Kottwitz (1992), Points on some Shimura varieties over finite fields <https://www.ams.org/journals/jams/1992-05-02/S0894-0347-1992-1124982-1/S0894-0347-1992-1124982-1.pdf>
+- `kowalski-expander-graphs`: Kowalski (2019), An introduction to expander graphs <https://people.math.ethz.ch/~kowalski/expander-graphs.pdf>
+- `kowalski-exponential-sums-definable`: Kowalski, Exponential sums over definable subsets of finite fields <https://arxiv.org/abs/math/0504316>
+- `koya-analogue-brumers-criterion`: Koya, An analogue of Brumer's criterion for hypercohomology groups and class formations <https://msp.org/pjm/2004/217-2/pjm-v217-n2-p05-p.pdf>
+- `kraft-procesi-classical-invariant`: Kraft, Procesi (1996), Classical Invariant Theory, A Primer <https://dmi.unibas.ch/fileadmin/user_upload/dmi/Personen/Kraft_Hanspeter/Classical_Invariant_Theory.pdf>
+- `krajczok-symmetry-eigenvalues`: Krajczok, Symmetry of eigenvalues of operators associated with representations of compact quantum groups <https://arxiv.org/abs/1803.05658>
+- `kranhold-configuration-spaces-clusters`: Kranhold, Configuration spaces of clusters as E_d-algebras <https://arxiv.org/abs/2104.02729>
+- `krause-localization-triangulated-categories`: Krause, Localization theory for triangulated categories <https://arxiv.org/abs/0806.1324>
+- `kriegl-michor-convenient-setting`: Kriegl, Michor (1997), The convenient setting of global analysis <https://www.mat.univie.ac.at/~michor/apbook.pdf>
+- `kronheimer-mrowka-dehn-surgery-fundamental`: Kronheimer, Mrowka (2003), Dehn surgery, the fundamental group and SU(2) <https://arxiv.org/abs/math/0312322>
+- `kronheimer-mrowka-instanton-floer-homology`: Kronheimer, Mrowka (2009), Instanton Floer homology and the Alexander polynomial <https://arxiv.org/abs/0907.4639>
+- `kronheimer-mrowka-knots-sutures-excision`: Kronheimer, Mrowka (2008), Knots, sutures and excision <https://arxiv.org/abs/0807.4891>
+- `kronheimer-mrowka-tait-colorings-instanton`: Kronheimer, Mrowka (2015), Tait colorings, and an instanton homology for webs and foams <https://arxiv.org/abs/1508.07205>
+- `kronheimer-mrowka-unknot-detector`: Kronheimer, Mrowka (2011), Khovanov homology is an unknot-detector <https://arxiv.org/abs/1005.4346>
+- `kronholm-equivariant-cohomology-rotation`: Kronholm, On the equivariant cohomology of rotation groups and Stiefel manifolds <https://arxiv.org/abs/1107.5865>
+- `krss-knots-quivers-correspondence`: Kucharski, Reineke, Stosic, Su{\l}kowski (2017), Knots-quivers correspondence <https://arxiv.org/abs/1707.04017>
+- `krushkal-surgery-involutions`: Krushkal, Surgery and involutions on 4-manifolds <https://arxiv.org/abs/math/0505394>
+- `krushkal-teichner-alexander-duality-gropes`: Krushkal, Teichner, Alexander duality, gropes and link homotopy <https://arxiv.org/abs/math/9705222>
+- `ksz-higher-frobenius-schur-indicators`: Kashina, Sommerhäuser, Zhu (2006), On higher Frobenius–Schur indicators <https://arxiv.org/abs/math/0311199>
+- `kubert-universal-ordinary`: Kubert (1979), The universal ordinary distribution <https://www.numdam.org/item/10.24033/bsmf.1891.pdf>
+- `kubica-lefschetz-complexes`: Kubica, Mrozek, Lefschetz Complexes as Finite Topological Spaces <https://arxiv.org/abs/1903.05934>
+- `kubota-quasi-isomorphism-grid`: Kubota, Quasi-isomorphism of grid chain complexes for a connected sum of knots <https://arxiv.org/abs/2312.02610>
+- `kuhlmann-the-defect`: Kuhlmann, The defect <https://arxiv.org/abs/1004.2135>
+- `kulikov-alexander-modules-irreducible`: Kulikov, Alexander modules of irreducible $C$-groups <https://arxiv.org/abs/math/0603165>
+- `kull-molnar-zohar-cirac-matrix-product-states`: Kull, Molnar, Zohar, Cirac, Classification of Matrix Product States with a Local (Gauge) Symmetry <https://arxiv.org/abs/1708.00362>
+- `kuno-meyer-functions-signatures`: Kuno, Meyer functions and the signatures of fibered 4-manifolds <https://arxiv.org/abs/1204.1701>
+- `kuno-sato-meyer-function`: Kuno, Sato, The Meyer function on the handlebody group <https://arxiv.org/abs/1904.00203>
+- `kuperberg-noninvolutory-hopf`: Kuperberg (1997), Non-involutory Hopf algebras and 3-manifold invariants <https://arxiv.org/abs/q-alg/9712047>
+- `kuperberg-spiders`: Kuperberg (1996), Spiders for rank 2 Lie algebras <https://arxiv.org/abs/q-alg/9712003>
+- `kuperberg-thurston-perturbative-3-manifold`: Kuperberg, Thurston (1999), Perturbative 3-manifold invariants by cut-and-paste topology <https://arxiv.org/abs/math/9912167>
+- `kuperberg-what-is-a-virtual-link`: Kuperberg (2002), What is a virtual link? <https://arxiv.org/abs/math/0208039>
+- `kwasik-sun-local-coefficients-revisited`: Kwasik, Sun, Local Coefficients Revisited <https://arxiv.org/abs/1801.01148>
+- `kwon-homfly-polynomial`: Kwon, On the HOMFLY polynomial of 4-plat presentations of knots <https://arxiv.org/abs/1309.5052>
+- `kycia-poincare-lemma`: Kycia, The Poincare lemma, antiexact forms, and fermionic quantum harmonic oscillator <https://arxiv.org/abs/1908.02349>
+- `lack-icons`: Lack (2007), Icons <https://arxiv.org/html/0711.4657.pdf>
+- `lackenby-algorithms-3-manifold-theory`: Lackenby (2020), Algorithms in 3-manifold theory <https://arxiv.org/abs/2002.02179>
+- `lackenby-certification-knottedness`: Lackenby (2016), The efficient certification of knottedness and Thurston norm <https://arxiv.org/abs/1604.00290>
+- `lackenby-polynomial-reidemeister`: Lackenby (2013), A polynomial upper bound on Reidemeister moves <https://arxiv.org/abs/1302.0180>
+- `lackenby-topology-and-groups`: Lackenby, Topology and Groups <https://people.maths.ox.ac.uk/lackenby/tg11o17.pdf>
+- `lackenby-topology-groups`: Lackenby, Topology and Groups <https://people.maths.ox.ac.uk/lackenby/tg050908.pdf>
+- `lafforgue-v-chtoucas`†: V. Lafforgue (2018), Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale <https://arxiv.org/abs/1209.5352>
+- `lamm-malchiodi-micallef-limits-harmonic-maps`: Lamm, Malchiodi, Micallef, Limits of $\alpha$-harmonic maps <https://arxiv.org/abs/1508.00976>
+- `lan-kong-wen-modular-extensions`: Lan, Kong, Wen (2016), Modular extensions of unitary braided fusion categories and 2+1D topological/SPT orders with symmetries <https://arxiv.org/abs/1602.05936>
+- `landsman-lecture-notes-algebras`: Landsman, Lecture notes on C*-algebras, Hilbert C*-modules, and quantum mechanics <https://arxiv.org/abs/math-ph/9807030>
+- `larsen-wang-density-so-3`: Larsen, Wang (2004), Density of the SO(3) TQFT representation of mapping class groups <https://arxiv.org/abs/math/0408161>
+- `lassonde-splittings-groups`: Lassonde, Splittings of Non-Finitely Generated Groups <https://arxiv.org/abs/1105.5478>
+- `laszlo-sorger-line-bundles`: Laszlo, Sorger, The line bundles on the moduli of parabolic G-bundles over curves and their sections <https://arxiv.org/abs/alg-geom/9507002>
+- `lauda-categorification-quantum-sl2`: Lauda (2010), A categorification of quantum sl(2) <https://arxiv.org/abs/0803.3652>
+- `lauda-intro-diagrammatic-sl2`: Lauda (2012), An introduction to diagrammatic algebra and categorified quantum sl_2 <https://arxiv.org/abs/1106.2128>
+- `lauda-pfeiffer-open-closed-strings`: Lauda, Pfeiffer (2008), Open-closed strings: two-dimensional extended TQFTs and Frobenius algebras <https://arxiv.org/abs/math/0510664>
+- `lauda-vazirani-crystals`: Lauda, Vazirani (2009), Crystals from categorified quantum groups <https://arxiv.org/abs/0909.1810>
+- `laudenbach-reidemeister-singer-theorem`: Laudenbach, A proof of Reidemeister-Singer's theorem by Cerf's methods <https://arxiv.org/abs/1202.1130>
+- `laugwitz-relative-monoidal`: Laugwitz (2018), The relative monoidal center and tensor products of monoidal categories <https://arxiv.org/abs/1803.04403>
+- `laumon-1987-fourier-weil`†: Laumon (1987), Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de Weil <https://www.numdam.org/article/PMIHES_1987__65__131_0.pdf>
+- `laumon-transformation-fourier-generalisee`: Laumon, Transformation de Fourier generalisee <https://arxiv.org/abs/alg-geom/9603004>
+- `launois-automorphisms-quantum-matrices`: Launois, Lenagan, Automorphisms of quantum matrices <https://arxiv.org/abs/1112.2883>
+- `lauve-reutenauer-rational-series-free`: Lauve, Reutenauer, Rational series in the free group and the Connes operator <https://arxiv.org/abs/1806.03540>
+- `lauve-taft-left-quantum-groups`: Lauve, Taft (2009), A class of left quantum groups modeled after SL_q(n) <https://arxiv.org/abs/0908.3718>
+- `lawson-bousfield-localization`: Lawson, An introduction to Bousfield localization <https://arxiv.org/abs/2002.03888>
+- `lawson-lipshitz-sarkar-burnside`: Lawson, Lipshitz, Sarkar (2015), Khovanov homotopy type, Burnside category, and products <https://arxiv.org/abs/1505.00213>
+- `lazarev-cohomology-theories`: Lazarev, Cohomology theories for highly structured ring spectra <https://arxiv.org/abs/math/0211275>
+- `lazaroiu-open-closed-tft-2d`: Lazaroiu (2001), On the structure of open-closed topological field theory in two dimensions <https://arxiv.org/abs/hep-th/0010269>
+- `ldh-homfly-polynomial-links`: Liu, Diao, Hetyei (2016), The HOMFLY Polynomial of Links in Closed Braid Form <https://arxiv.org/abs/1604.06127>
+- `le-colored-jones-a-polynomial`: Lê (2004), The colored Jones polynomial and the A-polynomial of knots <https://arxiv.org/abs/math/0407521>
+- `le-murakami-ohtsuki`: Le, Murakami, Ohtsuki (1998), On a universal perturbative invariant of 3-manifolds <https://arxiv.org/abs/q-alg/9512002>
+- `le-murakami-universal-vk`: Le, Murakami (1996), The universal Vassiliev-Kontsevich invariant for framed oriented links <https://www.numdam.org/item/CM_1996__102_1_41_0.pdf>
+- `le-murakami-universal-vk-arxiv`: Le, Murakami (1994), The universal Vassiliev-Kontsevich invariant for framed oriented links <https://arxiv.org/abs/hep-th/9401016>
+- `le-perturbative-psun-invariants`: Le, On Perturbative PSU(n) Invariants of Rational Homology 3-Spheres <https://arxiv.org/abs/math/9802032>
+- `le-quantum-invariants-integrality`: Lê, Quantum invariants of 3-manifolds: integrality, splitting, and perturbative expansion <https://arxiv.org/abs/math/0004099>
+- `le-quantum-teichmuller-trace-map`: Le (2019), Quantum Teichmuller spaces and quantum trace map <https://arxiv.org/abs/1511.06054>
+- `le-roots-of-unity`: Le (2015), On Kauffman bracket skein modules at roots of unity <https://arxiv.org/abs/1312.3705>
+- `le-sikora-stated-skein-modules`: Lê, Sikora, Stated SL(n)-Skein Modules and Algebras <https://arxiv.org/abs/2201.00045>
+- `le-tran-aj-conjecture`: Lê, Tran (2011), On the AJ conjecture for knots <https://arxiv.org/abs/1111.5258>
+- `le-triangular`: Le (2018), Triangular decomposition of skein algebras <https://arxiv.org/abs/1609.04987>
+- `le-yu-quantum-traces-sl`: Lê, Yu (2023), Quantum traces for SL_n-skein algebras <https://arxiv.org/abs/2303.08082>
+- `lebl-cultivating-complex-analysis`: Lebl, Guide to Cultivating Complex Analysis <https://www.jirka.org/ca/ca.pdf>
+- `lebl-tasty-bits`: Lebl, Tasty Bits of Several Complex Variables <https://www.jirka.org/scv/scv.pdf>
+- `leduc-ram-ribbon-hopf`: Leduc, Ram (1997), A ribbon Hopf algebra approach to the irreducible representations of centralizer algebras: the Brauer, Birman-Wenzl, and type A Iwahori-Hecke algebras <https://math.soimeme.org/~arunram/Preprints/ARHAATTIROCAQuasitriangularHopfAlgebrasRibbonHopfAlgebrasAndQuantumGroups.html>
+- `lee-endomorphism-khovanov`: Lee (2005), An endomorphism of the Khovanov invariant <https://arxiv.org/abs/math/0210213>
+- `lee-li-floer-homologies`: Lee, Li, Floer homologies for Lagrangian intersections and instantons <https://arxiv.org/abs/math/9506221>
+- `lee-marquis-discrete-coxeter-groups`: Lee, Marquis, Discrete Coxeter groups <https://arxiv.org/abs/2109.06758>
+- `lee-rational-concordance-double`: Lee, Rational concordance of double twist knots <https://arxiv.org/abs/2504.07636>
+- `lee-reidemeister-torsion-floer-novikov`: Lee, Reidemeister Torsion in Floer-Novikov Theory and Counting Pseudo-holomorphic Tori, II <https://arxiv.org/abs/math/0505013>
+- `lehrer-zhang-brauer-category-invariant`: Lehrer, Zhang, The Brauer Category and Invariant Theory <https://arxiv.org/abs/1207.5889>
+- `leinster-basic-category-theory`: Leinster, Basic Category Theory <https://arxiv.org/abs/1612.09375>
+- `lenstra-algorithms-algebraic-number`: Lenstra, Algorithms in algebraic number theory <https://arxiv.org/abs/math/9204234>
+- `lenstra-algorithms-ant-bams`: Lenstra (1992), Algorithms in algebraic number theory <https://www.ams.org/journals/bull/1992-26-02/S0273-0979-1992-00284-7/S0273-0979-1992-00284-7.pdf>
+- `lenstra-factoring-integers`: Lenstra (1987), Factoring integers with elliptic curves <https://scholarlypublications.universiteitleiden.nl/access/item:2717764/view>
+- `lenstra-galois-theory-schemes`: Lenstra, Galois theory for schemes <https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1985b/GSchemes.pdf>
+- `lenstra-solving-pell`: Lenstra (2002), Solving the Pell equation <https://www.ams.org/notices/200202/fea-lenstra.pdf>
+- `lentner-frobenius-homomorphism-lusztig`: Lentner (2014), A Frobenius homomorphism for Lusztig's quantum groups over arbitrary roots of unity <https://arxiv.org/abs/1406.0865>
+- `lentner-mierach-schweigert-sommerhaeuser-hochschild-cohomology-modular`: Lentner, Mierach, Schweigert, Sommerhäuser, Hochschild Cohomology, Modular Tensor Categories, and Mapping Class Groups <https://arxiv.org/abs/2003.06527>
+- `lenz-global-homotopy-theory`: Lenz, G-global homotopy theory and algebraic K-theory <https://arxiv.org/abs/2012.12676>
+- `lerbet-motivic-stable-cohomotopy`: Lerbet, Motivic stable cohomotopy and unimodular rows <https://arxiv.org/abs/2206.11688>
+- `lescop-invariants-links`: Lescop (2020), Invariants of links and 3-manifolds from graph configurations <https://arxiv.org/abs/2001.09929>
+- `lescop-uniqueness-kontsevich`: Lescop (2000), About the uniqueness of the Kontsevich integral <https://arxiv.org/abs/math/0004094>
+- `leverrier-zemor-quantum-tanner`: Leverrier, Zémor (2022), Quantum Tanner codes <https://arxiv.org/abs/2202.13641>
+- `levin-wen-detecting-topological-order`: Levin, Wen (2005), Detecting topological order in a ground state wave function <https://arxiv.org/abs/cond-mat/0510613>
+- `levine-zemke-khovanov-homology-ribbon`: Levine, Zemke (2019), Khovanov homology and ribbon concordances <https://arxiv.org/abs/1903.01546>
+- `li-huerta-local-fields-measures`: Li-Huerta, Local Fields and Their Measures (Math 99r slides, 24 Sep 2020) <https://math.mit.edu/~sdlh/math99r_f20/09_24.pdf>
+- `libedinsky-gentle-intro-soergel`: Libedinsky (2017), Gentle introduction to Soergel bimodules I: The basics <https://arxiv.org/abs/1702.00039>
+- `licht-constructing-collars-paracompact`: Licht, Constructing collars in paracompact Hausdorff spaces and Lipschitz estimates <https://arxiv.org/abs/2308.12365>
+- `lickorish-millett-polynomial-invariant`: Lickorish, Millett (1987), A polynomial invariant of oriented links <https://web.math.ucsb.edu/~millett/Papers/1987Millett9LickorishTopology.pdf>
+- `lickorish-simplicial-moves-complexes`: Lickorish, Simplicial moves on complexes and manifolds <https://arxiv.org/abs/math/9911256>
+- `lidman-manolescu-equivalence-seiberg-witten`: Lidman, Manolescu, The equivalence of two Seiberg-Witten Floer homologies <https://arxiv.org/abs/1603.00582>
+- `lieberum-vassiliev-not-from-semisimple`: Lieberum (1999), On Vassiliev invariants not coming from semisimple Lie algebras <https://arxiv.org/abs/q-alg/9706005>
+- `liedtke-algebraic-surfaces`: Liedtke, Algebraic Surfaces in Positive Characteristic <https://arxiv.org/abs/0912.4291>
+- `liedtke-supersingular-k3-surfaces`: Liedtke, Lectures on Supersingular K3 Surfaces and the Crystalline Torelli Theorem <https://arxiv.org/abs/1403.2538>
+- `lienkaemper-combinatorial-geometry-neural`: Lienkaemper, Combinatorial geometry of neural codes, neural data analysis, and neural networks <https://arxiv.org/abs/2209.07583>
+- `lima-filho-schenck-holonomy-lie-algebras`: Lima-Filho, Schenck (2009), Holonomy Lie algebras and the LCS formula for subarrangements of A_n <https://arxiv.org/abs/0901.0256>
+- `lin-morse-bott-approach`: Lin, A Morse-Bott approach to monopole Floer homology and the Triangulation conjecture <https://arxiv.org/abs/1404.4561>
+- `lin-wang-random-walk`: Lin, Wang (2001), Random walk on knot diagrams, colored Jones polynomial and Ihara–Selberg zeta function <https://arxiv.org/abs/math/9812039>
+- `lin-wang-xu-kervaire-invariant`: Lin, Wang, Xu (2024), On the last Kervaire invariant problem <https://arxiv.org/abs/2412.10879>
+- `linchenko-montgomery-frobenius-schur-theorem-hopf`: Linchenko, Montgomery (2000), A Frobenius–Schur theorem for Hopf algebras <https://arxiv.org/abs/math/0004097>
+- `lind-diagram-spaces-spectra`: Lind, Diagram spaces, diagram spectra, and spectra of units <https://arxiv.org/abs/0908.1092>
+- `links-gould-zhang-twisting-invariance-link`: Links, Gould, Zhang, Twisting invariance of link polynomials derived from ribbon quasi-Hopf algebras <https://arxiv.org/abs/math/9904069>
+- `lipshitz-sarkar-khovanov-homology-detects`: Lipshitz, Sarkar (2019), Khovanov homology detects split links <https://arxiv.org/abs/1910.04246>
+- `lipshitz-sarkar-khovanov-homotopy-type`: Lipshitz, Sarkar (2011), A Khovanov stable homotopy type <https://arxiv.org/abs/1112.3932>
+- `lipshitz-sarkar-steenrod-square`: Lipshitz, Sarkar (2012), A Steenrod square on Khovanov homology <https://arxiv.org/abs/1204.5776>
+- `lisca-lens-spaces-rational`: Lisca (2007), Lens spaces, rational balls and the ribbon conjecture <https://msp.org/gt/2007/11-1/gt-v11-n1-p07-s.pdf>
+- `lischka-generalised-6j-symbols`: Lischka, Generalised 6j symbols over the category of $G$-graded vector spaces <https://arxiv.org/abs/2409.09055>
+- `liu-moduli-j-holomorphic-curves`: Liu, Moduli of J-holomorphic curves with Lagrangian boundary conditions and open Gromov-Witten invariants for an S^1-equivariant pair <https://arxiv.org/abs/math/0210257>
+- `liu-peng-proof-labastida-marino`: Liu, Peng (2007), Proof of the Labastida-Marino-Ooguri-Vafa Conjecture <https://arxiv.org/abs/0704.1526>
+- `liu-presentations-galois-groups`: Liu, Presentations of Galois groups of maximal extensions with restricted ramification <https://arxiv.org/abs/2005.07329>
+- `liu-quantum-teichmuller-noncommutative`: Liu (2009), The quantum Teichmüller space as a noncommutative algebraic object <https://arxiv.org/abs/math/0408361>
+- `liu-tong-neron-models`: Liu, Tong, N\'eron models of algebraic curves <https://arxiv.org/abs/1312.4822>
+- `livingston-algebraic-concordance-order`: Livingston, The algebraic concordance order of a knot <https://arxiv.org/abs/0806.3068>
+- `livingston-survey-knot-concordance`: Livingston (2003), A survey of classical knot concordance <https://arxiv.org/abs/math/0307077>
+- `lkw-classification-3-1d`: Lan, Kong, Wen (2018), Classification of (3+1)D bosonic topological orders: the case when pointlike excitations are all bosons <https://arxiv.org/abs/1704.04221>
+- `lllz-mathematical-theory-topological`: Li, Liu, Liu, Zhou (2009), A mathematical theory of the topological vertex <https://arxiv.org/abs/math/0408426>
+- `lms-equivariant-stable`: Lewis, May, Steinberger (1986), Equivariant Stable Homotopy Theory <https://www.math.uchicago.edu/~may/BOOKS/equi.pdf>
+- `lmv-knots-links-branes`: Labastida, Mariño, Vafa (2000), Knots, links and branes at large N <https://arxiv.org/abs/hep-th/0010102v1>
+- `loday-vallette-algebraic-operads`: Loday, Vallette (2012), Algebraic Operads <https://www.math.univ-paris13.fr/~vallette/Operads.pdf>
+- `loeh-group-bounded-cohomology`: Löh, Group Cohomology & Bounded Cohomology <https://www.uni-regensburg.de/Fakultaeten/nat_Fak_I/loeh/teaching/topologie3_ws0910/prelim.pdf>
+- `lomonaco-kauffman-quantum-knots`: Lomonaco, Kauffman (2008), Quantum knots and mosaics <https://arxiv.org/abs/0805.0339>
+- `longo-duality-hopf`: Longo (1994), A duality for Hopf algebras and for subfactors I <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-159/issue-1/A-duality-for-Hopf-algebras-and-for-subfactors-I/cmp/1104254494.pdf>
+- `longo-index-subfactors`: Longo (1989), Index of subfactors and statistics of quantum fields I <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-126/issue-2/Index-of-subfactors-and-statistics-of-quantum-fields-I/cmp/1104179850.full>
+- `looijenga-riemann-surfaces`: Looijenga, Riemann Surfaces (2007 course notes) <https://www.staff.science.uu.nl/~looij101/riemannsurfaces.pdf>
+- `loos-neher-locally-finite-root`: Loos, Neher, Locally finite root systems <https://mysite.science.uottawa.ca/neher/Papers/2004LocallyFiniteRootSystems.pdf>
+- `lopez-neumann-van-der-veen-plumbing-multiplicative-function`: López Neumann, van der Veen, A plumbing-multiplicative function from the Links-Gould invariant <https://arxiv.org/abs/2502.12899>
+- `loregian-coend-calculus`: Loregian, Coend calculus <https://arxiv.org/abs/1501.02503>
+- `loregian-riehl-categorical-notions-fibration`: Loregian, Riehl, Categorical notions of fibration <https://arxiv.org/abs/1806.06129>
+- `lorensen-oinert-rank-condition`: Lorensen, Öinert, The rank condition and strong rank conditions for Ore extensions <https://arxiv.org/abs/2505.21030>
+- `losev-lecture-representation-theory`: Losev, Lecture 3: Representation theory of SL2(C) and sl2(C) <https://gauss.math.yale.edu/~il282/RT/RT3.pdf>
+- `lot-bordered-heegaard-floer`: Lipshitz, Ozsvath, Thurston (2008), Bordered Heegaard Floer homology: Invariance and pairing <https://arxiv.org/abs/0810.0687>
+- `lqr-khovanov-homology-skew`: Lauda, Queffelec, Rose (2012), Khovanov homology is a skew Howe 2-representation of categorified quantum sl(m) <https://arxiv.org/abs/1212.6076>
+- `lu-yang-sharp-hardy-sobolev`: Lu, Yang, Sharp Hardy-Sobolev-Maz'ya, Adams and Hardy-Adams inequalities on the Siegel domains and complex hyperbolic spaces <https://arxiv.org/abs/2106.02103>
+- `lueck-basic-surgery-theory`: Lück, A Basic Introduction to Surgery Theory <https://him-lueck.uni-bonn.de/data/ictp.pdf>
+- `lukac-idempotents-hecke-algebra`: Lukac (2005), Idempotents of the Hecke algebra become Schur functions in the skein of the annulus <https://arxiv.org/abs/math/0110119>
+- `lupton-scott-simplicial-loop-space`: Lupton, Scott, The Simplicial Loop Space of a Simplicial Complex <https://arxiv.org/abs/2504.11223>
+- `lurie-classification-tft-cobordism-hypothesis`: Lurie (2009) <https://arxiv.org/abs/0905.0465>
+- `lurie-dag-x`: Lurie (2011), Derived Algebraic Geometry X: Formal Moduli Problems <https://people.math.harvard.edu/~lurie/papers/DAG-X.pdf>
+- `lurie-derived-algebraic`: Lurie (2004), Derived algebraic geometry <https://people.math.harvard.edu/~lurie/papers/DAG.pdf>
+- `lurie-ec1`: Lurie (2018), Elliptic Cohomology I: Spectral Abelian Varieties <https://www.math.ias.edu/~lurie/papers/Elliptic-I.pdf>
+- `lurie-ec2`: Lurie (2018), Elliptic Cohomology II: Orientations <https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf>
+- `lurie-ec3`: Lurie (2019), Elliptic Cohomology III: Tempered Cohomology <https://www.math.ias.edu/~lurie/papers/Elliptic-III-Tempered.pdf>
+- `lurie-elliptic-survey`: Lurie (2009), A Survey of Elliptic Cohomology <https://www.math.ias.edu/~lurie/papers/survey.pdf>
+- `lurie-existence-triangulations`: Lurie, Existence of Triangulations <https://www.math.ias.edu/%7Elurie/937notes/937Lecture4.pdf>
+- `lurie-formal-groups`: Lurie, Math 205, Lecture 23: Formal groups <https://www.math.ias.edu/%7Elurie/205notes/Lecture23-Logarithm.pdf>
+- `lurie-ha`: Lurie (2017), Higher Algebra <https://www.math.ias.edu/~lurie/papers/HA.pdf>
+- `lurie-higher-topos-theory`: Lurie, Higher Topos Theory <https://arxiv.org/abs/math/0608040>
+- `lurie-htt`: Lurie (2009), Higher Topos Theory <https://www.math.ias.edu/~lurie/papers/HTT.pdf>
+- `lurie-kerodon`: Lurie, Kerodon <https://kerodon.net>
+- `lurie-piecewise-linear-topology`: Lurie, Piecewise Linear Topology (Lecture 2), 18.937 notes <https://www.math.ias.edu/%7Elurie/937notes/937Lecture2.pdf>
+- `lurie-sag`†: Lurie, Spectral Algebraic Geometry <https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf>
+- `lurie-whitehead-triangulations`: Lurie, Whitehead Triangulations (18.937 lecture notes, Lecture 3) <https://www.math.ias.edu/%7Elurie/937notes/937Lecture3.pdf>
+- `lusztig-asterisque-101-q-analog`: Lusztig (1983), Singularities, character formulas, and a q-analog of weight multiplicities <https://www.numdam.org/item/AST_1983__101-102__208_0.pdf>
+- `lusztig-hecke-unequal-parameters`: Lusztig (2003), Hecke algebras with unequal parameters <https://arxiv.org/abs/math/0208154>
+- `lysenok-myasnikov-polynomial-bound-solutions`: Lysenok, Myasnikov, A polynomial bound on solutions of quadratic equations in free groups <https://arxiv.org/abs/1107.1707>
+- `lyubashenko-invariants-mcg`: Lyubashenko (1995), Invariants of 3-manifolds and projective representations of mapping class groups via quantum groups at roots of unity <https://arxiv.org/abs/hep-th/9405167>
+- `lyubich-conformal-geometry-dynamics`: Lyubich, Conformal Geometry and Dynamics of Quadratic Polynomials, vol I-II <https://www.math.stonybrook.edu/~mlyubich/book.pdf>
+- `macasieb-petersen-van-luijk-character-varieties`: Macasieb, Petersen, van Luijk (2009), On character varieties of two-bridge knot groups <https://arxiv.org/abs/0902.2195>
+- `madsen-weiss-stable-moduli`: Madsen, Weiss (2002), The stable moduli space of Riemann surfaces: Mumford's conjecture <https://arxiv.org/abs/math/0212321v2>
+- `maes-van-daele-compact-quantum-groups`: Maes, Van Daele, Notes on Compact Quantum Groups <https://arxiv.org/abs/math/9803122>
+- `maity-stability-riemannian-curvature`: Maity, On the stability of L^p-norms of Riemannian curvature at rank one symmetric spaces <https://arxiv.org/abs/1408.1989>
+- `makkai-first-order-logic`: Makkai, First Order Logic with Dependent Sorts, with Applications to Category Theory <https://www.math.mcgill.ca/makkai/folds/foldsinpdf/FOLDS.pdf>
+- `makkai-rosicky-vokrinek-fat-small-object`: Makkai, Rosický, Vokřínek, On a fat small object argument <https://arxiv.org/abs/1304.6974>
+- `malacarne-woronowicz-tannaka-krein`: Malacarne, Woronowicz's Tannaka-Krein duality and free orthogonal quantum groups <https://arxiv.org/abs/1602.04807>
+- `malkiewich-spectra-stable-homotopy`: Malkiewich, Spectra and stable homotopy theory (draft, 8 Aug 2023) <https://people.math.binghamton.edu/malkiewich/spectra_book_draft.pdf>
+- `malle-spaeth-characters-odd-degree`: Malle, Späth, Characters of odd degree <https://arxiv.org/abs/1506.07690>
+- `malle-spath-odd-degree`†: Malle, Späth (2016), Characters of odd degree of groups of Lie type <https://arxiv.org/abs/1506.07690>
+- `maloni-palesi-tan-character-variety`: Maloni, Palesi, Tan (2013), On the character variety of the four-holed sphere <https://arxiv.org/abs/1304.5770>
+- `mandel-qin-bracelets-bases`: Mandel, Qin (2023), Bracelets bases are theta bases <https://arxiv.org/abs/2301.11101>
+- `mandel-scattering-diagrams`: Mandel (2015), Scattering diagrams, theta functions, and refined tropical curve counts <https://arxiv.org/abs/1503.06183>
+- `mandell-inverse-k-theory`: Mandell, An Inverse K-Theory Functor <https://arxiv.org/abs/1002.3622>
+- `mandell-may-equivariant-orthogonal`: Mandell, May (2002), Equivariant orthogonal spectra and S-modules <https://www.math.uchicago.edu/~may/PAPERS/MMMFinal.pdf>
+- `mandell-operads-operadic-algebras`: Mandell, Operads and Operadic Algebras in Homotopy Theory <https://arxiv.org/abs/1912.13047>
+- `manion-decategorification-bordered`: Manion (2016), On the decategorification of Ozsváth and Szabó's bordered theory for knot Floer homology <https://arxiv.org/abs/1611.08001>
+- `manning-wang-cohomology-bowditch-boundary`: Manning, Wang, Cohomology and the Bowditch Boundary <https://arxiv.org/abs/1806.07074>
+- `manolescu-marengon-knight-move-conjecture`: Manolescu, Marengon (2018), The Knight Move Conjecture is false <https://arxiv.org/abs/1809.09769>
+- `manolescu-ozsvath-khovanov-knot-floer`: Manolescu, Ozsváth (2008), On the Khovanov and knot Floer homologies of quasi-alternating links <https://arxiv.org/abs/0708.3249>
+- `manolescu-ozsvath-sarkar-combinatorial`: Manolescu, Ozsváth, Sarkar (2006), A combinatorial description of knot Floer homology <https://arxiv.org/abs/math/0607691>
+- `manton-rink-vortices-hyperbolic-surfaces`: Manton, Rink, Vortices on hyperbolic surfaces <https://arxiv.org/abs/0912.2058>
+- `marberg-coxeter-systems`: Marberg, MATH 6150F: Coxeter systems and Iwahori-Hecke algebras, Lecture 9 <https://www.math.hkust.edu.hk/~emarberg/teaching/2017/Math6150F/lectures/09_Math6150F_Spring2017.pdf>
+- `marche-santharoubane-asymptotics`: Marche, Santharoubane (2021), Asymptotics of quantum representations of surface groups <https://arxiv.org/abs/1607.00664>
+- `marche-sqrt-minus-one`: Marche (2011), The Kauffman skein algebra of a surface at sqrt(-1) <https://arxiv.org/abs/0802.0812>
+- `margalit-mccammond-geometric-presentations`: Margalit, McCammond, Geometric presentations for the pure braid group <https://arxiv.org/abs/math/0603204>
+- `margalit-winarski-birman-hilden-theory`: Margalit, Winarski (2017), The Birman-Hilden theory <https://arxiv.org/abs/1703.03448>
+- `margaux-passage-limit-cohomology`: Margaux, Passage to the limit in non-abelian Čech cohomology <https://www.math.uni-bielefeld.de/lag/man/279.pdf>
+- `marino-chern-simons-theory`: Marino (2002), Chern-Simons theory, matrix integrals, and perturbative three-manifold invariants <https://arxiv.org/abs/hep-th/0207096>
+- `mark-torsion-tqft-sw`: Mark (1999), Torsion, TQFT, and Seiberg–Witten invariants of 3-manifolds <https://arxiv.org/abs/math/9912147>
+- `martelli-geometric-topology`: Martelli, An Introduction to Geometric Topology <https://arxiv.org/abs/1610.02592>
+- `martelli-introduction-coxeter-polyhedra`: Martelli, An introduction to Coxeter polyhedra <https://arxiv.org/abs/2601.07552>
+- `martin-tsymbaliuk-two-parameter-quantum`: Martin, Tsymbaliuk, Two-Parameter Quantum Groups and $R$-Matrices: Classical Types <https://arxiv.org/abs/2407.01450>
+- `martin-van-kampen-proof`: Martin, Math 821 (Algebraic Topology) lecture notes: Van Kampen's Theorem — The Proof <https://jlmartin.ku.edu/courses/math821-S14/VanKampen.pdf>
+- `martinez-granado-thurston-curves-currents`: Martínez-Granado, Thurston, From curves to currents <https://arxiv.org/abs/2004.01550>
+- `masbaum-reid-all-finite-groups`: Masbaum, Reid (2011), All finite groups are involved in the Mapping Class Group <https://arxiv.org/abs/1106.4261>
+- `massuyeau-formal-descriptions-turaev`: Massuyeau (2015), Formal descriptions of Turaev's loop operations <https://arxiv.org/abs/1511.03974>
+- `massuyeau-mapping-class-groups`: Massuyeau, Lectures on mapping class groups, braid groups and formality <https://massuyea.perso.math.cnrs.fr/notes/formality.pdf>
+- `massuyeau-nichita-yang-baxter-operators`: Massuyeau, Nichita, Yang-Baxter operators arising from algebra structures and the Alexander polynomial of knots <https://arxiv.org/abs/math/0404010>
+- `massuyeau-spin-borromean-surgeries`: Massuyeau, Spin Borromean surgeries <https://arxiv.org/abs/math/0104065>
+- `masur-minsky-geometry-complex`: Masur, Minsky (1998), Geometry of the complex of curves II: Hierarchical structure <https://arxiv.org/abs/math/9807150>
+- `masur-minsky-geometry-complex-curves`: Masur, Minsky (1998), Geometry of the Complex of Curves I: Hyperbolicity <https://arxiv.org/abs/math/9804098>
+- `mathew-galois-group`: Mathew (2014), The Galois group of a stable homotopy theory <https://arxiv.org/abs/1404.2156>
+- `mathews-hyperbolic-meaning-inequality`: Mathews, The hyperbolic meaning of the Milnor-Wood inequality <https://arxiv.org/abs/1006.5403>
+- `mathews-spinors-horospheres`: Mathews, Spinors and horospheres <https://arxiv.org/abs/2308.09233>
+- `mathlib-homology-modelcategory-injective`: The mathlib Community, Mathlib.Algebra.Homology.ModelCategory.Injective <https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ModelCategory/Injective.html>
+- `matsusaka-shin-rademacher-symbols`: Matsusaka, Shin, Note on an explicit formula of Rademacher symbols for triangle groups <https://arxiv.org/abs/2409.12779>
+- `maulik-stable-pairs-homfly`: Maulik (2012), Stable pairs and the HOMFLY polynomial <https://arxiv.org/abs/1210.6323>
+- `maxim-homotopy-theory-applications`: Maxim, Lecture Notes on Homotopy Theory and Applications <https://people.math.wisc.edu/~lmaxim/754notes.pdf>
+- `maxim-math-752-topology`: Maxim, Math 752 Topology Lecture Notes <https://people.math.wisc.edu/~lmaxim/752notes.pdf>
+- `may-concise`: May (1999), A Concise Course in Algebraic Topology <https://www.math.uchicago.edu/~may/CONCISE/ConciseRevised.pdf>
+- `may-geometry-iterated-loop-spaces`: May (1972), The Geometry of Iterated Loop Spaces <https://www.math.uchicago.edu/~may/BOOKS/geom_iter.pdf>
+- `may-hopf-algebra-notes`: May, Hopf algebra notes <https://math.uchicago.edu/~may/TQFT/HopfAll.pdf>
+- `may-localization-completion`: May, Localization and completion <https://math.uchicago.edu/~may/REU2020/LocComp.pdf>
+- `may-operadic-tensor-products`: May, Operadic tensor products and smash products <https://www.math.uchicago.edu/~may/PAPERS/mayii.pdf>
+- `may-ponto-more-concise`: May, Ponto (2012), More Concise Algebraic Topology: Localization, Completion, and Model Categories
+- `may-primer-spectral-sequences`: May, A primer on spectral sequences <https://www.math.uchicago.edu/~may/MISC/SpecSeqPrimer.pdf>
+- `may-ring-spaces-spectra`: May, What precisely are $E_{\infty}$ ring spaces and $E_{\infty}$ ring spectra? <https://arxiv.org/abs/0903.2813>
+- `may-shulman-spectral-sequences-local`: May, Shulman, Spectral sequences for local coefficients <https://math.uchicago.edu/~may/PEOPLE/MEG/localcoeff-Mar17.pdf>
+- `may-sigurdsson-parametrized-homotopy-theory`: May, Sigurdsson, Parametrized homotopy theory <https://arxiv.org/abs/math/0411656>
+- `maynard-small-gaps`: Maynard (2013), Small gaps between primes <https://arxiv.org/abs/1311.4600>
+- `mazel-gee-universality-rezk`: Mazel-Gee (2015), The universality of the Rezk nerve <https://arxiv.org/abs/1510.03150>
+- `mazzeo-witten-nahm-pole-boundary`: Mazzeo, Witten (2013), The Nahm Pole Boundary Condition <https://arxiv.org/abs/1311.3167>
+- `mccallum-greenbergs-conjecture`: McCallum, Greenberg's conjecture and units in multiple Z_p-extensions <https://arxiv.org/abs/math/0007209>
+- `mcgovern-group-extensions`: McGovern, Math 505, Lecture 2-10: H^2 and group extensions <https://sites.math.washington.edu/~mcgovern/505%20pdf%202025/505.2-10.pdf>
+- `mckernan-linear-systems`: McKernan, Linear systems <https://mathweb.ucsd.edu/~jmckerna/Teaching/13-14/Spring/203C/l_8.pdf>
+- `mcmullen-alexander-polynomial`: McMullen (2002), The Alexander polynomial of a 3-manifold and the Thurston norm on cohomology <https://www.numdam.org/article/ASENS_2002_4_35_2_153_0.pdf>
+- `mcmullen-riemann-surfaces`: McMullen, Riemann Surfaces (Math 213b course notes) <https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf>
+- `meakin-szakacs-inverse-monoids-immersions`: Meakin, Szakács, Inverse monoids and immersions of $\Delta$-complexes <https://arxiv.org/abs/1709.03887>
+- `mebkhout-equivalence-categories`: Mebkhout (1984), Une équivalence de catégories <https://eudml.org/doc/89633>
+- `meier-zupan-bridge-trisections-knotted`: Meier, Zupan, Bridge trisections of knotted surfaces in $S^4$ <https://arxiv.org/abs/1507.08370>
+- `meilhan-borromean-casson`: Meilhan (2005), Borromean surgery formula for the Casson invariant <https://arxiv.org/abs/math/0509335>
+- `meilhan-linking-number-milnor`: Meilhan (2018), Linking number and Milnor invariants <https://arxiv.org/abs/1812.03319>
+- `meilhan-suzuki-universal-invariant-milnor`: Meilhan, Suzuki, The universal sl_2 invariant and Milnor invariants <https://arxiv.org/abs/1405.3062>
+- `mellit-homology-of-torus-knots`: Mellit (2017), Homology of torus knots <https://arxiv.org/abs/1704.07630>
+- `menasco-alternating-knots`: Menasco, Alternating Knots <https://arxiv.org/abs/1901.00582>
+- `michel-weber-kervaire-work-knots`: Michel, Weber, Michel Kervaire work on knots in higher dimensions <https://arxiv.org/abs/1409.0704>
+- `michor-topics-differential-geometry`: Michor, Topics in Differential Geometry <https://www.mat.univie.ac.at/~michor/dgbook.pdf>
+- `michor-topics-differential-geometry-2`: Michor, Topics in differential geometry <https://www.mat.univie.ac.at/michor/dgbook.pdf>
+- `mignard-schauenburg-modular-categories-are`: Mignard, Schauenburg (2017), Modular categories are not determined by their modular data <https://arxiv.org/abs/1708.02796>
+- `milicic-d-modules-lectures`†: Miličić, Lectures on Algebraic Theory of D-Modules <https://www.math.utah.edu/~milicic/Eprints/dmodules.pdf>
+- `milicic-lectures-algebraic-theory`: Miličić, Lectures on Algebraic Theory of D-Modules <https://www2.math.utah.edu/~milicic/Eprints/dmodules.pdf>
+- `milicic-localization-book`: Miličić, Localization and Representation Theory of Reductive Lie Groups <https://www.math.utah.edu/~milicic/Eprints/book.pdf>
+- `miller-lectures-algebraic-topology`: Miller, Lectures on Algebraic Topology <https://math.mit.edu/~hrm/papers/lectures-905-906.pdf>
+- `miller-nonabelian-cohomology-obstructions`: Miller, Nonabelian cohomology and obstructions, following Wojtkowiak <https://klein.mit.edu/~hrm/papers/obstructions.pdf>
+- `milman-milman-rotem-reciprocals-flowers-convexity`: Milman, Milman, Rotem, Reciprocals and Flowers in Convexity <https://arxiv.org/abs/1812.08709>
+- `milne-abelian-varieties`: Milne (2008), Abelian Varieties
+- `milne-adt`†: Milne (2006), Arithmetic Duality Theorems <https://www.jmilne.org/math/Books/ADTnot.pdf>
+- `milne-ant`†: Milne, Algebraic Number Theory (course notes)
+- `milne-cft`: Milne (2020), Class Field Theory
+- `milne-intro-shimura-varieties`: Milne (2005), Introduction to Shimura Varieties <https://www.jmilne.org/math/xnotes/svi.pdf>
+- `milne-jacobian-varieties`: Milne (1986), Jacobian Varieties <https://www.jmilne.org/math/xnotes/JVs.pdf>
+- `milne-lectures-etale-cohomology`: Milne (2013), Lectures on Étale Cohomology
+- `milne-modular-forms`: Milne (2017), Modular Functions and Modular Forms (Elliptic Modular Curves)
+- `milnor-dynamics-complex`: Milnor (1990), Dynamics in One Complex Variable <https://arxiv.org/abs/math/9201272>
+- `milnor-polylogarithms-hurwitz`: Milnor (1983), On polylogarithms, Hurwitz zeta functions, and the Kubert identities <https://www.e-periodica.ch/view/ens-001/1983/29/439>
+- `milnor-spin-structures`: Milnor (1963), Spin structures on manifolds <https://www.e-periodica.ch/view/ens-001/1963/9/66>
+- `milnor-stasheff`: Milnor, Stasheff (1974), Characteristic Classes <https://press.princeton.edu/books/paperback/9780691081229/characteristic-classes>
+- `mineyev-flows-joins`: Mineyev, Flows and joins of metric spaces <https://arxiv.org/abs/math/0503274>
+- `mirkovic-vilonen-geometric-satake`†: Mirković, Vilonen (2007), Geometric Langlands duality and representations of algebraic groups over commutative rings <https://arxiv.org/abs/math/0401222>
+- `mmss-diagram-spectra`: Mandell, May, Schwede, Shipley (2001), Model Categories of Diagram Spectra <https://www.math.uchicago.edu/~may/PAPERS/mmssLMSDec30.pdf>
+- `mnev-lecture-notes-torsions`: Mnev, Lecture notes on torsions <https://arxiv.org/abs/1406.3705>
+- `mnev-lectures-batalin-vilkovisky`: Mnev, Lectures on Batalin-Vilkovisky formalism and its applications in topological quantum field theory <https://arxiv.org/abs/1707.08096>
+- `mochizuki-calculations-cohomology`: Mochizuki (2003), Some calculations of cohomology groups of finite Alexander quandles <https://www.sciencedirect.com/science/article/pii/S0022404902003237>
+- `moerdijk-orbifolds-groupoids`: Moerdijk (2002), Orbifolds as groupoids: an introduction <https://arxiv.org/abs/math/0203100>
+- `moffatt-aarhus-integral-mu`: Moffatt (2005), The Aarhus integral and the mu-invariants <https://arxiv.org/abs/math/0511435>
+- `moffatt-unsigned-state-models`: Moffatt, Unsigned state models for the Jones polynomial <https://arxiv.org/abs/0710.4152>
+- `moldenhauer-rosenberger-cryptosystems-using-automorphisms`: Moldenhauer, Rosenberger, Cryptosystems Using Automorphisms of Finitely Generated Free Groups <https://arxiv.org/abs/1603.02328>
+- `moller-fundamental-group-covering`: Møller, The fundamental group and covering spaces <https://arxiv.org/abs/1106.5650>
+- `moller-singular-chains-alexander`: Møller, From singular chains to Alexander Duality <https://web.math.ku.dk/~moller/f03/algtop/notes/homology.pdf>
+- `mondello-topology-representation-spaces`: Mondello, Topology of representation spaces of surface groups in PSL(2,R) with assigned boundary monodromy and nonzero Euler number <https://arxiv.org/abs/1607.04634>
+- `monden-mapping-class-group`: Monden, The mapping class group of a punctured surface is generated by three elements <https://arxiv.org/abs/0810.0984>
+- `montessinos-algebraic-algorithms-vector`: Montessinos, Algebraic algorithms for vector bundles over curves <https://arxiv.org/abs/2403.09449>
+- `moon-wong-consequences-compatibility-skein`: Moon, Wong (2022), Consequences of the compatibility of skein algebra and cluster algebra on surfaces <https://arxiv.org/abs/2201.08833>
+- `moon-wong-roger-yang-skein`: Moon, Wong (2019), The Roger-Yang skein algebra and the decorated Teichmuller space <https://arxiv.org/abs/1909.03085>
+- `moop-gromov-witten-donaldson`: Maulik, Oblomkov, Okounkov, Pandharipande (2008), Gromov-Witten/Donaldson-Thomas correspondence for toric 3-folds <https://arxiv.org/abs/0809.3976>
+- `moore-segal-dbranes-ktheory-2d-tft`: Moore, Segal (2006), D-branes and K-theory in 2D topological field theory <https://arxiv.org/abs/hep-th/0609042>
+- `moore-seiberg-witten-invariants`: Moore, Lecture Notes on Seiberg-Witten Invariants (Revised Second Edition) <https://web.math.ucsb.edu/~moore/seibergwittenrev2edition.pdf>
+- `moore-tachikawa-2d-tqfts-whose`: Moore, Tachikawa (2011), On 2d TQFTs whose values are holomorphic symplectic varieties <https://arxiv.org/abs/1106.5698>
+- `morel-shimura-varieties`: Morel, Shimura varieties <https://arxiv.org/abs/2310.16184>
+- `morgan-compact-lie-groups`: Morgan, Lie Groups, Fall 2025, Lecture VII: Compact Lie Groups, Maximal Tori, and Weyl Groups <https://www.math.columbia.edu/~jmorgan/LieGroups2025/2025LGLecture7.pdf>
+- `morgan-lambda-trees`: Morgan, $\Lambda$\<-Trees and Their Applications <https://arxiv.org/abs/math/9201265>
+- `morgan-tian-ricci-flow`: Morgan, Tian, Ricci Flow and the Poincare Conjecture <https://arxiv.org/abs/math/0607607>
+- `moriah-boundary-primitive-manifolds`: Moriah (2002), On boundary primitive manifolds and a theorem of Casson-Gordon <https://arxiv.org/abs/math/0201115>
+- `morita-mapping-class-groups`: Morita, Structure of the mapping class groups of surfaces: a survey and a prospect <https://arxiv.org/abs/math/9911258>
+- `morita-penner-torelli-groups`: Morita, Penner, Torelli groups, extended Johnson homomorphisms, and new cycles on the moduli space of curves <https://arxiv.org/abs/math/0602461>
+- `morris-introduction-arithmetic-groups`: Morris, Introduction to Arithmetic Groups <https://arxiv.org/abs/math/0106063>
+- `morrison-jones-wenzl`: Morrison (2015), A formula for the Jones-Wenzl projections <https://arxiv.org/abs/1503.00384>
+- `morrison-walker-blob-complex`: Morrison, Walker (2010), The blob complex <https://arxiv.org/abs/1009.5025>
+- `morton-cromwell-distinguishing-mutants`: Morton, Cromwell (1996), Distinguishing mutants by knot polynomials <https://livrepository.liverpool.ac.uk/3000698/>
+- `morton-manchon-geometrical-relations-plethysms`: Morton, Manchón (2008), Geometrical relations and plethysms in the Homfly skein of the annulus <https://arxiv.org/abs/0707.2851>
+- `morton-multivariable-alexander`: Morton (1998), The multivariable Alexander polynomial for a closed braid <https://arxiv.org/abs/math/9803138>
+- `morton-samuelson-homflypt-skein-algebra`: Morton, Samuelson (2014), The HOMFLYPT skein algebra of the torus and the elliptic Hall algebra <https://arxiv.org/abs/1410.0859>
+- `morton-wassermann-basis-birman-wenzl-algebra`: Morton, Wassermann (2010), A basis for the Birman-Wenzl algebra <https://arxiv.org/abs/1012.3116>
+- `mossel-oleszkiewicz-sen-reverse-hypercontractivity`: Mossel, Oleszkiewicz, Sen (2013), On reverse hypercontractivity <https://arxiv.org/abs/1108.1210>
+- `most-combinatorial-link-floer`: Manolescu, Ozsváth, Szabó, Thurston (2006), On combinatorial link Floer homology <https://arxiv.org/abs/math/0610559>
+- `motegi-takata-slope-graph-knots`: Motegi, Takata (2015), The slope conjecture for graph knots <https://arxiv.org/abs/1501.01105>
+- `moussard-alexander-modules-blanchfield`: Moussard (2011), On Alexander modules and Blanchfield forms of null-homologous knots in rational homology spheres <https://arxiv.org/abs/1104.4585>
+- `mpsw-cohomology-finite-dimensional`: Mastnak, Pevtsova, Schauenburg, Witherspoon (2009), Cohomology of finite dimensional pointed Hopf algebras <https://arxiv.org/abs/0902.0801>
+- `mrozek-conley-morse-forman`: Mrozek, Conley-Morse-Forman theory for combinatorial multivector fields <https://arxiv.org/abs/1506.00018>
+- `mss-torelli-group-johnson`: Morita, Sakasai, Suzuki (2017), Torelli group, Johnson kernel and invariants of homology spheres <https://arxiv.org/abs/1711.07855>
+- `msw-bases-cluster-algebras`: Musiker, Schiffler, Williams (2011), Bases for cluster algebras from surfaces <https://arxiv.org/abs/1110.4364>
+- `msw-positivity-cluster-algebras`: Musiker, Schiffler, Williams (2009), Positivity for cluster algebras from surfaces <https://arxiv.org/abs/0906.0748>
+- `muger-center-compact`: Müger (2003), On the center of a compact group <https://arxiv.org/abs/math/0312257>
+- `muger-galois-theory`: Müger (2000), Galois theory for braided tensor categories and the modular closure <https://arxiv.org/abs/math/9812040>
+- `muger-structure-modular-categories`: Muger (2003), On the structure of modular categories <https://arxiv.org/abs/math/0201017>
+- `muger-subfactors-categories-i`: Muger (2003), From subfactors to categories and topology I: Frobenius algebras in and Morita equivalence of tensor categories <https://arxiv.org/abs/math/0111204>
+- `muger-subfactors-categories-ii`: Muger (2003), From subfactors to categories and topology II: The quantum double of tensor categories and subfactors <https://arxiv.org/abs/math/0111205>
+- `mukai-picard-sheaves`: Mukai (1981), Duality between D(X) and D(X̂) with its application to Picard sheaves <https://projecteuclid.org/journals/nagoya-mathematical-journal/volume-81/issue-none/Duality-between-DX-and-Dhat-X-with-its-application-to/nmj/1118786312.full>
+- `mukherjee-discrete-morse-homology`: Mukherjee, Pramanik, Rakshit, An effective Mayer-Vietoris theorem for discrete Morse homology <https://arxiv.org/abs/2603.13143>
+- `muller-skein-cluster-marked-surfaces`: Muller (2016), Skein algebras and cluster algebras of marked surfaces <https://arxiv.org/abs/1204.0020>
+- `mumford-theta-characteristics`: Mumford (1971), Theta characteristics of an algebraic curve <https://www.dam.brown.edu/people/mumford/alg_geom/papers/1971a--ThetaChar-Numdam.pdf>
+- `murakami-intro-volume-conjecture`: Murakami (2011), An introduction to the volume conjecture <https://arxiv.org/abs/1002.0126>
+- `murakami-murakami-colored-jones-volume`: Murakami, Murakami (2001), The colored Jones polynomials and the simplicial volume of a knot <https://arxiv.org/abs/math/9905075>
+- `murakami-ohtsuki-okada-linking-matrices`: Murakami, Ohtsuki, Okada (1992), Invariants of three-manifolds derived from linking matrices of framed links <https://projecteuclid.org/euclid.ojm/1200783947>
+- `murakami-proof-conjecture-gukov`: Murakami (2023), A proof of a conjecture of Gukov-Pei-Putrov-Vafa <https://arxiv.org/abs/2302.13526>
+- `murakami-state-model`: Murakami (1993), A state model for the multi-variable Alexander polynomial <https://projecteuclid.org/journals/pacific-journal-of-mathematics/volume-157/issue-1/A-state-model-for-the-multivariable-Alexander-polynomial/pjm/1102634867.pdf>
+- `murakami-yano-volume-hyperbolic`: Murakami, Yano (2005), On the volume of a hyperbolic and spherical tetrahedron <https://projecteuclid.org/journalArticle/Download?urlid=10.4310%2FCAG.2005.v13.n2.a5>
+- `mustata-d-modules-singularities`: Mustaţă, D-modules and singularities (lecture notes, Winter 2023) <https://public.websites.umich.edu/~mmustata/DmodulesNotes.pdf>
+- `mustata-zeta-functions`: Mustaţă, Zeta functions in algebraic geometry <https://public.websites.umich.edu/~mmustata/zeta_book.pdf>
+- `mww-invariants-4-manifolds`: Morrison, Walker, Wedrich (2019), Invariants of 4-manifolds from Khovanov-Rozansky link homology <https://arxiv.org/abs/1907.12194>
+- `naaijkens-quantum-spin-systems`: Naaijkens, Quantum spin systems on infinite lattices <https://arxiv.org/abs/1311.2717>
+- `nadler-zaslow-constructible-fukaya`: Nadler, Zaslow (2009), Constructible Sheaves and the Fukaya Category <https://arxiv.org/abs/math/0604379>
+- `naidu-nikshych-lagrangian-subcategories-braided`: Naidu, Nikshych (2008), Lagrangian subcategories and braided tensor equivalences of twisted quantum doubles of finite groups <https://arxiv.org/abs/0705.0665>
+- `naidu-rowell-finiteness-property`: Naidu, Rowell (2009), A finiteness property for braided fusion categories <https://arxiv.org/abs/0903.4157>
+- `nakajima-quiver-varieties-cluster`: Nakajima (2009), Quiver varieties and cluster algebras <https://arxiv.org/abs/0905.0002>
+- `nakajima-yamaguchi-nonexistence-good-involutions`: Nakajima, Yamaguchi, On the nonexistence of good involutions on symplectic quandles <https://arxiv.org/abs/2604.24497>
+- `natanzon-pratoussevitch-higher-arf-functions`: Natanzon, Pratoussevitch, Higher Arf Functions and Topology of the Moduli Space of Higher Spin Riemann Surfaces <https://arxiv.org/abs/math/0411375>
+- `neeb-non-abelian-extensions`: Neeb, Non-abelian extensions of infinite-dimensional Lie groups <https://arxiv.org/abs/math/0504295>
+- `neeman-grothendieck-duality`: Neeman (1996), The Grothendieck duality theorem via Bousfield's techniques and Brown representability <https://arxiv.org/abs/alg-geom/9412022v1>
+- `neeman-triangulated-categories`: Neeman (2018), Triangulated categories with a single compact generator and two Brown representability theorems <https://arxiv.org/abs/1804.02240>
+- `neshveyev-tuset-notes-kazhdan-lusztig`: Neshveyev, Tuset, Notes on the Kazhdan-Lusztig theorem on equivalence of the Drinfeld category and the category of U_q g-modules <https://arxiv.org/abs/0711.4302>
+- `neumann-calculus-plumbing`: Neumann (1981), A calculus for plumbing applied to the topology of complex surface singularities and degenerating complex curves <https://www.ams.org/journals/tran/1981-268-02/S0002-9947-1981-0632532-8/S0002-9947-1981-0632532-8.pdf>
+- `neumann-extended-bloch-group`: Neumann (2003), Extended Bloch group and the Cheeger-Chern-Simons class <https://arxiv.org/abs/math/0307092>
+- `neumann-yang-bloch-invariants-hyperbolic`: Neumann, Yang (1997), Bloch invariants of hyperbolic 3-manifolds <https://arxiv.org/abs/math/9712224>
+- `ng-combinatorial-knot`: Ng (2010), Combinatorial knot contact homology and transverse knots <https://arxiv.org/abs/1010.0451>
+- `ng-framed-knot-contact`: Ng (2004), Framed knot contact homology <https://arxiv.org/abs/math/0407071>
+- `ng-knot-braid-invariants`: Ng (2005), Knot and braid invariants from contact homology I <https://arxiv.org/abs/math/0302099>
+- `ng-knot-contact`: Ng (2012), A topological introduction to knot contact homology <https://arxiv.org/abs/1210.4803>
+- `ng-schauenburg-congruence-subgroups`: Ng, Schauenburg (2008), Congruence subgroups and generalized Frobenius-Schur indicators <https://arxiv.org/abs/0806.2493>
+- `ngo-lemme-fondamental`: Ngô (2010), Le lemme fondamental pour les algèbres de Lie <https://www.numdam.org/item/PMIHES_2010__111__1_0.pdf>
+- `nguyen-covariant-contravariant-homotopy`: Nguyen, Covariant & Contravariant Homotopy Theories <https://arxiv.org/abs/1908.06879>
+- `nguyen-infinite-loop`: Nguyen (2015), On the infinite loop space structure of the cobordism category <https://arxiv.org/abs/1505.03490>
+- `nguyen-non-abelian-descent`: Nguyễn, Non-abelian descent types <https://arxiv.org/abs/2401.00340>
+- `nguyen-raptis-schrade-adjoint-functor`: Nguyen, Raptis, Schrade (2018), Adjoint functor theorems for ∞-categories <https://arxiv.org/abs/1803.01664>
+- `nguyen-uemura-infinity-type-theories`: Nguyen, Uemura, $\infty$-type theories <https://arxiv.org/abs/2205.00798>
+- `ni-knot-floer-fibred`: Ni (2006), Knot Floer homology detects fibred knots <https://arxiv.org/abs/math/0607156>
+- `ni-null-homotopic-property-r`: Ni (2022), Null-homotopic knots have Property R <https://arxiv.org/abs/2201.10613>
+- `ni-wu-cosmetic-surgeries-knots`: Ni, Wu (2010), Cosmetic surgeries on knots in $S^3$ <https://arxiv.org/abs/1009.4720>
+- `nica-cubulating-spaces-walls`: Nica, Cubulating spaces with walls <https://arxiv.org/abs/math/0309001>
+- `nica-true-relative`: Nica, A true relative of Suslin's normality theorem <https://arxiv.org/abs/1412.2467>
+- `nicola-wave-function-stabilizer`: Nicola, The wave function of stabilizer states and the Wehrl conjecture <https://arxiv.org/abs/2406.06173>
+- `nicolaescu-lectures-geometry-manifolds`: Nicolaescu, Lectures on the Geometry of Manifolds <https://www3.nd.edu/~lnicolae/Lectures.pdf>
+- `nicolaescu-lectures-geometry-manifolds-2`: Nicolaescu, Lectures on the geometry of manifolds <https://www3.nd.edu/lnicolae/Lectures.pdf>
+- `nicolaescu-notes-seiberg-witten`: Nicolaescu, Notes on Seiberg-Witten Theory <https://www3.nd.edu/~lnicolae/swnotes.pdf>
+- `nicolaescu-reidemeister-torsion`: Nicolaescu, Notes on the Reidemeister Torsion <https://www3.nd.edu/~lnicolae/Torsion.pdf>
+- `nie-cusps-boundaries-domains`: Nie, Cusps and boundaries of connected fundamental domains for Γ0(N) <https://arxiv.org/abs/2503.12352>
+- `nikkuni-moves-jones-polynomials`: Nikkuni, $C_{n}$-moves and the difference of Jones polynomials for links <https://arxiv.org/abs/1602.02584>
+- `nikolaus-scholze-tc`: Nikolaus, Scholze (2018), On topological cyclic homology <https://arxiv.org/abs/1707.01799>
+- `nikolaus-schreiber-stevenson-principal-infinity-bundles`: Nikolaus, Schreiber, Stevenson (2012), Principal infinity-bundles: general theory <https://arxiv.org/abs/1207.0248>
+- `nipkow-klein-isabelle-hol-imp`: Nipkow, Klein, Isabelle/HOL-IMP <https://isabelle.in.tum.de/dist/library/HOL/HOL-IMP/Com.html>
+- `nipkow-klein-isabelle-imp-aexp`: Nipkow, Klein, Isabelle/HOL-IMP, theory AExp <https://isabelle.in.tum.de/library/HOL/HOL-IMP/AExp.html>
+- `nishizawa-ueno-integral-solutions`: Nishizawa, Ueno (1996), Integral solutions of q-difference equations of the hypergeometric type with |q| = 1 <https://arxiv.org/abs/q-alg/9612014>
+- `nosaka-casson-invariant-reidemeister`: Nosaka, An SL_2(R)-Casson invariant and Reidemeister torsions <https://arxiv.org/abs/2005.06132>
+- `nosaka-milnor-orr-invariants`: Nosaka (2017), Milnor-Orr invariants from the Kontsevich invariant <https://arxiv.org/abs/1712.02060>
+- `noumi-macdonald-symmetric-polynomials`: Noumi, Macdonald's symmetric polynomials as zonal spherical functions on some quantum homogeneous spaces <https://arxiv.org/abs/math/9503224>
+- `novikov-yakovenko-meromorphic-flat-connections`: Novikov, Yakovenko, Lectures on meromorphic flat connections <https://arxiv.org/abs/math/0212334>
+- `nrwz-higher-central-charges`: Ng, Rowell, Wang, Zhang (2020), Higher central charges and Witt groups <https://arxiv.org/abs/2002.03570>
+- `nuida-centralizers-reflections`: Nuida, Centralizers of reflections and reflection-independence of Coxeter groups <https://arxiv.org/abs/math/0602165>
+- `nuss-wambst-hopf-cohomology`: Nuss, Wambst, Non-abelian Hopf cohomology <https://arxiv.org/abs/math/0511712>
+- `oblomkov-rozansky-knot-homology-sheaves`: Oblomkov, Rozansky (2016), Knot Homology and sheaves on the Hilbert scheme of points on the plane <https://arxiv.org/abs/1608.03227>
+- `ogata-classification-pure-states`: Ogata (2019), A classification of pure states on quantum spin chains satisfying the split property with on-site finite group symmetries <https://arxiv.org/abs/1908.08621>
+- `ogata-derivation-braided`: Ogata (2021), A derivation of braided C*-tensor categories from gapped ground states satisfying the approximate Haag duality <https://arxiv.org/abs/2106.15741>
+- `ogata-h-3-g`: Ogata (2021), A $H^{3}(G,{\mathbb T})$-valued index of symmetry protected topological phases with on-site finite group symmetry for two-dimensional quantum spin systems <https://arxiv.org/abs/2101.00426>
+- `ohtsuki-asymptotic-expansion`: Ohtsuki (2016), On the asymptotic expansion of the Kashaev invariant of the 5_2 knot <https://www.kurims.kyoto-u.ac.jp/~tomotada/paper/ki52.pdf>
+- `ohtsuki-problems-invariants`: Ohtsuki (ed.) (2002), Problems on invariants of knots and 3-manifolds <https://arxiv.org/abs/math/0406190>
+- `oi-ueno-fundamental-solutions`: Oi, Ueno, Fundamental solutions of the Knizhnik-Zamolodchikov equation of one variable and the Riemann-Hilbert problem <https://arxiv.org/abs/1301.5102>
+- `okounkov-reshetikhin-vafa-classical-crystals`: Okounkov, Reshetikhin, Vafa (2003), Quantum Calabi–Yau and classical crystals <https://arxiv.org/abs/hep-th/0309208>
+- `ooguri-vafa-knot-invariants-topological`: Ooguri, Vafa (2000), Knot invariants and topological strings <https://arxiv.org/abs/hep-th/9912123>
+- `orevkov-shevchishin-markov-theorem-transversal`: Orevkov, Shevchishin (2001), Markov theorem for transversal links <https://arxiv.org/abs/math/0112207>
+- `orourke-art-gallery`: O'Rourke (1987), Art Gallery Theorems and Algorithms <https://www.science.smith.edu/~jorourke/books/ArtGalleryTheorems/Art_Gallery_Full_Book.pdf>
+- `ors-hilbert-scheme-plane`: Oblomkov, Rasmussen, Shende (2012), The Hilbert scheme of a plane curve singularity and the HOMFLY homology of its link <https://arxiv.org/abs/1201.2115>
+- `ors-odd-khovanov-homology`: Ozsváth, Rasmussen, Szabó (2013), Odd Khovanov homology <https://arxiv.org/abs/0710.4300>
+- `osajda-przytycki-coxeter-groups-biautomatic`: Osajda, Przytycki, Coxeter groups are biautomatic <https://arxiv.org/abs/2206.07804>
+- `oss-concordance-homomorphisms-knot`: Ozsvath, Stipsicz, Szabo (2014), Concordance homomorphisms from knot Floer homology <https://arxiv.org/abs/1407.1795>
+- `ostrik-module-categories-over`: Ostrik (2003), Module categories over the Drinfeld double of a finite group <https://arxiv.org/abs/math/0202130>
+- `ostrik-module-categories-weak`: Ostrik (2001), Module categories, weak Hopf algebras and modular invariants <https://arxiv.org/abs/math/0111139>
+- `ostrik-pivotal-fusion-categories`: Ostrik (2015), Pivotal fusion categories of rank 3 <https://arxiv.org/abs/1309.4822>
+- `oszmaniec-brod-galvao-relational-information`: Oszmaniec, Brod, Galvão, Measuring relational information between quantum states, and applications <https://arxiv.org/abs/2109.10006>
+- `oya-qin-yakimov-integral-cluster-structures`: Oya, Qin, Yakimov, Integral cluster structures on quantized coordinate rings <https://arxiv.org/abs/2512.05228>
+- `ozornova-rovelli-model-structures`: Ozornova, Rovelli, Model structures for (∞,n)-categories on (pre)stratified simplicial sets and prestratified simplicial spaces <https://arxiv.org/abs/1809.10621>
+- `ozsvath-szabo-absolutely-graded-floer`: Ozsvath, Szabo (2001), Absolutely Graded Floer homologies and intersection forms for four-manifolds with boundary <https://arxiv.org/abs/math/0110170>
+- `ozsvath-szabo-branched-double-covers`: Ozsváth, Szabó (2003), On the Heegaard Floer homology of branched double-covers <https://arxiv.org/abs/math/0309170>
+- `ozsvath-szabo-cube-resolutions-knot`: Ozsváth, Szabó (2009), A cube of resolutions for knot Floer homology <https://arxiv.org/abs/0705.3852>
+- `ozsvath-szabo-genus-bounds`: Ozsváth, Szabó (2003), Holomorphic disks and genus bounds <https://arxiv.org/abs/math/0311496>
+- `ozsvath-szabo-heegaard-floer-homologies`: Ozsvath, Szabo (2002), Heegaard Floer homologies and contact structures <https://arxiv.org/abs/math/0210127>
+- `ozsvath-szabo-holomorphic-disks`: Ozsváth, Szabó (2001), Holomorphic disks and topological invariants for closed three-manifolds <https://arxiv.org/abs/math/0101206>
+- `ozsvath-szabo-holomorphic-disks-2`: Ozsváth, Szabó (2005), Holomorphic disks, link invariants and the multi-variable Alexander polynomial <https://arxiv.org/abs/math/0512286>
+- `ozsvath-szabo-holomorphic-disks-three`: Ozsvath, Szabo (2001), Holomorphic disks and three-manifold invariants: properties and applications <https://arxiv.org/abs/math/0105202>
+- `ozsvath-szabo-holomorphic-triangles`: Ozsváth, Szabó (2006), Holomorphic triangles and invariants for smooth four-manifolds <https://arxiv.org/abs/math/0110169>
+- `ozsvath-szabo-kauffman-states-bordered`: Ozsvath, Szabo (2016), Kauffman states, bordered algebras, and a bigraded knot invariant <https://arxiv.org/abs/1603.06559>
+- `ozsvath-szabo-knot-floer-four-ball-genus`: Ozsvath, Szabo (2003), Knot Floer homology and the four-ball genus <https://arxiv.org/abs/math/0301149>
+- `ozsvath-szabo-knot-floer-homology`: Ozsvath, Szabo (2003), On knot Floer homology and lens space surgeries <https://arxiv.org/abs/math/0303017>
+- `ozsvath-szabo-knot-floer-integer-surgeries`: Ozsvath, Szabo (2004), Knot Floer homology and integer surgeries <https://arxiv.org/abs/math/0410300>
+- `ozsvath-szabo-knot-floer-rational-surgeries`: Ozsváth, Szabó (2011), Knot Floer homology and rational surgeries <https://arxiv.org/abs/math/0504404>
+- `ozsvath-szabo-knot-invariants`: Ozsváth, Szabó (2002), Holomorphic disks and knot invariants <https://arxiv.org/abs/math/0209056>
+- `pachner-pl-homeomorphic`: Pachner (1991), P.L. homeomorphic manifolds are equivalent by elementary shellings <https://www.sciencedirect.com/science/article/pii/S0195669813800807>
+- `pandey-wong-geometry-fundamental`: Pandey, Wong (2023), Geometry of fundamental shadow link complements and applications to the 1-loop conjecture <https://arxiv.org/abs/2308.06643>
+- `paolini-salvetti-proof-k-i`: Paolini, Salvetti (2019), Proof of the $K(\pi,1)$ conjecture for affine Artin groups <https://arxiv.org/abs/1907.11795>
+- `paris-braid-groups-artin`: Paris (2007), Braid groups and Artin groups <https://arxiv.org/abs/0711.2372>
+- `paris-conjecture-artin-groups`: Paris, $K(\pi,1)$ conjecture for Artin groups <https://arxiv.org/abs/1211.7339>
+- `park-large-color-r`: Park (2020), Large color $R$-matrix for knot complements and strange identities <https://arxiv.org/abs/2004.02087>
+- `pastro-street-doubles-monoidal`: Pastro, Street (2007), Doubles for monoidal categories <https://arxiv.org/abs/0711.1859>
+- `patterson-exact-sequences-graded`: Patterson, Honours thesis: Exact sequences in graded $KK$-theory for Cuntz-Pimsner algebras <https://arxiv.org/abs/2005.02187>
+- `penin-weller-theory-giant-vortices`: Penin, Weller, A theory of giant vortices <https://arxiv.org/abs/2105.12137>
+- `penner-cell-decomposition-compactification`: Penner (2003), Cell decomposition and compactification of Riemann's moduli space in decorated Teichmüller theory <https://arxiv.org/abs/math/0306190>
+- `penner-zeitlin-decorated-super-teichmuller`: Penner, Zeitlin (2015), Decorated super-Teichmüller space <https://arxiv.org/abs/1509.06302>
+- `perelman-entropy-formula`: Perelman (2002), The entropy formula for the Ricci flow and its geometric applications <https://arxiv.org/abs/math/0211159>
+- `perelman-ricci-flow`: Perelman (2003), Ricci flow with surgery on three-manifolds <https://arxiv.org/abs/math/0303109>
+- `perrin-kac-moody-groups`: Perrin, Introduction to Kac-Moody groups and Lie algebras <https://lmv.math.cnrs.fr/wp-content/uploads/2019/09/km-suite.pdf>
+- `perrone-notes-category-theory`: Perrone, Notes on Category Theory with examples from basic mathematics <https://arxiv.org/abs/1912.10642>
+- `perrone-tholen-kan-extensions`: Perrone, Tholen, Kan extensions are partial colimits <https://arxiv.org/abs/2101.04531>
+- `peters-planar-algebra-haagerup`: Peters, A planar algebra construction of the Haagerup subfactor <https://arxiv.org/abs/0902.1294>
+- `petronio-properly-immersed-curves`: Petronio, Properly immersed curves in arbitrary surfaces via apparent contours on spines of traversing flows <https://arxiv.org/abs/2311.07221>
+- `petrunin-pure-metric-geometry`: Petrunin, Pure metric geometry: introductory lectures <https://arxiv.org/abs/2007.09846>
+- `petrunin-zamora-barrera-differential-geometry`: Petrunin, Zamora Barrera, What is differential geometry: curves and surfaces <https://arxiv.org/abs/2012.11814>
+- `piccirillo-conway-knot-not`: Piccirillo (2020), The Conway knot is not slice <https://arxiv.org/abs/1808.02923>
+- `pickrell-xia-ergodicity-mapping-class`: Pickrell, Xia (2000), Ergodicity of Mapping Class Group Actions on Representation Varieties, I. Closed Surfaces <https://arxiv.org/abs/math/0006098>
+- `piergallini-bobtcheva-four-dimensional-2`: Bobtcheva, Piergallini (2011), On four-dimensional 2-handlebodies and three-manifolds <https://arxiv.org/abs/1108.2717>
+- `pimsner-popa-entropy-index`: Pimsner, Popa (1986), Entropy and index for subfactors <https://www.numdam.org/article/ASENS_1986_4_19_1_57_0.pdf>
+- `pizzi-salvatore-multisimplicial-chains`: Pizzi, Salvatore, Multisimplicial chains and configuration spaces <https://arxiv.org/abs/2012.02060>
+- `plamenevskaya-transverse-knots-khovanov`: Plamenevskaya (2004), Transverse knots and Khovanov homology <https://arxiv.org/abs/math/0412184>
+- `poirier-configuration-space-integral`: Poirier (2000), The Configuration space integral for links in R^3 <https://arxiv.org/abs/math/0005085>
+- `politarczyk-equivariant-jones-polynomials`: Politarczyk (2015), Equivariant Jones Polynomials of periodic links <https://arxiv.org/abs/1504.03462>
+- `pollack-rubin-main-conjecture`: Pollack, Rubin, The main conjecture for CM elliptic curves at supersingular primes <https://arxiv.org/abs/math/0509604>
+- `poonen-class-field-theory`: Poonen, A brief summary of the statements of class field theory <https://math.berkeley.edu/~poonen/papers/cft.pdf>
+- `poonen-existence-rational-points`: Poonen, Existence of rational points on smooth projective varieties <https://arxiv.org/abs/0712.1782>
+- `poonen-hilberts-tenth-problem`: Poonen, Hilbert's tenth problem over rings of number-theoretic interest <https://math.mit.edu/~poonen/papers/aws2003.pdf>
+- `poonen-pop-first-order-definitions`: Poonen, Pop, First-order definitions in function fields over anti-Mordellic fields <https://arxiv.org/abs/math/0602541>
+- `poonen-rational-points`: Poonen (2017), Rational points on varieties
+- `popa-classification-amenable`: Popa (1994), Classification of amenable subfactors of type II <https://projecteuclid.org/journals/acta-mathematica/volume-172/issue-2/Classification-of-amenable-subfactors-of-type-II/10.1007/BF02392646.full>
+- `popa-shlyakhtenko-vaes-cohomology-betti-numbers`: Popa, Shlyakhtenko, Vaes, Cohomology and $L^2$-Betti numbers for subfactors and quasi-regular inclusions <https://arxiv.org/abs/1511.07329>
+- `poudel-lescop-s-invariant`: Poudel (2013), Lescop's Invariant and Gauge Theory <https://arxiv.org/abs/1304.3070>
+- `poulsen-gentle-introduction-cat0`: Poulsen, A Gentle Introduction to CAT(0) Spaces <https://arxiv.org/abs/2406.09883>
+- `powell-algebraic-topology-iv`: Powell, Algebraic Topology IV lecture notes <https://www.maths.gla.ac.uk/~mpowell/alg_top_notes_19_20.pdf>
+- `powell-ray-teichner-disc-embedding-theorem`: Powell, Ray, Teichner, The 4-dimensional disc embedding theorem and dual spheres <https://arxiv.org/abs/2006.05209>
+- `premet-tange-zassenhaus-varieties`: Premet, Tange, Zassenhaus varieties of general linear Lie algebras <https://arxiv.org/abs/math/0404488>
+- `przytycki-3-coloring-invariants`: Przytycki, 3-coloring and other elementary invariants of knots <https://arxiv.org/abs/math/0608172>
+- `przytycki-fundamentals-kbsm`: Przytycki (1999), Fundamentals of Kauffman bracket skein modules <https://arxiv.org/abs/math/9809113>
+- `przytycki-search-different-links`: Przytycki (2004), Search for different links with the same Jones' type polynomials: Ideas from graph theory and statistical mechanics <https://arxiv.org/abs/math/0405447>
+- `przytycki-sikora`: Przytycki, Sikora (2000), On skein algebras and Sl2(C)-character varieties <https://arxiv.org/abs/q-alg/9705011>
+- `przytycki-sikora-skein-algebras-surfaces`: Przytycki, Sikora (2019), Skein algebras of surfaces <https://arxiv.org/abs/1602.07402>
+- `przytycki-skein-modules-handbook`: Przytycki (2006), Skein modules <https://arxiv.org/abs/math/0602264>
+- `pstragowski-dualizable-objects-bicategories`: Pstrągowski (2014), On dualizable objects in monoidal bicategories, framed surfaces and the Cobordism Hypothesis <https://arxiv.org/abs/1411.6691>
+- `pstragowski-synthetic-spectra`: Pstrągowski (2018), Synthetic spectra and the cellular motivic category <https://arxiv.org/abs/1803.01804>
+- `purcell-hyperbolic-knot-theory`: Purcell (2020), Hyperbolic Knot Theory <https://arxiv.org/abs/2002.12652>
+- `pushkar-chekanov-type-theorem`: Pushkar, Chekanov-type theorem for spherized cotangent bundles <https://arxiv.org/abs/1602.08743>
+- `putman-classifying-spaces-brown`: Putman, Classifying spaces and Brown representability <https://academicweb.nd.edu/~andyp/notes/BrownRepresentability.pdf>
+- `putman-johnson-homomorphism-its`: Putman (2009), The Johnson homomorphism and its kernel <https://arxiv.org/abs/0904.0467>
+- `qi-hopfological-algebra`: Qi (2014), Hopfological algebra <https://arxiv.org/abs/1205.1814>
+- `qi-hopfological-algebra-2`: Qi (2014), Hopfological algebra <https://arxiv.org/abs/1205.1814>
+- `qin-triangular-bases`: Qin (2015), Triangular bases in quantum cluster algebras and monoidal categorification conjectures <https://arxiv.org/abs/1501.04085>
+- `qiu-wang-ground-subspaces-codes`: Qiu, Wang (2020), Ground subspaces of topological phases of matter as error correcting codes <https://arxiv.org/abs/2004.11982>
+- `qualls-lectures-conformal-field`: Qualls, Lectures on Conformal Field Theory <https://arxiv.org/abs/1511.04074>
+- `queffelec-rose-athfraksl-n-foam`: Queffelec, Rose (2014), The $\mathfrak{sl}_n$ foam 2-category: a combinatorial formulation of Khovanov-Rozansky homology via categorical skew Howe duality <https://arxiv.org/abs/1405.5920>
+- `quick-cell-decomposition-grassmannian`: Quick, Math 231b, Lecture 14: A cell decomposition for the Grassmannian <https://gereonq.folk.ntnu.no/Math231b/231b-Lecture14.pdf>
+- `quick-grassmannian-universal-bundle`: Quick, Math 231b, Lecture 11: The Grassmannian manifold and the universal bundle <https://gereonq.folk.ntnu.no/Math231b/231b-Lecture11.pdf>
+- `rabinovich-factorization-algebras`: Rabinovich, Factorization Algebras for Bulk-Boundary Systems <https://arxiv.org/abs/2111.01757>
+- `radulescu-banu-cofibrance-completion`: Radulescu-Banu, Cofibrance and Completion <https://arxiv.org/abs/math/0612203>
+- `radulescu-banu-cofibrations-homotopy-theory`: Rădulescu-Banu, Cofibrations in Homotopy Theory <https://arxiv.org/abs/math/0610009>
+- `raghuram-hecke-l-functions`: Raghuram, Notes on the arithmetic of Hecke L-functions <https://arxiv.org/abs/2207.03399>
+- `ram-the-steinberg-lusztig-tensor`: Lanini, Ram, The Steinberg-Lusztig tensor product theorem, Casselman-Shalika and LLT polynomials <https://arxiv.org/abs/1804.03710>
+- `ramanathan-moduli-principal`: Ramanathan (1996), Moduli for principal bundles over algebraic curves: I <https://www.ias.ac.in/article/fulltext/pmsc/106/03/0301-0328>
+- `ramero-categories-homotopical-algebra`: Ramero, ∞-Categories and Homotopical Algebra (notes, April 2024) <https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/lorenzo_ramero/Higher-Categories.pdf>
+- `randal-williams-characteristic-classes`: Randal-Williams, Characteristic classes and K-theory <https://www.dpmms.cam.ac.uk/~or257/teaching/notes/Kthy_long.pdf>
+- `ranganathan-eight-weeks`: Ranganathan, Eight Weeks of Algebraic Geometry <https://www.dpmms.cam.ac.uk/~dr508/AGIINotes.pdf>
+- `ranicki-algebraic-geometric-surgery`: Ranicki, Algebraic and Geometric Surgery <https://webhomes.maths.ed.ac.uk/~v1ranick/books/surgery.pdf>
+- `ranicki-weiss-algebraic-l-theory`: Ranicki, Weiss, On the algebraic $L$-theory of $\Delta$-sets <https://arxiv.org/abs/math/0701833>
+- `rapinchuk-tralle-almost-strong-approximation`: Rapinchuk, Tralle, On Almost Strong Approximation in Reductive Algebraic Groups <https://arxiv.org/abs/2503.00696>
+- `raskin-w-algebras-whittaker`†: Raskin (2021), W-algebras and Whittaker categories <https://arxiv.org/abs/1611.04937>
+- `rasmussen-slice-genus`: Rasmussen (2010), Khovanov homology and the slice genus <https://arxiv.org/abs/math/0402131>
+- `rasmussen-some-differentials`: Rasmussen (2006), Some differentials on Khovanov–Rozansky homology <https://arxiv.org/abs/math/0607544>
+- `ray-locally-flat-surfaces`: Ray, Constructing locally flat surfaces in 4-manifolds <https://arxiv.org/abs/2412.18423>
+- `reading-speyer-combinatorial-frameworks`: Reading, Speyer (2016), Combinatorial frameworks for cluster algebras <https://arxiv.org/abs/1111.2652>
+- `reading-speyer-sortable-elements`: Reading, Speyer (2008), Sortable elements in infinite Coxeter groups <https://arxiv.org/abs/0803.2722>
+- `redden-harmonic-forms-principal`: Redden, Harmonic forms on principal bundles <https://arxiv.org/abs/0810.4578>
+- `redden-string-structures-canonical`: Redden, String structures and canonical 3-forms <https://arxiv.org/abs/0912.2086>
+- `reichstein-scavia-specialization-rigidity`: Reichstein, Scavia, Specialization and rigidity <https://arxiv.org/abs/2506.22314>
+- `reid-chapters-algebraic-surfaces`: Reid, Chapters on algebraic surfaces <https://arxiv.org/abs/alg-geom/9602006>
+- `reis-additive-characters`: Reis, A note on additive characters of finite fields <https://arxiv.org/abs/2005.00911>
+- `reiten-van-den-bergh-noetherian-hereditary-categories`: Reiten, Van den Bergh, Noetherian hereditary categories satisfying Serre duality <https://arxiv.org/abs/math/9911242>
+- `ren-willis-khovanov-homology-exotic`: Ren, Willis (2024), Khovanov homology and exotic $4$-manifolds <https://arxiv.org/abs/2402.10452>
+- `reshetikhin-turaev-ribbon-graphs`: Reshetikhin, Turaev (1990), Ribbon graphs and their invariants derived from quantum groups <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-127/issue-1/Ribbon-graphs-and-their-invariants-derived-from-quantum-groups/cmp/1104180037.pdf>
+- `ressler-hecke-correspondence-theorem`: Ressler, A Hecke Correspondence Theorem for Automorphic Integrals with Symmetric Rational Period Functions on the Hecke Groups <https://arxiv.org/abs/0808.1270>
+- `reutter-semisimple-4-dimensional`: Reutter (2020), Semisimple 4-dimensional topological field theories cannot detect exotic smooth structure <https://arxiv.org/abs/2001.02288>
+- `reutter-uniqueness-unitary-structure`: Reutter (2023), Uniqueness of unitary structure for unitarizable fusion categories <https://arxiv.org/abs/1906.09710>
+- `rezk-cartesian-presentation`: Rezk, A cartesian presentation of weak n-categories <https://arxiv.org/abs/0901.3602>
+- `rezk-hopkins-miller-notes`: Rezk (1998), Notes on the Hopkins-Miller theorem <https://rezk.web.illinois.edu/hopkins-miller-thm.pdf>
+- `rezk-model-homotopy-theory`: Rezk (2001), A model for the homotopy theory of homotopy theory <https://arxiv.org/abs/math/9811037>
+- `rggpr-3-dimensional-tqfts`: De Renzi, Gainutdinov, Geer, Patureau-Mirand, Runkel (2019), 3-Dimensional TQFTs From Non-Semisimple Modular Categories <https://arxiv.org/abs/1912.02063>
+- `ribet-stein-modular-forms-hecke`: Ribet, Stein, Modular Forms, Hecke Operators, and Modular Abelian Varieties (2003) <https://www.williamstein.org/edu/Fall2003/252/lectures/all/252.pdf>
+- `riche-modular-representation-theory`: Riche, Lectures on modular representation theory of reductive algebraic groups <https://riche.perso.math.cnrs.fr/curso-riche-total.pdf>
+- `richter-burchnall-chaundy-theory`: Richter, Burchnall-Chaundy theory for Ore extensions <https://arxiv.org/abs/1309.4415>
+- `ridout-saint-aubin-temperley-lieb`: Ridout, Saint-Aubin (2014), Standard modules, induction and the structure of the Temperley-Lieb algebra <https://arxiv.org/abs/1204.4505>
+- `riehl-algebraic-model-structures`: Riehl, Algebraic model structures <https://arxiv.org/abs/0910.2733>
+- `riehl-category-theory`: Riehl (2016), Category theory in context <https://emilyriehl.github.io/files/context.pdf>
+- `riehl-cht`: Riehl (2014), Categorical homotopy theory
+- `riehl-complicial-sets-overture`: Riehl, Complicial sets, an overture <https://arxiv.org/abs/1610.06801>
+- `riehl-homotopical-categories`: Riehl, Homotopical categories: from model categories to $(\infty,1)$-categories <https://arxiv.org/abs/1904.00886>
+- `riehl-homotopy-coherent-structures`: Riehl, Homotopy coherent structures <https://arxiv.org/abs/1801.07404>
+- `riehl-inductive-presentations`: Riehl, Inductive presentations of generalized Reedy categories <https://math.jhu.edu/~eriehl/generalized-reedy.pdf>
+- `riehl-monoidal-algebraic-model`: Riehl, Monoidal algebraic model structures <https://arxiv.org/abs/1109.2883>
+- `riehl-verity-2-category-theory`: Riehl, Verity, The 2-category theory of quasi-categories <https://arxiv.org/abs/1306.5144>
+- `riehl-verity-cartesian-exponentiation`: Riehl, Verity, Cartesian exponentiation and monadicity <https://arxiv.org/abs/2101.09853>
+- `riehl-verity-completeness-results`: Riehl, Verity, Completeness results for quasi-categories of algebras, homotopy limits, and related general constructions <https://arxiv.org/abs/1401.6247>
+- `riehl-verity-comprehension-construction`: Riehl, Verity, The comprehension construction <https://arxiv.org/abs/1706.10023>
+- `riehl-verity-construction-limits-colimits`: Riehl, Verity, On the construction of limits and colimits in $\infty$-categories <https://arxiv.org/abs/1808.09835>
+- `riehl-verity-elements`: Riehl, Verity (2022), Elements of ∞-Category Theory
+- `riehl-verity-fibrations-yoneda-lemma`: Riehl, Verity, Fibrations and Yoneda's lemma in an $\infty$-cosmos <https://arxiv.org/abs/1506.05500>
+- `riehl-verity-homotopy-coherent-adjunctions`: Riehl, Verity, Homotopy coherent adjunctions and the formal theory of monads <https://arxiv.org/abs/1310.8279>
+- `riehl-verity-infinity-category-scratch`: Riehl, Verity, Infinity category theory from scratch <https://higher-structures.math.cas.cz/api/files/issues/Vol4Iss1/RiehlVerity>
+- `riehl-verity-infinity-category-scratch-2`: Riehl, Verity, Infinity category theory from scratch <https://arxiv.org/abs/1608.05314>
+- `riehl-verity-infinity-cosmoi-lean`: Riehl, Verity, ∞-Cosmoi for Lean (blueprint) <https://emilyriehl.github.io/infinity-cosmos/blueprint.pdf>
+- `riehl-verity-kan-extensions-modules`: Riehl, Verity, Kan extensions and the calculus of modules for $\infty$-categories <https://arxiv.org/abs/1507.01460>
+- `riehl-verity-recognizing-limits-colimits`: Riehl, Verity, Recognizing quasi-categorical limits and colimits in homotopy coherent nerves <https://arxiv.org/abs/1808.09834>
+- `riehl-verity-theory-practice-reedy`: Riehl, Verity, The theory and practice of Reedy categories <https://arxiv.org/abs/1304.6871>
+- `riemenschneider-singular-points`: Riemenschneider, Singular Points of Complex Analytic Surfaces (online edition) <https://www.math.uni-hamburg.de/home/riemenschneider/bookchap30.pdf>
+- `ringel-youngs-geschlecht-graphen`: Ringel, Youngs (1970), Das Geschlecht des vollständigen dreifärbbaren Graphen <https://eudml.org/doc/139429>
+- `robbin-salamon-differential-topology`: Robbin, Salamon, Introduction to Differential Topology <https://people.math.ethz.ch/~salamon/PREPRINTS/difftop.pdf>
+- `robert-moy-graphs`: Robert (2015), A new way to evaluate MOY graphs <https://arxiv.org/abs/1512.02370>
+- `robert-wagner-closed-formula-evaluation`: Robert, Wagner (2020), A closed formula for the evaluation of foams <https://arxiv.org/abs/1702.04140>
+- `roberts-classical-6j-symbols`: Roberts (1998), Classical 6j-symbols and the tetrahedron <https://arxiv.org/abs/math-ph/9812013>
+- `robertson-pawelkiewicz-jacobsen-saleur-integrable-boundary-conditions`: Robertson, Pawelkiewicz, Jacobsen, Saleur, Integrable boundary conditions in the antiferromagnetic Potts model <https://arxiv.org/abs/2003.03261>
+- `rockafellar-dual-minimax-problems`: Rockafellar, A general correspondence between dual minimax problems and convex programs <https://msp.org/pjm/1968/25-3/pjm-v25-n3-p15-s.pdf>
+- `rodrigues-jacinto-williams-p-adic-l-functions`: Rodrigues Jacinto, Williams, An introduction to $p$-adic $L$-functions <https://arxiv.org/abs/2309.15692>
+- `roger-yang-skein-algebra-arcs`: Roger, Yang (2011), The skein algebra of arcs and links and the decorated Teichmüller space <https://arxiv.org/abs/1110.2748>
+- `rognes-algebraic-topology-ii`: Rognes, Lecture Notes on Algebraic Topology II <https://uio.no/studier/emner/matnat/math/MAT4540/h12/undervisningsmateriale/at2.pdf>
+- `rognes-chromatic-homotopy-theory`: Rognes, Chromatic Homotopy Theory <https://uio.no/studier/emner/matnat/math/MAT9580/v23/documents/mat9580v23bordism.pdf>
+- `rognes-galois-extensions`: Rognes, Galois extensions of structured ring spectra <https://arxiv.org/abs/math/0502183>
+- `rognes-spectral-sequences`: Rognes, Spectral Sequences <https://uio.no/studier/emner/matnat/math/MAT9580/v23/documents/spseq.pdf>
+- `rolfsen-tutorial-braid-groups`: Rolfsen (2010), Tutorial on the braid groups <https://arxiv.org/abs/1010.4051>
+- `roller-poc-sets-median`: Roller, Poc Sets, Median Algebras and Group Actions <https://arxiv.org/abs/1607.07747>
+- `ronan-double-coset-formula`: Ronan, A double coset formula for the genus of a nilpotent group <https://arxiv.org/abs/2210.10497>
+- `ronan-localisations-completions`: Ronan, Localisations and completions of nilpotent G-spaces <https://link.springer.com/article/10.1007/s40062-025-00371-y>
+- `ronan-nilpotent-groups-spaces`: Ronan, Nilpotent Groups, Spaces and G-Spaces <https://warwick.ac.uk/fac/sci/maths/people/staff/ronan/nilpotent_groups_spaces_and_g-spaces_2.pdf>
+- `roseman-reidemeister-moves`: Roseman (1998), Reidemeister-type moves for surfaces in four-dimensional space <https://eudml.org/doc/208817>
+- `rothstein-sheaves-connection`: Rothstein (1996), Sheaves with connection on abelian varieties <https://ar5iv.labs.arxiv.org/html/alg-geom/9602023>
+- `rouquier-2-kac-moody`: Rouquier (2008), 2-Kac-Moody algebras <https://arxiv.org/abs/0812.5023>
+- `rowell-quantum-groups-unitary`: Rowell (2006), From quantum groups to unitary modular tensor categories <https://arxiv.org/abs/math/0503226>
+- `rowell-stong-wang-classification-mtc`: Rowell, Stong, Wang (2009), On classification of modular tensor categories <https://arxiv.org/abs/0712.1377>
+- `rowell-wang-localization-unitary-braid`: Rowell, Wang, Localization of unitary braid group representations <https://arxiv.org/abs/1009.0241>
+- `rowell-wang-math-tqc`: Rowell, Wang (2018), Mathematics of topological quantum computing <https://arxiv.org/abs/1705.06206>
+- `rozansky-infinite-torus-braid`: Rozansky (2014), An infinite torus braid yields a categorified Jones–Wenzl projector <https://arxiv.org/abs/1005.3266>
+- `rozansky-universal-r-matrix`: Rozansky (1998), The universal R-matrix, Burau representation, and the Melvin-Morton expansion of the colored Jones polynomial <https://arxiv.org/abs/q-alg/9604005>
+- `rozansky-witten-hyper-kahler-geometry`: Rozansky, Witten (1997), Hyper-Kähler geometry and invariants of three-manifolds <https://arxiv.org/abs/hep-th/9612216>
+- `rst-traversing-three-manifold`: Rubinstein, Segerman, Tillmann (2018), Traversing three-manifold triangulations and spines <https://arxiv.org/abs/1812.02806>
+- `rubinstein-scharlemann-comparing-heegaard`: Rubinstein, Scharlemann (1996), Comparing Heegaard splittings of non-Haken 3-manifolds <https://www.sciencedirect.com/science/article/pii/0040938395000550>
+- `rudolph-algebraic-functions-closed`: Rudolph (2004), Algebraic functions and closed braids <https://arxiv.org/abs/math/0411316>
+- `rudolph-knot-theory`: Rudolph, Some knot theory of complex plane curves <https://arxiv.org/abs/math/0106058>
+- `russhard-power-maps`: Russhard, Power maps on quasi-p-regular SU(n) <https://arxiv.org/abs/1310.5869>
+- `ryu-schnyder-furusaki-ludwig-topological-insulators`: Ryu, Schnyder, Furusaki, Ludwig (2009), Topological insulators and superconductors: ten-fold way and dimensional hierarchy <https://arxiv.org/abs/0912.2157>
+- `saeedi-markov-synthesis-reversible-circuits`: Saeedi, Markov, Synthesis and Optimization of Reversible Circuits - A Survey <https://arxiv.org/abs/1110.2574>
+- `sagave-spectra-units-periodic`: Sagave, Spectra of units for periodic ring spectra and group completion of graded E∞ spaces <https://arxiv.org/abs/1111.6731>
+- `sahleh-koshkoshi-first-non-abelian`: Sahleh, Koshkoshi, First Non-Abelian Cohomology of Topological Groups <https://arxiv.org/abs/1412.7066>
+- `sahu-spaces-eisenstein-series`: Sahu, A note on the spaces of Eisenstein series on general congruence subgroups <https://arxiv.org/abs/2312.10627>
+- `saito-quantized-coordinate-rings`: Saito, Quantized coordinate rings, PBW-type bases and $q$-boson algebras <https://arxiv.org/abs/1411.7824>
+- `saito-teragaito-knots-yielding-homeomorphic`: Saito, Teragaito (2008), Knots yielding homeomorphic lens spaces by Dehn surgery <https://arxiv.org/abs/0808.2852>
+- `salamon-spin-geometry`: Salamon, Spin Geometry and Seiberg-Witten Invariants <https://people.math.ethz.ch/~salamon/PREPRINTS/witsei.pdf>
+- `salas-sokal-transfer-matrices`: Salas, Sokal, Transfer Matrices and Partition-Function Zeros for Antiferromagnetic Potts Models I. General Theory and Square-Lattice Chromatic Polynomial <https://arxiv.org/abs/cond-mat/0004330>
+- `sale-metric-behaviour-magnus`: Sale, Metric Behaviour of the Magnus Embedding <https://arxiv.org/abs/1202.5343>
+- `salvatore-wahl-framed-discs`: Salvatore, Wahl (2003), Framed discs operads and Batalin–Vilkovisky algebras <https://web.math.ku.dk/~wahl/SalvatoreWahl.pdf>
+- `santhanam-units-equivariant-ring-spectra`: Santhanam, Units of equivariant ring spectra <https://arxiv.org/abs/0912.4346>
+- `sarkar-grid-diagrams`: Sarkar, Grid diagrams and the Ozsvath-Szabo tau-invariant <https://arxiv.org/abs/1011.5265>
+- `sarkar-wang-algorithm-heegaard-floer`: Sarkar, Wang (2006), An algorithm for computing some Heegaard Floer homologies <https://arxiv.org/abs/math/0607777>
+- `sastry-differential-equations-rectification`: Sastry, Differential equations, Lecture 24: Rectification (2021) <https://www.cmi.ac.in/~pramath/DEQN21/Lectures/Lecture24.pdf>
+- `sato-conway-potential-function`: Sato, On the Conway potential function introduced by Kauffman <https://arxiv.org/abs/1103.2449>
+- `satoh-survey-johnson-homomorphisms`: Satoh, A survey of the Johnson homomorphisms of the automorphism groups of free groups and related topics <https://arxiv.org/abs/1204.0876>
+- `sattler-marked-semisimplicial-sets`: Sattler, Constructive homotopy theory of marked semisimplicial sets <https://arxiv.org/abs/1809.11168>
+- `saucan-theorem-munkres`: Saucan, Note on a Theorem of Munkres <https://arxiv.org/abs/math/0403055>
+- `sawin-direct-sum-indecomposable-tqft`: Sawin (1995), Direct sum decompositions and indecomposable TQFT's <https://arxiv.org/abs/q-alg/9505026>
+- `sawin-roots-of-unity`: Sawin (2003), Quantum groups at roots of unity and modularity <https://arxiv.org/abs/math/0308281>
+- `sawollek-alexander-conway-polynomials`: Sawollek (1999), On Alexander-Conway Polynomials for Virtual Knots and Links <https://arxiv.org/abs/math/9912173>
+- `schafer-nonassociative-algebras`: Schafer (1961), An Introduction to Nonassociative Algebras <https://www.gutenberg.org/ebooks/25156>
+- `schapira-introduction-d-modules`: Schapira, An introduction to D-modules <https://perso.imj-prg.fr/wp-content/uploads/schapira-pub/lectnotes/Dmod.pdf>
+- `scharlemann-thin-position`: Scharlemann (2003), Thin position in the theory of classical knots <https://arxiv.org/abs/math/0308155>
+- `schiffmann-classification-dynamical-r-matrices`: Schiffmann, On classification of dynamical r-matrices <https://arxiv.org/abs/q-alg/9706017>
+- `schiffmann-vasserot-elliptic-hall`: Schiffmann, Vasserot (2013), The elliptic Hall algebra and the K-theory of the Hilbert scheme of A² <https://arxiv.org/abs/0905.2555>
+- `schleimer-sphere-recognition-lies`: Schleimer (2011), Sphere recognition lies in NP <https://arxiv.org/abs/math/0407047>
+- `schleimer-three-manifolds`: Schleimer, MA4J2 Three Manifolds, lecture notes 2011, week 3 <https://sschleimer.warwick.ac.uk/Teach/2011_MA4J2/week3.pdf>
+- `schleimer-waldhausens-theorem`: Schleimer, Waldhausen's Theorem <https://arxiv.org/abs/0904.0182>
+- `schlessinger-functors-artin`: Schlessinger (1968), Functors of Artin rings <https://www.ams.org/journals/tran/1968-130-02/S0002-9947-1968-0217093-3/S0002-9947-1968-0217093-3.pdf>
+- `schluchter-cosets-voltages-embeddings`: Schluchter, Cosets, Voltages, and Derived Embeddings <https://arxiv.org/abs/1411.4358>
+- `schmidt-galois-cohomology`: Schmidt, On the relation between 2 and infty in Galois cohomology of number fields <https://arxiv.org/abs/math/0008246>
+- `schmidt-generic-pro-p-hecke`: Schmidt, Generic pro-$p$ Hecke algebras <https://arxiv.org/abs/1801.00353>
+- `schneiderman-introduction-whitney-towers`: Schneiderman, Introduction to Whitney towers <https://arxiv.org/abs/2012.01475>
+- `schnell-algebraic-d-modules`: Schnell, Algebraic D-modules (lecture notes) <https://www.math.stonybrook.edu/~cschnell/pdf/notes/d-modules.pdf>
+- `schnell-complex-manifolds`: Schnell, Complex Manifolds (lecture notes, Fall 2024) <https://www.math.stonybrook.edu/~cschnell/pdf/notes/complex-manifolds.pdf>
+- `scholl-modular-forms`: Scholl, Modular forms, Part III lecture notes (2016) <https://www.dpmms.cam.ac.uk/~ajs1005/modular/2015-16/notes-2016-2.pdf>
+- `scholl-modular-forms-2`: Scholl, Modular forms, Part III lecture notes (2016), §§1–2 <https://www.dpmms.cam.ac.uk/~ajs1005/modular/2015-16/notes-2016-1.pdf>
+- `scholze-padic-hodge-rigid`†: Scholze (2013), p-adic Hodge theory for rigid-analytic varieties <https://arxiv.org/abs/1205.3463>
+- `scholze-perfectoid-spaces`: Scholze (2012), Perfectoid spaces <https://arxiv.org/abs/1111.4914>
+- `scholze-torsion-locally-symmetric`†: Scholze (2015), On torsion in the cohomology of locally symmetric varieties <https://arxiv.org/abs/1306.2070>
+- `scholze-weinstein-berkeley`: Scholze, Weinstein (2020), Berkeley Lectures on p-adic Geometry <https://people.mpim-bonn.mpg.de/scholze/Berkeley.pdf>
+- `schommer-pries-dualizability-low-dimensional`: Schommer-Pries (2013), Dualizability in low-dimensional higher category theory <https://arxiv.org/abs/1308.3574>
+- `schommer-pries-invertible-tft`: Schommer-Pries (2017), Invertible topological field theories <https://arxiv.org/abs/1712.08029>
+- `schommer-pries-thesis-2d-extended-tqft`: Schommer-Pries (2011), The Classification of Two-Dimensional Extended Topological Field Theories <https://arxiv.org/abs/1112.1000>
+- `schommer-pries-tori-detect-invertibility`: Schommer-Pries (2015), Tori Detect Invertibility of Topological Field Theories <https://arxiv.org/abs/1511.01772>
+- `schrader-shapiro-cluster-realization-u`: Schrader, Shapiro (2019), A cluster realization of U_q(sl_n) from quantum character varieties <https://arxiv.org/abs/1607.00271>
+- `schreieder-rationality-quadric-bundles`: Schreieder, On the rationality problem for quadric bundles <https://arxiv.org/abs/1706.01356>
+- `schreieder-unramified-cohomology`: Schreieder, Unramified cohomology, algebraic cycles and rationality <https://arxiv.org/abs/2106.01057>
+- `schubert-knoten-bruecken`: Schubert (1956), Knoten mit zwei Brücken <https://eudml.org/doc/169591>
+- `schultens-additivity-bridge`: Schultens (2001), Additivity of bridge numbers of knots <https://arxiv.org/abs/math/0111032>
+- `schulze-pillot-quadratic-forms`: Schulze-Pillot, Lecture Notes on Quadratic Forms and their Arithmetic <https://arxiv.org/abs/2008.12847>
+- `schwede-global-homotopy-theory`: Schwede (2018), Global homotopy theory <https://www.math.uni-bonn.de/people/schwede/global.pdf>
+- `schwede-global-homotopy-theory-2`: Schwede, Global homotopy theory <https://arxiv.org/abs/1802.09382>
+- `schwede-shipley-algebras-modules`: Schwede, Shipley (2000), Algebras and modules in monoidal model categories <https://arxiv.org/abs/math/9801082>
+- `schwede-shipley-algebras-modules-2`: Schwede, Shipley, Algebras and modules in monoidal model categories <https://arxiv.org/abs/math/9801082>
+- `schwede-symmetric-spectra`: Schwede (2012), Symmetric spectra <https://www.math.uni-bonn.de/people/schwede/SymSpec-v3.pdf>
+- `schweigert-hopf-algebras`: Schweigert, Hopf algebras, quantum groups and topological field theory <https://www.math.uni-hamburg.de/home/schweigert/skripten/hskript.pdf>
+- `scoccola-nilpotent-types`: Scoccola, Nilpotent types and fracture squares in homotopy type theory <https://arxiv.org/abs/1903.03245>
+- `scott-swarup-regular-neighbourhoods-decompositions`: Scott, Swarup, Regular Neighbourhoods and Canonical Decompositions for Groups <https://arxiv.org/abs/math/0110210>
+- `seade-milnor-fibration-theorem`: Seade, On Milnor's fibration theorem and its offspring after 50 years <https://arxiv.org/abs/1810.08673>
+- `segal-classifying-spaces`: Segal (1968), Classifying spaces and spectral sequences <https://www.numdam.org/item/PMIHES_1968__34__105_0.pdf>
+- `segal-equivariant-k-theory`: Segal (1968), Equivariant K-theory <https://www.numdam.org/item/PMIHES_1968__34__129_0.pdf>
+- `seidel-smith-link-invariant-symplectic`: Seidel, Smith (2004), A link invariant from the symplectic geometry of nilpotent slices <https://arxiv.org/abs/math/0405089>
+- `seifert-geschlecht-knoten`: Seifert (1935), Über das Geschlecht von Knoten <https://eudml.org/doc/159739>
+- `seifert-topologie-dreidimensionaler`: Seifert (1933), Topologie dreidimensionaler gefaserter Räume <https://projecteuclid.org/journals/acta-mathematica/volume-60/issue-none/Topologie-Dreidimensionaler-Gefaserter-R%c3%a4ume/10.1007/BF02398271.full>
+- `selinger-survey-graphical-languages`: Selinger, A survey of graphical languages for monoidal categories <https://arxiv.org/abs/0908.3347>
+- `semenov-tian-shansky-integrable-systems-factorization`: Semenov-Tian-Shansky, Integrable Systems and Factorization Problems <https://arxiv.org/abs/nlin/0209057>
+- `seong-torres-formula-twisted`: Seong, A Torres formula for twisted Reidemeister torsion <https://arxiv.org/abs/2412.00080>
+- `serre-geometrie-algebrique`: Serre (1956), Géométrie algébrique et géométrie analytique <https://www.numdam.org/item/AIF_1956__6__1_0/>
+- `serre-mod-p-reduction`: Serre, On the mod p reduction of orthogonal representations <https://arxiv.org/abs/1708.00046>
+- `seung-gradient-descent-ascent`: Seung, Convergence of gradient descent-ascent analyzed as a Newtonian dynamical system with dissipation <https://arxiv.org/abs/1903.02536>
+- `severa-quantization-lie`: Ševera (2014), Quantization of Lie bialgebras revisited <https://arxiv.org/abs/1401.6164>
+- `sevostyanov-representations-quantum-groups`: Sevostyanov, Representations of quantum groups at roots of unity, Whittaker vectors and q-W algebras <https://arxiv.org/abs/1303.2001>
+- `sga4`: Artin, Grothendieck, Verdier (1972–73), Théorie des topos et cohomologie étale des schémas (SGA 4), re-edition <http://fabrice.orgogozo.perso.math.cnrs.fr/SGA4/index.html>
+- `shah-invariant-measures-orbit`: Shah, Invariant Measures and Orbit Closures on Homogeneous Spaces for Actions of Subgroups Generated by Unipotent Elements <https://arxiv.org/abs/math/0002183>
+- `shapiro-alexander-method`: Shapiro, An Alexander method for infinite-type surfaces <https://arxiv.org/abs/2107.06909>
+- `sharifi-abstract-algebra`: Sharifi, Abstract Algebra <https://www.math.ucla.edu/~sharifi/algebra.pdf>
+- `sharifi-algebraic-number-theory`: Sharifi, Algebraic Number Theory <https://math.ucla.edu/~sharifi/algnum.pdf>
+- `sharifi-algebraic-number-theory-2`: Sharifi, Algebraic Number Theory <https://www.math.ucla.edu/~sharifi/notes/algnum.pdf>
+- `sharifi-algebraic-number-theory-3`: Sharifi, Algebraic Number Theory <https://www.math.ucla.edu/~sharifi/algnum.pdf>
+- `sharifi-group-galois-cohomology`: Sharifi, Group and Galois Cohomology <https://www.math.ucla.edu/~sharifi/notes/groupcoh.pdf>
+- `sharifi-group-galois-cohomology-2`: Sharifi, Group and Galois Cohomology <https://math.ucla.edu/~sharifi/groupcoh.pdf>
+- `sharifi-homological-algebra`: Sharifi, Homological Algebra <https://www.math.ucla.edu/~sharifi/homalg.pdf>
+- `sharifi-iwasawa-theory`: Sharifi, Iwasawa Theory <https://www.math.ucla.edu/~sharifi/iwasawa.pdf>
+- `shen-ushakov-hnn-extensions`: Shen, Ushakov, HNN extensions of free groups with equal associated subgroups of finite index: polynomial time word problem <https://arxiv.org/abs/2510.03801>
+- `shende-bullock-markov-quantum-logic`: Shende, Bullock, Markov (2006), Synthesis of quantum logic circuits <https://arxiv.org/abs/quant-ph/0406176v5>
+- `shende-conormal-torus-complete`: Shende (2016), The conormal torus is a complete knot invariant <https://arxiv.org/abs/1604.03520>
+- `shende-prasad-markov-hayes-reversible-logic-circuit`: Shende, Prasad, Markov, Hayes, Reversible Logic Circuit Synthesis <https://arxiv.org/abs/quant-ph/0207001>
+- `sherman-layers-coradical-filtration`: Sherman, Layers of the Coradical Filtration <https://arxiv.org/abs/2004.00657>
+- `shewchuk-better-sampling-bounds`: Shewchuk, Better Sampling Bounds for Restricted Delaunay Triangulations and a Star-Shaped Property for Restricted Voronoi Cells <https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.90/LIPIcs.SoCG.2026.90.pdf>
+- `shimizu-non-degeneracy-conditions`: Shimizu (2016), Non-degeneracy conditions for braided finite tensor categories <https://arxiv.org/abs/1602.06534>
+- `shinder-group-actions-categories`: Shinder, Group actions on categories and Elagin's Theorem Revisited <https://arxiv.org/abs/1706.01714>
+- `shmonin-integer-points-polyhedra`: Shmonin, Integer Points in Polyhedra: Hermite normal form, computation and applications (2009) <https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/hnf.pdf>
+- `shoup-computational-intro`: Shoup (2008), A Computational Introduction to Number Theory and Algebra <https://shoup.net/ntb/ntb-v2.pdf>
+- `shpilrain-representing-braids-automorphisms`: Shpilrain (2002), Representing braids by automorphisms <https://arxiv.org/abs/math/0203167>
+- `shulman-comparing-composites`: Shulman, Comparing composites of left and right derived functors <https://arxiv.org/abs/0706.2868>
+- `shulman-framed-bicategories`: Shulman, Framed bicategories and monoidal fibrations <https://arxiv.org/abs/0706.1286>
+- `shulman-homotopy-limits-colimits`: Shulman, Homotopy limits and colimits and enriched homotopy theory <https://arxiv.org/abs/math/0610194>
+- `shulman-set-theory`: Shulman, Set theory for category theory <https://arxiv.org/abs/0810.1279>
+- `shulman-strict-univalent-universes`: Shulman, All $(\infty,1)$-toposes have strict univalent universes <https://arxiv.org/abs/1904.07004>
+- `shulman-univalence-inverse-diagrams`: Shulman, Univalence for inverse diagrams and homotopy canonicity <https://arxiv.org/abs/1203.3253>
+- `shumakovitch-torsion-khovanov-homology`: Shumakovitch (2014), Torsion of Khovanov homology <https://arxiv.org/abs/math/0405474>
+- `shurman-hecke-characters`: Shurman, Hecke characters classically and idèlically <https://people.reed.edu/~jerry/361/lectures/heckechar.pdf>
+- `sikora-character-varieties`: Sikora (2012), Character varieties <https://arxiv.org/abs/0902.2589>
+- `sikora-skein-theory-su`: Sikora (2005), Skein theory for SU(n)-quantum invariants <https://arxiv.org/abs/math/0407299>
+- `sikora-sln-character-varieties-graphs`: Sikora (2001), SL_n-character varieties as spaces of graphs <https://arxiv.org/abs/math/9806016>
+- `sikora-westbury-confluence`: Sikora, Westbury (2007), Confluence theory for graphs <https://arxiv.org/abs/math/0609832>
+- `sikora-westbury-confluence-theory`: Sikora, Westbury (2006), Confluence Theory for Graphs <https://arxiv.org/html/math/0609832>
+- `simpson-1992-higgs-local-systems`: Simpson (1992), Higgs bundles and local systems <https://www.numdam.org/item/PMIHES_1992__75__5_0.pdf>
+- `simpson-homotopy-higher-categories`: Simpson, Homotopy Theory of Higher Categories <https://arxiv.org/abs/1001.4071>
+- `simpson-moduli-i`†: Simpson (1994), Moduli of representations of the fundamental group of a smooth projective variety I <https://www.numdam.org/item/PMIHES_1994__79__47_0.pdf>
+- `simpson-moduli-ii`†: Simpson (1994), Moduli of representations of the fundamental group of a smooth projective variety II <https://www.numdam.org/article/PMIHES_1994__80__5_0.pdf>
+- `singh-distances-between-surfaces`: Singh, Distances between surfaces in 4-manifolds <https://arxiv.org/abs/1905.00763>
+- `smale-regular-curves`: Smale (1958), Regular curves on Riemannian manifolds <https://www.ams.org/journals/tran/1958-087-02/S0002-9947-1958-0094807-0/S0002-9947-1958-0094807-0.pdf>
+- `smith-rational-non-rational-varieties`: Smith, Rosenberg, Rational and non-rational algebraic varieties: lectures of János Kollár <https://arxiv.org/abs/alg-geom/9707013>
+- `snowden-course-mazurs-theorem`: Snowden, Course on Mazur's theorem (Math 679), Lecture 4 <https://public.websites.umich.edu/~asnowden/teaching/2013/679/L04.html>
+- `snowden-group-cohomology`: Snowden, Math 776: Group cohomology <https://public.websites.umich.edu/~asnowden/teaching/2019/776/cft-07.pdf>
+- `snowden-l-functions-densities`: Snowden, Math 776: Applications: L-functions and densities <https://public.websites.umich.edu/~asnowden/teaching/2019/776/cft-05.pdf>
+- `snyder-tingley-half-twist`: Snyder, Tingley (2008), The half-twist for U_q(g) representations <https://arxiv.org/abs/0810.0084>
+- `soergel-2007-kl-polynomials-bimodules`: Soergel (2007), Kazhdan-Lusztig-Polynome und unzerlegbare Bimoduln über Polynomringen <https://arxiv.org/abs/math/0403496>
+- `sokal-multivariate-tutte`: Sokal (2005), The multivariate Tutte polynomial (alias Potts model) for graphs and matroids <https://arxiv.org/abs/math/0503607>
+- `sossinsky-topology-2`: Sossinsky, Topology-2 <https://www.mccme.ru/ium/postscript/f12/TOP-2.pdf>
+- `spaltenstein-unbounded-complexes`: Spaltenstein (1988), Resolutions of unbounded complexes <https://www.numdam.org/article/CM_1988__65_2_121_0.pdf>
+- `speyer-thomas-acyclic-cluster`: Speyer, Thomas (2012), Acyclic cluster algebras revisited <https://arxiv.org/abs/1203.0277>
+- `spitzweck-operads-algebras-modules`: Spitzweck, Operads, Algebras and Modules in General Model Categories <https://arxiv.org/abs/math/0101102>
+- `squier-burau-representation`: Squier (1984), The Burau representation is unitary <https://www.ams.org/journals/proc/1984-090-02/S0002-9939-1984-0727232-8/S0002-9939-1984-0727232-8.pdf>
+- `srinivasan-vinroot-jordan-decomposition`: Srinivasan, Vinroot, Jordan decomposition and real-valued characters of finite reductive groups with connected center <https://arxiv.org/abs/1408.1910>
+- `stacks-project-authors-algebraic-curves`: The Stacks Project Authors (n.d.), The Stacks Project, Algebraic Curves <https://stacks.math.columbia.edu/tag/0BRW>
+- `stacks-project-authors-etale-cohomology`: The Stacks Project Authors (n.d.), The Stacks Project, Étale Cohomology <https://github.com/stacks/stacks-project/blob/master/etale-cohomology.tex>
+- `stacks-project-authors-fundamental-groups`: The Stacks Project Authors (2018), The Stacks Project, Fundamental Groups of Schemes <https://stacks.math.columbia.edu/tag/0BQ6>
+- `stacks-project-authors-groupoid-schemes`: The Stacks Project Authors (n.d.), The Stacks Project, Groupoid Schemes <https://stacks.math.columbia.edu/download/groupoids.pdf>
+- `stacks-project-authors-homological-algebra`: The Stacks Project Authors (n.d.), The Stacks Project, Homological Algebra <https://stacks.math.columbia.edu/download/homology.pdf>
+- `stacks-project-authors-intersection-theory`: The Stacks Project Authors (n.d.), The Stacks Project, Intersection Theory <https://stacks.math.columbia.edu/download/intersection.pdf>
+- `stacks-project-authors-simplicial-methods`: The Stacks Project Authors (n.d.), The Stacks Project, Simplicial Methods <https://stacks.math.columbia.edu/tag/0162>
+- `stacks-project-authors-stacks-divisors`: The Stacks Project Authors (n.d.), The Stacks Project, Divisors <https://github.com/stacks/stacks-project/blob/master/divisors.tex>
+- `stacks-project-authors-stacks-varieties`: The Stacks Project Authors (n.d.), The Stacks Project, Varieties <https://stacks.math.columbia.edu/tag/020A>
+- `stacks-project-authors-trace-formula`: The Stacks Project Authors (n.d.), The Trace Formula <https://stacks.math.columbia.edu/download/trace.pdf>
+- `stacks-project-brauer-groups`: The Stacks Project Authors, The Stacks Project, Brauer Groups <https://stacks.math.columbia.edu>
+- `stacks-project-limits-schemes`: The Stacks Project Authors (n.d.), The Stacks Project, Limits of Schemes <https://stacks.math.columbia.edu/download/limits.pdf>
+- `stacks-project-weil-cohomology`: The Stacks Project Authors (n.d.), The Stacks Project, Weil Cohomology Theories <https://stacks.math.columbia.edu/download/weil.pdf>
+- `stallings-topology-finite`: Stallings (1983), Topology of finite graphs <https://eudml.org/doc/143004>
+- `stanford-braid-commutators`: Stanford (1996), Braid commutators and Vassiliev invariants <https://projecteuclid.org/journals/pacific-journal-of-mathematics/volume-174/issue-1/Braid-commutators-and-Vassiliev-invariants/pjm/1102365368.pdf>
+- `stanford-vassiliev-invariants`: Stanford (1998), Vassiliev invariants and knots modulo pure braid subgroups <https://arxiv.org/abs/math/9805092>
+- `stein-algebraic-number-theory`: Stein, Algebraic Number Theory, a Computational Approach (2012) <https://www.williamstein.org/books/ant/ant.pdf>
+- `stein-elementary-number-theory`: Stein, Elementary Number Theory: Primes, Congruences, and Secrets <https://www.williamstein.org/ent/ent.pdf>
+- `stein-ent`: Stein (2009), Elementary Number Theory: Primes, Congruences, and Secrets <https://wstein.org/ent/ent.pdf>
+- `stein-modular-forms-computational`†: Stein (2007), Modular Forms, a Computational Approach <https://wstein.org/books/modform/stein-modform.pdf>
+- `steiner-near-counterexamples`: Steiner, Near Counterexamples to Weil's Converse Theorem <https://arxiv.org/abs/1606.06923>
+- `stembridge-nonintersecting-paths`: Stembridge (1990), Nonintersecting paths, pfaffians, and plane partitions <https://deepblue.lib.umich.edu/bitstream/handle/2027.42/28397/0000172.pdf;sequence=1>
+- `stevenhagen-number-rings`: Stevenhagen, Number Rings <https://websites.math.leidenuniv.nl/algebra/ant.pdf>
+- `stevenson-covariant-model-structures`: Stevenson, Covariant Model Structures and Simplicial Localization <https://arxiv.org/abs/1512.04815>
+- `stevenson-decalage-kans-simplicial`: Stevenson, D\'ecalage and Kan's simplicial loop group functor <https://arxiv.org/abs/1112.0474>
+- `stolz-teichner-supersymmetric-field-theories`: Stolz, Teichner (2011), Supersymmetric field theories and generalized cohomology <https://arxiv.org/abs/1108.0189>
+- `stolz-teichner-susy-field-theories`†: Stolz, Teichner (2011), Supersymmetric field theories and generalized cohomology <https://arxiv.org/abs/1108.0189>
+- `stonek-higher-topological-hochschild`: Stonek, Higher topological Hochschild homology of periodic complex K-theory <https://arxiv.org/abs/1801.00156>
+- `stosic-wedrich-rational-links-dt`: Stosic, Wedrich (2017), Rational links and DT invariants of quivers <https://arxiv.org/abs/1711.03333>
+- `street-absolute-colimits`: Street (1983), Absolute colimits in enriched categories <https://www.numdam.org/item/CTGDC_1983__24_4_377_0.pdf>
+- `street-fibrations-bicategories`: Street (1980), Fibrations in bicategories <https://www.numdam.org/item/CTGDC_1980__21_2_111_0.pdf>
+- `stufler-hopf-algebras`: Stufler, Hopf algebras <https://dmg.tuwien.ac.at/stufler/doc/lec/2018hopf.pdf>
+- `sullivan-zhang-kirby-belts-categorified`: Sullivan, Zhang (2024), Kirby belts, categorified projectors, and the skein lasagna module of $S^{2}\times{S^{2}}$ <https://arxiv.org/abs/2402.01081>
+- `sun-characterization-separable-subgroups`: Sun, A characterization on separable subgroups of 3-manifold groups <https://arxiv.org/abs/1805.08580>
+- `sun-poincare-duality-local`: Sun, An elementary proof for Poincare Duality with local coefficients <https://arxiv.org/abs/1709.00569>
+- `sun-series-artin-stacks`: Sun, L-series of Artin stacks over finite fields <https://arxiv.org/abs/1008.3689>
+- `surlykke-beck-chevalley-fibrations`: Surlykke, Beck-Chevalley Fibrations <https://arxiv.org/abs/2603.06776>
+- `sutherland-18785`†: Sutherland, 18.785 Number Theory I (lecture notes)
+- `sutherland-18785-lecture-23`: Sutherland, 18.785 Number theory I, Lecture 23 (Fall 2021) <https://math.mit.edu/classes/18.785/2021fa/LectureNotes23.pdf>
+- `sutherland-18785-lecture-26`: Sutherland, 18.785 Number theory I, Lecture 26 (Fall 2021) <https://math.mit.edu/classes/18.785/2021fa/LectureNotes26.pdf>
+- `sutherland-18786-lecture-29`: Sutherland, 18.786 Number theory II, Lecture 29 (Spring 2018) <https://math.mit.edu/classes/18.786/2018/LectureNotes29.pdf>
+- `sutherland-18786-lecture-32`: Sutherland, 18.786 Number theory II, Lecture 32 (Spring 2018) <https://math.mit.edu/classes/18.786/2018/LectureNotes32.pdf>
+- `sutherland-arithmetic-geometry`: Sutherland, 18.782 Introduction to Arithmetic Geometry (Fall 2013), Lecture 9 <https://math.mit.edu/classes/18.782/2013fa/LectureNotes9.pdf>
+- `sutherland-elliptic-curves`: Sutherland, 18.783 Elliptic Curves (Spring 2021), Lecture 18 <https://math.mit.edu/classes/18.783/2021/LectureNotes18.pdf>
+- `sutherland-elliptic-curves-15`: Sutherland, 18.783 Elliptic Curves, Lecture 15 (2025) <https://math.mit.edu/classes/18.783/2025/LectureNotes15.pdf>
+- `sutherland-elliptic-curves-18`: Sutherland, 18.783 Elliptic Curves, Lecture 18 <https://math.mit.edu/classes/18.783/2022/LectureNotes18.pdf>
+- `sutherland-elliptic-curves-20`: Sutherland, 18.783 Elliptic Curves, Lecture 20 (2023) <https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf>
+- `sutherland-elliptic-curves-6`: Sutherland, 18.783 Elliptic Curves, Lecture 6 (2025) <https://math.mit.edu/classes/18.783/2025/LectureNotes6.pdf>
+- `sutherland-elliptic-curves-lecture`: Sutherland, 18.783 Elliptic Curves, Lecture 1 (2023) <https://math.mit.edu/classes/18.783/2023/LectureNotes1.pdf>
+- `sutherland-elliptic-curves-lecture-2`: Sutherland, 18.783 Elliptic Curves (Fall 2023), Lecture 19 <https://math.mit.edu/classes/18.783/2023/LectureNotes19.pdf>
+- `sutherland-elliptic-curves-lecture-3`: Sutherland, 18.783 Elliptic Curves (Spring 2022), Lecture 17 <https://math.mit.edu/classes/18.783/2022/LectureNotes17.pdf>
+- `sutherland-elliptic-lecture-12`: Sutherland, 18.783 Elliptic Curves (Spring 2022), Lecture 12 <https://math.mit.edu/classes/18.783/2022/LectureNotes12.pdf>
+- `sutherland-elliptic-lecture-17`: Sutherland, 18.783 Elliptic Curves, Lecture 17 (2025) <https://math.mit.edu/classes/18.783/2025/LectureNotes17.pdf>
+- `sutherland-elliptic-lecture-18`: Sutherland, 18.783 Elliptic Curves, Lecture 18 (2025) <https://math.mit.edu/classes/18.783/2025/LectureNotes18.pdf>
+- `sutherland-elliptic-lecture-24`: Sutherland, 18.783 Elliptic Curves (Spring 2021), Lecture 24 <https://math.mit.edu/classes/18.783/2021/LectureNotes24.pdf>
+- `sutherland-introduction-arithmetic-geometry`: Sutherland, 18.782 Introduction to Arithmetic Geometry, Lecture 17 (2013) <https://math.mit.edu/classes/18.782/2013fa/LectureNotes17.pdf>
+- `sutherland-introduction-arithmetic-geometry-2`: Sutherland, 18.782 Introduction to Arithmetic Geometry, Lecture 18 <https://math.mit.edu/classes/18.782/2013fa/LectureNotes18.pdf>
+- `sutherland-number-lecture-10`: Sutherland, 18.786 Number Theory II (Spring 2024), Lecture 10 <https://math.mit.edu/classes/18.786/2024/LectureNotes10.pdf>
+- `sutherland-number-lecture-15`: Sutherland, 18.786 Number Theory II (Spring 2024), Lecture 15 <https://math.mit.edu/classes/18.786/2024/LectureNotes15.pdf>
+- `sutherland-number-lecture-2`: Sutherland, 18.786 Number Theory II (Spring 2024), Lecture 2 <https://math.mit.edu/classes/18.786/2024/LectureNotes2.pdf>
+- `sutherland-number-lecture-6`: Sutherland, 18.786 Number Theory II (Spring 2024), Lecture 6 <https://math.mit.edu/classes/18.786/2024/LectureNotes6.pdf>
+- `sutherland-number-lecture-7`: Sutherland, 18.786 Number Theory II (Spring 2024), Lecture 7 <https://math.mit.edu/classes/18.786/2024/LectureNotes7.pdf>
+- `sutherland-number-theory`: Sutherland, 18.785 Number Theory I (Fall 2021) <https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf>
+- `sutherland-number-theory-2`: Sutherland, 18.786 Number Theory II, Lecture 4 (2024) <https://math.mit.edu/classes/18.786/2024/LectureNotes4.pdf>
+- `sutherland-number-theory-21`: Sutherland, 18.785 Number theory I, Lecture 21 (Fall 2021) <https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf>
+- `sutherland-number-theory-3`: Sutherland, 18.785 Number theory I, lecture notes <https://math.mit.edu/classes/18.785/2021fa/LectureNotes22.pdf>
+- `sutherland-number-theory-4`: Sutherland, 18.785 Number theory I, lecture notes <https://math.mit.edu/classes/18.785/2021fa/LectureNotes27.pdf>
+- `sutherland-number-theory-5`: Sutherland, 18.785 Number theory I, Lecture 5 (Fall 2021) <https://math.mit.edu/classes/18.785/2021fa/LectureNotes5.pdf>
+- `sutherland-number-theory-6`: Sutherland, 18.785 Number theory I, lecture notes <https://math.mit.edu/classes/18.785/2019fa/LectureNotes13.pdf>
+- `sutherland-number-theory-7`: Sutherland, 18.785 Number Theory I, Lecture 12 (Fall 2018) <https://math.mit.edu/classes/18.785/2018fa/LectureNotes12.pdf>
+- `sutherland-number-theory-lecture-11`: Sutherland, 18.785 Number Theory I, Lecture 11 (Fall 2021) <https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf>
+- `sutherland-number-theory-lecture-13`: Sutherland, 18.785 Number theory I, Lecture 13 (Fall 2025) <https://math.mit.edu/classes/18.785/2025/LectureNotes13.pdf>
+- `sutherland-number-theory-lecture-25`: Sutherland, 18.785 Number theory I, Lecture 25 (Fall 2025) <https://math.mit.edu/classes/18.785/2025/LectureNotes25.pdf>
+- `sutherland-number-theory-lecture-6`: Sutherland, 18.785 Number Theory I, Lecture 6 (Fall 2019) <https://math.mit.edu/classes/18.785/2019fa/LectureNotes6.pdf>
+- `sutherland-number-theory-lecture-7`: Sutherland, 18.785 Number Theory I, Lecture 7 (Fall 2019) <https://math.mit.edu/classes/18.785/2019fa/LectureNotes7.pdf>
+- `symonds-double-coset-formulas`: Symonds, Double coset formulas for profinite groups <https://personalpages.manchester.ac.uk/staff/peter.symonds/preprints/dc.pdf>
+- `szamuely-linear-algebraic-groups`: Szamuely, Lectures on linear algebraic groups <https://pagine.dm.unipi.it/tamas/lag.pdf>
+- `szl-ribbon-elements-drinfeld`: Sun, Zhang, Li (2024), The Ribbon Elements of Drinfeld Double of Radford Hopf Algebra <https://arxiv.org/abs/2408.09737>
+- `szumilo-two-models-cocomplete`: Szumiło, Two Models for the Homotopy Theory of Cocomplete Homotopy Theories <https://arxiv.org/abs/1411.0303>
+- `takenov-small-surfaces`: Takenov (2015), Representations of the Kauffman skein algebra of small surfaces <https://arxiv.org/abs/1504.04573>
+- `takeuchi-quantum-matrices`: Takeuchi, A Short Course on Quantum Matrices <https://library.slmath.org/books/Book43/files/takeuchi.pdf>
+- `takhtajan-quantum-field-theories`: Takhtajan, Quantum Field Theories on Algebraic Curves. I. Additive bosons <https://arxiv.org/abs/0812.0169>
+- `tanisaki-center-quantized-enveloping`: Tanisaki (2013), The center of a quantized enveloping algebra at an even root of unity <https://arxiv.org/abs/1303.6406>
+- `tartaglia-pearce-fused-rsos`: Tartaglia, Pearce, Fused RSOS lattice models as higher-level nonunitary minimal cosets <https://arxiv.org/abs/1509.07576>
+- `tate-bsd-bourbaki`†: Tate (1966), On the conjectures of Birch and Swinnerton-Dyer and a geometric analog, Séminaire Bourbaki 306 <https://www.numdam.org/article/SB_1964-1966__9__415_0.pdf>
+- `tate-residues-differentials`: Tate (1968), Residues of differentials on curves <https://www.numdam.org/article/ASENS_1968_4_1_1_149_0.pdf>
+- `taylor-compact-riemann-surfaces`: Taylor, Notes on Compact Riemann Surfaces <https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/RSURF.pdf>
+- `taylor-woodward-6j-symbols-u`: Taylor, Woodward (2005), 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra <https://arxiv.org/abs/math/0305113>
+- `teleman-five-lectures-tft`: Teleman (2016), Five lectures on topological field theory <https://math.berkeley.edu/~teleman/math/barclect.pdf>
+- `teleman-riemann-surfaces`: Teleman, Riemann Surfaces (Lent 2003 lecture notes) <https://math.berkeley.edu/~teleman/math/Riemann.pdf>
+- `teleman-structure-2d-semi`: Teleman (2012), The Structure of 2D Semi-simple Field Theories <https://arxiv.org/abs/0712.0160>
+- `telen-introduction-toric-geometry`: Telen, Introduction to Toric Geometry <https://arxiv.org/abs/2203.01690>
+- `tevelev-projectively-dual-varieties`: Tevelev, Projectively Dual Varieties <https://arxiv.org/abs/math/0112028>
+- `thomas-integer-hulls`: Thomas, Integer Hulls of Rational Polyhedra <https://sites.math.washington.edu/~thomas/teaching/m583_s2008_web/berlinnotes.pdf>
+- `thorne-automorphy-galois`: Thorne (2011), On the automorphy of l-adic Galois representations with small residual image <https://arxiv.org/abs/1107.5989>
+- `thurston-gt3m-notes`: Thurston (1980), The Geometry and Topology of Three-Manifolds <https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf>
+- `thurston-integral-expressions-vassiliev`: Thurston (1995), Integral Expressions for the Vassiliev Knot Invariants <https://arxiv.org/abs/math/9901110>
+- `thurston-positive-basis-skein`: Thurston (2014), A positive basis for surface skein algebras <https://arxiv.org/abs/1310.1959>
+- `tierz-soft-matrix-models`: Tierz (2002), Soft matrix models and Chern-Simons partition functions <https://arxiv.org/abs/hep-th/0212128>
+- `tillmann-geometry-groups`: Tillmann, Geometry & Groups, lecture 1: Möbius transformations and inversions <https://www.maths.usyd.edu.au/u/tillmann/2012-amsi/g&g_02.pdf>
+- `timashev-homogeneous-spaces`: Timashev, Homogeneous spaces and equivariant embeddings <https://arxiv.org/abs/math/0602228>
+- `tingley-formula-r-matrix`: Tingley, A formula for the R-matrix using a system of weight preserving endomorphisms <https://arxiv.org/abs/0711.4853>
+- `toen-vezzosi-homotopical-algebraic`: Toën, Vezzosi (2004), Homotopical algebraic geometry II <https://arxiv.org/abs/math/0404373>
+- `toledano-laredo-quasi-coxeter-algebras`: Toledano Laredo, Quasi-Coxeter algebras, Dynkin diagram cohomology and quantum Weyl groups <https://arxiv.org/abs/math/0506529>
+- `tonini-ramified-galois-covers`: Tonini, Stacks of ramified Galois covers <https://arxiv.org/abs/1307.1116>
+- `topping-lectures-ricci-flow`: Topping, Lectures on the Ricci flow <https://warwick.ac.uk/fac/sci/maths/people/staff/peter_topping/rfnotes/topping_rf_mar06.pdf>
+- `totaro-tate-conjecture`: Totaro, Recent progress on the Tate conjecture <https://www.math.ucla.edu/~totaro/papers/public_html/tate.pdf>
+- `tran-volumes-twist-knot`: Tran, Volumes of double twist knot cone-manifolds <https://arxiv.org/abs/1512.08165>
+- `trinchero-paths-graphs`: Trinchero, Paths on graphs and associated quantum groupoids <https://arxiv.org/abs/1004.5104>
+- `tsuyoshi-scharlemann-thompson-untelescoping`: Kobayashi (2002), Scharlemann-Thompson untelescoping of Heegaard splittings is finer than Casson-Gordon's <https://arxiv.org/abs/math/0205121>
+- `tu-computing-gysin-map`: Tu, Computing the Gysin map using fixed points <https://arxiv.org/abs/1507.00283>
+- `tuba-wenzl-braided`: Tuba, Wenzl (2003), On braided tensor categories of type BCD <https://arxiv.org/abs/math/0301142>
+- `turaev-hqft-dimension-2-group-algebras`: Turaev (1999), Homotopy field theory in dimension 2 and group-algebras <https://arxiv.org/abs/math/9910010>
+- `turaev-skein-quantization`: Turaev (1991), Skein quantization of Poisson algebras of loops on surfaces <https://www.numdam.org/item/ASENS_1991_4_24_6_635_0/>
+- `turaev-surgery-formula-torsions-sw`: Turaev (2001), Surgery formula for torsions and Seiberg–Witten invariants of 3-manifolds <https://arxiv.org/abs/math/0101108>
+- `turaev-virelizier-3-dimensional-homotopy`: Turaev, Virelizier (2019), On 3-dimensional homotopy quantum field theory III: comparison of two approaches <https://arxiv.org/abs/1911.10257>
+- `tuzun-sikora-jones-unknot`: Tuzun, Sikora (2016), Verification of the Jones unknot conjecture up to 22 crossings <https://arxiv.org/abs/1606.06671>
+- `ullmann-controlled-algebra-simplicial`: Ullmann, Controlled Algebra for Simplicial Rings and Algebraic K-theory <https://arxiv.org/abs/1401.7852>
+- `usher-boundary-depth`: Usher (2011), Boundary depth in Floer theory and its applications to Hamiltonian dynamics and coisotropic submanifolds <https://arxiv.org/abs/0903.0903>
+- `ushijima-volume-formula-tetrahedra`: Ushijima, A volume formula for generalized hyperbolic tetrahedra <https://arxiv.org/abs/math/0309216>
+- `vakil-wickelgren-universal-covering-spaces`: Vakil, Wickelgren, Universal covering spaces and fundamental groups in algebraic geometry as schemes <https://arxiv.org/abs/0902.3464>
+- `van-assche-multiple-orthogonal-polynomials`: Van Assche, Orthogonal and multiple orthogonal polynomials, random matrices, and Painlev\'e equations <https://arxiv.org/abs/1904.07518>
+- `van-der-weide-univalent-enriched-categories`: van der Weide, Univalent Enriched Categories and the Enriched Rezk Completion <https://drops.dagstuhl.de/storage/00lipics/lipics-vol299-fscd2024/LIPIcs.FSCD.2024.4/LIPIcs.FSCD.2024.4.pdf>
+- `varagnolo-vasserot-canonical-bases`: Varagnolo, Vasserot (2009), Canonical bases and KLR-algebras <https://arxiv.org/abs/0901.3992>
+- `varilly-alvarado-arithmetic-del-pezzo`: Várilly-Alvarado, Arithmetic of del Pezzo surfaces <https://math.rice.edu/~av15/Files/LeidenLectures.pdf>
+- `verity-weak-complicial-sets`: Verity, Weak complicial sets, a simplicial weak omega-category theory. Part I: basic homotopy theory <https://arxiv.org/abs/math/0604414>
+- `vershik-dobrynin-geometrical-approach-free`: Vershik, Dobrynin, Geometrical approach to the free sovable groups <https://arxiv.org/abs/math/0405008>
+- `viaclovsky-topics-differential-geometry`: Viaclovsky, Math 245B, Topics in Differential Geometry (lecture notes, 2020) <https://www.math.uci.edu/~jviaclov/courses/245B_Notes_2020.pdf>
+- `viaclovsky-topics-riemannian-geometry`: Viaclovsky, Math 865, Topics in Riemannian Geometry (Fall 2016) <https://www.math.uci.edu/~jviaclov/courses/865_Fall_2016.pdf>
+- `vistoli-notes-grothendieck-topologies`: Vistoli, Notes on Grothendieck topologies, fibered categories and descent theory <https://arxiv.org/abs/math/0412512>
+- `viviani-tour-hermitian-symmetric`: Viviani, A tour on Hermitian symmetric manifolds <https://arxiv.org/abs/1310.3665>
+- `vogel-algebraic-structures`: Vogel (2011), Algebraic structures on modules of diagrams <https://webusers.imj-prg.fr/~pierre.vogel/diagrams.pdf>
+- `voight-quaternion-algebras`: Voight (2021), Quaternion algebras <https://jvoight.github.io/quat.html>
+- `voigt-yuncken-complex-semisimple-quantum`: Voigt, Yuncken, Complex semisimple quantum groups and representation theory <https://arxiv.org/abs/1705.05661>
+- `von-neumann-infinite-direct`: von Neumann (1939), On infinite direct products <https://www.numdam.org/article/CM_1939__6__1_0.pdf>
+- `wade-lower-central-series`: Wade, The lower central series of a right-angled Artin group <https://arxiv.org/abs/1109.1722>
+- `wajnryb-elementary-approach-mapping`: Wajnryb, An elementary approach to the mapping class group of a surface <https://arxiv.org/abs/math/9912248>
+- `waldhausen-klasse-mannigfaltigkeiten`: Waldhausen (1967), Eine Klasse von 3-dimensionalen Mannigfaltigkeiten. I <https://eudml.org/doc/141878>
+- `walker-1991-tqft-notes`: Walker (1991), On Witten's 3-manifold invariants <https://canyon23.net/math/1991TQFTNotes.pdf>
+- `walker-extension-casson-invariant`: Walker, An extension of Casson's invariant to rational homology spheres <https://www.ams.org/bull/1990-22-02/S0273-0979-1990-15883-5/S0273-0979-1990-15883-5.pdf>
+- `walker-wang-3-1-tqfts`: Walker, Wang (2011), (3+1)-TQFTs and Topological Insulators <https://arxiv.org/abs/1104.2632>
+- `wan-quasi-retracts-groups`: Wan, Quasi-retracts of groups <https://arxiv.org/abs/2501.02238>
+- `wang-dehn-nielsen-baer`: Wang (2026), The Dehn-Nielsen-Baer Theorem for Bounded Surfaces <https://arxiv.org/abs/2604.18815>
+- `wang-grunwald-wang-theorem`: Wang, Grunwald- Wang Theorem, an Effective Version <https://arxiv.org/abs/1401.0389>
+- `wang-moduli-stack-bundles`: Wang, The moduli stack of $G$-bundles <https://arxiv.org/abs/1104.4828>
+- `wang-shimura-lift-rankin-cohen`: Wang, Shimura lift of Rankin-Cohen brackets of eigenforms and theta series <https://arxiv.org/abs/2406.14254>
+- `wang-wei-objective-oriented-persistent-homology`: Wang, Wei, Objective-oriented Persistent Homology <https://arxiv.org/abs/1412.2368>
+- `warner-topology-homotopy-theory`: Warner, Topics in Topology and Homotopy Theory <https://arxiv.org/abs/2007.02467>
+- `watanabe-smale-conjecture-disproof`: Watanabe (2018), Some exotic nontrivial elements of the rational homotopy groups of Diff(S^4) <https://arxiv.org/abs/1812.02448>
+- `webb-finite-group-rep-theory`: Webb (2016), A Course in Finite Group Representation Theory <https://www-users.cse.umn.edu/~webb/RepBook/RepBookLatex.pdf>
+- `webster-canonical-bases`: Webster (2015), Canonical bases and higher representation theory <https://arxiv.org/abs/1209.0051>
+- `webster-knot-invariants-higher-rep`: Webster (2017), Knot invariants and higher representation theory <https://arxiv.org/abs/1309.3796>
+- `webster-williamson-geometric-construction-colored`: Webster, Williamson (2009), A geometric construction of colored HOMFLYPT homology <https://arxiv.org/abs/0905.0486>
+- `wedhorn-adic-spaces`: Wedhorn, Adic spaces <https://arxiv.org/abs/1910.05934>
+- `wedhorn-local-langlands-correspondence`: Wedhorn, The local Langlands correspondence for GL(n) over p-adic fields <https://arxiv.org/abs/math/0011210>
+- `wehrli-mutation-invariance-khovanov`: Wehrli (2009), Mutation invariance of Khovanov homology over $\mathbb{F}_2$ <https://arxiv.org/abs/0904.3401>
+- `wehrli-springer-varieties`: Wehrli (2009), A remark on the topology of (n,n) Springer varieties <https://arxiv.org/abs/0908.2185>
+- `weibel-k-book`: Weibel, The K-book <https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.III.pdf>
+- `weibel-k-book-2`: Weibel, The K-book <https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf>
+- `weinberger-two-sided-cartesian`: Weinberger, Two-sided cartesian fibrations of synthetic (∞,1)-categories <https://arxiv.org/abs/2204.00938>
+- `weiss-embeddings-immersion`: Weiss (1999), Embeddings from the point of view of immersion theory I <https://arxiv.org/abs/math/9905202>
+- `wendl-holomorphic-curves`: Wendl, Lectures on Holomorphic Curves in Symplectic and Contact Geometry <https://arxiv.org/abs/1011.1690>
+- `wendl-symplectic-field-theory`: Wendl, Lectures on Symplectic Field Theory <https://arxiv.org/abs/1612.01009>
+- `wenzl-quantum-groups`: Wenzl (1990), Quantum groups and subfactors of type B, C, and D <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-133/issue-2/Quantum-groups-and-subfactors-of-type-B-C-and-D/cmp/1104201404.pdf>
+- `wenzl-tensor-categories`: Wenzl (1998), C* tensor categories from quantum groups <https://www.ams.org/journals/jams/1998-11-02/S0894-0347-98-00253-7/S0894-0347-98-00253-7.pdf>
+- `wernli-spin-geometry`: Wernli, Lecture Notes on Spin Geometry <https://arxiv.org/abs/1911.09766>
+- `westaway-higher-deformations-ii`: Westaway, Higher Deformations of Lie Algebra Representations II <https://arxiv.org/abs/1904.10860>
+- `whang-nonlinear-descent`: Whang, Nonlinear descent on moduli of local systems <https://arxiv.org/abs/1710.01848>
+- `whitney-regular-curves`: Whitney (1937), On regular closed curves in the plane <https://www.numdam.org/article/CM_1937__4__276_0.pdf>
+- `wiese-computational-arithmetic-modular`: Wiese, Computational Arithmetic of Modular Forms (Course notes) <https://arxiv.org/abs/1809.04645>
+- `wiese-galois-representations`: Wiese, Galois Representations (lecture notes) <https://math.uni.lu/~wiese/notes/GalRep>
+- `wiese-lie-algebra`: Wiese, The Lie algebra of an algebraic group <https://math.uni.lu/wiese/talks/LieAlgebras.pdf>
+- `wiese-modular-forms`: Wiese, Mod p Modular Forms <https://math.uni.lu/~wiese/notes/ModF.pdf>
+- `wikipedia-absolute-irreducibility`: Wikipedia, Absolute irreducibility <https://en.wikipedia.org/wiki/Absolute_irreducibility>
+- `wikipedia-absolute-value-algebra`: Wikipedia, Absolute value (algebra) <https://en.wikipedia.org/wiki/Absolute_value_(algebra)>
+- `wikipedia-algebra-over-field`: Wikipedia, Algebra over a field <https://en.wikipedia.org/wiki/Algebra_over_a_field>
+- `wikipedia-algebraic-function-field`: Wikipedia, Algebraic function field <https://en.wikipedia.org/wiki/Algebraic_function_field>
+- `wikipedia-analytic-continuation`: Wikipedia, Analytic continuation <https://en.wikipedia.org/wiki/Analytic_continuation>
+- `wikipedia-asymptotic-expansion`: Wikipedia, Asymptotic expansion <https://en.wikipedia.org/wiki/Asymptotic_expansion>
+- `wikipedia-azumaya-algebra`: Wikipedia, Azumaya algebra <https://en.wikipedia.org/wiki/Azumaya_algebra>
+- `wikipedia-bipartite-double-cover`: Wikipedia, Bipartite double cover <https://en.wikipedia.org/wiki/Bipartite_double_cover>
+- `wikipedia-cat-0-group`: Wikipedia, CAT(0) group <https://en.wikipedia.org/wiki/CAT(0)_group>
+- `wikipedia-cellular-homology`: Wikipedia, Cellular homology <https://en.wikipedia.org/wiki/Cellular_homology>
+- `wikipedia-change-of-rings`: Wikipedia, Change of rings <https://en.wikipedia.org/wiki/Change_of_rings>
+- `wikipedia-chern-class`: Wikipedia, Chern class <https://en.wikipedia.org/wiki/Chern_class>
+- `wikipedia-circle-group`: Wikipedia, Circle group <https://en.wikipedia.org/wiki/Circle_group>
+- `wikipedia-cohomological-dimension`: Wikipedia, Cohomological dimension <https://en.wikipedia.org/wiki/Cohomological_dimension>
+- `wikipedia-complete-intersection`: Wikipedia, Complete intersection <https://en.wikipedia.org/wiki/Complete_intersection>
+- `wikipedia-continuous-group-action`: Wikipedia, Continuous group action <https://en.wikipedia.org/wiki/Continuous_group_action>
+- `wikipedia-dehn-twist`: Wikipedia, Dehn twist <https://en.wikipedia.org/wiki/Dehn_twist>
+- `wikipedia-differential-operator`: Wikipedia, Differential operator <https://en.wikipedia.org/wiki/Differential_operator>
+- `wikipedia-dual-graph`: Wikipedia, Dual graph <https://en.wikipedia.org/wiki/Dual_graph>
+- `wikipedia-equivariant-cohomology`: Wikipedia, Equivariant cohomology <https://en.wikipedia.org/wiki/Equivariant_cohomology>
+- `wikipedia-formulas-riemannian-geometry`: Wikipedia, List of formulas in Riemannian geometry <https://en.wikipedia.org/wiki/List_of_formulas_in_Riemannian_geometry>
+- `wikipedia-free-module`: Wikipedia, Free module <https://en.wikipedia.org/wiki/Free_module>
+- `wikipedia-g-module`: Wikipedia, G-module <https://en.wikipedia.org/wiki/G-module>
+- `wikipedia-generic-point`: Wikipedia, Generic point <https://en.wikipedia.org/wiki/Generic_point>
+- `wikipedia-graph-homology`: Wikipedia, Graph homology <https://en.wikipedia.org/wiki/Graph_homology>
+- `wikipedia-hasse-invariant-algebra`: Wikipedia, Hasse invariant of an algebra <https://en.wikipedia.org/wiki/Hasse_invariant_of_an_algebra>
+- `wikipedia-hermite-normal-form`: Wikipedia, Hermite normal form <https://en.wikipedia.org/wiki/Hermite_normal_form>
+- `wikipedia-homeomorphism-graph-theory`: Wikipedia, Homeomorphism (graph theory) <https://en.wikipedia.org/wiki/Homeomorphism_(graph_theory)>
+- `wikipedia-homology-manifold`: Wikipedia, Homology manifold <https://en.wikipedia.org/wiki/Homology_manifold>
+- `wikipedia-hypersurface`: Wikipedia, Hypersurface <https://en.wikipedia.org/wiki/Hypersurface>
+- `wikipedia-kodaira-dimension`: Wikipedia, Kodaira dimension <https://en.wikipedia.org/wiki/Kodaira_dimension>
+- `wikipedia-lattice-module`: Wikipedia, Lattice (module) <https://en.wikipedia.org/wiki/Lattice_(module)>
+- `wikipedia-lemniscate-gerono`: Wikipedia, Lemniscate of Gerono <https://en.wikipedia.org/wiki/Lemniscate_of_Gerono>
+- `wikipedia-local-field`: Wikipedia, Local field <https://en.wikipedia.org/wiki/Local_field>
+- `wikipedia-loop-space`: Wikipedia, Loop space <https://en.wikipedia.org/wiki/Loop_space>
+- `wikipedia-many-one-reduction`: Wikipedia, Many-one reduction <https://en.wikipedia.org/wiki/Many-one_reduction>
+- `wikipedia-multinomial-theorem`: Wikipedia, Multinomial theorem <https://en.wikipedia.org/wiki/Multinomial_theorem>
+- `wikipedia-multiplicative-sequence`: Wikipedia, Multiplicative sequence <https://en.wikipedia.org/wiki/Multiplicative_sequence>
+- `wikipedia-neighbourhood-system`: Wikipedia, Neighbourhood system <https://en.wikipedia.org/wiki/Neighbourhood_system>
+- `wikipedia-norm-form`: Wikipedia, Norm form <https://en.wikipedia.org/wiki/Norm_form>
+- `wikipedia-paracompact-space`: Wikipedia, Paracompact space <https://en.wikipedia.org/wiki/Paracompact_space>
+- `wikipedia-poincare-lemma`: Wikipedia, Poincaré lemma <https://en.wikipedia.org/wiki/Poincar%C3%A9_lemma>
+- `wikipedia-primary-extension`: Wikipedia, Primary extension <https://en.wikipedia.org/wiki/Primary_extension>
+- `wikipedia-primordial-element`: Wikipedia, Primordial element (algebra) <https://en.wikipedia.org/wiki/Primordial_element_(algebra)>
+- `wikipedia-principal-homogeneous-space`: Wikipedia, Principal homogeneous space <https://en.wikipedia.org/wiki/Principal_homogeneous_space>
+- `wikipedia-projective-bundle`: Wikipedia, Projective bundle <https://en.wikipedia.org/wiki/Projective_bundle>
+- `wikipedia-quadric-algebraic-geometry`: Wikipedia, Quadric (algebraic geometry) <https://en.wikipedia.org/wiki/Quadric_(algebraic_geometry)>
+- `wikipedia-radical-ideal`: Wikipedia, Radical of an ideal <https://en.wikipedia.org/wiki/Radical_of_an_ideal>
+- `wikipedia-rational-function`: Wikipedia, Rational function <https://en.wikipedia.org/wiki/Rational_function>
+- `wikipedia-regular-extension`: Wikipedia, Regular extension <https://en.wikipedia.org/wiki/Regular_extension>
+- `wikipedia-resolvent-galois-theory`: Wikipedia, Resolvent (Galois theory) <https://en.wikipedia.org/wiki/Resolvent_(Galois_theory)>
+- `wikipedia-ring-polynomial-functions`: Wikipedia, Ring of polynomial functions <https://en.wikipedia.org/wiki/Ring_of_polynomial_functions>
+- `wikipedia-root-system`: Wikipedia, Root system <https://en.wikipedia.org/wiki/Root_system>
+- `wikipedia-separable-algebra`: Wikipedia, Separable algebra <https://en.wikipedia.org/wiki/Separable_algebra>
+- `wikipedia-spectrum-functional-analysis`: Wikipedia, Spectrum (functional analysis) <https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)>
+- `wikipedia-split-lie-algebra`: Wikipedia, Split Lie algebra <https://en.wikipedia.org/wiki/Split_Lie_algebra>
+- `wikipedia-symplectic-vector-space`: Wikipedia, Symplectic vector space <https://en.wikipedia.org/wiki/Symplectic_vector_space>
+- `wikipedia-toeplitz-matrix`: Wikipedia, Toeplitz matrix <https://en.wikipedia.org/wiki/Toeplitz_matrix>
+- `wikipedia-tseytin-transformation`: Wikipedia, Tseytin transformation <https://en.wikipedia.org/wiki/Tseytin_transformation>
+- `wikipedia-unit-ring-theory`: Wikipedia, Unit (ring theory) <https://en.wikipedia.org/wiki/Unit_(ring_theory)>
+- `wikipedia-universal-property`: Wikipedia, Universal property <https://en.wikipedia.org/wiki/Universal_property>
+- `wikipedia-valuation-algebra`: Wikipedia, Valuation (algebra) <https://en.wikipedia.org/wiki/Valuation_(algebra)>
+- `wilkes-profinite-rigidity-seifert`: Wilkes (2015), Profinite rigidity for Seifert fibre spaces <https://arxiv.org/abs/1512.05587>
+- `williams-renormalization-holomorphic`: Williams, Renormalization for holomorphic field theories <https://arxiv.org/abs/1809.02661>
+- `williamson-torsion-explosion`: Williamson (2017), Schubert calculus and torsion explosion <https://arxiv.org/abs/1309.5055>
+- `wilton-riemann-surfaces`: Wilton, Riemann Surfaces (Michaelmas 2020) <https://www.dpmms.cam.ac.uk/~hjrw2/RS%20lectures.pdf>
+- `wilton-zalesskii-distinguishing-geometries`: Wilton, Zalesskii (2017), Distinguishing geometries using finite quotients <https://arxiv.org/abs/1411.5212>
+- `wilton-zalesskii-profinite-properties`: Wilton, Zalesskii (2010), Profinite properties of graph manifolds <https://ar5iv.arxiv.org/html/0807.3727>
+- `wintenberger-corps-normes`: Wintenberger (1983), Le corps des normes de certaines extensions infinies de corps locaux; applications <https://www.numdam.org/item/ASENS_1983_4_16_1_59_0/>
+- `wise-complete-square`: Wise (2007), Complete square complexes <https://ems.press/journals/cmh/articles/1470>
+- `witte-morris-ratners-theorems`: Witte Morris (2003), Ratner's theorems on unipotent flows <https://arxiv.org/abs/math/0310402>
+- `witten-fivebranes-knots`: Witten (2012), Fivebranes and Knots <https://arxiv.org/abs/1101.3216>
+- `witten-quantum-gauge`: Witten (1991), On quantum gauge theories in two dimensions <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-141/issue-1/On-quantum-gauge-theories-in-two-dimensions/cmp/1104248198.pdf>
+- `wittmann-banach-manifold`: Wittmann, The Banach manifold $C^k(M,N)$ <https://arxiv.org/abs/1802.07548>
+- `wong-quantum-invariants-can`: Wong (2011), Quantum invariants can provide sharp Heegaard genus bounds <https://arxiv.org/abs/0801.0738>
+- `wong-yang-volume-conjecture-hyperbolic`: Wong, Yang (2020), On the Volume Conjecture for hyperbolic Dehn-filled $3$-manifolds along the figure-eight knot <https://arxiv.org/abs/2003.10053>
+- `woronowicz-compact-matrix`: Woronowicz (1987), Compact matrix pseudogroups <https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-111/issue-4/Compact-matrix-pseudogroups/cmp/1104159726.pdf>
+- `wu-colored-homology`: Wu (2009), A colored sl(N) homology for links in S³ <https://arxiv.org/abs/0907.0695>
+- `wu-cosmetic-surgery-homology`: Wu, Cosmetic Surgery in Integral Homology $L$-Spaces <https://arxiv.org/abs/0911.5333>
+- `xiao-chang-niu-berry-phase-effects`: Xiao, Chang, Niu, Berry Phase Effects on Electronic Properties <https://arxiv.org/abs/0907.2021>
+- `xiao-xu-zhao-tame-quivers`: Xiao, Xu, Zhao, Tame quivers and affine bases I: a Hall algebra approach to the canonical bases <https://arxiv.org/abs/2107.03095>
+- `yamaguchi-excess-filtration-steenrod`: Yamaguchi, On excess filtration on the Steenrod algebra <https://arxiv.org/abs/0903.4711>
+- `yasuhara-unoriented-spanning-surfaces`: Yasuhara, An elementary proof for that all unoriented spanning surfaces of a link are related by attaching/deleting tubes and M\"{o}bius bands <https://arxiv.org/abs/1307.5388>
+- `yi-lv-ring-class-fields`: Yi, Lv, On Ring Class Fields of Number Rings <https://arxiv.org/abs/1810.04810>
+- `yokura-characteristic-classes-proalgebraic`: Yokura, Characteristic classes of proalgebraic varieties and motivic measures <https://arxiv.org/abs/math/0606352>
+- `yoshida-local-class-field`: Yoshida, Local class field theory via Lubin-Tate theory <https://arxiv.org/abs/math/0606108>
+- `yun-zhang-shtukas-taylor`: Yun, Zhang (2015), Shtukas and the Taylor expansion of L-functions <https://arxiv.org/abs/1512.02683>
+- `zagier-elliptic-modular-forms-123`: Zagier (2008), Elliptic Modular Forms and Their Applications <https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-74119-0_1/fulltext.pdf>
+- `zeeman-twisting-spun`: Zeeman (1965), Twisting spun knots <https://www.ams.org/journals/tran/1965-115-00/S0002-9947-1965-0195085-8/S0002-9947-1965-0195085-8.pdf>
+- `zemke-link-cobordisms-functoriality`: Zemke (2019), Link cobordisms and functoriality in link Floer homology <https://arxiv.org/abs/1610.05207>
+- `zhang-analogs-dirichlet`: Zhang, Analogs of Dirichlet $L$-functions in chromatic homotopy theory <https://arxiv.org/abs/1910.14582>
+- `zhang-gauss-diagram-kauffman`: Zhang (2023), Gauss diagram formulae for Vassiliev invariants from Kauffman polynomial <https://arxiv.org/abs/2306.01591>
+- `zhu-finite-quadratic-modules`: Zhu, Finite quadratic modules and lattices <https://arxiv.org/abs/2110.06783>
+- `zhu-intro-affine-grassmannians`: Zhu (2017), An introduction to affine Grassmannians and the geometric Satake equivalence <https://arxiv.org/abs/1603.05593>
+- `zibrowius-kauffman-states-heegaard`: Zibrowius, Kauffman states and Heegaard diagrams for tangles <https://arxiv.org/abs/1601.04915>
+- `zickert-volume-representation`: Zickert (2007), The volume and Chern–Simons invariant of a representation <https://arxiv.org/abs/0710.2049>
+- `zinger-pseudocycles-integral-homology`: Zinger, Pseudocycles and Integral Homology <https://arxiv.org/abs/math/0605535>
+- `zinno-krammer-representation`: Zinno (2000), On Krammer's Representation of the Braid Group <https://arxiv.org/abs/math/0002136>
+- `zufelt-divisibility-great-webs`: Zufelt, Divisibility of great webs and reducible Dehn surgery <https://arxiv.org/abs/1410.3442>
+- `zunar-non-vanishing-poincare`: Žunar, On the non-vanishing of Poincaré series on irreducible bounded symmetric domains <https://arxiv.org/abs/2501.06876>

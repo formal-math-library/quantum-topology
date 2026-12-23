@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.Suspension.Basic</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.Suspension.Basic</h1><p class="quiet">2 declarations. <a href="../../library/Canon/TensorCat/Suspension/Basic.lean">Lean file</a></p><section id="HigherFusion.DeloopingExtension"><h2>extension of the braided delooping's monoidal structure to module categories</h2><p class="lean">definition <code>HigherFusion.DeloopingExtension</code></p><p>For a braided fusion category <code>B</code>, data exhibiting a monoidal structure <code>M</code> on the 2-category <code>Mod(B)</code> of finite semisimple left <code>B</code>-module categories as the one induced from the monoidal delooping of <code>B</code>, which has the structure given by the braiding: a monoidal homomorphism from the delooping to <code>M</code> whose underlying homomorphism is, up to equivalence, the inclusion that sends the point to <code>B</code> as a module over itself. <code>M</code> is not required to be linear over <code>k</code>, nor to be fusion.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.43, douglas-reutter-fusion-2-categories-4-manifolds p.45</dd><dt>Convention</dt><dd>left modules (right ones by the braiding) are right ones over <code>Bᴹᵒᵖ</code>; <code>Mod(B)</code> is the completion (DR 1.3.13). Induced: an extension along the inclusion; for <code>k</code> algebraically closed of characteristic 0 there is only one, up to equivalence (DR Remark 2.1.22), linear and fusion: none is asked.</dd></dl><pre><code>structure DeloopingExtension [TensorCat.IsFusion k B]
+    (M : MonoidalBicategory (SemisimpleModuleCat.{v, u} k Bᴹᵒᵖ)) where
+  /-- The monoidal homomorphism from the delooping with the structure given by the braiding. -/
+  extension : MonoidalHomomorphism (braidedDelooping B) M
+  /-- Its underlying homomorphism is the inclusion of the delooping. -/
+  extensionIso : Bicategory.Equivalence extension.toPseudofunctor
+    (FurtherTheory.onSingleObj (FurtherTheory.deloopingInclusion k Bᴹᵒᵖ))</code></pre><details><summary>In English</summary><p>Let <code>k</code> be a field and let <code>B</code> be a braided fusion category over <code>k</code>, with its <code>k</code>-linear structure and a bilinear tensor product on morphisms. Let <code>M</code> be a monoidal bicategory structure on the 2-category of finite semisimple right module categories over the monoidal opposite of <code>B</code>, that is, of finite semisimple left <code>B</code>-module categories. A <code>DeloopingExtension</code> of <code>M</code> consists of two pieces of data. The first is a monoidal homomorphism to <code>M</code> from the one-object delooping of <code>B</code>, whose monoidal structure is given by the braiding. The second is an equivalence between the underlying pseudofunctor of this homomorphism and the inclusion of the delooping, which sends the single object to <code>B</code> as a module category over itself. The equivalence is one of pseudofunctors only, and no compatibility with monoidal structures is required of it.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.TensorCat.Suspension.Statements.html#TensorCat.exists_isFusionTwoCategory_suspension">fusion 2-category structure on the suspension of a braided fusion category</a> <code>TensorCat.exists_isFusionTwoCategory_suspension</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/condensation-completion.html">Condensation (Karoubi) completion of higher categories</a></li></ul></details></section><section id="TensorCat.RelativeDeligneTensor"><h2>relative Deligne tensor data for a monoidal structure on module categories</h2><p class="lean">definition <code>TensorCat.RelativeDeligneTensor</code></p><p>For a braided fusion category <code>B</code>, data exhibiting the product of a monoidal structure <code>M</code> on the 2-category <code>Mod(B)</code> of finite semisimple left <code>B</code>-module categories as the relative Deligne tensor product over <code>B</code>: the tensor product of <code>M</code> is <code>⊠<sub>B</sub></code> as a homomorphism of its two arguments. The unit is <code>B</code>; the associator takes <code>(x ⊠ y) ⊠ z</code> to <code>x ⊠ (y ⊠ z)</code> and the unitors take <code>b ⊠ x</code> and <code>x ⊠ b</code> to <code>b ⊙ x</code>, compatibly with the balancings, with the actions of <code>B</code> and with module functors.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.43</dd><dt>Convention</dt><dd>DR's description of the product as <code>⊠<sub>B</sub></code> is read as a property of a structure; nothing is asked of pentagonator or 2-unitors; unit, associator, unitors and their naturality cells are those of <code>⊠<sub>B</sub></code>. Products by universal property; left modules are right over <code>Bᴹᵒᵖ</code>, and over <code>B</code> by the inverse braiding.</dd></dl><details><summary>Lean code <span class="count">71 lines</span></summary><pre><code>structure RelativeDeligneTensor [IsFusion k B]
+    (M : MonoidalBicategory (SemisimpleModuleCat.{v, u} k Bᴹᵒᵖ)) where
+  /-- The balanced functor `(x, y) ↦ x ⊠ y` into the tensor product of two objects. -/
+  box (X Y : SemisimpleModuleCat k Bᴹᵒᵖ) :
+    BalancedFunctor k B X.carrier Y.carrier (M.tensorObj X Y).carrier
+  /-- The balanced functor is universal. -/
+  isRelativeDeligneProduct (X Y : SemisimpleModuleCat k Bᴹᵒᵖ) :
+    IsRelativeDeligneProduct k (box X Y)
+  /-- For fixed `y` the functor `x ↦ x ⊠ y` commutes with the actions of `B`. -/
+  [boxLinear (X Y : SemisimpleModuleCat k Bᴹᵒᵖ) (y : Y.carrier) :
+    ((box X Y).functor.flip.obj y).LeftLinear B]
+  /-- The lineators are natural in `y`. -/
+  lineator_natural (X Y : SemisimpleModuleCat k Bᴹᵒᵖ) (a : B) (x : X.carrier)
+      {y y' : Y.carrier} (g : y ⟶ y') :
+    ((box X Y).functor.obj (a ⊙ₗ x)).map g ≫ δₗ ((box X Y).functor.flip.obj y') a x =
+      δₗ ((box X Y).functor.flip.obj y) a x ≫ a ⊴ₗ ((box X Y).functor.obj x).map g
+  /-- The lineators commute with the balancing up to the middle associator of `X`. -/
+  lineator_balancing (X Y : SemisimpleModuleCat k Bᴹᵒᵖ) (a : B) (x : X.carrier) (b : B)
+      (y : Y.carrier) :
+    letI := @braidedBimoduleCategory B _ _ (reverseBraiding B) X.carrier _ _
+    ((box X Y).balancing (a ⊙ₗ x) b y).hom ≫ δₗ ((box X Y).functor.flip.obj (b ⊙ₗ y)) a x =
+      ((box X Y).functor.map (BimoduleCategory.middleAssocIso a x b).hom).app y ≫
+        δₗ ((box X Y).functor.flip.obj y) a (x ⊙ᵣ b) ≫ a ⊴ₗ ((box X Y).balancing x b y).hom
+  /-- The tensor product of two module functors takes `x ⊠ y` to `F x ⊠ G y`. -/
+  boxMap {X X' Y Y' : SemisimpleModuleCat k Bᴹᵒᵖ} (F : X ⟶ X') (G : Y ⟶ Y')
+      (x : X.carrier) (y : Y.carrier) :
+    (M.tensorHom F G).functor.obj (boxObj (box X Y) x y) ≅
+      boxObj (box X' Y') (F.functor.obj x) (G.functor.obj y)
+  /-- `boxMap` is natural. -/
+  boxMap_natural {X X' Y Y' : SemisimpleModuleCat k Bᴹᵒᵖ} (F : X ⟶ X') (G : Y ⟶ Y')
+      {x₁ x₂ : X.carrier} {y₁ y₂ : Y.carrier} (f : x₁ ⟶ x₂) (g : y₁ ⟶ y₂) :
+    (M.tensorHom F G).functor.map (boxHom (box X Y).functor f g) ≫ (boxMap F G x₂ y₂).hom =
+      (boxMap F G x₁ y₁).hom ≫ boxHom (box X' Y').functor (F.functor.map f) (G.functor.map g)
+  /-- `boxMap` commutes with the balancings. -/
+  boxMap_balancing {X X' Y Y' : SemisimpleModuleCat k Bᴹᵒᵖ} (F : X ⟶ X') (G : Y ⟶ Y')
+      (x : X.carrier) (b : B) (y : Y.carrier) :
+    (M.tensorHom F G).functor.map ((box X Y).balancing x b y).hom ≫
+        (boxMap F G x (b ⊙ₗ y)).hom ≫
+        ((box X' Y').functor.obj (F.functor.obj x)).map (δᵣ G.functor y (mop b)) =
+      (boxMap F G (b ⊙ₗ x) y).hom ≫
+        ((box X' Y').functor.map (δᵣ F.functor x (mop b))).app (G.functor.obj y) ≫
+          ((box X' Y').balancing (F.functor.obj x) b (G.functor.obj y)).hom
+  /-- `boxMap` commutes with the actions of `B`. -/
+  boxMap_lineator {X X' Y Y' : SemisimpleModuleCat k Bᴹᵒᵖ} (F : X ⟶ X') (G : Y ⟶ Y')
+      (a : B) (x : X.carrier) (y : Y.carrier) :
+    (M.tensorHom F G).functor.map (δₗ ((box X Y).functor.flip.obj y) a x) ≫
+        δᵣ (M.tensorHom F G).functor (boxObj (box X Y) x y) (mop a) ≫
+        a ⊴ₗ (boxMap F G x y).hom =
+      (boxMap F G (a ⊙ₗ x) y).hom ≫
+        ((box X' Y').functor.map (δᵣ F.functor x (mop a))).app (G.functor.obj y) ≫
+          δₗ ((box X' Y').functor.flip.obj (G.functor.obj y)) a (F.functor.obj x)
+  /-- `boxMap` commutes with the module transformations. -/
+  boxMap_map₂ {X X' Y Y' : SemisimpleModuleCat k Bᴹᵒᵖ} {F F' : X ⟶ X'} {G G' : Y ⟶ Y'}
+      (η : F ⟶ F') (θ : G ⟶ G') (x : X.carrier) (y : Y.carrier) :
+    (M.tensorHom₂ η θ).1.app (boxObj (box X Y) x y) ≫ (boxMap F' G' x y).hom =
+      (boxMap F G x y).hom ≫ boxHom (box X' Y').functor (η.1.app x) (θ.1.app y)
+  /-- `boxMap` commutes with composition. -/
+  boxMap_comp {X X' X'' Y Y' Y'' : SemisimpleModuleCat k Bᴹᵒᵖ} (F : X ⟶ X')
+      (F' : X' ⟶ X'') (G : Y ⟶ Y') (G' : Y' ⟶ Y'') (x : X.carrier) (y : Y.carrier) :
+    (M.tensor.mapComp (F ×ₘ G) (F' ×ₘ G')).hom.1.app (boxObj (box X Y) x y) ≫
+        (M.tensorHom F' G').functor.map (boxMap F G x y).hom ≫
+          (boxMap F' G' (F.functor.obj x) (G.functor.obj y)).hom =
+      (boxMap (F ≫ F') (G ≫ G') x y).hom
+  /-- `boxMap` commutes with the identities. -/
+  boxMap_id (X Y : SemisimpleModuleCat k Bᴹᵒᵖ) (x : X.carrier) (y : Y.carrier) :
+    (M.tensor.mapId (X, Y)).hom.1.app (boxObj (box X Y) x y) =
+      (boxMap (𝟙 X) (𝟙 Y) x y).hom
+  /-- The associator, the unit and the unitors are those of this product. -/
+  [constraints : Fact (HasProductConstraints M (fun X Y =&gt; (box X Y).functor)
+    (fun {X Y} a x y =&gt; δₗ ((box X Y).functor.flip.obj y) a x)
+    (fun {X Y} x b y =&gt; ((box X Y).balancing x b y).hom) fun F G x y =&gt; (boxMap F G x y).hom)]</code></pre></details><details><summary>In English</summary><p>Let <code>k</code> be a field and <code>B</code> a braided fusion category over <code>k</code>. Let <code>M</code> be a monoidal bicategory structure on the 2-category of finite semisimple right module categories over the monoidal opposite of <code>B</code>, which are regarded as left <code>B</code>-module categories. A left <code>B</code>-module category is also regarded as a right one, with x acted on by b given by b ⊙ x, through the inverse braiding. The structure <code>RelativeDeligneTensor M</code> consists of the following data and conditions. For all objects X and Y there is a <code>k</code>-linear <code>B</code>-balanced functor (x, y) ↦ x ⊠ y from X and Y to their tensor product in <code>M</code>, and it is universal, that is, it is a relative Deligne product over <code>B</code>. For each fixed y, the functor x ↦ x ⊠ y carries the structure of a left <code>B</code>-module functor. These module structures are natural in y and are compatible with the balancing up to the middle associator of X as a <code>B</code>-bimodule category. For all 1-morphisms F from X to X' and G from Y to Y', there are chosen isomorphisms from (F ⊗ G)(x ⊠ y) to F(x) ⊠ G(y). These isomorphisms are natural in x and y, and they are compatible with the balancings, the actions of <code>B</code>, the 2-morphisms, composition and identities. The remaining conditions concern the associator, unit and unitors of <code>M</code>, and they only assert that suitable comparison maps exist. First, there are natural isomorphisms from the image of (x ⊠ y) ⊠ z under the associator to x ⊠ (y ⊠ z). They are compatible with the actions of <code>B</code> and the balancings, and they identify the naturality cells of the associator with those given by the chosen isomorphisms for F ⊗ G. Second, there is an equivalence u from <code>B</code> to the underlying category of the unit object of <code>M</code>, which is <code>k</code>-linear on morphisms and has a left <code>B</code>-module functor structure. For this same u, there are natural isomorphisms from the images of u(b) ⊠ x and x ⊠ u(b) under the left and right unitors to b ⊙ x. They are compatible with the actions of <code>B</code> and the balancings, with the braiding used to exchange objects of <code>B</code> where needed. At b equal to the unit object of <code>B</code>, they also identify the naturality cells of the unitors with those given by the chosen isomorphisms for F ⊗ G. No condition is imposed on the pentagonator or the 2-unitors of <code>M</code>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Skein.BoundaryArcSurface</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Skein.BoundaryArcSurface</h1><p class="quiet">3 declarations. <a href="../../library/Canon/Skein/BoundaryArcSurface.lean">Lean file</a></p><section id="Skein.BoundaryArcSurface"><h2>Compact oriented smooth surface with boundary, carrying finitely many marked boundary arcs</h2><p class="lean">definition <code>Skein.BoundaryArcSurface</code></p><p>A <b>marked surface</b> <code>(Σ, A)</code>: a compact oriented surface <code>Σ</code>, here a compact Hausdorff smooth manifold modelled on the closed half-plane, whose boundary may be empty, together with a finite set <code>A</code> of boundary arcs.  A boundary arc is an orientation-preserving immersion of the closed unit interval into the boundary of <code>Σ</code> whose restriction to the open interval is an embedding (<code>Skein.IsBoundaryArc</code>), and the interiors of two different arcs of <code>A</code>, that is, the images of the open interval, are disjoint.  Two arcs may have a common end point, the surface need not be connected, and <code>A</code> may be empty.</p><dl><dt>See more</dt><dd><a href="../s/korinman-stated-skein-survey.html">Korinman (2021)</a> p.3</dd><dt>Convention</dt><dd>the boundary is oriented with the outward normal first, as for <a href="../d/Canon.Skein.BoundaryEdgeSurface.html#Skein.BoundaryEdgeSurface"><code>Skein.BoundaryEdgeSurface</code></a>; an arc is a map of the closed unit interval, and <code>A</code> is a set of such maps, so an arc is not identified with its image.</dd></dl><pre><code>structure BoundaryArcSurface : Type (u + 1) where
+  /-- The surface. -/
+  carrier : Type u
+  [topologicalSpace : TopologicalSpace carrier]
+  [t2Space : T2Space carrier]
+  [compactSpace : CompactSpace carrier]
+  [chartedSpace : ChartedSpace (EuclideanHalfSpace 2) carrier]
+  [isManifold : IsManifold (𝓡∂ 2) ∞ carrier]
+  /-- The orientation of the surface. -/
+  orientation : Manifold.Orientation (𝓡∂ 2) carrier
+  /-- The set `A` of boundary arcs. -/
+  arcs : Set (unitInterval → carrier)
+  /-- There are finitely many boundary arcs. -/
+  finite_arcs : arcs.Finite
+  /-- Every member of `A` is a boundary arc. -/
+  isBoundaryArc : ∀ a ∈ arcs, IsBoundaryArc orientation a
+  /-- The interiors of two different boundary arcs are disjoint. -/
+  disjoint : ∀ a ∈ arcs, ∀ b ∈ arcs, a ≠ b →
+    Disjoint (a '' Ioo (0 : unitInterval) 1) (b '' Ioo (0 : unitInterval) 1)</code></pre><details><summary>In English</summary><p>An object of this type (a structure in universe u+1) consists of the following data.</p><ul><li class="n">(1) A carrier type X in universe u.</li><li class="n">(2) Instance fields on X: a topology, the Hausdorff (T2) property, compactness, and a charted-space structure modelled on the Euclidean half-space H² = {x ∈ ℝ² : x₀ ≥ 0}. Here ℝ² is the Euclidean space with coordinates indexed by 0, 1.</li><li class="n">(3) A further instance field: with the standard model with corners on H² (written 𝓡∂ 2), these charts form a C<sup>∞</sup> manifold. The smoothness level is ∞, meaning infinitely differentiable, not analytic.</li><li class="n">(4) A field <code>orientation</code>, of type <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation"><code>Manifold.Orientation</code></a> for this model on X.</li><li class="n">(5) A set <code>arcs</code> of functions a : [0,1] → X. No continuity is imposed directly.</li><li class="n">(6) The set <code>arcs</code> is finite.</li><li class="n">(7) Every a ∈ arcs is a boundary arc for the given orientation, in the sense below.</li><li class="n">(8) For distinct a, b ∈ arcs, the images a((0,1)) and b((0,1)) of the open interval (0,1) (taken inside [0,1]) are disjoint. Endpoints are not constrained.</li></ul><p>Boundary arc for an orientation o. This holds when both of the following hold.</p><ul><li class="n">(i) For every t₀ ∈ [0,1] there exist a map ψ : H² → X and a function g : ℝ → ℝ such that: ψ is an oriented half-disc for o; g is C<sup>∞</sup>; g'(s) &gt; 0 for every real s; and for all t in some neighbourhood of t₀ in [0,1] we have a(t) = ψ(0, −g(t)). So, locally, a runs along the line x₀ = 0, with the second coordinate strictly decreasing in t.</li><li class="n">(ii) The restriction of a to the subspace (0,1) ⊂ [0,1] is a topological embedding.</li></ul><p>Oriented half-disc for o. Here the target Y is any manifold with any real model with corners I, C<sup>∞</sup>, carrying an orientation o. A map ψ : H² → Y is an oriented half-disc when all four of the following hold.</p><ul><li class="n">(a) ψ is C<sup>∞</sup> (<code>ContMDiff</code>) from H² with the model 𝓡∂ 2 to Y with the model I.</li><li class="n">(b) ψ satisfies <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation.Preserves"><code>Manifold.Orientation.Preserves</code></a> from the standard half-plane orientation to o.</li><li class="n">(c) ψ is injective on the set S₃ = {x ∈ H² : |x₀| ≤ 3 and |x₁| ≤ 3}. Since x₀ ≥ 0, S₃ is the rectangle [0,3] × [−3,3], not a round disc.</li><li class="n">(d) For every x ∈ H², not only x in S₃: ψ(x) lies in the boundary of Y (for I) if and only if x₀ = 0.</li></ul><p>The standard half-plane orientation on H² is <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation.ofModel"><code>Manifold.Orientation.ofModel</code></a> for 𝓡∂ 2, applied to the orientation of ℝ² given by the standard ordered basis (e₀, e₁). That basis orientation is reindexed along the equality 2 = dim ℝ². The topology and the charts on X are exactly the stored fields; instances expose them on the carrier.</p><p>Not required:</p><ul><li>connectedness or nonemptiness of X;</li><li>that the arcs cover the boundary;</li><li>that distinct arcs have distinct or disjoint endpoints;</li><li>that an arc is injective on all of [0,1];</li><li>that ψ is an embedding or open map; only injectivity on the rectangle is asked.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.Skein.BoundaryArcSum.html#Skein.BoundaryArcSurface.Embedding.sumMap">disjoint union of two embeddings of marked surfaces</a> <code>Skein.BoundaryArcSurface.Embedding.sumMap</code></li><li><a href="../d/Canon.Skein.BoundaryArcSum.html#Skein.BoundaryArcSurface.sum">disjoint union of two marked surfaces with boundary arcs</a> <code>Skein.BoundaryArcSurface.sum</code></li><li><a href="../d/Canon.Skein.BoundaryArcCategory.html#Skein.BoundaryArcSurface.monoidalCategory">Monoidal category of surfaces with boundary arcs under disjoint union</a> <code>Skein.BoundaryArcSurface.monoidalCategory</code></li></ul></details></section><section id="Skein.BoundaryArcSurface.Embedding"><h2>Embedding of marked surfaces, with an ordering of arcs that land in a common arc</h2><p class="lean">definition <code>Skein.BoundaryArcSurface.Embedding</code></p><p>An <b>embedding of marked surfaces</b> <code>(Σ, A) → (Σ&#x27;, A&#x27;)</code>: a proper embedding <code>f : Σ → Σ&#x27;</code> of the surfaces that is smooth and preserves orientation and sends every boundary arc <code>a ∈ A</code> into some boundary arc <code>a&#x27; ∈ A&#x27;</code>, that is, <code>f ∘ a = a&#x27; ∘ φ</code> for an increasing diffeomorphism <code>φ</code> of the unit interval onto a closed subinterval (<code>Skein.SendsInto</code>), together with, for each boundary arc <code>b ∈ A&#x27;</code>, a total order on the set of the arcs of <code>A</code> that <code>f</code> sends into <code>b</code>. The orders are one relation <code>le</code> on <code>A</code>, which relates only arcs sent into the same boundary arc.</p><dl><dt>See more</dt><dd><a href="../s/korinman-stated-skein-survey.html">Korinman (2021)</a> p.3</dd><dt>Convention</dt><dd>a proper embedding is a topological embedding that is a proper map; the total orders for all <code>b</code> are one relation <code>le</code>, so where a single arc is sent into <code>b</code> there is no choice; an arc is sent into at most one boundary arc, as interiors of different arcs are disjoint.</dd></dl><pre><code>@[ext]
+structure Embedding (M N : BoundaryArcSurface.{u}) where
+  /-- The map of surfaces. -/
+  toFun : M → N
+  /-- The map is smooth. -/
+  contMDiff : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ toFun
+  /-- The map is a topological embedding. -/
+  isEmbedding : Topology.IsEmbedding toFun
+  /-- The map is proper. -/
+  isProperMap : IsProperMap toFun
+  /-- The map preserves orientation. -/
+  preserves : M.orientation.Preserves N.orientation toFun
+  /-- Every boundary arc is sent into a boundary arc. -/
+  exists_sendsInto : ∀ a ∈ M.arcs, ∃ a' ∈ N.arcs, SendsInto toFun a a'
+  /-- The order on the arcs sent into the same boundary arc. -/
+  le : (unitInterval → M) → (unitInterval → M) → Prop
+  /-- The order relates only boundary arcs that are sent into the same boundary arc. -/
+  exists_of_le : ∀ a₁ a₂, le a₁ a₂ → a₁ ∈ M.arcs ∧ a₂ ∈ M.arcs ∧
+    ∃ b ∈ N.arcs, SendsInto toFun a₁ b ∧ SendsInto toFun a₂ b
+  /-- The order is reflexive. -/
+  le_refl : ∀ a ∈ M.arcs, le a a
+  /-- The order is transitive. -/
+  le_trans : ∀ a₁ a₂ a₃, le a₁ a₂ → le a₂ a₃ → le a₁ a₃
+  /-- The order is antisymmetric. -/
+  le_antisymm : ∀ a₁ a₂, le a₁ a₂ → le a₂ a₁ → a₁ = a₂
+  /-- Two arcs sent into the same boundary arc are comparable. -/
+  le_total : ∀ a₁ ∈ M.arcs, ∀ a₂ ∈ M.arcs, ∀ b ∈ N.arcs,
+    SendsInto toFun a₁ b → SendsInto toFun a₂ b → le a₁ a₂ ∨ le a₂ a₁</code></pre><details><summary>In English</summary><p>Take two such marked surfaces M and N. An Embedding M → N is a structure in universe u. An ext lemma is generated: two embeddings are equal when their maps and their relations are equal. The fields are as follows.</p><ul><li class="n">(1) A function f from the carrier of M to the carrier of N.</li><li class="n">(2) f is C<sup>∞</sup> (<code>ContMDiff</code>) for the model 𝓡∂ 2 on both sides.</li><li class="n">(3) f is a topological embedding.</li><li class="n">(4) f is a proper map.</li><li class="n">(5) f satisfies <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation.Preserves"><code>Manifold.Orientation.Preserves</code></a> from the orientation of M to that of N.</li><li class="n">(6) For every arc a of M there is an arc a′ of N such that f sends a into a′, in the sense below.</li><li class="n">(7) A binary relation ≤ on all functions [0,1] → M, not only on arcs.</li><li class="n">(8) If a₁ ≤ a₂, then a₁ and a₂ are both arcs of M, and some single arc b of N has f sending both a₁ into b and a₂ into b.</li><li class="n">(9) Reflexivity: a ≤ a for every arc a of M.</li><li class="n">(10) Transitivity: for all functions a₁, a₂, a₃, if a₁ ≤ a₂ and a₂ ≤ a₃ then a₁ ≤ a₃.</li><li class="n">(11) Antisymmetry: for all functions, a₁ ≤ a₂ and a₂ ≤ a₁ imply a₁ = a₂.</li><li class="n">(12) Totality within a target arc: if a₁, a₂ are arcs of M, b is an arc of N, and f sends both a₁ and a₂ into b, then a₁ ≤ a₂ or a₂ ≤ a₁.</li></ul><p>"f sends a into a′": there is a C<sup>∞</sup> function φ : ℝ → ℝ with φ'(s) &gt; 0 for all real s such that, for every t ∈ [0,1], the value φ(t) lies in [0,1] and f(a(t)) = a′(φ(t)). Thus f∘a is an increasing smooth reparametrisation of a′ restricted to a subinterval.</p><p>So ≤ is a partial order on the arcs of M. Two arcs are comparable whenever they are sent into a common arc of N. Arcs with no common target arc are never related.</p><p>Not required:</p><ul><li>that ≤ agrees with the position of the arcs along b, or with any orientation;</li><li>that the target arc a′ is unique (that is not part of this structure);</li><li>that f is an immersion or a diffeomorphism onto its image;</li><li>that f maps boundary to boundary beyond what the arc conditions force.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Skein.BoundaryArcSum.html#Skein.BoundaryArcSurface.Embedding.sumMap">disjoint union of two embeddings of marked surfaces</a> <code>Skein.BoundaryArcSurface.Embedding.sumMap</code></li><li><a href="../d/Canon.Skein.BoundaryArcCategory.html#Skein.BoundaryArcSurface.monoidalCategory">Monoidal category of surfaces with boundary arcs under disjoint union</a> <code>Skein.BoundaryArcSurface.monoidalCategory</code></li></ul></details></section><section id="Skein.BoundaryArcSurface.Embedding.comp"><h2>Composition of marked-surface embeddings, with the lexicographic arc order</h2><p class="lean">definition <code>Skein.BoundaryArcSurface.Embedding.comp</code></p><p>The <b>composite</b> of two embeddings of marked surfaces <code>f : (Σ, A) → (Σ&#x27;, A&#x27;)</code> and <code>g : (Σ&#x27;, A&#x27;) → (Σ&#x27;&#x27;, A&#x27;&#x27;)</code>: the composite map <code>g ∘ f</code>, with the lexicographic order.  Of two arcs <code>a₁</code>, <code>a₂</code> of <code>A</code>, sent by <code>f</code> into the boundary arcs <code>b₁</code>, <code>b₂</code> of <code>A&#x27;</code>, the arc <code>a₁</code> is below <code>a₂</code> when <code>b₁</code> is strictly below <code>b₂</code> in the order of <code>g</code>, or when <code>b₁ = b₂</code> and <code>a₁</code> is below <code>a₂</code> in the order of <code>f</code>.</p><dl><dt>See more</dt><dd><a href="../s/korinman-stated-skein-survey.html">Korinman (2021)</a> p.3; entries p.8234</dd><dt>Convention</dt><dd><code>f.comp g</code> applies <code>f</code> first; <code>le</code> is the non-strict order, so <code>a₁ &lt; a₂</code> of the passage reads <code>le a₁ a₂</code> with <code>a₁ ≠ a₂</code>; the survey forms the category of marked surfaces and names no order for a composite: the lexicographic one is taken.</dd></dl><details><summary>Lean code <span class="count">61 lines</span></summary><pre><code>protected def comp (f : Embedding M N) (g : Embedding N P) : Embedding M P where
+  toFun := g.toFun ∘ f.toFun
+  contMDiff := g.contMDiff.comp f.contMDiff
+  isEmbedding := g.isEmbedding.comp f.isEmbedding
+  isProperMap := g.isProperMap.comp f.isProperMap
+  preserves := g.preserves.comp f.preserves (g.contMDiff.mdifferentiable (by simp))
+    (f.contMDiff.mdifferentiable (by simp))
+  exists_sendsInto a ha := by
+    obtain ⟨b, hb, hab⟩ := f.exists_sendsInto a ha
+    obtain ⟨c, hc, hbc⟩ := g.exists_sendsInto b hb
+    exact ⟨c, hc, hbc.comp hab⟩
+  le a₁ a₂ := a₁ ∈ M.arcs ∧ a₂ ∈ M.arcs ∧ ∃ b₁ ∈ N.arcs, ∃ b₂ ∈ N.arcs,
+    SendsInto f.toFun a₁ b₁ ∧ SendsInto f.toFun a₂ b₂ ∧
+      ((g.le b₁ b₂ ∧ b₁ ≠ b₂) ∨ (b₁ = b₂ ∧ f.le a₁ a₂))
+  exists_of_le := by
+    rintro a₁ a₂ ⟨ha₁, ha₂, b₁, hb₁, b₂, hb₂, h₁, h₂, h⟩
+    refine ⟨ha₁, ha₂, ?_⟩
+    rcases h with ⟨hle, -⟩ | ⟨rfl, -⟩
+    · obtain ⟨-, -, c, hc, hc₁, hc₂⟩ := g.exists_of_le b₁ b₂ hle
+      exact ⟨c, hc, hc₁.comp h₁, hc₂.comp h₂⟩
+    · obtain ⟨c, hc, hbc⟩ := g.exists_sendsInto b₁ hb₁
+      exact ⟨c, hc, hbc.comp h₁, hbc.comp h₂⟩
+  le_refl a ha := by
+    obtain ⟨b, hb, hab⟩ := f.exists_sendsInto a ha
+    exact ⟨ha, ha, b, hb, b, hb, hab, hab, Or.inr ⟨rfl, f.le_refl a ha⟩⟩
+  le_trans := by
+    rintro a₁ a₂ a₃ ⟨ha₁, -, b₁, hb₁, b₂, hb₂, h₁, h₂, h⟩ ⟨-, ha₃, b₂', hb₂', b₃, hb₃, h₂', h₃, h'⟩
+    obtain rfl := N.eq_of_sendsInto hb₂ hb₂' h₂ h₂'
+    refine ⟨ha₁, ha₃, b₁, hb₁, b₃, hb₃, h₁, h₃, ?_⟩
+    rcases h with ⟨hle, hne⟩ | ⟨rfl, hle⟩ &lt;;&gt; rcases h' with ⟨hle', hne'⟩ | ⟨rfl, hle'⟩
+    · refine Or.inl ⟨g.le_trans _ _ _ hle hle', ?_⟩
+      rintro rfl
+      exact hne (g.le_antisymm _ _ hle hle')
+    · exact Or.inl ⟨hle, hne⟩
+    · exact Or.inl ⟨hle', hne'⟩
+    · exact Or.inr ⟨rfl, f.le_trans _ _ _ hle hle'⟩
+  le_antisymm := by
+    rintro a₁ a₂ ⟨-, -, b₁, hb₁, b₂, hb₂, h₁, h₂, h⟩ ⟨-, -, b₂', hb₂', b₁', hb₁', h₂', h₁', h'⟩
+    obtain rfl := N.eq_of_sendsInto hb₂ hb₂' h₂ h₂'
+    obtain rfl := N.eq_of_sendsInto hb₁ hb₁' h₁ h₁'
+    rcases h with ⟨hle, hne⟩ | ⟨rfl, hle⟩ &lt;;&gt; rcases h' with ⟨hle', hne'⟩ | ⟨heq, hle'⟩
+    · exact absurd (g.le_antisymm _ _ hle hle') hne
+    · exact absurd heq.symm hne
+    · exact absurd rfl hne'
+    · exact f.le_antisymm _ _ hle hle'
+  le_total := by
+    intro a₁ ha₁ a₂ ha₂ c hc h₁ h₂
+    obtain ⟨b₁, hb₁, hab₁⟩ := f.exists_sendsInto a₁ ha₁
+    obtain ⟨b₂, hb₂, hab₂⟩ := f.exists_sendsInto a₂ ha₂
+    obtain ⟨c₁, hc₁, hbc₁⟩ := g.exists_sendsInto b₁ hb₁
+    obtain ⟨c₂, hc₂, hbc₂⟩ := g.exists_sendsInto b₂ hb₂
+    rw [P.eq_of_sendsInto hc₁ hc (hbc₁.comp hab₁) h₁] at hbc₁
+    rw [P.eq_of_sendsInto hc₂ hc (hbc₂.comp hab₂) h₂] at hbc₂
+    by_cases hb : b₁ = b₂
+    · subst hb
+      rcases f.le_total a₁ ha₁ a₂ ha₂ b₁ hb₁ hab₁ hab₂ with h | h
+      · exact Or.inl ⟨ha₁, ha₂, b₁, hb₁, b₁, hb₁, hab₁, hab₂, Or.inr ⟨rfl, h⟩⟩
+      · exact Or.inr ⟨ha₂, ha₁, b₁, hb₁, b₁, hb₁, hab₂, hab₁, Or.inr ⟨rfl, h⟩⟩
+    · rcases g.le_total b₁ hb₁ b₂ hb₂ c hc hbc₁ hbc₂ with h | h
+      · exact Or.inl ⟨ha₁, ha₂, b₁, hb₁, b₂, hb₂, hab₁, hab₂, Or.inl ⟨h, hb⟩⟩
+      · exact Or.inr ⟨ha₂, ha₁, b₂, hb₂, b₁, hb₁, hab₂, hab₁, Or.inl ⟨h, Ne.symm hb⟩⟩</code></pre></details><details><summary>In English</summary><p>Let M, N, P be marked surfaces (implicit), f an Embedding M → N and g an Embedding N → P. Then comp f g is an Embedding M → P. The arguments are in diagrammatic order: f first, then g. Its underlying map is g ∘ f, that is, x ↦ g(f(x)). The smoothness, embedding, properness, orientation-preservation and arc-target fields are supplied by proofs. Its relation is defined as follows. a₁ ≤ a₂ holds exactly when all of the following hold:</p><ul><li>a₁ and a₂ are arcs of M;</li><li>there exist arcs b₁, b₂ of N such that f sends a₁ into b₁ and a₂ into b₂ (same notion of "sends into" as above);</li></ul><ul><li>and either b₁ ≤ b₂ in g's relation with b₁ ≠ b₂, or b₁ = b₂ and a₁ ≤ a₂ in f's relation. This is the lexicographic order: compare first the target arcs in N by g's order, then, within the same target arc, compare by f's order. The remaining order laws are established by proofs. Those proofs use, among other facts, that an arc of N receives a given arc under f in at most one arc.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

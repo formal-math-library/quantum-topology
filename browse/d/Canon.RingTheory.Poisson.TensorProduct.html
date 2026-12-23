@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.RingTheory.Poisson.TensorProduct</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.RingTheory.Poisson.TensorProduct</h1><p class="quiet">1 declaration. <a href="../../library/Canon/RingTheory/Poisson/TensorProduct.lean">Lean file</a></p><section id="PoissonAlgebra.tensorProduct"><h2>Tensor product of two Poisson algebras</h2><p class="lean">definition <code>PoissonAlgebra.tensorProduct</code></p><p>The tensor product of the Poisson algebras <code>(A, P)</code> and <code>(B, Q)</code>: the algebra <code>A ⊗ B</code> with the bracket determined on pure tensors by <code>{a ⊗ b, c ⊗ d} = {a, c} ⊗ b d + a c ⊗ {b, d}</code>, so that the two factors are Poisson subalgebras that commute with each other.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><details><summary>Lean code <span class="count">61 lines</span></summary><pre><code>def tensorProduct (P : PoissonAlgebra R A) (Q : PoissonAlgebra R B) :
+    PoissonAlgebra R (A ⊗[R] B) where
+  bracket := tensorProductBracket P Q
+  bracket_self := by
+    have swapA := P.bracket_skew_and_leibniz.1
+    have swapB := Q.bracket_skew_and_leibniz.1
+    have swap : ∀ x y, tensorProductBracket P Q y x = -tensorProductBracket P Q x y := fun x y ↦ by
+      induction x using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add x x' hx hx' =&gt; simp only [map_add, LinearMap.add_apply, hx, hx', neg_add]
+      | tmul a b =&gt;
+        induction y using TensorProduct.induction_on with
+        | zero =&gt; simp
+        | add y y' hy hy' =&gt; simp only [map_add, LinearMap.add_apply, hy, hy', neg_add]
+        | tmul c d =&gt;
+          simp only [tensorProductBracket_tmul, swapA a c, swapB b d, mul_comm c a, mul_comm d b,
+            neg_tmul, tmul_neg, neg_add]
+    intro x
+    induction x using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | tmul a b =&gt; simp [tensorProductBracket_tmul, P.bracket_self, Q.bracket_self]
+    | add x y hx hy =&gt;
+      simp only [map_add, LinearMap.add_apply, hx, hy, zero_add, add_zero, swap x y]
+      exact neg_add_cancel _
+  jacobi x y z := by
+    induction x using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x x' hx hx' =&gt; simp only [map_add, LinearMap.add_apply, hx, hx']; abel
+    | tmul a b =&gt;
+      induction y using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add y y' hy hy' =&gt; simp only [map_add, LinearMap.add_apply, hy, hy']; abel
+      | tmul c d =&gt;
+        induction z using TensorProduct.induction_on with
+        | zero =&gt; simp
+        | add z z' hz hz' =&gt; simp only [map_add, hz, hz']; abel
+        | tmul e f =&gt;
+          have hA := P.bracket_skew_and_leibniz.2
+          have hB := Q.bracket_skew_and_leibniz.2
+          simp only [tensorProductBracket_tmul, map_add, LinearMap.add_apply, P.leibniz,
+            Q.leibniz, P.jacobi a c e, Q.jacobi b d f, hA, hB, add_tmul, tmul_add]
+          simp only [P.bracket_skew_and_leibniz.1 a c, Q.bracket_skew_and_leibniz.1 b d, mul_neg,
+            neg_tmul, tmul_neg, mul_comm, mul_left_comm]
+          abel
+  leibniz x y z := by
+    induction x using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add x x' hx hx' =&gt; simp only [map_add, LinearMap.add_apply, hx, hx', add_mul, mul_add]; abel
+    | tmul a b =&gt;
+      induction y using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add y y' hy hy' =&gt; simp only [map_add, add_mul, hy, hy']; abel
+      | tmul c d =&gt;
+        induction z using TensorProduct.induction_on with
+        | zero =&gt; simp
+        | add z z' hz hz' =&gt; simp only [map_add, mul_add, hz, hz']; abel
+        | tmul e f =&gt;
+          simp only [Algebra.TensorProduct.tmul_mul_tmul, tensorProductBracket_tmul, P.leibniz,
+            Q.leibniz, add_tmul, tmul_add, add_mul, mul_add]
+          simp only [mul_comm, mul_left_comm]
+          abel</code></pre></details><details><summary>In English</summary><p>Arguments:</p><ul><li>a commutative ring R; - commutative rings A and B, each an R-algebra (instance arguments <code>CommRing R</code>, <code>CommRing A</code>, <code>Algebra R A</code>, <code>CommRing B</code>, <code>Algebra R B</code>); - an element P of <a href="../d/Canon.RingTheory.Poisson.DeformationQuantization.html#PoissonAlgebra"><code>PoissonAlgebra</code></a> R A and an element Q of <a href="../d/Canon.RingTheory.Poisson.DeformationQuantization.html#PoissonAlgebra"><code>PoissonAlgebra</code></a> R B. P and Q are explicit data, not instances. A <a href="../d/Canon.RingTheory.Poisson.DeformationQuantization.html#PoissonAlgebra"><code>PoissonAlgebra</code></a> R A is a structure with four fields:</li><li>an R-bilinear map {·,·} : A × A → A; - {a,a} = 0 for all a; - {a,{b,c}} = {{a,b},c} + {b,{a,c}} for all a, b, c; - {a, bc} = {a,b}c + b{a,c} for all a, b, c. The definition produces an element of <a href="../d/Canon.RingTheory.Poisson.DeformationQuantization.html#PoissonAlgebra"><code>PoissonAlgebra</code></a> R (A ⊗<sub>R</sub> B). Here A ⊗<sub>R</sub> B carries its standard commutative R-algebra structure, with (a⊗b)(c⊗d) = ac ⊗ bd. The bracket on A ⊗<sub>R</sub> B is the R-bilinear map built as follows. Start from (A⊗B)⊗(A⊗B) and apply the R-linear isomorphism (a⊗b)⊗(c⊗d) ↦ (a⊗c)⊗(b⊗d) onto (A⊗A)⊗(B⊗B). Then apply the sum of two R-linear maps:</li><li>the first sends (a⊗c)⊗(b⊗d) to {a,c}<sub>P</sub> ⊗ bd; - the second sends it to ac ⊗ {b,d}<sub>Q</sub>. Finally, curry the result. On pure tensors this gives {a⊗b, c⊗d} = {a,c}<sub>P</sub> ⊗ bd + ac ⊗ {b,d}<sub>Q</sub>, extended R-bilinearly to all of A ⊗<sub>R</sub> B. There are no case distinctions and no junk values. The three laws are proved for this bracket, so nothing beyond the hypotheses above is assumed:</li><li>{x,x} = 0; - the Jacobi identity in the form {x,{y,z}} = {{x,y},z} + {y,{x,z}}; - the Leibniz rule in the second argument. What the Lean does not require or say:</li><li>No hypotheses are placed on R, A or B: no flatness, no freeness, no characteristic condition such as 2 being invertible. - Nothing is graded, so no Koszul signs appear. - The definition asserts no further properties. In particular it does not state that a ↦ a⊗1 or b ↦ 1⊗b are Poisson morphisms, and it gives no universal property. - It gives no formula for the bracket beyond the one on pure tensors described above.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicGeometry.Hamiltonian.Reduction.html#HamiltonianAlgebra.IsComposite">Composite of Hamiltonian algebras, i.e. Hamiltonian reduction of X ⊗ Y by the shared groups at the ideal generated by the moment map</a> <code>HamiltonianAlgebra.IsComposite</code></li><li><a href="../d/Canon.AlgebraicGeometry.Hamiltonian.Algebra.html#HamiltonianAlgebra.prod">Product of two Hamiltonian algebras, on the tensor product</a> <code>HamiltonianAlgebra.prod</code></li><li><a href="../d/Canon.FurtherTheorems.MooreTachikawa.Basic.html#FurtherTheorems.MooreTachikawa.Correspondence.IsReduction">Z as the Hamiltonian reduction (composition) of X and Y</a> <code>FurtherTheorems.MooreTachikawa.Correspondence.IsReduction</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/moore-tachikawa-conjecture.html">The Moore–Tachikawa conjecture on holomorphic symplectic TQFTs</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

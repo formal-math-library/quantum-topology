@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.GroupTheory.DimensionSubgroup</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.GroupTheory.DimensionSubgroup</h1><p class="quiet">2 declarations. <a href="../../library/Canon/GroupTheory/DimensionSubgroup.lean">Lean file</a></p><section id="DimensionQuotient.bracket"><h2>Commutator pairing between successive dimension subgroup quotients</h2><p class="lean">definition <code>DimensionQuotient.bracket</code></p><details><summary>Lean code <span class="count">84 lines</span></summary><pre><code>def DimensionQuotient.bracket (p q : ℕ+) :
+    Additive (DimensionQuotient R G p) →+ Additive (DimensionQuotient R G q) →+
+      Additive (DimensionQuotient R G (p + q : ℕ+)) :=
+  have hp : 0 &lt; (p : ℕ) := p.pos
+  have hq : 0 &lt; (q : ℕ) := q.pos
+  have hmul {a b c : ℕ} {x y : MonoidAlgebra R G} (hx : x ∈ 𝔍 ^ a) (hy : y ∈ 𝔍 ^ b)
+      (h : c ≤ a + b) : x * y ∈ 𝔍 ^ c :=
+    Ideal.pow_le_pow_right h (Ideal.IsTwoSided.pow_add (I := 𝔍) a b ▸ Ideal.mul_mem_mul hx hy)
+  have hcomm {a b : ℕ} {g h : G} (hg : 𝔬 g - 1 ∈ 𝔍 ^ a) (hh : 𝔬 h - 1 ∈ 𝔍 ^ b)
+      (ha : 1 ≤ a := by omega) (hb : 1 ≤ b := by omega) :
+      𝔬 (g * h * g⁻¹ * h⁻¹) - 1 ∈ 𝔍 ^ (a + b) ∧ 𝔬 (g * h * g⁻¹ * h⁻¹) - 1 -
+        ((𝔬 g - 1) * (𝔬 h - 1) - (𝔬 h - 1) * (𝔬 g - 1)) ∈ 𝔍 ^ (a + b + 1) := by
+    have e2 : 𝔬 (g * h * g⁻¹ * h⁻¹) - 1 =
+        ((𝔬 g - 1) * (𝔬 h - 1) - (𝔬 h - 1) * (𝔬 g - 1)) * 𝔬 (g⁻¹ * h⁻¹) := by
+      rw [show 𝔬 (g * h * g⁻¹ * h⁻¹) - 1 = 𝔬 g * 𝔬 h * 𝔬 (g⁻¹ * h⁻¹) - 𝔬 h * 𝔬 g * 𝔬 (g⁻¹ * h⁻¹)
+        by simp only [← map_mul, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, map_one]]
+      noncomm_ring
+    have hE : (𝔬 g - 1) * (𝔬 h - 1) - (𝔬 h - 1) * (𝔬 g - 1) ∈ 𝔍 ^ (a + b) :=
+      sub_mem (hmul hg hh le_rfl) (hmul hh hg (by omega))
+    refine ⟨e2 ▸ Ideal.mul_mem_right _ _ hE, ?_⟩
+    have hW : 𝔬 (g⁻¹ * h⁻¹) - 1 ∈ 𝔍 ^ 1 := by
+      have e3 : 𝔬 (g⁻¹ * h⁻¹) * 𝔬 h * 𝔬 g = 1 := by
+        rw [← map_mul, ← map_mul, show g⁻¹ * h⁻¹ * h * g = 1 by group, map_one]
+      rw [show 𝔬 (g⁻¹ * h⁻¹) - 1 = 𝔬 (g⁻¹ * h⁻¹) - 𝔬 (g⁻¹ * h⁻¹) * 𝔬 h * 𝔬 g by rw [e3],
+        show ∀ w x y : MonoidAlgebra R G, w - w * x * y = -(w * ((x - 1) * (y - 1) + (x - 1) +
+          (y - 1))) by intros; noncomm_ring]
+      exact neg_mem (Ideal.mul_mem_left _ _ (add_mem (add_mem (hmul hh hg (by omega))
+        (Ideal.pow_le_pow_right hb hh)) (Ideal.pow_le_pow_right ha hg)))
+    rw [e2, show ∀ e w : MonoidAlgebra R G, e * w - e = e * (w - 1) by intros; noncomm_ring]
+    exact hmul hE hW le_rfl
+  have hmk {n : ℕ} {x y : G} (hx : x ∈ dimensionSubgroup R G n)
+      (hy : y ∈ dimensionSubgroup R G n) (h : 𝔬 x - 𝔬 y ∈ 𝔍 ^ (n + 1)) :
+      (QuotientGroup.mk ⟨x, hx⟩ : DimensionQuotient R G n) = QuotientGroup.mk ⟨y, hy⟩ := by
+    rw [QuotientGroup.eq, Subgroup.mem_subgroupOf, mem_dimensionSubgroup]
+    show 𝔬 (x⁻¹ * y) - 1 ∈ _
+    rw [show 𝔬 (x⁻¹ * y) - 1 = -(𝔬 x⁻¹ * (𝔬 x - 𝔬 y)) by
+      rw [mul_sub, ← map_mul 𝔬 x⁻¹ x, ← map_mul 𝔬 x⁻¹ y, inv_mul_cancel, map_one, neg_sub]]
+    exact neg_mem (Ideal.mul_mem_left _ _ h)
+  have hsum {m : ℕ} (hm : 0 &lt; m) {x a b : G} {e e₁ e₂ : MonoidAlgebra R G}
+      (ha : 𝔬 a - 1 ∈ 𝔍 ^ m) (hb : 𝔬 b - 1 ∈ 𝔍 ^ m) (hx' : 𝔬 x - 1 - e ∈ 𝔍 ^ (m + 1))
+      (ha' : 𝔬 a - 1 - e₁ ∈ 𝔍 ^ (m + 1)) (hb' : 𝔬 b - 1 - e₂ ∈ 𝔍 ^ (m + 1))
+      (he : e - e₁ - e₂ ∈ 𝔍 ^ (m + 1)) : 𝔬 x - 𝔬 (a * b) ∈ 𝔍 ^ (m + 1) := by
+    rw [map_mul, show 𝔬 x - 𝔬 a * 𝔬 b = 𝔬 x - 1 - e - (𝔬 a - 1 - e₁) - (𝔬 b - 1 - e₂) +
+      (e - e₁ - e₂) - (𝔬 a - 1) * (𝔬 b - 1) by noncomm_ring]
+    exact sub_mem (add_mem (sub_mem (sub_mem hx' ha') hb') he) (hmul ha hb (by omega))
+  let c (g : dimensionSubgroup R G p) (h : dimensionSubgroup R G q) :
+      DimensionQuotient R G (p + q : ℕ+) :=
+    QuotientGroup.mk ⟨g * h * g⁻¹ * h⁻¹, (hcomm g.2 h.2).1⟩
+  let inner (g : dimensionSubgroup R G p) : DimensionQuotient R G q →* _ :=
+    QuotientGroup.lift _ (MonoidHom.mk' (c g) fun h h' =&gt; by
+      rw [← QuotientGroup.mk_mul]
+      refine hmk _ _ (hsum (m := p + q) (by omega) (hcomm g.2 h.2).1 (hcomm g.2 h'.2).1
+        (hcomm g.2 (h * h').2).2 (hcomm g.2 h.2).2 (hcomm g.2 h'.2).2 ?_)
+      rw [Subgroup.coe_mul, map_mul, show ∀ u a b : MonoidAlgebra R G,
+        u * (a * b - 1) - (a * b - 1) * u - (u * (a - 1) - (a - 1) * u) -
+          (u * (b - 1) - (b - 1) * u) = u * ((a - 1) * (b - 1)) - (a - 1) * (b - 1) * u by
+        intros; noncomm_ring]
+      exact sub_mem (hmul g.2 (hmul h.2 h'.2 le_rfl) (by omega))
+        (hmul (hmul h.2 h'.2 le_rfl) g.2 (by omega))) fun h hh =&gt; by
+      rw [MonoidHom.mem_ker, MonoidHom.mk'_apply, ← QuotientGroup.mk_one]
+      refine hmk _ (one_mem _) ?_
+      rw [map_one]
+      exact Ideal.pow_le_pow_right (by omega) (hcomm (b := q + 1) g.2 hh).1
+  let outer : DimensionQuotient R G p →* DimensionQuotient R G q →* _ :=
+    QuotientGroup.lift _ (MonoidHom.mk' inner fun g g' =&gt; QuotientGroup.monoidHom_ext _ &lt;|
+      MonoidHom.ext fun h =&gt; by
+        show c (g * g') h = c g h * c g' h
+        rw [← QuotientGroup.mk_mul]
+        refine hmk _ _ (hsum (m := p + q) (by omega) (hcomm g.2 h.2).1 (hcomm g'.2 h.2).1
+          (hcomm (g * g').2 h.2).2 (hcomm g.2 h.2).2 (hcomm g'.2 h.2).2 ?_)
+        rw [Subgroup.coe_mul, map_mul, show ∀ a b v : MonoidAlgebra R G,
+          (a * b - 1) * v - v * (a * b - 1) - ((a - 1) * v - v * (a - 1)) -
+            ((b - 1) * v - v * (b - 1)) = (a - 1) * (b - 1) * v - v * ((a - 1) * (b - 1)) by
+          intros; noncomm_ring]
+        exact sub_mem (hmul (hmul g.2 g'.2 le_rfl) h.2 (by omega))
+          (hmul h.2 (hmul g.2 g'.2 le_rfl) (by omega))) fun g hg =&gt;
+      QuotientGroup.monoidHom_ext _ &lt;| MonoidHom.ext fun h =&gt; by
+        show c g h = 1
+        rw [← QuotientGroup.mk_one]
+        refine hmk _ (one_mem _) ?_
+        rw [map_one]
+        exact Ideal.pow_le_pow_right (by omega) (hcomm (a := p + 1) hg h.2).1
+  AddMonoidHom.mk' (fun a =&gt; MonoidHom.toAdditive (outer a.toMul)) fun a b =&gt;
+    AddMonoidHom.ext fun h =&gt; congrArg Additive.ofMul (by rw [toMul_add, map_mul]; rfl)</code></pre></details><details><summary>In English</summary><p>Arguments: a commutative ring R (instance argument), a group G (instance argument), and two positive integers p and q. Notation, with no helpers left folded: - R[G] is the monoid algebra, and J is its augmentation ideal, the kernel of the R-algebra map R[G] → R sending each g ∈ G to 1.</p><ul><li>D<sub>k</sub> = {g ∈ G : g − 1 ∈ J<sup>k</sup>}, a subgroup of G. - Q<sub>k</sub> is the quotient of D<sub>k</sub> by those of its elements lying in D<sub>k+1</sub>. This is a group, commutative for k ≥ 1 by an instance, and is written additively: addition is the group product and zero is the identity class.</li></ul><p>Value: a map Q<sub>p</sub> → (Q<sub>q</sub> → Q<sub>p+q</sub>) that is additive in each argument. Take the class of g ∈ D<sub>p</sub> and the class of h ∈ D<sub>q</sub>. They are sent to the class in Q<sub>p+q</sub> of the commutator g h g⁻¹ h⁻¹, with the convention g h g⁻¹ h⁻¹ and not g⁻¹ h⁻¹ g h. Membership of this commutator in D<sub>p+q</sub> is proved as part of the construction. The construction proves that the value depends only on the classes and is multiplicative, i.e. additive in the additive notation, in each argument separately. Hence it descends through both quotients and gives a bi-additive map. Nothing further is asserted: no antisymmetry, Jacobi identity, injectivity or surjectivity.</p></details></section><section id="DimensionGraded.bracket"><h2>biadditive bracket on the graded sum of dimension quotients</h2><p class="lean">definition <code>DimensionGraded.bracket</code></p><pre><code>def DimensionGraded.bracket : DimensionGraded R G →+ DimensionGraded R G →+ DimensionGraded R G :=
+  DirectSum.toAddMonoid fun p =&gt; AddMonoidHom.flip &lt;| DirectSum.toAddMonoid fun q =&gt;
+    AddMonoidHom.flip &lt;| (AddMonoidHom.compHom
+      (DirectSum.of (fun n : ℕ+ =&gt; Additive (DimensionQuotient R G n)) (p + q))).comp
+        (DimensionQuotient.bracket R G p q)</code></pre><details><summary>In English</summary><p>Let R be a commutative ring and G a group. <code>DimensionGraded R G</code> is the direct sum, over positive integers n, of the groups <code>DimensionQuotient R G n</code> written additively. This definition gives a biadditive map from two copies of <code>DimensionGraded R G</code> to <code>DimensionGraded R G</code>, expressed as an additive homomorphism into the additive homomorphisms from <code>DimensionGraded R G</code> to itself. It is obtained by extending the maps <code>DimensionQuotient.bracket R G p q</code> additively in both arguments, for all positive integers p and q. Thus, for a in the degree p component and b in the degree q component, the bracket of a and b is the element <code>DimensionQuotient.bracket R G p q a b</code>, placed in the degree p + q component. On the classes of g in <code>dimensionSubgroup R G p</code> and h in <code>dimensionSubgroup R G q</code>, this is the class of the commutator g h g<sup>(-1)</sup> h<sup>(-1)</sup>.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

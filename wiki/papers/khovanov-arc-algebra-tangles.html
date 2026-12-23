@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khovanov's arc algebra and the bimodule complex of a tangle: invariance, composition, links and the centre</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Khovanov's arc algebra and the bimodule complex of a tangle: invariance, composition, links and the centre</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="khovanov-arc-algebra-tangles-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> Khovanov's arc algebras form a family of graded rings indexed by the natural numbers. To an oriented tangle diagram with an even number of end points on each of two lines one attaches a complex of graded bimodules over two of these rings. We give a connected account of four theorems of Khovanov about these objects. First, diagrams of isotopic tangles have homotopy equivalent complexes. Second, the complex of a stacked diagram is isomorphic to the tensor product of the complexes of its parts over the arc algebra of the middle line, by an explicit contraction, and a corresponding homotopy equivalence holds for tangles. Third, for a link diagram the construction returns the Khovanov complex, once the internal degree is negated. Fourth, the centre of the arc algebra is isomorphic, compatibly with degrees, to the integral cohomology ring of the Springer fibre of a nilpotent operator with two Jordan blocks of equal size. Diagrams are treated as planar combinatorial codes and tangles as smooth parametrised curves in a box. We fix the gradings, shifts and signs, and describe how the proofs are assembled.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><em>The question.</em> Khovanov homology assigns bigraded groups to a link diagram. A tangle diagram has end points, and can be cut into smaller pieces or glued to others. One therefore asks for an invariant of tangles that can be computed piece by piece and that returns Khovanov homology when there are no end points. Khovanov's answer is a complex of graded bimodules over a family of rings, the arc algebras \(H^n\). This paper presents four theorems about that complex and those rings.</p>
+<p><em>Credit.</em> The theorems are Khovanov's. Invariance, composition and the comparison with link homology are due to Khovanov (2002). The description of the centre is due to Khovanov (2004). The link homology of Theorem C is that of Khovanov (2000), in the formulation of Bar-Natan (2002). We claim no priority for them. Our purpose is to state them with all conventions fixed and to outline the formal proofs.</p>
+<p><em>Invariance and composition.</em> Theorem A (<a class="own" href="#r-B91547a31">Theorem IH 4.37</a>) says that two oriented diagrams of isotopic tangles have homotopy equivalent complexes of graded \(H^m\)-\(H^n\)-bimodules. Theorem B (<a class="own" href="#r-B52b4fa66">Theorem IH 4.38</a>) says that stacking diagrams corresponds to tensoring complexes over the arc algebra of the middle line. For diagrams this is an isomorphism, given by an explicit contraction. For tangles, where the diagram of the composite may be chosen independently of the diagrams of the parts, it is a homotopy equivalence.</p>
+<p><em>Links.</em> Theorem C (<a class="own" href="#r-Bf916fd40">Theorem IH 4.44</a>) treats a link diagram as a tangle diagram without end points. The ring \(H^0\) is then \(\mathbb Z\), and the tangle complex, taken in one internal degree at a time, is isomorphic to the Khovanov complex. Its homology is therefore the Khovanov homology of the diagram, and of any link that the diagram represents.</p>
+<p><em>The centre.</em> Theorem D (<a class="own" href="#r-B80d512c7">Theorem IH 4.45</a>) gives a ring isomorphism from the centre of \(H^n\) to the integral cohomology ring of the Springer fibre of a nilpotent operator with two Jordan blocks of size \(n\). Central elements of degree \(k\) correspond exactly to classes concentrated in cohomological degree \(k\).</p>
+<p><em>Conventions.</em> Four points deserve attention. Diagrams are planar combinatorial codes (<a class="ext" href="../index.html#B6bffe350">[1, Definition IH 1.24]</a>), and tangles are parametrised smooth curves in a box (<a class="ext" href="../index.html#B01946a63">[2, Definition IH 4.5]</a>). The contraction in Theorem B carries an explicit sign (<a class="own" href="#r-B8e1826ee">Definition IH 2.50</a>). The grading used for tangles is the negative of the one used for link homology, so Theorem C negates the internal degree (<a class="ext" href="../index.html#B6ef2a903">[2, Definition IH 4.42]</a>). Finally, in Theorem D the Springer fibre is defined by the condition \(z(V_i)\subseteq V_{i-1}\), and the meaning of the gradings is spelled out. Theorems A and B assert that homotopy equivalences exist; they do not single out a preferred one.</p>
+<p><em>Strategy.</em> The arc algebra and the bimodules of resolutions are built from a theory that assigns tensor powers of a Frobenius algebra to sets of circles. Saddle maps assemble these bimodules into a complex. The composition theorem for diagrams is reduced to a bijectivity statement for each pair of resolutions (<a class="own" href="#r-B997fc0f2">Theorem IH 2.60</a>). Invariance combines a Reidemeister theorem for tangle codes (<a class="ext" href="../index.html#Bde0e552a">[2, Theorem IH 3.23]</a>) with a homotopy equivalence for sequences of moves (<a class="own" href="#r-B9a03b97e">Theorem IH 3.48</a>). The two together give composition for tangles. The comparison with link homology identifies complexes degree by degree (<a class="ext" href="../index.html#B6ee2bba8">[2, Theorem IH 4.43]</a>) and then uses invariance of Khovanov homology along chains of moves (<a class="own" href="#r-Ba741a3c4">Theorem IH 3.9</a>). The centre is computed in coordinates and matched with the cohomology of the Springer fibre (<a class="own" href="#r-Ba2c5c2e9">Theorem IH 3.78</a>).</p>
+<p><em>Organisation.</em> Section 2 fixes the setting and Section 3 states the main theorems. Sections 4 and 5 describe the complex and outline the formal proof of composition for diagrams. Section 6 does the same for invariance and for the composition theorem for tangles. Section 7 treats links, and Section 8 the centre. Section 9 is a guide to the background papers. Some proofs use auxiliary steps that have no numbered statement to cite. We describe what such a step gives and say that it is not set out here.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p><em>Standing conventions.</em> The letters \(k,m,n\) denote natural numbers, including \(0\). Complexes are cochain complexes indexed by \(\mathbb Z\). Morphisms of graded bimodules preserve degrees, and homotopy equivalences of complexes are taken in the resulting category. The shift \(M\{a\}\) raises degrees by \(a\), and the homological shift \([x]\) multiplies the differential by \((-1)^x\). An \((m,n)\)-<em>code</em> is a code of a tangle diagram with \(2n\) bottom and \(2m\) top end points; an <em>oriented</em> code is a pair \((D,o)\) with \(o\) an orientation of \(D\) (<a class="ext" href="../index.html#Bef6b0bd7">[1, Definition IH 1.26]</a>).</p>
+<div class="recall"><p>A <em>code of a tangle diagram</em> records the crossings, the pairing of their four ends and of the bottom and top end points by arcs, the strand in front at each crossing, and the number of closed components without crossings. The pairing is required to be planar: the arcs can be drawn in a strip without meeting, with the prescribed orders at the crossings and on the two lines.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 27; <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6bffe350">[1, Definition IH 1.24]</a></summary><div class="stmt exact"><p>Let \(p\) and \(q\) be natural numbers. A <em>code of a tangle diagram</em> with \(p\) bottom and \(q\) top end points consists of the following data.</p>
+<ol>
+<li>A natural number \(N\), the number of crossings.</li>
+<li>A map \(\mathrm{edge}\) from the set of darts to itself. The darts are the pairs \((c,i)\) with \(c \in \mathrm{Fin}\,N\) and \(i \in \mathbb Z/4\), together with the bottom end points \(\mathrm{Fin}\,p\) and the top end points \(\mathrm{Fin}\,q\).</li>
+<li>A proof that \(\mathrm{edge}(\mathrm{edge}(d)) = d\) for every dart \(d\).</li>
+<li>A proof that \(\mathrm{edge}(d) \neq d\) for every dart \(d\).</li>
+<li>A map from \(\mathrm{Fin}\,N\) to the Booleans, called <code>oddOver</code>, which is true at \(c\) when the strand through the darts \((c,1)\) and \((c,3)\) is in front.</li>
+<li>A natural number, the number of closed components without crossings.</li>
+<li>A proof that \(\mathrm{edge}\) is planar in the sense of <code>TangleB.PD.IsPlanar</code>.</li>
+</ol>
+<p>The planarity condition says that the arcs are drawn in the strip without meeting, with the given cyclic orders at the crossings and the end points in their order on the two lines. In the Lean it is the property <code>TangleB.PD.IsPlanar</code> of the arc pairing, stated through Euler's formula for the diagram on the sphere.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>TangleB.PD</code> <span class="loc">Canon/Tangle/PlanarDiagram.lean:98–133</span></summary><pre><code>/-- A plane diagram of a tangle with `a` end points on the bottom line, `b` end points on the top
+line and `numCrossings` crossings, in combinatorial terms: the combinatorial structure of the
+diagram, which an isotopy of plane diagrams does not change.
+
+The darts are the four ends `(c, 0)`, …, `(c, 3)` of strands at each crossing `c`, listed
+counterclockwise, with `(c, 0)`, `(c, 2)` on one strand and `(c, 1)`, `(c, 3)` on the other, and
+the end points, numbered from the left: `Sum.inl i` on the bottom line, `Sum.inr j` on the top
+line.  The map `edge` exchanges the two darts joined by an arc, `oddOver c` tells whether the
+strand through `(c, 1)` and `(c, 3)` is in front, and `loops` counts the closed components without
+crossings.  Finally `planar` says that the arcs are drawn in the strip without meeting each
+other, with these cyclic orders at the crossings and with the end points in their order on the
+two lines (`TangleB.PD.IsPlanar`).
+
+`TangleB.PD.Presents` ties a code to a tangle in space.  A code without end points is a link
+diagram code, `Diagram.PD`.
+
+See more: khovanov-functor-valued-tangles p.27
+See more: hass-lagarias-pippenger-complexity p.8
+Convention: the diagram is given by its combinatorial structure: crossings with four ends counterclockwise, `a` bottom and `b` top end points from the left, `edge` pairing them by the arcs, drawn in the strip (`TangleB.PD.IsPlanar`); `oddOver` tells if ends 1 and 3 are in front, `loops` counts free circles.
+-/
+structure PD (a b : ℕ) where
+  /-- The number of crossings. -/
+  numCrossings : ℕ
+  /-- The arc that starts at the dart `d` ends at the dart `edge d`. -/
+  edge : (Fin numCrossings × ZMod 4) ⊕ (Fin a ⊕ Fin b) →
+    (Fin numCrossings × ZMod 4) ⊕ (Fin a ⊕ Fin b)
+  /-- Following an arc from its second end returns to its first end. -/
+  edge_edge : ∀ d, edge (edge d) = d
+  /-- The two ends of an arc are different darts. -/
+  edge_ne : ∀ d, edge d ≠ d
+  /-- Whether the strand through the ends `1` and `3` is in front. -/
+  oddOver : Fin numCrossings → Bool
+  /-- The number of closed components without crossings. -/
+  loops : ℕ
+  /-- The arcs are drawn in the strip: Euler's formula for the diagram on the sphere. -/
+  planar : PD.IsPlanar edge := by decide</code></pre></details></div>
+<div class="recall"><p>A <em>tangle</em> with \(p\) arcs and \(q\) circles consists of smooth, regularly parametrised, embedded and pairwise disjoint curves in a box of positive width and height. The interiors of the arcs and the circles lie in the open box. The end points of the arcs lie on two open segments in the plane \(y=0\), one on the bottom face and one on the top face.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 28; <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 46.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B01946a63">[2, Definition IH 4.5]</a></summary><div class="stmt exact"><p>Let \(p\) and \(q\) be natural numbers. A <em>parametrised tangle</em> with \(p\) arcs and \(q\) circles consists of the following data.</p>
+<ol>
+<li>A real number \(w\) with \(w &gt; 0\), the width of the box.</li>
+<li>A real number \(h\) with \(h &gt; 0\), the height of the box.</li>
+<li>For each \(i \in \mathrm{Fin}\,p\), a map \(\alpha_i \colon \mathbb R \to \mathbb R^3\), the arc components.</li>
+<li>For each \(j \in \mathrm{Fin}\,q\), a map \(\gamma_j \colon \mathbb R \to \mathbb R^3\), the circle components.</li>
+</ol>
+<p>These data satisfy the following conditions.</p>
+<ol>
+<li>Every \(\alpha_i\) and every \(\gamma_j\) is infinitely differentiable.</li>
+<li>Every \(\gamma_j\) has period \(1\).</li>
+<li>The derivative of \(\alpha_i\) is non-zero at every \(t \in [0,1]\).</li>
+<li>The derivative of \(\gamma_j\) is non-zero at every real \(t\).</li>
+<li>If \(t, t' \in [0,1]\) and \(\alpha_i(t) = \alpha_{i'}(t')\), then \(i = i'\) and \(t = t'\).</li>
+<li>If \(t, t' \in [0,1)\) and \(\gamma_j(t) = \gamma_{j'}(t')\), then \(j = j'\) and \(t = t'\).</li>
+<li>For \(t \in [0,1]\) and every real \(t'\), the points \(\alpha_i(t)\) and \(\gamma_j(t')\) are different.</li>
+<li>For \(t \in (0,1)\), the point \(\alpha_i(t)\) lies in <code>openBox</code> for the width \(w\) and height \(h\).</li>
+<li>For every real \(t\), the point \(\gamma_j(t)\) lies in <code>openBox</code>.</li>
+<li>The points \(\alpha_i(0)\) and \(\alpha_i(1)\) lie in <code>endLines</code> for \(w\) and \(h\).</li>
+</ol>
+<p>Here <code>openBox</code> is the open box \([0,w] \times [-1,1] \times [0,h]\) without its boundary, and <code>endLines</code> is the union of the two open segments in which the plane \(y=0\) meets the open bottom face \(z=0\) and the open top face \(z=h\); the end points lie on them. Both are defined in <code>Canon/Tangle/Basic.lean</code>.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>TangleB</code> <span class="loc">Canon/Tangle/Basic.lean:46–86</span></summary><pre><code>/-- A (parametrised) tangle with `a` interval components and `c` circle components: a smooth
+embedding of a compact oriented one-dimensional manifold into a box in `ℝ³`, sending the boundary
+points into the plane `y = 0` on the open top and bottom faces and all other points into the open
+box.
+
+The box is `[0, width] × [-1, 1] × [0, height]` with coordinates `(x, y, z)`, so `z` is the
+height. The manifold is the disjoint union of `a` intervals `[0, 1]` and `c` circles `ℝ/ℤ`, each
+oriented by the increasing parameter; both numbers may be zero. The `i`-th interval is embedded
+by the restriction of `arc i` to `[0, 1]` and the `j`-th circle by the `1`-periodic map
+`circle j`. An injective immersion of a compact manifold is an embedding, which is how the
+embedding condition is stated.
+
+See more: cdm-vassiliev-book p.28
+See more: egno-tensor-categories p.46
+Convention: interior points in the open box, end points on the open top and bottom faces; the manifold is `a` unit intervals and `c` circles `ℝ/ℤ`, oriented by the increasing parameter; circle maps have period 1 on `ℝ`, interval maps restrict smooth maps on `ℝ`; the box's lower left corner is the origin.
+-/
+structure TangleB (a c : ℕ) where
+  /-- The width `w &gt; 0` of the box. -/
+  width : ℝ
+  /-- The height `h &gt; 0` of the box. -/
+  height : ℝ
+  width_pos : 0 &lt; width
+  height_pos : 0 &lt; height
+  /-- The interval components; only the restriction of `arc i` to `[0, 1]` matters. -/
+  arc : Fin a → ℝ → ℝ × ℝ × ℝ
+  /-- The circle components, as `1`-periodic maps. -/
+  circle : Fin c → ℝ → ℝ × ℝ × ℝ
+  arc_contDiff : ∀ i, ContDiff ℝ ∞ (arc i)
+  circle_contDiff : ∀ j, ContDiff ℝ ∞ (circle j)
+  circle_periodic : ∀ j, Function.Periodic (circle j) 1
+  arc_deriv_ne_zero : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, deriv (arc i) t ≠ 0
+  circle_deriv_ne_zero : ∀ j t, deriv (circle j) t ≠ 0
+  arc_injective : ∀ i i', ∀ t ∈ Icc (0 : ℝ) 1, ∀ t' ∈ Icc (0 : ℝ) 1,
+    arc i t = arc i' t' → i = i' ∧ t = t'
+  circle_injective : ∀ j j', ∀ t ∈ Ico (0 : ℝ) 1, ∀ t' ∈ Ico (0 : ℝ) 1,
+    circle j t = circle j' t' → j = j' ∧ t = t'
+  arc_ne_circle : ∀ i j, ∀ t ∈ Icc (0 : ℝ) 1, ∀ t', arc i t ≠ circle j t'
+  arc_mem_openBox : ∀ i, ∀ t ∈ Ioo (0 : ℝ) 1, arc i t ∈ TangleB.openBox width height
+  circle_mem_openBox : ∀ j t, circle j t ∈ TangleB.openBox width height
+  arc_zero_mem : ∀ i, arc i 0 ∈ TangleB.endLines width height
+  arc_one_mem : ∀ i, arc i 1 ∈ TangleB.endLines width height</code></pre></details></div>
+<p>Isotopy of tangles is the relation of <a class="ext" href="../index.html#Ba6def19a">[2, Definition IH 4.9]</a>. If two tangles are isotopic, then some rescaling of the box of the first is isotopic to the second with fixed end points; this is how isotopy enters the proof of <a class="own" href="#r-B91547a31">Theorem IH 4.37</a>. An oriented code <em>presents</em> a tangle in the sense of <a class="ext" href="../index.html#B691879d7">[2, Definition IH 4.10]</a>. Informally, it is the combinatorial record of an oriented diagram of that tangle.</p>
+<div class="recall"><p>A tangle \(T\) is a <em>stacking</em> of \(T_2\) on \(T_1\) when the boxes all have equal width, the heights add, the bottom end points of \(T_2\) lie at the same positions as the top end points of \(T_1\) with the same directions of travel, and \(T\), with its directions of travel, is the union of \(T_1\) and the copy of \(T_2\) raised by the height of \(T_1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-le-triangular">Le (2018)</a>, p. 28.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B2bdcfb31">[2, Definition IH 4.11]</a></summary><div class="stmt exact"><p>Let \(T_1\), \(T_2\) and \(T\) be parametrised tangles with numbers of arcs and circles \((p_1,q_1)\), \((p_2,q_2)\) and \((p,q)\). The tangle \(T\) is a <em>stacking</em> of \(T_1\) on \(T_2\) when the following five conditions hold.</p>
+<ol>
+<li>The boxes of \(T_1\) and \(T_2\) have the same width.</li>
+<li>The box of \(T\) has the same width as the box of \(T_2\).</li>
+<li>The height of \(T\) is the height of \(T_1\) plus the height of \(T_2\).</li>
+<li>Let \(h_2\) be the height of \(T_2\). For all real \(x\) and every direction \(v\), the pair \(((x,0,0),v)\) lies in the oriented image of \(T_1\). This happens exactly when \(((x,0,h_2),v)\) lies in the oriented image of \(T_2\).</li>
+<li>The oriented image of \(T\) is the union of the oriented image of \(T_2\) and the image of the oriented image of \(T_1\) under the map sending a pair \((u,v)\) to \((u + (0,0,h_2), v)\).</li>
+</ol>
+<p>The oriented image, called <code>orientedCarrier</code> in the Lean, is the set of points of the tangle with their directions of travel; the stacking condition compares the two parts through it, so that they meet with the same direction at the common end points.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.IsStacking</code> <span class="loc">Canon/Tangle/Stacking.lean:23–40</span></summary><pre><code>/-- `IsStacking T₁ T₂ T`: the tangle `T` is a product `T₁ · T₂` of the tangles `T₁` and `T₂`,
+obtained by stacking `T₁` on top of `T₂`.  The boxes of `T₁` and `T₂` have the same width, and the
+box of `T` has this width and the sum of the two heights; the end points of `T₁` on its bottom
+face, moved up by the height of `T₂`, are the end points of `T₂` on its top face, with the same
+directions; and the oriented image of `T` is the union of the oriented image of `T₂` and of the
+oriented image of `T₁` moved up by the height of `T₂`, so that `T` is `T₂` in the part of its box
+below that height and `T₁`, moved up, in the part above it, with their orientations.  The
+relation `TangleB.IsProduct` is given by the same conditions.
+
+See more: le-triangular p.28
+Convention: the product is a relation between parametrised tangles, not an operation; the tangle and its two parts are compared as oriented images, each point with its direction of travel, so that the parts meet with the same direction at the common end points and no corner is smoothed; the tangles carry no framing.
+-/
+def IsStacking {a₁ c₁ a₂ c₂ a c : ℕ} (T₁ : TangleB a₁ c₁) (T₂ : TangleB a₂ c₂) (T : TangleB a c) :
+    Prop :=
+  T₁.width = T₂.width ∧ T.width = T₂.width ∧ T.height = T₁.height + T₂.height ∧
+    (∀ x v, ((x, 0, 0), v) ∈ T₁.orientedCarrier ↔ ((x, 0, T₂.height), v) ∈ T₂.orientedCarrier) ∧
+    T.orientedCarrier =
+      T₂.orientedCarrier ∪ (fun q =&gt; (q.1 + (0, 0, T₂.height), q.2)) '' T₁.orientedCarrier</code></pre></details></div>
+<div class="recall"><p>The <em>stacked code</em> \(D_2D_1\) places \(D_2\) on top of \(D_1\) and joins the \(j\)-th top end point of \(D_1\) to the \(j\)-th bottom end point of \(D_2\). A chain of arcs that closes up through the middle line becomes a closed component without crossings.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 35; <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B3c5369c6">[1, Definition IH 2.8]</a></summary><div class="stmt exact"><p>Let \(D_1\) be a code of a tangle diagram with \(p\) bottom and \(q\) top end points, and let \(D_2\) be one with \(q\) bottom and \(r\) top end points. Let \(N_1\) and \(N_2\) be their numbers of crossings. The <em>stacked code</em> \(D_2D_1\) is the code of a tangle diagram with \(p\) bottom and \(r\) top end points, with the following data.</p>
+<ol>
+<li>The number of crossings is \(N_2 + N_1\). The crossings of \(D_2\) come first, followed by those of \(D_1\).</li>
+<li>The arc map is that of <a class="ext" href="../index.html#B949403c1">[1, Definition IH 2.5]</a>.</li>
+<li>The map \(\mathrm{oddOver}\) is that of <a class="ext" href="../index.html#Bb33bc0c7">[1, Definition IH 2.7]</a>.</li>
+<li>The number of closed components without crossings is that of <a class="ext" href="../index.html#Ba0355963">[1, Definition IH 2.6]</a>.</li>
+</ol>
+<p>The definition supplies the proofs that the arc map is an involution without fixed points and that it is planar. The diagram \(D_2\) is placed on top of \(D_1\), and the \(j\)-th top end point of \(D_1\) is joined to the \(j\)-th bottom end point of \(D_2\). A chain of arcs that closes up through the middle line becomes a closed component without crossings.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.PD.stack</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Stack.lean:23–37</span></summary><pre><code>/-- The code `D₂ D₁` of the diagram made by putting the diagram `D₂` on top of the diagram `D₁`
+and joining the `j`-th top end point of `D₁` to the `j`-th bottom end point of `D₂` for every `j`.
+Its crossings are those of `D₂` followed by those of `D₁`; a chain of arcs that closes up through
+the middle line becomes a closed component without crossings.
+
+See more: khovanov-functor-valued-tangles p.35
+See more: khovanov-functor-valued-tangles p.11 -/
+def stack (D₂ : PD b c) (D₁ : PD a b) : PD a c where
+  numCrossings := D₂.numCrossings + D₁.numCrossings
+  edge := stackEdge D₂ D₁
+  edge_edge := stackEdge_stackEdge D₂ D₁
+  edge_ne := stackEdge_ne D₂ D₁
+  oddOver := stackOddOver D₂ D₁
+  loops := stackLoops D₂ D₁
+  planar := isPlanar_stackEdge D₂ D₁</code></pre></details></div>
+<div class="recall"><p>Orientations \(o_2\) of \(D_2\) and \(o_1\) of \(D_1\) <em>agree in the middle</em> when, for every \(j\), the arrow of \(o_2\) at the \(j\)-th bottom end point of \(D_2\) is the negation of the arrow of \(o_1\) at the \(j\)-th top end point of \(D_1\). Only then is the orientation \(o_2o_1\) of \(D_2D_1\) defined. A loop created in the middle takes its direction from its rightmost middle point.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 35.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bf38d80b0">[1, Definition IH 2.11]</a></summary><div class="stmt exact"><p>Let \(D_1\) be a code of a tangle diagram with \(p\) bottom and \(q\) top end points, and let \(D_2\) be one with \(q\) bottom and \(r\) top end points. Let \(N_1\) and \(N_2\) be their numbers of crossings. Let \(o_2\) and \(o_1\) be orientations of \(D_2\) and \(D_1\). Suppose that the following holds for every \(j \in \mathrm{Fin}\,q\). The value of \(o_2.\mathrm{out}\) at the bottom end point \(j\) of \(D_2\) is the negation of the value of \(o_1.\mathrm{out}\) at the top end point \(j\) of \(D_1\).</p>
+<p>The <em>orientation of the stack</em> is the orientation of the stacked code of <a class="ext" href="../index.html#B3c5369c6">[1, Definition IH 2.8]</a> with the following data.</p>
+<ol>
+<li>The map \(\mathrm{out}\) at a dart \(x\) is \(o_1.\mathrm{out}\) or \(o_2.\mathrm{out}\), according as \(\mathrm{stackIncl}(x)\) is a dart of \(D_1\) or of \(D_2\).</li>
+<li>The direction of the closed component \(l\) is \(o_2.\mathrm{loopDir}\) at \(l\) if \(l\) is less than the number of loops of \(D_2\).</li>
+<li>Otherwise, if \(l\) is less than the number of loops of \(D_2\) plus that of \(D_1\), it is \(o_1.\mathrm{loopDir}\) at the index \(l\) minus the number of loops of \(D_2\).</li>
+<li>Otherwise it is the value of \(o_2.\mathrm{out}\) at the bottom end point of \(D_2\) given by the closing join of <a class="ext" href="../index.html#B5263f340">[1, Definition IH 2.10]</a>.</li>
+</ol>
+<p>The definition verifies the conditions of an orientation. The arc condition uses the compatibility hypothesis through <code>out_stackEdge</code>.</p>
+<p>So a loop created in the middle gets the direction true exactly when it runs upwards at its rightmost middle point, that is anticlockwise.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.PD.Orientation.stack</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Stack.lean:67–91</span></summary><pre><code>/-- The orientation of the stacked code that restricts to orientations of the two codes, when at
+every middle point the strand of one code starts where the strand of the other stops.
+
+See more: khovanov-functor-valued-tangles p.35
+Convention: a closed component without crossings of either code keeps its direction bit; one made in the middle gets `true` exactly when it runs upwards at its rightmost middle point, that is, anticlockwise. -/
+def Orientation.stack {D₂ : PD b c} {D₁ : PD a b} (o₂ : D₂.Orientation) (o₁ : D₁.Orientation)
+    (h : ∀ j, o₂.out (Sum.inr (Sum.inl j)) = !o₁.out (Sum.inr (Sum.inr j))) :
+    (D₂.stack D₁).Orientation where
+  out x := Sum.elim o₁.out o₂.out (stackIncl D₂ D₁ x)
+  out_edge := out_stackEdge D₂ D₁ o₂ o₁ h
+  out_opp := by
+    rintro ⟨k, i⟩
+    induction k using Fin.addCases with
+    | left l =&gt;
+      exact (congrArg (Sum.elim o₁.out o₂.out) (stackIncl_castAdd D₂ D₁ l (i + 2))).trans
+        ((o₂.out_opp (l, i)).trans
+          (congrArg (fun w =&gt; !Sum.elim o₁.out o₂.out w) (stackIncl_castAdd D₂ D₁ l i).symm))
+    | right r =&gt;
+      exact (congrArg (Sum.elim o₁.out o₂.out) (stackIncl_natAdd D₂ D₁ r (i + 2))).trans
+        ((o₁.out_opp (r, i)).trans
+          (congrArg (fun w =&gt; !Sum.elim o₁.out o₂.out w) (stackIncl_natAdd D₂ D₁ r i).symm))
+  loopDir l :=
+    if h₂ : l.1 &lt; D₂.loops then o₂.loopDir ⟨l, h₂⟩
+    else if h₁ : l.1 &lt; D₂.loops + D₁.loops then o₁.loopDir ⟨l.1 - D₂.loops, by omega⟩
+    else o₂.out (Sum.inr (Sum.inl (closingJoin D₂ D₁ l h₁)))</code></pre></details></div>
+<p><em>Circles and matchings.</em> Let \(A=\mathbb Z[X]/(X^2)\), graded by \(\deg 1=-1\) and \(\deg X=1\). To a finite set \(C\) of circles one assigns the graded group \(F(C)=A^{\otimes C}\) (<a class="ext" href="../index.html#Bbaa4056b">[1, Definition IH 1.12]</a>). We write \(B^n\) for the set of crossingless matchings of \(2n\) points (<a class="ext" href="../index.html#Bb75a790b">[1, Definition IH 1.28]</a>), and \(W(b)\) for the mirror image of a matching \(b\).</p>
+<div class="recall"><p>The <em>arc algebra</em> is \(H^n=\bigoplus_{a,b\in B^n}F(W(b)a)\{n\}\). The product of \(F(W(d)c)\) and \(F(W(b)a)\) is zero for \(c\neq b\), and otherwise is the map of the minimal cobordism contracting \(b\,W(b)\). The unit is the sum over \(a\) of \(1\otimes\cdots\otimes1\) in \(F(W(a)a)\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 14; <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 16.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.ArcAlgebra</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Algebra.lean:119–128</span></summary><pre><code>/-- Khovanov's arc algebra `Hⁿ`: the sum over all pairs `a`, `b` in `Bⁿ` of `F(W(b) a){n}`, as the
+integer functions on its standard basis.  The product of `F(W(d) c)` and `F(W(b) a)` is zero for
+`c ≠ b` and is otherwise the map of the minimal cobordism contracting `b W(b)`; the unit is the sum
+over `a` of `1 ⊗ ⋯ ⊗ 1` in `F(W(a) a)`.
+
+See more: khovanov-functor-valued-tangles p.14
+See more: khovanov-functor-valued-tangles p.16
+Convention: the basis vector with matchings `(a, b)` spans into `F(W(b) a)`, which Khovanov writes as the summand with `b` on the left and `a` on the right. -/
+def ArcAlgebra (n : ℕ) : Type :=
+  (gradedArcRing n).1</code></pre></details></div>
+<p>The ring \(H^n\) is graded by the degree of labellings (<a class="ext" href="../index.html#B79242589">[1, Definition IH 1.62]</a>), and its pieces vanish outside degrees \(0,\dots,2n\), as noted in <a class="ext" href="../index.html#paper-ih-arc-algebra">[1]</a>.</p>
+<div class="recall"><p>A <em>graded bimodule</em> over two graded algebras is an abelian group with commuting left and right actions and a decomposition into pieces, such that both actions add degrees. Scalars of the ground ring act alike from both sides and preserve each piece.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-webster-knot-invariants-higher-rep">Webster (2017)</a>, p. 63.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B2b1d1865">[1, Definition IH 1.16]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring. Let \(\mathcal A\) and \(\mathcal B\) be rings that are \(R\)-algebras, in one universe, with families of \(R\)-submodules \((\mathcal A_n)_{n\in\mathbb Z}\) and \((\mathcal B_n)_{n\in\mathbb Z}\). Let \(\Lambda\) be an additive group with a distinguished element one and decidable equality. Each integer \(n\) has an image in \(\Lambda\).</p>
+<p>A <em>graded \(\mathcal A\)-\(\mathcal B\)-bimodule</em> over \(\Lambda\) consists of the following data and conditions.</p>
+<ol>
+<li>An underlying type, the carrier \(M\), in the same universe as \(\mathcal A\) and \(\mathcal B\), with an abelian group structure.</li>
+<li>A left \(\mathcal A\)-module structure and a right \(\mathcal B\)-module structure on \(M\), such that the two actions commute.</li>
+<li>For every \(r\in R\) and \(p\in M\), the equation \(\mathrm{algebraMap}(r)\,p=p\,\mathrm{algebraMap}(r)\), so that \(R\) acts alike through both algebras.</li>
+<li>For every \(z\in\Lambda\), an additive subgroup \(M_z\) of \(M\), the piece of degree \(z\).</li>
+<li>The sum of the pieces \(M_z\) is an internal direct sum decomposition of \(M\).</li>
+<li>For \(n\in\mathbb Z\), \(z\in\Lambda\), \(a\in\mathcal A_n\) and \(p\in M_z\), the product \(ap\) lies in \(M_{n+z}\).</li>
+<li>For \(n\in\mathbb Z\), \(z\in\Lambda\), \(b\in\mathcal B_n\) and \(p\in M_z\), the product \(pb\) lies in \(M_{z+n}\).</li>
+<li>For \(r\in R\), \(z\in\Lambda\) and \(p\in M_z\), the element \(\mathrm{algebraMap}(r)\,p\) lies in \(M_z\).</li>
+</ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>RightGradedModuleCat.GradedBimodule</code> <span class="loc">Canon/GradedModule/GradedBimodule.lean:26–55</span></summary><pre><code>/-- A `Λ`-graded bimodule over `ℤ`-graded algebras `A` and `B`: an `A`-`B`-bimodule, the ground
+ring acting alike from both sides, that is the internal direct sum of subspaces `deg z`,
+`z : Λ`, stable under the ground ring, such that both actions add the degrees.
+
+Convention: graded by any additive group with a distinguished element one, the complex numbers in the source; a piece is a k-submodule, given as an additive subgroup stable under the scalars.
+
+See more: webster-knot-invariants-higher-rep p.63 -/
+structure GradedBimodule (𝒜 : ℤ → Submodule k A) (ℬ : ℤ → Submodule k B) (Λ : Type v)
+    [AddCommGroupWithOne Λ] [DecidableEq Λ] where
+  /-- The underlying type. -/
+  carrier : Type u
+  [isAddCommGroup : AddCommGroup carrier]
+  [isLeftModule : Module A carrier]
+  [isRightModule : Module Bᵐᵒᵖ carrier]
+  [smulComm : SMulCommClass A Bᵐᵒᵖ carrier]
+  /-- The ground ring acts alike through both algebras. -/
+  central : ∀ (r : k) (p : carrier), algebraMap k A r • p = op (algebraMap k B r) • p
+  /-- The piece of each degree. -/
+  deg : Λ → AddSubgroup carrier
+  /-- The bimodule is the internal direct sum of its pieces. -/
+  isInternal : DirectSum.IsInternal deg
+  /-- The left action adds the degrees. -/
+  smul_mem : ∀ {n : ℤ} {z : Λ} {a : A} {p : carrier}, a ∈ 𝒜 n → p ∈ deg z →
+    a • p ∈ deg ((n : Λ) + z)
+  /-- The right action adds the degrees. -/
+  op_smul_mem : ∀ {n : ℤ} {z : Λ} {b : B} {p : carrier}, b ∈ ℬ n → p ∈ deg z →
+    op b • p ∈ deg (z + (n : Λ))
+  /-- The ground ring keeps every piece. -/
+  algebraMap_smul_mem : ∀ (r : k) {z : Λ} {p : carrier}, p ∈ deg z →
+    algebraMap k A r • p ∈ deg z</code></pre></details></div>
+<div class="recall"><p>Let \(D(s)\) be a resolution of an \((m,n)\)-code, and let \(a\in B^n\) and \(c\in B^m\). The set \(\mathrm{Circ}(D(s);a,c)\) consists of the circles obtained by closing \(D(s)\) with \(a\) below and the mirror image of \(c\) above. Each closed component of \(D\) without crossings counts as a circle of its own.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 14.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B97469dd1">[1, Definition IH 1.35]</a></summary><div class="stmt exact"><p>Let \(D\) be a code of a tangle diagram with \(2n\) bottom and \(2m\) top end points. Let \(s\) be a state of \(D\), let \(a \in B^{n}\) and let \(c \in B^{m}\). The set of <em>circles</em> \(\mathrm{Circ}(D(s);a,c)\) is the set of classes of points of \(D\) under the circle relation of <a class="ext" href="../index.html#Badfcb809">[1, Definition IH 1.33]</a> for the closing pairing of <a class="ext" href="../index.html#B6ff191fb">[1, Definition IH 1.30]</a>.</p>
+<p>So a circle is a class of points under following three kinds of arcs. They are the arcs of \(D\), the arcs of the resolution \(s\) at the crossings, and the arcs of \(a\) and of the mirror image of \(c\). Every closed component of \(D\) without crossings is a circle of its own.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.Circle</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Closure.lean:131–143</span></summary><pre><code>/-- The circles of the closed one-manifold `W(c) D(s) a`, that is, the set of its connected
+components: the flat tangle that is the resolution `s` of `D`, closed from below by the matching
+`a` and from above by the mirror image of the matching `c`.  For `D = vertical n` these are the
+circles of the composition `W(c) a` of two matchings, whose number is the exponent of the tensor
+power in the arc algebra; in general there is a flat tangle between the two matchings.  A circle
+is a class of points under following the arcs of `D`, the arcs of the resolution at the crossings
+and the arcs of `a` and of `W(c)`; every closed component of `D` without crossings is a circle of
+its own.
+
+See more: khovanov-functor-valued-tangles p.14
+Convention: a flat tangle may stand between the two matchings, the composition `W(c) a` being the case `D = vertical n`; it is given as a resolution `s` of a diagram code `D` (`false` the 0-resolution), so that all the resolutions of one diagram share their points; a flat tangle by itself is a code without crossings. -/
+def Circle (D : PD (2 * n) (2 * m)) (s : D.State) (a : Matching n) (c : Matching m) : Type :=
+  Quotient (circleSetoid D (closing D s a c))</code></pre></details></div>
+<p>The resolution \(D(s)\) has a graded \(H^m\)-\(H^n\)-bimodule \(F(D(s))\), the sum over \(a\) and \(c\) of the groups of these circles, shifted by \(n\) (<a class="own" href="#r-B01fe9ea8">Definition IH 1.65</a>). For a set \(L\) of crossings, \(D(L)\) is the resolution in which exactly the crossings of \(L\) are given their \(1\)-resolution.</p>
+<div class="recall"><p>Let \(x=x(D,o)\) and \(y\) be the numbers of crossings whose \(1\)-resolution, respectively \(0\)-resolution, respects the orientation. The <em>complex</em> \(F(D,o)\) is the total complex of the skew cube of resolutions (<a class="ext" href="../index.html#Baf7fd1fc">[1, Definition IH 2.37]</a>) for the internal shift parameter \(2x-y\), shifted by \([x]\). Thus \(D(L)\) contributes in degree \(|L|-x\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 34; <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 30.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.tangleComplex</code> <span class="loc">Canon/Khovanov/ArcAlgebra/TangleComplex.lean:112–125</span></summary><pre><code>/-- Khovanov's complex `F(D)` of graded `Hᵐ`-`Hⁿ`-bimodules of an oriented tangle diagram `D`
+with `2 n` bottom and `2 m` top end points: the cube whose vertex at the set `L` of crossings
+resolved by the 1-resolution is `F(D(L)){-|L|}` and whose edges are the saddles, made
+skew-commutative, flattened to a complex with `L` in degree `|L|`, and shifted by `[x]` and
+`{2 x - y}`, where `x` and `y` count the crossings at which the 1-, respectively the
+0-resolution respects the orientation.
+
+See more: khovanov-functor-valued-tangles p.34
+See more: khovanov-functor-valued-tangles p.30
+Convention: the cube is made skew-commutative by the orientation cube in the basis of increasing orderings, so an edge has the sign minus one to the number of earlier crossings with the 1-resolution; `[x]` moves degree `i + x` to degree `i` and multiplies the differential by `(-1) ^ x`. -/
+noncomputable def tangleComplex (o : D.Orientation) :
+    CochainComplex (GradedBimodule (ArcAlgebra.grading m) (ArcAlgebra.grading n) ℤ) ℤ :=
+  (CategoryTheory.shiftFunctor (CochainComplex _ ℤ) (D.xCount o : ℤ)).obj
+    (tangleCube D (2 * (D.xCount o : ℤ) - D.yCount o)).totalComplex</code></pre></details></div>
+<p><em>Remark.</em> The numbers \(x\) and \(y\) of <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a> are defined through resolutions, whereas the shifts of link homology are written with the numbers \(n_-\) and \(n_+\) of negative and positive crossings. For link codes the two pairs of numbers agree, as the proof of <a class="ext" href="../index.html#B6ee2bba8">[2, Theorem IH 4.43]</a> shows.</p>
+<p><em>Tensor products and the contraction.</em> The tensor product of two complexes of graded bimodules over the middle algebra is that of <a class="ext" href="../index.html#Ba40213cb">[1, Definition IH 1.23]</a>. A morphism from \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\) to \(F(D_2D_1,o_2o_1)\) is called <em>the contraction</em> when on every pair of resolutions it is the map contracting the middle line, up to a prescribed sign (<a class="own" href="#r-B8e1826ee">Definition IH 2.50</a>). The exact condition is displayed in Section 5.</p>
+<div class="recall"><p>A <em>code of a link diagram</em> records a planar pairing of the four ends of each crossing, which ends lie on the overcrossing strand, and the number of components without crossings.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-purcell-hyperbolic-knot-theory">Purcell (2020)</a>, p. 15.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B21a0c7f5">[2, Definition IH 4.18]</a></summary><div class="stmt exact"><p>A <em>code of a link diagram</em> consists of the following data.</p>
+<ol>
+<li>A natural number \(N\), the number of crossings.</li>
+<li>A map \(\mathrm{edge}\) from \(\mathrm{Fin}\,N \times \mathbb Z/4\) to itself.</li>
+<li>A proof that \(\mathrm{edge}(\mathrm{edge}(d)) = d\) for every \(d\).</li>
+<li>A proof that \(\mathrm{edge}(d) \neq d\) for every \(d\).</li>
+<li>A map \(\mathrm{isOver}\) from \(\mathrm{Fin}\,N \times \mathbb Z/4\) to the Booleans.</li>
+<li>A proof that \(\mathrm{isOver}(c,i+1) = \lnot\,\mathrm{isOver}(c,i)\) for all \(c\) and \(i\).</li>
+<li>A natural number, the number of components without crossings.</li>
+<li>A proof that \(\mathrm{edge}\) is a planar pairing, as in <a class="ext" href="../index.html#B2e9ac370">[2, Definition IH 4.17]</a>.</li>
+</ol>
+<p>The pairs \((c,0),\dots,(c,3)\) are the darts of the crossing \(c\), in counterclockwise order. The value of \(\mathrm{isOver}\) tells whether a dart lies on the overcrossing strand.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>Diagram.PD</code> <span class="loc">Canon/Diagram/Basic.lean:84–118</span></summary><pre><code>/-- A link diagram with `numCrossings` crossings, in combinatorial terms: a labelled planar graph
+with vertices of degree four, together with a number of loops.  The pairs `(c, 0)`, `(c, 1)`,
+`(c, 2)`, `(c, 3)` are the four ends of strands at the crossing `c`, in their cyclic order,
+counterclockwise, and are called darts.  Every arc between two consecutive crossings joins two
+darts, and `edge` exchanges them.  The label `isOver` tells whether a dart lies on the
+overcrossing or on the undercrossing strand of its crossing; the labels alternate around the
+crossing, so the darts `(c, 0)` and `(c, 2)` lie on one strand through `c` and `(c, 1)` and
+`(c, 3)` on the other.  The number `loops` counts the components without crossings.  Finally
+`planar` says that the graph is drawn in the plane, or on the sphere, with these cyclic orders at
+its crossings (`Diagram.IsPlanarPairing`, Euler's formula for each connected piece).  The diagram
+may be empty (no crossings, no loops).
+
+Every link diagram in the plane has such a code (`Diagram.PD.exists_presents` in
+`Canon/Lemmas/Diagram/Presents.lean`).
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: purcell-hyperbolic-knot-theory p.15
+Convention: the planar graph is given by its code, up to isotopy of the sphere and the places of its pieces: four ends at each crossing counterclockwise, `edge` pairing the ends of each edge, Euler's formula V - E + F = 2 for each connected piece; `isOver` is true on the overcrossing ends, `loops` counts loops. -/
+structure PD where
+  /-- The number of crossings. -/
+  numCrossings : ℕ
+  /-- The arc leaving a crossing at the dart `d` ends at the dart `edge d`. -/
+  edge : Fin numCrossings × ZMod 4 → Fin numCrossings × ZMod 4
+  /-- Following an arc from its second end returns to its first end. -/
+  edge_edge : ∀ d, edge (edge d) = d := by decide
+  /-- The two ends of an arc are different darts. -/
+  edge_ne : ∀ d, edge d ≠ d := by decide
+  /-- Whether a dart lies on the overcrossing strand of its crossing. -/
+  isOver : Fin numCrossings × ZMod 4 → Bool
+  /-- Around a crossing, overcrossing and undercrossing darts alternate. -/
+  isOver_rot : ∀ c i, isOver (c, i + 1) = !isOver (c, i) := by decide
+  /-- The number of components without crossings. -/
+  loops : ℕ
+  /-- The diagram is drawn on the sphere: Euler's formula for each connected piece. -/
+  [planar : Fact (IsPlanarPairing edge)]</code></pre></details></div>
+<div class="recall"><p>A link code \(D\) is regarded as a tangle code with no end points on either line. Its orientations carry over (<a class="ext" href="../index.html#Ba38caf50">[2, Definition IH 4.40]</a>), and we keep the notation \(F(D,o)\) for the resulting complex.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5f0c2371">[2, Definition IH 4.39]</a></summary><div class="stmt exact"><p>Let \(D\) be a code of a link diagram. The code <code>linkTangle</code>\((D)\) is the code of a tangle diagram with no end points on either line, obtained from \(D\) by the function <code>PD.ofLinkCode</code> of the Lean. It has the type of codes with \(2 \cdot 0\) bottom and \(2 \cdot 0\) top end points.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.linkTangle</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Link.lean:24–28</span></summary><pre><code>/-- A link diagram code as the code of a tangle diagram with no end points on either line.
+
+See more: khovanov-functor-valued-tangles p.4 -/
+def linkTangle (D : Diagram.PD) : PD (2 * 0) (2 * 0) :=
+  PD.ofLinkCode D</code></pre></details></div>
+<div class="recall"><p>For a link code, \(F(D,o)\) <em>in internal degree \(j\) of link homology</em>, written \(F(D,o)_j\), is the complex of abelian groups formed by the pieces of tangle degree \(-j\). The sign appears because link homology uses \(\deg1=1\) and \(\deg X=-1\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 4; <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 9.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6ef2a903">[2, Definition IH 4.42]</a></summary><div class="stmt exact"><p>Let \(D\) be a code of a link diagram, let \(o\) be an orientation of \(D\), and let \(j\) be an integer. The <em>complex of the link diagram</em> in internal degree \(j\) is a cochain complex of abelian groups indexed by the integers.</p>
+<p>It is obtained from the complex \(F(\mathrm{linkTangle}(D), \mathrm{linkTangleOrientation}(o))\) of <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a>, using the code of <a class="ext" href="../index.html#B5f0c2371">[2, Definition IH 4.39]</a> and the orientation of <a class="ext" href="../index.html#Ba38caf50">[2, Definition IH 4.40]</a>, by applying the functor of the piece of degree \(-j\) of <a class="ext" href="../index.html#B81124afb">[2, Definition IH 4.41]</a> to each bimodule and each differential.</p>
+<p>The grading of link homology has \(\deg 1 = 1\) and \(\deg X = -1\), and the tangle grading is its negative. So internal degree \(j\) here is the piece of tangle degree \(-j\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.linkTangleComplex</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Link.lean:53–63</span></summary><pre><code>/-- The complex `F(D)` of an oriented link diagram, viewed as a tangle diagram without end points,
+in one internal degree `j` for the grading of Khovanov's link homology, `deg 1 = 1` and
+`deg X = -1`.
+
+See more: khovanov-functor-valued-tangles p.4
+See more: khovanov-functor-valued-tangles p.9
+Convention: the tangle complex uses the inverted grading `deg 1 = -1`, `deg X = 1` of the tangle paper, so this is its part of degree `-j`. -/
+noncomputable def linkTangleComplex (D : Diagram.PD) (o : D.Orientation) (j : ℤ) :
+    CochainComplex (ModuleCat.{0} ℤ) ℤ :=
+  ((pieceFunctor (-j)).mapHomologicalComplex _).obj
+    (tangleComplex (linkTangle D) (linkTangleOrientation o))</code></pre></details></div>
+<div class="recall"><p>The <em>Khovanov complex</em> of an oriented link code \((D,o)\) in quantum degree \(j\) has, in homological degree \(i\), the integral chains of the bracket of height \(i+n_-\) and degree \(j-n_++2n_-\). Its differential is the restriction of that of the bracket.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lipshitz-sarkar-khovanov-homotopy-type">Lipshitz and Sarkar (2011)</a>, p. 10; <a class="lit" href="#lit-lipshitz-sarkar-steenrod-square">Lipshitz and Sarkar (2012)</a>, p. 4; <a class="lit" href="#lit-lawson-lipshitz-sarkar-burnside">Lawson, Lipshitz and Sarkar (2015)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1ec9e407">[2, Definition IH 4.34]</a></summary><div class="stmt exact"><p>Let \(D\) be a code of a link diagram with an orientation \(o\), and let \(j\) be an integer. Let \(n_-\) and \(n_+\) be the numbers of crossings of sign \(-1\) and \(+1\) for \(o\).</p>
+<p>The <em>Khovanov complex</em> of \((D,o)\) in quantum degree \(j\) is a cochain complex of abelian groups indexed by the integers. Its group in cohomological degree \(i\) is the chains of height \(i + n_-\) and degree \(j + 2n_- - n_+\), from <a class="ext" href="../index.html#B1d9206d1">[2, Definition IH 4.26]</a>, over the integers. Its differential is the restriction of the Khovanov differential of <a class="ext" href="../index.html#B751fdd96">[2, Definition IH 4.31]</a> over the integers.</p>
+<p>The Lean builds this complex from the family of pieces. It verifies that the differential carries each piece into the next piece and that two consecutive differentials compose to zero, using the planarity of \(D\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.khovanovComplex</code> <span class="loc">Canon/Khovanov/KhovanovComplex.lean:25–45</span></summary><pre><code>/-- The Khovanov complex `C(D)` of the link diagram `D` with the orientation `o`, with integer
+coefficients: `khovanovComplex D o j` is its part of quantum degree `j`, a cochain complex of
+abelian groups whose group in cohomological degree `i` is `C^{i,j}(D)`.  Let `C̄(D)` be the
+complex of the cube of smoothings of `D`, which ignores the orientation: `C̄^{r,s}(D)` is the
+group of the chains of height `r` and degree `s`, and its coboundary map `d` is the Khovanov
+differential.  Let `x` be the number of the negative crossings of the oriented diagram and `y`
+the number of its positive crossings.  Then `C(D) = C̄(D)[x]{2x - y}`: the group `C^{i,j}(D)` is
+`C̄^{i + x, j + 2x - y}(D)`, and the coboundary map is the same map `d`.
+
+See more: lipshitz-sarkar-khovanov-homotopy-type p.10
+See more: lipshitz-sarkar-steenrod-square p.4
+See more: lawson-lipshitz-sarkar-burnside p.8
+Convention: a diagram is a code `Diagram.PD` and the signs of its crossings are `Diagram.PD.sign`; the bigraded complex is given by its parts of each quantum degree `j`. -/
+noncomputable def khovanovComplex (D : PD) (o : D.Orientation) (j : ℤ) :
+    CochainComplex (ModuleCat.{0} ℤ) ℤ :=
+  ModuleComplex.ofPieces (differential ℤ D)
+    (fun i =&gt; bracketPiece ℤ D
+      (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+      (j + 2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card -
+        (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card))
+    (bracketPiece_condition ℤ D.isPlanar _ _).1 (bracketPiece_condition ℤ D.isPlanar _ _).2</code></pre></details></div>
+<div class="recall"><p>The <em>Khovanov homology</em> \(Kh^{i,j}(D,o;R)\) over a commutative ring \(R\) is the homology of the bracket in height \(i+n_-\) and degree \(j-n_++2n_-\). Here \(i\) is the homological and \(j\) the quantum degree. We omit \(R\) when \(R=\mathbb Z\); the integral group is also defined separately in <a class="ext" href="../index.html#B3f8f9857">[2, Definition IH 4.35]</a>, and the two definitions agree.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 9; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B719abd61">[2, Definition IH 4.33]</a></summary><div class="stmt exact"><p>Let \(R\) be a commutative ring, let \(D\) be a code of a link diagram with an orientation \(o\), and let \(i\) and \(j\) be integers. Let \(n_-\) be the number of crossings \(c\) with \(\mathrm{sign}(o,c) = -1\), and let \(n_+\) be the number of crossings with \(\mathrm{sign}(o,c) = 1\).</p>
+<p>The <em>Khovanov homology</em> \(Kh^{i,j}(D,o)\) over \(R\) is the homology of the bracket of <a class="own" href="#r-B68481f66">Definition IH 4.32</a> in height \(i + n_-\) and degree \(j - n_+ + 2n_-\). Here \(i\) is the homological degree and \(j\) the quantum degree. It is an \(R\)-module.</p>
+<p>The sign of a crossing for an orientation is written <code>sign</code> in the Lean.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.homology</code> <span class="loc">Canon/Khovanov/Homology.lean:63–74</span></summary><pre><code>/-- The Khovanov homology `H^{i,j}` of the diagram `D` with the orientation `o`, over the ring
+`R`: the homology of the bracket shifted by `[-n₋]{n₊ - 2 n₋}`, where `n₊` and `n₋` are the numbers
+of positive and negative crossings, that is, the homology of the bracket in height `i + n₋` and
+degree `j - n₊ + 2 n₋`.
+
+See more: bar-natan-khovanov-2002 p.9
+See more: bar-natan-khovanov-2002 p.4 -/
+def homology (R : Type u) [CommRing R] (D : PD) (o : D.Orientation) (i j : ℤ) : Type u :=
+  bracketHomology R D (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+    (j - (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card +
+      2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+deriving AddCommGroup, Module R</code></pre></details></div>
+<div class="recall"><p>An oriented link code is a <em>diagram of</em> a parametrised link \(K\) in \(\mathbb R^3\) when it presents a plane diagram that is a diagram of \(K\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-hass-lagarias-pippenger-complexity">Hass, Lagarias and Pippenger (1998)</a>, p. 8; <a class="lit" href="#lit-cdm-vassiliev-book">Chmutov, Duzhin and Mostovoy (2012)</a>, p. 21.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B6801e8b2">[2, Definition IH 4.24]</a></summary><div class="stmt exact"><p>Let \(P\) be a code of a link diagram, let \(o\) be an orientation of \(P\), and let \(L\) be a parametrised link with \(k\) components in \(\mathbb R^3\). The oriented code \((P,o)\) is a <em>diagram of</em> \(L\) when there is a plane diagram \(D\) with \(k\) components such that two conditions hold.</p>
+<ol>
+<li>The oriented code \((P,o)\) presents \(D\), in the relation <code>Presents</code> of the Lean.</li>
+<li>The plane diagram \(D\) is a diagram of \(L\), as in <a class="ext" href="../index.html#B69125afd">[2, Definition IH 4.23]</a>.</li>
+</ol>
+<p>The relation <code>Presents</code> for link codes says that the code is the code of a plane diagram, through a placement of its darts at points of the curves of that plane diagram. The higher branch passes over at every crossing, and the direction of the code is the direction of \(L\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Diagram.PD.IsDiagramOf</code> <span class="loc">Canon/Diagram/Presents.lean:86–96</span></summary><pre><code>/-- The oriented code `(P, o)` is a diagram of the link `L` in `ℝ³`: it is the code of a plane
+diagram of `L`, that is of the vertical projection of some parametrized link isotopic to `L`, with
+the higher branch passing over at every crossing.  The direction `o` of the code is the direction
+of `L`; the components of a code are not numbered.
+
+See more: hass-lagarias-pippenger-complexity p.8
+See more: cdm-vassiliev-book p.21
+Convention: a link stands for its isotopy class, as in the source, so the projected link is any link isotopic to L whose vertical projection is regular; L is directed by its parametrization and o records this direction, and a diagram of the undirected link is a code with some such o. -/
+def IsDiagramOf (P : PD) (o : P.Orientation)
+    (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) k) : Prop :=
+  ∃ D : PlaneDiagram k, P.Presents o D ∧ D.IsDiagramOf L</code></pre></details></div>
+<div class="recall"><p>The group \(Kh^{i,j}(K)\) of a link \(K\) is defined as the Khovanov homology of a chosen oriented diagram of \(K\). Only its isomorphism class is independent of the choice. This independence is not part of the definition; the last assertion of Theorem C compares the group with that of an arbitrary diagram.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-kronheimer-mrowka-unknot-detector">Kronheimer and Mrowka (2011)</a>, p. 5; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 3.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B5aa97a12">[2, Definition IH 4.36]</a></summary><div class="stmt exact"><p>Let \(K\) be a parametrised link with \(n\) components in \(\mathbb R^3\), and let \(i\) and \(j\) be integers. The <em>Khovanov cohomology group</em> \(Kh^{i,j}(K)\) is defined as follows.</p>
+<p>The Lean chooses, by <code>Classical.choose</code>, a code \(D\) of a link diagram and an orientation \(o\) of \(D\) such that \((D,o)\) is a diagram of \(K\). The existence of such a choice is the theorem <code>Diagram.PD.exists_isDiagramOf_link</code>. Then \(Kh^{i,j}(K)\) is the group \(Kh^{i,j}(D,o)\) of <a class="ext" href="../index.html#B719abd61">[2, Definition IH 4.33]</a> over the integers, with \(i\) the cohomological degree and \(j\) the quantum degree.</p>
+<p>The group carries the abelian group structure of that homology.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Knot.Link.khovanovCohomology</code> <span class="loc">Canon/Khovanov/LinkCohomology.lean:34–52</span></summary><pre><code>/-- The Khovanov cohomology group `Kh^{i,j}(K)` of an oriented link `K` in `ℝ³`: the part of
+Khovanov's invariant of `K`, taken with integer coefficients, in cohomological degree `i` and
+quantum degree `j`.  It is the group `KhovanovB.homology ℤ D o i j` of an oriented diagram
+`(D, o)` of `K`, with the bigrading of Khovanov's paper: for a diagram with `n₊` positive and
+`n₋` negative crossings, the generators over a smoothing with the 1-smoothing at `r` crossings
+have cohomological degree `r - n₋`, and their quantum degree is the number of circles labelled
+`v₊` minus the number of circles labelled `v₋` plus `r + n₊ - 2n₋`.  Every link has an oriented
+diagram (`Diagram.PD.exists_isDiagramOf_link`), and the one used here is a diagram that this
+theorem provides; any other diagram of `K` gives an isomorphic group.  The groups for all `i` and
+`j` together are `Kh(K)`.
+
+See more: kronheimer-mrowka-unknot-detector p.5
+See more: bar-natan-khovanov-2002 p.3
+Convention: bidegrees are those of Khovanov's paper `A categorification of the Jones polynomial`, which is [Kh1] in Bar-Natan's bibliography; footnote 1 on p.3 of Bar-Natan's paper states that its conventions follow [Kh1], and `KhovanovB.homology` uses them: a positive diagram has its groups in degrees i ≥ 0; links are parametrized links in ℝ³ with n ≥ 0 numbered components; the group is that of one diagram of K. -/
+def khovanovCohomology {n : ℕ} (K : Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n)
+    (i j : ℤ) : Type :=
+  KhovanovB.homology ℤ (Diagram.PD.exists_isDiagramOf_link K).choose
+    (Diagram.PD.exists_isDiagramOf_link K).choose_spec.choose i j
+deriving AddCommGroup</code></pre></details></div>
+<p><em>The Springer fibre.</em> Let \(z\) be the standard nilpotent operator on \(\mathbb C^{2n}\) with two Jordan blocks of size \(n\). We write \(\mathcal B_{n,n}\) for its Springer fibre, the space of complete flags \((V_i)\), where \(\dim V_i=i\), with \(z(V_i)\subseteq V_{i-1}\) (<a class="ext" href="../index.html#B8fb8f993">[2, Definition IH 3.56]</a>, <a class="ext" href="../index.html#B6ee72b96">[2, Definition IH 3.57]</a>). Its integral cohomology ring \(H^*(\mathcal B_{n,n};\mathbb Z)\) is the direct sum of its cohomology groups (<a class="ext" href="../index.html#Bad8a2666">[2, Definition IH 3.54]</a>).</p>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We use the conventions of Section 2 throughout. The first two theorems concern tangles.</p>
+<div class="res theorem" id="r-B91547a31"><p class="rhead"><b>Theorem A <span class="alt">(Theorem IH 4.37)</span>.</b></p><div class="stmt"><p>Let \(T_1\) and \(T_2\) be isotopic tangles, each with \(p\) arcs and \(q\) circles. Let \((D_1,o_1)\) and \((D_2,o_2)\) be oriented \((m,n)\)-codes presenting \(T_1\) and \(T_2\) respectively. Then \(F(D_1,o_1)\) and \(F(D_2,o_2)\) are homotopy equivalent as complexes of graded \(H^m\)-\(H^n\)-bimodules.</p></div></div><p class="srcl"><span class="lead">See more.</span> Khovanov (2002), A functor-valued invariant of tangles, pdf p. 34.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Khovanov (2002), in <em>A functor-valued invariant of tangles</em>, first public in 2001; the statement here is phrased for coded diagrams that present isotopic tangles.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(m\), \(n\), \(p\) and \(q\) be natural numbers. Let \(T_1\) and \(T_2\) be tangles with \(p\) arcs and \(q\) circles <a class="ext" href="../index.html#B01946a63">[2, Definition IH 4.5]</a>, and suppose that \(T_1\) and \(T_2\) are isotopic.</p>
+<p>Let \(D_1\) and \(D_2\) be codes of tangle diagrams with \(2n\) bottom and \(2m\) top end points <a class="ext" href="../index.html#B6bffe350">[1, Definition IH 1.24]</a>. Let \(o_1\) and \(o_2\) be orientations of \(D_1\) and \(D_2\).</p>
+<p>Suppose that \((D_1,o_1)\) presents \(T_1\) and \((D_2,o_2)\) presents \(T_2\).</p>
+<p>Then there is a homotopy equivalence between the complexes \(F(D_1,o_1)\) and \(F(D_2,o_2)\) of graded \(H^m\)-\(H^n\)-bimodules <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a>.</p></div><p class="src"><a href="../index.html#B91547a31">Open Theorem IH 4.37 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.tangleComplex_invariant_proved</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Invariance.lean:19–41</span></summary><pre><code>/-- **Diagram independence of the bimodule complex**, proved.
+
+Route: Reidemeister's theorem for oriented tangle codes joins the two codes by relabellings and
+moves through codes of plane diagrams (`TangleB.RawPD.Presents.eqvGen_isPresentedMove`, after one
+rescaling of the box, `TangleB.IsotopicB.exists_rescaling`), all of them planar
+(`TangleB.RawPD.Presents.isPlanar`).  For each move the cubes of the closures by all pairs of
+matchings are homotopy equivalent by cancellations that commute with every action of the arc
+algebras (`KhovanovArc.naturallyEquivalent_of_curl`, `KhovanovArc.naturallyEquivalent_of_bigon`,
+`KhovanovArc.naturallyEquivalent_of_triangle`), so their maps and homotopies are maps of bimodules
+(`KhovanovArc.NaturallyEquivalent.nonempty_homotopyEquiv`).  Departure: the source proves
+invariance locally, by complexes of small tangles and their composition; here every closure is
+treated, with naturality in both matchings. -/
+theorem tangleComplex_invariant_proved {m n a c : ℕ} (T₁ T₂ : TangleB a c)
+    (hT : T₁.IsotopicB T₂) (D₁ D₂ : PD (2 * n) (2 * m)) (o₁ : D₁.Orientation)
+    (o₂ : D₂.Orientation) (h₁ : D₁.Presents o₁ T₁) (h₂ : D₂.Presents o₂ T₂) :
+    Nonempty (HomotopyEquiv (tangleComplex D₁ o₁) (tangleComplex D₂ o₂)) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>After a rescaling of the box of \(T_1\), the two tangles are isotopic with fixed end points. The Reidemeister theorem for tangle codes, <a class="ext" href="../index.html#Bde0e552a">[2, Theorem IH 3.23]</a>, then relates the two codes by presented moves (<a class="own" href="#r-Ba028a307">Definition IH 3.22</a>). Such moves are code moves between planar codes, so <a class="own" href="#r-B9a03b97e">Theorem IH 3.48</a> gives the homotopy equivalence. Section 6 describes these steps.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>Since \(T_1\) and \(T_2\) are isotopic, there is a rescaling \(T\) of the box of \(T_1\) (<a class="ref leanonly">TangleB.IsRescaling</a>) that is fixed-end isotopic to \(T_2\) (<a class="ref leanonly">TangleB.IsotopicB.exists_rescaling</a>).</p>
+<p>We apply <a class="own" href="#r-B9a03b97e">Theorem IH 3.48</a>, taking for the relation the presented moves of <a class="own" href="#r-Ba028a307">Definition IH 3.22</a>. We must check its two hypotheses. The first is that each presented move is a code move between planar raw codes.</p>
+<p>A presented move is a code move, by its definition. Both its raw codes present a tangle, so both are planar (<a class="ref leanonly">TangleB.RawPD.Presents.isPlanar</a>). This is the first hypothesis.</p>
+<p>The second hypothesis says that the oriented raw codes of \(D_1\) and \(D_2\) are related by the equivalence relation generated by presented moves. We obtain this from <a class="ext" href="../index.html#Bde0e552a">[2, Theorem IH 3.23]</a>.</p>
+<p>The raw code of \(D_1\) presents \(T_1\), because \(D_1\) presents \(T_1\) (<a class="ref leanonly">TangleB.PD.presents_toRaw</a>). So it presents the rescaling \(T\) (<a class="ref leanonly">TangleB.RawPD.Presents.of_isRescaling</a>). The raw code of \(D_2\) presents \(T_2\) in the same way.</p>
+<p>The tangles \(T\) and \(T_2\) are fixed-end isotopic. So <a class="ext" href="../index.html#Bde0e552a">[2, Theorem IH 3.23]</a> gives the relation. Now <a class="own" href="#r-B9a03b97e">Theorem IH 3.48</a> gives the homotopy equivalence.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Invariance.lean:19–41</span></summary><pre><code> by
+  obtain ⟨T, hr, hfe⟩ := hT.exists_rescaling
+  refine nonempty_homotopyEquiv_of_eqvGen
+    (fun X Y hXY =&gt; ?_)
+    (((PD.presents_toRaw D₁ o₁ T₁).2 h₁).of_isRescaling hr |&gt;.eqvGen_isPresentedMove
+      ((PD.presents_toRaw D₂ o₂ T₂).2 h₂) hfe)
+  obtain ⟨hm, ⟨S, hS⟩, S', hS'⟩ := hXY
+  exact ⟨hm, hS.isPlanar, hS'.isPlanar⟩</code></pre></details>
+<p><em>Remark.</em> This theorem is due to Khovanov (2002). The arc algebra, the flat-tangle bimodules and the cube complex come from the same work, and the sign conventions for crossings and shifts are Khovanov's. The proof differs. Khovanov checks the Reidemeister moves locally, on complexes of small tangles, and uses the composition theorem for diagrams. Here all closures of the two diagrams are compared, compatibly with the actions of the arc algebras.</p>
+<div class="res theorem" id="r-B52b4fa66"><p class="rhead"><b>Theorem B <span class="alt">(Theorem IH 4.38)</span>.</b></p><div class="stmt"><ol><li>Let \((D_2,o_2)\) be an oriented \((k,m)\)-code and \((D_1,o_1)\) an oriented \((m,n)\)-code, and suppose that \(o_2\) and \(o_1\) agree in the middle. Then there is an isomorphism \[F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\;\cong\;F(D_2D_1,o_2o_1)\] of complexes of graded \(H^k\)-\(H^n\)-bimodules which is the contraction.</li><li>Let \(T\) be a stacking of a tangle \(T_2\) on a tangle \(T_1\). Let \(T_2'\), \(T_1'\) and \(T'\) be tangles isotopic to \(T_2\), \(T_1\) and \(T\), with the same numbers of arcs and circles respectively. Let an oriented \((k,m)\)-code \((D_2,o_2)\), an oriented \((m,n)\)-code \((D_1,o_1)\) and an oriented \((k,n)\)-code \((D,o)\) present \(T_2'\), \(T_1'\) and \(T'\) respectively. Then \(F(D,o)\) is homotopy equivalent to \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\) as a complex of graded \(H^k\)-\(H^n\)-bimodules.</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Khovanov (2002), A functor-valued invariant of tangles, pdf p. 35.</p><p class="firstp"><b>Remark.</b> As best we can tell, the result that composition of tangle diagrams corresponds to the tensor product of their complexes was first proved by Khovanov (2002), in <em>A functor-valued invariant of tangles</em>, first public in 2001; the form for isotopy classes of tangles follows from it and the invariance proved there.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\), \(m\) and \(n\) be natural numbers. Then the following two statements hold.</p>
+<ol><li><p>Let \(D_2\) be a code with \(2m\) bottom and \(2k\) top end points, and let \(D_1\) be a code with \(2n\) bottom and \(2m\) top end points <a class="ext" href="../index.html#B6bffe350">[1, Definition IH 1.24]</a>. Let \(o_2\) and \(o_1\) be orientations of \(D_2\) and \(D_1\).</p>
+<p>Suppose that, for every \(j\in\{0,\dots,2m-1\}\), the following holds. The arrow of \(o_2\) at the \(j\)-th bottom end point of \(D_2\) is the negation of the arrow of \(o_1\) at the \(j\)-th top end point of \(D_1\).</p>
+<p>Then there is an isomorphism \(e\) from \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\) to \(F(D_2D_1,\,o_2o_1)\) such that \(e\) is the contraction (<a class="own" href="#r-B8e1826ee">Definition IH 2.50</a>). Here \(D_2D_1\) is <a class="ext" href="../index.html#B3c5369c6">[1, Definition IH 2.8]</a> and \(o_2o_1\) is <a class="ext" href="../index.html#Bf38d80b0">[1, Definition IH 2.11]</a>.</p></li>
+<li><p>Let \(p_2,q_2,p_1,q_1,p,q\) be natural numbers. Let \(T_2,T_2'\) be tangles with \(p_2\) arcs and \(q_2\) circles. Let \(T_1,T_1'\) be tangles with \(p_1\) arcs and \(q_1\) circles. Let \(T,T'\) be tangles with \(p\) arcs and \(q\) circles <a class="ext" href="../index.html#B01946a63">[2, Definition IH 4.5]</a>.</p>
+<p>Suppose that \(T\) is the stacking of \(T_2\) on top of \(T_1\) <a class="ext" href="../index.html#B2bdcfb31">[2, Definition IH 4.11]</a>. Suppose that \(T_2\) and \(T_2'\) are isotopic, that \(T_1\) and \(T_1'\) are isotopic, and that \(T\) and \(T'\) are isotopic.</p>
+<p>Let \(D_2\) have \(2m\) bottom and \(2k\) top end points, let \(D_1\) have \(2n\) bottom and \(2m\) top end points, and let \(D\) have \(2n\) bottom and \(2k\) top end points. Let \(o_2\), \(o_1\) and \(o\) be orientations of \(D_2\), \(D_1\) and \(D\).</p>
+<p>Suppose that \((D_2,o_2)\) presents \(T_2'\), \((D_1,o_1)\) presents \(T_1'\) and \((D,o)\) presents \(T'\).</p>
+<p>Then \(F(D,o)\) is homotopy equivalent to \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\) as complexes of graded \(H^k\)-\(H^n\)-bimodules <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a>, <a class="ext" href="../index.html#B2b1d1865">[1, Definition IH 1.16]</a>.</p></li></ol></div><p class="src"><a href="../index.html#B52b4fa66">Open Theorem IH 4.38 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.tangleComplex_stack_proved</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Stack.lean:19–50</span></summary><pre><code>/-- **Composition of tangles is the tensor product over the arc algebra**, proved.
+
+Route: a resolution of the stack is a pair of resolutions, and Khovanov's contraction is a
+bijection from the tensor product of their bimodules (`KhovanovArc.composeMap_lift_bijective`)
+that commutes with the saddles (`KhovanovArc.saddleMap_composeMap_left`,
+`KhovanovArc.saddleMap_composeMap_right`); with the sign of the shifts these bijections form an
+isomorphism of complexes (`KhovanovArc.exists_isContraction_iso`).  The stacked code presents a
+tangle isotopic to the composite (`TangleB.PD.exists_presents_stack_isotopicB`), and diagram
+independence (`KhovanovArc.tangleComplex_invariant_proved`) gives the homotopy equivalence. -/
+theorem tangleComplex_stack_proved {k m n : ℕ} :
+    (∀ (D₂ : PD (2 * m) (2 * k)) (D₁ : PD (2 * n) (2 * m)) (o₂ : D₂.Orientation)
+        (o₁ : D₁.Orientation)
+        (h : ∀ j : Fin (2 * m),
+          o₂.out (Sum.inr (α := Fin D₂.numCrossings × ZMod 4) (Sum.inl j)) =
+            !o₁.out (Sum.inr (α := Fin D₁.numCrossings × ZMod 4) (Sum.inr j))),
+      ∃ e : GradedBimodule.tensorComplex (tangleComplex D₂ o₂) (tangleComplex D₁ o₁) ≅
+          tangleComplex (D₂.stack D₁) (o₂.stack o₁ h), IsContraction h e.hom) ∧
+    ∀ {a₂ c₂ a₁ c₁ a c : ℕ} (T₂ T₂' : TangleB a₂ c₂) (T₁ T₁' : TangleB a₁ c₁)
+      (T T' : TangleB a c), IsStacking T₂ T₁ T → T₂.IsotopicB T₂' → T₁.IsotopicB T₁' →
+      T.IsotopicB T' →
+      ∀ (D₂ : PD (2 * m) (2 * k)) (D₁ : PD (2 * n) (2 * m)) (D : PD (2 * n) (2 * k))
+        (o₂ : D₂.Orientation) (o₁ : D₁.Orientation) (o : D.Orientation),
+        D₂.Presents o₂ T₂' → D₁.Presents o₁ T₁' → D.Presents o T' →
+        Nonempty (HomotopyEquiv (tangleComplex D o)
+          (GradedBimodule.tensorComplex (tangleComplex D₂ o₂) (tangleComplex D₁ o₁))) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>Part 1 is <a class="own" href="#r-B997fc0f2">Theorem IH 2.60</a>, the subject of Section 5. For part 2, the orientations agree in the middle and the stacked code presents a tangle isotopic to \(T\); this step is not set out here. Theorem A (<a class="own" href="#r-B91547a31">Theorem IH 4.37</a>) then compares \(F(D,o)\) with the complex of the stacked code, and part 1 identifies the latter with the tensor product.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We prove the two parts separately. The first part is <a class="own" href="#r-B997fc0f2">Theorem IH 2.60</a>, and there is nothing more to show.</p>
+<p>For the second part, take the data of the statement. The codes \(D_2\) and \(D_1\) present tangles \(T_2'\) and \(T_1'\) that are isotopic to \(T_2\) and \(T_1\), and \(T\) is a stacking of \(T_2\) on top of \(T_1\).</p>
+<p>Stacked codes present stackings (<a class="ref leanonly">TangleB.PD.exists_presents_stack_isotopicB</a>). So the orientations \(o_2\) and \(o_1\) agree in the middle, and the stack \(D_2D_1\) with the orientation \(o_2o_1\) presents a tangle \(S\) that is isotopic to \(T\). Write \(h\) for the agreement in the middle.</p>
+<p>The first part applied to \(D_2\), \(D_1\) and \(h\) gives an isomorphism \(e\) from \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\) to \(F(D_2D_1,o_2o_1)\).</p>
+<p>The tangles \(T'\) and \(S\) are isotopic. Indeed, \(T'\) is isotopic to \(T\), and \(T\) is isotopic to \(S\). The code \((D,o)\) presents \(T'\), and the stack presents \(S\).</p>
+<p>So the invariance of the complex (<a class="own" href="#r-B91547a31">Theorem IH 4.37</a>) gives a homotopy equivalence \(H\) from \(F(D,o)\) to \(F(D_2D_1,o_2o_1)\).</p>
+<p>An isomorphism is a homotopy equivalence. We compose \(H\) with the inverse of \(e\). This gives a homotopy equivalence from \(F(D,o)\) to the tensor product \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Stack.lean:19–50</span></summary><pre><code> by
+  refine ⟨exists_tensorComplex_iso_stack, ?_⟩
+  intro a₂ c₂ a₁ c₁ a c T₂ T₂' T₁ T₁' T T' hT i₂ i₁ i D₂ D₁ D o₂ o₁ o h₂ h₁ hD
+  obtain ⟨hmid, S, hS, hiso⟩ := PD.exists_presents_stack_isotopicB hT i₂ i₁ h₂ h₁
+  obtain ⟨e, -⟩ := exists_tensorComplex_iso_stack D₂ D₁ o₂ o₁ hmid
+  obtain ⟨H⟩ := tangleComplex_invariant_proved T' S (i.symm.trans hiso) D (D₂.stack D₁) o
+    (o₂.stack o₁ hmid) hD hS
+  exact ⟨H.trans (HomotopyEquiv.ofIso e.symm)⟩</code></pre></details>
+<p><em>Remark.</em> Part 1 is due to Khovanov (2002), and part 2 follows from it and Theorem A. Part 2 makes no explicit assumption that \(o_2\) and \(o_1\) agree in the middle, and \(D\) need not be the stack of \(D_2\) and \(D_1\). The orientations are tied to the tangles through the presentation relation, and the agreement is deduced in the proof. In part 1 the agreement is a hypothesis, without which the orientation \(o_2o_1\), and hence the complex \(F(D_2D_1,o_2o_1)\), is not defined. The convention that an \((m,n)\)-code has \(2n\) bottom and \(2m\) top end points follows Khovanov's for \((m,n)\)-tangles.</p>
+<p>The third theorem concerns diagrams without end points.</p>
+<div class="res theorem" id="r-Bf916fd40"><p class="rhead"><b>Theorem C <span class="alt">(Theorem IH 4.44)</span>.</b></p><div class="stmt"><p>The ring \(H^0\) is isomorphic to \(\mathbb Z\), and all its elements have degree \(0\). Moreover, let \((D,o)\) be an oriented code of a link diagram, viewed as a tangle code without end points.</p><ol><li>For every resolution \(D(s)\) and all \(a,c\in B^0\) there is an isomorphism of abelian groups from \(F(D(s))\) to \(F(\mathrm{Circ}(D(s);a,c))\) under which, for every integer \(z\), an element has tangle degree \(z\) if and only if its image has degree \(z\).</li><li>There is a natural number \(N\) such that the term of \(F(D,o)\) in degree \(i\) is zero whenever \(|i|&gt;N\).</li><li>For every integer \(j\), the complex \(F(D,o)_j\) is isomorphic to the Khovanov complex of \((D,o)\) in quantum degree \(j\).</li><li>For all integers \(i\) and \(j\), the \(i\)-th homology group of \(F(D,o)_j\) is isomorphic to \(Kh^{i,j}(D,o)\). It is also isomorphic to \(Kh^{i,j}(K)\) for every link \(K\) in \(\mathbb R^3\) of which \((D,o)\) is a diagram.</li></ol></div></div><p class="srcl"><span class="lead">See more.</span> Khovanov (2002), A functor-valued invariant of tangles, pdf p. 4.</p><p class="firstp"><b>Remark.</b> As best we can tell, this is due to Khovanov (2002), in <em>A functor-valued invariant of tangles</em>, first public in 2001, where the tangle invariant is observed to recover his link homology when there are no end points; the statement here spells out the identifications and gradings involved.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>The following statements hold.</p>
+<ol><li>The arc algebra \(H^0\) <a class="ext" href="../index.html#Bffa9a8b1">[1, Definition IH 1.61]</a> is isomorphic as a ring to \(\mathbb Z\), and every element of \(H^0\) lies in its part of degree \(0\).</li>
+<li><p>Let \(D\) be a code of a link diagram <a class="ext" href="../index.html#B21a0c7f5">[2, Definition IH 4.18]</a> and let \(o\) be an orientation of \(D\). Then the following four statements hold. Here \(D\) is viewed as a tangle code without end points <a class="ext" href="../index.html#B5f0c2371">[2, Definition IH 4.39]</a>, <a class="ext" href="../index.html#Ba38caf50">[2, Definition IH 4.40]</a>.</p>
+<ol><li>Let \(s\) be a resolution and let \(a\) and \(c\) be matchings in \(B^0\). Then there is an additive equivalence \(e\) between the group of the bimodule \(F(D(s))\) (<a class="own" href="#r-B01fe9ea8">Definition IH 1.65</a>) and the group \(F\) of the circles \(\mathrm{Circ}(D(s);a,c)\) <a class="ext" href="../index.html#B97469dd1">[1, Definition IH 1.35]</a>.
+For every integer \(z\) and every element \(x\), the following holds. The element \(x\) lies in the part of degree \(z\) (in the grading of the tangle paper) if and only if \(e(x)\) lies in the part of degree \(z\) of that group.</li>
+<li>There is a natural number \(N\) such that, for every integer \(i\) with \(N&lt;|i|\), the term in degree \(i\) of \(F(D,o)\) <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a> is a zero object.</li>
+<li>For every integer \(j\), the complex \(F(D,o)\) in internal degree \(j\) of link homology <a class="ext" href="../index.html#B6ef2a903">[2, Definition IH 4.42]</a> is isomorphic to the Khovanov complex of \((D,o)\) in quantum degree \(j\).</li>
+<li>Let \(j\) and \(i\) be integers. Then the homology of that complex in degree \(i\) is additively equivalent to the Khovanov homology \(Kh^{i,j}(D,o)\). It is also additively equivalent to \(Kh^{i,j}(K)\) for every link \(K\) in \(\mathbb R^3\) with \(l\) components such that \(D\) with \(o\) is a diagram of \(K\).</li></ol></li></ol></div><p class="src"><a href="../index.html#Bf916fd40">Open Theorem IH 4.44 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.tangleComplex_link_proved</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Link.lean:24–83</span></summary><pre><code>/-- **The complex of a link diagram is the Khovanov complex**, proved.
+
+Route: `H⁰` has one basis vector (`KhovanovArc.arcAlgebraZeroEquiv`); the group of a resolution
+is the tensor power over its circles, read on the basis of labellings
+(`FurtherTheory.CircleTheory.exists_resolution_equiv`); the complex is bounded
+(`KhovanovArc.isZero_tangleComplex_X`); in each internal degree it is Khovanov's complex
+(`KhovanovArc.nonempty_linkTangleComplex_iso`, with the saddle maps compared by
+`KhovanovArc.saddleCoeff_ofLinkCode`); the homology of Khovanov's complex is the homology of the
+bracket (`KhovanovB.exists_ofPieces_bracketPiece_equiv`) and does not depend on the diagram of a
+link (`KhovanovB.nonempty_homologyEquiv_of_planarChain` with
+`Diagram.PD.IsDiagramOf.planarChain`). -/
+theorem tangleComplex_link_proved :
+    (Nonempty (ArcAlgebra 0 ≃+* ℤ) ∧ ∀ x : ArcAlgebra 0, x ∈ ArcAlgebra.grading 0 0) ∧
+    ∀ (D : Diagram.PD) (o : D.Orientation),
+      (∀ (s : Fin (linkTangle D).numCrossings → Bool) (a c : Matching 0),
+        ∃ e : (resolutionBimodule (linkTangle D) s).carrier ≃+
+            (FurtherTheory.CircleTheory.space (Circle (linkTangle D) s a c)).carrier,
+          ∀ (z : ℤ) (x : (resolutionBimodule (linkTangle D) s).carrier),
+            x ∈ (resolutionBimodule (linkTangle D) s).deg z ↔
+              e x ∈ (FurtherTheory.CircleTheory.space (Circle (linkTangle D) s a c)).part z) ∧
+      (∃ N : ℕ, ∀ i : ℤ, (N : ℤ) &lt; |i| →
+        Limits.IsZero ((tangleComplex (linkTangle D) (linkTangleOrientation o)).X i)) ∧
+      ∀ j : ℤ, Nonempty (linkTangleComplex D o j ≅ KhovanovB.khovanovComplex D o j) ∧
+        ∀ i : ℤ, Nonempty ((linkTangleComplex D o j).homology i ≃+
+            KhovanovB.khovanovHomology D o i j) ∧
+          ∀ {l : ℕ} (K : Knot.Link (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3)))
+              (EuclideanSpace ℝ (Fin 3)) l), D.IsDiagramOf o K →
+            Nonempty ((linkTangleComplex D o j).homology i ≃+ K.khovanovCohomology i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The identifications of \(H^0\) and of the groups in part 1 are direct steps not set out here. For part 2 one may take the number of crossings. Part 3 is <a class="ext" href="../index.html#B6ee2bba8">[2, Theorem IH 4.43]</a>. Passing to homology and comparing shifts gives the first half of part 4. The second half uses invariance of Khovanov homology along planar chains, <a class="own" href="#r-Ba741a3c4">Theorem IH 3.9</a>. See Section 7.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p><em>Statement 1.</em> The ring \(H^0\) is isomorphic to \(\mathbb Z\) (<a class="ref leanonly">KhovanovArc.arcAlgebraZeroEquiv</a>). Every element of \(H^0\) lies in the part of degree \(0\) (<a class="ref leanonly">KhovanovArc.mem_grading_zero_zero</a>).</p>
+<p><em>Statement 2.</em> Let \(D\) be a link diagram code with orientation \(o\). We prove the four parts in turn.</p>
+<p><em>Part (a).</em> For a resolution \(s\) and matchings \(a\) and \(c\) in \(B^0\), the group of the bimodule \(F(D(s))\) is identified with the group of the circles \(\mathrm{Circ}(D(s);a,c)\), together with the degrees (<a class="ref leanonly">FurtherTheory.CircleTheory.exists_resolution_equiv</a>). This is the equivalence \(e\).</p>
+<p><em>Part (b).</em> Take for \(N\) the number of crossings of \(D\). The complex \(F(D,o)\) is non-zero only in degrees from \(-x\) to \(N-x\), where \(0\le x\le N\). So the term in degree \(i\) is a zero object when \(N &lt; |i|\).</p>
+<p><em>Part (c).</em> For each integer \(j\), the complex \(F(D,o)\) in internal degree \(j\) is isomorphic to the Khovanov complex in quantum degree \(j\). This is <a class="ext" href="../index.html#B6ee2bba8">[2, Theorem IH 4.43]</a>.</p>
+<p><em>Part (d).</em> Fix \(j\) and \(i\), and let \(n_-\) and \(n_+\) be the numbers of crossings of sign \(-1\) and \(+1\). Write \(q=j+2n_--n_+\).</p>
+<p>The complex of the chains of height \(i+n_-\) and degree \(q\) has pieces that form a complex <a class="ext" href="../index.html#B1d9206d1">[2, Definition IH 4.26]</a>. The differential sends each piece into the next (<a class="ref leanonly">KhovanovB.bracketPiece_condition</a>). The homology of this complex of pieces in degree \(i\) is linearly equivalent to the bracket homology at height \(i+n_-\) and degree \(q\) (<a class="ref leanonly">KhovanovB.exists_ofPieces_bracketPiece_equiv</a>).</p>
+<p>By part (c), the complex \(F(D,o)\) in internal degree \(j\) is isomorphic to the Khovanov complex, whose pieces are these chains. An isomorphism of complexes induces an isomorphism of homology. So the homology of \(F(D,o)\) in internal degree \(j\) in degree \(i\) is additively equivalent to the bracket homology at height \(i+n_-\) and degree \(q\) (<a class="own" href="#r-B68481f66">Definition IH 4.32</a>).</p>
+<p>The Khovanov homology \(Kh^{i,j}(D,o)\) is by definition the bracket homology at height \(i+n_-\) and degree \(j+2n_--n_+\) <a class="ext" href="../index.html#B719abd61">[2, Definition IH 4.33]</a>. This is the same as degree \(q\), so we obtain an additive equivalence \(f\) with \(Kh^{i,j}(D,o)\).</p>
+<p>Now let \(K\) be a link with \(D\) a diagram of \(K\) <a class="ext" href="../index.html#B6801e8b2">[2, Definition IH 4.24]</a>. The group \(Kh^{i,j}(K)\) is defined through a chosen oriented diagram of \(K\) <a class="ext" href="../index.html#B5aa97a12">[2, Definition IH 4.36]</a>, <a class="ref leanonly">Diagram.PD.exists_isDiagramOf_link</a>).</p>
+<p>Any two oriented codes that are diagrams of the same link are joined by a planar chain of relabellings and oriented Reidemeister moves (<a class="ref leanonly">Diagram.PD.IsDiagramOf.planarChain</a>). So the chosen diagram is joined to \(D\) by such a chain.</p>
+<p>Khovanov homology is unchanged along such a chain (<a class="own" href="#r-Ba741a3c4">Theorem IH 3.9</a>). This gives an equivalence \(g\) between the homology of the chosen diagram and \(Kh^{i,j}(D,o)\).</p>
+<p>Composing \(f\) with the inverse of \(g\) gives an additive equivalence from the homology of \(F(D,o)\) in internal degree \(j\) to \(Kh^{i,j}(K)\).</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Link.lean:24–83</span></summary><pre><code> by
+  refine ⟨⟨⟨arcAlgebraZeroEquiv⟩, mem_grading_zero_zero⟩, fun D o =&gt;
+    ⟨fun s a c =&gt; FurtherTheory.CircleTheory.exists_resolution_equiv _ s a c,
+      ⟨(linkTangle D).numCrossings, fun i =&gt; isZero_tangleComplex_X _ _⟩, fun j =&gt; ?_⟩⟩
+  obtain ⟨φ⟩ := nonempty_linkTangleComplex_iso D o j
+  refine ⟨⟨φ⟩, fun i =&gt; ?_⟩
+  obtain ⟨-, -, h⟩ := KhovanovB.exists_ofPieces_bracketPiece_equiv ℤ (D := D)
+    (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card
+    (j + 2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card -
+      (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card)
+    (KhovanovB.bracketPiece_condition ℤ D.isPlanar _ _).1
+    (KhovanovB.bracketPiece_condition ℤ D.isPlanar _ _).2
+  obtain ⟨e⟩ := h i
+  have e' : (linkTangleComplex D o j).homology i ≃+ KhovanovB.bracketHomology ℤ D
+      (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card)
+      (j + 2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card -
+        (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = 1).card) :=
+    ((HomologicalComplex.homologyFunctor (ModuleCat.{0} ℤ) (ComplexShape.up ℤ) i).mapIso
+      φ).toLinearEquiv.toAddEquiv.trans e.toAddEquiv
+  have hq : ∀ q : ℤ, q = j + 2 * (Finset.univ.filter fun c : Fin D.numCrossings =&gt;
+        D.sign o c = -1).card - (Finset.univ.filter fun c : Fin D.numCrossings =&gt;
+        D.sign o c = 1).card →
+      Nonempty ((linkTangleComplex D o j).homology i ≃+ KhovanovB.bracketHomology ℤ D
+        (i + (Finset.univ.filter fun c : Fin D.numCrossings =&gt; D.sign o c = -1).card) q) := by
+    rintro q rfl
+    exact ⟨e'⟩
+  refine ⟨hq _ (by ring), fun K hK =&gt; ?_⟩
+  have hhom : Nonempty ((linkTangleComplex D o j).homology i ≃+ KhovanovB.homology ℤ D o i j) :=
+    hq _ (by ring)
+  obtain ⟨f⟩ := hhom
+  obtain ⟨g⟩ := KhovanovB.nonempty_homologyEquiv_of_planarChain ℤ
+    ((Diagram.PD.exists_isDiagramOf_link K).choose_spec.choose_spec.planarChain hK) i j
+  exact ⟨f.trans g.symm.toAddEquiv⟩</code></pre></details>
+<p><em>Remark.</em> The comparison is at the level of diagrams and is an isomorphism of complexes, as in Khovanov (2002). The tangle grading is the negative of the grading used for link homology, so the identification negates the internal degree.</p>
+<p>The last theorem concerns the arc algebra itself.</p>
+<div class="res theorem" id="r-B80d512c7"><p class="rhead"><b>Theorem D <span class="alt">(Theorem IH 4.45)</span>.</b></p><div class="stmt"><p>For every natural number \(n\) there is a ring isomorphism \[e\colon Z(H^n)\longrightarrow H^*(\mathcal B_{n,n};\mathbb Z)\] from the centre of \(H^n\) with the following property. For every integer \(k\), an element \(x\in Z(H^n)\) has degree \(k\) in \(H^n\) if and only if the component of \(e(x)\) in \(H^i(\mathcal B_{n,n};\mathbb Z)\) is zero for every natural number \(i\neq k\).</p></div></div><p class="srcl"><span class="lead">See more.</span> Khovanov (2004), Crossingless matchings and the cohomology of (n,n) Springer varieties, p. 1 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Khovanov (2004), in <em>Crossingless matchings and the cohomology of \((n,n)\) Springer varieties</em>, first public in 2002; the statement here spells out how the gradings correspond.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number. Let \(Z(H^n)\) be the centre of the arc algebra \(H^n\) <a class="ext" href="../index.html#Bffa9a8b1">[1, Definition IH 1.61]</a>. Let \(\mathcal B\) be the Springer fibre of the standard nilpotent operator with two Jordan blocks of size \(n\).</p>
+<p>Then there is a ring isomorphism \(e\) from \(Z(H^n)\) to the cohomology ring \(H^{*}(\mathcal B;\mathbb Z)\) with the following property.</p>
+<p>For every integer \(k\) and every \(x\in Z(H^n)\), the element \(x\) has degree \(k\) in \(H^n\) if and only if the following holds.</p>
+<p>For every natural number \(i\) different from \(k\), the component of \(e(x)\) in \(H^{i}(\mathcal B;\mathbb Z)\) is zero.</p></div><p class="src"><a href="../index.html#B80d512c7">Open Theorem IH 4.45 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.centre_equiv_cohomology_proved</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Centre.lean:17–42</span></summary><pre><code>/-- **The centre of the arc algebra** (Khovanov); proved.  For every `n` the centre of `Hⁿ` is
+isomorphic as a graded ring to the integral cohomology ring of the `(n, n)` Springer fibre.
+
+Route: the source reduces the theorem to the space `S~`, the union of the tori `S_a` of the
+matchings in a power of the sphere (its Theorem on `Z(Hⁿ)` and `H*(S~)`): central elements are the
+diagonals of the families over the matchings with equal images for every pair
+(`KhovanovArc.leftMul_comm_iff`, `KhovanovArc.centreFamily`), and by Mayer-Vietoris sequences along
+an order of the matchings these families are the classes on `S~` (its lemmas on `S_{&lt;a} ∩ S_a` and
+its two propositions of exact sequences: `DiagonalCollapse.eq_zero_of_restrict_torus`,
+`DiagonalCollapse.exists_restrict_torus_eq`, then `ArcAlgebra.exists_algEquiv_compatibleFamilies`).
+Departures: the presentations of `Z(Hⁿ)`, of `H*(S~)` and, after de Concini and Procesi, of the
+cohomology of the Springer fibre by generators and relations are not used; instead the fibre is
+shown to be homeomorphic to `S~`, which the source states as a conjecture
+(`Khovanov.SpringerFibre.homeomorphDiagonal`,
+`Khovanov.SpringerFibre.exists_algEquiv_springerFibre`); the matchings are ordered by total height
+rather than by distance; assembled with the degrees in `KhovanovArc.exists_centre_ringEquiv`. -/
+theorem centre_equiv_cohomology_proved (n : ℕ) :
+    ∃ e : Subring.center (ArcAlgebra n) ≃+*
+        AlgebraicTopology.singularCohomologyRing ℤ
+          (Khovanov.SpringerFibre (Khovanov.twoBlockNilpotent n)),
+      ∀ (k : ℤ) (x : Subring.center (ArcAlgebra n)),
+        (x : ArcAlgebra n) ∈ ArcAlgebra.grading n k ↔
+          ∀ i : ℕ, (i : ℤ) ≠ k →
+            DirectSum.component ℤ ℕ (fun i =&gt; AlgebraicTopology.singularCohomologyB ℤ
+              (Khovanov.SpringerFibre (Khovanov.twoBlockNilpotent n)) ℤ i) i (e x) = 0 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The more general <a class="own" href="#r-Ba2c5c2e9">Theorem IH 3.78</a> applies to any ring whose additive group is identified with the functions on the basis of the vertical flat tangle, compatibly with products. The arc algebra satisfies this by definition, with the identity map as identification. The statement on degrees translates through the definition of the grading (<a class="ext" href="../index.html#B79242589">[1, Definition IH 1.62]</a>). See Section 8.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We apply the theorem on the centre of a ring with a multiplicative additive isomorphism to the ring \(H^n\) (<a class="own" href="#r-Ba2c5c2e9">Theorem IH 3.78</a>). We take for \(\varphi\) the identity of the underlying group, which is the group of functions on the basis.</p>
+<p>This is allowed, because the product of \(H^n\) is by definition the left contraction on the vertical flat tangle (<a class="own" href="#r-B1aa1206c">Definition IH 1.29</a>). So \(\varphi(xy)=\varphi(x)\cdot\varphi(y)\) holds for all \(x\) and \(y\).</p>
+<p>The theorem gives a ring isomorphism \(e\) from \(Z(H^n)\) to \(\bigoplus_i H^i(\mathcal B;\mathbb Z)\), which is the cohomology ring <a class="ext" href="../index.html#Bad8a2666">[2, Definition IH 3.54]</a>. It also gives the statement on degrees in terms of the basis vectors.</p>
+<p>That statement says that every basis vector in the support of \(x\) has degree \(k\) exactly when the components of \(e(x)\) in degrees \(i\neq k\) vanish. By definition, \(x\) lies in the part of degree \(k\) of \(H^n\) exactly when its support consists of basis vectors of degree \(k\) <a class="ext" href="../index.html#B79242589">[1, Definition IH 1.62]</a>. This gives the claim.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Khovanov/ArcAlgebra/Proofs/Centre.lean:17–42</span></summary><pre><code>  KhovanovArc.exists_centre_ringEquiv (H := ArcAlgebra n) (AddEquiv.refl _) fun _ _ =&gt; rfl</code></pre></details>
+<p><em>Remark.</em> This theorem is due to Khovanov (2004). The present text fixes an explicit construction of \(H^n\) over \(\mathbb Z\) and its grading, and uses the cohomological grading on the right-hand side. It defines the Springer fibre by the condition \(z(V_i)\subseteq V_{i-1}\); since \(z\) is nilpotent, this is equivalent to stability of the complete flag under \(z\). The proof also departs from Khovanov's, as Section 8 explains.</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Bimodules of resolutions and saddle maps</h2>
+<p>The statements of Section 3 leave us first to build the terms and the maps of the complex. This is done in <a class="ext" href="../index.html#paper-ih-arc-algebra">[1]</a>.</p>
+<p>The starting point is the theory on circles. A surface between two finite sets of circles has a matrix in the standard bases of the corresponding tensor powers of \(A\). Each entry is a product over the components of the surface, and each factor depends on the genus of the component and on the labels of its boundary circles (<a class="ext" href="../index.html#Bd3716531">[1, Definition IH 1.14]</a>). The circles and surface components that arise from closures of diagrams are described combinatorially, as classes of points under following arcs. This makes it possible to work with codes alone.</p>
+<p>A <em>generator</em> of a resolution is a standard basis element of the group attached to one of its closures (<a class="ext" href="../index.html#Bf82579a2">[1, Definition IH 1.40]</a>). The same contraction procedure that defines the product of the arc algebra defines the two actions in the next item.</p>
+<div class="res definition" id="r-B01fe9ea8"><p class="rhead"><b>The bimodule of a resolution <span class="alt">(Definition IH 1.65)</span>.</b></p><div class="stmt"><p>Let \(D(s)\) be a resolution of an \((m,n)\)-code. The graded \(H^m\)-\(H^n\)-bimodule \(F(D(s))\) is the group of integer-valued functions on the generators of \(D(s)\), with the left action of \(H^m\) of <a class="ext" href="../index.html#B88f8941f">[1, Definition IH 1.63]</a> and the right action of \(H^n\) of <a class="ext" href="../index.html#Bfa30d26b">[1, Definition IH 1.64]</a>. Its piece of degree \(z\) consists of the functions supported on generators of degree \(z\). As a graded group, \[F(D(s))=\bigoplus_{a\in B^n,\;c\in B^m}F(W(c)D(s)a)\{n\}.\]</p></div></div><p class="note">The exact statement also records the verifications that the two actions commute and add degrees, that integer scalars act alike on both sides and preserve each piece, and that the pieces form a direct sum decomposition.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 21.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a code of a tangle diagram with \(2n\) bottom and \(2m\) top end points, and let \(s\) be a state of \(D\). The <em>graded bimodule</em> \(F(D(s))\) is the graded \(H^{m}\)-\(H^{n}\)-bimodule, in the sense of <a class="ext" href="../index.html#B2b1d1865">[1, Definition IH 1.16]</a>, with the following data. Both algebras have their gradings of <a class="ext" href="../index.html#B79242589">[1, Definition IH 1.62]</a>, and the bimodule is graded by the integers.</p>
+<ol>
+<li>The underlying group is the group of integer-valued functions on the generators of \(D(s)\).</li>
+<li>The left action of \(H^{m}\) is that of <a class="ext" href="../index.html#B88f8941f">[1, Definition IH 1.63]</a>.</li>
+<li>The right action of \(H^{n}\) is that of <a class="ext" href="../index.html#Bfa30d26b">[1, Definition IH 1.64]</a>.</li>
+<li>The piece of degree \(z\) is the set of functions supported on generators of degree \(z\), from <a class="ext" href="../index.html#B08bd3539">[1, Definition IH 1.57]</a> with the degree of <a class="ext" href="../index.html#B1a337181">[1, Definition IH 1.41]</a>.</li>
+</ol>
+<p>The definition verifies that the two actions commute, that integer scalars act alike on both sides, that the pieces form an internal direct sum, and that both actions add degrees. It also verifies that integer scalars preserve each piece.</p>
+<p>It is the sum over \(a\) and \(c\) of \(F(W(c)D(s)a)\{n\}\).</p></div><p class="src"><a href="../index.html#B01fe9ea8">Open Definition IH 1.65 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.resolutionBimodule</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Bimodule.lean:68–91</span></summary><pre><code>/-- The graded `Hᵐ`-`Hⁿ`-bimodule `F(D(s))` of the flat tangle that is the resolution `s` of the
+code `D`: the sum over the matchings `a` below and `c` above of `F(W(c) D(s) a){n}`, with the
+actions that contract matchings at the top and at the bottom line.
+
+See more: khovanov-functor-valued-tangles p.21
+Convention: a flat tangle is a resolution of a code; `2 n` is the number of bottom end points, and the degree of a labelling is the number of circles with `X` minus the number with `1`, plus `n`. -/
+def resolutionBimodule (D : PD (2 * n) (2 * m)) (s : D.State) :
+    GradedBimodule (ArcAlgebra.grading m) (ArcAlgebra.grading n) ℤ where
+  carrier := Generator D s → ℤ
+  isLeftModule := leftModule D s
+  isRightModule := rightModule D s
+  smulComm :=
+    letI := leftModule D s
+    letI := rightModule D s
+    ⟨smulCommClass_mul D s⟩
+  central r v := (leftMul_algebraMap D s r v).trans (rightMul_algebraMap D s r v).symm
+  deg z := (supportedIn Generator.degree z).toAddSubgroup
+  isInternal := isInternal_supportedIn _
+  smul_mem ha hp := bilinearOfCoeff_mem
+    (κ := leftCoeff D s) (fun _ _ _ h =&gt; degree_of_leftCoeff_ne_zero D s h) ha hp
+  op_smul_mem hb hp := bilinearOfCoeff_mem
+    (κ := rightCoeff D s) (fun _ _ _ h =&gt; degree_of_rightCoeff_ne_zero D s h) hp hb
+  algebraMap_smul_mem r _ p hp :=
+    (congrArg (· ∈ _) (leftMul_algebraMap D s r p)).mpr (zsmul_mem hp r)</code></pre></details>
+<p>The left action contracts a matching at the top of the diagram and the right action contracts one at the bottom. Changing one crossing from its \(0\)-resolution to its \(1\)-resolution is realised by a saddle, which supplies the edges of the cube of resolutions.</p>
+<div class="res definition" id="r-B7d84b9be"><p class="rhead"><b>The saddle morphism <span class="alt">(Definition IH 1.66)</span>.</b></p><div class="stmt"><p>Let \(D\) be an \((m,n)\)-code, and let \(D(t)\) be obtained from \(D(s)\) by changing one crossing from the \(0\)-resolution to the \(1\)-resolution. Let \(a\) and \(b\) be integers with \(a=b+1\). The saddle morphism is the morphism of graded \(H^m\)-\(H^n\)-bimodules \[F(D(s))\{a\}\longrightarrow F(D(t))\{b\}\] whose underlying additive map is the saddle map of <a class="ext" href="../index.html#Bf30e52b4">[1, Definition IH 1.56]</a>.</p></div></div><p class="note">The exact statement also records the verification that this map commutes with both actions and preserves degrees.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) be a code of a tangle diagram with \(2n\) bottom and \(2m\) top end points. Let \(s\) and \(t\) be states of \(D\), let \(k\) be a crossing, and suppose \(s(k) = \mathrm{false}\) and \(t\) is \(s\) with the value at \(k\) changed to true. Let \(a\) and \(b\) be integers with \(a = b + 1\).</p>
+<p>The <em>saddle morphism</em> is the morphism of graded \(H^{m}\)-\(H^{n}\)-bimodules from \(F(D(s))\{a\}\) to \(F(D(t))\{b\}\). Its underlying additive map is the saddle map of <a class="ext" href="../index.html#Bf30e52b4">[1, Definition IH 1.56]</a>, and the bimodules are those of <a class="own" href="#r-B01fe9ea8">Definition IH 1.65</a>.</p>
+<p>The shift \(M\{a\}\) raises degrees by \(a\), so that its piece of degree \(z\) is the piece of degree \(z - a\) of \(M\). The definition verifies that the map commutes with the left and right actions and preserves degrees.</p></div><p class="src"><a href="../index.html#B7d84b9be">Open Definition IH 1.66 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.saddleHom</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Bimodule.lean:93–105</span></summary><pre><code>/-- The saddle at the crossing `k` as a morphism `F(D(s)){a} ⟶ F(D(t)){b}` of graded bimodules,
+where `t` is `s` with `k` changed from the 0-resolution to the 1-resolution and `a = b + 1`. -/
+def saddleHom (D : PD (2 * n) (2 * m)) {s t : D.State} (k : D.Crossing) (hs : s k = false)
+    (ht : t = Function.update s k true) {a b : ℤ} (hab : a = b + 1) :
+    (resolutionBimodule D s).shift a ⟶ (resolutionBimodule D t).shift b :=
+  ⟨(saddleMap D s t k).toAddMonoidHom,
+    fun x v =&gt; by subst ht; exact saddleMap_leftMul D s hs x v,
+    fun y v =&gt; by subst ht; exact saddleMap_rightMul D s hs v y.unop,
+    fun z v hv w hw =&gt; by
+      subst ht hab
+      obtain ⟨u, -, hu⟩ := Finset.exists_ne_zero_of_sum_ne_zero hw
+      rw [degree_of_saddleCoeff_ne_zero D s hs (right_ne_zero_of_mul hu),
+        hv u (left_ne_zero_of_mul hu), sub_add_eq_sub_sub, sub_add_cancel]⟩</code></pre></details>
+<p>The condition \(a=b+1\) compensates for the degree of the saddle. It explains the internal shifts in the complex: along each edge of the cube the shift must drop by one.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> The complex of a stacked diagram</h2>
+<p>With bimodules and saddle maps available, it remains to assemble the complex and to understand how it behaves when diagrams are stacked. This stage is also carried out in <a class="ext" href="../index.html#paper-ih-arc-algebra">[1]</a>, and it gives the first part of Theorem B.</p>
+<p>The complex \(F(D,o)\) of <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a> splits, as a sequence of graded bimodules, into summands indexed by sets \(L\) of crossings, and each summand has a named inclusion (<a class="ext" href="../index.html#B4c846d59">[1, Definition IH 2.39]</a>). Sets of crossings of \(D_2D_1\) correspond to pairs of sets of crossings of \(D_2\) and \(D_1\). A map out of the tensor product can therefore be prescribed one pair of resolutions at a time. For one such pair, contracting the middle line defines a map \(\psi\) that uses one saddle for each arc of the middle matching (<a class="ext" href="../index.html#Bbbfb38df">[1, Definition IH 2.33]</a>).</p>
+<div class="res definition" id="r-B8e1826ee"><p class="rhead"><b>The contraction <span class="alt">(Definition IH 2.50)</span>.</b></p><div class="stmt"><p>Let \((D_2,o_2)\) be an oriented \((k,m)\)-code and \((D_1,o_1)\) an oriented \((m,n)\)-code whose orientations agree in the middle. A morphism of complexes of graded bimodules \[\Phi\colon F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\to F(D_2D_1,o_2o_1)\] is the contraction when the following holds. Let \(L_2\), \(L_1\) and \(L\) be sets of crossings of \(D_2\), \(D_1\) and \(D_2D_1\) such that \(D_2D_1(L)\) is the concatenation of \(D_2(L_2)\) and \(D_1(L_1)\), and such that \[|L|-x(D_2D_1,o_2o_1)=|L_2|-x(D_2,o_2)+|L_1|-x(D_1,o_1).\] Then, for all \(v_2\in F(D_2(L_2))\) and \(v_1\in F(D_1(L_1))\), regarded as elements of the corresponding summands, \[\Phi(v_2\otimes v_1)=(-1)^{x(D_1,o_1)\,|L_2|}\,\psi(v_2,v_1),\] where the right-hand side is taken in the summand at \(L\).</p></div></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 35; <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 24.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D_1\) be a code of a tangle diagram with \(2n\) bottom and \(2m\) top end points and an orientation \(o_1\). Let \(D_2\) be one with \(2m\) bottom and \(2k\) top end points and an orientation \(o_2\). Suppose that the following holds for every \(j \in \mathrm{Fin}(2m)\). The value \(o_2.\mathrm{out}\) at the bottom end point \(j\) of \(D_2\) is the negation of \(o_1.\mathrm{out}\) at the top end point \(j\) of \(D_1\). Call this hypothesis \(h\).</p>
+<p>Let \(o_2o_1\) be the orientation of the stack of <a class="ext" href="../index.html#Bf38d80b0">[1, Definition IH 2.11]</a> built from \(h\). Let \(\Phi\) be a morphism of complexes of graded bimodules. It goes from the tensor product over \(H^{m}\) of \(F(D_2,o_2)\) and \(F(D_1,o_1)\) to the complex \(F(D_2D_1, o_2 o_1)\) of the stack. The map \(\Phi\) <em>is the contraction</em> when the following condition holds.</p>
+<p>Take sets \(L_2\), \(L_1\) and \(L\) of crossings of \(D_2\), \(D_1\) and \(D_2D_1\) such that \(D_2D_1(L)\) is the concatenation of \(D_2(L_2)\) and \(D_1(L_1)\). Take integers \(i_2\), \(i_1\) and \(i\) with \(i_2 + i_1 = i\), \(|L_2| = i_2 + x(D_2,o_2)\), \(|L_1| = i_1 + x(D_1,o_1)\) and \(|L| = i + x(D_2D_1,o_2o_1)\). Take integer-valued functions \(v_2\) on the generators of \(D_2(L_2)\) and \(v_1\) on the generators of \(D_1(L_1)\).</p>
+<p>Then the image under \(\Phi\) in degree \(i\) of the pure tensor of \(v_2\) and \(v_1\) in the summand \((i_2,i_1)\) of the tensor product complex equals the following. It is the element of \(F(D_2D_1,o_2o_1)\) in degree \(i\) obtained from the vertex inclusion of <a class="ext" href="../index.html#B4c846d59">[1, Definition IH 2.39]</a> at \(L\) applied to \((-1)^{x(D_1,o_1)\,|L_2|}\,\psi(v_2,v_1)\), with \(\psi\) the contraction of <a class="ext" href="../index.html#Bbbfb38df">[1, Definition IH 2.33]</a>.</p>
+<p>Here the pure tensor is that of the images of \(v_2\) and \(v_1\) under the vertex inclusions of <a class="ext" href="../index.html#B4c846d59">[1, Definition IH 2.39]</a> for \(D_2\) and \(D_1\), and the summand inclusion of the tensor complex takes the part of degrees \(i_2\) and \(i_1\) into degree \(i\). The tensor complex is the tensor product over \(H^m\) of the two complexes: in degree \(i\) it is the direct sum over \(i_2 + i_1 = i\) of the tensor products of their parts in degrees \(i_2\) and \(i_1\).</p></div><p class="src"><span class="lead">Margin flag.</span> <b>Statement.</b> The sign \((-1)^{x(D_1)|L_2|}\) is not in the source and is added by the Lean. The condition only says that \(\Phi\) agrees with \(\psi\) on every summand.</p><p class="src"><a href="../index.html#B8e1826ee">Open Definition IH 2.50 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.IsContraction</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Composition.lean:26–49</span></summary><pre><code>/-- A map of complexes `Φ : F(D₂) ⊗ F(D₁) → F(D₂ D₁)`, the tensor product over `Hᵐ`, is the
+contraction when for all sets `L₂`, `L₁` of crossings of the two diagrams with the 1-resolution it
+sends `v₂ ⊗ v₁`, for `v₂` in `F(D₂(L₂))` and `v₁` in `F(D₁(L₁))`, to `(-1) ^ (x₁ |L₂|)` times
+`ψ (v₂, v₁)` in the summand of the resolution of `D₂ D₁` that restricts to the two resolutions.
+There is at most one such map.
+
+See more: khovanov-functor-valued-tangles p.35
+See more: khovanov-functor-valued-tangles p.24
+Convention: the source leaves the identification of the shifts implicit; moving `[x₁]` past the first factor gives the sign, with which the maps commute with the differentials. -/
+def IsContraction (h : ∀ j, o₂.out (Sum.inr (Sum.inl j)) = !o₁.out (Sum.inr (Sum.inr j)))
+    (Φ : GradedBimodule.tensorComplex (tangleComplex D₂ o₂) (tangleComplex D₁ o₁) ⟶
+      tangleComplex (D₂.stack D₁) (o₂.stack o₁ h)) : Prop :=
+  ∀ (L₂ : Finset D₂.Crossing) (L₁ : Finset D₁.Crossing) (L : Finset (D₂.stack D₁).Crossing)
+    (hL : resolutionAt (D₂.stack D₁) L = Fin.append (resolutionAt D₂ L₂) (resolutionAt D₁ L₁))
+    {i₂ i₁ i : ℤ} (hi : i₂ + i₁ = i) (h₂ : (L₂.card : ℤ) = i₂ + D₂.xCount o₂)
+    (h₁ : (L₁.card : ℤ) = i₁ + D₁.xCount o₁)
+    (h' : (L.card : ℤ) = i + (D₂.stack D₁).xCount (o₂.stack o₁ h))
+    (v₂ : Generator D₂ (resolutionAt D₂ L₂) → ℤ) (v₁ : Generator D₁ (resolutionAt D₁ L₁) → ℤ),
+    (HomologicalComplex.ιMapBifunctor (tangleComplex D₂ o₂) (tangleComplex D₁ o₁)
+        (GradedBimodule.tensorOver (ArcAlgebra.grading k) (ArcAlgebra.grading m)
+          (ArcAlgebra.grading n) ℤ) (ComplexShape.up ℤ) i₂ i₁ i hi ≫ Φ.f i).1
+        (GradedBimodule.tmulHom (vertexInclusion D₂ o₂ L₂ h₂ v₂) (vertexInclusion D₁ o₁ L₁ h₁ v₁)) =
+      vertexInclusion (D₂.stack D₁) (o₂.stack o₁ h) L h'
+        ((-1 : ℤ) ^ (D₁.xCount o₁ * L₂.card) • composeMap hL v₂ v₁)</code></pre></details>
+<p><em>Remark.</em> The sign \((-1)^{x(D_1,o_1)|L_2|}\) is part of the present formulation. Khovanov (2002) leaves the identification of the shifts implicit; moving the shift of the second factor past the first gives this sign, with which the maps commute with the differentials. The condition says only that \(\Phi\) agrees with the signed map \(\psi\) on every summand. That such a \(\Phi\) exists and is an isomorphism is the content of the next theorem.</p>
+<div class="res theorem" id="r-B997fc0f2"><p class="rhead"><b>Composition for diagrams <span class="alt">(Theorem IH 2.60)</span>.</b></p><div class="stmt"><p>Let \((D_2,o_2)\) be an oriented \((k,m)\)-code and \((D_1,o_1)\) an oriented \((m,n)\)-code whose orientations agree in the middle. Then there is an isomorphism of complexes of graded \(H^k\)-\(H^n\)-bimodules from \(F(D_2,o_2)\otimes_{H^m}F(D_1,o_1)\) to \(F(D_2D_1,o_2o_1)\), and this isomorphism is the contraction.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Khovanov in <em>A functor-valued invariant of tangles</em> (2001, published 2002). The version here is stated for oriented codes of tangle diagrams and names the contraction as the isomorphism.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D_2\) be a code with \(2m\) bottom and \(2k\) top end points, and let \(D_1\) be a code with \(2n\) bottom and \(2m\) top end points. Let \(o_2\) and \(o_1\) be orientations of \(D_2\) and \(D_1\) that agree in the middle. That is, the following holds for every \(j\). The value \(\mathrm{out}\) of \(o_2\) at the bottom end point \(j\) of \(D_2\) is the negation of the value \(\mathrm{out}\) of \(o_1\) at the top end point \(j\) of \(D_1\).</p>
+<p>Then there is an isomorphism of complexes of graded \(H^{k}\)-\(H^{n}\)-bimodules from the tensor product of \(F(D_2,o_2)\) and \(F(D_1,o_1)\) <a class="ext" href="../index.html#Ba40213cb">[1, Definition IH 1.23]</a> to \(F(D_2D_1,o_2o_1)\) <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a>. This isomorphism is the contraction (<a class="own" href="#r-B8e1826ee">Definition IH 2.50</a>).</p></div><p class="src"><a href="../index.html#B997fc0f2">Open Theorem IH 2.60 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.exists_tensorComplex_iso_stack</code> <span class="loc">Canon/Lemmas/Khovanov/ArcAlgebra/StackTensorIso.lean:19–27</span></summary><pre><code>/-- The tensor product of the complexes of two codes is the complex of their stack, by the
+contraction. -/
+theorem exists_tensorComplex_iso_stack {k m n : ℕ} (D₂ : PD (2 * m) (2 * k))
+    (D₁ : PD (2 * n) (2 * m)) (o₂ : D₂.Orientation) (o₁ : D₁.Orientation)
+    (h : ∀ j, o₂.out (Sum.inr (Sum.inl j)) = !o₁.out (Sum.inr (Sum.inr j))) :
+    ∃ e : GradedBimodule.tensorComplex (tangleComplex D₂ o₂) (tangleComplex D₁ o₁) ≅
+        tangleComplex (D₂.stack D₁) (o₂.stack o₁ h), IsContraction h e.hom :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By <a class="ext" href="../index.html#B62eee13e">[1, Proposition IH 2.59]</a> it suffices to show that the contraction is bijective on the summands at any two sets \(L_2\) and \(L_1\) of crossings. The corresponding resolution of the stack is the concatenation of the two resolutions. There, contraction is bijective on the tensor product over the arc algebra of the middle line by <a class="ext" href="../index.html#Bf3f6d1da">[1, Proposition IH 2.51]</a>, which is the form for codes of Theorem 1 of Khovanov (2002).</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>By <a class="ext" href="../index.html#B62eee13e">[1, Proposition IH 2.59]</a>, it suffices to show that the contraction of the summands at any two sets \(L_2\) and \(L_1\) of crossings is bijective.</p>
+<p>The resolution of \(D_2D_1\) at the set of the stack for \((L_2,L_1)\) is the concatenation of the two resolutions (<a class="ref leanonly">KhovanovArc.resolutionAt_stackSet</a>). So the bijectivity is <a class="ref leanonly">KhovanovArc.composeAddHom_lift_bijective</a>, which says that the contraction is bijective on the tensor product over the arc algebra of the middle line.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/ArcAlgebra/StackTensorIso.lean:19–27</span></summary><pre><code>  exists_isContraction_iso h fun L₂ L₁ =&gt;
+    composeAddHom_lift_bijective (resolutionAt_stackSet L₂ L₁)</code></pre></details>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Invariance under moves</h2>
+<p>The previous stage treats fixed diagrams; it remains to show that the complex depends, up to homotopy equivalence, only on the tangle. This stage is carried out in <a class="ext" href="../index.html#paper-ih-tangle-complex">[2]</a>. It has a topological half, which turns isotopies into moves, and an algebraic half, which turns moves into homotopy equivalences.</p>
+<p>It is convenient to allow <em>raw codes</em>, on which no planarity is imposed (<a class="ext" href="../index.html#Bee0631aa">[2, Definition IH 3.10]</a>), and to state planarity separately (<a class="ext" href="../index.html#B07d9a62f">[2, Definition IH 3.11]</a>). Code moves between oriented raw codes are those of <a class="ext" href="../index.html#Bd4ef8e93">[2, Definition IH 3.20]</a>. The topological half uses the following class of moves.</p>
+<div class="res definition" id="r-Ba028a307"><p class="rhead"><b>Presented moves <span class="alt">(Definition IH 3.22)</span>.</b></p><div class="stmt"><p>Let \(p\) and \(q\) be natural numbers, and let \(X\) and \(Y\) be oriented raw codes with the same numbers of bottom and of top end points. The pair \(X,Y\) is a presented move for \(p\) and \(q\) when it is a code move, \(X\) presents some tangle with \(p\) arcs and \(q\) circles, and \(Y\) presents some tangle with \(p\) arcs and \(q\) circles. The two tangles need not be equal.</p></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(k\) and \(l\) be natural numbers and let \(p\) and \(q\) be natural numbers. Let \(X\) and \(Y\) be oriented raw codes <a class="ext" href="../index.html#Bee0631aa">[2, Definition IH 3.10]</a> with \(p\) bottom and \(q\) top end points.</p>
+<p>The pair \(X,Y\) is a <em>presented move</em> for \(k\) and \(l\) when three conditions hold.</p>
+<ol><li>The pair \(X,Y\) is a code move <a class="ext" href="../index.html#Bd4ef8e93">[2, Definition IH 3.20]</a>.</li>
+<li>There is a tangle \(S\) with \(k\) arcs and \(l\) circles <a class="ext" href="../index.html#B01946a63">[2, Definition IH 4.5]</a> that \(X\) presents.</li>
+<li>There is a tangle \(S\) with \(k\) arcs and \(l\) circles that \(Y\) presents.</li></ol>
+<p>The two tangles in the last two conditions need not be equal.</p></div><p class="src"><a href="../index.html#Ba028a307">Open Definition IH 3.22 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>TangleB.RawPD.IsPresentedMove</code> <span class="loc">Canon/Lemmas/Tangle/CodeChain.lean:51–56</span></summary><pre><code>/-- The oriented codes `X` and `Y` are codes of plane diagrams of tangles with `k` arcs and `l`
+closed components, and they differ by a relabelling or `Y` is `X` with one Reidemeister move
+applied. -/
+def RawPD.IsPresentedMove (k l : ℕ) (X Y : Σ D : RawPD a b, D.Orientation) : Prop :=
+  RawPD.IsCodeMove X Y ∧ (∃ S : TangleB k l, X.1.Presents X.2 S) ∧
+    ∃ S : TangleB k l, Y.1.Presents Y.2 S</code></pre></details>
+<p>The Reidemeister theorem for these codes is <a class="ext" href="../index.html#Bde0e552a">[2, Theorem IH 3.23]</a>: codes of tangles that are isotopic with fixed end points are related by the equivalence relation generated by presented moves. The algebraic half is the next theorem.</p>
+<div class="res theorem" id="r-B9a03b97e"><p class="rhead"><b>Moves give homotopy equivalences <span class="alt">(Theorem IH 3.48)</span>.</b></p><div class="stmt"><p>Let \((D,o)\) and \((D',o')\) be oriented \((m,n)\)-codes. Let \(\mathcal R\) be a relation on oriented raw codes with \(2n\) bottom and \(2m\) top end points such that, whenever \(\mathcal R(X,Y)\) holds, \(Y\) is obtained from \(X\) by one code move and both raw codes are planar. If the oriented raw codes of \((D,o)\) and \((D',o')\) are related by the equivalence relation generated by \(\mathcal R\), then \(F(D,o)\) and \(F(D',o')\) are homotopy equivalent.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Khovanov in <em>A functor-valued invariant of tangles</em> (2001, published 2002), as the invariance of the complex of bimodules up to homotopy equivalence. The version here is stated for chains of moves between planar oriented codes instead of isotopies of tangles.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(D\) and \(D'\) be codes with \(2n\) bottom and \(2m\) top end points, with orientations \(o\) and \(o'\). Let \(R\) be a relation on pairs of a raw code with \(2n\) bottom and \(2m\) top end points and an orientation of it <a class="ext" href="../index.html#Bee0631aa">[2, Definition IH 3.10]</a>.</p>
+<p>Suppose that whenever \(R(X,Y)\) holds, \(Y\) is obtained from \(X\) by one code move, and the raw codes of \(X\) and \(Y\) are planar <a class="ext" href="../index.html#B07d9a62f">[2, Definition IH 3.11]</a>.</p>
+<p>Suppose the oriented raw codes of \(D\) with \(o\) and of \(D'\) with \(o'\) are related by the equivalence relation generated by \(R\). Then there is a homotopy equivalence between \(F(D,o)\) and \(F(D',o')\) <a class="ext" href="../index.html#B1054f0fa">[1, Definition IH 2.38]</a>.</p></div><p class="src"><a href="../index.html#B9a03b97e">Open Theorem IH 3.48 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.nonempty_homotopyEquiv_of_eqvGen</code> <span class="loc">Canon/Lemmas/Khovanov/ArcAlgebra/Invariance.lean:73–98</span></summary><pre><code>/-- **A chain of moves through planar codes keeps the homotopy type of the complex.** -/
+theorem nonempty_homotopyEquiv_of_eqvGen
+    {R : (Σ D : RawPD (2 * n) (2 * m), D.Orientation) →
+      (Σ D : RawPD (2 * n) (2 * m), D.Orientation) → Prop}
+    (hR : ∀ X Y, R X Y → RawPD.IsCodeMove X Y ∧ X.1.IsPlanar ∧ Y.1.IsPlanar)
+    (h : Relation.EqvGen R ⟨D.toRaw, o.toRaw⟩ ⟨D'.toRaw, o'.toRaw⟩) :
+    Nonempty (HomotopyEquiv (tangleComplex D o) (tangleComplex D' o')) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>One proves by induction on the generated equivalence relation that planarity of one code is equivalent to planarity of the other, and that planar related codes have homotopy equivalent complexes. A single move is handled by <a class="ext" href="../index.html#Bd3f23ee8">[2, Theorem IH 3.47]</a>. For each move, the cubes of the closures by all pairs of matchings are homotopy equivalent by cancellations that commute with the actions of the arc algebras, so the resulting maps and homotopies are maps of bimodules. The details for a single move are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>It suffices to prove the following claim for all oriented raw codes \(X\) and \(Y\) related by the equivalence relation generated by \(R\). The claim has two parts. First, \(X\) is planar if and only if \(Y\) is. Second, for all planar \(X\) and \(Y\) the complexes of the corresponding codes are homotopy equivalent.</p>
+<p>Here the code of a planar raw code is taken as in <a class="ref leanonly">TangleB.RawPD.toPD</a>, with the orientation of <a class="ref leanonly">TangleB.PD.Orientation.ofRaw</a>. Indeed, the raw codes of \(D\) and \(D'\) are planar (<a class="ref leanonly">TangleB.PD.isPlanar_toRaw</a>). Applying the claim to the given pair gives the statement.</p>
+<p>We prove the claim by induction on the generating relation. If \(R(X,Y)\) holds, the hypothesis says that \(Y\) comes from \(X\) by one code move and that both raw codes are planar. So \(X\) and \(Y\) are both planar, and the first part holds.</p>
+<p>The second part is then <a class="ext" href="../index.html#Bd3f23ee8">[2, Theorem IH 3.47]</a>, applied to the codes of \(X\) and \(Y\).</p>
+<p>If \(X=Y\), the first part is trivial. The second part holds by the identity homotopy equivalence.</p>
+<p>If the claim holds for \((Y,X)\), we reverse the first part. Given planar \(X\) and \(Y\), we take the inverse of the homotopy equivalence from \(Y\) to \(X\).</p>
+<p>Suppose the claim holds for \((X,Y)\) and for \((Y,Z)\). Then the first parts compose. Given planar \(X\) and \(Z\), the code \(Y\) is planar, because \(X\) is planar and \(X\) is planar exactly when \(Y\) is.</p>
+<p>So the two hypotheses give homotopy equivalences from \(F(X)\) to \(F(Y)\) and from \(F(Y)\) to \(F(Z)\). Their composite is the required homotopy equivalence.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/ArcAlgebra/Invariance.lean:73–98</span></summary><pre><code> by
+  suffices key : ∀ X Y, Relation.EqvGen R X Y → (X.1.IsPlanar ↔ Y.1.IsPlanar) ∧
+      ∀ (hX : X.1.IsPlanar) (hY : Y.1.IsPlanar),
+        Nonempty (HomotopyEquiv (tangleComplex (X.1.toPD hX) (PD.Orientation.ofRaw X.2))
+          (tangleComplex (Y.1.toPD hY) (PD.Orientation.ofRaw Y.2))) from
+    (key _ _ h).2 D.isPlanar_toRaw D'.isPlanar_toRaw
+  intro X Y h
+  induction h with
+  | rel X Y h =&gt;
+    obtain ⟨hm, hX, hY⟩ := hR X Y h
+    exact ⟨iff_of_true hX hY, fun hX' hY' =&gt; nonempty_homotopyEquiv_of_isCodeMove
+      (D := X.1.toPD hX') (D' := Y.1.toPD hY') hm⟩
+  | refl X =&gt; exact ⟨Iff.rfl, fun _ _ =&gt; ⟨HomotopyEquiv.refl _⟩⟩
+  | symm X Y _ ih =&gt;
+    exact ⟨ih.1.symm, fun hY hX =&gt; (ih.2 hX hY).map HomotopyEquiv.symm⟩
+  | trans X Y Z _ _ ih₁ ih₂ =&gt;
+    refine ⟨ih₁.1.trans ih₂.1, fun hX hZ =&gt; ?_⟩
+    obtain ⟨e₁⟩ := ih₁.2 hX (ih₁.1.1 hX)
+    obtain ⟨e₂⟩ := ih₂.2 (ih₁.1.1 hX) hZ
+    exact ⟨e₁.trans e₂⟩</code></pre></details>
+<p><em>Outline of the formal proof of Theorem A.</em> Let \((D_1,o_1)\) and \((D_2,o_2)\) present isotopic tangles \(T_1\) and \(T_2\). Replace \(T_1\) by a rescaling that is isotopic to \(T_2\) with fixed end points; the code \((D_1,o_1)\) still presents it. By <a class="ext" href="../index.html#Bde0e552a">[2, Theorem IH 3.23]</a> the two codes are related by presented moves. A raw code that presents a tangle is planar, so <a class="own" href="#r-B9a03b97e">Theorem IH 3.48</a> applies to the relation of presented moves. The facts on rescaling and planarity used here are not set out further.</p>
+<p><em>Outline of the formal proof of Theorem B.</em> In the situation of the second part, the stacked code presents a tangle isotopic to \(T\), hence to \(T'\). Theorem A gives a homotopy equivalence from \(F(D,o)\) to \(F(D_2D_1,o_2o_1)\). Composing it with the inverse of the isomorphism of <a class="own" href="#r-B997fc0f2">Theorem IH 2.60</a> gives the assertion, as in the proof of <a class="own" href="#r-B52b4fa66">Theorem IH 4.38</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> Link diagrams and Khovanov homology</h2>
+<p>The tangle complex is now known to be invariant and compatible with composition; it remains to identify it when there are no end points. This is done in <a class="ext" href="../index.html#paper-ih-tangle-complex">[2]</a>, using the bimodules of <a class="ext" href="../index.html#paper-ih-arc-algebra">[1]</a>.</p>
+<p>On the side of link homology, chains are functions on enhanced states, that is, on resolutions whose circles are labelled \(1\) or \(X\). The height of such a state is its number of \(1\)-smoothings. Its degree is the number of labels \(1\) minus the number of labels \(X\), plus the height (<a class="ext" href="../index.html#B1d9206d1">[2, Definition IH 4.26]</a>).</p>
+<div class="res definition" id="r-B68481f66"><p class="rhead"><b>Homology of the bracket <span class="alt">(Definition IH 4.32)</span>.</b></p><div class="stmt"><p>Let \(R\) be a commutative ring, \(D\) a code of a link diagram, and \(i\) and \(j\) integers. The homology of the bracket in height \(i\) and degree \(j\) is the \(R\)-module of chains of height \(i\) and degree \(j\) killed by the differential of <a class="ext" href="../index.html#B751fdd96">[2, Definition IH 4.31]</a>, modulo those that are images of chains of height \(i-1\) and degree \(j\). No shift is applied and no orientation is used.</p></div></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-loday-vallette-algebraic-operads">Loday and Vallette (2012)</a>, p. 37; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 9; <a class="lit" href="#lit-bar-natan-khovanov-2002">Bar-Natan (2002)</a>, p. 4.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring, let \(D\) be a code of a link diagram, and let \(i\) and \(j\) be integers. Let \(Z\) be the set of chains of height \(i\) and degree \(j\), from <a class="ext" href="../index.html#B1d9206d1">[2, Definition IH 4.26]</a>, that the differential of <a class="ext" href="../index.html#B751fdd96">[2, Definition IH 4.31]</a> sends to zero. The <em>homology of the bracket</em> in height \(i\) and degree \(j\) is the quotient of \(Z\) by the following submodule.</p>
+<p>That submodule consists of the elements of \(Z\) that are images under the differential of chains of height \(i-1\) and degree \(j\). It is an \(R\)-module. No shift is applied and no orientation is used.</p></div><p class="src"><a href="../index.html#B68481f66">Open Definition IH 4.32 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovB.bracketHomology</code> <span class="loc">Canon/Khovanov/Homology.lean:49–61</span></summary><pre><code>/-- The homology of the Khovanov bracket of the diagram `D` in height `i` and degree `j`, over
+the ring `R`: the cycles of height `i` and degree `j` modulo those that are boundaries of chains of
+height `i - 1` and degree `j`.  No shift is applied, and no orientation is needed.
+
+See more: loday-vallette-algebraic-operads p.37
+See more: bar-natan-khovanov-2002 p.9
+See more: bar-natan-khovanov-2002 p.4
+Convention: this is the cohomology of the complex `⟦D⟧` as it stands, cycles modulo boundaries in one height and degree, taken before the shifts by the numbers of positive and negative crossings. -/
+def bracketHomology (R : Type u) [CommRing R] (D : PD) (i j : ℤ) : Type u :=
+  ↥(LinearMap.ker (differential R D) ⊓ bracketPiece R D i j) ⧸
+    ((bracketPiece R D (i - 1) j).map (differential R D)).comap
+      (LinearMap.ker (differential R D) ⊓ bracketPiece R D i j).subtype
+deriving AddCommGroup, Module R</code></pre></details>
+<p>Khovanov homology is obtained from this module by the orientation-dependent shifts of <a class="ext" href="../index.html#B719abd61">[2, Definition IH 4.33]</a>. The comparison of complexes is <a class="ext" href="../index.html#B6ee2bba8">[2, Theorem IH 4.43]</a>: for each integer \(j\), the complex \(F(D,o)_j\) is isomorphic to the Khovanov complex in quantum degree \(j\) (<a class="ext" href="../index.html#B1ec9e407">[2, Definition IH 4.34]</a>). The isomorphism carries the sign \((-1)^{xi}\) in degree \(i\), which accounts for the sign of the shift \([x]\). Taking homology gives \(Kh^{i,j}(D,o)\). To pass from the diagram to the link one needs invariance under moves on link diagrams.</p>
+<div class="res theorem" id="r-Ba741a3c4"><p class="rhead"><b>Invariance of Khovanov homology <span class="alt">(Theorem IH 3.9)</span>.</b></p><div class="stmt"><p>Let \(R\) be a commutative ring, and let \((D,o)\) and \((D',o')\) be oriented codes of link diagrams joined by a planar chain (<a class="ext" href="../index.html#B6903da96">[2, Definition IH 3.8]</a>). Then, for all integers \(i\) and \(j\), the \(R\)-modules \(Kh^{i,j}(D,o;R)\) and \(Kh^{i,j}(D',o';R)\) are isomorphic.</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Khovanov in <em>A categorification of the Jones polynomial</em> (1999, published 2000), as the invariance of his homology under Reidemeister moves. The version here is stated for chains of planar codes and with coefficients in any commutative ring.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(R\) be a commutative ring. Let \(X=(D,o)\) and \(Y=(D',o')\) be oriented codes of link diagrams <a class="ext" href="../index.html#B21a0c7f5">[2, Definition IH 4.18]</a>.</p>
+<p>Suppose that \(X\) is joined to \(Y\) by a planar chain <a class="ext" href="../index.html#B6903da96">[2, Definition IH 3.8]</a>. Let \(i\) and \(j\) be integers.</p>
+<p>Then the Khovanov homologies \(Kh^{i,j}(D,o;R)\) and \(Kh^{i,j}(D',o';R)\) <a class="ext" href="../index.html#B719abd61">[2, Definition IH 4.33]</a> are isomorphic as \(R\)-modules.</p></div><p class="src"><a href="../index.html#Ba741a3c4">Open Theorem IH 3.9 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovB.nonempty_homologyEquiv_of_planarChain</code> <span class="loc">Canon/Lemmas/Khovanov/ChainHomology.lean:167–178</span></summary><pre><code>/-- **Khovanov homology along a chain of Reidemeister moves.**  The Khovanov homologies of two
+oriented codes that are joined by a chain of relabellings and oriented Reidemeister moves
+through planar codes are linearly equivalent in every bidegree. -/
+theorem nonempty_homologyEquiv_of_planarChain (R : Type u) [CommRing R]
+    (h : PD.PlanarChain X Y) (i j : ℤ) :
+    Nonempty (homology R X.1 X.2 i j ≃ₗ[R] homology R Y.1 Y.2 i j) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>A planar chain is a sequence of planar steps, each a relabelling or an oriented Reidemeister move between planar codes (<a class="ext" href="../index.html#B9bd5bf8c">[2, Definition IH 3.7]</a>). One argues by induction on the chain, composing the isomorphisms of the individual steps. The invariance under a single step is used in the proof and is not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We argue by induction on the planar chain from \(X\) to \(Y\). The chain is built from the trivial chain by adding planar steps at the end <a class="ext" href="../index.html#B6903da96">[2, Definition IH 3.8]</a>.</p>
+<p>If the chain is trivial, then \(Y=X\). The identity is a linear equivalence of the homology of \(X\) with itself.</p>
+<p>Suppose the chain from \(X\) to \(Y'\) is followed by a planar step from \(Y'\) to \(Y\) <a class="ext" href="../index.html#B9bd5bf8c">[2, Definition IH 3.7]</a>. By the induction hypothesis there is a linear equivalence \(E_1\) from \(Kh^{i,j}(X;R)\) to \(Kh^{i,j}(Y';R)\) <a class="ext" href="../index.html#B719abd61">[2, Definition IH 4.33]</a>.</p>
+<p>A planar step is a relabelling or an oriented Reidemeister move between planar codes. Khovanov homology is unchanged by such a step. This gives a linear equivalence \(E_2\) from \(Kh^{i,j}(Y';R)\) to \(Kh^{i,j}(Y;R)\).</p>
+<p>The composite \(E_2\circ E_1\) is the required linear equivalence.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/ChainHomology.lean:167–178</span></summary><pre><code> by
+  induction h with
+  | refl =&gt; exact ⟨LinearEquiv.refl R _⟩
+  | tail _ hstep ih =&gt;
+    obtain ⟨E₁⟩ := ih
+    obtain ⟨E₂⟩ := nonempty_homologyEquiv_of_isPlanarStep R hstep i j
+    exact ⟨E₁.trans E₂⟩</code></pre></details>
+<p><em>Outline of the last step for Theorem C.</em> The group \(Kh^{i,j}(K)\) is computed from a chosen diagram of \(K\) (<a class="ext" href="../index.html#B5aa97a12">[2, Definition IH 4.36]</a>). The formal proof of <a class="own" href="#r-Bf916fd40">Theorem IH 4.44</a> uses that any two oriented codes that are diagrams of the same link are joined by a planar chain. This is the Reidemeister theorem in the form needed for links, and it is not set out here. Given this, <a class="own" href="#r-Ba741a3c4">Theorem IH 3.9</a> identifies the group of the chosen diagram with \(Kh^{i,j}(D,o)\), and hence with the homology of \(F(D,o)_j\).</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> The centre of the arc algebra</h2>
+<p>The three theorems on complexes are now accounted for, and what is left is the structure of the rings over which they are formed. This last stage, in <a class="ext" href="../index.html#paper-ih-tangle-complex">[2]</a>, is independent of the invariance argument. It rests on the description of \(H^n\) through the following diagram.</p>
+<div class="res definition" id="r-B1aa1206c"><p class="rhead"><b>The vertical flat tangle <span class="alt">(Definition IH 1.29)</span>.</b></p><div class="stmt"><p>The code \(\mathrm{Vert}_n\) is the \((n,n)\)-code without crossings and without closed components in which the \(i\)-th bottom end point is joined to the \(i\)-th top end point for every \(i\).</p></div></div><p class="note">The exact statement also records that this pairing is a planar involution without fixed points.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-khovanov-functor-valued-tangles">Khovanov (2002)</a>, p. 11.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number. The code \(\mathrm{Vert}_n\) of the <em>flat tangle of \(2n\) vertical segments</em> is the code of a tangle diagram with \(2n\) bottom and \(2n\) top end points. It has no crossings, no closed components, and no crossing darts.</p>
+<p>Its arc map sends each end point to the end point at the same position on the opposite line, through <code>TemperleyLiebB.idPartner</code>. So the \(i\)-th bottom point is joined to the \(i\)-th top point. The definition supplies the proofs that the arc map is an involution without fixed points and is planar.</p></div><p class="src"><a href="../index.html#B1aa1206c">Open Definition IH 1.29 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>KhovanovArc.vertical</code> <span class="loc">Canon/Khovanov/ArcAlgebra/Closure.lean:67–86</span></summary><pre><code>/-- The code of the flat tangle `Vert` of `2 n` vertical segments, without crossings and circles.
+
+See more: khovanov-functor-valued-tangles p.11
+Convention: a flat tangle is a code `TangleB.PD` without crossings; here the `i`-th bottom point is joined to the `i`-th top point. -/
+def vertical (n : ℕ) : PD (2 * n) (2 * n) where
+  numCrossings := 0
+  edge := Sum.elim (fun x =&gt; x.1.elim0) fun p =&gt; Sum.inr (TemperleyLiebB.idPartner (2 * n) p)
+  edge_edge := by
+    rintro (x | i | i)
+    · exact x.1.elim0
+    · rfl
+    · rfl
+  edge_ne := by
+    rintro (x | i | i)
+    · exact x.1.elim0
+    · exact fun h =&gt; Sum.inr_ne_inl (Sum.inr_injective h)
+    · exact fun h =&gt; Sum.inl_ne_inr (Sum.inr_injective h)
+  oddOver := fun c =&gt; c.elim0
+  loops := 0
+  planar := PD.isPlanar_of_isDiagram (TemperleyLiebB.isDiagram_idPartner (2 * n))</code></pre></details>
+<p>Closing \(\mathrm{Vert}_n\) by matchings \(a\) and \(b\) produces the circles of \(W(b)a\). The additive group of \(H^n\) is thus the group of integer-valued functions on the basis of \(F(\mathrm{Vert}_n)\), and its product is the left contraction on this flat tangle (<a class="ext" href="../index.html#B81a11b34">[1, Definition IH 1.52]</a>). The theorem on the centre is proved for every ring with such a description.</p>
+<div class="res theorem" id="r-Ba2c5c2e9"><p class="rhead"><b>The centre in coordinates <span class="alt">(Theorem IH 3.78)</span>.</b></p><div class="stmt"><p>Let \(H\) be a ring, and let \(\varphi\) be an isomorphism of additive groups from \(H\) to the integer-valued functions on the basis of \(F(\mathrm{Vert}_n)\). Suppose that \(\varphi(xy)=\varphi(x)\cdot\varphi(y)\) for all \(x,y\in H\), where the product on the right is the left contraction. Then there is a ring isomorphism \[e\colon Z(H)\longrightarrow\bigoplus_{i\in\mathbb N}H^i(\mathcal B_{n,n};\mathbb Z)\] such that, for every integer \(k\) and every \(x\in Z(H)\), the following are equivalent: every basis vector \(g\) with \(\varphi(x)(g)\neq0\) has degree \(k\); the component of \(e(x)\) in \(H^i\) is zero for every natural number \(i\neq k\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Khovanov in <em>Crossingless matchings and the cohomology of (n,n) Springer varieties</em> (2002, published 2004); the statement here also spells out how the gradings correspond.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(n\) be a natural number, and let \(H\) be a ring. Let \(\varphi\) be an isomorphism of additive groups from \(H\) to the functions from the basis of \(F(\mathrm{Vert}_n)\) to \(\mathbb Z\) <a class="ext" href="../index.html#Bf82579a2">[1, Definition IH 1.40]</a>.</p>
+<p>Suppose \(\varphi(xy)=\varphi(x)\cdot\varphi(y)\) for all \(x,y\in H\), where the product on the right is the left contraction map on the vertical flat tangle <a class="ext" href="../index.html#B81a11b34">[1, Definition IH 1.52]</a>.</p>
+<p>Let \(\mathcal B_z\) be the Springer fibre of the standard nilpotent with two Jordan blocks of size \(n\) <a class="ext" href="../index.html#B8fb8f993">[2, Definition IH 3.56]</a>, <a class="ext" href="../index.html#B6ee72b96">[2, Definition IH 3.57]</a>. Then there is an isomorphism of rings \(e\) from the centre of \(H\) to \(\bigoplus_{i\in\mathbb N}H^{i}(\mathcal B_z;\mathbb Z)\) <a class="ext" href="../index.html#Bda618a27">[2, Definition IH 3.53]</a>.</p>
+<p>For every integer \(k\) and every \(x\) in the centre of \(H\), the following are equivalent. Every basis vector \(g\) with \(\varphi(x)(g)\neq0\) has degree \(k\) <a class="ext" href="../index.html#B1a337181">[1, Definition IH 1.41]</a>. For every natural number \(i\) with \(i\neq k\), the component of \(e(x)\) in \(H^{i}\) is zero.</p></div><p class="src"><a href="../index.html#Ba2c5c2e9">Open Theorem IH 3.78 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>KhovanovArc.exists_centre_ringEquiv</code> <span class="loc">Canon/Lemmas/Khovanov/ArcAlgebra/CentreRing.lean:77–90</span></summary><pre><code>omit [Fintype (CrossinglessMatching n)] in
+include hmul in
+/-- The centre is the cohomology ring of the Springer fibre, degree by degree. -/
+theorem exists_centre_ringEquiv :
+    ∃ e : Subring.center H ≃+*
+        DirectSum ℕ fun i =&gt; singularCohomologyB ℤ
+          (Khovanov.SpringerFibre (Khovanov.twoBlockNilpotent n)) ℤ i,
+      ∀ (k : ℤ) (x : Subring.center H),
+        (∀ g, φ x g ≠ 0 → Generator.degree g = k) ↔
+          ∀ i : ℕ, (i : ℤ) ≠ k → e x i = 0 :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The isomorphism passes through an intermediate ring of compatible families. If \(x\) is central, then \(\varphi(x)\) commutes with every function under the left contraction. By <a class="ext" href="../index.html#Bf5138442">[2, Proposition IH 3.76]</a> there is then a compatible family whose diagonal element corresponds to \(\varphi(x)\), under the identification of <a class="ext" href="../index.html#B761dabfe">[2, Definition IH 3.75]</a>. This leads to a ring isomorphism from the centre to the compatible families. On the other side, <a class="ext" href="../index.html#Bb3c6877f">[2, Theorem IH 3.77]</a> identifies the ring of compatible families with the cohomology ring of the Springer fibre.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The crossingless matchings of \(2n\) points form a finite type. Indeed, the matchings of the arc algebra correspond bijectively to the crossingless matchings (<a class="ref leanonly">KhovanovArc.Matching.equivCrossingless</a>), and the former form a finite set <a class="ext" href="../index.html#Bb75a790b">[1, Definition IH 1.28]</a>.</p>
+<p>Let \(e'\) be the isomorphism of algebras from the compatible families to the cohomology ring of \(\mathcal B_z\) given by <a class="ext" href="../index.html#Bb3c6877f">[2, Theorem IH 3.77]</a>.</p>
+<p>Next we build a ring isomorphism from the centre of \(H\) to the compatible families. Let \(x\) be a central element. Since \(\varphi\) respects products, \(\varphi(x)\) commutes with every function under the left contraction.</p>
+<p>By <a class="ext" href="../index.html#Bf5138442">[2, Proposition IH 3.76]</a>, there is a compatible family whose diagonal element is the image of \(\varphi(x)\) under the identification \(\tau\) of functions with \(H^{n}_{A}\) <a class="ext" href="../index.html#B761dabfe">[2, Definition IH 3.75]</a>. This family consists of the components of that image on the corners.</p>
+<p>Conversely, the diagonal element of a compatible family corresponds, under \(\varphi\) and \(\tau\), to a central element of \(H\). Again we use <a class="ext" href="../index.html#Bf5138442">[2, Proposition IH 3.76]</a>.</p>
+<p>These two constructions are inverse to each other. They respect sums. They respect products, because \(\varphi\) respects products and \(\tau\) turns the left contraction into the product of \(H^{n}_{A}\) on elements supported on the corners.</p>
+<p>So we have a ring isomorphism from the centre of \(H\) to the compatible families. Its family for \(x\) has diagonal element \(\tau(\varphi(x))\).</p>
+<p>We take \(e\) to be the composite of this isomorphism with \(e'\), viewed as a ring isomorphism. For the degree statement, fix \(k\) and a central element \(x\).</p>
+<p>We apply the degree property of \(e'\) <a class="ext" href="../index.html#Bb3c6877f">[2, Theorem IH 3.77]</a> to the family of \(x\) and to the function \(\varphi(x)\). The hypothesis of that property holds, because the diagonal element of the family of \(x\) is the image of \(\varphi(x)\).</p>
+<p>The property says that every basis vector \(g\) with \(\varphi(x)(g)\neq0\) has degree \(k\) if and only if the components of \(e(x)\) in degrees \(i\neq k\) vanish. This is the statement.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Khovanov/ArcAlgebra/CentreRing.lean:77–90</span></summary><pre><code> by
+  have : Fintype (CrossinglessMatching n) := Fintype.ofEquiv _ Matching.equivCrossingless
+  obtain ⟨e, he⟩ := Khovanov.SpringerFibre.exists_algEquiv_springerFibre (n := n)
+  exact ⟨(centreFamily φ hmul).trans e.toRingEquiv, fun k x =&gt;
+    he _ _ (diagonal_centreFamily φ hmul x) k⟩</code></pre></details>
+<p><em>Remark.</em> Both Khovanov's proof and the present one pass through a space \(\widetilde S\), a union of products of spheres indexed by the crossingless matchings. Khovanov (2004) compares the cohomology of \(\widetilde S\) with that of the Springer fibre by generators and relations, using a presentation of de Concini and Procesi. The proof of <a class="ext" href="../index.html#Bb3c6877f">[2, Theorem IH 3.77]</a> uses instead that the two spaces are homeomorphic. Khovanov (2004) conjectured this, and it was proved by Russell and Tymoczko (2011) and, independently, by Wehrli (2009), both building on work of Cautis and Kamnitzer. The Mayer–Vietoris argument adds the matchings in order of total height, which is one of the extensions of Khovanov's partial order that his proof allows.</p>
+<p><em>Outline of the last step for Theorem D.</em> The formal proof applies <a class="own" href="#r-Ba2c5c2e9">Theorem IH 3.78</a> to \(H=H^n\) with \(\varphi\) the identity of the underlying group. An element of \(H^n\) has degree \(k\) exactly when its support consists of basis vectors of degree \(k\) (<a class="ext" href="../index.html#B79242589">[1, Definition IH 1.62]</a>). The equivalence in the theorem therefore becomes the statement on degrees in <a class="own" href="#r-B80d512c7">Theorem IH 4.45</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">9.</span> A guide to the background</h2>
+<p>Two papers carry out the whole argument.</p>
+<p><a class="ext" href="../index.html#paper-ih-arc-algebra">[1]</a> supplies the Frobenius algebra and the theory on circles, the codes of tangle diagrams, the arc algebra, the bimodules of resolutions and the saddle maps used in Section 4. It also defines the complex of a tangle diagram and the stacking of codes, and proves the tensor product theorem of Section 5. Its constructions underlie all four main theorems.</p>
+<p><a class="ext" href="../index.html#paper-ih-tangle-complex">[2]</a> supplies parametrised tangles and links, moves on their codes, and the homotopy equivalences of Section 6. It contains the comparison with link homology of Section 7 and the description of the centre through the Springer fibre of Section 8. The final proofs of Theorems A to D are given there.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Khovanov's complex of bimodules for tangles</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-ih-arc-algebra"><em>The arc algebra, its bimodules and the complex of a stacked tangle diagram</em></a></li><li value="2"><a href="../index.html#paper-ih-tangle-complex"><em>Invariance, composition and the centre for Khovanov's tangle complexes</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-bar-natan-khovanov-2002">Bar-Natan (2002), On Khovanov's categorification of the Jones polynomial. <a href="https://arxiv.org/abs/math/0201043">https://arxiv.org/abs/math/0201043</a></li><li id="lit-cdm-vassiliev-book">Chmutov, Duzhin, Mostovoy (2012), Introduction to Vassiliev Knot Invariants. <a href="https://arxiv.org/abs/1103.5628">https://arxiv.org/abs/1103.5628</a></li><li id="lit-egno-tensor-categories">Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories. <a href="https://math.mit.edu/~etingof/egnobookfinal.pdf">https://math.mit.edu/~etingof/egnobookfinal.pdf</a></li><li id="lit-hass-lagarias-pippenger-complexity">Hass, Lagarias, Pippenger (1998), The computational complexity of knot and link problems. <a href="https://arxiv.org/abs/math/9807016">https://arxiv.org/abs/math/9807016</a></li><li id="lit-khovanov-functor-valued-tangles">Khovanov (2002), A functor-valued invariant of tangles. <a href="https://arxiv.org/abs/math/0103190">https://arxiv.org/abs/math/0103190</a></li><li id="lit-kronheimer-mrowka-unknot-detector">Kronheimer, Mrowka (2011), Khovanov homology is an unknot-detector. <a href="https://arxiv.org/abs/1005.4346">https://arxiv.org/abs/1005.4346</a></li><li id="lit-lawson-lipshitz-sarkar-burnside">Lawson, Lipshitz, Sarkar (2015), Khovanov homotopy type, Burnside category, and products. <a href="https://arxiv.org/abs/1505.00213">https://arxiv.org/abs/1505.00213</a></li><li id="lit-le-triangular">Le (2018), Triangular decomposition of skein algebras. <a href="https://arxiv.org/abs/1609.04987">https://arxiv.org/abs/1609.04987</a></li><li id="lit-lipshitz-sarkar-khovanov-homotopy-type">Lipshitz, Sarkar (2011), A Khovanov stable homotopy type. <a href="https://arxiv.org/abs/1112.3932">https://arxiv.org/abs/1112.3932</a></li><li id="lit-lipshitz-sarkar-steenrod-square">Lipshitz, Sarkar (2012), A Steenrod square on Khovanov homology. <a href="https://arxiv.org/abs/1204.5776">https://arxiv.org/abs/1204.5776</a></li><li id="lit-loday-vallette-algebraic-operads">Loday, Vallette (2012), Algebraic Operads. <a href="https://www.math.univ-paris13.fr/~vallette/Operads.pdf">https://www.math.univ-paris13.fr/~vallette/Operads.pdf</a></li><li id="lit-purcell-hyperbolic-knot-theory">Purcell (2020), Hyperbolic Knot Theory. <a href="https://arxiv.org/abs/2002.12652">https://arxiv.org/abs/2002.12652</a></li><li id="lit-webster-knot-invariants-higher-rep">Webster (2017), Knot invariants and higher representation theory. <a href="https://arxiv.org/abs/1309.3796">https://arxiv.org/abs/1309.3796</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Khovanov (2002), A functor-valued invariant of tangles</li><li>Khovanov (2004), Crossingless matchings and the cohomology of (n,n) Springer varieties</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+import Canon.RepresentationTheory.Modular.Demazure.CongruenceAlgebra
+import Canon.RepresentationTheory.Modular.Demazure.CongruenceAlgebra.Sanity
+
+namespace RT.Witnesses.RepresentationTheory.Modular.Demazure.CongruenceAlgebra
+
+end RT.Witnesses.RepresentationTheory.Modular.Demazure.CongruenceAlgebra

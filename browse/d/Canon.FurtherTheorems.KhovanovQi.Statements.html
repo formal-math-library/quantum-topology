@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherTheorems.KhovanovQi.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherTheorems.KhovanovQi.Statements</h1><p class="quiet">2 declarations. <a href="../../library/Canon/FurtherTheorems/KhovanovQi/Statements.lean">Lean file</a></p><section id="FurtherTheorems.KhovanovQi.exists_twistedBialgebraIso_neg_one"><h2>twisted bialgebra isomorphism for p-DG nilHecke algebras with a = -1</h2><p class="lean">statement <code>FurtherTheorems.KhovanovQi.exists_twistedBialgebraIso_neg_one</code></p><p>The nilHecke algebras with the derivation <code>∂₋₁</code> categorify <code>u⁺<sub>O</sub>(sl₂)</code>.  Let <code>k</code> be a field of characteristic <code>p</code>, and let <code>NH_n</code> carry the derivation with <code>∂ x<sub>i</sub> = x_i²</code> and <code>∂ δ<sub>i</sub> = -1 - 2 x<sub>i+1</sub> δ<sub>i</sub></code>.  The groups <code>K₀(NH_n)</code> of the compact derived categories are modules over <code>O<sub>p</sub></code>, where <code>q</code> shifts the grading by one, and <code>⨁ n, K₀(NH_n)</code> is isomorphic to <code>u⁺<sub>O</sub></code> as a twisted bialgebra over <code>O<sub>p</sub></code>.  Here induction along <code>NH<sub>n</sub> ⊗ NH<sub>m</sub> → NH<sub>n+m</sub></code> is the multiplication, the twisted restriction is the comultiplication, and the class of the polynomial module <code>P⁺<sub>n</sub></code> goes to the divided power <code>E<sup>(n)</sup></code> for <code>n &lt; p</code>.  The twisted bimodule is the mirror image of that for <code>∂₁</code>, which itself would not do here (<code>NilHecke.not_forall_iso_box_of_neg_one</code>).</p><dl><dt>See more</dt><dd><a href="../s/khovanov-qi-approach-categorification-some.html">Khovanov, Qi (2012)</a> p.56</dd><dt>Catalogue</dt><dd>qt-thm-w-part-khovanov-qi-p-dg-1</dd><dt>Convention</dt><dd>strands are numbered from <code>0</code>; <code>q</code> times the class of <code>M</code> is that of <code>M{1}</code>, with <code>(M{1})<sub>i</sub> = M<sub>i-1</sub></code>; the twist on tensors is <code>q<sup>(-2|x₂||y₁|)</sup></code>, the one fitting the source's <code>Δ</code>; for <code>∂₋₁</code> the module <code>P⁺<sub>n</sub></code> and the twist of the restriction are those of <code>∂₁</code> reflected: <code>∂ 1 = -∑ i x<sub>i</sub></code> in <code>P⁺<sub>n</sub></code>, and <code>∂ 1 = n (x<sub>n</sub> + ⋯ + x<sub>n+m-1</sub>)</code> in the bimodule.</dd></dl><details><summary>Lean code <span class="count">64 lines</span></summary><pre><code>theorem exists_twistedBialgebraIso_neg_one (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
+    [CharP k p] :
+    ∃ (A : ℕ → Alg k p 2) (φ : ∀ n, StrandAlgebra k n ≃ₐ[k] (A n).carrier)
+      (ι : ∀ n m, AlgHom (Alg.tensor (A n) (A m)) (A (n + m)))
+      (hι : ∀ n m, IsTwist (ι n m) (φ (n + m) (∑ i : Fin m, (n : k) • dot k (Fin.natAdd n i))))
+      (P : ∀ n, Mod (A n)) (hP : ∀ n, n &lt; p → IsCompact.{u} (toDerived (P n)))
+      (e : ∀ n, (P n).carrier ≃ₗ[k] MvPolynomial (Fin n) k),
+      (∀ n, IsNilHeckePDG (-1) (A n) (φ n)) ∧
+      (∀ n m, IsJuxtaposition (φ n) (φ m) (φ (n + m)) (ι n m)) ∧
+      (∀ n, IsPolynomialModule (φ n) (fun i =&gt; -((i : ℕ) : k)) (P n) (e n)) ∧
+      ∃ (_ : ∀ n, _root_.Module (SmallQuantumRing p) (GrothendieckGroup (A n)))
+        (_ : ∀ n m,
+          _root_.Module (SmallQuantumRing p) (GrothendieckGroup (Alg.tensor (A n) (A m)))),
+        (∀ n (M : Mod (A n)) (hM : IsCompact.{u} (toDerived M)),
+          ∃ hM' : IsCompact.{u} (toDerived (M.shift 1)),
+            (SmallQuantumRing.q p : SmallQuantumRing p) • GrothendieckGroup.of (toDerived M) hM =
+              GrothendieckGroup.of (toDerived (M.shift 1)) hM') ∧
+        (∀ n m (M : Mod (Alg.tensor (A n) (A m))) (hM : IsCompact.{u} (toDerived M)),
+          ∃ hM' : IsCompact.{u} (toDerived (M.shift 1)),
+            (SmallQuantumRing.q p : SmallQuantumRing p) • GrothendieckGroup.of (toDerived M) hM =
+              GrothendieckGroup.of (toDerived (M.shift 1)) hM') ∧
+        ∃ (Φ : (⨁ n, GrothendieckGroup (A n)) ≃ₗ[SmallQuantumRing p] SmallQuantumPlus p)
+          (box : ∀ n m,
+            GrothendieckGroup (A n) ⊗[SmallQuantumRing p] GrothendieckGroup (A m)
+              ≃ₗ[SmallQuantumRing p] GrothendieckGroup (Alg.tensor (A n) (A m)))
+          (ind : ∀ n m, GrothendieckGroup (A n) →ₗ[SmallQuantumRing p]
+            GrothendieckGroup (A m) →ₗ[SmallQuantumRing p] GrothendieckGroup (A (n + m)))
+          (res : ∀ n m, GrothendieckGroup (A (n + m)) →ₗ[SmallQuantumRing p]
+            GrothendieckGroup (A n) ⊗[SmallQuantumRing p] GrothendieckGroup (A m)),
+          (∃ _ : GradedAlgebra fun n =&gt;
+              Submodule.span (SmallQuantumRing p) {SmallQuantumPlus.dividedPower p n},
+            IsTwistedBialgebraIso (SmallQuantumRing.q p ^ 2)
+              ((AddMonoidHom.mul (R := ℕ)).compr₂ (Nat.castAddMonoidHom ℤ))
+              (fun n =&gt; Submodule.span (SmallQuantumRing p) {SmallQuantumPlus.dividedPower p n})
+              (SmallQuantumPlus.comul p)
+              (GrothendieckGroup.of (toDerived (P 0)) (hP 0 (Fact.out : p.Prime).pos))
+              ind res Φ) ∧
+          (∀ n (hn : n &lt; p),
+            Φ (DirectSum.lof (SmallQuantumRing p) ℕ (fun r =&gt; GrothendieckGroup (A r)) n
+                (GrothendieckGroup.of (toDerived (P n)) (hP n hn))) =
+              SmallQuantumPlus.dividedPower p n) ∧
+          ∀ n m,
+            (∀ (M : Mod (A n)) (hM : IsCompact.{u} (toDerived M)) (N : Mod (A m))
+                (hN : IsCompact.{u} (toDerived N)),
+              ∃ hMN : IsCompact.{u} (toDerived (M.box N)),
+                box n m (GrothendieckGroup.of (toDerived M) hM ⊗ₜ[SmallQuantumRing p]
+                    GrothendieckGroup.of (toDerived N) hN) =
+                  GrothendieckGroup.of (toDerived (M.box N)) hMN) ∧
+            (∃ (Ind : DerivedCategory (Alg.tensor (A n) (A m)) ⥤ DerivedCategory (A (n + m)))
+                (_ : IsInduction (ι n m) Ind)
+                (hInd : ∀ X, IsCompact.{u} X → IsCompact.{u} (Ind.obj X)),
+              ∀ (M : Mod (A n)) (hM : IsCompact.{u} (toDerived M)) (N : Mod (A m))
+                (hN : IsCompact.{u} (toDerived N))
+                (hMN : IsCompact.{u} (toDerived (M.box N))),
+                ind n m (GrothendieckGroup.of (toDerived M) hM)
+                    (GrothendieckGroup.of (toDerived N) hN) =
+                  GrothendieckGroup.of (Ind.obj (toDerived (M.box N))) (hInd _ hMN)) ∧
+            ∃ (XRes : DerivedCategory (A (n + m)) ⥤ DerivedCategory (Alg.tensor (A n) (A m)))
+                (hXRes : ∀ X, IsCompact.{u} X → IsCompact.{u} (XRes.obj X)),
+              IsDerivedTwistedRestriction (ι n m) (hι n m) XRes ∧
+              ∀ (M : Mod (A (n + m))) (hM : IsCompact.{u} (toDerived M)),
+                box n m (res n m (GrothendieckGroup.of (toDerived M) hM)) =
+                  GrothendieckGroup.of (XRes.obj (toDerived M)) (hXRes _ hM) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let p be a prime and let k be a field of characteristic p.</p><p>Then there exist the following data, for all natural numbers n and m. There are p-DG algebras A<sub>n</sub> of type <code>Alg k p 2</code>, with k-algebra isomorphisms φ<sub>n</sub> from <code>StrandAlgebra k n</code> to the underlying algebra of A<sub>n</sub>, which satisfy <code>IsNilHeckePDG</code> with parameter -1. There are morphisms ι<sub>n,m</sub> of p-DG algebras from the tensor product of A<sub>n</sub> and A<sub>m</sub> to A<sub>n+m</sub>, which satisfy <code>IsJuxtaposition</code> with respect to φ<sub>n</sub>, φ<sub>m</sub> and φ<sub>n+m</sub>. The image under φ<sub>n+m</sub> of n times the sum of the dots on the strands n, ..., n+m-1, with strands numbered from 0, is a twist for ι<sub>n,m</sub> in the sense of <code>IsTwist</code>. There are p-DG modules P<sub>n</sub> over A<sub>n</sub>, with k-linear isomorphisms e<sub>n</sub> from P<sub>n</sub> to the polynomial ring over k in n variables, which satisfy <code>IsPolynomialModule</code> with respect to φ<sub>n</sub> and the coefficients -i for i in {0, ..., n-1}. For n &lt; p, the image of P<sub>n</sub> in the derived category is compact.</p><p>There also exist module structures over <code>SmallQuantumRing p</code> on the Grothendieck groups <code>GrothendieckGroup</code> of all A<sub>n</sub> and of all tensor products of A<sub>n</sub> and A<sub>m</sub>. Write K(B) for the Grothendieck group of B, and [M] for the class of a p-DG module M whose image in the derived category is compact. For every such M over A<sub>n</sub> or over the tensor product of A<sub>n</sub> and A<sub>m</sub>, the shift <code>M.shift 1</code> is also compact in the derived category, and q[M] is its class.</p><p>For these module structures there exist a linear isomorphism Φ from the direct sum of all K(A<sub>n</sub>) to <code>SmallQuantumPlus p</code>, linear isomorphisms box<sub>n,m</sub> from the tensor product of K(A<sub>n</sub>) and K(A<sub>m</sub>) to K of the tensor product of A<sub>n</sub> and A<sub>m</sub>, bilinear maps ind<sub>n,m</sub> from K(A<sub>n</sub>) and K(A<sub>m</sub>) to K(A<sub>n+m</sub>), and linear maps res<sub>n,m</sub> from K(A<sub>n+m</sub>) to the tensor product of K(A<sub>n</sub>) and K(A<sub>m</sub>). All linearity and all tensor products of Grothendieck groups are over <code>SmallQuantumRing p</code>. These maps have the following properties.</p><ul><li class="n">(1) The spans of the single elements <code>SmallQuantumPlus.dividedPower p n</code>, for n a natural number, make <code>SmallQuantumPlus p</code> a graded algebra. For this grading, Φ satisfies <a href="../d/Canon.Algebra.TwistedBialgebraIso.html#IsTwistedBialgebraIso"><code>IsTwistedBialgebraIso</code></a> with the parameter q<sup>2</sup>, the pairing that sends (n, m) to the integer nm, the comultiplication <code>SmallQuantumPlus.comul p</code>, the unit class [P<sub>0</sub>], and the maps ind and res.</li></ul><ul><li class="n">(2) For every n &lt; p, Φ sends [P<sub>n</sub>], placed in the summand of index n, to <code>SmallQuantumPlus.dividedPower p n</code>.</li></ul><ul><li class="n">(3) For all n and m, and all p-DG modules M over A<sub>n</sub> and N over A<sub>m</sub> that are compact in the derived category, <code>M.box N</code> is compact in the derived category, and box<sub>n,m</sub> sends the tensor product of [M] and [N] to the class of <code>M.box N</code>.</li></ul><ul><li class="n">(4) For all n and m, there is a functor Ind from the derived category of the tensor product of A<sub>n</sub> and A<sub>m</sub> to that of A<sub>n+m</sub> which satisfies <code>IsInduction</code> for ι<sub>n,m</sub> and preserves compact objects. For all M and N as in (3), ind<sub>n,m</sub>([M], [N]) is the class of Ind applied to <code>M.box N</code>.</li></ul><ul><li class="n">(5) For all n and m, there is a functor XRes from the derived category of A<sub>n+m</sub> to that of the tensor product of A<sub>n</sub> and A<sub>m</sub> which preserves compact objects and satisfies <code>IsDerivedTwistedRestriction</code> for ι<sub>n,m</sub> and the twist above. For every p-DG module M over A<sub>n+m</sub> that is compact in the derived category, box<sub>n,m</sub>(res<sub>n,m</sub>([M])) is the class of XRes applied to M.</li></ul></details></section><section id="FurtherTheorems.KhovanovQi.exists_twistedBialgebraIso"><h2>twisted bialgebra isomorphism for p-DG nilHecke algebras with a = ±1</h2><p class="lean">statement <code>FurtherTheorems.KhovanovQi.exists_twistedBialgebraIso</code></p><p>Over every field of characteristic <code>p</code> the p-DG nilHecke algebras categorify <code>u⁺<sub>O</sub>(sl₂)</code>. Let <code>k</code> be a field of characteristic <code>p</code> and <code>a = ±1</code>, and let <code>NH_n</code> be the nilHecke algebra over <code>k</code> with the derivation <code>∂<sub>a</sub></code>.  The groups <code>K₀(NH_n)</code> of the compact derived categories are modules over <code>O<sub>p</sub></code>, where <code>q</code> shifts the grading by one, and <code>⨁ n, K₀(NH_n)</code> is isomorphic to <code>u⁺<sub>O</sub></code> as a twisted bialgebra over <code>O<sub>p</sub></code>.  Here induction along <code>NH<sub>n</sub> ⊗ NH<sub>m</sub> → NH<sub>n+m</sub></code> is the multiplication, the twisted restriction is the comultiplication, and the class of the polynomial module <code>P⁺<sub>n</sub></code> goes to the divided power <code>E<sup>(n)</sup></code> for <code>n &lt; p</code>.  For <code>a = -1</code> the twisted bimodule is the mirror image of that for <code>a = 1</code>, which itself would not do here (<code>NilHecke.not_forall_iso_box_of_neg_one</code>).</p><dl><dt>See more</dt><dd><a href="../s/khovanov-qi-approach-categorification-some.html">Khovanov, Qi (2012)</a> p.56</dd><dt>Catalogue</dt><dd>qt-thm-w-part-khovanov-qi-p-dg-2</dd><dt>Convention</dt><dd>strands are numbered from <code>0</code>; <code>q</code> times the class of <code>M</code> is that of <code>M{1}</code>, with <code>(M{1})<sub>i</sub> = M<sub>i-1</sub></code>; the twist on tensors is <code>q<sup>(-2|x₂||y₁|)</sup></code>, the one fitting the source's <code>Δ</code>; for <code>a = -1</code> the coefficients of <code>P⁺<sub>n</sub></code> and of the twist of the restriction are those of <code>a = 1</code> read from right to left.</dd></dl><details><summary>Lean code <span class="count">68 lines</span></summary><pre><code>theorem exists_twistedBialgebraIso (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (a : k) (α : (n : ℕ) → Fin n → k) (β : (n m : ℕ) → Fin (n + m) → k)
+    (h : (a = 1 ∧ (∀ n (i : Fin n), α n i = ((i : ℕ) : k) + 1 - (n : k)) ∧
+          ∀ n m (i : Fin (n + m)), β n m i = if (i : ℕ) &lt; n then (m : k) else 0) ∨
+        (a = -1 ∧ (∀ n (i : Fin n), α n i = -((i : ℕ) : k)) ∧
+          ∀ n m (i : Fin (n + m)), β n m i = if (i : ℕ) &lt; n then 0 else (n : k))) :
+    ∃ (A : ℕ → Alg k p 2) (φ : ∀ n, StrandAlgebra k n ≃ₐ[k] (A n).carrier)
+      (ι : ∀ n m, AlgHom (Alg.tensor (A n) (A m)) (A (n + m)))
+      (hι : ∀ n m, IsTwist (ι n m) (φ (n + m) (∑ i, β n m i • dot k i)))
+      (P : ∀ n, Mod (A n)) (hP : ∀ n, n &lt; p → IsCompact.{u} (toDerived (P n)))
+      (e : ∀ n, (P n).carrier ≃ₗ[k] MvPolynomial (Fin n) k),
+      (∀ n, IsNilHeckePDG a (A n) (φ n)) ∧
+      (∀ n m, IsJuxtaposition (φ n) (φ m) (φ (n + m)) (ι n m)) ∧
+      (∀ n, IsPolynomialModule (φ n) (α n) (P n) (e n)) ∧
+      ∃ (_ : ∀ n, _root_.Module (SmallQuantumRing p) (GrothendieckGroup (A n)))
+        (_ : ∀ n m,
+          _root_.Module (SmallQuantumRing p) (GrothendieckGroup (Alg.tensor (A n) (A m)))),
+        (∀ n (M : Mod (A n)) (hM : IsCompact.{u} (toDerived M)),
+          ∃ hM' : IsCompact.{u} (toDerived (M.shift 1)),
+            (SmallQuantumRing.q p : SmallQuantumRing p) • GrothendieckGroup.of (toDerived M) hM =
+              GrothendieckGroup.of (toDerived (M.shift 1)) hM') ∧
+        (∀ n m (M : Mod (Alg.tensor (A n) (A m))) (hM : IsCompact.{u} (toDerived M)),
+          ∃ hM' : IsCompact.{u} (toDerived (M.shift 1)),
+            (SmallQuantumRing.q p : SmallQuantumRing p) • GrothendieckGroup.of (toDerived M) hM =
+              GrothendieckGroup.of (toDerived (M.shift 1)) hM') ∧
+        ∃ (Φ : (⨁ n, GrothendieckGroup (A n)) ≃ₗ[SmallQuantumRing p] SmallQuantumPlus p)
+          (box : ∀ n m,
+            GrothendieckGroup (A n) ⊗[SmallQuantumRing p] GrothendieckGroup (A m)
+              ≃ₗ[SmallQuantumRing p] GrothendieckGroup (Alg.tensor (A n) (A m)))
+          (ind : ∀ n m, GrothendieckGroup (A n) →ₗ[SmallQuantumRing p]
+            GrothendieckGroup (A m) →ₗ[SmallQuantumRing p] GrothendieckGroup (A (n + m)))
+          (res : ∀ n m, GrothendieckGroup (A (n + m)) →ₗ[SmallQuantumRing p]
+            GrothendieckGroup (A n) ⊗[SmallQuantumRing p] GrothendieckGroup (A m)),
+          (∃ _ : GradedAlgebra fun n =&gt;
+              Submodule.span (SmallQuantumRing p) {SmallQuantumPlus.dividedPower p n},
+            IsTwistedBialgebraIso (SmallQuantumRing.q p ^ 2)
+              ((AddMonoidHom.mul (R := ℕ)).compr₂ (Nat.castAddMonoidHom ℤ))
+              (fun n =&gt; Submodule.span (SmallQuantumRing p) {SmallQuantumPlus.dividedPower p n})
+              (SmallQuantumPlus.comul p)
+              (GrothendieckGroup.of (toDerived (P 0)) (hP 0 (Fact.out : p.Prime).pos))
+              ind res Φ) ∧
+          (∀ n (hn : n &lt; p),
+            Φ (DirectSum.lof (SmallQuantumRing p) ℕ (fun r =&gt; GrothendieckGroup (A r)) n
+                (GrothendieckGroup.of (toDerived (P n)) (hP n hn))) =
+              SmallQuantumPlus.dividedPower p n) ∧
+          ∀ n m,
+            (∀ (M : Mod (A n)) (hM : IsCompact.{u} (toDerived M)) (N : Mod (A m))
+                (hN : IsCompact.{u} (toDerived N)),
+              ∃ hMN : IsCompact.{u} (toDerived (M.box N)),
+                box n m (GrothendieckGroup.of (toDerived M) hM ⊗ₜ[SmallQuantumRing p]
+                    GrothendieckGroup.of (toDerived N) hN) =
+                  GrothendieckGroup.of (toDerived (M.box N)) hMN) ∧
+            (∃ (Ind : DerivedCategory (Alg.tensor (A n) (A m)) ⥤ DerivedCategory (A (n + m)))
+                (_ : IsInduction (ι n m) Ind)
+                (hInd : ∀ X, IsCompact.{u} X → IsCompact.{u} (Ind.obj X)),
+              ∀ (M : Mod (A n)) (hM : IsCompact.{u} (toDerived M)) (N : Mod (A m))
+                (hN : IsCompact.{u} (toDerived N))
+                (hMN : IsCompact.{u} (toDerived (M.box N))),
+                ind n m (GrothendieckGroup.of (toDerived M) hM)
+                    (GrothendieckGroup.of (toDerived N) hN) =
+                  GrothendieckGroup.of (Ind.obj (toDerived (M.box N))) (hInd _ hMN)) ∧
+            ∃ (XRes : DerivedCategory (A (n + m)) ⥤ DerivedCategory (Alg.tensor (A n) (A m)))
+                (hXRes : ∀ X, IsCompact.{u} X → IsCompact.{u} (XRes.obj X)),
+              IsDerivedTwistedRestriction (ι n m) (hι n m) XRes ∧
+              ∀ (M : Mod (A (n + m))) (hM : IsCompact.{u} (toDerived M)),
+                box n m (res n m (GrothendieckGroup.of (toDerived M) hM)) =
+                  GrothendieckGroup.of (XRes.obj (toDerived M)) (hXRes _ hM) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let p be a prime, let k be a field of characteristic p, and let a be an element of k. Let α assign to each natural number n and each i in {0, ..., n-1} a scalar α(n, i) in k. Let β assign to all natural numbers n, m and each i in {0, ..., n+m-1} a scalar β(n, m, i) in k. Assume that one of the following two cases holds. In the first case, a = 1, α(n, i) = i + 1 - n for all n and i, and β(n, m, i) is m if i &lt; n and 0 otherwise. In the second case, a = -1, α(n, i) = -i for all n and i, and β(n, m, i) is 0 if i &lt; n and n otherwise.</p><p>Then there exist the following data, for all natural numbers n and m. There are p-DG algebras A<sub>n</sub> of type <code>Alg k p 2</code>, with k-algebra isomorphisms φ<sub>n</sub> from <code>StrandAlgebra k n</code> to the underlying algebra of A<sub>n</sub>, which satisfy <code>IsNilHeckePDG</code> with parameter a. There are morphisms ι<sub>n,m</sub> of p-DG algebras from the tensor product of A<sub>n</sub> and A<sub>m</sub> to A<sub>n+m</sub>, which satisfy <code>IsJuxtaposition</code> with respect to φ<sub>n</sub>, φ<sub>m</sub> and φ<sub>n+m</sub>. The image under φ<sub>n+m</sub> of the sum over i of β(n, m, i) times the dot on strand i is a twist for ι<sub>n,m</sub> in the sense of <code>IsTwist</code>. There are p-DG modules P<sub>n</sub> over A<sub>n</sub>, with k-linear isomorphisms e<sub>n</sub> from P<sub>n</sub> to the polynomial ring over k in n variables, which satisfy <code>IsPolynomialModule</code> with respect to φ<sub>n</sub> and the coefficients α(n, i). For n &lt; p, the image of P<sub>n</sub> in the derived category is compact.</p><p>There also exist module structures over <code>SmallQuantumRing p</code> on the Grothendieck groups <code>GrothendieckGroup</code> of all A<sub>n</sub> and of all tensor products of A<sub>n</sub> and A<sub>m</sub>. Write K(B) for the Grothendieck group of B, and [M] for the class of a p-DG module M whose image in the derived category is compact. For every such M over A<sub>n</sub> or over the tensor product of A<sub>n</sub> and A<sub>m</sub>, the shift <code>M.shift 1</code> is also compact in the derived category, and q[M] is its class.</p><p>For these module structures there exist a linear isomorphism Φ from the direct sum of all K(A<sub>n</sub>) to <code>SmallQuantumPlus p</code>, linear isomorphisms box<sub>n,m</sub> from the tensor product of K(A<sub>n</sub>) and K(A<sub>m</sub>) to K of the tensor product of A<sub>n</sub> and A<sub>m</sub>, bilinear maps ind<sub>n,m</sub> from K(A<sub>n</sub>) and K(A<sub>m</sub>) to K(A<sub>n+m</sub>), and linear maps res<sub>n,m</sub> from K(A<sub>n+m</sub>) to the tensor product of K(A<sub>n</sub>) and K(A<sub>m</sub>). All linearity and all tensor products of Grothendieck groups are over <code>SmallQuantumRing p</code>. These maps have the following properties.</p><ul><li class="n">(1) The spans of the single elements <code>SmallQuantumPlus.dividedPower p n</code>, for n a natural number, make <code>SmallQuantumPlus p</code> a graded algebra. For this grading, Φ satisfies <a href="../d/Canon.Algebra.TwistedBialgebraIso.html#IsTwistedBialgebraIso"><code>IsTwistedBialgebraIso</code></a> with the parameter q<sup>2</sup>, the pairing that sends (n, m) to the integer nm, the comultiplication <code>SmallQuantumPlus.comul p</code>, the unit class [P<sub>0</sub>], and the maps ind and res.</li></ul><ul><li class="n">(2) For every n &lt; p, Φ sends [P<sub>n</sub>], placed in the summand of index n, to <code>SmallQuantumPlus.dividedPower p n</code>.</li></ul><ul><li class="n">(3) For all n and m, and all p-DG modules M over A<sub>n</sub> and N over A<sub>m</sub> that are compact in the derived category, <code>M.box N</code> is compact in the derived category, and box<sub>n,m</sub> sends the tensor product of [M] and [N] to the class of <code>M.box N</code>.</li></ul><ul><li class="n">(4) For all n and m, there is a functor Ind from the derived category of the tensor product of A<sub>n</sub> and A<sub>m</sub> to that of A<sub>n+m</sub> which satisfies <code>IsInduction</code> for ι<sub>n,m</sub> and preserves compact objects. For all M and N as in (3), ind<sub>n,m</sub>([M], [N]) is the class of Ind applied to <code>M.box N</code>.</li></ul><ul><li class="n">(5) For all n and m, there is a functor XRes from the derived category of A<sub>n+m</sub> to that of the tensor product of A<sub>n</sub> and A<sub>m</sub> which preserves compact objects and satisfies <code>IsDerivedTwistedRestriction</code> for ι<sub>n,m</sub> and the twist above. For every p-DG module M over A<sub>n+m</sub> that is compact in the derived category, box<sub>n,m</sub>(res<sub>n,m</sub>([M])) is the class of XRes applied to M.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

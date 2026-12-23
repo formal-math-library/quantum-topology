@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Bordism.Unoriented.BordismBicat</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Bordism.Unoriented.BordismBicat</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Bordism/Unoriented/BordismBicat.lean">Lean file</a></p><section id="Unoriented.BordismBicat"><h2>symmetric monoidal unoriented bordism bicategory</h2><p class="lean">definition <code>Unoriented.BordismBicat</code></p><p>The <i>unoriented bordism bicategory</i> of dimensions <code>m</code>, <code>m + 1</code> and <code>m + 2</code>, with its symmetric monoidal structure.  It is the bicategory <code>Unoriented.CobBicat m</code>: closed <code>m</code>-manifolds, bordisms between them composed by gluing with cylinders as identities, and classes of bordisms between bordisms up to diffeomorphism relative to the boundary, composed by gluing. The product is the disjoint union <code>Unoriented.CobBicat.tensor m</code>, the unit is the empty manifold, and the associator, the unitors and the symmetry are the cylinders read through the canonical diffeomorphisms <code>(X ⊔ Y) ⊔ Z ≅ X ⊔ (Y ⊔ Z)</code>, <code>∅ ⊔ X ≅ X</code>, <code>X ⊔ ∅ ≅ X</code> and <code>X ⊔ Y ≅ Y ⊔ X</code>, with the classes of the mapping cylinders of the same diffeomorphisms of bordisms as naturality and coherence 2-morphisms.  For <code>m = 0</code> it is the 2-dimensional bordism bicategory.</p><dl><dt>See more</dt><dd><a href="../s/schommer-pries-thesis-2d-extended-tqft.html">Schommer-Pries (2011)</a> p.14; <a href="../s/schommer-pries-thesis-2d-extended-tqft.html">Schommer-Pries (2011)</a> p.222; <a href="../s/schommer-pries-thesis-2d-extended-tqft.html">Schommer-Pries (2011)</a> p.14</dd><dt>Convention</dt><dd><code>BordismBicat m</code> has dimensions <code>m</code>, <code>m + 1</code>, <code>m + 2</code>, so the 2-dimensional one is <code>m = 0</code>; bordisms carry their collars; <code>X ⊔ Y</code> is <code>X ⊕ Y</code>, first summand on the left.</dd></dl><details><summary>Lean code <span class="count">103 lines</span></summary><pre><code>def BordismBicat (m : ℕ) : SymMonBicat.{1, 1, 1} where
+  carrier := CobBicat m
+  monoidal :=
+    { toTensorAssociator := CobBicat.tensorAssociator m
+      pentagonator :=
+        { app A B C D := compareMarks
+            (markComp (markSum (Iso.refl (companion (ClosedManifold.sumAssoc A B C))) (markId D))
+              (markComp (Iso.refl (companion (ClosedManifold.sumAssoc A (B.sum C) D)))
+                (markSum (markId A) (Iso.refl (companion (ClosedManifold.sumAssoc B C D))))))
+            (markComp (Iso.refl (companion (ClosedManifold.sumAssoc (A.sum B) C D)))
+              (Iso.refl (companion (ClosedManifold.sumAssoc A B (C.sum D)))))
+            ((monoidalCompanions m).pentagon_app A B C D)
+          naturality {A B C D A' B' C' D'} f g h k := by
+            with_unfolding_all
+              exact @Pentagonator.naturality _ _ _ (monoidalCompanions m).pentagonator
+                A B C D A' B' C' D' f g h k }
+      associahedron := by
+        with_unfolding_all exact (CobBicat.monoidalCompanions m).associahedron
+      tensorUnit := CobBicat.tensorUnit m
+      twoUnitors :=
+        { lambda A B := (compareMarks
+            (markComp (Iso.refl (companion (ClosedManifold.sumAssoc (emptyObj m) A B)))
+              (Iso.refl (companion (ClosedManifold.emptySum (A.sum B)))))
+            (markSum (Iso.refl (companion (ClosedManifold.emptySum A))) (markId B))
+            ((monoidalCompanions m).left_triangle_app A B)).symm
+          lambda_naturality {A B A' B'} f g := by
+            with_unfolding_all
+              exact @TwoUnitors.lambda_naturality _ _ _ _ (monoidalCompanions m).twoUnitors
+                A B A' B' f g
+          mu A B := (compareMarks
+            (markComp (Iso.refl (companion (ClosedManifold.sumAssoc A (emptyObj m) B)))
+              (markSum (markId A) (Iso.refl (companion (ClosedManifold.emptySum B)))))
+            (markSum (Iso.refl (companion (ClosedManifold.sumEmpty A))) (markId B))
+            ((monoidalCompanions m).middle_triangle_app A B)).symm
+          mu_naturality {A B A' B'} f g := by
+            with_unfolding_all
+              exact @TwoUnitors.mu_naturality _ _ _ _ (monoidalCompanions m).twoUnitors
+                A B A' B' f g
+          rho A B := (compareMarks
+            (markComp (Iso.refl (companion (ClosedManifold.sumAssoc A B (emptyObj m))))
+              (markSum (markId A) (Iso.refl (companion (ClosedManifold.sumEmpty B)))))
+            (Iso.refl (companion (ClosedManifold.sumEmpty (A.sum B))))
+            ((monoidalCompanions m).right_triangle_app A B)).symm
+          rho_naturality {A B A' B'} f g := by
+            with_unfolding_all
+              exact @TwoUnitors.rho_naturality _ _ _ _ (monoidalCompanions m).twoUnitors
+                A B A' B' f g }
+      unitPrism₂ := by
+        with_unfolding_all exact (CobBicat.monoidalCompanions m).toMonoidalBicategory.unitPrism₂
+      unitPrism₃ := by
+        with_unfolding_all exact (CobBicat.monoidalCompanions m).toMonoidalBicategory.unitPrism₃ }
+  sylleptic :=
+    { unitLaws := ⟨rfl,
+        by with_unfolding_all exact (CobBicat.monoidalCompanions m).toMonoidalBicategory.unitPrism₂,
+        by with_unfolding_all exact (CobBicat.monoidalCompanions m).toMonoidalBicategory.unitPrism₃⟩
+      braiding := CobBicat.braiding m
+      hexagonators :=
+        { hexR A B C := compareMarks
+            (markComp (Iso.refl (companion (ClosedManifold.sumAssoc A B C)))
+              (markComp (Iso.refl (companion (ClosedManifold.sumComm A (B.sum C))))
+                (Iso.refl (companion (ClosedManifold.sumAssoc B C A)))))
+            (markComp (markSum (Iso.refl (companion (ClosedManifold.sumComm A B))) (markId C))
+              (markComp (Iso.refl (companion (ClosedManifold.sumAssoc B A C)))
+                (markSum (markId B) (Iso.refl (companion (ClosedManifold.sumComm A C))))))
+            ((symMonCompanions m).hexR_app A B C)
+          hexR_naturality {A B C A' B' C'} f g h := by
+            with_unfolding_all
+              exact @Hexagonators.hexR_naturality _ _ _ _ (symMonCompanions m).hexagonators
+                A B C A' B' C' f g h
+          hexS A B C := compareMarks
+            (markComp (Iso.refl (companion (ClosedManifold.sumAssoc A B C).symm))
+              (markComp (Iso.refl (companion (ClosedManifold.sumComm (A.sum B) C)))
+                (Iso.refl (companion (ClosedManifold.sumAssoc C A B).symm))))
+            (markComp (markSum (markId A) (Iso.refl (companion (ClosedManifold.sumComm B C))))
+              (markComp (Iso.refl (companion (ClosedManifold.sumAssoc A C B).symm))
+                (markSum (Iso.refl (companion (ClosedManifold.sumComm A C))) (markId B))))
+            ((symMonCompanions m).hexS_app A B C)
+          hexS_naturality {A B C A' B' C'} f g h := by
+            with_unfolding_all
+              exact @Hexagonators.hexS_naturality _ _ _ _ (symMonCompanions m).hexagonators
+                A B C A' B' C' f g h }
+      shuffleOneThree := by
+        with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.shuffleOneThree
+      shuffleThreeOne := by
+        with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.shuffleThreeOne
+      shuffleTwoTwo := by
+        with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.shuffleTwoTwo
+      breenPolytope := by
+        with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.breenPolytope
+      syllepsis :=
+        { app A B := compareMarks (Iso.refl (companion (ClosedManifold.sumComm A B)))
+            (Iso.refl (companion (ClosedManifold.sumComm B A).symm))
+            ((symMonCompanions m).symm_app A B)
+          naturality {A B A' B'} f g := by
+            with_unfolding_all
+              exact @Syllepsis.naturality _ _ _ _ (symMonCompanions m).syllepsis
+                A B A' B' f g }
+      compatR := by
+        with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.compatR
+      compatS := by
+        with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.compatS }
+  isSymmetric := by
+    with_unfolding_all exact (CobBicat.symMonCompanions m).toSymmetric.symmetric</code></pre></details><details><summary>In English</summary><p>For each natural number <code>m</code>, <code>Unoriented.BordismBicat m</code> is a symmetric monoidal bicategory, bundled as a <code>SymMonBicat</code> with all three universe levels equal to 1. Its underlying bicategory is <code>CobBicat m</code>. The objects are closed <code>m</code>-manifolds, the 1-morphisms are bordisms between them, and the 2-morphisms are classes of bordisms between bordisms up to diffeomorphism relative to the boundary. Composition is by gluing, and the identity 1-morphisms are cylinders. The tensor product and associator are given by <code>CobBicat.tensorAssociator m</code>, where the tensor product is disjoint union. The unit data are given by <code>CobBicat.tensorUnit m</code>, where the unit object is the empty manifold. The braiding is <code>CobBicat.braiding m</code>. The associator, the unitors and the braiding are made of cylinders of the canonical diffeomorphisms that reassociate a disjoint union, remove an empty summand, and swap two summands. The remaining structure consists of the pentagonator, the three 2-unitors <code>lambda</code>, <code>mu</code> and <code>rho</code>, the two hexagonators <code>hexR</code> and <code>hexS</code>, and the syllepsis. Each component of the pentagonator, the hexagonators and the syllepsis is an invertible 2-morphism given by <code>compareMarks</code>. It compares two 1-morphisms by identifying each with the cylinder of a diffeomorphism, where the two diffeomorphisms are equal. Each component of the three 2-unitors is the inverse of such a comparison. The syllepsis at <code>A</code> and <code>B</code> compares the cylinder of the swap from <code>A ⊔ B</code> to <code>B ⊔ A</code> with the cylinder of the inverse of the swap from <code>B ⊔ A</code> to <code>A ⊔ B</code>. The structure includes the naturality of these components, the coherence axioms of a monoidal bicategory, the axioms for the braiding and the syllepsis, and the symmetry axiom.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

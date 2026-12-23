@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.Operad.Monad</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.Operad.Monad</h1><p class="quiet">1 declaration. <a href="../../library/Canon/AlgebraicTopology/Operad/Monad.lean">Lean file</a></p><section id="Operad.associative"><h2>The associative operad, modelled on permutations (one-line words)</h2><p class="lean">definition <code>Operad.associative</code></p><p>The associative operad <code>M</code>: <code>M(n)</code> is the symmetric group on <code>n</code> letters with the discrete topology, and <code>γ(o; p)</code> puts the blocks in the order of <code>o</code> and keeps the order of <code>p i</code> inside the <code>i</code>-th block, so that composites of identities are identities and both equivariance laws hold.</p><dl><dt>See more</dt><dd><a href="../s/may-geometry-iterated-loop-spaces.html">May (1972)</a> p.15</dd><dt>Convention</dt><dd><code>o</code> is recorded by its word <code>o 0 ⋯ o (n-1)</code>, the inverse of May's permutation. So renaming letters by <code>e</code> is <code>e * o</code>, and May's right action <code>τ ↦ τσ</code> is <code>relabel σ⁻¹</code> on these inverses, right multiplication again.</dd></dl><details><summary>Lean code <span class="count">50 lines</span></summary><pre><code>def associative : Operad.{0} where
+  ops n := Equiv.Perm (Fin n)
+  top _ := ⊥
+  one := 1
+  relabel e o := Equiv.Perm.ofWord _ ((List.isWord_ofFn o).map e)
+  comp js o p := Equiv.Perm.ofWord _
+    ((List.isWord_ofFn o).wordComp js fun i =&gt; List.isWord_ofFn (p i))
+  continuous_relabel _ := by
+    let _ : ∀ n, TopologicalSpace (Equiv.Perm (Fin n)) := fun _ =&gt; ⊥
+    have : ∀ n, DiscreteTopology (Equiv.Perm (Fin n)) := fun _ =&gt; ⟨rfl⟩
+    exact continuous_of_discreteTopology
+  continuous_comp _ := by
+    let _ : ∀ n, TopologicalSpace (Equiv.Perm (Fin n)) := fun _ =&gt; ⊥
+    have : ∀ n, DiscreteTopology (Equiv.Perm (Fin n)) := fun _ =&gt; ⟨rfl⟩
+    exact continuous_of_discreteTopology
+  relabel_refl _ := Equiv.Perm.ext_ofFn (by
+    simp only [Equiv.Perm.ofFn_ofWord, Equiv.coe_refl, List.map_id])
+  relabel_trans _ _ _ := Equiv.Perm.ext_ofFn (by
+    simp only [Equiv.Perm.ofFn_ofWord, Equiv.coe_trans, List.map_map])
+  one_comp _ := Equiv.Perm.ext_ofFn (by
+    rw [Equiv.Perm.ofFn_ofWord, Equiv.Perm.ofFn_ofWord]
+    simp only [List.wordComp, List.map_ofFn, Equiv.Perm.coe_one, List.ofFn_succ, Fin.isValue,
+      id_eq, List.ofFn_zero, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+      Equiv.coe_trans]
+    rfl)
+  comp_one _ := Equiv.Perm.ext_ofFn (by
+    rw [Equiv.Perm.ofFn_ofWord, Equiv.Perm.ofFn_ofWord]
+    simp only [List.wordComp, Equiv.Perm.coe_one, List.ofFn_succ, Fin.isValue, id_eq,
+      List.ofFn_zero, List.map_cons, List.map_nil, Equiv.coe_trans]
+    rw [← List.map_eq_flatMap, List.map_ofFn, List.map_ofFn]
+    rfl)
+  comp_assoc _ _ _ _ _ := Equiv.Perm.ext_ofFn (by
+    simp only [Equiv.Perm.ofFn_ofWord, List.wordComp, List.flatMap_assoc, List.flatMap_map,
+      List.map_flatMap, List.map_map]
+    refine List.flatMap_congr fun i _ =&gt; List.flatMap_congr fun l _ =&gt; ?_
+    refine List.map_congr_left fun t _ =&gt; ?_
+    simp only [Function.comp_apply, Equiv.coe_trans, Equiv.symm_apply_apply,
+      Equiv.sigmaCongrRight_apply, Equiv.sigmaCongrLeft_apply]
+    rfl)
+  comp_relabel_left _ _ _ _ := Equiv.Perm.ext_ofFn (by
+    simp only [Equiv.Perm.ofFn_ofWord, List.wordComp, List.flatMap_map, List.map_flatMap,
+      List.map_map]
+    refine List.flatMap_congr fun i _ =&gt; List.map_congr_left fun t _ =&gt; ?_
+    simp only [Function.comp_apply, Equiv.coe_trans, Equiv.symm_apply_apply,
+      Equiv.sigmaCongrLeft_apply])
+  comp_relabel_right _ _ _ _ _ := Equiv.Perm.ext_ofFn (by
+    simp only [Equiv.Perm.ofFn_ofWord, List.wordComp, List.map_flatMap, List.map_map]
+    refine List.flatMap_congr fun i _ =&gt; List.map_congr_left fun t _ =&gt; ?_
+    simp only [Function.comp_apply, Equiv.coe_trans, Equiv.symm_apply_apply,
+      Equiv.sigmaCongrRight_apply])</code></pre></details><details><summary>In English</summary><p>This is a definition with no arguments and no hypotheses. It produces an <a href="../d/Canon.AlgebraicTopology.Operad.Basic.html#Operad"><code>Operad</code></a> whose operation types live in the lowest universe (Type 0). The data fields (the <a href="../d/Canon.AlgebraicTopology.Operad.Basic.html#Operad.Data"><code>Operad.Data</code></a> part) are as follows.</p><ul><li class="n">(1) Operations. For each natural number n, the operations of arity n are the permutations of Fin n = {0, 1, ..., n-1}, that is, the bijections from Fin n to itself.</li><li class="n">(2) Topology. Each set of n-ary operations gets the bottom topology. In Mathlib the bottom topology is the discrete topology (every subset is open). The proofs confirm that it is discrete.</li><li class="n">(3) Arity zero. The required proof that there is exactly one 0-ary operation is Mathlib's fact that a type with one element has exactly one permutation. Here it is applied to the empty set Fin 0, whose only permutation is the empty one.</li><li class="n">(4) Unit. The distinguished 1-ary operation is the identity permutation of Fin 1.</li><li class="n">(5) Relabelling. Take numbers m and n, a bijection e : Fin m → Fin n and a permutation o of Fin m. First form the one-line word of o, the list [o(0), o(1), ..., o(m-1)]. Apply e to each entry, giving the list [e(o(0)), ..., e(o(m-1))] of elements of Fin n. The relabelled operation is the permutation of Fin n that <a href="../d/Canon.GroupTheory.Perm.Word.html#Equiv.Perm.ofWord"><code>Equiv.Perm.ofWord</code></a> assigns to this list. The definition supplies the needed proof that the list is a word (a <code>List.IsWord</code>): the one-line word of o is a word, and mapping a word by a bijection gives a word.</li><li class="n">(6) Composition. Take a number k, arities js : Fin k → ℕ, a permutation o of Fin k, and for each i in Fin k a permutation p(i) of Fin (js i). The composite is a permutation of Fin (∑<sub>i ∈ Fin k</sub> js i). It is obtained by applying <a href="../d/Canon.GroupTheory.Perm.Word.html#Equiv.Perm.ofWord"><code>Equiv.Perm.ofWord</code></a> to <a href="../d/Canon.GroupTheory.Perm.Word.html#List.wordComp"><code>List.wordComp</code></a>, which is given three inputs: js, the one-line word [o(0), ..., o(k-1)] of o, and for each i the one-line word [p(i)(0), ..., p(i)(js i - 1)] of p(i). The definition proves that the result is a word, from the fact that each input is a word. The <a href="../d/Canon.AlgebraicTopology.Operad.Basic.html#Operad"><code>Operad</code></a> structure also requires laws, and the definition proves all of them for these data.</li><li>Continuity of each relabelling map, and continuity of each composition map on (n-ary operations) × (product of the input operations). Both hold because all the topologies are discrete.</li></ul><ul><li>relabel_refl: relabelling by the identity bijection changes nothing.</li><li>relabel_trans: relabelling by e followed by f equals relabelling by the composite bijection.</li></ul><ul><li>one_comp: the unit composed with a single operation c equals c relabelled by the standard bijection Fin j → Fin (∑ over Fin 1 of j).</li></ul><ul><li>comp_one: c composed with k copies of the unit equals c relabelled by the standard bijection Fin k → Fin (∑ over Fin k of 1).</li></ul><ul><li>comp_assoc: associativity of composition, up to the canonical relabelling that regroups the summation index.</li></ul><ul><li>comp_relabel_left: relabelling c by e and then composing equals composing c with the inputs reindexed along e, then relabelling by the induced bijection of the sum blocks.</li></ul><ul><li>comp_relabel_right: composing with relabelled inputs τ(i)·d(i) equals composing first and then relabelling by the blockwise bijection given by the τ(i).</li></ul><p>Each equality of permutations is proved by comparing one-line words. What a reader might expect that the Lean does not give:</p><ul><li>The n-ary operations are permutations. They are not abstract linear orders, and they are not elements of an algebra.</li></ul><ul><li>The symmetric action is not conjugation or composition of permutations. It is done by applying e entrywise to the one-line word, followed by <a href="../d/Canon.GroupTheory.Perm.Word.html#Equiv.Perm.ofWord"><code>Equiv.Perm.ofWord</code></a>.</li></ul><ul><li>The topology is forced to be discrete. No other topology is allowed.</li><li>Composition is defined through <a href="../d/Canon.GroupTheory.Perm.Word.html#List.wordComp"><code>List.wordComp</code></a> on one-line words, not as a block permutation written by formula. Its meaning therefore rests entirely on <a href="../d/Canon.GroupTheory.Perm.Word.html#List.wordComp"><code>List.wordComp</code></a> and <a href="../d/Canon.GroupTheory.Perm.Word.html#Equiv.Perm.ofWord"><code>Equiv.Perm.ofWord</code></a>.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

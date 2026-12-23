@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.LinCat</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.LinCat</h1><p class="quiet">4 declarations. <a href="../../library/Canon/TensorCat/LinCat.lean">Lean file</a></p><section id="TensorCat.LinCat"><h2>The type of finite abelian k-linear categories, bundled as objects</h2><p class="lean">definition <code>TensorCat.LinCat</code></p><p>An object of the 2-category of finite linear categories over <code>𝕜</code>: an abelian <code>𝕜</code>-linear category with finite-dimensional morphism spaces, objects of finite length, enough projectives, and finitely many simple objects up to isomorphism. The 1-morphisms between two of these are the right exact linear functors, and the 2-morphisms are all natural transformations.</p><dl><dt>See more</dt><dd><a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.58</dd></dl><pre><code>structure LinCat where
+  /-- The underlying type of objects. -/
+  carrier : Type u
+  /-- The category structure on the objects. -/
+  [category :
+    Category.{v} carrier]
+  /-- The abelian group structure on morphisms, with biadditive composition. -/
+  [preadditive :
+    Preadditive carrier]
+  /-- The `𝕜`-module structure on morphisms, with bilinear composition. -/
+  [linear :
+    Linear 𝕜 carrier]
+  /-- The category is abelian and satisfies the finiteness conditions. -/
+  [isFiniteAbelian :
+    IsFiniteAbelian 𝕜 carrier]</code></pre><details><summary>In English</summary><p>Fix universe levels u, v and w, a type k in universe w, and a <code>Field</code> instance on k. An element of LinCat k is a bundle of five fields. (1) A type <code>carrier</code> in universe u. (2) A <code>Category</code> structure on carrier whose hom-types lie in universe v. (3) A <code>Preadditive</code> structure on that category. (4) A <code>Linear</code> k-structure on carrier over that preadditive structure. This makes every hom-set a k-module, with composition k-bilinear. (5) A proof that the category is <code>IsFiniteAbelian</code> over k, taken with respect to fields (2) to (4). Three instances are declared: for any A : LinCat k, the stored category, preadditive and linear structures become instances on A.carrier. This lets one write A where a category is expected. The <code>IsFiniteAbelian</code> proof is only a stored field and is not declared as an instance. The bundle lives in universe max(u+1, v+1, w). What is not required: the definition carries no <code>Abelian</code> structure as data, and no other data (a chosen set of simple objects, projective covers, and so on). Whatever abelian-type properties exist are only those contained in the proposition <code>IsFiniteAbelian</code>. The universe levels u and v are fixed across the whole type.</p></details></section><section id="TensorCat.LinCat.Hom"><h2>Right exact k-linear functors between two such categories (1-morphisms)</h2><p class="lean">definition <code>TensorCat.LinCat.Hom</code></p><p>A 1-morphism from <code>C</code> to <code>D</code> is a right exact linear functor, that is, a functor which is <code>𝕜</code>-linear on morphisms and preserves finite colimits.</p><dl><dt>See more</dt><dd><a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.58</dd></dl><pre><code>structure Hom where
+  /-- The underlying functor. -/
+  functor : C ⥤ D
+  /-- The underlying functor is linear and right exact. -/
+  isRightExactLinear :
+    IsRightExactLinear 𝕜 functor</code></pre><details><summary>In English</summary><p>Fix a type k with a <code>Field</code> instance. Let A and B be elements of LinCat k with the same universe levels w, v, u. An element of Hom A B consists of two things. (1) A functor from A.carrier to B.carrier, where each carrier has its stored category structure. (2) A proof that this functor is <code>IsRightExactLinear</code> over k. This is taken with respect to the stored preadditive and k-linear structures of A and B. The type lives in universe max(u, v). What is not required: the functor is not required to be left exact, exact, faithful, or to preserve any other structure. It must only satisfy the stated proposition.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Morita.Rep.html#CategoryTheory.MoritaAlg.rep">The pseudofunctor from the Morita bicategory of finite-dimensional algebras to linear categories, sending A to finite-dimensional k–A bimodules</a> <code>CategoryTheory.MoritaAlg.rep</code></li></ul></details></section><section id="TensorCat.LinCat.Hom₂"><h2>Natural transformations between such functors (2-morphisms)</h2><p class="lean">definition <code>TensorCat.LinCat.Hom₂</code></p><p>A 2-morphism from <code>P</code> to <code>Q</code> is an arbitrary natural transformation of the underlying functors.</p><pre><code>@[ext]
+structure Hom₂ (P Q : Hom C D) where
+  /-- The underlying natural transformation. -/
+  natTrans : P.functor ⟶ Q.functor</code></pre><details><summary>In English</summary><p>Fix a type k with a <code>Field</code> instance, elements A and B of LinCat k, and two elements F and G of Hom A B. An element of Hom₂ F G is a single field: a natural transformation from the underlying functor of F to the underlying functor of G. The functors are taken between the stored categories of A and B. An extensionality principle is generated: two elements of Hom₂ F G are equal when their underlying natural transformations are equal. The type lives in universe max(u, v). What is not required: no condition beyond naturality is imposed on the transformation. Nothing refers to the k-linear structure or to the proofs of right exactness of F and G.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Morita.Rep.html#CategoryTheory.MoritaAlg.rep">The pseudofunctor from the Morita bicategory of finite-dimensional algebras to linear categories, sending A to finite-dimensional k–A bimodules</a> <code>CategoryTheory.MoritaAlg.rep</code></li></ul></details></section><section id="TensorCat.LinCat.bicategory"><h2>The bicategory of finite abelian k-linear categories, right exact k-linear functors and natural transformations</h2><p class="lean">definition <code>TensorCat.LinCat.bicategory</code></p><p>The 2-category of finite linear categories over <code>𝕜</code>, right exact linear functors and natural transformations. Its whiskerings, associators and unitors are those of functors, so that every axiom reduces to an equation between components.</p><dl><dt>See more</dt><dd><a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.58</dd></dl><details><summary>Lean code <span class="count">56 lines</span></summary><pre><code>instance bicategory :
+    Bicategory.{max u v, max u v} (LinCat.{w, v, u} 𝕜) where
+  homCategory C D := Hom.category C D
+  whiskerLeft P _ _ φ := ⟨Functor.whiskerLeft P.functor φ.natTrans⟩
+  whiskerRight φ Q := ⟨Functor.whiskerRight φ.natTrans Q.functor⟩
+  associator P Q R := Hom.isoMk (Functor.associator P.functor Q.functor R.functor)
+  leftUnitor P := Hom.isoMk (Functor.leftUnitor P.functor)
+  rightUnitor P := Hom.isoMk (Functor.rightUnitor P.functor)
+  whiskerLeft_id _ _ := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    rfl
+  whiskerLeft_comp _ _ _ _ _ _ := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    rfl
+  id_whiskerLeft φ := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change φ.natTrans.app x = 𝟙 _ ≫ φ.natTrans.app x ≫ 𝟙 _
+    simp only [Category.comp_id, Category.id_comp]
+  comp_whiskerLeft P Q _ _ φ := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change φ.natTrans.app (Q.functor.obj (P.functor.obj x)) =
+      𝟙 _ ≫ φ.natTrans.app (Q.functor.obj (P.functor.obj x)) ≫ 𝟙 _
+    simp only [Category.comp_id, Category.id_comp]
+  id_whiskerRight P Q := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    exact Q.functor.map_id (P.functor.obj x)
+  comp_whiskerRight φ ψ R := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    exact R.functor.map_comp (φ.natTrans.app x) (ψ.natTrans.app x)
+  whiskerRight_id φ := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change φ.natTrans.app x = 𝟙 _ ≫ φ.natTrans.app x ≫ 𝟙 _
+    simp only [Category.comp_id, Category.id_comp]
+  whiskerRight_comp φ Q R := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change R.functor.map (Q.functor.map (φ.natTrans.app x)) =
+      𝟙 _ ≫ R.functor.map (Q.functor.map (φ.natTrans.app x)) ≫ 𝟙 _
+    simp only [Category.comp_id, Category.id_comp]
+  whisker_assoc P _ _ φ R := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change R.functor.map (φ.natTrans.app (P.functor.obj x)) =
+      𝟙 _ ≫ R.functor.map (φ.natTrans.app (P.functor.obj x)) ≫ 𝟙 _
+    simp only [Category.comp_id, Category.id_comp]
+  whisker_exchange φ ψ := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    -- this is the naturality square of `ψ` at the morphism `φ.natTrans.app x`
+    exact (ψ.natTrans.naturality (φ.natTrans.app x)).symm
+  pentagon P Q R S := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change S.functor.map (𝟙 (R.functor.obj (Q.functor.obj (P.functor.obj x)))) ≫ 𝟙 _ ≫ 𝟙 _ =
+      𝟙 (S.functor.obj (R.functor.obj (Q.functor.obj (P.functor.obj x)))) ≫ 𝟙 _
+    simp only [Category.comp_id, CategoryTheory.Functor.map_id]
+  triangle P Q := by
+    refine Hom₂.ext (NatTrans.ext (funext fun x =&gt; ?_))
+    change 𝟙 (Q.functor.obj (P.functor.obj x)) ≫ 𝟙 _ = Q.functor.map (𝟙 (P.functor.obj x))
+    simp only [Category.comp_id, CategoryTheory.Functor.map_id]</code></pre></details><details><summary>In English</summary><p>Fix a type k with a <code>Field</code> instance. This is an instance of <code>Bicategory</code> on LinCat k, with universe levels w, v, u fixed. Both the 1-morphism types and the 2-morphism types lie in universe max(u, v). Objects are the elements of LinCat k. The 1-morphisms from A to B are the elements of Hom A B. The identity 1-morphism on A is the identity functor of A.carrier, together with a proof that it is right exact k-linear. The composite of F : A → B followed by G : B → C (written F then G) is the composite functor "first F, then G", that is, X ↦ G(F(X)). It comes with a proof that this composite is right exact k-linear, built from the proofs for F and for G. The 2-morphisms from F to G are the elements of Hom₂ F G. They form a category with these operations. - The identity on F is the identity natural transformation of F's functor.</p><ul><li>The composite of α : F ⇒ G followed by β : G ⇒ H is the vertical composite of natural transformations, first α then β. Its component at X is α<sub>X</sub> followed by β<sub>X</sub>. Left whiskering takes F : a → b and η : G ⇒ G' with G, G' : b → c. The result goes from "F then G" to "F then G'", and its component at an object X of a is η at F(X). Right whiskering takes η : f ⇒ g with f, g : a → b, and H : b → c. The result goes from "f then H" to "g then H", and its component at X is H applied to η<sub>X</sub>. The associator for F, G, H is the canonical isomorphism between the functors "(F then G) then H" and "F then (G then H)". It is lifted to an isomorphism of 1-morphisms, with forward map and inverse being the functor isomorphism's forward and inverse transformations. Its components are identity morphisms. The left unitor is the canonical isomorphism "identity then F" ≅ F, lifted the same way. The right unitor is the canonical isomorphism "F then identity" ≅ F, lifted the same way. Both have identity components. All bicategory laws are proved, each by comparing components of the underlying natural transformations. These are: the whiskering identity and composition laws, whisker associativity, the exchange law, the pentagon and the triangle. What a reader might expect and the Lean does not require: - The 2-morphisms are arbitrary natural transformations, with no linear or compatibility condition.</li><li>The 1-morphisms need only be right exact k-linear, not exact. - The associators and unitors are identity-component isomorphisms, so the bicategory is strict in substance, but it is presented only as a <code>Bicategory</code>.</li><li>No monoidal or tensor-product structure on LinCat k is part of this declaration.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Morita.Rep.html#CategoryTheory.MoritaAlg.rep">The pseudofunctor from the Morita bicategory of finite-dimensional algebras to linear categories, sending A to finite-dimensional k–A bimodules</a> <code>CategoryTheory.MoritaAlg.rep</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

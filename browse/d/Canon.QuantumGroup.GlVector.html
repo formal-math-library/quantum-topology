@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.QuantumGroup.GlVector</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.QuantumGroup.GlVector</h1><p class="quiet">2 declarations. <a href="../../library/Canon/QuantumGroup/GlVector.lean">Lean file</a></p><section id="QuantumGroup.glLattice"><h2>Type A root datum on the gl<sub>N</sub> weight lattice ℤ<sup>N</sup></h2><p class="lean">definition <code>QuantumGroup.glLattice</code></p><p>The lattice data of <code>gl_N</code>: the group <code>ℤ<sup>N</sup></code> of exponent vectors of the torus generators <code>K<sub>1</sub>, …, K<sub>N</sub></code>, in which <code>K<sub>i</sub> K_(i+1)⁻¹</code> is <code>K</code> of the vector <code>e<sub>i</sub> - e_(i+1)</code>, for <code>i &lt; N</code>, and where the pairing of <code>μ</code> with the <code>i</code>-th simple root is <code>μ<sub>i</sub> - μ_(i+1)</code>. Thus the quantum group of these data is <code>U<sub>q</sub>(gl<sub>N</sub>)</code>, with <code>K<sub>a</sub> E<sub>i</sub> K<sub>a</sub>⁻¹ = q^(δ_(a,i) - δ_(a,i+1)) E<sub>i</sub></code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>indices start at 0, so <code>E<sub>i</sub></code> and <code>F<sub>i</sub></code> are indexed by <code>Fin (N - 1)</code> and <code>K<sub>a</sub></code> by <code>Fin N</code>.</dd></dl><pre><code>def glLattice (N : ℕ) : LatticeDatum (glCartan N) (Fin N → ℤ) :=
+  LatticeDatum.mk
+    (fun i =&gt; Pi.single (⟨i, by have := i.isLt; omega⟩ : Fin N) 1 -
+      Pi.single (⟨i + 1, by have := i.isLt; omega⟩ : Fin N) 1)
+    (fun i =&gt; Pi.evalAddMonoidHom (fun _ =&gt; ℤ) (⟨i, by have := i.isLt; omega⟩ : Fin N) -
+      Pi.evalAddMonoidHom (fun _ =&gt; ℤ) (⟨i + 1, by have := i.isLt; omega⟩ : Fin N))
+    (fun i j =&gt; by
+      simp only [glCartan, CartanDatum.typeA, CartanDatum.ofSymm, CartanMatrix.A, Matrix.of_apply,
+        AddMonoidHom.sub_apply, Pi.evalAddMonoidHom_apply, Pi.sub_apply, Pi.single_apply,
+        Fin.ext_iff, Nat.cast_one, one_mul]
+      split_ifs &lt;;&gt; omega)</code></pre><details><summary>In English</summary><p>Argument: a natural number N. The value is a <code>QuantumGroup.LatticeDatum</code> for the Cartan datum <code>QuantumGroup.glCartan N</code> on the lattice Λ = ℤ<sup>N</sup>. Here ℤ<sup>N</sup> means the functions from {0, …, N−1} to ℤ, with pointwise addition. The index set of <code>QuantumGroup.glCartan N</code> is {0, …, N−2}, which has N−1 elements. N−1 is truncated natural subtraction, so for N = 0 and for N = 1 the index set is empty. Unfolding the helper: a lattice datum for a Cartan datum C with index set I, on an abelian group Λ, is a pair (root, pairing) satisfying one law. - root is a family of elements root(i) of Λ, for i in I. - pairing is a family of additive group homomorphisms pairing(i) : Λ → ℤ, for i in I. - The law: for all i, j in I, pairing(j) applied to root(i) equals d(i)·a(i,j). Here d(i) is the symmetrizer of C at i, a natural number cast to ℤ. The entry a(i,j) is the Cartan matrix entry of C, row i, column j. The constructor used simply packages root, pairing and a proof of this law. The data given here, for i in {0, …, N−2}: - root(i) = e<sub>i</sub> − e<sub>i+1</sub>. Here e<sub>m</sub> is the function that is 1 at m and 0 elsewhere. - pairing(i) is the homomorphism μ ↦ μ(i) − μ(i+1). The law is proved by unfolding <code>QuantumGroup.glCartan N</code>. It says that for all i, j, (e<sub>i</sub> − e<sub>i+1</sub>)(j) − (e<sub>i</sub> − e<sub>i+1</sub>)(j+1) = d(i)·a(i,j), with d and a taken from <code>QuantumGroup.glCartan N</code>. What a reader might expect and the Lean does not give: - Indices run from 0, not from 1. - The lattice is the full ℤ<sup>N</sup>, the gl<sub>N</sub> weight lattice. It is not the sl<sub>N</sub> root or weight lattice.</p><ul><li>Nothing requires N ≥ 2. For N ≤ 1 the datum has no roots at all, and Λ is still ℤ<sup>N</sup>.</li></ul></details><details><summary>Used by <span class="count">4</span></summary><ul class="names"><li><a href="../d/Canon.QuantumGroup.SchurWeyl.Statements.html#QuantumGroup.hecke_gl_commute">Commuting actions of U<sub>q</sub>(gl<sub>N</sub>) and the Hecke algebra on (C<sup>N</sup>)<sup>⊗n</sup> (quantum Schur–Weyl commutation)</a> <code>QuantumGroup.hecke_gl_commute</code></li><li><a href="../d/Canon.QuantumGroup.GlHighestWeight.html#QuantumGroup.IsGlHighestWeightModule">Irreducible highest-weight module of weight l for the quantum group of gl<sub>N</sub></a> <code>QuantumGroup.IsGlHighestWeightModule</code></li><li><a href="../d/Canon.QuantumGroup.SchurWeyl.Statements.html#QuantumGroup.hecke_gl_double_centralizer">Quantum Schur–Weyl duality: double centralizer for U<sub>q</sub>(gl<sub>N</sub>) and the Hecke algebra on (C<sup>N</sup>)<sup>⊗n</sup></a> <code>QuantumGroup.hecke_gl_double_centralizer</code></li><li><a href="../d/Canon.QuantumGroup.GlVector.html#QuantumGroup.glVectorRep">Vector representation of U<sub>q</sub>(gl<sub>N</sub>)</a> <code>QuantumGroup.glVectorRep</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/schur-weyl-jimbo.html">Jimbo's quantum Schur–Weyl duality for U<sub>q</sub>(gl<sub>N</sub>) and Hecke algebras</a></li></ul></details></section><section id="QuantumGroup.glVectorRep"><h2>Vector representation of U<sub>q</sub>(gl<sub>N</sub>)</h2><p class="lean">definition <code>QuantumGroup.glVectorRep</code></p><p>The vector representation of <code>U<sub>q</sub>(gl<sub>N</sub>)</code> on <code>V = k<sup>N</sup></code> with basis <code>v<sub>a</sub></code>: the generator <code>K<sub>μ</sub></code> multiplies <code>v<sub>a</sub></code> by <code>q<sup>(μ<sub>a</sub>)</sup></code>, so that <code>K<sub>a</sub></code> is <code>1 + (q - 1) E_(aa)</code>, and <code>E<sub>i</sub></code>, <code>F<sub>i</sub></code> act as the matrix units <code>E_(i,i+1)</code>, <code>E_(i+1,i)</code>: <code>E<sub>i</sub> v_(i+1) = v<sub>i</sub></code> and <code>F<sub>i</sub> v<sub>i</sub> = v_(i+1)</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd><code>q² ≠ 1</code> is assumed, as the presentation divides by <code>q - q⁻¹</code>; indices start at 0.</dd></dl><details><summary>Lean code <span class="count">82 lines</span></summary><pre><code>noncomputable def glVectorRep (q : kˣ) (N : ℕ) (hq : q ^ 2 ≠ 1) :
+    Uq k q (glLattice N) →ₐ[k] Module.End k (Fin N → k) :=
+  Matrix.toLinAlgEquiv'.toAlgHom.comp &lt;| Uq.lift (R := glLattice N) (B := Matrix (Fin N) (Fin N) k)
+    (fun i =&gt; single (⟨i, by have := i.isLt; omega⟩ : Fin N) ⟨i + 1, by have := i.isLt; omega⟩ 1)
+    (fun i =&gt; single (⟨i + 1, by have := i.isLt; omega⟩ : Fin N) ⟨i, by have := i.isLt; omega⟩ 1)
+    (fun μ =&gt; diagonal fun a =&gt; ((q ^ μ a : kˣ) : k))
+    (by simp)
+    (fun μ ν =&gt; by simp [diagonal_mul_diagonal, zpow_add])
+    (fun μ i =&gt; by
+      ext a b
+      simp only [diagonal_mul, mul_diagonal, single_apply, Matrix.smul_apply, smul_eq_mul]
+      split_ifs with h
+      · obtain ⟨rfl, rfl⟩ := h
+        rw [mul_one, one_mul, ← Units.val_mul, ← zpow_add]
+        simp [glLattice]
+      · simp)
+    (fun μ i =&gt; by
+      ext a b
+      simp only [diagonal_mul, mul_diagonal, single_apply, Matrix.smul_apply, smul_eq_mul]
+      split_ifs with h
+      · obtain ⟨rfl, rfl⟩ := h
+        rw [mul_one, one_mul, ← Units.val_mul, ← zpow_add]
+        simp [glLattice]
+      · simp)
+    (fun i =&gt; by
+      have hne : (q : k) - ((q⁻¹ : kˣ) : k) ≠ 0 := fun e =&gt; hq &lt;| by
+        rw [pow_two, ← eq_inv_iff_mul_eq_one]
+        exact Units.ext (sub_eq_zero.1 e)
+      rw [single_mul_single_same, single_mul_single_same, one_mul]
+      ext a b
+      rcases eq_or_ne a b with rfl | h
+      · have hr : (glLattice N).root i a =
+            (Pi.single (⟨i, by have := i.isLt; omega⟩ : Fin N) 1 : Fin N → ℤ) a -
+            (Pi.single (⟨i + 1, by have := i.isLt; omega⟩ : Fin N) 1 : Fin N → ℤ) a := rfl
+        rw [Matrix.sub_apply, Matrix.smul_apply, Matrix.sub_apply, diagonal_apply_eq,
+          diagonal_apply_eq, Pi.neg_apply, hr]
+        simp only [glCartan, CartanDatum.typeA, CartanDatum.ofSymm, smul_eq_mul, single_apply, and_self,
+          pow_one, Pi.single_apply, Fin.ext_iff]
+        rw [Units.val_inv_eq_inv_val] at hne
+        split_ifs &lt;;&gt;
+          first
+            | omega
+            | (simp [hne]; done)
+            | (simp; rw [← neg_sub (q : k), mul_neg, inv_mul_cancel₀ hne])
+      · simp only [Matrix.sub_apply, Matrix.smul_apply, diagonal_apply_ne _ h, sub_zero, smul_zero,
+          single_apply]
+        rw [if_neg fun e =&gt; h (e.1.symm.trans e.2), if_neg fun e =&gt; h (e.1.symm.trans e.2),
+          sub_zero])
+    (fun i j hij =&gt; by
+      have : i.val ≠ j.val := fun h =&gt; hij (Fin.ext h)
+      rw [single_mul_single_of_ne _ _ _ _ (by simpa [Fin.ext_iff] using this),
+        single_mul_single_of_ne _ _ _ _ (by simpa [Fin.ext_iff] using this.symm)])
+    (fun i j hij =&gt; by
+      have hv : i.val ≠ j.val := fun h =&gt; hij (Fin.ext h)
+      rw [qSerre]
+      refine Finset.sum_eq_zero fun l hl =&gt; ?_
+      simp only [Finset.mem_range] at hl
+      simp only [glCartan, CartanDatum.typeA, CartanDatum.ofSymm, CartanDatum.serreExp, CartanMatrix.A,
+        Matrix.of_apply, hij, if_false] at hl ⊢
+      split_ifs at hl ⊢ with h
+      · rcases l with _ | _ | _ | l &lt;;&gt; try omega
+        all_goals simp [pow_two, single_mul_single_of_ne, single_apply, Fin.ext_iff]
+        rw [if_neg (by omega)]
+        simp
+      · obtain ⟨h₁, h₂⟩ := not_or.1 h
+        rcases l with _ | _ | l &lt;;&gt; try omega
+        all_goals simp [single_mul_single_of_ne, Fin.ext_iff, h₁, h₂])
+    (fun i j hij =&gt; by
+      have hv : i.val ≠ j.val := fun h =&gt; hij (Fin.ext h)
+      rw [qSerre]
+      refine Finset.sum_eq_zero fun l hl =&gt; ?_
+      simp only [Finset.mem_range] at hl
+      simp only [glCartan, CartanDatum.typeA, CartanDatum.ofSymm, CartanDatum.serreExp, CartanMatrix.A,
+        Matrix.of_apply, hij, if_false] at hl ⊢
+      split_ifs at hl ⊢ with h
+      · rcases l with _ | _ | _ | l &lt;;&gt; try omega
+        all_goals simp [pow_two, single_mul_single_of_ne, single_apply, Fin.ext_iff]
+        rw [if_neg (by omega)]
+        simp
+      · obtain ⟨h₁, h₂⟩ := not_or.1 h
+        rcases l with _ | _ | l &lt;;&gt; try omega
+        all_goals simp [single_mul_single_of_ne, Fin.ext_iff, Ne.symm h₁, Ne.symm h₂])</code></pre></details><details><summary>In English</summary><p>Arguments: - a field k (implicit, with its field structure as an instance argument); - a unit q of k; - a natural number N; - a hypothesis that q² ≠ 1. The value is a k-algebra homomorphism into the k-algebra of k-linear endomorphisms of k<sup>N</sup> (the functions {0, …, N−1} → k). Its source is <a href="../d/Canon.QuantumGroup.Basic.html#QuantumGroup.Uq"><code>QuantumGroup.Uq</code></a> k q (<a href="../d/Canon.QuantumGroup.GlVector.html#QuantumGroup.glLattice"><code>QuantumGroup.glLattice</code></a> N). That source carries the ring and k-algebra structure of the quotient of the free k-algebra on generators E<sub>i</sub>, F<sub>i</sub> (i in {0, …, N−2}) and K<sub>μ</sub> (μ in ℤ<sup>N</sup>) by the relations of <a href="../d/Canon.QuantumGroup.Basic.html#QuantumGroup.Uq"><code>QuantumGroup.Uq</code></a>. The map is built as a composite of two maps. 1. First, a k-algebra map into the N×N matrices over k. It is produced by the universal lifting helper: it is the map from the quotient induced by the free-algebra map that sends</p><ul><li>E<sub>i</sub> to the elementary matrix with 1 in row i, column i+1 and 0 elsewhere;</li><li>F<sub>i</sub> to the elementary matrix with 1 in row i+1, column i;</li><li>K<sub>μ</sub> to the diagonal matrix whose (a,a) entry is q<sup>μ(a)</sup>, an integer power of the unit q.</li><li class="n">2. Then, the standard k-algebra isomorphism from matrices to linear endomorphisms. It sends a matrix M to v ↦ Mv, that is, (Mv)(a) = Σ<sub>b</sub> M(a,b) v(b).</li></ul><p>To use the lifting helper, the definition proves that these matrices satisfy the following. In the list, pairing<sub>i</sub>(μ) = μ(i) − μ(i+1), root(i) = e<sub>i</sub> − e<sub>i+1</sub>, and d and a come from <a href="../d/Canon.QuantumGroup.GlCartan.html#QuantumGroup.glCartan"><code>QuantumGroup.glCartan</code></a> N. - K<sub>0</sub> = 1. - K<sub>μ</sub> K<sub>ν</sub> = K<sub>μ+ν</sub>. - K<sub>μ</sub> E<sub>i</sub> = q<sup>pairing<sub>i</sub>(μ)</sup> E<sub>i</sub> K<sub>μ</sub>. - K<sub>μ</sub> F<sub>i</sub> = q<sup>−pairing<sub>i</sub>(μ)</sup> F<sub>i</sub> K<sub>μ</sub>. - E<sub>i</sub> F<sub>i</sub> − F<sub>i</sub> E<sub>i</sub> = (q<sup>d(i)</sup> − (q<sup>d(i)</sup>)<sup>-1</sup>)<sup>-1</sup> · (K<sub>root(i)</sub> − K<sub>−root(i)</sub>). The inverse is the field inverse, which by convention sends 0 to 0.</p><ul><li>E<sub>i</sub> F<sub>j</sub> = F<sub>j</sub> E<sub>i</sub> for i ≠ j. - For i ≠ j, the q-Serre expression qSerre(q<sup>d(i)</sup>, n, E<sub>i</sub>, E<sub>j</sub>) = 0, and the same for the F's. Here n = max(0, 1 − a(i,j)), and qSerre(v, n, x, y) = Σ<sub>l=0</sub><sup>n</sup> (−1)<sup>l</sup> · <a href="../d/Canon.QuantumGroup.QNumber.html#QuantumGroup.qBinomial"><code>QuantumGroup.qBinomial</code></a>(v, n, l) · x<sup>n−l</sup> y x<sup>l</sup>. The hypothesis q² ≠ 1 is used only in these proofs, to get q − q<sup>-1</sup> ≠ 0 in the commutator relation. What a reader might expect and the Lean does not state or require: - No claim of irreducibility, faithfulness or uniqueness is made. - Indices run from 0. - E<sub>i</sub> maps basis vector e<sub>i+1</sub> to e<sub>i</sub>, and F<sub>i</sub> maps e<sub>i</sub> to e<sub>i+1</sub>. - K<sub>μ</sub> acts on e<sub>a</sub> by q<sup>μ(a)</sup>. - N may be 0 or 1. Then there are no E<sub>i</sub> or F<sub>i</sub>, and the target is the endomorphisms of k<sup>0</sup> or k<sup>1</sup>.</li><li>q is not required to avoid roots of unity; only q² ≠ 1 is assumed.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.QuantumGroup.SchurWeyl.Statements.html#QuantumGroup.hecke_gl_commute">Commuting actions of U<sub>q</sub>(gl<sub>N</sub>) and the Hecke algebra on (C<sup>N</sup>)<sup>⊗n</sup> (quantum Schur–Weyl commutation)</a> <code>QuantumGroup.hecke_gl_commute</code></li><li><a href="../d/Canon.QuantumGroup.SchurWeyl.Statements.html#QuantumGroup.hecke_gl_double_centralizer">Quantum Schur–Weyl duality: double centralizer for U<sub>q</sub>(gl<sub>N</sub>) and the Hecke algebra on (C<sup>N</sup>)<sup>⊗n</sup></a> <code>QuantumGroup.hecke_gl_double_centralizer</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/schur-weyl-jimbo.html">Jimbo's quantum Schur–Weyl duality for U<sub>q</sub>(gl<sub>N</sub>) and Hecke algebras</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

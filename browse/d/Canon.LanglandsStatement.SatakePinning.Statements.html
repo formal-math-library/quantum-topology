@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.LanglandsStatement.SatakePinning.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.LanglandsStatement.SatakePinning.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/LanglandsStatement/SatakePinning/Statements.lean">Lean file</a></p><section id="LanglandsStatement.geometricSatake_pinning"><h2>geometric Satake equivalence with the pinned dual group</h2><p class="lean">statement <code>LanglandsStatement.geometricSatake_pinning</code></p><p><b>Geometric Satake with the pinned dual group.</b> Let <code>G = Spec H</code> be a connected reductive group over an algebraically closed field <code>k</code> of characteristic zero, <code>P</code> its Borel subgroup and maximal torus (completed to a pinning, of which nothing else enters), and <code>(Spec Hd, Pd)</code> a pinned group dual to it, with <code>e</code> the sum of its pinning vectors. The affine Grassmannian can be realised in lattice ambient varieties by a family <code>ρ</code> with the adjoint representation in some place <code>j</code>; for any such, the direct images along the inclusions of the levels are exact and have fundamental classes, and for every family <code>γ</code> of them, with <code>H</code> the cohomology, <code>F<sub>l</sub></code> its part of weight <code>l</code> and <code>c</code> the action of the Chern class of the <code>j</code>-th determinant line, there are a monoidal structure whose product is convolution, a symmetry of it and a monoidal structure on <code>H</code> adding weights and respecting the plain symmetry of vector spaces, such that:</p><ul><li>there are a symmetric monoidal linear equivalence <code>S</code> from the representations of <code>Spec Hd</code> and a monoidal isomorphism <code>β</code> from <code>H ∘ S</code> to the forgetful functor, taking each <code>F<sub>l</sub></code> to the <code>l</code>-weight space and <code>c</code> to the action of <code>e</code>;</li><li>this <code>S</code> sends the irreducible representation of highest weight <code>l</code> to <code>IC_l</code>;</li><li>a primitive class of degree two on the affine Grassmannian acts as <code>c</code> and has the image <code>e</code>;</li><li>every class on the affine Grassmannian acts on <code>H</code>, and through <code>(S, β)</code> each primitive one has an image in the Lie algebra of <code>Spec Hd</code>; this map from the primitive part of the cohomology ring, a finite sum of classes of several degrees going to the sum of the images, is injective and its image is the centraliser of <code>e</code>;</li><li>two such pairs <code>(S, β)</code> are related by exactly one monoidal isomorphism compatible with <code>β</code>.</li></ul><dl><dt>See more</dt><dd><a href="../s/zhu-intro-affine-grassmannians.html">Zhu (2017)</a> p.71</dd><dt>First proved or stated (we believe)</dt><dd>Ginzburg (1995), Perverse sheaves on a loop group and Langlands' duality; Mirković–Vilonen (2007), Geometric Langlands duality and representations of algebraic groups over commutative rings.</dd><dt>Convention</dt><dd>Gr is a lattice model by any family with the adjoint representation, H and c go by any fundamental classes, both shown to exist; convolution with its associativity is shown to be a monoidal structure; of the pinning of G only B and T enter.</dd><dt>Catalogue</dt><dd>qt-thm-w-gl-geometric-satake-with-pinning</dd></dl><details><summary>Lean code <span class="count">68 lines</span></summary><pre><code>theorem geometricSatake_pinning {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
+    {H : Type u} [CommRing H] [HopfAlgebra k H] (hG : HopfAlgebra.IsReductive k H)
+    [ConnectedSpace (PrimeSpectrum H)]
+    {X : Type u} [AddCommGroup X] [Module.Free ℤ X] [Module.Finite ℤ X]
+    (P : HopfAlgebra.Pinning k H X)
+    {Hd : Type u} [CommRing Hd] [HopfAlgebra k Hd] (hGd : HopfAlgebra.IsReductive k Hd)
+    [ConnectedSpace (PrimeSpectrum Hd)]
+    (Pd : HopfAlgebra.Pinning k Hd (Module.Dual ℤ X)) (hdual : P.IsDual Pd) :
+    (∃ (ρ : MatrixRealisation k H) (j : Fin ρ.count), ρ.IsAdjointRepresentation j) ∧
+    ∀ (ρ : MatrixRealisation k H) (j : Fin ρ.count), ρ.IsAdjointRepresentation j →
+    letI := fun n =&gt;
+      SheafOfModules.hasExt.{u} (differentialOperatorSheaf (ρ.latticeAmbient n k))
+    ∃ (_ : ∀ n, PreservesFiniteLimits (pushforwardDModule (ρ.ambientInclusion n k)))
+      (_ : ∀ n, PreservesFiniteColimits (pushforwardDModule (ρ.ambientInclusion n k))),
+    (∀ n, ∃ (e : ℕ) (γ : Abelian.Ext (DModule.structureSheaf (ρ.latticeAmbient (n + 1) k)).obj
+        ((pushforwardDModule (ρ.ambientInclusion n k)).obj
+          (DModule.structureSheaf (ρ.latticeAmbient n k)).obj) e),
+      IsFundamentalClass γ) ∧
+    ∀ (d : ℕ → ℕ) (γ : ∀ n, Abelian.Ext (DModule.structureSheaf (ρ.latticeAmbient (n + 1) k)).obj
+        ((pushforwardDModule (ρ.ambientInclusion n k)).obj
+          (DModule.structureSheaf (ρ.latticeAmbient n k)).obj) (d n)),
+      (∀ n, IsFundamentalClass (γ n)) →
+    let B := P.toBorelTorus
+    ∃ (hc : ρ.CommutesWithCup γ (fun n =&gt; ρ.determinantClass j n))
+      (M : MonoidalCategory (ρ.SatakeCategory B))
+      (_ : SymmetricCategory (ρ.SatakeCategory B))
+      (_ : (ρ.cohomology B γ).Braided)
+      (wt : (ρ.cohomology B γ).Grading (X →+ ℤ)),
+      (∃ _ : MonoidalPreadditive (ρ.SatakeCategory B),
+        MonoidalLinear k (ρ.SatakeCategory B)) ∧
+      ρ.IsConvolutionProduct B (fun A A' =&gt; A ⊗ A') ∧
+      (∀ A l, wt.part A l = ρ.cohomologyWeightPart B γ A l) ∧ wt.IsMonoidal ∧
+      let IsPair := IsPinnedEquivalence (ρ.cohomology B γ)
+        (fun A (l : Module.Dual ℤ X) =&gt; wt.part A l.toAddMonoidHom)
+        (ρ.cohomologyCupMap B hc) Pd.torus Pd.principalNilpotent
+      (∃ (S : FDComod k Hd ⥤ ρ.SatakeCategory B) (_ : S.Braided)
+          (β : S ⋙ ρ.cohomology B γ ≅ FDComod.forgetModule),
+        IsPair S β ∧
+        (∀ l : Module.Dual ℤ X, P.IsDominant l.toAddMonoidHom → ∀ V : FDComod k Hd,
+          Simple V → Pd.IsHighestWeight V l →
+            ρ.IsIntersectionCohomologySystem B l.toAddMonoidHom (S.obj V)) ∧
+        (∃ x : SatakeTheory.LevelClasses ρ 2,
+          SatakeTheory.IsPrimitiveClass ρ γ B x ∧
+            SatakeTheory.IsActionOf ρ γ B x (ρ.cohomologyCupMap B hc) ∧
+            SatakeTheory.IsLieAlgebraImage ρ γ B S β x Pd.principalNilpotent) ∧
+        (∀ (a : ℕ), ∀ x ∈ SatakeTheory.grassmannianCohomology ρ γ a,
+          ∃ η, SatakeTheory.IsActionOf ρ γ B x η) ∧
+        (∀ (a : ℕ) (x : SatakeTheory.LevelClasses ρ a),
+          SatakeTheory.IsPrimitiveClass ρ γ B x →
+            ∃ ξ, SatakeTheory.IsLieAlgebraImage ρ γ B S β x ξ) ∧
+        (∀ (s : Finset ℕ) (x : ∀ a, SatakeTheory.LevelClasses ρ a)
+            (ξ : ℕ → HopfAlgebra.PointDerivation k Hd),
+          (∀ a ∈ s, SatakeTheory.IsPrimitiveClass ρ γ B (x a) ∧
+            SatakeTheory.IsLieAlgebraImage ρ γ B S β (x a) (ξ a)) →
+          ∑ a ∈ s, ξ a = 0 → ∀ a ∈ s, x a = 0) ∧
+        ∀ ζ : HopfAlgebra.PointDerivation k Hd, ⁅ζ, Pd.principalNilpotent⁆ = 0 ↔
+          ∃ (s : Finset ℕ) (x : ∀ a, SatakeTheory.LevelClasses ρ a)
+            (ξ : ℕ → HopfAlgebra.PointDerivation k Hd),
+            (∀ a ∈ s, SatakeTheory.IsPrimitiveClass ρ γ B (x a) ∧
+              SatakeTheory.IsLieAlgebraImage ρ γ B S β (x a) (ξ a)) ∧
+            ζ = ∑ a ∈ s, ξ a) ∧
+      ∀ (S S' : FDComod k Hd ⥤ ρ.SatakeCategory B) [S.Braided] [S'.Braided]
+        (β : S ⋙ ρ.cohomology B γ ≅ FDComod.forgetModule)
+        (β' : S' ⋙ ρ.cohomology B γ ≅ FDComod.forgetModule),
+        IsPair S β → IsPair S' β' →
+          ∃! θ : S ≅ S', θ.hom.IsMonoidal ∧
+            Functor.whiskerRight θ.hom (ρ.cohomology B γ) ≫ β'.hom = β.hom :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be an algebraically closed field of characteristic zero. Let H and Hd be commutative Hopf algebras over k that are reductive in the sense of <a href="../d/Canon.RingTheory.HopfAlgebra.Radical.html#HopfAlgebra.IsReductive"><code>HopfAlgebra.IsReductive</code></a> and have connected prime spectra. Let X be a free abelian group of finite rank. Let P be a pinning of H with lattice X, and let Pd be a pinning of Hd with lattice the integral dual of X, such that P and Pd are dual in the sense of <code>IsDual</code>. Write B for the Borel subgroup and torus data <code>P.toBorelTorus</code>, and e for the principal nilpotent of Pd. Then the following two assertions hold.</p><p>First, there are a matrix realisation ρ of H and an index j such that the j-th representation of ρ is an adjoint representation, in the sense of <code>IsAdjointRepresentation</code>.</p><p>Second, let ρ and j be any such realisation and index. For every natural number n, the D-module pushforward along the ambient inclusion from level n to level n + 1 preserves finite limits and finite colimits. For every n there is also a fundamental class, in the sense of <code>IsFundamentalClass</code>, in an Ext group of some degree from the structure sheaf D-module at level n + 1 to the pushforward of the one at level n.</p><p>Moreover, let γ be any family of such fundamental classes, one for each n, with any degrees d(n). Then the j-th determinant classes satisfy <code>CommutesWithCup</code> for γ. Write F for the cohomology functor <code>ρ.cohomology B γ</code> on the Satake category <code>ρ.SatakeCategory B</code>, and c for the resulting cup map <code>cohomologyCupMap</code> on F. There exist a monoidal structure on the Satake category, a symmetry of it, a braided monoidal structure on F, and a grading of F by the additive maps from X to the integers, with all of the following properties.</p><ul><li class="n">(1) The monoidal structure is preadditive and k-linear, and its tensor product is a convolution product in the sense of <code>IsConvolutionProduct</code>. The graded parts of F are the parts given by <code>cohomologyWeightPart</code>, and the grading is monoidal.</li></ul><ul><li class="n">(2) There are a functor S from the category <code>FDComod k Hd</code> of finite-dimensional Hd-comodules to the Satake category, a braided monoidal structure on S, and an isomorphism β from S followed by F to the forgetful functor to k-modules, such that the following hold.</li><li class="n">(a) The pair (S, β) satisfies <code>IsPinnedEquivalence</code> for F, its graded parts indexed by the integral dual of X, the map c, the torus of Pd and e.</li><li class="n">(b) For every l in the integral dual of X that is dominant for P, and every simple comodule V with highest weight l for Pd, the object S(V) is an intersection cohomology system for l, in the sense of <code>IsIntersectionCohomologySystem</code>.</li><li class="n">(c) There is a family of level classes of degree 2 that is primitive in the sense of <a href="../d/Canon.SatakeTheory.GrassmannianClass.html#SatakeTheory.IsPrimitiveClass"><code>SatakeTheory.IsPrimitiveClass</code></a>, has action c on F, and has Lie algebra image e through (S, β). Here and below, actions are in the sense of <a href="../d/Canon.SatakeTheory.GrassmannianClass.html#SatakeTheory.IsActionOf"><code>SatakeTheory.IsActionOf</code></a> and Lie algebra images are in the sense of <a href="../d/Canon.SatakeTheory.GrassmannianClass.html#SatakeTheory.IsLieAlgebraImage"><code>SatakeTheory.IsLieAlgebraImage</code></a>.</li><li class="n">(d) For every degree a, every element of <code>SatakeTheory.grassmannianCohomology ρ γ a</code> has some action on F.</li><li class="n">(e) Every primitive class of any degree has some Lie algebra image through (S, β), which is a point derivation of Hd.</li><li class="n">(f) Take a finite set of degrees, and for each degree in it a primitive class with a Lie algebra image. If the sum of these images is zero, then all of these classes are zero.</li><li class="n">(g) A point derivation of Hd has zero bracket with e if and only if it is a finite sum of Lie algebra images of primitive classes, with one class for each degree in some finite set of degrees.</li></ul><ul><li class="n">(3) Let S and S' be any two functors from <code>FDComod k Hd</code> to the Satake category with braided monoidal structures, and let β and β' be isomorphisms from their composites with F to the forgetful functor. Suppose that (S, β) and (S', β') both satisfy the condition in (a). Then there is exactly one isomorphism θ from S to S' that is monoidal and for which applying F to θ and then composing with β' gives β.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

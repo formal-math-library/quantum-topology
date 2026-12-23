@@ -1,0 +1,6 @@
+import Canon.AlgebraicGeometry.HodgeStructure.DeligneTorus
+import Canon.AlgebraicGeometry.HodgeStructure.DeligneTorus.Sanity
+
+namespace NT.Witnesses.AlgebraicGeometry.HodgeStructure.DeligneTorus
+
+end NT.Witnesses.AlgebraicGeometry.HodgeStructure.DeligneTorus

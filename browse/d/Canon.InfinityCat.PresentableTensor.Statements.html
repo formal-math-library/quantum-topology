@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.InfinityCat.PresentableTensor.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.InfinityCat.PresentableTensor.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/InfinityCat/PresentableTensor/Statements.lean">Lean file</a></p><section id="InfinityCat.presentableCategories_tensorProduct"><h2>tensor product and internal hom of presentable infinity-categories</h2><p class="lean">statement <code>InfinityCat.presentableCategories_tensorProduct</code></p><p><b>The tensor product of presentable infinity-categories.</b>  The operad of presentable infinity-categories is a symmetric monoidal infinity-category, with unit the spaces, as the nullary operation at the point.  For presentable <code>C</code>, <code>D</code> there are functors <code>P C D : C × D ⟶ RFun(Cᵒᵖ, D)</code> that exhibit <code>RFun(Cᵒᵖ, D)</code>, which is presentable, as the tensor product, and under which, for colimit-preserving <code>F</code>, <code>G</code>, the colimit-preserving <code>T = F ⊗ G</code> exists and is left adjoint to <code>h ↦ Gᴿ ∘ h ∘ Fᵒᵖ</code> for every right adjoint <code>Gᴿ</code> of <code>G</code>, of which there is one.  The functors <code>Fun<sup>L</sup>(C, D)</code> form a presentable infinity-category that is an exponential of <code>D</code> by <code>C</code>: composing with evaluation identifies the space of colimit-preserving functors <code>A ⟶ Fun<sup>L</sup>(C, D)</code> with the space of binary operations <code>C × A ⟶ D</code>.</p><dl><dt>See more</dt><dd><a href="../s/lurie-ha.html">Lurie (2017)</a> p.712; <a href="../s/lurie-ha.html">Lurie (2017)</a> p.714; <a href="../s/lurie-ha.html">Lurie (2017)</a> p.715</dd><dt>Catalogue</dt><dd>qt-thm-w-gl-tensor-product-of-presentable-categories</dd><dt>First proved or stated (we believe)</dt><dd>Lurie (2007), Derived Algebraic Geometry II: Noncommutative Algebra; Lurie (2007), Derived Algebraic Geometry III: Commutative Algebra.</dd></dl><details><summary>Lean code <span class="count">54 lines</span></summary><pre><code>theorem presentableCategories_tensorProduct :
+    IsSymmetricMonoidal PrLTensor.proj.{w, w + 1} ∧
+    (∃ (_ : SSet.Quasicategory SSet.infinityCategoryOfSpaces.{w})
+      (hS : IsPresentable.{w} SSet.infinityCategoryOfSpaces.{w}),
+      IsCoCartesianEdge PrLTensor.proj.{w, w + 1}
+        (PrLTensor.objectEdge hS SSet.kanComplexNerve.point.{w})) ∧
+    (∃ P : ∀ (C D : SSet.{w + 1}) [C.Quasicategory] [D.Quasicategory],
+        IsPresentable.{w} C → IsPresentable.{w} D →
+          (C ⊗ D ⟶ (rightAdjointFunctors C.op D : SSet.{w + 1})),
+      (∀ (C D : SSet.{w + 1}) [C.Quasicategory] [D.Quasicategory]
+          (hC : IsPresentable.{w} C) (hD : IsPresentable.{w} D),
+        ∃ (_ : SSet.Quasicategory (rightAdjointFunctors C.op D : SSet.{w + 1}))
+          (hR : IsPresentable.{w} (rightAdjointFunctors C.op D : SSet.{w + 1}))
+          (hP : homEquiv' (C ⊗ D) (rightAdjointFunctors C.op D : SSet.{w + 1}) (P C D hC hD) ∈
+            (biCocontinuousFunctors.{w} C D
+              (rightAdjointFunctors C.op D : SSet.{w + 1})).obj (op ⦋0⦌)),
+          IsCoCartesianEdge PrLTensor.proj
+            (PrLTensor.bilinearEdge hC hD hR (P C D hC hD) hP)) ∧
+      ∀ (C D C' D' : SSet.{w + 1}) [C.Quasicategory] [D.Quasicategory] [C'.Quasicategory]
+          [D'.Quasicategory] (hC : IsPresentable.{w} C) (hD : IsPresentable.{w} D)
+          (hC' : IsPresentable.{w} C') (hD' : IsPresentable.{w} D') (F : C ⟶ C') (G : D ⟶ D'),
+        SSet.PreservesSmallColimits.{w} F → SSet.PreservesSmallColimits.{w} G →
+          (∃ GR : D' ⟶ D, IsLeftAdjoint G GR) ∧
+          (∃ T : (rightAdjointFunctors C.op D : SSet.{w + 1}) ⟶
+              (rightAdjointFunctors C'.op D' : SSet.{w + 1}),
+            SSet.PreservesSmallColimits.{w} T ∧
+              AreEquivalentFunctors ((F ⊗ₘ G) ≫ P C' D' hC' hD') (P C D hC hD ≫ T)) ∧
+          ∀ T : (rightAdjointFunctors C.op D : SSet.{w + 1}) ⟶
+              (rightAdjointFunctors C'.op D' : SSet.{w + 1}),
+            SSet.PreservesSmallColimits.{w} T →
+            AreEquivalentFunctors ((F ⊗ₘ G) ≫ P C' D' hC' hD') (P C D hC hD ≫ T) →
+            ∀ GR : D' ⟶ D, IsLeftAdjoint G GR →
+              ∃ R : (rightAdjointFunctors C'.op D' : SSet.{w + 1}) ⟶
+                  (rightAdjointFunctors C.op D : SSet.{w + 1}),
+                R ≫ (rightAdjointFunctors C.op D).ι =
+                    (rightAdjointFunctors C'.op D').ι ≫ (ihom C'.op).map GR ≫
+                      (MonoidalClosed.pre (SSet.opFunctor.map F)).app D ∧
+                  IsLeftAdjoint T R) ∧
+    ∀ (C D : SSet.{w + 1}) [C.Quasicategory] [D.Quasicategory],
+      IsPresentable.{w} C → IsPresentable.{w} D →
+        (∃ _ : SSet.Quasicategory (cocontinuousFunctors.{w} C D : SSet.{w + 1}),
+          IsPresentable.{w} (cocontinuousFunctors.{w} C D : SSet.{w + 1})) ∧
+        ∀ (A : SSet.{w + 1}) [A.Quasicategory], IsPresentable.{w} A →
+          ∃ Φ : ((core ((ihom A).obj (cocontinuousFunctors.{w} C D : SSet.{w + 1})) ⊓
+                cocontinuousFunctors.{w} A (cocontinuousFunctors.{w} C D : SSet.{w + 1}) :
+                  Subcomplex _) : SSet.{w + 1}) ⟶
+              ((core ((ihom (C ⊗ A)).obj D) ⊓ biCocontinuousFunctors.{w} C A D :
+                Subcomplex _) : SSet.{w + 1}),
+            Φ ≫ Subcomplex.ι _ =
+                Subcomplex.ι _ ≫ (ihom A).map (cocontinuousFunctors.{w} C D).ι ≫
+                  MonoidalClosed.curry ((α_ C A _).hom ≫ (C ◁ (ihom.ev A).app _) ≫
+                    (ihom.ev C).app D) ∧
+              InfinityFoundations.IsHomotopyEquivalence Φ :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Fix a universe w. Small means w-small, and the quasicategories C, D, C', D' and A below are simplicial sets in <code>SSet.{w + 1}</code>. Presentable means <code>IsPresentable.{w}</code>. The theorem asserts the conjunction of the following four statements. First, the map <code>PrLTensor.proj</code> satisfies <code>IsSymmetricMonoidal</code>. Second, <a href="../d/Canon.AlgebraicTopology.SimplicialCategory.Spaces.html#SSet.infinityCategoryOfSpaces"><code>SSet.infinityCategoryOfSpaces</code></a> is a quasicategory and is presentable, and the edge given by <code>PrLTensor.objectEdge</code> at its point <a href="../d/Canon.AlgebraicTopology.Quasicategory.GeometricRealization.html#SSet.kanComplexNerve.point"><code>SSet.kanComplexNerve.point</code></a> is coCartesian for <code>PrLTensor.proj</code>. Third, there is a single family P that assigns to all presentable quasicategories C and D a map P(C, D) from the product of C and D to <code>rightAdjointFunctors C.op D</code>, with the following two properties. (a) For all presentable quasicategories C and D, the simplicial set <code>rightAdjointFunctors C.op D</code> is a quasicategory and is presentable. Moreover, P(C, D) corresponds to a vertex of <code>biCocontinuousFunctors C D (rightAdjointFunctors C.op D)</code>, and the edge that <code>PrLTensor.bilinearEdge</code> associates to P(C, D) is coCartesian for <code>PrLTensor.proj</code>. (b) Let C, D, C' and D' be presentable quasicategories, and let F from C to C' and G from D to D' be maps that preserve small colimits. Then G has a right adjoint from D' to D. There is also a map T from <code>rightAdjointFunctors C.op D</code> to <code>rightAdjointFunctors C&#x27;.op D&#x27;</code> that preserves small colimits and for which the product of F and G followed by P(C', D') is equivalent, as a functor, to P(C, D) followed by T. Furthermore, for every map T with these two properties and every right adjoint GR of G, there is a map R from <code>rightAdjointFunctors C&#x27;.op D&#x27;</code> to <code>rightAdjointFunctors C.op D</code> such that T is left adjoint to R and R is given by sending h to the composite of the opposite of F, then h, then GR. This description of R is a strict equality of maps after including <code>rightAdjointFunctors C.op D</code> into the simplicial set of all functors from the opposite of C to D. Fourth, for all presentable quasicategories C and D, the simplicial set <code>cocontinuousFunctors C D</code> is a quasicategory and is presentable, and the following holds for every presentable quasicategory A. There is a map Phi that is a homotopy equivalence in the sense of <a href="../d/Canon.InfinityFoundations.HomotopyEquivalence.html#InfinityFoundations.IsHomotopyEquivalence"><code>InfinityFoundations.IsHomotopyEquivalence</code></a>. Its source is the intersection of the core of the simplicial set of functors from A to <code>cocontinuousFunctors C D</code> with <code>cocontinuousFunctors A (cocontinuousFunctors C D)</code>. Its target is the intersection of the core of the simplicial set of functors from the product of C and A to D with <code>biCocontinuousFunctors C A D</code>. After inclusion into the simplicial set of all functors from the product of C and A to D, Phi is strictly equal to the map induced by evaluation, which sends h to the functor taking (c, a) to h(a)(c).</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

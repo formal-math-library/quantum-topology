@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Algebra.PDG.Tensor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Algebra.PDG.Tensor</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Algebra/PDG/Tensor.lean">Lean file</a></p><section id="PDG.Alg.tensor"><h2>Tensor product of two p-DG algebras over k (no Koszul signs)</h2><p class="lean">definition <code>PDG.Alg.tensor</code></p><p>The tensor product of two p-DG algebras: the algebra <code>A ⊗ B</code> with the total grading and the differential <code>∂ (a ⊗ b) = ∂ a ⊗ b + a ⊗ ∂ b</code>.</p><dl><dt>See more</dt><dd><a href="../s/khovanov-qi-approach-categorification-some.html">Khovanov, Qi (2012)</a> p.20</dd></dl><details><summary>Lean code <span class="count">34 lines</span></summary><pre><code>def Alg.tensor (A B : Alg k p δ) : Alg k p δ where
+  carrier := A.carrier ⊗[k] B.carrier
+  grading := Submodule.tensorGrading A.grading B.grading
+  d := TensorProduct.map A.d LinearMap.id + TensorProduct.map LinearMap.id B.d
+  isPDGAlgebra :=
+    { graded :=
+        haveI := A.isPDGAlgebra.graded
+        haveI := B.isPDGAlgebra.graded
+        { one_mem := by
+            have h := Submodule.tmul_mem_tensorGrading (P := A.grading) (Q := B.grading)
+              (SetLike.one_mem_graded A.grading) (SetLike.one_mem_graded B.grading)
+            rwa [add_zero] at h
+          mul_mem := fun {i j} x y hx hy =&gt; by
+            refine Submodule.tensorGrading_induction
+              (p := fun x =&gt; x * y ∈ Submodule.tensorGrading A.grading B.grading (i + j))
+              (by simp) (fun a b hab v hv w hw =&gt; ?_)
+              (fun s t hs ht =&gt; by simpa [add_mul] using add_mem hs ht)
+              (fun c t ht =&gt; by simpa using Submodule.smul_mem _ c ht) hx
+            refine Submodule.tensorGrading_induction
+              (p := fun y =&gt; v ⊗ₜ[k] w * y ∈ Submodule.tensorGrading A.grading B.grading (i + j))
+              (by simp) (fun a' b' hab' v' hv' w' hw' =&gt; ?_)
+              (fun s t hs ht =&gt; by simpa [mul_add] using add_mem hs ht)
+              (fun c t ht =&gt; by simpa using Submodule.smul_mem _ c ht) hy
+            rw [Algebra.TensorProduct.tmul_mul_tmul, ← hab, ← hab', add_add_add_comm]
+            exact Submodule.tmul_mem_tensorGrading (SetLike.mul_mem_graded hv hv')
+              (SetLike.mul_mem_graded hw hw') }
+      isInternal := PComplex.isInternal_tensorGrading A.grading A.isPDGAlgebra.isInternal
+        B.isPDGAlgebra.isInternal
+      leibniz := PComplex.tensorDerivation_mul (D := TensorProduct.map A.d LinearMap.id +
+        TensorProduct.map LinearMap.id B.d) A.isPDGAlgebra.leibniz B.isPDGAlgebra.leibniz rfl
+      map_mem := fun _ _ ht =&gt; PComplex.tensorDifferential_mem A.grading
+        A.isPDGAlgebra.map_mem B.isPDGAlgebra.map_mem ht
+      pow_eq_zero := PComplex.tensorDerivation_pow Fact.out (CharP.cast_eq_zero k p)
+        A.isPDGAlgebra.pow_eq_zero B.isPDGAlgebra.pow_eq_zero }</code></pre></details><details><summary>In English</summary><p>Data and assumptions. k is a commutative ring. p is a natural number, with the instance assumption that p is prime. A second instance assumption says k has characteristic p, that is, the natural number n maps to 0 in k exactly when p divides n. δ is an integer. A and B are two objects of <a href="../d/Canon.Algebra.PDG.Module.html#PDG.Alg"><code>PDG.Alg</code></a> k p δ, with the same k, p and δ. A's underlying type carries the ring structure and the k-algebra structure stored in A, and likewise for B. The construction returns a new object of <a href="../d/Canon.Algebra.PDG.Module.html#PDG.Alg"><code>PDG.Alg</code></a> k p δ, built with <code>PDG.Alg.mk</code>. Its fields are as follows.</p><ul><li class="n">(1) Carrier. The tensor product over k of the carrier of A with the carrier of B.</li><li class="n">(2) Ring and k-algebra structure. The standard ones on a tensor product of k-algebras. Multiplication is determined by (a ⊗ b)(a' ⊗ b') = (a a') ⊗ (b b'), extended bilinearly, with no sign depending on degrees. The unit is 1 ⊗ 1.</li><li class="n">(3) Grading. It is indexed by the integers. For each integer x, the degree-x piece is the k-submodule spanned by all pure tensors v ⊗ w such that, for some integers a and b with a + b = x, v lies in the degree-a piece of A's grading and w lies in the degree-b piece of B's grading.</li><li class="n">(4) Differential. The k-linear map d<sub>A</sub> ⊗ id + id ⊗ d<sub>B</sub>. On pure tensors it sends a ⊗ b to d<sub>A</sub>(a) ⊗ b + a ⊗ d<sub>B</sub>(b). There is no sign (-1)<sup>deg a</sup> on the second term.</li><li class="n">(5) Proof obligation. The construction proves that this grading and differential satisfy <a href="../d/Canon.Algebra.PDG.Basic.html#PDG.IsPDGAlgebra"><code>PDG.IsPDGAlgebra</code></a> p δ. The proof has five parts: - The grading is multiplicative and 1 lies in degree 0. - The grading is an internal direct sum decomposition (<code>DirectSum.IsInternal</code>). - The differential satisfies the unsigned Leibniz rule for this product. - The differential sends degree i into degree i + δ. - The p-th power of the differential is 0. The last part uses that p is prime and that p = 0 in k. What is not required or done. The product and the differential carry no Koszul signs. Nothing says the result is graded-commutative. k need not be a field, and no flatness is assumed. The grading group is always the integers. A and B must share the same p and the same δ.</li></ul></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Algebra.PDG.Tensor.html#PDG.Mod.box">External tensor product of p-DG modules (box product), over the tensor algebra</a> <code>PDG.Mod.box</code></li><li><a href="../d/Canon.RingTheory.NilHecke.PDG.Categorification.html#NilHecke.IsJuxtaposition">Juxtaposition (side-by-side strand inclusion) of nilHecke p-DG algebras</a> <code>NilHecke.IsJuxtaposition</code></li></ul></details></section><section id="PDG.Mod.box"><h2>External tensor product of p-DG modules (box product), over the tensor algebra</h2><p class="lean">definition <code>PDG.Mod.box</code></p><p>The external tensor product <code>M ⊠ N</code> of p-DG modules over <code>A</code> and <code>B</code>: the module <code>M ⊗ N</code> over <code>A ⊗ B</code> with the total grading and the differential <code>∂ (m ⊗ n) = ∂ m ⊗ n + m ⊗ ∂ n</code>.</p><dl><dt>See more</dt><dd><a href="../s/khovanov-qi-approach-categorification-some.html">Khovanov, Qi (2012)</a> p.52</dd></dl><details><summary>Lean code <span class="count">55 lines</span></summary><pre><code>def Mod.box (M : Mod A) (N : Mod B) : Mod (Alg.tensor A B) :=
+  letI : _root_.Module (Alg.tensor A B).carrier (M.carrier ⊗[k] N.carrier) :=
+    _root_.Module.compHom _ (Mod.boxAction M N).toRingHom
+  haveI : IsScalarTower k (Alg.tensor A B).carrier (M.carrier ⊗[k] N.carrier) :=
+    ⟨fun r (x : A.carrier ⊗[k] B.carrier) t =&gt; by
+      show Mod.boxAction M N (r • x) t = r • Mod.boxAction M N x t
+      rw [map_smul]; rfl⟩
+  { carrier := M.carrier ⊗[k] N.carrier
+    grading := Submodule.tensorGrading M.grading N.grading
+    d := TensorProduct.map M.d LinearMap.id + TensorProduct.map LinearMap.id N.d
+    isInternal := PComplex.isInternal_tensorGrading M.grading M.isInternal N.isInternal
+    smul_mem := fun i j (x : A.carrier ⊗[k] B.carrier) t hx ht =&gt; by
+      show Mod.boxAction M N x t ∈ _
+      refine Submodule.tensorGrading_induction
+        (p := fun x =&gt; Mod.boxAction M N x t ∈ Submodule.tensorGrading M.grading N.grading (i + j))
+        (by rw [map_zero]; exact zero_mem _) (fun a b hab v hv w hw =&gt; ?_)
+        (fun s t hs ht =&gt; by rw [map_add]; exact add_mem hs ht)
+        (fun c t ht =&gt; by rw [map_smul]; exact Submodule.smul_mem _ c ht) hx
+      refine Submodule.tensorGrading_induction
+        (p := fun t =&gt; Mod.boxAction M N (v ⊗ₜ[k] w) t ∈
+          Submodule.tensorGrading M.grading N.grading (i + j))
+        (by rw [map_zero]; exact zero_mem _) (fun a' b' hab' m hm n hn =&gt; ?_)
+        (fun s t hs ht =&gt; by rw [map_add]; exact add_mem hs ht)
+        (fun c t ht =&gt; by rw [map_smul]; exact Submodule.smul_mem _ c ht) ht
+      rw [Mod.boxAction_tmul, ← hab, ← hab', add_add_add_comm]
+      exact Submodule.tmul_mem_tensorGrading (M.smul_mem hv hm) (N.smul_mem hw hn)
+    map_mem := fun _ _ ht =&gt; PComplex.tensorDifferential_mem M.grading
+      M.map_mem N.map_mem ht
+    leibniz := fun (x : A.carrier ⊗[k] B.carrier) t =&gt; by
+      show TensorProduct.map M.d LinearMap.id (Mod.boxAction M N x t) +
+          TensorProduct.map LinearMap.id N.d (Mod.boxAction M N x t) =
+        Mod.boxAction M N (TensorProduct.map A.d LinearMap.id x +
+          TensorProduct.map LinearMap.id B.d x) t +
+        Mod.boxAction M N x (TensorProduct.map M.d LinearMap.id t +
+          TensorProduct.map LinearMap.id N.d t)
+      induction x using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add x y hx hy =&gt;
+        simp only [map_add, LinearMap.add_apply] at hx hy ⊢
+        rw [add_add_add_comm, hx, hy]; abel
+      | tmul a b =&gt;
+        induction t using TensorProduct.induction_on with
+        | zero =&gt; simp
+        | add s t hs ht =&gt;
+          simp only [map_add] at hs ht ⊢
+          rw [add_add_add_comm, hs, ht]; abel
+        | tmul m n =&gt;
+          show _ = Mod.boxAction M N (A.d a ⊗ₜ[k] b + a ⊗ₜ[k] B.d b) (m ⊗ₜ[k] n) +
+            Mod.boxAction M N (a ⊗ₜ[k] b) (M.d m ⊗ₜ[k] n + m ⊗ₜ[k] N.d n)
+          simp only [map_add, LinearMap.add_apply, Mod.boxAction_tmul, TensorProduct.map_tmul,
+            LinearMap.id_apply, M.leibniz, N.leibniz, TensorProduct.add_tmul,
+            TensorProduct.tmul_add]
+          abel
+    pow_eq_zero := PComplex.tensorDerivation_pow Fact.out (CharP.cast_eq_zero k p)
+      M.pow_eq_zero N.pow_eq_zero }</code></pre></details><details><summary>In English</summary><p>Data and assumptions. k is a commutative ring. p is a natural number, with the instance assumption that p is prime. k has characteristic p. δ is an integer. A and B are objects of <a href="../d/Canon.Algebra.PDG.Module.html#PDG.Alg"><code>PDG.Alg</code></a> k p δ. M is a <a href="../d/Canon.Algebra.PDG.Module.html#PDG.Mod"><code>PDG.Mod</code></a> over A and N is a <a href="../d/Canon.Algebra.PDG.Module.html#PDG.Mod"><code>PDG.Mod</code></a> over B. Each of M and N comes with the following structure: - an additive commutative group structure on its carrier; - a module structure over the carrier of A (resp. B); - a separate k-module structure; - a compatibility (scalar-tower) condition between the k-action and the A-action (resp. B-action).</p><p>The construction returns a <a href="../d/Canon.Algebra.PDG.Module.html#PDG.Mod"><code>PDG.Mod</code></a> over <a href="../d/Canon.Algebra.PDG.Tensor.html#PDG.Alg.tensor"><code>PDG.Alg.tensor</code></a> A B, built with <code>PDG.Mod.mk</code>. Its fields are as follows.</p><ul><li class="n">(1) Carrier. The tensor product over k of the carriers of M and N. It has the standard additive group and the standard k-module structure of a tensor product of k-modules.</li><li class="n">(2) Action of A ⊗<sub>k</sub> B. It comes from the helper k-algebra homomorphism boxAction, from A ⊗<sub>k</sub> B to the k-linear endomorphisms of M ⊗<sub>k</sub> N. This homomorphism sends a ⊗ b to the endomorphism (a·−) ⊗ (b·−). Here a·− is the action of a on M, viewed as a k-linear map, and b·− is the action of b on N. Thus (a ⊗ b)·(m ⊗ n) = (a·m) ⊗ (b·n), with no sign. The module structure over A ⊗<sub>k</sub> B is obtained by restricting the natural action of these endomorphisms along this ring homomorphism.</li><li class="n">(3) Scalar tower. The construction proves that k, A ⊗<sub>k</sub> B and M ⊗<sub>k</sub> N form a scalar tower. That is, (r x)·t = r (x·t) for r in k, x in A ⊗<sub>k</sub> B and t in M ⊗<sub>k</sub> N.</li><li class="n">(4) Grading. It is indexed by the integers. The degree-x piece is the k-span of all pure tensors m ⊗ n such that, for some integers a and b with a + b = x, m lies in degree a of M and n lies in degree b of N.</li><li class="n">(5) Differential. The k-linear map d<sub>M</sub> ⊗ id + id ⊗ d<sub>N</sub>. On pure tensors it sends m ⊗ n to d<sub>M</sub>(m) ⊗ n + m ⊗ d<sub>N</sub>(n), with no sign.</li><li class="n">(6) Module laws. The construction proves the five laws that <code>PDG.Mod.mk</code> requires: - The grading is an internal direct sum (<code>DirectSum.IsInternal</code>). - If x has degree i in the grading of <a href="../d/Canon.Algebra.PDG.Tensor.html#PDG.Alg.tensor"><code>PDG.Alg.tensor</code></a> A B and t has degree j, then x·t has degree i + j.</li><li>The differential sends degree i into degree i + δ. - Unsigned Leibniz rule: d(x·t) = d(x)·t + x·d(t), where d(x) is the differential of <a href="../d/Canon.Algebra.PDG.Tensor.html#PDG.Alg.tensor"><code>PDG.Alg.tensor</code></a> A B.</li><li>The p-th power of d is 0. This uses that p is prime and p = 0 in k. What is not required or done. There are no Koszul signs in the action or in the differential. M and N are not assumed flat or free, and k need not be a field. The grading is always over the integers. A and B must share the same p and the same δ.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

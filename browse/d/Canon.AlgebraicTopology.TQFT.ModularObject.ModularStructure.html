@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure</h1><p class="quiet">10 declarations. <a href="../../library/Canon/AlgebraicTopology/TQFT/ModularObject/ModularStructure.lean">Lean file</a></p><section id="Bordism.tensorPure"><h2>Tensor product functor on pairs of objects</h2><p class="lean">definition <code>Bordism.tensorPure</code></p><p>Tensoring in <code>C</code>, viewed as a functor defined on the pure objects of <code>C ⊠ C</code>. It sends <code>X ⊠ Y</code> to <code>X ⊗ Y</code> and a pure tensor of morphisms <code>f ⊗ g</code> to <code>f ⊗ₘ g</code>. Its source is the product that has not yet been Cauchy completed; what the pair of pants is sent to is <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.tensorLift"><code>tensorLift</code></a>.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>def tensorPure :
+    LinearTensor k C C ⥤ C where
+  obj X := X.fst ⊗ X.snd
+  map {X Y} h := TensorProduct.lift
+    (LinearMap.mk₂ k (fun (f : X.fst ⟶ Y.fst) (g : X.snd ⟶ Y.snd) =&gt; f ⊗ₘ g)
+      (fun _ _ _ =&gt; by
+        simp only [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp,
+          MonoidalCategory.tensorHom_def])
+      (fun _ _ _ =&gt; by
+        simp only [MonoidalLinear.smul_whiskerRight, Linear.smul_comp,
+          MonoidalCategory.tensorHom_def])
+      (fun _ _ _ =&gt; by
+        simp only [MonoidalPreadditive.whiskerLeft_add, Preadditive.comp_add,
+          MonoidalCategory.tensorHom_def])
+      (fun _ _ _ =&gt; by
+        simp only [MonoidalLinear.whiskerLeft_smul, Linear.comp_smul,
+          MonoidalCategory.tensorHom_def])) h
+  map_id X := by
+    simp only [LinearMap.mk₂_apply, TensorProduct.lift.tmul, LinearTensor.id_def]
+    exact Eq.trans (tensorHom_id _ _) (id_whiskerRight _ _)
+  map_comp {X Y Z} f g := by
+    simp only [LinearTensor.comp_def]
+    -- By bilinearity in `(f, g)` the claim reduces to a pair of pure tensors.
+    induction f using TensorProduct.induction_on with
+    | zero =&gt; simp only [Limits.zero_comp, LinearMap.zero_apply, map_zero]
+    | add f₁ f₂ h₁ h₂ =&gt;
+      simp only [Preadditive.add_comp, LinearMap.add_apply, map_add, h₁, h₂]
+    | tmul f₁ f₂ =&gt;
+      induction g using TensorProduct.induction_on with
+      | zero =&gt; simp only [Limits.comp_zero, map_zero]
+      | add g₁ g₂ h₁ h₂ =&gt; simp only [Preadditive.comp_add, map_add, h₁, h₂]
+      | tmul g₁ g₂ =&gt;
+        simp only [tensorHom_comp_tensorHom, LinearTensor.compₗ, LinearMap.mk₂_apply,
+          LinearMap.coe_comp, LinearEquiv.coe_coe, Linear.leftComp_apply, Linear.comp_apply,
+          Function.comp_apply, TensorProduct.curry_apply, TensorProduct.lift.tmul,
+          TensorProduct.map_tmul, TensorProduct.tensorTensorTensorComm_tmul]</code></pre></details><details><summary>In English</summary><p>Arguments. A field k in universe w. A category S with hom-sets in universe w that is preadditive and k-linear. S carries a monoidal structure that is preadditive and k-linear (MonoidalCategory, MonoidalPreadditive, MonoidalLinear k). Cauchy completeness is not assumed. Definition. tensorPure k S is a functor from <a href="../d/Canon.CategoryTheory.Linear.LinearTensor.html#CategoryTheory.LinearTensor"><code>CategoryTheory.LinearTensor</code></a> k S S to S. The source category, from the helpers, is as follows. Its objects are pairs X = (X.fst, X.snd) of objects of S. Its morphisms X → Y are elements of the k-tensor product (X.fst ⟶ Y.fst) ⊗<sub>k</sub> (X.snd ⟶ Y.snd). The identity is 1<sub>X.fst</sub> ⊗ 1<sub>X.snd</sub>. The composite of f : X → Y with g : Y → Z is <a href="../d/Canon.CategoryTheory.Linear.LinearTensor.html#CategoryTheory.LinearTensor.comp%E2%82%97"><code>CategoryTheory.LinearTensor.compₗ</code></a> X Y Z f g, a k-bilinear map. On objects, X is sent to the monoidal product X.fst ⊗ X.snd in S. On morphisms, f is sent to the image of f under the k-linear map from the tensor product induced by the k-bilinear map (a, b) ↦ a ⊗ b. Here a ⊗ b is the monoidal tensor product of morphisms in S. So a pure tensor a ⊗ b goes to the morphism a ⊗ b : X.fst ⊗ X.snd → Y.fst ⊗ Y.snd. Bilinearity is proved from the preadditive and linear compatibility of whiskering in S. The functor laws are proved: - identities go to identities; - composites go to composites in the same (diagrammatic) order. The composition proof works by induction on tensors. Additivity and k-linearity of the functor are not stated in this declaration.</p></details></section><section id="Bordism.tensorLift"><h2>tensor product functor on the Cauchy-completed tensor square</h2><p class="lean">definition <code>Bordism.tensorLift</code></p><p><code>Z(pants) : C ⊗̂ C ⥤ C</code>, the extension of <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.tensorPure"><code>tensorPure</code></a> to the Cauchy completion.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><pre><code>def tensorLift :
+    (cauchyTensor k C C).carrier ⥤ C := cauchyCompletion.lift k C (tensorPure k C)</code></pre><details><summary>In English</summary><p>Let k be a field, and let C be a Cauchy complete k-linear preadditive category with a monoidal structure whose tensor product is additive and k-linear in each variable. The definition gives a functor from the underlying category of <code>cauchyTensor k C C</code>, the Cauchy-completed tensor product of C with itself, to C. It is the extension, by <code>cauchyCompletion.lift</code>, of the functor <code>tensorPure k C</code> from <code>LinearTensor k C C</code> to C. The functor <code>tensorPure k C</code> sends a pair (X, Y) to X ⊗ Y and a pure tensor of morphisms f and g to their monoidal product.</p></details></section><section id="Bordism.liftActIso"><h2>extension of a tensor-compatibility isomorphism to the Cauchy completion</h2><p class="lean">definition <code>Bordism.liftActIso</code></p><p>Extends an isomorphism <code>(L ⊠ R) ⋙ ⊗ ≅ ⊗ ⋙ T</code> from the pure objects to the whole of <code>C ⊗̂ C</code>. Below, this is applied to the associator <code>α</code>.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><details><summary>Lean code <span class="count">43 lines</span></summary><pre><code>def liftActIso
+    (L R T : C ⥤ C)
+    [L.Additive] [L.Linear k]
+    [R.Additive] [R.Linear k] [T.Additive]
+    (i : LinearTensor.prodMap k L R ⋙ tensorPure k C ≅
+      tensorPure k C ⋙ T) :
+    cauchyTensor.map k L R ⋙ tensorLift k C ≅
+      tensorLift k C ⋙ T :=
+  let restrictMap :
+      cauchyCompletion.incl k _ ⋙ cauchyTensor.map k L R ≅ LinearTensor.prodMap k L R ⋙
+        cauchyCompletion.incl k _ :=
+    Functor.isoWhiskerLeft (Mat_.embedding _) ((functorExtension₂CompWhiskeringLeftToKaroubiIso
+      _ _).app ((LinearTensor.prodMap k L R).mapMat_))
+  let restrictLift :=
+    cauchyCompletion.liftIso k C (tensorPure k C)
+  let pureIso :
+      cauchyCompletion.incl k _ ⋙ cauchyTensor.map k L R ⋙ tensorLift k C ≅
+        cauchyCompletion.incl k _ ⋙ tensorLift k C ⋙ T :=
+    (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight restrictMap _
+      ≪≫ Functor.associator _ _ _
+      ≪≫ Functor.isoWhiskerLeft (LinearTensor.prodMap k L R) restrictLift
+      ≪≫ i
+      ≪≫ Functor.isoWhiskerRight restrictLift.symm T
+      ≪≫ Functor.associator _ _ _
+  haveI : Functor.Additive
+      (toKaroubi (Mat_ (LinearTensor k C C)) ⋙
+        cauchyTensor.map k L R ⋙ tensorLift k C) :=
+    ⟨fun {_ _ a b} =&gt; (cauchyTensor.map k L R ⋙ tensorLift k C).map_add
+      (f := (toKaroubi _).map a) (g := (toKaroubi _).map b)⟩
+  haveI : Functor.Additive
+      (toKaroubi (Mat_ (LinearTensor k C C)) ⋙
+        tensorLift k C ⋙ T) :=
+    ⟨fun {_ _ a b} =&gt; (tensorLift k C ⋙ T).map_add
+      (f := (toKaroubi _).map a) (g := (toKaroubi _).map b)⟩
+  (whiskeringLeftObjToKaroubiFullyFaithful
+    (C := Mat_ (LinearTensor k C C))
+    (D := C)).preimageIso
+      (Mat_.ext
+        (F := toKaroubi (Mat_ (LinearTensor k C C)) ⋙
+          cauchyTensor.map k L R ⋙ tensorLift k C)
+        (G := toKaroubi (Mat_ (LinearTensor k C C)) ⋙
+          tensorLift k C ⋙ T)
+        pureIso)</code></pre></details><details><summary>In English</summary><p>Let k be a field, and let C be a Cauchy complete k-linear preadditive category with a monoidal structure whose tensor product is additive and k-linear in each variable. Let L, R and T be endofunctors of C, where L and R are additive and k-linear and T is additive. Suppose given a natural isomorphism i from <code>LinearTensor.prodMap k L R</code> followed by <code>tensorPure k C</code> to <code>tensorPure k C</code> followed by T. On a pure object given by a pair (X, Y), this is an isomorphism from L(X) ⊗ R(Y) to T(X ⊗ Y). The definition produces a natural isomorphism from <code>cauchyTensor.map k L R</code> followed by <code>tensorLift k C</code> to <code>tensorLift k C</code> followed by T. It is built by combining i with the canonical isomorphisms that compare <code>cauchyTensor.map k L R</code> and <code>tensorLift k C</code> with their restrictions to pure objects. The resulting isomorphism on pure objects is then extended first to the matrix category <code>Mat_</code> of <code>LinearTensor k C C</code>, and then to the idempotent completion of that matrix category.</p></details></section><section id="Bordism.ModularData"><h2>Data of a (candidate) modular category with pants/cap/unit functors</h2><p class="lean">definition <code>Bordism.ModularData</code></p><p>What a modular structure consists of before its remaining relations are imposed: Def. 2.1 read off on the generators of <code>M</code>. There is a balanced monoidal category <code>S = Z(point)</code> (Lemma 3.4) whose tensor product extends to <code>Z(pants)</code>, together with functors <code>Z(copants)</code>, <code>Z(cap)</code> and <code>Z(cup)</code>, where <code>Z(cup)</code> sends the point to <code>𝟙_ S</code>. The pairs <code>(η, ε)</code>, <code>(ε†, η†)</code>, <code>(ν, µ)</code>, <code>(µ†, ν†)</code> make these functors biadjoint. The only relations of <code>M</code> that hold by construction are those of a balanced monoidal category and those of the adjunctions just listed. Such data therefore do not yet represent <code>M</code>; the relations still missing are imposed as the laws of <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularStructure"><code>ModularStructure</code></a>.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><details><summary>Lean code <span class="count">63 lines</span></summary><pre><code>structure ModularData where
+  /-- `Z(point)`, the value on the generating object (Def. 2.1). -/
+  S :
+    CauchyCompleteLinCat.{w, w, u} k
+  /-- The tensor product on `S`, obtained from `Z(pants)` and the associator `α` (Lemma 3.4). -/
+  [monoidal :
+    MonoidalCategory S.carrier]
+  /-- The tensor product is additive in each variable (Lemma 3.4). -/
+  [monoidalPreadditive :
+    MonoidalPreadditive S.carrier]
+  /-- The tensor product is `k`-linear in each variable (Lemma 3.4). -/
+  [monoidalLinear :
+    MonoidalLinear k S.carrier]
+  /-- The braiding `β` of `S` (Lemma 3.4). -/
+  [braided :
+    BraidedCategory S.carrier]
+  /-- The twist `θ` of `S`, subject to the balance relation (Lemma 3.4). -/
+  [balanced :
+    BalancedCategory S.carrier]
+  /-- The value `Z(copants) : S ⥤ S ⊗̂ S` on the copants. -/
+  copants :
+    S.carrier ⥤
+      (cauchyTensor k S.carrier S.carrier).carrier
+  /-- The value `Z(cap) : S ⥤ Vect_k` on the cap. -/
+  cap :
+    S.carrier ⥤
+      (unitCategory k).carrier
+  /-- The value `Z(cup) : Vect_k ⥤ S` on the cup. -/
+  unit :
+    (unitCategory k).carrier ⥤
+      S.carrier
+  /-- `Z(cup)` sends the point to `𝟙_ S` (Lemma 3.4). -/
+  unitIso :
+    cauchyCompletion.incl k (SingleObj k) ⋙ unit ≅
+      tensorUnitFunctor k S.carrier
+  /-- `Z(copants)` is additive. -/
+  [copantsAdditive : Functor.Additive copants]
+  /-- `Z(copants)` is `k`-linear. -/
+  [copantsLinear : Functor.Linear k copants]
+  /-- `Z(cap)` is additive. -/
+  [capAdditive : Functor.Additive cap]
+  /-- `Z(cap)` is `k`-linear. -/
+  [capLinear : Functor.Linear k cap]
+  /-- `Z(cup)` is additive. -/
+  [unitAdditive : Functor.Additive unit]
+  /-- `Z(cup)` is `k`-linear. -/
+  [unitLinear : Functor.Linear k unit]
+  /-- `Z(pants)` is left adjoint to `Z(copants)`, with unit `η` and counit `ε`. Relations (20) and
+  (23) are its triangle identities. -/
+  mulCopants :
+    tensorLift k S.carrier ⊣ copants
+  /-- `Z(pants)` is also right adjoint to `Z(copants)`, with unit `ε†` and counit `η†`. Relations
+  (29) and (34) are its triangle identities. -/
+  copantsMul :
+    copants ⊣ tensorLift k S.carrier
+  /-- `Z(cup)` is left adjoint to `Z(cap)`, with unit `ν` and counit `µ`. Relations (21) and (22)
+  are its triangle identities. -/
+  unitCap :
+    unit ⊣ cap
+  /-- `Z(cup)` is also right adjoint to `Z(cap)`, with unit `µ†` and counit `ν†`. Relations (30)
+  and (33) are its triangle identities. -/
+  capUnit :
+    cap ⊣ unit</code></pre></details><details><summary>In English</summary><p>Let k be a field. An element of <code>ModularData k</code> consists of the following fields.</p><ul><li class="n">(1) S, an object of <code>CauchyCompleteLinCat</code> k. This is a category (the "carrier" of S) that comes with a preadditive structure, a k-linear structure and an <code>IsCauchyComplete</code> instance. Its objects live in a universe u and its morphism spaces live in the same universe w as k. I write S also for the carrier.</li><li class="n">(2) Instance data on S: a monoidal structure; <code>MonoidalPreadditive</code> (tensoring morphisms is additive in each variable); <code>MonoidalLinear</code> over k; a braiding (<code>BraidedCategory</code>); a <code>BalancedCategory</code> structure, i.e. a chosen twist isomorphism θ<sub>X</sub> : X ≅ X for every X, with that notion's axioms.</li><li class="n">(3) A functor copants (call it P) from S to the carrier of <code>cauchyTensor</code> k S S.</li><li class="n">(4) A functor cap from S to the carrier of <code>unitCategory</code> k.</li><li class="n">(5) A functor unit from the carrier of <code>unitCategory</code> k to S.</li><li class="n">(6) A natural isomorphism unitIso. Its source is the composite "first the inclusion <code>cauchyCompletion.incl</code> k (SingleObj k), then unit". Its target is <code>tensorUnitFunctor</code> k S. Both are functors out of SingleObj k. SingleObj k is the one-object category whose endomorphisms are the elements of k. Its k-linear structure (the helper SingleObj.linear) makes the endomorphism space k as a module over itself, so scalar action is multiplication in k. The helper cauchyCompletion.category only supplies the category instance on the Cauchy completion. The composite typechecks because the carrier of <code>unitCategory</code> k is (definitionally) this Cauchy completion.</li><li class="n">(7) Instances saying that copants, cap and unit are each additive and k-linear.</li><li class="n">(8) Four adjunctions, each given as data. Write T for <code>tensorLift</code> k S, a functor from the carrier of <code>cauchyTensor</code> k S S to S. mulCopants: T ⊣ P (T is the left adjoint). copantsMul: P ⊣ T (P is the left adjoint). unitCap: unit ⊣ cap. capUnit: cap ⊣ unit. The following are not required: - any compatibility between the two adjunctions T ⊣ P and P ⊣ T, or between unit ⊣ cap and cap ⊣ unit; - any Frobenius or associativity law for P; - any relation between cap and the monoidal structure; - rigidity, semisimplicity, finiteness, or any nondegeneracy. The braiding need not be symmetric.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularStructure.IsAnomalyFree">Anomaly-freeness of a modular structure (the twisted handle is invisible to the cap)</a> <code>Bordism.ModularStructure.IsAnomalyFree</code></li></ul></details></section><section id="Bordism.ModularData.phi"><h2>Mate-type comparison F∘P ⇒ P∘G from an intertwiner T∘F ≅ G∘T</h2><p class="lean">definition <code>Bordism.ModularData.phi</code></p><p>An isomorphism <code>i : P ⋙ Z(pants) ≅ Z(pants) ⋙ Q</code> induces the map <code>Z(copants) ⋙ P ⟶ Q ⋙ Z(copants)</code> of (25)/(26): first <code>η</code> is inserted, next <code>i</code> acts under <code>Z(copants)</code>, and finally <code>ε</code> cancels the pair that is left.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><pre><code>def phi {D : ModularData.{w, u} k}
+    {P : (cauchyTensor k D.S.carrier D.S.carrier).carrier ⥤
+      (cauchyTensor k D.S.carrier D.S.carrier).carrier}
+    {Q : D.S.carrier ⥤ D.S.carrier}
+    (i : P ⋙ tensorLift k _ ≅ tensorLift k _ ⋙ Q) :
+    D.copants ⋙ P ⟶ Q ⋙ D.copants :=
+  Functor.whiskerLeft (D.copants ⋙ P) D.mulCopants.unit
+    ≫ Functor.whiskerLeft D.copants
+      (Functor.whiskerRight i.hom D.copants)
+    ≫ Functor.whiskerRight D.mulCopants.counit
+      (Q ⋙ D.copants)</code></pre><details><summary>In English</summary><p>Let k be a field and M a <code>ModularData</code> k, with S, P = copants and T = <code>tensorLift</code> k S as before. The adjunction mulCopants (T ⊣ P) has unit η : Id → P∘T on the carrier of <code>cauchyTensor</code> k S S, and counit ε : T∘P → Id<sub>S</sub>. The implicit inputs are: - F, an endofunctor of the carrier of <code>cauchyTensor</code> k S S (no linearity assumed); - G, an endofunctor of S. The explicit input is a natural isomorphism e from "F then T" to "T then G", that is, e : T∘F ≅ G∘T. phi(e) is a natural transformation from "P then F" to "G then P", i.e. from F∘P to P∘G. Its component at an object X of S is the composite, in this order: 1. η<sub>F(P X)</sub> : F(P X) → P(T(F(P X))); 2. P(e.hom<sub>P X</sub>) : P(T(F(P X))) → P(G(T(P X))); 3. P(G(ε<sub>X</sub>)) : P(G(T(P X))) → P(G X). This is only a natural transformation. It is not claimed to be invertible.</p></details></section><section id="Bordism.ModularData.phiInv"><h2>Reverse comparison P∘G ⇒ F∘P from an intertwiner T∘F ≅ G∘T</h2><p class="lean">definition <code>Bordism.ModularData.phiInv</code></p><p>The map <code>Q ⋙ Z(copants) ⟶ Z(copants) ⋙ P</code> of (31)/(32), which runs opposite to <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularData.phi"><code>phi</code></a>: first <code>ε†</code> is inserted, next <code>i⁻¹</code> acts under <code>Z(copants)</code>, and finally <code>η†</code> cancels what is left.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><pre><code>def phiInv {D : ModularData.{w, u} k}
+    {P : (cauchyTensor k D.S.carrier D.S.carrier).carrier ⥤
+      (cauchyTensor k D.S.carrier D.S.carrier).carrier}
+    {Q : D.S.carrier ⥤ D.S.carrier}
+    (i : P ⋙ tensorLift k _ ≅ tensorLift k _ ⋙ Q) :
+    Q ⋙ D.copants ⟶ D.copants ⋙ P :=
+  Functor.whiskerRight D.copantsMul.unit (Q ⋙ D.copants)
+    ≫ Functor.whiskerLeft D.copants
+      (Functor.whiskerRight i.inv D.copants)
+    ≫ Functor.whiskerLeft (D.copants ⋙ P)
+      D.copantsMul.counit</code></pre><details><summary>In English</summary><p>The setting is the same as for phi: k a field, M a <code>ModularData</code> k, P = copants, T = <code>tensorLift</code> k S, F an endofunctor of the carrier of <code>cauchyTensor</code> k S S, G an endofunctor of S, and e : T∘F ≅ G∘T. This uses the other adjunction, copantsMul (P ⊣ T). It has unit η' : Id<sub>S</sub> → T∘P and counit ε' : P∘T → Id on the carrier of <code>cauchyTensor</code> k S S. phiInv(e) is a natural transformation from "G then P" to "P then F", i.e. from P∘G to F∘P. Its component at an object X of S is the composite, in this order: 1. P(G(η'<sub>X</sub>)) : P(G X) → P(G(T(P X))); 2. P(e.inv<sub>P X</sub>) : P(G(T(P X))) → P(T(F(P X))); 3. ε'<sub>F(P X)</sub> : P(T(F(P X))) → F(P X). The definition itself does not assert that phiInv(e) is inverse to phi(e).</p></details></section><section id="Bordism.ModularData.pmu"><h2>The endotransformation of the identity obtained by going out through cap and back through unit</h2><p class="lean">definition <code>Bordism.ModularData.pmu</code></p><p>The composite <code>µ† ; µ</code>, an endomorphism of the identity functor of <code>S</code>. It factors through <code>Z(cap)</code> and then <code>Z(cup)</code>, so it amounts to inserting a sphere.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><pre><code>def pmu (D : ModularData.{w, u} k) :
+    𝟭 D.S.carrier ⟶ 𝟭 D.S.carrier := D.capUnit.unit ≫ D.unitCap.counit</code></pre><details><summary>In English</summary><p>Argument: k with <code>Field k</code> and M a <code>ModularData</code> over k. The value is a natural transformation from the identity functor of M.S to itself. It is the composite of:</p><ul><li>the unit of the adjunction capUnit (cap ⊣ unit), which is 𝟭 → cap ⋙ unit;</li><li>followed by the counit of the adjunction unitCap (unit ⊣ cap), which is cap ⋙ unit → 𝟭.</li></ul><p>Its component at A is A → unit(cap A) → A. It is not asserted to be invertible or nonzero.</p></details></section><section id="Bordism.ModularData.handle"><h2>Handle endomorphism built from two natural endotransformations</h2><p class="lean">definition <code>Bordism.ModularData.handle</code></p><p>The endomorphism of <code>X</code> defined by a handle with <code>l</code> on its left leg and <code>r</code> on its right leg, namely <code>ε† ; Z(pants)(l ⊗̂ r) ; ε</code>.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><pre><code>def handle (D : ModularData.{w, u} k)
+    (l r : 𝟭 D.S.carrier ⟶ 𝟭 D.S.carrier)
+    (X : D.S.carrier) : X ⟶ X :=
+  D.copantsMul.unit.app X
+    ≫ (tensorLift k _).map
+      ((cauchyTensor.endo k l r).app (D.copants.obj X))
+    ≫ D.mulCopants.counit.app X</code></pre><details><summary>In English</summary><p>Let k be a field and M a <code>ModularData</code> k, with underlying category S. Write: - P for copants; - T for <code>tensorLift</code> k S; - η' : Id<sub>S</sub> → T∘P for the unit of the adjunction copantsMul (P ⊣ T); - ε : T∘P → Id<sub>S</sub> for the counit of the adjunction mulCopants (T ⊣ P). The inputs are two natural transformations τ, σ from the identity functor of S to itself, and an object A of S. handle(τ, σ, A) is the endomorphism of A obtained as the composite, in this order: 1. η'<sub>A</sub> : A → T(P A); 2. T applied to the component at P A of <code>cauchyTensor.endo</code> k τ σ, which is a map T(P A) → T(P A); 3. ε<sub>A</sub> : T(P A) → A. <code>cauchyTensor.endo</code> k τ σ is a natural endotransformation of the identity of the carrier of <code>cauchyTensor</code> k S S. The first and last maps come from two different adjunctions: unit of P ⊣ T, counit of T ⊣ P. There are no side conditions on τ or σ.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularStructure.IsAnomalyFree">Anomaly-freeness of a modular structure (the twisted handle is invisible to the cap)</a> <code>Bordism.ModularStructure.IsAnomalyFree</code></li></ul></details></section><section id="Bordism.ModularStructure"><h2>Modular structure (modular data satisfying handle/ribbon axioms)</h2><p class="lean">definition <code>Bordism.ModularStructure</code></p><p>A modular structure in <code>2Vect_k</code>. It consists of the data on the generators of <code>M</code> subject to the remaining relations: the comparisons (25), (26) are inverse to (31), (32) respectively, and the ribbon relation (27), pivotality (35) and modularity (36) hold. What is described here are the representations of <code>M</code> alone. In the source the name also covers representations of presentations obtained from <code>M</code> by adding generators or relations; among those, only the one that adds the relation <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularStructure.IsAnomalyFree"><code>IsAnomalyFree</code></a> is treated here. For an arbitrary symmetric monoidal bicategory the notion is <a href="../d/Canon.CategoryTheory.Bicategory.Monoidal.ModularPresentation.html#CategoryTheory.Bicategory.ModularObjectData.IsModular"><code>CategoryTheory.Bicategory.ModularObjectData.IsModular</code></a>. The present version is spelled out for linear categories, and it is not proved how the two compare.</p><dl><dt>See more</dt><dd>BDSV, §5, unnumbered (p. 31, prose).</dd><dt>Catalogue</dt><dd>qt-def-modular-structure-in-2vect-k.</dd></dl><details><summary>Lean code <span class="count">37 lines</span></summary><pre><code>structure ModularStructure
+    extends ModularData.{w, u} k where
+  /-- On the left leg, with `X ⊗ -`: the composite of (25) followed by (31) is trivial. -/
+  phiL_phiInv (X : S.carrier) :
+    toModularData.phi (toModularData.mulLeft X) ≫
+      toModularData.phiInv (toModularData.mulLeft X) = 𝟙 _
+  /-- On the left leg, with `X ⊗ -`: the composite of (31) followed by (25) is trivial. -/
+  phiInv_phiL (X : S.carrier) :
+    toModularData.phiInv (toModularData.mulLeft X) ≫
+      toModularData.phi (toModularData.mulLeft X) = 𝟙 _
+  /-- On the right leg, with `- ⊗ Y`: the composite of (26) followed by (32) is trivial. -/
+  phiR_phiInv (Y : S.carrier) :
+    toModularData.phi (toModularData.mulRight Y) ≫
+      toModularData.phiInv (toModularData.mulRight Y) = 𝟙 _
+  /-- On the right leg, with `- ⊗ Y`: the composite of (32) followed by (26) is trivial. -/
+  phiInv_phiR (Y : S.carrier) :
+    toModularData.phiInv (toModularData.mulRight Y) ≫
+      toModularData.phi (toModularData.mulRight Y) = 𝟙 _
+  /-- The ribbon relation (27): once the pants are capped off, twisting the first input by `θ`
+  agrees with twisting the second. -/
+  ribbon (X Y : S.carrier) :
+    cap.map ((BalancedCategory.twist X).hom ▷ Y) = cap.map (X ◁ (BalancedCategory.twist Y).hom)
+  /-- Pivotality (35): inserting `µ†µ` on the right leg of the handle and capping off gives the
+  identity. -/
+  pivotal :
+    cap.map (toModularData.handle (𝟙 _) toModularData.pmu (𝟙_ _)) = 𝟙 _
+  /-- Pivotality (35)z: the mirrored relation, where `µ†µ` is inserted on the left leg. -/
+  pivotal' :
+    cap.map (toModularData.handle toModularData.pmu (𝟙 _) (𝟙_ _)) = 𝟙 _
+  /-- Modularity (36): `µ†µ` equals the handle carrying `θ` on the left and `θ⁻¹` on the right. -/
+  modular (X : S.carrier) :
+    toModularData.handle toModularData.twist.hom toModularData.twist.inv X =
+      toModularData.pmu.app X
+  /-- Modularity (36)z: the mirrored relation, with `θ⁻¹` on the left and `θ` on the right. -/
+  modular' (X : S.carrier) :
+    toModularData.handle toModularData.twist.inv toModularData.twist.hom X =
+      toModularData.pmu.app X</code></pre></details><details><summary>In English</summary><p>Let k be a field. A <code>ModularStructure</code> k is a <code>ModularData</code> k, written M with S, P, T, cap as above, together with the axioms listed below. Here <code>pmu</code> is the natural endotransformation of the identity of S provided by <code>ModularData.pmu</code>. twist is the natural isomorphism Id<sub>S</sub> ≅ Id<sub>S</sub> whose component at X is the <code>BalancedCategory</code> twist θ<sub>X</sub> (naturality of θ is part of that notion). Two helper isomorphisms are used. mulLeft A, for an object A of S: a natural isomorphism from "cauchyTensor.map (tensorLeft A, Id) then T" to "T then tensorLeft A". Here tensorLeft A is X ↦ A ⊗ X. It is the isomorphism produced by <code>liftActIso</code> from the following isomorphism on the category <code>LinearTensor</code> k S S: - objects of <code>LinearTensor</code> k S S are pairs (X₁, X₂); - morphisms (X₁, X₂) → (Y₁, Y₂) are elements of the algebraic tensor product over k of Hom(X₁, Y₁) and Hom(X₂, Y₂); - the identity is id ⊗ id, and composition is <code>LinearTensor.compₗ</code>; - <code>prodMap</code> of (tensorLeft A, Id) sends (X₁, X₂) to (A ⊗ X₁, X₂) and acts on morphisms by the tensor product of the two functors' linear maps on hom-spaces; - the isomorphism itself, from "prodMap (tensorLeft A, Id) then <code>tensorPure</code>" to "<code>tensorPure</code> then tensorLeft A", has component at (X₁, X₂) the associator α<sub>A, X₁, X₂</sub> : (A ⊗ X₁) ⊗ X₂ ≅ A ⊗ (X₁ ⊗ X₂). mulRight B, for an object B of S: built the same way from (Id, tensorRight B), where tensorRight B is X ↦ X ⊗ B. Its component at (X₁, X₂) is the inverse associator α⁻¹ : X₁ ⊗ (X₂ ⊗ B) ≅ (X₁ ⊗ X₂) ⊗ B. The axioms are:</p><ul><li>phiL_phiInv and phiInv_phiL: for every A, phi(mulLeft A) and phiInv(mulLeft A) are mutually inverse. The composite phi then phiInv is the identity of F∘P, with F = cauchyTensor.map (tensorLeft A, Id). The composite phiInv then phi is the identity of P∘(tensorLeft A).</li><li>phiR_phiInv and phiInv_phiR: the same for every B, with mulRight B. Here F = cauchyTensor.map (Id, tensorRight B) and G = tensorRight B.</li><li>ribbon: for all A and B, cap sends θ<sub>A</sub> ⊗ id<sub>B</sub> and id<sub>A</sub> ⊗ θ<sub>B</sub> (both endomorphisms of A ⊗ B) to the same morphism.</li><li>pivotal: cap applied to handle(identity transformation, pmu) at the tensor unit 𝟙 equals the identity of cap(𝟙).</li><li>pivotal': cap applied to handle(pmu, identity transformation) at 𝟙 equals the identity of cap(𝟙).</li><li>modular: for every A, handle(twist.hom, twist.inv, A) = pmu<sub>A</sub>.</li><li>modular': for every A, handle(twist.inv, twist.hom, A) = pmu<sub>A</sub>. The following are not required: - semisimplicity, finitely many simple objects, rigidity, or an invertible S-matrix; - compatibility between the two adjunctions; - that θ<sub>A</sub> ⊗ id equal id ⊗ θ<sub>B</sub> before applying cap (ribbon holds only after cap); - that "pivotal" be a pivotal structure in the usual sense; it is only the two equations above, stated at the tensor unit. "modular" is only the stated handle identity, not nondegeneracy of a braiding.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularStructure.IsAnomalyFree">Anomaly-freeness of a modular structure (the twisted handle is invisible to the cap)</a> <code>Bordism.ModularStructure.IsAnomalyFree</code></li></ul></details></section><section id="Bordism.ModularStructure.IsAnomalyFree"><h2>Anomaly-freeness of a modular structure (the twisted handle is invisible to the cap)</h2><p class="lean">definition <code>Bordism.ModularStructure.IsAnomalyFree</code></p><p>Anomaly-freeness (37): the 2-morphism <code>ε† θ ε</code> on the sphere <code>Z(cup) ⋙ Z(cap)</code> is the identity. It is the natural transformation whose component at an object <code>V</code> of <code>Vect_k</code> is <code>Z(cap)</code> of <code>ε† ; (θ ⊗̂ 𝟙) ; ε</code> at <code>Z(cup)(V)</code>, and every component is asked to be an identity. Here <code>θ</code> is <code>twist</code>, the twist of the balanced structure carried by <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularData"><code>ModularData</code></a>, on the left leg. This is the added relation of the presentation <code>O</code>, read in a linear representation of <code>M</code>.</p><dl><dt>See more</dt><dd>BDSV, Definition 3.11.; <a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.19; <a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.39; <a href="../s/bdsv-modular-categories-bordism.html">Bartlett, Douglas, Schommer-Pries, Vicary (2015)</a> p.19</dd><dt>Catalogue</dt><dd>qt-def-anomaly-free-modular-structure.</dd><dt>Convention</dt><dd><code>ε† θ ε</code> is read on the sphere, as a 2-endomorphism of <code>Z(cup) ⋙ Z(cap)</code> (the anomaly, a scalar): <code>θ</code> is on the left leg of the handle, and the components are those at the objects <code>Z(cup)(V)</code>, not at every object of <code>S</code>, where the twisted handle is not the identity in general.</dd></dl><pre><code>def ModularStructure.IsAnomalyFree
+    (N : ModularStructure.{w, u} k) :
+    Prop :=
+  ∀ W : (unitCategory k).carrier,
+    N.cap.map (N.handle N.twist.hom (𝟙 _) (N.unit.obj W)) = 𝟙 _</code></pre><details><summary>In English</summary><p>Arguments. There is a type k, implicit, with an instance argument making k a field. There is an explicit M, a <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularStructure"><code>Bordism.ModularStructure</code></a> over k (at universe levels w, u). Only the underlying <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularData"><code>Bordism.ModularData</code></a> of M is used, written M below. From that data the definition uses: the Cauchy-complete k-linear category S (a <a href="../d/Canon.CategoryTheory.Bicategory.Linear.TwoVect.html#CategoryTheory.CauchyCompleteLinCat"><code>CategoryTheory.CauchyCompleteLinCat</code></a>) with its carrier category, whose monoidal, braided and <a href="../d/Canon.CategoryTheory.Monoidal.Ribbon.Balanced.html#CategoryTheory.BalancedCategory"><code>CategoryTheory.BalancedCategory</code></a> structures come from M; the functor cap, from the carrier of S to the carrier of <a href="../d/Canon.CategoryTheory.Linear.CauchyTensor.html#CategoryTheory.unitCategory"><code>CategoryTheory.unitCategory</code></a> k; the functor unit, from the carrier of <a href="../d/Canon.CategoryTheory.Linear.CauchyTensor.html#CategoryTheory.unitCategory"><code>CategoryTheory.unitCategory</code></a> k to the carrier of S; the operation <a href="../d/Canon.AlgebraicTopology.TQFT.ModularObject.ModularStructure.html#Bordism.ModularData.handle"><code>Bordism.ModularData.handle</code></a>. It takes two natural transformations from the identity functor of S to itself (in that order) and an object A of S, and returns an endomorphism of A. Helper unfolded. The twist of M is the natural isomorphism from the identity functor of S to itself. Its component at each object X is the balanced-category twist isomorphism θ<sub>X</sub> of S, given by the <a href="../d/Canon.CategoryTheory.Monoidal.Ribbon.Balanced.html#CategoryTheory.BalancedCategory"><code>CategoryTheory.BalancedCategory</code></a> structure on S. Its naturality is the naturality law of that balanced structure. Its forward direction ("hom") is therefore the natural transformation id ⇒ id with components θ<sub>X</sub>. Definition. IsAnomalyFree M is the proposition below. For every object V of the carrier of <a href="../d/Canon.CategoryTheory.Linear.CauchyTensor.html#CategoryTheory.unitCategory"><code>CategoryTheory.unitCategory</code></a> k, take the object A = unit(V) of S. Form handle(θ, 1, A) ∈ End(A). Its first argument is the forward twist transformation θ. Its second argument is the identity natural transformation of the identity functor of S. Apply cap to this morphism. The result must equal the identity morphism of cap(unit(V)) in the unit category. It is an equality of morphisms, asserted for all V. Not required, though a reader might expect it. The condition is imposed only on objects of S of the form unit(V), not on all objects of S. It is imposed only after applying cap, so handle(θ, 1, unit V) itself need not be the identity. It uses only the orientation with θ in the first slot and the identity in the second. There is no companion condition with θ in the second slot, or with the inverse twist. It is stated as an equality of morphisms, not as a scalar (such as a central charge or Gauss sum) being 1. It is a plain proposition about M, not extra data or a class.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

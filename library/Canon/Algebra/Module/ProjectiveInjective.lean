@@ -1,0 +1,10 @@
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.Algebra.Group.Hom.Instances
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Dual.Defs
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.LinearAlgebra.TensorPower.Basic

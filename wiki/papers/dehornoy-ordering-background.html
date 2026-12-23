@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dehornoy Ordering of Braid Groups</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-dt-1">DT 1. First properties of the Dehornoy ordering</a></summary><ol><li><a href="#art-dt-1-1">1.1 Consequences of acyclicity and comparison</a> <span class="n">3</span></li><li><a href="#art-dt-1-2">1.2 A computable sign function</a> <span class="n">5</span></li><li><a href="#art-dt-1-3">1.3 Acyclicity: nontrivial braids of sigma-positive words</a> <span class="n">10</span></li><li><a href="#art-dt-1-4">1.4 Comparison by handle reduction</a> <span class="n">13</span></li></ol></details><details><summary><a href="#ch-dt-2">DT 2. The Dehornoy ordering and its consequences for braid groups</a></summary><ol><li><a href="#art-dt-2-1">2.1 The statements of the main theorems</a> <span class="n">4</span></li><li><a href="#art-dt-2-2">2.2 Braid groups and the Dehornoy ordering</a> <span class="n">8</span></li><li><a href="#art-dt-2-3">2.3 Orderable groups</a> <span class="n">2</span></li><li><a href="#art-dt-2-4">2.4 The trichotomy</a> <span class="n">1</span></li><li><a href="#art-dt-2-5">2.5 Uncountably many left-orderings</a> <span class="n">1</span></li><li><a href="#art-dt-2-6">2.6 Left-orderability of the braid groups</a> <span class="n">1</span></li><li><a href="#art-dt-2-7">2.7 Bi-invariant orders and the failure of bi-orderability</a> <span class="n">5</span></li><li><a href="#art-dt-2-8">2.8 The word problem through the sign function</a> <span class="n">1</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>The Dehornoy Ordering of Braid Groups</h1><p class="by">The background for <em>Dehornoy ordering of braid groups</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="dehornoy-ordering.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>The braid groups carry a total ordering that is invariant under multiplication on the left. This book constructs that ordering, the Dehornoy ordering, and draws its consequences. It leads to four main results:</p><ul><li>Dehornoy's theorem, that every braid is exactly one of \(\sigma\)-positive, \(\sigma\)-negative and trivial: <a href="#B4f99611c">Theorem DT 2.15</a>, due to Dehornoy (1994) with words on an unbounded number of strands, and to Laver (unpublished) and Larue (thesis, 1994) with words on \(n\) strands; see also Fenn, Greene, Rolfsen, Rourke and Wiest (1998);</li><li>the left-orderability of the braid groups by means of this ordering: <a href="#B7dead137">Theorem DT 2.17</a>, due to Dehornoy (1994), with the uncountably many left-orderings going back to Short and Wiest (2000); see also Clay and Rolfsen (2015);</li><li>the failure of bi-orderability for \(n\ge 3\): <a href="#Bcdc252ec">Theorem DT 2.22</a>, noted for \(B_3\) by Smythe, as reported by Neuwirth (1974), and proved in general by Rolfsen and Zhu (1998); see also Clay and Rolfsen (2015);</li><li>Dehornoy's solution of the braid word problem: <a href="#Bf26b4daa">Theorem DT 2.23</a>; see also Birman, Ko and Lee (1998).</li></ul><p>The reader is assumed to know groups given by generators and relations, free groups and their reduced words, and the notions of a countable set and a computable function. The braid groups and the two notions of orderability are defined in the text.</p><p>There are two chapters. <a href="#ch-dt-1">Chapter DT 1</a> is background. It uses Artin's action on a free group to show that \(\sigma\)-positive braids are not trivial, and then handle reduction, which relies on this, to show that every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial. <a href="#ch-dt-2">Chapter DT 2</a> holds all four main results.</p><p>The two chapters cite each other. The first takes the braid group and the \(\sigma\)-positive notions from the second, and the second takes from the first the properties on which the trichotomy rests. A reader new to the subject can therefore begin with three definitions of the second chapter: the braid group <a href="#Bda4e8957">Definition DT 2.6</a>, \(\sigma\)-positive braids <a href="#B4af04285">Definition DT 2.10</a> and the ordering itself <a href="#B9112489c">Definition DT 2.12</a>. The first chapter can then be read in full, followed by the rest of the second. A reader willing to accept the properties proved in <a href="#ch-dt-1">Chapter DT 1</a> may go directly to <a href="#ch-dt-2">Chapter DT 2</a> and return for the proofs later.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>For a natural number \(n\), \(B_n\) is the braid group on \(n\) strands, presented by the generators \(\sigma_1,\dots,\sigma_{n-1}\) and the Artin relators. For \(n\le 1\) it is the trivial group.</p> <span class="at">(<a href="#Bda4e8957">Definition DT 2.6</a>)</span></li><li><p>The braid of a word is the product of its letters in order. Generators are numbered from \(1\), but the first entry of a letter is numbered from \(0\): \(\sigma_s\) stands for \((s-1,\mathrm{true})\) and \(\sigma_s^{-1}\) for \((s-1,\mathrm{false})\).</p> <span class="at">(<a href="#B4af04285">Definition DT 2.10</a>)</span></li><li><p>A braid is \(\sigma\)-positive if it is the braid of at least one \(\sigma_r\)-positive word, for some index \(r\). Other words for the same braid need not be of this form.</p> <span class="at">(<a href="#B4af04285">Definition DT 2.10</a>)</span></li><li><p>The Dehornoy ordering on \(B_n\) is written \(&lt;_D\): \(\beta&lt;_D\beta'\) means that \(\beta^{-1}\beta'\) is \(\sigma\)-positive. This is the form that is invariant under multiplication on the left.</p> <span class="at">(<a href="#B9112489c">Definition DT 2.12</a>)</span></li><li><p>A strict total order is an irreflexive and transitive relation for which any two distinct elements are comparable.</p> <span class="at">(<a href="#Bd03256cd">Definition DT 2.13</a>)</span></li><li><p>A group \(G\) is left-orderable if it has a strict total order for which \(g&lt;h\) implies \(fg&lt;fh\) for all \(f,g,h\in G\). The property asks only that such an order exists; no particular order is part of it.</p> <span class="at">(<a href="#Bd03256cd">Definition DT 2.13</a>)</span></li><li><p>A group is bi-orderable if it has one strict total order that is invariant under multiplication on the left and on the right.</p> <span class="at">(<a href="#B18c129ed">Definition DT 2.14</a>)</span></li><li><p>\(F_\infty\) is the free group on \(x_1,x_2,\dots\). Each generator \(\sigma_r\) acts on it by an Artin automorphism.</p> <span class="at">(<a href="#B3493dc8a">Definition DT 1.15</a>)</span></li><li><p>The sign \(\operatorname{sgn}_n(w)\) of a word \(w\) is \(0\) when \(w\) fixes \(x_1,\dots,x_n\). Otherwise let \(x_r\) be the first of these that \(w\) moves: the sign is \(1\) when the reduced image of \(x_r\) ends with \(x_r^{-1}\), and \(-1\) when it does not.</p> <span class="at">(<a href="#B025d02be">Definition DT 1.8</a>)</span></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-dt-1">Chapter DT 1. First properties of the Dehornoy ordering</a><ol><li><a href="#art-dt-1-1">1.1 Consequences of acyclicity and comparison</a> <span class="n">3</span></li><li><a href="#art-dt-1-2">1.2 A computable sign function</a> <span class="n">5</span></li><li><a href="#art-dt-1-3">1.3 Acyclicity: nontrivial braids of sigma-positive words</a> <span class="n">10</span></li><li><a href="#art-dt-1-4">1.4 Comparison by handle reduction</a> <span class="n">13</span></li></ol></li><li><a href="#ch-dt-2">Chapter DT 2. The Dehornoy ordering and its consequences for braid groups</a> <span class="role">main results</span><ol><li><a href="#art-dt-2-1">2.1 The statements of the main theorems</a> <span class="n">4</span></li><li><a href="#art-dt-2-2">2.2 Braid groups and the Dehornoy ordering</a> <span class="n">8</span></li><li><a href="#art-dt-2-3">2.3 Orderable groups</a> <span class="n">2</span></li><li><a href="#art-dt-2-4">2.4 The trichotomy</a> <span class="n">1</span></li><li><a href="#art-dt-2-5">2.5 Uncountably many left-orderings</a> <span class="n">1</span></li><li><a href="#art-dt-2-6">2.6 Left-orderability of the braid groups</a> <span class="n">1</span></li><li><a href="#art-dt-2-7">2.7 Bi-invariant orders and the failure of bi-orderability</a> <span class="n">5</span></li><li><a href="#art-dt-2-8">2.8 The word problem through the sign function</a> <span class="n">1</span></li></ol></li></ol></section><section class="chap" id="ch-dt-1"><h2 class="mj"><span class="no">Chapter DT 1.</span> First properties of the Dehornoy ordering</h2><div class="mj"><div class="glue"><p>This chapter supplies the facts about \(\sigma\)-positive braids on which the ordering in <a href="#ch-dt-2">Chapter DT 2</a> rests. The two chapters cite each other: the braid group and the \(\sigma\)-positive notions are defined in <a href="#ch-dt-2">Chapter DT 2</a>, and the results proved here are used there. A reader new to the subject should therefore look up those definitions first, then read this chapter, and then return to the main results.</p><p>Five items deserve particular attention. Closure under products, which is elementary, is <a href="#B1f5a97b4">Lemma DT 1.1</a>, and the statement that every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial is <a href="#B9613b073">Proposition DT 1.2</a>. Behind the second of these stands <a href="#Ba57678f7">Proposition DT 1.31</a>, on comparison of words, which comes from handle reduction in a monoid of positive braids. The reduction terminates because of <a href="#B113f147f">Proposition DT 1.18</a>, on non-triviality, which comes from automorphisms of a free group. The fifth item is the sign of a word, <a href="#B025d02be">Definition DT 1.8</a>, which makes the ordering accessible to computation.</p><p>Two of the main results lie in sections that cite this chapter directly. The section of Dehornoy's theorem, <a href="#B4f99611c">Theorem DT 2.15</a>, cites the consequences collected at the start, and the section of the solution of the word problem, <a href="#Bf26b4daa">Theorem DT 2.23</a>, cites the sign function.</p></div><div class="intro"><p>This chapter proves the first properties of the Dehornoy ordering. They are the facts that make the relation \(\beta&lt;_D\beta'\) a strict total order invariant on the left. It rests on two inputs from the same part. One is that braids of \(\sigma\)-positive words are not trivial. The other is that every braid is trivial or \(\sigma\)-positive or \(\sigma\)-negative. Chapter <a href="#ch-dt-2">DT 2</a> defines the braid group and the \(\sigma\)-positive notions used here.</p>
+<p>The first principal result is that the product of two \(\sigma\)-positive braids is \(\sigma\)-positive <a href="#B1f5a97b4">Lemma DT 1.1</a>. The second is that every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial <a href="#B9613b073">Proposition DT 1.2</a>. Together with the non-triviality of \(\sigma\)-positive braids, they give the trichotomy and the ordering that Chapter <a href="#ch-dt-2">DT 2</a> uses.</p>
+<p>Non-triviality comes from Artin's action on the free group on \(x_1,x_2,\dots\). The chapter defines the Artin automorphism of a free group attached to two distinct generators <a href="#B97ffee5a">Definition DT 1.13</a>. For a generator \(\sigma_r\) it gives an automorphism of \(F_\infty\) <a href="#B3493dc8a">Definition DT 1.15</a>, and for a braid letter one automorphism each <a href="#B787a8bf4">Definition DT 1.16</a>. If the reduced word of an element ends with \(x_a^{-1}\), so does its image under the Artin endomorphism, for \(a\ne b\), <a href="#B172589ea">Proposition DT 1.14</a>. Take a word whose letters have index at least \(r\), with \(\sigma_r\) occurring and \(\sigma_r^{-1}\) not occurring. The reduced image of \(x_r\) then ends with \(x_r^{-1}\) <a href="#Bbf7c5842">Proposition DT 1.17</a>. It follows that the braid of such a word is not trivial <a href="#B113f147f">Proposition DT 1.18</a>.</p>
+<p>The comparison property is proved by handle reduction in the positive braid monoid \(B_n^{+}\), defined by Artin's relations between positive words <a href="#B58e6f0c7">Definition DT 1.20</a>. The chapter defines an arena, a family of monoid elements with a subset satisfying eight stated conditions <a href="#B6b5fa162">Definition DT 1.23</a>. The left divisors of a power of the half twist <a href="#Bf1f03668">Definition DT 1.29</a> form an arena <a href="#B2104c255">Proposition DT 1.30</a>. The comparison for words is that the braid of a word is trivial, or is the braid of a \(\sigma\)-positive word, or has an inverse that is <a href="#Ba57678f7">Proposition DT 1.31</a>. Garside's lemma for the monoid presented by Artin's relations, with the complement of adjacent letters <a href="#B218d0339">Proposition DT 1.28</a>, is also proved.</p>
+<p>The chapter also defines the sign of a word. The sign of a list of braid letters on \(n\) strands is computed by a scan over \(x_n,\dots,x_1\) using the reduced image of each generator <a href="#B025d02be">Definition DT 1.8</a>. It is \(0\) when the word fixes \(x_1,\dots,x_n\). Otherwise it is read from the first generator that the word moves. The sign equals \(1\) exactly when the braid of the word is \(\sigma\)-positive <a href="#B1ab9acc4">Proposition DT 1.3</a>.</p>
+<p>Throughout, \(n\) is the number of strands, \(B_n\) is the braid group and \(\overline w\) is the braid of a word \(w\). The letter \(\sigma_{k+1}\) is written as the pair \((k,\mathrm{true})\) in the computable functions. The generators of \(B_n^{+}\) are written \(\sigma_i\) as in \(B_n\).</p></div></div><section class="sec" id="art-dt-1-1"><h3 class="mj"><span class="no">1.1</span> Consequences of acyclicity and comparison</h3><div class="mj"><div class="glue"><p>The results that the next chapter needs are gathered here, ahead of the longer arguments that support them. The section takes notions from <a href="#art-dt-2-2">Section 2.2</a>, the sign from <a href="#art-dt-1-2">Section 1.2</a> and the comparison of words from <a href="#art-dt-1-4">Section 1.4</a>. It begins with products, in <a href="#B1f5a97b4">Lemma DT 1.1</a>, passes to the three possible kinds of braid, in <a href="#B9613b073">Proposition DT 1.2</a>, and ends with the link to computation, in <a href="#B1ab9acc4">Proposition DT 1.3</a>. It is cited by <a href="#art-dt-2-4">Section 2.4</a>, which contains Dehornoy's theorem, and by <a href="#art-dt-2-5">Section 2.5</a>.</p></div></div><section class="sub mj"><h4>First properties of the Dehornoy ordering</h4><p class="pre">This section states that the \(\sigma\)-positive braids are closed under products. It also states that every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial, and that the sign function detects \(\sigma\)-positive braids.</p><div class="item lemma"><div class="env lemma" id="B1f5a97b4"><span class="env-head">Lemma DT 1.1.</span> <p>
+Let \(n\) be a natural number and let \(\beta,\beta'\in B_n\). Suppose that \(\beta\) is \(\sigma\)-positive <a href="#B4af04285">Definition DT 2.10</a>. Suppose that \(\beta'\) is \(\sigma\)-positive. Then \(\beta\beta'\) is \(\sigma\)-positive.
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is due to Dehornoy (1994), in <em>Braid groups and left distributive operations</em>, where it is in substance the transitivity of the ordering of braids. We state it separately, as closure of the \(\sigma\)-positive braids under products.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.IsSigmaPositive.mul</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Order.lean:44–50</span></summary><pre><code>/-- The product of two `σ`-positive braids is `σ`-positive. -/
+theorem IsSigmaPositive.mul {β β' : BraidGroup n} (h : β.IsSigmaPositive)
+    (h' : β'.IsSigmaPositive) : (β * β').IsSigmaPositive :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By the characterisation of \(\sigma\)-positive braids <code class="lo">Braid.BraidGroup.isSigmaPositive_iff_exists_mk</code>, there are an index \(i\) and a \(\sigma_i\)-positive word \(w\) with \(\beta\) the braid of \(w\). Likewise there are an index \(j\) and a \(\sigma_j\)-positive word \(w'\) with \(\beta'\) the braid of \(w'\).</p>
+<p>By the lemma on concatenation <code class="lo">Braid.BraidGroup.exists_pos_append</code>, the word \(ww'\) is \(\sigma_k\)-positive for some index \(k\). The braid of \(ww'\) is \(\beta\beta'\), by <code class="lo">Braid.BraidGroup.mk_mk_append</code>. So \(\beta\beta'\) is \(\sigma\)-positive by the same characterisation.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/Order.lean:44–50</span></summary><pre><code> by
+  obtain ⟨i, w, ⟨hpos, hneg, hge⟩, rfl⟩ := isSigmaPositive_iff_exists_mk.1 h
+  obtain ⟨j, w', ⟨hpos', hneg', hge'⟩, rfl⟩ := isSigmaPositive_iff_exists_mk.1 h'
+  obtain ⟨k, h1, h2, h3⟩ := exists_pos_append hpos hneg hge hpos' hneg' hge'
+  exact isSigmaPositive_iff_exists_mk.2 ⟨k, w ++ w', ⟨h1, h2, h3⟩, mk_mk_append w w'⟩</code></pre></details><p class="used">Used in <a href="#B36f0dc49">Theorem DT 2.16</a>.</p></div><div class="item proposition"><div class="env proposition" id="B9613b073"><span class="env-head">Proposition DT 1.2.</span> <p>
+Let \(n\) be a natural number and let \(\beta\in B_n\). Then \(\beta\) is \(\sigma\)-positive, or \(\beta\) is \(\sigma\)-negative <a href="#B2d4d26fc">Definition DT 2.11</a>, or \(\beta=1\).
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, Dehornoy proved this with words on an unbounded number of strands, in work announced in 1992 and published in <em>Braid groups and left distributive operations</em> (1994). The form with words on \(n\) strands is due to Laver (unpublished) and Larue (thesis, 1994). It is often called Property C, or the comparison property. Our proof uses a form of the handle reduction that Dehornoy introduced later (1997), with an induction in place of one lemma in the argument for its termination.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.isSigmaPositive_or_isSigmaNegative_or_eq_one</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Order.lean:169–175</span></summary><pre><code>/-- **Property C.** Every braid is `σ`-positive, `σ`-negative or trivial. -/
+theorem isSigmaPositive_or_isSigmaNegative_or_eq_one (β : BraidGroup n) :
+    β.IsSigmaPositive ∨ β.IsSigmaNegative ∨ β = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <code class="lo">Braid.BraidGroup.eq_one_or_exists_pos</code>, one of three cases holds for \(\beta\). Either \(\beta=1\). Or \(\beta\) is the braid of a \(\sigma_i\)-positive word for some \(i\). Or \(\beta^{-1}\) is the braid of a \(\sigma_i\)-positive word for some \(i\).</p>
+<p>In the first case, we have \(\beta=1\), which is the third alternative. In the second case, \(\beta\) is \(\sigma\)-positive by the characterisation <code class="lo">Braid.BraidGroup.isSigmaPositive_iff_exists_mk</code>. In the third case, \(\beta^{-1}\) is \(\sigma\)-positive by the same characterisation, so \(\beta\) is \(\sigma\)-negative.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/Order.lean:169–175</span></summary><pre><code> by
+  rcases eq_one_or_exists_pos β with h | ⟨i, w', h1, h2, h3, h4⟩ | ⟨i, w', h1, h2, h3, h4⟩
+  · exact Or.inr (Or.inr h)
+  · exact Or.inl (isSigmaPositive_iff_exists_mk.2 ⟨i, w', ⟨h1, h2, h3⟩, h4⟩)
+  · exact Or.inr (Or.inl (isSigmaPositive_iff_exists_mk.2 ⟨i, w', ⟨h1, h2, h3⟩, h4⟩))</code></pre></details><p class="used">Used in <a href="#B4f99611c">Theorem DT 2.15</a>, <a href="#B36f0dc49">Theorem DT 2.16</a>.</p></div><div class="item proposition"><div class="env proposition" id="B1ab9acc4"><span class="env-head">Proposition DT 1.3.</span> <p>
+Let \(n\) be a natural number and let \(w\) be a word on \(n\) strands. Let \(w^{\flat}\) be the list of pairs of a natural number \(k\) and a Boolean obtained from \(w\) by reading each index as a natural number. Here \((k,\mathrm{true})\) stands for \(\sigma_{k+1}\) and \((k,\mathrm{false})\) for \(\sigma_{k+1}^{-1}\). Then the sign of \(w^{\flat}\) on \(n\) strands <a href="#B025d02be">Definition DT 1.8</a> equals \(1\) if and only if the braid of \(w\) is \(\sigma\)-positive.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.dehornoySign_eq_one_iff</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Order.lean:187–202</span></summary><pre><code>/-- The sign function takes the value `1` exactly on the words of the `σ`-positive braids. -/
+theorem dehornoySign_eq_one_iff (w : List (Fin (n - 1) × Bool)) :
+    dehornoySign n (w.map (Prod.map Fin.val id)) = 1 ↔
+      (mk n (FreeGroup.mk w)).IsSigmaPositive :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We prove the two implications separately.</p>
+<p>Suppose first that the sign equals \(1\). By <a href="#Ba57678f7">Proposition DT 1.31</a>, one of three cases holds for \(w\). In the first case the braid of \(w\) is trivial. Then the sign is \(0\), by <code class="lo">Braid.BraidGroup.dehornoySign_eq_zero</code>. This contradicts the sign being \(1\).</p>
+<p>In the second case, the braid of \(w\) is the braid of a \(\sigma_i\)-positive word. So it is \(\sigma\)-positive by <code class="lo">Braid.BraidGroup.isSigmaPositive_iff_exists_mk</code>. This is what we want.</p>
+<p>In the third case, the inverse of the braid of \(w\) is the braid of a \(\sigma_i\)-positive word. Then the sign is \(-1\), by <code class="lo">Braid.BraidGroup.dehornoySign_eq_neg_one</code>. This again contradicts the sign being \(1\).</p>
+<p>Conversely, suppose that the braid of \(w\) is \(\sigma\)-positive. By <code class="lo">Braid.BraidGroup.isSigmaPositive_iff_exists_mk</code>, it is also the braid of a \(\sigma_i\)-positive word \(w'\). Then the sign of \(w\) is \(1\), by <code class="lo">Braid.BraidGroup.dehornoySign_eq_one</code>.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/Order.lean:187–202</span></summary><pre><code> by
+  constructor
+  · intro h
+    rcases mk_mk_eq_one_or_exists_pos n w with h1 | ⟨i, w', hpos, hneg, hge, hw'⟩ |
+      ⟨i, w', hpos, hneg, hge, hw'⟩
+    · rw [dehornoySign_eq_zero h1] at h
+      exact absurd h (by decide)
+    · exact isSigmaPositive_iff_exists_mk.2 ⟨i, w', ⟨hpos, hneg, hge⟩, hw'⟩
+    · rw [dehornoySign_eq_neg_one hge hpos hneg hw'] at h
+      exact absurd h (by decide)
+  · intro h
+    obtain ⟨i, w', ⟨hpos, hneg, hge⟩, hw'⟩ := isSigmaPositive_iff_exists_mk.1 h
+    exact dehornoySign_eq_one hge hpos hneg hw'</code></pre></details></div></section></section><section class="sec" id="art-dt-1-2"><h3 class="mj"><span class="no">1.2</span> A computable sign function</h3><div class="mj"><div class="glue"><p>The purpose of this section is to attach to each braid word a value that can be calculated from its letters. It consists of five definitions and cites no other section. They build on one another: first the word that replaces a single letter, then the effect of a braid letter on a whole word, the reduced image, one step of the scan, and finally the sign, <a href="#B025d02be">Definition DT 1.8</a>. The section is cited by <a href="#art-dt-1-1">Section 1.1</a> and by <a href="#art-dt-2-8">Section 2.8</a>, where the word problem is solved.</p></div></div><section class="sub mj"><h4>A computable sign function for braid words</h4><p class="pre">This section defines the computation of the sign of a braid word from Artin's action on a free group. The action is computed letter by letter on words, and the sign is read from the first generator that the word moves.</p><div class="item definition"><div class="env definition" id="B24de1fec"><aside class="flag"><b>Statement.</b> The word is not freely reduced. The reduction is done once, in the definition of the image of a braid word.</aside><span class="env-head">Definition DT 1.4.</span> <p>
+Let \(l\) be a braid letter \(\sigma_r\) or \(\sigma_r^{-1}\) and let \(\lambda\) be a free letter \(x_s^{e}\), with \(r,s\ge1\) and \(e=\pm1\). The <em>word by which \(l\) replaces \(\lambda\)</em> is a list of free letters. The cases are tested in this order.
+</p>
+
+<ol>
+
+<li>
+If \(s=r\) and \(l=\sigma_r\), the word is \(x_rx_{r+1}^{e}x_r^{-1}\).
+</li>
+
+<li>
+If \(s=r\) and \(l=\sigma_r^{-1}\), the word is \(x_{r+1}^{e}\).
+</li>
+
+<li>
+If \(s=r+1\) and \(l=\sigma_r\), the word is \(x_r^{e}\).
+</li>
+
+<li>
+If \(s=r+1\) and \(l=\sigma_r^{-1}\), the word is \(x_{r+1}^{-1}x_r^{e}x_{r+1}\).
+</li>
+
+<li>
+In every other case the word is the single letter \(\lambda\).
+</li>
+
+</ol>
+
+<p>
+The word is not reduced.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinLetterWord</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/SignFunction.lean:33–42</span></summary><pre><code>/-- The word by which the braid letter `l` replaces the free-group letter `x` in Artin's action:
+for `l = σ_i` the letter `x_i^e` becomes `x_i x_{i+1}^e x_i⁻¹` and `x_{i+1}^e` becomes `x_i^e`;
+for `l = σ_i⁻¹` the letter `x_i^e` becomes `x_{i+1}^e` and `x_{i+1}^e` becomes
+`x_{i+1}⁻¹ x_i^e x_{i+1}`; the other letters are kept. -/
+def artinLetterWord (l x : ℕ × Bool) : List (ℕ × Bool) :=
+  if x.1 = l.1 then
+    cond l.2 [(l.1, true), (l.1 + 1, x.2), (l.1, false)] [(l.1 + 1, x.2)]
+  else if x.1 = l.1 + 1 then
+    cond l.2 [(l.1, x.2)] [(l.1 + 1, false), (l.1, x.2), (l.1 + 1, true)]
+  else [x]</code></pre></details><p class="used">Used in <a href="#B4e390bb3">Definition DT 1.5</a>.</p></div><div class="item definition"><div class="env definition" id="B4e390bb3"><span class="env-head">Definition DT 1.5.</span> <p>
+Let \(l\) be a braid letter and let \(L\) be a list of free letters. The word <em>after the letter \(l\) has acted</em> on \(L\) is the concatenation, in the order of \(L\), of the words by which \(l\) replaces each letter of \(L\) <a href="#B24de1fec">Definition DT 1.4</a>.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinWordStep</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/SignFunction.lean:66–68</span></summary><pre><code>/-- The braid letter `l` acts on a free-group word by replacing each of its letters. -/
+def artinWordStep (l : ℕ × Bool) (L : List (ℕ × Bool)) : List (ℕ × Bool) :=
+  L.flatMap (artinLetterWord l)</code></pre></details><p class="used">Used in <a href="#B2f2a6a56">Definition DT 1.6</a>.</p></div><div class="item definition"><div class="env definition" id="B2f2a6a56"><span class="env-head">Definition DT 1.6.</span> <p>
+Let \(w\) be a list of braid letters and let \(j\ge1\). The <em>reduced image</em> of \(x_j\) under \(w\) is a freely reduced word, computed as follows. Start with the one-letter word \(x_j\). Let the last letter of \(w\) act on it, then the one before, and so on to the first letter <a href="#B4e390bb3">Definition DT 1.5</a>. Then reduce the result freely.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinWordImage</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/SignFunction.lean:81–84</span></summary><pre><code>/-- The reduced word of the image of the generator `x_j` under the braid word `w` in Artin's
+action, computed by substitution and free reduction. -/
+def artinWordImage (w : List (ℕ × Bool)) (j : ℕ) : List (ℕ × Bool) :=
+  reduce (w.foldr artinWordStep [(j, true)])</code></pre></details><p class="used">Used in <a href="#Bbdb1ff4b">Definition DT 1.7</a>.</p></div><div class="item definition"><div class="env definition" id="Bbdb1ff4b"><span class="env-head">Definition DT 1.7.</span> <p>
+Let \(w\) be a list of braid letters, let \(j\ge1\) and let \(\varepsilon\in\mathbb Z\). The <em>step of the scan</em> is an integer. If the reduced image of \(x_j\) under \(w\) <a href="#B2f2a6a56">Definition DT 1.6</a> is the one-letter word \(x_j\), the value is \(\varepsilon\). Otherwise, if the reduced image ends with \(x_j^{-1}\), the value is \(1\). Otherwise the value is \(-1\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.dehornoySignStep</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/SignFunction.lean:97–102</span></summary><pre><code>/-- One step of the scan that computes the sign of the braid word `w`: when `w` fixes `x_j` the
+value `s` found on the later generators is kept; otherwise the value is `1` when the reduced word
+of the image of `x_j` ends with `x_j⁻¹`, and `-1` when it does not. -/
+def dehornoySignStep (w : List (ℕ × Bool)) (j : ℕ) (s : ℤ) : ℤ :=
+  if artinWordImage w j = [(j, true)] then s
+  else if (artinWordImage w j).getLast? = some (j, false) then 1 else -1</code></pre></details><p class="used">Used in <a href="#B025d02be">Definition DT 1.8</a>.</p></div><div class="item definition"><div class="env definition" id="B025d02be"><span class="env-head">Definition DT 1.8.</span> <p>
+Let \(n\) be a natural number and let \(w\) be a list of braid letters. The <em>sign</em> \(\operatorname{sgn}_n(w)\in\mathbb Z\) of \(w\) on \(n\) strands is computed by a scan. Start with the value \(0\). For \(j=n,n-1,\dots,1\) in this order, replace the current value \(\varepsilon\) by the step of the scan for \(w\), \(j\) and \(\varepsilon\) <a href="#Bbdb1ff4b">Definition DT 1.7</a>. The sign is the final value.
+</p>
+
+<p>
+Hence the sign is \(0\) when \(w\) fixes \(x_1,\dots,x_n\). Otherwise let \(x_r\) be the first of \(x_1,\dots,x_n\) that \(w\) moves. Then the sign is \(1\) when the reduced image of \(x_r\) ends with \(x_r^{-1}\), and \(-1\) when it does not.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.dehornoySign</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/SignFunction.lean:104–108</span></summary><pre><code>/-- The sign of the braid word `w` on `n` strands read off Artin's action: `0` when `w` fixes
+`x_j` for all `j &lt; n`; otherwise, with `j` the least index such that `w` moves `x_j`, it is `1`
+when the reduced word of the image of `x_j` ends with `x_j⁻¹`, and `-1` when it does not. -/
+def dehornoySign (n : ℕ) (w : List (ℕ × Bool)) : ℤ :=
+  (List.range n).foldr (dehornoySignStep w) 0</code></pre></details><p class="used">Used in <a href="#B1ab9acc4">Proposition DT 1.3</a>, <a href="#Bf26b4daa">Theorem DT 2.23</a>.</p></div></section></section><section class="sec" id="art-dt-1-3"><h3 class="mj"><span class="no">1.3</span> Acyclicity: nontrivial braids of sigma-positive words</h3><div class="mj"><div class="glue"><p>This section provides the first of the chapter's two inputs, the non-triviality of braids of \(\sigma\)-positive words, which contributes to the trichotomy in <a href="#ch-dt-2">Chapter DT 2</a>. It cites no other section. The first subsection works with two distinct generators of a free group and leads to <a href="#B172589ea">Proposition DT 1.14</a>, a statement about how reduced words end. The second lets each braid letter act by an automorphism, follows the image of one generator in <a href="#Bbf7c5842">Proposition DT 1.17</a>, and reaches the conclusion in <a href="#B113f147f">Proposition DT 1.18</a>.</p></div></div><section class="sub mj"><h4>Artin automorphisms of a free group</h4><p class="pre">This section defines the Artin endomorphisms of a free group and the Artin automorphism attached to two distinct generators. It also states that the Artin automorphism preserves the set of elements whose reduced word ends with the inverse of the first generator.</p><div class="item definition"><div class="env definition" id="B73fad6eb"><aside class="flag"><b>Hypotheses.</b> The definition is made for all \(a,b\), including \(a=b\), where the case \(c=a\) is tested first. The same holds for the inverse images and for both endomorphisms.</aside><span class="env-head">Definition DT 1.9.</span> <p>
+Let \(A\) be a set of generators with decidable equality and let \(a,b\in A\). The <em>Artin images of the generators</em> attached to \(a\) and \(b\) assign to each \(c\in A\) an element of the free group \(F(A)\). The cases are tested in this order. If \(c=a\), the value is \(x_ax_bx_a^{-1}\). Otherwise, if \(c=b\), the value is \(x_a\). Otherwise the value is \(x_c\). No hypothesis \(a\ne b\) is made.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinFun</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:261–264</span></summary><pre><code>/-- The images of the generators under the Artin endomorphism attached to `a` and `b`:
+`x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a`, and the other generators are fixed. -/
+def artinFun (c : α) : FreeGroup α :=
+  if c = a then of a * of b * (of a)⁻¹ else if c = b then of a else of c</code></pre></details><p class="used">Used in <a href="#Bd3301b44">Definition DT 1.11</a>.</p></div><div class="item definition"><div class="env definition" id="B67c9ab43"><span class="env-head">Definition DT 1.10.</span> <p>
+Let \(A\) be a set of generators with decidable equality and let \(a,b\in A\). The <em>inverse Artin images of the generators</em> attached to \(a\) and \(b\) assign to each \(c\in A\) an element of the free group \(F(A)\). The cases are tested in this order. If \(c=a\), the value is \(x_b\). Otherwise, if \(c=b\), the value is \(x_b^{-1}x_ax_b\). Otherwise the value is \(x_c\). No hypothesis \(a\ne b\) is made.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinInvFun</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:266–269</span></summary><pre><code>/-- The images of the generators under the inverse of the Artin endomorphism attached to `a`
+and `b`: `x_a ↦ x_b`, `x_b ↦ x_b⁻¹ x_a x_b`, and the other generators are fixed. -/
+def artinInvFun (c : α) : FreeGroup α :=
+  if c = a then of b else if c = b then (of b)⁻¹ * of a * of b else of c</code></pre></details><p class="used">Used in <a href="#B67059bf2">Definition DT 1.12</a>.</p></div><div class="item definition"><div class="env definition" id="Bd3301b44"><span class="env-head">Definition DT 1.11.</span> <p>
+Let \(A\) and \(a,b\in A\) be as above. The <em>Artin endomorphism</em> of \(F(A)\) attached to \(a\) and \(b\) is the homomorphism \(F(A)\to F(A)\) that extends the Artin images of the generators <a href="#B73fad6eb">Definition DT 1.9</a>. It sends \(x_a\mapsto x_ax_bx_a^{-1}\) and \(x_b\mapsto x_a\), and it fixes the other generators when \(a\ne b\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinHom</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:271–273</span></summary><pre><code>/-- The Artin endomorphism `x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a` of a free group. -/
+def artinHom : FreeGroup α →* FreeGroup α :=
+  lift (artinFun a b)</code></pre></details><p class="used">Used in <a href="#B97ffee5a">Definition DT 1.13</a>, <a href="#B172589ea">Proposition DT 1.14</a>.</p></div><div class="item definition"><div class="env definition" id="B67059bf2"><span class="env-head">Definition DT 1.12.</span> <p>
+Let \(A\) and \(a,b\in A\) be as above. The <em>inverse Artin endomorphism</em> of \(F(A)\) attached to \(a\) and \(b\) is the homomorphism \(F(A)\to F(A)\) that extends the inverse Artin images of the generators <a href="#B67c9ab43">Definition DT 1.10</a>. It sends \(x_a\mapsto x_b\) and \(x_b\mapsto x_b^{-1}x_ax_b\), and it fixes the other generators when \(a\ne b\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinInvHom</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:275–278</span></summary><pre><code>/-- The endomorphism `x_a ↦ x_b`, `x_b ↦ x_b⁻¹ x_a x_b` of a free group, which is inverse to the
+Artin endomorphism when `a ≠ b`. -/
+def artinInvHom : FreeGroup α →* FreeGroup α :=
+  lift (artinInvFun a b)</code></pre></details><p class="used">Used in <a href="#B97ffee5a">Definition DT 1.13</a>.</p></div><div class="item definition"><div class="env definition" id="B97ffee5a"><span class="env-head">Definition DT 1.13.</span> <p>
+Let \(A\) be a set of generators with decidable equality and let \(a,b\in A\) with \(a\ne b\). The <em>Artin automorphism</em> of \(F(A)\) attached to \(a\) and \(b\) is the automorphism with the following two maps. Its forward map is the Artin endomorphism <a href="#Bd3301b44">Definition DT 1.11</a>. Its inverse is the inverse Artin endomorphism <a href="#B67059bf2">Definition DT 1.12</a>. It sends \(x_a\mapsto x_ax_bx_a^{-1}\) and \(x_b\mapsto x_a\), and it fixes the other generators. The definition uses the two proofs that the composites of these endomorphisms in both orders are the identity when \(a\ne b\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>FreeGroup.artinEquiv</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:350–354</span></summary><pre><code>/-- The Artin automorphism `x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a` of a free group, for two distinct
+generators. -/
+def artinEquiv (a b : α) (hab : a ≠ b) : FreeGroup α ≃* FreeGroup α :=
+  MonoidHom.toMulEquiv (artinHom a b) (artinInvHom a b) (artinInvHom_comp_artinHom hab)
+    (artinHom_comp_artinInvHom hab)</code></pre></details><p class="used">Used in <a href="#B3493dc8a">Definition DT 1.15</a>.</p></div><div class="item proposition"><div class="env proposition" id="B172589ea"><span class="env-head">Proposition DT 1.14.</span> <p>
+Let \(A\) be a set of generators with decidable equality and let \(a,b\in A\) with \(a\ne b\). Let \(g\in F(A)\). Suppose that the reduced word of \(g\) ends with the letter \(x_a^{-1}\). Then the reduced word of the image of \(g\) under the Artin endomorphism <a href="#Bd3301b44">Definition DT 1.11</a> also ends with \(x_a^{-1}\).
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is in substance a step of the proof by Larue (1994), in <em>On braid words and irreflexivity</em>, that \(\sigma\)-positive braid words are not trivial. We state it for an arbitrary set of generators.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>FreeGroup.getLast?_toWord_artinHom</code> <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:474–556</span></summary><pre><code>/-- **Larue's lemma.** The Artin automorphism `x_a ↦ x_a x_b x_a⁻¹`, `x_b ↦ x_a` maps the set of
+the elements whose reduced word ends with `x_a⁻¹` into itself. -/
+theorem getLast?_toWord_artinHom (hab : a ≠ b) {g : FreeGroup α}
+    (hg : (toWord g).getLast? = some (a, false)) :
+    (toWord (artinHom a b g)).getLast? = some (a, false) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(\varphi\) for the Artin endomorphism <a href="#Bd3301b44">Definition DT 1.11</a>. Suppose, for a contradiction, that the reduced word of \(\varphi(g)\) does not end with \(x_a^{-1}\). The reduced word of \(g\) ends with \(x_a^{-1}\), so we write it as \(w\) followed by the letter \(x_a^{-1}\).</p>
+<p>First we compute the image of the last letter. Since \(\varphi(x_a)=x_ax_bx_a^{-1}\), we get \(\varphi(x_a^{-1})=x_ax_b^{-1}x_a^{-1}\). A direct computation with free reduction, using \(a\ne b\), shows that its reduced word is \(x_a,x_b^{-1},x_a^{-1}\). This word ends with \(x_a^{-1}\).</p>
+<p>Now we use the lemma on the last letter of an image <code class="lo">FreeGroup.exists_cancel_of_getLast?_toWord_map_ne</code>. The final letter \(x_a^{-1}\) of the image of \(g\) did not survive reduction. So it is cancelled by an occurrence of \(x_a\) inside the image of an earlier letter.</p>
+<p>Hence \(w=w_1c\,w_2\) for some word \(w_1\), some letter \(c\) and some word \(w_2\). The reduced word of \(\varphi(c)\) has the form \(p\,x_a\,q\) for some words \(p\) and \(q\). Moreover \(q\,\varphi(w_2)\,x_ax_b^{-1}=1\) in \(F(A)\). Here a word stands for the element it represents.</p>
+<p>The word \(w_1c\,w_2x_a^{-1}\) is the reduced word of \(g\). So it is reduced, and so is \(w_2\), being a factor of it. The displayed equation gives \(\varphi(w_2)=q^{-1}x_bx_a^{-1}\), by <code class="lo">FreeGroup.eq_inv_mul_inv_of_mul_mul_eq_one</code>. Write \(c=x_k^{\pm1}\). We split into cases according to \(k\).</p>
+<p><strong>Case 1: \(k=a\) and \(c=x_a^{-1}\).</strong> By <code class="lo">FreeGroup.artinHom_of_left</code> and the first computation, the reduced word of \(\varphi(c)\) is \(x_a,x_b^{-1},x_a^{-1}\). Matching it with \(p\,x_a\,q\) forces \(p\) to be empty and \(q=x_b^{-1}x_a^{-1}\). The only positive letter of the word is its first letter, because \(a\ne b\).</p>
+<p>Then \(q^{-1}=x_ax_b\), so \(\varphi(w_2)=x_ax_b\cdot x_bx_a^{-1}=x_ax_b^{2}x_a^{-1}\). This is \(\varphi(x_ax_a)\). By <code class="lo">FreeGroup.artinHom_injective</code>, the Artin endomorphism is injective, so \(w_2=x_ax_a\) in \(F(A)\). Since \(w_2\) is reduced, its word is \(x_a,x_a\).</p>
+<p>So the reduced word of \(g\) contains \(x_a^{-1}\) directly followed by \(x_a\). This contradicts <code class="lo">FreeGroup.not_isReduced_append_cons_not_cons</code>, the lemma that a word with a letter followed by its inverse is not reduced.</p>
+<p><strong>Case 2: \(k=a\) and \(c=x_a\).</strong> Now \(\varphi(c)=x_ax_bx_a^{-1}\) by <code class="lo">FreeGroup.artinHom_of_left</code>. Its reduced word is \(x_a,x_b,x_a^{-1}\), by <code class="lo">FreeGroup.toWord_artinHom_of_left</code>. Matching it with \(p\,x_a\,q\) gives \(p\) empty and \(q=x_bx_a^{-1}\). Then \(q^{-1}=x_ax_b^{-1}\).</p>
+<p>Hence \(\varphi(w_2)=x_ax_b^{-1}\cdot x_bx_a^{-1}=1\). By injectivity of \(\varphi\), we get \(w_2=1\). Since \(w_2\) is reduced, it is the empty word, by <code class="lo">FreeGroup.IsReduced.eq_nil_of_mk_eq_one</code>. So the reduced word of \(g\) contains \(x_a\) directly followed by \(x_a^{-1}\). This again contradicts <code class="lo">FreeGroup.not_isReduced_append_cons_not_cons</code>.</p>
+<p><strong>Case 3: \(k=b\).</strong> If \(c=x_b^{-1}\), then \(\varphi(c)=x_a^{-1}\) by <code class="lo">FreeGroup.artinHom_of_right</code>. Its reduced word has the single letter \(x_a^{-1}\), so it cannot have the form \(p\,x_a\,q\). This is impossible.</p>
+<p>If \(c=x_b\), then \(\varphi(c)=x_a\). Its reduced word is \(x_a\), so \(p\) and \(q\) are empty. Then \(\varphi(w_2)=x_bx_a^{-1}\). We have \(\varphi(x_b^{-1}x_a)=x_a^{-1}\cdot x_ax_bx_a^{-1}=x_bx_a^{-1}\). By injectivity, \(w_2=x_b^{-1}x_a\).</p>
+<p>Since \(w_2\) is reduced, its word is \(x_b^{-1},x_a\). So the reduced word of \(g\) contains \(x_b\) directly followed by \(x_b^{-1}\). This contradicts <code class="lo">FreeGroup.not_isReduced_append_cons_not_cons</code>.</p>
+<p><strong>Case 4: \(k\ne a\) and \(k\ne b\).</strong> Then \(\varphi(x_k)=x_k\) by <code class="lo">FreeGroup.artinHom_of_ne</code>. For \(c=x_k^{-1}\), the reduced word of \(\varphi(c)\) is the single letter \(x_k^{-1}\). It has no positive letter, so it cannot have the form \(p\,x_a\,q\).</p>
+<p>For \(c=x_k\), the reduced word of \(\varphi(c)\) is the single letter \(x_k\). Matching it with \(p\,x_a\,q\) gives \(x_k=x_a\), so \(k=a\). This contradicts \(k\ne a\).</p>
+<p>Every case is impossible, so the reduced word of \(\varphi(g)\) ends with \(x_a^{-1}\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/FreeGroup/Artin.lean:474–556</span></summary><pre><code> by
+  by_contra h
+  obtain ⟨w, hw⟩ := List.getLast?_eq_some_iff.1 hg
+  have hy : toWord (artinHom a b (mk [(a, false)])) =
+      [(a, true), (b, false)] ++ [(a, false)] := by
+    rw [mk_singleton_false, _root_.map_inv, artinHom_of_left]
+    simp [toWord_mul, toWord_inv, invRev, reduce.cons, hab, hab.symm]
+  obtain ⟨w₁, c, w₂, p, q, rfl, hc, h1⟩ := exists_cancel_of_getLast?_toWord_map_ne _ hw hy h
+  replace hc : toWord (artinHom a b (mk [c])) = p ++ (a, true) :: q := hc
+  have hred : IsReduced (w₁ ++ c :: w₂ ++ [(a, false)]) := hw ▸ isReduced_toWord
+  have hw₂ : IsReduced w₂ := hred.infix ⟨w₁ ++ [c], [(a, false)], by simp⟩
+  have h2 := eq_inv_mul_inv_of_mul_mul_eq_one h1
+  have hu : (mk [(a, true), (b, false)] : FreeGroup α)⁻¹ = of b * (of a)⁻¹ := rfl
+  rw [hu] at h2
+  obtain ⟨k, e⟩ := c
+  by_cases hka : k = a
+  · subst hka
+    cases e
+    · rw [mk_singleton_false, _root_.map_inv, artinHom_of_left] at hc
+      have hc' : [(k, true), (b, false), (k, false)] = p ++ (k, true) :: q := by
+        rw [← hc]
+        simp [toWord_mul, toWord_inv, invRev, reduce.cons, hab, hab.symm]
+      simp only [List.cons_eq_append_iff, List.cons.injEq, Prod.mk.injEq, true_and, hab,
+        false_and, and_false, exists_false, or_false, reduceCtorEq,
+        List.nil_eq, List.append_eq_nil_iff] at hc'
+      obtain ⟨rfl, rfl⟩ := hc'
+      have hq : (mk [(b, false), (k, false)] : FreeGroup α)⁻¹ = of k * of b := rfl
+      rw [hq] at h2
+      have h3 : mk w₂ = of k * of k := by
+        apply artinHom_injective hab
+        rw [h2]
+        simp [mul_assoc]
+      have h4 := hw₂.eq_toWord_of_mk_eq h3
+      rw [toWord_mul, toWord_of] at h4
+      subst h4
+      exact not_isReduced_append_cons_not_cons w₁ [(k, true), (k, false)] k true
+        (by simpa [reduce.cons] using hred)
+    · rw [mk_singleton_true, toWord_artinHom_of_left hab] at hc
+      simp only [List.cons_eq_append_iff, List.cons.injEq, Prod.mk.injEq, true_and, hab,
+        false_and, and_false, exists_false, or_false, reduceCtorEq,
+        List.nil_eq, List.append_eq_nil_iff] at hc
+      obtain ⟨rfl, rfl⟩ := hc
+      have hq : (mk [(b, true), (k, false)] : FreeGroup α)⁻¹ = of k * (of b)⁻¹ := rfl
+      rw [hq] at h2
+      have h3 : mk w₂ = 1 := by
+        apply artinHom_injective hab
+        rw [h2]
+        simp [mul_assoc]
+      obtain rfl := hw₂.eq_nil_of_mk_eq_one h3
+      exact not_isReduced_append_cons_not_cons w₁ [] k false (by simpa using hred)
+  · by_cases hkb : k = b
+    · subst hkb
+      cases e
+      · rw [mk_singleton_false, _root_.map_inv, artinHom_of_right hab] at hc
+        simp [toWord_inv, invRev, List.cons_eq_append_iff] at hc
+      · rw [mk_singleton_true, artinHom_of_right hab, toWord_of] at hc
+        simp only [List.cons_eq_append_iff, List.cons.injEq, true_and,
+          and_false, exists_false, or_false, reduceCtorEq,
+          List.nil_eq, List.append_eq_nil_iff] at hc
+        obtain ⟨rfl, rfl⟩ := hc
+        have hq : (mk [] : FreeGroup α)⁻¹ = 1 := rfl
+        rw [hq] at h2
+        have h3 : mk w₂ = (of k)⁻¹ * of a := by
+          apply artinHom_injective hab
+          rw [h2]
+          simp [hab, mul_assoc]
+        have h4 := hw₂.eq_toWord_of_mk_eq h3
+        rw [toWord_mul, toWord_inv, toWord_of, toWord_of] at h4
+        subst h4
+        exact not_isReduced_append_cons_not_cons w₁ [(a, true), (a, false)] k false
+          (by simpa [invRev, reduce.cons, hka] using hred)
+    · cases e
+      · rw [mk_singleton_false, _root_.map_inv, artinHom_of_ne hka hkb] at hc
+        simp [toWord_inv, invRev, List.cons_eq_append_iff] at hc
+      · rw [mk_singleton_true, artinHom_of_ne hka hkb, toWord_of] at hc
+        simp only [List.cons_eq_append_iff, List.cons.injEq, Prod.mk.injEq, and_true,
+          List.nil_eq, List.append_eq_nil_iff, reduceCtorEq, and_false, exists_false,
+          or_false] at hc
+        exact hka hc.2.1.symm</code></pre></details><p class="used">Used in <a href="#Bbf7c5842">Proposition DT 1.17</a>.</p></div></section><section class="sub mj"><h4>Property A: braids of σ-positive words are not trivial</h4><p class="pre">This section defines Artin's action of braid letters on the free group on \(x_1,x_2,\dots\). It states Larue's theorem on the end of the image of a generator, and deduces that a \(\sigma\)-positive word does not represent the trivial braid.</p><div class="item definition"><div class="env definition" id="B3493dc8a"><span class="env-head">Definition DT 1.15.</span> <p>
+Let \(F_\infty\) be the free group on \(x_1,x_2,\dots\) and let \(r\ge1\). The <em>Artin automorphism</em> \(\alpha_r\) of \(F_\infty\) is the Artin automorphism <a href="#B97ffee5a">Definition DT 1.13</a> attached to the generators \(x_r\) and \(x_{r+1}\). It sends \(x_r\mapsto x_rx_{r+1}x_r^{-1}\) and \(x_{r+1}\mapsto x_r\), and it fixes the other generators.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinAut</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:40–43</span></summary><pre><code>/-- The Artin automorphism of the free group on `x_0, x_1, …` attached to the index `i`: it maps
+`x_i` to `x_i x_{i+1} x_i⁻¹` and `x_{i+1}` to `x_i`, and fixes the other generators. -/
+def artinAut (i : ℕ) : MulAut (FreeGroup ℕ) :=
+  artinEquiv i (i + 1) i.succ_ne_self.symm</code></pre></details><p class="used">Used in <a href="#B787a8bf4">Definition DT 1.16</a>.</p></div><div class="item definition"><div class="env definition" id="B787a8bf4"><span class="env-head">Definition DT 1.16.</span> <p>
+Let \(l\) be a braid letter, that is, \(l=\sigma_r\) or \(l=\sigma_r^{-1}\) with \(r\ge1\). The <em>automorphism of a letter</em> is an automorphism of \(F_\infty\). It is \(\alpha_r\) when \(l=\sigma_r\), and it is the inverse of \(\alpha_r\) when \(l=\sigma_r^{-1}\) <a href="#B3493dc8a">Definition DT 1.15</a>.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinLetter</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:85–88</span></summary><pre><code>/-- The automorphism by which a letter acts in Artin's action: the Artin automorphism of its
+index for a positive letter, and the inverse for a negative letter. -/
+def artinLetter (l : ℕ × Bool) : MulAut (FreeGroup ℕ) :=
+  cond l.2 (artinAut l.1) (artinAut l.1)⁻¹</code></pre></details><p class="used">Used in <a href="#Bbf7c5842">Proposition DT 1.17</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bbf7c5842"><span class="env-head">Proposition DT 1.17.</span> <p>
+Let \(r\ge1\) and let \(w\) be a list of braid letters. Suppose that every letter of \(w\) has index at least \(r\). Suppose that \(\sigma_r\) occurs in \(w\). Suppose that \(\sigma_r^{-1}\) does not occur in \(w\). Then the reduced word of the following element of \(F_\infty\) ends with \(x_r^{-1}\). The element is the image of \(x_r\) under the product, in the order of \(w\), of the automorphisms of its letters <a href="#B787a8bf4">Definition DT 1.16</a>. In this product the last letter of \(w\) acts first.
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Larue (1994), in <em>On braid words and irreflexivity</em>, using Artin's action of braids on a free group. Our statement allows any lowest index \(r\) and fixes its own conventions for the action.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.getLast?_toWord_prod_artinLetter</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:118–155</span></summary><pre><code>/-- **Larue's theorem.** A `σ_i`-positive word maps the generator `x_i` to an element whose
+reduced word ends with `x_i⁻¹`. -/
+theorem getLast?_toWord_prod_artinLetter {i : ℕ} {w : List (ℕ × Bool)}
+    (hge : ∀ l ∈ w, i ≤ l.1) (hpos : (i, true) ∈ w) (hneg : (i, false) ∉ w) :
+    (toWord ((w.map artinLetter).prod (of i))).getLast? = some (i, false) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We write \(\rho_w\) for the product, in the order of \(w\), of the automorphisms of the letters of \(w\). We prove the claim by induction on the length of \(w\), for the fixed index \(r\). The hypotheses are that every letter of \(w\) has index at least \(r\), that \(\sigma_r\) occurs and that \(\sigma_r^{-1}\) does not occur.</p>
+<p>If \(w\) is empty, then \(\sigma_r\) does not occur in \(w\). This contradicts the hypothesis, so there is nothing to prove.</p>
+<p>Now let \(w=l\,w'\) with a letter \(l\) followed by a list \(w'\). The hypotheses on \(w\) pass to \(w'\) except for the occurrence of \(\sigma_r\). Moreover \(\rho_w(x_r)\) is the image under the automorphism of \(l\) of \(\rho_{w'}(x_r)\). This is because the last letter acts first.</p>
+<p><strong>Case 1: \(\sigma_r\) occurs in \(w'\).</strong> By the induction hypothesis, the reduced word of \(\rho_{w'}(x_r)\) ends with \(x_r^{-1}\). The index of \(l\) is at least \(r\). So it equals \(r\) or exceeds \(r\).</p>
+<p>Suppose the index of \(l\) is \(r\). Then \(l\) is \(\sigma_r\) or \(\sigma_r^{-1}\). The letter \(\sigma_r^{-1}\) does not occur in \(w\), so \(l=\sigma_r\). Its automorphism is \(\alpha_r\). Since \(x_r\ne x_{r+1}\), Larue's lemma <a href="#B172589ea">Proposition DT 1.14</a> applies to \(\alpha_r\) with \(a=x_r\) and \(b=x_{r+1}\). It shows that the reduced word of the image ends with \(x_r^{-1}\).</p>
+<p>Suppose instead that the index of \(l\) exceeds \(r\). Then the automorphism of \(l\) maps every element whose reduced word ends with \(x_r^{-1}\) to another such element. This is the lemma on letters of larger index <code class="lo">Braid.getLast?_toWord_artinLetter_of_lt</code>. So the claim holds again.</p>
+<p><strong>Case 2: \(\sigma_r\) does not occur in \(w'\).</strong> Since \(\sigma_r\) occurs in \(w\), we get \(l=\sigma_r\). Every letter of \(w'\) has index at least \(r\). Neither \(\sigma_r\) nor \(\sigma_r^{-1}\) occurs in \(w'\). So every letter of \(w'\) has index greater than \(r\).</p>
+<p>By the lemma that such a word fixes \(x_r\) <code class="lo">Braid.prod_artinLetter_apply_of</code>, we get \(\rho_{w'}(x_r)=x_r\). Hence \(\rho_w(x_r)=\alpha_r(x_r)\). The reduced word of this element is \(x_r,x_{r+1},x_r^{-1}\), by <code class="lo">FreeGroup.toWord_artinHom_of_left</code>. It ends with \(x_r^{-1}\), as claimed.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:118–155</span></summary><pre><code> by
+  induction w with
+  | nil =&gt; simp at hpos
+  | cons l w ih =&gt;
+    have hge' : ∀ l' ∈ w, i ≤ l'.1 := fun l' hl' =&gt; hge l' (List.mem_cons_of_mem _ hl')
+    have hneg' : (i, false) ∉ w := fun h =&gt; hneg (List.mem_cons_of_mem _ h)
+    rw [List.map_cons, List.prod_cons, MulAut.mul_apply]
+    by_cases hw : (i, true) ∈ w
+    · have h1 := ih hge' hw hneg'
+      rcases Nat.eq_or_lt_of_le (hge l List.mem_cons_self) with hl | hl
+      · obtain ⟨j, e⟩ := l
+        obtain rfl : i = j := hl
+        cases e
+        · exact absurd List.mem_cons_self hneg
+        · exact getLast?_toWord_artinHom i.succ_ne_self.symm h1
+      · exact getLast?_toWord_artinLetter_of_lt hl h1
+    · obtain rfl : (i, true) = l := by
+        rcases List.mem_cons.1 hpos with h | h
+        · exact h
+        · exact absurd h hw
+      have h2 : ∀ l' ∈ w, i &lt; l'.1 := by
+        intro l' hl'
+        rcases Nat.eq_or_lt_of_le (hge' l' hl') with h | h
+        · obtain ⟨j, e⟩ := l'
+          obtain rfl : i = j := h
+          cases e
+          · exact absurd hl' hneg'
+          · exact absurd hl' hw
+        · exact h
+      rw [prod_artinLetter_apply_of h2]
+      have h3 : toWord (artinLetter (i, true) (of i)) = [(i, true), (i + 1, true), (i, false)] :=
+        toWord_artinHom_of_left i.succ_ne_self.symm
+      rw [h3]
+      rfl</code></pre></details></div><div class="item proposition"><div class="env proposition" id="B113f147f"><span class="env-head">Proposition DT 1.18.</span> <p>
+Let \(n\) be a natural number and let \(r\) be an index with \(1\le r\le n-1\). Let \(w\) be a word on \(n\) strands. Suppose that every letter of \(w\) has index at least \(r\). Suppose that \(\sigma_r\) occurs in \(w\). Suppose that \(\sigma_r^{-1}\) does not occur in \(w\). Then the braid of \(w\) is not the trivial braid.
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Dehornoy, in work announced in 1992 and published in full in <em>Braid groups and left distributive operations</em> (1994). Larue (1994) gave another proof, through the action of braids on a free group. It is often called Property A.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.mk_mk_ne_one_of_pos</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:200–208</span></summary><pre><code>/-- **Property A.** A `σ_i`-positive word, that is a word that contains the letter `σ_i`, does
+not contain `σ_i⁻¹` and contains no letter of smaller index, does not represent the trivial
+braid. -/
+theorem mk_mk_ne_one_of_pos {i : Fin (n - 1)} {w : List (Fin (n - 1) × Bool)}
+    (hge : ∀ l ∈ w, i ≤ l.1) (hpos : (i, true) ∈ w) (hneg : (i, false) ∉ w) :
+    mk n (FreeGroup.mk w) ≠ 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Suppose that the braid of \(w\) is trivial. Artin's action <code class="lo">Braid.BraidGroup.artinAction</code> is a homomorphism, so it sends the trivial braid to the identity automorphism. Hence the action of the braid of \(w\) is the identity.</p>
+<p>On the other hand, the word \(w\) is \(\sigma_r\)-positive by hypothesis. By the lemma that a \(\sigma_r\)-positive word acts non-trivially <code class="lo">Braid.BraidGroup.artinAction_mk_mk_ne_one_of_pos</code>, the action of its braid is not the identity. This is a contradiction, so the braid of \(w\) is not trivial.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/PropertyA.lean:200–208</span></summary><pre><code> by
+  intro h
+  refine artinAction_mk_mk_ne_one_of_pos hge hpos hneg ?_
+  rw [h, _root_.map_one]</code></pre></details></div></section></section><section class="sec" id="art-dt-1-4"><h3 class="mj"><span class="no">1.4</span> Comparison by handle reduction</h3><div class="mj"><div class="glue"><p>The second input, comparison, is proved here and is used in <a href="#art-dt-1-1">Section 1.1</a>. The section relies on <a href="#B113f147f">Proposition DT 1.18</a> from <a href="#art-dt-1-3">Section 1.3</a> for the termination of the reduction. Its subsections first introduce the positive braid monoid and then the arena, <a href="#B6b5fa162">Definition DT 1.23</a>, which states what handle reduction requires. Two subsections on complements follow, the second of them containing Garside's lemma, <a href="#B218d0339">Proposition DT 1.28</a>. The half twist then supplies an actual arena, in <a href="#B2104c255">Proposition DT 1.30</a>, and the last subsection returns from positive braids to arbitrary words with <a href="#Ba57678f7">Proposition DT 1.31</a>.</p></div></div><section class="sub mj"><h4>Positive braids and the Garside element</h4><p class="pre">This section defines the positive braid monoid on \(n\) strands by Artin's relations between positive words. It also defines the element of the monoid represented by a positive word and the generators of the monoid.</p><div class="item definition"><div class="env definition" id="B264ffc4b"><aside class="flag"><b>Notation.</b> The indices of the letters in the Lean are shifted by one from those written here. Conditions such as \(i+2\le j\) keep their shape.</aside><span class="env-head">Definition DT 1.19.</span> <p>
+Let \(n\) be a natural number. Let \(u\) and \(v\) be positive words on the letters \(\sigma_1,\dots,\sigma_{n-1}\), that is, elements of the free monoid on these letters. Then <em>Artin's relations between positive words</em> relate \(u\) to \(v\) in two cases. In the first case \(u=\sigma_i\sigma_j\) and \(v=\sigma_j\sigma_i\) for some letters with \(i+2\le j\). In the second case \(u=\sigma_i\sigma_{i+1}\sigma_i\) and \(v=\sigma_{i+1}\sigma_i\sigma_{i+1}\) for some \(i\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinMonoidRel</code> <span class="loc">Canon/Braid/Positive.lean:26–34</span></summary><pre><code>/-- Artin's relations between positive words on the letters `0, …, n - 2`: the word `i j` is
+related to `j i` for two letters with `i + 2 ≤ j`, and the word `i j i` is related to `j i j`
+for two neighbours `i`, `j = i + 1`. -/
+def artinMonoidRel (n : ℕ) (u v : FreeMonoid (Fin (n - 1))) : Prop :=
+  (∃ i j : Fin (n - 1), i.val + 2 ≤ j.val ∧
+      u = FreeMonoid.of i * FreeMonoid.of j ∧ v = FreeMonoid.of j * FreeMonoid.of i) ∨
+    (∃ i j : Fin (n - 1), i.val + 1 = j.val ∧
+      u = FreeMonoid.of i * FreeMonoid.of j * FreeMonoid.of i ∧
+      v = FreeMonoid.of j * FreeMonoid.of i * FreeMonoid.of j)</code></pre></details><p class="used">Used in <a href="#B58e6f0c7">Definition DT 1.20</a>, <a href="#Bf1f03668">Definition DT 1.29</a>.</p></div><div class="item definition"><div class="env definition" id="B58e6f0c7"><aside class="flag"><b>Statement.</b> The definition is only the presented monoid and does not state that two positive words are equal in the monoid exactly when they are related by finitely many replacements.</aside><span class="env-head">Definition DT 1.20.</span> <p>
+Let \(n\) be a natural number. The <em>positive braid monoid</em> \(B_n^{+}\) on \(n\) strands is the monoid presented by the generators \(\sigma_1,\dots,\sigma_{n-1}\) and Artin's relations between positive words <a href="#B264ffc4b">Definition DT 1.19</a>. That is, it is the quotient of the free monoid by the congruence generated by these relations. For \(n\le1\) it is the trivial monoid.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 61.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.PositiveBraidMonoid</code> <span class="loc">Canon/Braid/Positive.lean:36–46</span></summary><pre><code>/-- The positive braid monoid `B_n⁺` on `n` strands: the monoid presented by the generators
+`σ 0, …, σ (n - 2)` and Artin's relations, read as relations between positive words. Two
+positive words represent the same element exactly when one can be turned into the other by
+finitely many replacements of `σ i σ j` by `σ j σ i` (for `i + 2 ≤ j`) or of `σ i σ j σ i` by
+`σ j σ i σ j` (for `j = i + 1`), in either direction.
+
+See more: birman-brendle-braids-survey p.61
+Convention: the generators are numbered from 0, so that `σ i` is the generator σ_{i+1} of the sources; for `n ≤ 1` there is no generator and the monoid is trivial. -/
+def PositiveBraidMonoid (n : ℕ) : Type :=
+  PresentedMonoid (artinMonoidRel n)
+deriving Monoid</code></pre></details><p class="used">Used in <a href="#B3a494697">Definition DT 1.21</a>, <a href="#Bf1f03668">Definition DT 1.29</a>.</p></div><div class="item definition"><div class="env definition" id="B3a494697"><span class="env-head">Definition DT 1.21.</span> <p>
+Let \(n\) be a natural number. The <em>element represented by a positive word</em> is the quotient homomorphism from the free monoid on \(\sigma_1,\dots,\sigma_{n-1}\) to \(B_n^{+}\) <a href="#B58e6f0c7">Definition DT 1.20</a>. It sends a positive word to the product of its letters in \(B_n^{+}\).
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 61.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.PositiveBraidMonoid.mk</code> <span class="loc">Canon/Braid/Positive.lean:50–56</span></summary><pre><code>/-- The element of the positive braid monoid represented by a positive word, as a homomorphism
+from the free monoid on the letters `0, …, n - 2`.
+
+See more: birman-brendle-braids-survey p.61
+Convention: the letter `i` stands for the generator σ_{i+1} of the sources. -/
+def mk (n : ℕ) : FreeMonoid (Fin (n - 1)) →* PositiveBraidMonoid n :=
+  PresentedMonoid.mk (artinMonoidRel n)</code></pre></details><p class="used">Used in <a href="#B3a86f972">Definition DT 1.22</a>.</p></div><div class="item definition"><div class="env definition" id="B3a86f972"><span class="env-head">Definition DT 1.22.</span> <p>
+Let \(n\) be a natural number and let \(\sigma_i\) be one of the letters \(\sigma_1,\dots,\sigma_{n-1}\). The <em>generator</em> \(\sigma_i\in B_n^{+}\) is the element represented by the one-letter word \(\sigma_i\) <a href="#B3a494697">Definition DT 1.21</a>. Here \(\sigma_i\) is taken in \(B_n^{+}\) and not in \(B_n\).
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 61.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.PositiveBraidMonoid.σ</code> <span class="loc">Canon/Braid/Positive.lean:58–64</span></summary><pre><code>/-- The generator `σ i` of the positive braid monoid on `n` strands, for `i = 0, …, n - 2`:
+the element represented by the one-letter word `i`.
+
+See more: birman-brendle-braids-survey p.61
+Convention: the generators are numbered from 0, so that `σ i` is the generator σ_{i+1} of the sources. -/
+def σ {n : ℕ} (i : Fin (n - 1)) : PositiveBraidMonoid n :=
+  mk n (FreeMonoid.of i)</code></pre></details><p class="used">Used in <a href="#B2104c255">Proposition DT 1.30</a>.</p></div></section><section class="sub mj"><h4>Elementary moves on walks in a Garside arena</h4><p class="pre">This section defines an arena, the hypotheses on a family of monoid elements and a subset of the monoid under which handle reduction is carried out. The name is used in this work only.</p><div class="item definition"><div class="env definition" id="B6b5fa162"><span class="env-head">Definition DT 1.23.</span> <p>
+Let \(M\) be a monoid, let \(N\) be a natural number, let \(s\) be a family of elements \(s_0,\dots,s_{N-1}\) of \(M\), and let \(X\subseteq M\). Then \(s\) and \(X\) form an <em>arena</em> if the following eight conditions hold.
+</p>
+
+<ol>
+
+<li>
+For all \(i,j&lt;N\) with \(i+2\le j\), we have \(s_is_j=s_js_i\).
+</li>
+
+<li>
+For all \(i,j&lt;N\) with \(j=i+1\), we have \(s_is_js_i=s_js_is_j\).
+</li>
+
+<li>
+For all \(i&lt;N\) and \(a,b\in M\), if \(as_i=bs_i\) then \(a=b\).
+</li>
+
+<li>
+For all \(i,j&lt;N\) with \(i+2\le j\) and all \(a,b\in M\), if \(as_i=bs_j\) then there is \(c\in M\) with \(a=cs_j\) and \(b=cs_i\).
+</li>
+
+<li>
+For all \(i,j&lt;N\) with \(j=i+1\) and all \(a,b\in M\), if \(as_i=bs_j\) then there is \(c\in M\) with \(a=cs_is_j\) and \(b=cs_js_i\).
+</li>
+
+<li>
+For all \(a,b\in M\), if \(ab\in X\) then \(a\in X\).
+</li>
+
+<li>
+For all \(i,j&lt;N\) with \(i+2\le j\) and all \(g\in M\), if \(gs_i\in X\) and \(gs_j\in X\) then \(gs_is_j\in X\).
+</li>
+
+<li>
+For all \(i,j&lt;N\) with \(j=i+1\) and all \(g\in M\), if \(gs_i\in X\) and \(gs_j\in X\) then \(gs_is_js_i\in X\).
+</li>
+
+</ol></div><details class="lean tex2jax_ignore"><summary>Lean structure · <code>HandleReduction.Arena</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Moves.lean:27–52</span></summary><pre><code>/-- The hypotheses on a family of generators `s` of a monoid and on a set `X` of its elements
+under which handle reduction can be performed on walks inside `X`: the braid relations, right
+cancellation of generators, the right hand form of Garside's theorem for two generators, and the
+closure of `X` under left divisors and under least common right multiples of two generators. -/
+structure Arena (s : Fin N → M) (X : Set M) : Prop where
+  /-- Generators whose indices differ by at least two commute. -/
+  comm : ∀ i j : Fin N, i.val + 2 ≤ j.val → s i * s j = s j * s i
+  /-- Neighbouring generators satisfy the braid relation. -/
+  braid : ∀ i j : Fin N, j.val = i.val + 1 → s i * s j * s i = s j * s i * s j
+  /-- Generators can be cancelled on the right. -/
+  cancel : ∀ (i : Fin N) (a b : M), a * s i = b * s i → a = b
+  /-- A common left multiple of two commuting generators is a left multiple of their product. -/
+  far : ∀ (i j : Fin N) (a b : M), i.val + 2 ≤ j.val → a * s i = b * s j →
+    ∃ c, a = c * s j ∧ b = c * s i
+  /-- A common left multiple of two neighbouring generators is a left multiple of their least
+  common multiple. -/
+  adj : ∀ (i j : Fin N) (a b : M), j.val = i.val + 1 → a * s i = b * s j →
+    ∃ c, a = c * s i * s j ∧ b = c * s j * s i
+  /-- The arena is closed under left divisors. -/
+  down : ∀ a b : M, a * b ∈ X → a ∈ X
+  /-- The arena is closed under the least common right multiple of two commuting generators. -/
+  lcm_far : ∀ (i j : Fin N) (g : M), i.val + 2 ≤ j.val → g * s i ∈ X → g * s j ∈ X →
+    g * s i * s j ∈ X
+  /-- The arena is closed under the least common right multiple of two neighbouring generators. -/
+  lcm_adj : ∀ (i j : Fin N) (g : M), j.val = i.val + 1 → g * s i ∈ X → g * s j ∈ X →
+    g * s i * s j * s i ∈ X</code></pre></details><p class="used">Used in <a href="#B2104c255">Proposition DT 1.30</a>.</p></div></section><section class="sub mj"><h4>The cube condition for simply laced Artin presentations without triangles</h4><p class="pre">This section defines the complement used for Artin's presentation with a relation of adjacency between letters. Adjacent letters satisfy a braid relation and all other distinct letters commute.</p><div class="item definition"><div class="env definition" id="B5f7b4c0e"><span class="env-head">Definition DT 1.24.</span> <p>
+Let \(S\) be a set of letters with decidable equality. Let \(\mathrm{adj}\) be a decidable relation on \(S\). For \(a,b\in S\), the <em>complement</em> \(f(a,b)\) is a list of letters. It is the empty word if \(a=b\). Otherwise it is the word \(ba\) if \(a\) and \(b\) are adjacent. Otherwise it is the one-letter word \(b\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.slCompl</code> <span class="loc">Canon/Lemmas/Garside/ArtinCube.lean:163–166</span></summary><pre><code>/-- The complement of the Artin presentation with braid relations between adjacent letters and
+commutation between the others. -/
+def slCompl (a b : S) : List S :=
+  if a = b then [] else if adj a b then [b, a] else [b]</code></pre></details><p class="used">Used in <a href="#B8174699e">Definition DT 1.26</a>.</p></div></section><section class="sub mj"><h4>Cancellation and embedding for the positive braid monoid</h4><p class="pre">This section defines adjacency of letters, the complement and the relations of Artin's presentation on \(m\) letters. It states Garside's lemma for the monoid presented by these relations.</p><div class="item definition"><div class="env definition" id="B8081f8ec"><span class="env-head">Definition DT 1.25.</span> <p>
+Let \(m\) be a natural number and let \(i,j\) be letters among \(1,\dots,m\). Then \(i\) and \(j\) are <em>adjacent</em> if \(i+1=j\) or \(j+1=i\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.finAdj</code> <span class="loc">Canon/Lemmas/Garside/ArtinEmbedding.lean:90–92</span></summary><pre><code>/-- Two letters of `Fin m` are adjacent when their values differ by one. -/
+def finAdj (m : ℕ) (i j : Fin m) : Prop :=
+  i.val + 1 = j.val ∨ j.val + 1 = i.val</code></pre></details><p class="used">Used in <a href="#B8174699e">Definition DT 1.26</a>, <a href="#B218d0339">Proposition DT 1.28</a>.</p></div><div class="item definition"><div class="env definition" id="B8174699e"><span class="env-head">Definition DT 1.26.</span> <p>
+Let \(m\) be a natural number. The <em>complement of Artin's presentation</em> on the letters \(1,\dots,m\) is the complement <a href="#B5f7b4c0e">Definition DT 1.24</a> for the adjacency relation of the previous definition <a href="#B8081f8ec">Definition DT 1.25</a>. For letters \(i,j\) it is the empty word if \(i=j\). It is \([j,i]\) if \(i\) and \(j\) are adjacent. Otherwise it is \([j]\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.artinCompl</code> <span class="loc">Canon/Lemmas/Garside/ArtinEmbedding.lean:105–108</span></summary><pre><code>/-- The complement of Artin's presentation of the positive braid monoid on the letters
+`0, …, m - 1`: `[j, i]` for neighbours, `[j]` for letters further apart, `[]` for `i = j`. -/
+def artinCompl (m : ℕ) : Fin m → Fin m → List (Fin m) :=
+  slCompl (finAdj m)</code></pre></details><p class="used">Used in <a href="#B218d0339">Proposition DT 1.28</a>.</p></div><div class="item definition"><div class="env definition" id="Bcb9bc4f2"><span class="env-head">Definition DT 1.27.</span> <p>
+Let \(m\) be a natural number and let \(\mathrm{rels}\) be a relation between words in the free monoid on the letters \(1,\dots,m\). Then \(\mathrm{rels}\) is <em>the set of Artin's braid relations</em> if the following holds. For all words \(x,y\), the words \(x\) and \(y\) are related if and only if one of two cases occurs. In the first case \(x=ij\) and \(y=ji\) for some letters with \(i+2\le j\). In the second case \(x=iji\) and \(y=jij\) for some letters with \(i+1=j\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Garside.IsArtinRel</code> <span class="loc">Canon/Lemmas/Garside/ArtinEmbedding.lean:110–118</span></summary><pre><code>/-- `rels` is the set of Artin's braid relations on the letters `0, …, m - 1`: far commutation
+`i j = j i` for `i + 2 ≤ j` and the braid relation `i j i = j i j` for `j = i + 1`. -/
+def IsArtinRel (m : ℕ) (rels : FreeMonoid (Fin m) → FreeMonoid (Fin m) → Prop) : Prop :=
+  ∀ x y, rels x y ↔
+    (∃ i j : Fin m, i.val + 2 ≤ j.val ∧ x = FreeMonoid.of i * FreeMonoid.of j ∧
+      y = FreeMonoid.of j * FreeMonoid.of i) ∨
+    (∃ i j : Fin m, i.val + 1 = j.val ∧
+      x = FreeMonoid.of i * FreeMonoid.of j * FreeMonoid.of i ∧
+      y = FreeMonoid.of j * FreeMonoid.of i * FreeMonoid.of j)</code></pre></details><p class="used">Used in <a href="#B218d0339">Proposition DT 1.28</a>.</p></div><div class="item proposition"><div class="env proposition" id="B218d0339"><span class="env-head">Proposition DT 1.28.</span> <p>
+Let \(m\) be a natural number. Let \(\mathrm{rels}\) be the set of Artin's braid relations on \(m\) letters <a href="#Bcb9bc4f2">Definition DT 1.27</a>. Let \(M\) be the monoid presented by the letters and \(\mathrm{rels}\). Let \(a,b\) be letters and let \(X,Y\in M\). Suppose that \(aX=bY\) in \(M\), where a letter stands for its class in \(M\).
+</p>
+
+<p>
+Then there is \(Z\in M\) with two properties. First, \(X=CZ\), where \(C\) is the class of the word \(f(a,b)\) <a href="#B8174699e">Definition DT 1.26</a>. Second, \(Y=C'Z\), where \(C'\) is the class of the word \(f(b,a)\).
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Garside (1969), in <em>The braid group and other groups</em>, as the main step towards cancellation in the positive braid monoid. We gather the cases of equal, adjacent and distant generators into one statement.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Garside.IsArtinRel.of_mul_eq_of_mul</code> <span class="loc">Canon/Lemmas/Garside/ArtinEmbedding.lean:206–227</span></summary><pre><code>/-- **Garside's lemma** in the monoid presented by Artin's braid relations: if
+`σ_a * X = σ_b * Y`, then `X = C(a,b) * Z` and `Y = C(b,a) * Z` for some `Z`, where `C(a,b)` is
+the class of the word `artinCompl m a b`. -/
+theorem of_mul_eq_of_mul (h : IsArtinRel m rels) (a b : Fin m) (X Y : PresentedMonoid rels)
+    (hXY : PresentedMonoid.of rels a * X = PresentedMonoid.of rels b * Y) :
+    ∃ Z, X = PresentedMonoid.mk rels (FreeMonoid.ofList (artinCompl m a b)) * Z ∧
+      Y = PresentedMonoid.mk rels (FreeMonoid.ofList (artinCompl m b a)) * Z :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Every element of \(M\) is the class of a word. So we write \(X\) as the class of a word \(u\) and \(Y\) as the class of a word \(v\). The hypothesis says that the classes of \(au\) and \(bv\) are equal.</p>
+<p>Since \(\mathrm{rels}\) is the set of Artin's braid relations, two words have equal classes exactly when they are positively equivalent for the complement of Artin's presentation <a href="#B8174699e">Definition DT 1.26</a>. This is the lemma on equal classes <code class="lo">Garside.IsArtinRel.mk_eq_mk_iff</code>, where positive equivalence is <code class="lo">Complemented.Equiv</code>. Hence \(au\) and \(bv\) are positively equivalent.</p>
+<p>The adjacency relation of letters <a href="#B8081f8ec">Definition DT 1.25</a> is decidable <code class="lo">Garside.finAdjDecidable</code>. It is symmetric, by <code class="lo">Garside.finAdj_symm</code>. It has no triangles, by <code class="lo">Garside.finAdj_triangle</code>. Garside's cancellation theorem <code class="lo">Garside.slCompl_cancel</code> therefore applies to the equivalence \(au\equiv bv\).</p>
+<p>It gives a word \(Z\) with \(u\equiv f(a,b)Z\) and \(v\equiv f(b,a)Z\). Here \(f\) is the complement of Artin's presentation.</p>
+<p>Let \(Z'\) be the class of \(Z\). Using the lemma on equal classes once more, the first equivalence gives \(X=CZ'\), where \(C\) is the class of \(f(a,b)\). The second gives \(Y=C'Z'\), where \(C'\) is the class of \(f(b,a)\). So \(Z'\) is the required element.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Garside/ArtinEmbedding.lean:206–227</span></summary><pre><code> by
+  induction X with | _ u
+  induction Y with | _ v
+  change PresentedMonoid.mk rels (FreeMonoid.of a) * _ = PresentedMonoid.mk rels (FreeMonoid.of b) * _
+    at hXY
+  rw [← map_mul, ← map_mul, h.mk_eq_mk_iff] at hXY
+  have hXY' : Equiv (artinCompl m) (a :: FreeMonoid.toList u) (b :: FreeMonoid.toList v) := by
+    simpa [FreeMonoid.toList_mul] using hXY
+  obtain ⟨Z, hu, hv⟩ : ∃ Z, Equiv (artinCompl m) (FreeMonoid.toList u) (artinCompl m a b ++ Z) ∧
+      Equiv (artinCompl m) (FreeMonoid.toList v) (artinCompl m b a ++ Z) :=
+    slCompl_cancel (finAdj m) (finAdj_symm m) (finAdj_triangle m) hXY'
+  refine ⟨PresentedMonoid.mk rels (FreeMonoid.ofList Z), ?_, ?_⟩
+  · rw [← map_mul, h.mk_eq_mk_iff]
+    simpa [FreeMonoid.toList_mul] using hu
+  · rw [← map_mul, h.mk_eq_mk_iff]
+    simpa [FreeMonoid.toList_mul] using hv</code></pre></details></div></section><section class="sub mj"><h4>Divisors of powers of the half twist in the positive braid monoid</h4><p class="pre">This section defines the half twist of the positive braid monoid. It states that the left divisors of a power of the half twist form an arena for handle reduction.</p><div class="item definition"><div class="env definition" id="Bf1f03668"><span class="env-head">Definition DT 1.29.</span> <p>
+Let \(n\) be a natural number. The <em>half twist</em> \(\Delta_n\in B_n^{+}\) is defined through Garside's half twist, <code>Garside.halfTwist</code>. It is taken for the family of generators of \(B_n^{+}\) given by Artin's relations <a href="#B264ffc4b">Definition DT 1.19</a>, on \(n-1\) letters <a href="#B58e6f0c7">Definition DT 1.20</a>. The definition is noncomputable.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.PositiveBraidMonoid.delta</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Arena.lean:43–45</span></summary><pre><code>/-- The half twist `Δ` of the positive braid monoid on `n` strands. -/
+noncomputable def delta (n : ℕ) : PositiveBraidMonoid n :=
+  Garside.halfTwist (Garside.IsArtinRel.gen (artinMonoidRel n)) (n - 1)</code></pre></details><p class="used">Used in <a href="#B2104c255">Proposition DT 1.30</a>.</p></div><div class="item proposition"><div class="env proposition" id="B2104c255"><span class="env-head">Proposition DT 1.30.</span> <p>
+Let \(n\) and \(r\) be natural numbers. Let \(s\) be the family of generators \(\sigma_1,\dots,\sigma_{n-1}\) of \(B_n^{+}\) <a href="#B3a86f972">Definition DT 1.22</a>. Let \(X\) be the set of elements \(a\in B_n^{+}\) that divide \(\Delta_n^{r}\) on the left <a href="#Bf1f03668">Definition DT 1.29</a>. That is, \(\Delta_n^{r}=ac\) for some \(c\in B_n^{+}\). Then \(s\) and \(X\) form an arena <a href="#B6b5fa162">Definition DT 1.23</a>.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.PositiveBraidMonoid.arena</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Arena.lean:179–206</span></summary><pre><code>/-- The left divisors of a power of the half twist form an arena for handle reduction: the
+generators satisfy Artin's relations and the mirror image of Garside's lemma, and the set is
+closed under left divisors and under least common multiples of two generators. -/
+theorem arena (n r : ℕ) :
+    HandleReduction.Arena (σ : Fin (n - 1) → PositiveBraidMonoid n)
+      {a : PositiveBraidMonoid n | a ∣ delta n ^ r} where
+  comm :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We check the eight conditions of an arena <a href="#B6b5fa162">Definition DT 1.23</a> one by one. Throughout, \(X\) is the set of left divisors of \(\Delta_n^{r}\).</p>
+<p><strong>Far commutation.</strong> For \(i+2\le j\), the far commutation of generators in \(B_n^{+}\) <code class="lo">Braid.PositiveBraidMonoid.σ_mul_σ_of_add_two_le</code> gives \(\sigma_i\sigma_j=\sigma_j\sigma_i\).</p>
+<p><strong>Braid relation.</strong> For \(j=i+1\), the braid relation in \(B_n^{+}\) <code class="lo">Braid.PositiveBraidMonoid.σ_mul_σ_mul_σ</code> gives \(\sigma_i\sigma_j\sigma_i=\sigma_j\sigma_i\sigma_j\).</p>
+<p><strong>Right cancellation.</strong> Right cancellativity of \(B_n^{+}\) <code class="lo">Braid.PositiveBraidMonoid.right_cancel</code> gives that \(a\sigma_i=b\sigma_i\) implies \(a=b\).</p>
+<p><strong>Far generators.</strong> If \(a\sigma_i=b\sigma_j\) with \(i+2\le j\), then the lemma on far generators <code class="lo">Braid.PositiveBraidMonoid.mul_σ_eq_mul_σ_far</code> gives \(c\) with \(a=c\sigma_j\) and \(b=c\sigma_i\).</p>
+<p><strong>Adjacent generators.</strong> If \(a\sigma_i=b\sigma_j\) with \(j=i+1\), then the lemma on adjacent generators <code class="lo">Braid.PositiveBraidMonoid.mul_σ_eq_mul_σ_adj</code> gives \(c\) with \(a=c\sigma_i\sigma_j\) and \(b=c\sigma_j\sigma_i\).</p>
+<p><strong>Closure under left divisors.</strong> Suppose \(ab\in X\). Then \(\Delta_n^{r}=(ab)c\) for some \(c\in B_n^{+}\). By associativity, \(\Delta_n^{r}=a(bc)\), so \(a\in X\).</p>
+<p><strong>Least common multiple of far generators.</strong> Let \(i+2\le j\) and \(g\in B_n^{+}\). Suppose that \(g\sigma_i\) and \(g\sigma_j\) lie in \(X\). Then \(\Delta_n^{r}=g\sigma_ix\) and \(\Delta_n^{r}=g\sigma_jy\) for some \(x,y\in B_n^{+}\).</p>
+<p>Left cancellativity <code class="lo">Braid.PositiveBraidMonoid.left_cancel</code> removes the common factor \(g\). So \(\sigma_ix=\sigma_jy\). The lemma on far generators for left multiples <code class="lo">Braid.PositiveBraidMonoid.σ_mul_eq_σ_mul_far</code> then gives \(Z\) with \(x=\sigma_jZ\). Hence \(\Delta_n^{r}=g\sigma_i\sigma_jZ\), and \(g\sigma_i\sigma_j\in X\).</p>
+<p><strong>Least common multiple of adjacent generators.</strong> Let \(j=i+1\) and suppose that \(g\sigma_i\) and \(g\sigma_j\) lie in \(X\). As before, \(\sigma_ix=\sigma_jy\) after cancelling \(g\) on the left.</p>
+<p>The lemma on adjacent generators for left multiples <code class="lo">Braid.PositiveBraidMonoid.σ_mul_eq_σ_mul_adj</code> gives \(Z\) with \(x=\sigma_j\sigma_iZ\). Hence \(\Delta_n^{r}=g\sigma_i\sigma_j\sigma_iZ\), and \(g\sigma_i\sigma_j\sigma_i\in X\). This is the last condition.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/Arena.lean:179–206</span></summary><pre><code> fun _ _ h =&gt; σ_mul_σ_of_add_two_le h
+  braid := fun _ _ h =&gt; σ_mul_σ_mul_σ h.symm
+  cancel := fun i a b h =&gt; right_cancel a b (σ i) h
+  far := fun _ _ _ _ h hab =&gt; mul_σ_eq_mul_σ_far h hab
+  adj := fun _ _ _ _ h hab =&gt; mul_σ_eq_mul_σ_adj h hab
+  down := by
+    rintro a b ⟨c, hc⟩
+    exact ⟨b * c, by rw [hc, mul_assoc]⟩
+  lcm_far := by
+    rintro i j g h ⟨x, hx⟩ ⟨y, hy⟩
+    have hxy : σ i * x = σ j * y := by
+      apply left_cancel g
+      rw [← mul_assoc, ← mul_assoc, ← hx, ← hy]
+    obtain ⟨Z, hX, -⟩ := σ_mul_eq_σ_mul_far h hxy
+    exact ⟨Z, by rw [hx, hX, mul_assoc, mul_assoc, mul_assoc]⟩
+  lcm_adj := by
+    rintro i j g h ⟨x, hx⟩ ⟨y, hy⟩
+    have hxy : σ i * x = σ j * y := by
+      apply left_cancel g
+      rw [← mul_assoc, ← mul_assoc, ← hx, ← hy]
+    obtain ⟨Z, hX, -⟩ := σ_mul_eq_σ_mul_adj h hxy
+    exact ⟨Z, by rw [hx, hX]; simp only [mul_assoc]⟩</code></pre></details><p class="used">Used in <a href="#Ba57678f7">Proposition DT 1.31</a>.</p></div></section><section class="sub mj"><h4>Property C for the braid groups</h4><p class="pre">This section states that the braid of every word is trivial, or is the braid of a \(\sigma\)-positive word, or has an inverse that is. This is the comparison property of the Dehornoy ordering, for words.</p><div class="item proposition"><div class="env proposition" id="Ba57678f7"><span class="env-head">Proposition DT 1.31.</span> <p>
+Let \(n\) be a natural number and let \(w\) be a word on \(n\) strands. Then one of the following three cases holds.
+</p>
+
+<ol>
+
+<li>
+The braid of \(w\) is trivial.
+</li>
+
+<li>
+There are an index \(r\) and a word \(w'\) with the following properties. The letter \(\sigma_r\) occurs in \(w'\). The letter \(\sigma_r^{-1}\) does not occur in \(w'\). Every letter of \(w'\) has index at least \(r\). The braid of \(w'\) equals the braid of \(w\).
+</li>
+
+<li>
+There are an index \(r\) and a word \(w'\) with the following properties. The letter \(\sigma_r\) occurs in \(w'\). The letter \(\sigma_r^{-1}\) does not occur in \(w'\). Every letter of \(w'\) has index at least \(r\). The braid of \(w'\) equals the inverse of the braid of \(w\).
+</li>
+
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, Dehornoy proved this with words on an unbounded number of strands, in work announced in 1992 and published in <em>Braid groups and left distributive operations</em> (1994). The form with words on \(n\) strands is due to Laver (unpublished) and Larue (thesis, 1994). It is often called Property C, or the comparison property. Our proof uses a form of the handle reduction that Dehornoy introduced later (1997), with an induction in place of one lemma in the argument for its termination.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.mk_mk_eq_one_or_exists_pos</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Comparison.lean:24–36</span></summary><pre><code>/-- **Property C for words.** The braid of a word is trivial, or it is the braid of a
+`σ_i`-positive word for some `i`, or its inverse is. -/
+theorem mk_mk_eq_one_or_exists_pos (n : ℕ) (w : List (Fin (n - 1) × Bool)) :
+    mk n (FreeGroup.mk w) = 1 ∨
+      (∃ (i : Fin (n - 1)) (w' : List (Fin (n - 1) × Bool)),
+        (i, true) ∈ w' ∧ (i, false) ∉ w' ∧ (∀ p ∈ w', i ≤ p.1) ∧
+          mk n (FreeGroup.mk w') = mk n (FreeGroup.mk w)) ∨
+      ∃ (i : Fin (n - 1)) (w' : List (Fin (n - 1) × Bool)),
+        (i, true) ∈ w' ∧ (i, false) ∉ w' ∧ (∀ p ∈ w', i ≤ p.1) ∧
+          mk n (FreeGroup.mk w') = (mk n (FreeGroup.mk w))⁻¹ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Every word can be followed as a walk in the set of left divisors of a power of \(\Delta_n\). Precisely, there are a natural number \(r\) and elements \(a,b\in B_n^{+}\) such that \(w\) can be walked from \(a\) to \(b\) inside the set \(X\) of left divisors of \(\Delta_n^{r}\). This is the lemma on walks <code class="lo">Braid.PositiveBraidMonoid.exists_walk</code>, using the walks <code class="lo">HandleReduction.Walk</code>.</p>
+<p>By <a href="#B2104c255">Proposition DT 1.30</a>, the generators \(\sigma_i\) of \(B_n^{+}\) and the set \(X\) form an arena. By <code class="lo">Braid.PositiveBraidMonoid.finite_arena</code>, the set \(X\) is finite.</p>
+<p>Property C in a finite arena <code class="lo">Braid.BraidGroup.eq_one_or_exists_pos_of_walk</code> says that the braid of a walkable word is trivial, or is the braid of a \(\sigma_r\)-positive word, or has an inverse that is. Applied to \(w\), it gives exactly the three cases claimed.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/Comparison.lean:24–36</span></summary><pre><code> by
+  obtain ⟨r, a, b, hw⟩ := PositiveBraidMonoid.exists_walk n w
+  exact eq_one_or_exists_pos_of_walk (PositiveBraidMonoid.arena n r)
+    (PositiveBraidMonoid.finite_arena n r) hw</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["Braid.BraidGroup.sigma_trichotomy", "B191c801d", "Theorem 1.1"], ["Braid.BraidGroup.dehornoyLT_isStrictTotalOrder", "B7219344a", "Theorem 1.2"], ["Braid.BraidGroup.biOrderable_two_and_not_biOrderable_of_three_le", "B1856629f", "Theorem 1.3"], ["Braid.BraidGroup.dehornoy_word_problem", "B41b9f94e", "Theorem 1.4"], ["Braid.artinRelators", "B6443fbb3", "Definition 1.5"], ["Braid.BraidGroup", "Bda4e8957", "Definition 1.6"], ["Braid.BraidGroup.mk", "B8c5df834", "Definition 1.7"], ["Braid.BraidGroup.σ", "B129dae2a", "Definition 1.8"], ["Braid.IsSigmaPositiveWord", "B4a0f3d5a", "Definition 1.9"], ["Braid.BraidGroup.IsSigmaPositive", "B4af04285", "Definition 1.10"], ["Braid.BraidGroup.IsSigmaNegative", "B2d4d26fc", "Definition 1.11"], ["Braid.BraidGroup.DehornoyLT", "B9112489c", "Definition 1.12"], ["Group.LeftOrderable", "Bd03256cd", "Definition 1.13"], ["Group.BiOrderable", "B18c129ed", "Definition 1.14"], ["Braid.BraidGroup.sigma_trichotomy_proved", "B4f99611c", "Theorem 1.15"], ["Braid.BraidGroup.not_countable_leftInvariant", "B36f0dc49", "Theorem 1.16"], ["Braid.BraidGroup.dehornoyLT_isStrictTotalOrder_proved", "B7dead137", "Theorem 1.17"], ["Braid.BraidGroup.exists_biInvariant_two", "B9a8b6540", "Proposition 1.18"], ["Braid.BraidGroup.garside_conj_σ_mul_inv", "Bcb2ab3e7", "Lemma 1.19"], ["Braid.BraidGroup.false_of_biInvariant", "B93e07112", "Proposition 1.20"], ["Braid.BraidGroup.exists_dehornoyLT_not_mul_right", "B4f22452b", "Proposition 1.21"], ["Braid.BraidGroup.biOrderable_two_and_not_biOrderable_of_three_le_proved", "Bcdc252ec", "Theorem 1.22"], ["Braid.BraidGroup.dehornoy_word_problem_proved", "Bf26b4daa", "Theorem 1.23"], ["Braid.BraidGroup.IsSigmaPositive.mul", "B1f5a97b4", "Lemma 2.1"], ["Braid.BraidGroup.isSigmaPositive_or_isSigmaNegative_or_eq_one", "B9613b073", "Proposition 2.2"], ["Braid.BraidGroup.dehornoySign_eq_one_iff", "B1ab9acc4", "Proposition 2.3"], ["Braid.artinLetterWord", "B24de1fec", "Definition 2.4"], ["Braid.artinWordStep", "B4e390bb3", "Definition 2.5"], ["Braid.artinWordImage", "B2f2a6a56", "Definition 2.6"], ["Braid.dehornoySignStep", "Bbdb1ff4b", "Definition 2.7"], ["Braid.dehornoySign", "B025d02be", "Definition 2.8"], ["FreeGroup.artinFun", "B73fad6eb", "Definition 2.9"], ["FreeGroup.artinInvFun", "B67c9ab43", "Definition 2.10"], ["FreeGroup.artinHom", "Bd3301b44", "Definition 2.11"], ["FreeGroup.artinInvHom", "B67059bf2", "Definition 2.12"], ["FreeGroup.artinEquiv", "B97ffee5a", "Definition 2.13"], ["FreeGroup.getLast?_toWord_artinHom", "B172589ea", "Proposition 2.14"], ["Braid.artinAut", "B3493dc8a", "Definition 2.15"], ["Braid.artinLetter", "B787a8bf4", "Definition 2.16"], ["Braid.getLast?_toWord_prod_artinLetter", "Bbf7c5842", "Proposition 2.17"], ["Braid.BraidGroup.mk_mk_ne_one_of_pos", "B113f147f", "Proposition 2.18"], ["Braid.artinMonoidRel", "B264ffc4b", "Definition 2.19"], ["Braid.PositiveBraidMonoid", "B58e6f0c7", "Definition 2.20"], ["Braid.PositiveBraidMonoid.mk", "B3a494697", "Definition 2.21"], ["Braid.PositiveBraidMonoid.σ", "B3a86f972", "Definition 2.22"], ["HandleReduction.Arena", "B6b5fa162", "Definition 2.23"], ["Garside.slCompl", "B5f7b4c0e", "Definition 2.24"], ["Garside.finAdj", "B8081f8ec", "Definition 2.25"], ["Garside.artinCompl", "B8174699e", "Definition 2.26"], ["Garside.IsArtinRel", "Bcb9bc4f2", "Definition 2.27"], ["Garside.IsArtinRel.of_mul_eq_of_mul", "B218d0339", "Proposition 2.28"], ["Braid.PositiveBraidMonoid.delta", "Bf1f03668", "Definition 2.29"], ["Braid.PositiveBraidMonoid.arena", "B2104c255", "Proposition 2.30"], ["Braid.BraidGroup.mk_mk_eq_one_or_exists_pos", "Ba57678f7", "Proposition 2.31"]]</script><p class="used">Used in <a href="#B1ab9acc4">Proposition DT 1.3</a>.</p></div></section></section></section><section class="chap" id="ch-dt-2"><h2 class="mj"><span class="no">Chapter DT 2.</span> The Dehornoy ordering and its consequences for braid groups <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This chapter holds all four main results of the book, together with the definitions on which both chapters rest. It and <a href="#ch-dt-1">Chapter DT 1</a> cite each other. The earlier chapter takes its braid groups and its ordering from <a href="#art-dt-2-2">Section 2.2</a>, and the proofs here then use what that chapter establishes about \(\sigma\)-positive braids. A reader going straight through should therefore read <a href="#art-dt-2-2">Section 2.2</a> first, then <a href="#ch-dt-1">Chapter DT 1</a>, and then return to the rest of this chapter.</p><p>Four items deserve particular attention. The trichotomy <a href="#B4f99611c">Theorem DT 2.15</a> is the statement to learn first, since the solution of the word problem <a href="#Bf26b4daa">Theorem DT 2.23</a> draws on it. The theorem on left-orderability <a href="#B7dead137">Theorem DT 2.17</a> gathers what the book proves about the ordering as an order on the group, and it too is used for the word problem. The theorem on bi-orderability <a href="#Bcdc252ec">Theorem DT 2.22</a> marks the limit of these results: from three strands on, invariance on one side cannot be improved to invariance on both.</p></div><div class="intro"><p>This chapter shows that the braid groups carry a left-invariant total ordering, the Dehornoy ordering, and draws the consequences for braids. The ordering is defined from \(\sigma\)-positive braids. The chapter first fixes the braid group <a href="#Bda4e8957">Definition DT 2.6</a> by Artin's presentation and the notion of a \(\sigma\)-positive braid <a href="#B4af04285">Definition DT 2.10</a>. It then sets \(\beta&lt;_D\beta'\) when \(\beta^{-1}\beta'\) is \(\sigma\)-positive <a href="#B9112489c">Definition DT 2.12</a>. The two notions of orderability are defined for groups in general <a href="#Bd03256cd">Definition DT 2.13</a> <a href="#B18c129ed">Definition DT 2.14</a>.</p>
+<p>The first principal result is Dehornoy's trichotomy. Every braid is exactly one of three things: \(\sigma\)-positive, \(\sigma\)-negative, or trivial <a href="#B4f99611c">Theorem DT 2.15</a>. The second principal result follows from it. The Dehornoy ordering is a strict total order on \(B_n\), it is invariant under multiplication on the left, and so \(B_n\) is left-orderable <a href="#B7dead137">Theorem DT 2.17</a>. The same statement gives a computable comparison of two words. The third principal result is that for \(3\le n\) the set of left-invariant strict total orders on \(B_n\) is not countable <a href="#B36f0dc49">Theorem DT 2.16</a>.</p>
+<p>The chapter also shows where the ordering stops being better behaved. The group \(B_2\) is bi-orderable, but \(B_n\) is not bi-orderable for \(3\le n\) <a href="#B1856629f">Theorem DT 2.3</a>. In the same range the Dehornoy ordering is not invariant under multiplication on the right <a href="#B4f22452b">Proposition DT 2.21</a>. The argument uses a conjugation that sends a braid to its inverse <a href="#Bcb2ab3e7">Lemma DT 2.19</a>. Finally, the ordering solves the word problem. A computable function decides whether the braid of a word is trivial, \(\sigma\)-positive or \(\sigma\)-negative <a href="#Bf26b4daa">Theorem DT 2.23</a>.</p>
+<p>These results rest on Chapter <a href="#ch-dt-1">DT 1</a>. The trichotomy needs that the trivial braid is not \(\sigma\)-positive <code class="lo">Braid.BraidGroup.not_isSigmaPositive_one</code>. It also needs that every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial <a href="#B9613b073">Proposition DT 1.2</a>, and that no braid is both \(\sigma\)-positive and \(\sigma\)-negative <code class="lo">Braid.BraidGroup.IsSigmaPositive.not_isSigmaNegative</code>. Transitivity of the ordering comes from the product of two \(\sigma\)-positive braids being \(\sigma\)-positive <a href="#B1f5a97b4">Lemma DT 1.1</a>. Irreflexivity and comparability come from <code class="lo">Braid.BraidGroup.dehornoyLT_irrefl</code> and <code class="lo">Braid.BraidGroup.dehornoyLT_trichotomous</code>. The computable comparison uses the comparison of words <code class="lo">Braid.BraidGroup.dehornoyCompare</code> and its correctness <code class="lo">Braid.BraidGroup.dehornoyCompare_eq_true_iff</code>.</p>
+<p>Throughout, \(n\) is the number of strands and \(B_n\) is the braid group, with generators \(\sigma_1,\dots,\sigma_{n-1}\). The braid of a word \(w\) is written \(\overline w\). A word is a list of letters \(\sigma_s^{\pm1}\), and in the computable functions the letter \(\sigma_{k+1}\) is the pair \((k,\mathrm{true})\). The ordering \(&lt;_D\) is the one invariant on the left.</p></div></div><section class="sec" id="art-dt-2-1"><h3 class="mj"><span class="no">2.1</span> The statements of the main theorems</h3><div class="mj"><div class="glue"><p>The main theorems are collected here before their proofs, so that the aim of the chapter can be seen at once. The vocabulary comes from <a href="#art-dt-2-2">Section 2.2</a> and <a href="#art-dt-2-3">Section 2.3</a>, which a newcomer to braids may prefer to read first. The proofs are found in <a href="#art-dt-2-4">Section 2.4</a>, <a href="#art-dt-2-6">Section 2.6</a>, <a href="#art-dt-2-7">Section 2.7</a> and <a href="#art-dt-2-8">Section 2.8</a>. No other section cites the statements in this form, so this one can also serve as a summary to return to at the end.</p></div></div><section class="sub mj"><h4>The Dehornoy ordering of the braid groups: statements</h4><p class="pre">This section states the main properties of the Dehornoy ordering of the braid groups. These are the trichotomy of braids, the left-orderability with its computability, the failure of bi-orderability, and the solution of the word problem.</p><div class="item theorem"><div class="env theorem" id="B191c801d"><span class="env-head">Theorem DT 2.1.</span> <p>
+Let \(n\) be a natural number and let \(\beta\in B_n\). Then one of the following three cases holds.
+</p>
+
+<ol>
+
+<li>
+The braid \(\beta\) is \(\sigma\)-positive, it is not \(\sigma\)-negative, and \(\beta\ne1\).
+</li>
+
+<li>
+The braid \(\beta\) is not \(\sigma\)-positive, it is \(\sigma\)-negative, and \(\beta\ne1\).
+</li>
+
+<li>
+The braid \(\beta\) is not \(\sigma\)-positive, it is not \(\sigma\)-negative, and \(\beta=1\).
+</li>
+
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, Dehornoy (1994) proved in <em>Braid groups and left distributive operations</em> that the three cases exclude one another, and that one of them always holds if words on an unbounded number of strands are allowed. That words on \(n\) strands suffice is due to Laver (unpublished) and Larue (thesis, 1994). Fenn, Greene, Rolfsen, Rourke and Wiest (1998) later gave a topological proof in <em>Ordering the braid groups</em>.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.sigma_trichotomy</code> <span class="loc">Canon/Braid/Dehornoy/Statements.lean:19–26</span></summary><pre><code>/-- Dehornoy's theorem: a braid is `σ`-positive, `σ`-negative or trivial, and exactly one of the
+three holds.
+
+Catalogue: qt-thm-dehornoy-trichotomy
+First proved or stated (we believe): Dehornoy (1994), Braid groups and left distributive operations [trichotomy with unboundedly many strands]; Larue (1994), Left-distributive and left-distributive idempotent algebras [n-strand words, earlier by Laver, unpublished]. -/
+theorem sigma_trichotomy (n : ℕ) (β : BraidGroup n) :
+    (β.IsSigmaPositive ∧ ¬β.IsSigmaNegative ∧ β ≠ 1) ∨
+      (¬β.IsSigmaPositive ∧ β.IsSigmaNegative ∧ β ≠ 1) ∨
+        (¬β.IsSigmaPositive ∧ ¬β.IsSigmaNegative ∧ β = 1) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B4f99611c">Theorem DT 2.15</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B7219344a"><aside class="flag"><b>Statement.</b> The statement gives only uncountability for \(3\le n\) and says nothing about fewer strands. On at most two strands the braid group is trivial or infinite cyclic, so it has at most two left-orderings.</aside><span class="env-head">Theorem DT 2.2.</span> <p>
+Let \(n\) be a natural number. Then the following five statements hold.
+</p>
+
+<ol>
+
+<li>
+The Dehornoy ordering <a href="#B9112489c">Definition DT 2.12</a> is a strict total order on \(B_n\).
+</li>
+
+<li>
+For all \(\alpha,\beta,\beta'\in B_n\), if \(\beta&lt;_D\beta'\) then \(\alpha\beta&lt;_D\alpha\beta'\).
+</li>
+
+<li>
+The group \(B_n\) is left-orderable <a href="#Bd03256cd">Definition DT 2.13</a>.
+</li>
+
+<li>
+There is a computable function \(f\) from pairs of words to Booleans with the following property. For all words \(w,w'\) on \(n\) strands and all braids \(\beta,\beta'\in B_n\), suppose that \(\beta\) is the braid of \(w\) and \(\beta'\) is the braid of \(w'\). Then \(f(w,w')=\mathrm{true}\) if and only if \(\beta&lt;_D\beta'\). A word is passed to the function as a list of letters. A letter is a pair of a natural number \(k\) and a Boolean. The pair \((k,\mathrm{true})\) stands for \(\sigma_{k+1}\) and \((k,\mathrm{false})\) for \(\sigma_{k+1}^{-1}\).
+</li>
+
+<li>
+If \(3\le n\), then the set of strict total orders on \(B_n\) that are invariant under multiplication on the left is not countable. Here an order is a relation \(&lt;\) on \(B_n\) with \(g&lt;h\Rightarrow fg&lt;fh\) for all \(f,g,h\).
+</li>
+
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, the left-invariant ordering and its decidability were first proved by Dehornoy in <em>Braid groups and left distributive operations</em> (1994). That ordering is on braids with an unbounded number of strands and restricts to \(B_n\); its description by words on \(n\) strands is due to Laver (unpublished) and Larue (thesis, 1994). The uncountability of the set of left-orderings for \(n\ge 3\) is later, and appears to go back to Short and Wiest, <em>Orderings of mapping class groups after Thurston</em> (1999, published 2000), who credit the method to Thurston.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.dehornoyLT_isStrictTotalOrder</code> <span class="loc">Canon/Braid/Dehornoy/Statements.lean:28–55</span></summary><pre><code>/-- The braid group is left-orderable for every number `n` of strands, and the Dehornoy ordering
+is a left-ordering of it: a strict total order that is invariant under multiplication on the
+left. The Dehornoy ordering is computable: a computable function decides, from two words in the
+Artin generators of `B_n` and their inverses, whether the braid of the first word is smaller than
+the braid of the second. From three strands on, the braid group is left-orderable in uncountably
+many ways: its strict total orders invariant under multiplication on the left form an
+uncountable set. On at most two strands the braid group is trivial or infinite cyclic and has at
+most two such orders. A word is handed to the function as the list of its letters, a letter
+being the index of a generator together with the flag `true` for the generator and `false` for
+its inverse; the braid of a word is the product of its letters.
+
+Catalogue: qt-thm-braid-groups-are-left-orderable
+Convention: the count of left-orderings is stated for 3 ≤ n, as it fails otherwise: the braid groups on at most one strand are trivial and the braid group on two strands is infinite cyclic, with one and two left-orderings.
+First proved or stated (we believe): Dehornoy (1994), Braid groups and left distributive operations [ordering and decidability, via B_∞]; Larue (1994), Left-distributive and left-distributive idempotent algebras [description by words on n strands]; Short, Wiest (2000), Orderings of mapping class groups after Thurston [uncountably many left-orderings for n≥3]. -/
+theorem dehornoyLT_isStrictTotalOrder (n : ℕ) :
+    IsStrictTotalOrder (BraidGroup n) DehornoyLT ∧
+      (∀ α β β' : BraidGroup n, DehornoyLT β β' → DehornoyLT (α * β) (α * β')) ∧
+        Group.LeftOrderable (BraidGroup n) ∧
+          (∃ f : List (ℕ × Bool) → List (ℕ × Bool) → Bool,
+            Computable₂ f ∧
+              ∀ (w w' : List (Fin (n - 1) × Bool)) (β β' : BraidGroup n),
+                (w.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β →
+                  (w'.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β' →
+                    (f (w.map (Prod.map Fin.val id)) (w'.map (Prod.map Fin.val id)) = true ↔
+                      DehornoyLT β β')) ∧
+            (3 ≤ n →
+              ¬Set.Countable {lt : BraidGroup n → BraidGroup n → Prop |
+                IsStrictTotalOrder (BraidGroup n) lt ∧
+                  ∀ α β β' : BraidGroup n, lt β β' → lt (α * β) (α * β')}) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B7dead137">Theorem DT 2.17</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B1856629f"><span class="env-head">Theorem DT 2.3.</span> <p>
+Four statements hold.
+</p>
+
+<ol>
+
+<li>
+The group \(B_2\) is bi-orderable <a href="#B18c129ed">Definition DT 2.14</a>.
+</li>
+
+<li>
+For every \(n\) with \(3\le n\), the group \(B_n\) is not bi-orderable.
+</li>
+
+<li>
+For every \(n\) with \(3\le n\) there are braids \(\beta,\beta',\gamma\in B_n\) with \(\beta&lt;_D\beta'\) and not \(\beta\gamma&lt;_D\beta'\gamma\).
+</li>
+
+<li>
+Let \(n\) be a natural number. Let \(\sigma_i,\sigma_j\) be letters with \(i+1=j\). Then \(\sigma_i\sigma_j\sigma_i\cdot\sigma_i\sigma_j^{-1}\cdot(\sigma_i\sigma_j\sigma_i)^{-1}=\sigma_j\sigma_i^{-1}\) in \(B_n\). Moreover \(\sigma_i\sigma_j^{-1}\ne\sigma_j\sigma_i^{-1}\) in \(B_n\).
+</li>
+
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, the case of \(B_3\) was noted by Smythe, as reported by Neuwirth (1974), and Rolfsen and Zhu (1998) proved that \(B_n\) is not bi-orderable for any \(n\ge 3\). The conjugation used here is Problem 7.4 of Clay and Rolfsen (2015), <em>Ordered groups and topology</em>. Our statement adds that the Dehornoy ordering is not right-invariant for \(n\ge 3\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.biOrderable_two_and_not_biOrderable_of_three_le</code> <span class="loc">Canon/Braid/Dehornoy/Statements.lean:57–71</span></summary><pre><code>/-- The braid group on two strands is bi-orderable; from three strands on the braid group is not
+bi-orderable, and the Dehornoy ordering is not invariant under multiplication on the right.
+For two neighbouring generators `σ_i`, `σ_j` with `j = i + 1`, conjugation by `σ_i σ_j σ_i`
+sends the braid `σ_i σ_j⁻¹` to `σ_j σ_i⁻¹`, which is its inverse, and the two braids are distinct.
+
+Catalogue: qt-prop-braid-groups-are-not-bi-orderable
+First proved or stated (we believe): Neuwirth (1974), The status of some problems related to knot groups [noted there; attributed to N. Smythe by Rolfsen (2010)]; Rolfsen, Zhu (1998), Braids, orderings and zero divisors [published proof]. -/
+theorem biOrderable_two_and_not_biOrderable_of_three_le :
+    Group.BiOrderable (BraidGroup 2) ∧
+      (∀ n : ℕ, 3 ≤ n → ¬Group.BiOrderable (BraidGroup n)) ∧
+        (∀ n : ℕ, 3 ≤ n →
+          ∃ β β' γ : BraidGroup n, DehornoyLT β β' ∧ ¬DehornoyLT (β * γ) (β' * γ)) ∧
+          ∀ (n : ℕ) (i j : Fin (n - 1)), i.val + 1 = j.val →
+            σ i * σ j * σ i * (σ i * (σ j)⁻¹) * (σ i * σ j * σ i)⁻¹ =
+                (σ j * (σ i)⁻¹ : BraidGroup n) ∧
+              (σ i * (σ j)⁻¹ : BraidGroup n) ≠ σ j * (σ i)⁻¹ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#Bcdc252ec">Theorem DT 2.22</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B41b9f94e"><aside class="flag"><b>Statement.</b> The three cases for \(\beta\) are stated as a disjunction of conjunctions. They are mutually exclusive by construction.</aside><span class="env-head">Theorem DT 2.4.</span> <p>
+Two statements hold.
+</p>
+
+<ol>
+
+<li>
+For every natural number \(n\), four facts hold. The Dehornoy ordering is a strict total order on \(B_n\). For all \(\alpha,\beta,\beta'\in B_n\), \(\beta&lt;_D\beta'\) implies \(\alpha\beta&lt;_D\alpha\beta'\). For every \(\beta\in B_n\), \(1&lt;_D\beta\) if and only if \(\beta\) is \(\sigma\)-positive. Every \(\beta\in B_n\) satisfies one of the three cases below.
+<ol>
+
+<li>
+\(\beta=1\), and \(\beta\) is neither \(\sigma\)-positive nor \(\sigma\)-negative.
+</li>
+
+<li>
+\(\beta\ne1\), \(\beta\) is \(\sigma\)-positive, and \(\beta\) is not \(\sigma\)-negative.
+</li>
+
+<li>
+\(\beta\ne1\), \(\beta\) is not \(\sigma\)-positive, and \(\beta\) is \(\sigma\)-negative.
+</li>
+
+</ol>
+
+</li>
+
+<li>
+There is a computable function \(f\) from a natural number and a word to an integer with the following property. Let \(n\) be a natural number, let \(w\) be a word on \(n\) strands, and let \(\beta\) be the braid of \(w\). Then \(f(n,w)=0\) if and only if \(\beta=1\). Also \(f(n,w)=1\) if and only if \(\beta\) is \(\sigma\)-positive. Also \(f(n,w)=-1\) if and only if \(\beta\) is \(\sigma\)-negative. Finally \(f(n,w)=0\) if and only if \(\beta\) is neither \(\sigma\)-positive nor \(\sigma\)-negative. A word is passed to the function as a list of letters. A letter is a pair of a natural number \(k\) and a Boolean. The pair \((k,\mathrm{true})\) stands for \(\sigma_{k+1}\) and \((k,\mathrm{false})\) for \(\sigma_{k+1}^{-1}\).
+</li>
+
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, the ordering and an effective way to compare braid words with it are due to Dehornoy, in <em>Braid groups and left distributive operations</em> (1994). The word problem itself had been solved earlier, by Artin and by Garside (1969). Our statement asks for one computable function that gives the sign of a braid word for every number of strands, and the function we use is read from Artin's action on a free group. The criterion and the algorithm behind it are due to Larue (1994); see Dehornoy, Dynnikov, Rolfsen and Wiest, <em>Ordering Braids</em>, IX.1.3.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.dehornoy_word_problem</code> <span class="loc">Canon/Braid/Dehornoy/Statements.lean:73–102</span></summary><pre><code>/-- The Dehornoy ordering solves the word problem of the braid groups. The ordering is a strict
+total order invariant under multiplication on the left, whose positive elements are the
+`σ`-positive braids, and every braid is exactly one of trivial, `σ`-positive, `σ`-negative. There
+is a computable function that, from the number `n` of strands and a word in the Artin generators
+of `B_n` and their inverses, returns `0` when the word represents the trivial braid, `1` when it
+represents a `σ`-positive braid and `-1` when it represents a `σ`-negative braid. The word is
+handed to the function as the list of its letters, a letter being the index of a generator
+together with the flag `true` for the generator and `false` for its inverse; the braid that the
+word represents is the product of its letters.
+
+Catalogue: qt-thm-dehornoy-s-algorithm-for-the-braid-group-word-problem
+Convention: only the decidability claim is stated; the source's remark on cost, which compares this solution (exponential in the length of the word) with the solution (G1)–(G6) of another result (quadratic), is left with that comparison.
+First proved or stated (we believe): Dehornoy (1994), Braid groups and left distributive operations [ordering and effective comparison in B_∞]; Larue (1994), Left-distributive and left-distributive idempotent algebras [n-strand trichotomy and sign criterion]. -/
+theorem dehornoy_word_problem :
+    (∀ n : ℕ,
+        IsStrictTotalOrder (BraidGroup n) DehornoyLT ∧
+          (∀ α β β' : BraidGroup n, DehornoyLT β β' → DehornoyLT (α * β) (α * β')) ∧
+            (∀ β : BraidGroup n, DehornoyLT 1 β ↔ β.IsSigmaPositive) ∧
+              ∀ β : BraidGroup n,
+                (β = 1 ∧ ¬β.IsSigmaPositive ∧ ¬β.IsSigmaNegative) ∨
+                  (β ≠ 1 ∧ β.IsSigmaPositive ∧ ¬β.IsSigmaNegative) ∨
+                    (β ≠ 1 ∧ ¬β.IsSigmaPositive ∧ β.IsSigmaNegative)) ∧
+      ∃ f : ℕ → List (ℕ × Bool) → ℤ,
+        Computable₂ f ∧
+          ∀ (n : ℕ) (w : List (Fin (n - 1) × Bool)) (β : BraidGroup n),
+            (w.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β →
+              (f n (w.map (Prod.map Fin.val id)) = 0 ↔ β = 1) ∧
+                (f n (w.map (Prod.map Fin.val id)) = 1 ↔ β.IsSigmaPositive) ∧
+                  (f n (w.map (Prod.map Fin.val id)) = -1 ↔ β.IsSigmaNegative) ∧
+                    (f n (w.map (Prod.map Fin.val id)) = 0 ↔
+                      ¬β.IsSigmaPositive ∧ ¬β.IsSigmaNegative) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#Bf26b4daa">Theorem DT 2.23</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section></section><section class="sec" id="art-dt-2-2"><h3 class="mj"><span class="no">2.2</span> Braid groups and the Dehornoy ordering</h3><div class="mj"><div class="glue"><p>Everything said about braids in this book starts from the definitions given here, which need no earlier section. The first subsection supplies the group and the passage from words to braids. The second uses that passage to carry a condition on words over to braids, and so arrives at the ordering <a href="#B9112489c">Definition DT 2.12</a>. These definitions are used in <a href="#art-dt-1-1">Section 1.1</a>, and later in this chapter for left-orderability, for bi-orderability and for the word problem.</p></div></div><section class="sub mj"><h4>Artin's braid groups</h4><p class="pre">This section defines the braid group on \(n\) strands by Artin's presentation. It also defines the braid of a word in the Artin generators and the Artin generators themselves.</p><div class="item definition"><div class="env definition" id="B6443fbb3"><span class="env-head">Definition DT 2.5.</span> <p>
+Let \(n\) be a natural number. Let \(F\) be the free group on the letters \(\sigma_1,\dots,\sigma_{n-1}\). The set of <em>Artin relators</em> is the following subset of \(F\). It contains \(\sigma_i\sigma_j(\sigma_j\sigma_i)^{-1}\) for all letters \(\sigma_i,\sigma_j\) with \(i+2\le j\). It also contains \(\sigma_i\sigma_{i+1}\sigma_i(\sigma_{i+1}\sigma_i\sigma_{i+1})^{-1}\) for every \(i\) such that both \(\sigma_i\) and \(\sigma_{i+1}\) are letters. For \(n\le1\) there are no letters, so the set is empty.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.artinRelators</code> <span class="loc">Canon/Braid/Basic.lean:21–29</span></summary><pre><code>/-- The relators of Artin's presentation on the letters `0, …, n - 2`. For two letters `i`, `j`
+whose indices differ by at least two it holds the commutator word `i j (j i)⁻¹`, and for two
+neighbours `i`, `j = i + 1` it holds the word `i j i (j i j)⁻¹`. -/
+def artinRelators (n : ℕ) : Set (FreeGroup (Fin (n - 1))) :=
+  {r | ∃ i j : Fin (n - 1), i.val + 2 ≤ j.val ∧
+      r = FreeGroup.of i * FreeGroup.of j * (FreeGroup.of j * FreeGroup.of i)⁻¹} ∪
+    {r | ∃ i j : Fin (n - 1), i.val + 1 = j.val ∧
+      r = FreeGroup.of i * FreeGroup.of j * FreeGroup.of i *
+        (FreeGroup.of j * FreeGroup.of i * FreeGroup.of j)⁻¹}</code></pre></details><p class="used">Used in <a href="#Bda4e8957">Definition DT 2.6</a>.</p></div><div class="item definition"><div class="env definition" id="Bda4e8957"><span class="env-head">Definition DT 2.6.</span> <p>
+Let \(n\) be a natural number. The <em>braid group</em> \(B_n\) on \(n\) strands is the group presented by the generators \(\sigma_1,\dots,\sigma_{n-1}\) and the Artin relators <a href="#B6443fbb3">Definition DT 2.5</a>. That is, \(B_n\) is the quotient of the free group on these generators by the normal subgroup generated by the Artin relators. For \(n\le1\) it is the trivial group.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup</code> <span class="loc">Canon/Braid/Basic.lean:31–39</span></summary><pre><code>/-- The braid group `B_n` on `n` strands, by Artin's presentation: it is generated by
+`σ 0, …, σ (n - 2)`, where `σ i` and `σ j` commute as soon as `i + 2 ≤ j`, and
+`σ i * σ j * σ i = σ j * σ i * σ j` for `j = i + 1`.
+
+See more: birman-brendle-braids-survey p.4
+Convention: the generators are numbered from 0, so that `σ i` is the generator σ_{i+1} of the sources; for `n ≤ 1` there is no generator and the group is trivial. -/
+def BraidGroup (n : ℕ) : Type :=
+  PresentedGroup (artinRelators n)
+deriving Group</code></pre></details><p class="used">Used in <a href="#B8c5df834">Definition DT 2.7</a>, <a href="#B129dae2a">Definition DT 2.8</a>.</p></div><div class="item definition"><div class="env definition" id="B8c5df834"><span class="env-head">Definition DT 2.7.</span> <p>
+Let \(n\) be a natural number. The <em>braid of a word</em> is the quotient homomorphism from the free group on \(\sigma_1,\dots,\sigma_{n-1}\) to \(B_n\) <a href="#Bda4e8957">Definition DT 2.6</a>. It is written \(w\mapsto\overline{w}\). A word is a list of letters, and it is taken up to free reduction as an element of the free group. The braid \(\overline w\) is the product of the letters of \(w\) in the order of the list.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 60.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.mk</code> <span class="loc">Canon/Braid/Basic.lean:43–51</span></summary><pre><code>/-- The braid represented by a word in the Artin generators and their inverses, as a
+homomorphism from the free group on the letters `0, …, n - 2`. A word given by its list of
+letters `w : List (Fin (n - 1) × Bool)`, where the flag `true` marks a generator and `false`
+the inverse of one, represents the braid `mk n (FreeGroup.mk w)`.
+
+See more: birman-brendle-braids-survey p.60
+Convention: a word is taken up to free reduction, as an element of the free group on the letters `0, …, n - 2`; the letter `i` stands for the generator σ_{i+1} of the sources. -/
+def mk (n : ℕ) : FreeGroup (Fin (n - 1)) →* BraidGroup n :=
+  PresentedGroup.mk (artinRelators n)</code></pre></details></div><div class="item definition"><div class="env definition" id="B129dae2a"><span class="env-head">Definition DT 2.8.</span> <p>
+Let \(n\) be a natural number and let \(\sigma_i\) be one of the letters \(\sigma_1,\dots,\sigma_{n-1}\). The <em>Artin generator</em> \(\sigma_i\in B_n\) is the image in \(B_n\) of the generator \(\sigma_i\) of the presentation <a href="#Bda4e8957">Definition DT 2.6</a>. It is the braid of the one-letter word \(\sigma_i\).
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-birman-brendle-braids-survey">Birman and Brendle (2004)</a>, p. 4.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.σ</code> <span class="loc">Canon/Braid/Basic.lean:53–59</span></summary><pre><code>/-- The Artin generator `σ i` of the braid group on `n` strands, for `i = 0, …, n - 2`: the
+generator of the presentation with index `i`. It is the braid of the one-letter word `i`.
+
+See more: birman-brendle-braids-survey p.4
+Convention: the generators are numbered from 0, so `σ i` is the sources' σ_{i+1}: as a picture, the elementary braid in which the strands i+1 and i+2 cross once, in a positive (right-handed) crossing, so that σ_1³ closes to the right-handed trefoil; the presentation does not tell a crossing from its inverse. -/
+def σ {n : ℕ} (i : Fin (n - 1)) : BraidGroup n :=
+  PresentedGroup.of i</code></pre></details></div></section><section class="sub mj"><h4>The Dehornoy ordering of the braid groups</h4><p class="pre">This section defines the notions behind the Dehornoy ordering of the braid groups. These are \(\sigma\)-positive words, \(\sigma\)-positive and \(\sigma\)-negative braids, and the Dehornoy ordering itself. The ordering is defined as the relation for which the quotient of two braids is \(\sigma\)-positive.</p><div class="item definition"><div class="env definition" id="B4a0f3d5a"><span class="env-head">Definition DT 2.9.</span> <p>
+Let \(n\) be a natural number. Let \(r\) be an index with \(1\le r\le n-1\). Let \(w\) be a word, that is, a list of letters \(\sigma_s^{\pm1}\) with \(1\le s\le n-1\). Then \(w\) is <em>\(\sigma_r\)-positive</em> if three conditions hold. The letter \(\sigma_r\) occurs in \(w\). The letter \(\sigma_r^{-1}\) does not occur in \(w\). Every letter of \(w\) has index at least \(r\).
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-fgrrw-ordering-braid-groups">Fenn et al. (1998)</a>, p. 8; <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 85.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.IsSigmaPositiveWord</code> <span class="loc">Canon/Braid/Dehornoy.lean:25–33</span></summary><pre><code>/-- A word `w` in the Artin generators of `B_n` and their inverses is `σ_i`-positive when the
+letter `σ_i` occurs in it, the letter `σ_i⁻¹` does not, and every letter has index at least `i`.
+A word is a list of letters; the letter `(j, true)` is the generator `σ j` and the letter
+`(j, false)` is its inverse.
+
+See more: fgrrw-ordering-braid-groups p.8 ; clay-rolfsen-ordered-groups p.85
+Convention: generators are numbered from 0 as in `Braid.BraidGroup.σ`, so the index `i` is the σ_{i+1} of the sources. -/
+def IsSigmaPositiveWord (i : Fin (n - 1)) (w : List (Fin (n - 1) × Bool)) : Prop :=
+  (i, true) ∈ w ∧ (i, false) ∉ w ∧ ∀ p ∈ w, i ≤ p.1</code></pre></details><p class="used">Used in <a href="#B4af04285">Definition DT 2.10</a>.</p></div><div class="item definition"><div class="env definition" id="B4af04285"><span class="env-head">Definition DT 2.10.</span> <p>
+Let \(n\) be a natural number. A braid \(\beta\in B_n\) is <em>\(\sigma\)-positive</em> if there are an index \(r\) and a \(\sigma_r\)-positive word \(w\) <a href="#B4a0f3d5a">Definition DT 2.9</a> such that \(\beta\) is the braid of \(w\). Here the braid of a word is the product of its letters in order, where \(\sigma_s\) stands for \((s-1,\mathrm{true})\) and \(\sigma_s^{-1}\) for \((s-1,\mathrm{false})\). The \(\sigma\)-positive braids form the positive cone of the Dehornoy ordering. For \(n\le 1\) there is no such index, so no braid is \(\sigma\)-positive.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-fgrrw-ordering-braid-groups">Fenn et al. (1998)</a>, p. 9; <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 85.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.IsSigmaPositive</code> <span class="loc">Canon/Braid/Dehornoy.lean:42–50</span></summary><pre><code>/-- A braid is `σ`-positive when, for some index `i`, it is represented by a `σ_i`-positive word:
+the braid is the product of the letters of the word, where the letter `(j, true)` is the
+generator `σ j` and the letter `(j, false)` is its inverse. The `σ`-positive braids form the
+positive cone of the Dehornoy ordering.
+
+See more: fgrrw-ordering-braid-groups p.9 ; clay-rolfsen-ordered-groups p.85 -/
+def IsSigmaPositive (β : BraidGroup n) : Prop :=
+  ∃ (i : Fin (n - 1)) (w : List (Fin (n - 1) × Bool)),
+    IsSigmaPositiveWord i w ∧ (w.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β</code></pre></details><p class="used">Used in <a href="#B1f5a97b4">Lemma DT 1.1</a>, <a href="#B2d4d26fc">Definition DT 2.11</a>, <a href="#B9112489c">Definition DT 2.12</a>.</p></div><div class="item definition"><div class="env definition" id="B2d4d26fc"><span class="env-head">Definition DT 2.11.</span> <p>
+Let \(n\) be a natural number. A braid \(\beta\in B_n\) is <em>\(\sigma\)-negative</em> if its inverse \(\beta^{-1}\) is \(\sigma\)-positive <a href="#B4af04285">Definition DT 2.10</a>.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-fgrrw-ordering-braid-groups">Fenn et al. (1998)</a>, p. 9.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.IsSigmaNegative</code> <span class="loc">Canon/Braid/Dehornoy.lean:52–56</span></summary><pre><code>/-- A braid is `σ`-negative when its inverse is `σ`-positive.
+
+See more: fgrrw-ordering-braid-groups p.9 -/
+def IsSigmaNegative (β : BraidGroup n) : Prop :=
+  IsSigmaPositive β⁻¹</code></pre></details><p class="used">Used in <a href="#B9613b073">Proposition DT 1.2</a>.</p></div><div class="item definition"><div class="env definition" id="B9112489c"><span class="env-head">Definition DT 2.12.</span> <p>
+Let \(n\) be a natural number and let \(\beta,\beta'\in B_n\). The <em>Dehornoy ordering</em> is the relation \(&lt;_D\) on \(B_n\) defined as follows. We have \(\beta&lt;_D\beta'\) if the braid \(\beta^{-1}\beta'\) is \(\sigma\)-positive <a href="#B4af04285">Definition DT 2.10</a>. This is the form of the ordering that is invariant under multiplication on the left.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 85.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Braid.BraidGroup.DehornoyLT</code> <span class="loc">Canon/Braid/Dehornoy.lean:58–64</span></summary><pre><code>/-- The Dehornoy ordering of `B_n`, as a relation: `β` is smaller than `β'` when `β⁻¹ * β'` is
+`σ`-positive.
+
+See more: clay-rolfsen-ordered-groups p.85
+Convention: the form invariant under left multiplication, `β⁻¹ * β'` being `σ`-positive; other sources use the right-invariant form. -/
+def DehornoyLT (β β' : BraidGroup n) : Prop :=
+  IsSigmaPositive (β⁻¹ * β')</code></pre></details><p class="used">Used in <a href="#B7219344a">Theorem DT 2.2</a>, <a href="#B7dead137">Theorem DT 2.17</a>, <a href="#B4f22452b">Proposition DT 2.21</a>, <a href="#Bf26b4daa">Theorem DT 2.23</a>.</p></div></section></section><section class="sec" id="art-dt-2-3"><h3 class="mj"><span class="no">2.3</span> Orderable groups</h3><div class="mj"><div class="glue"><p>The two definitions of this section concern arbitrary groups, and no knowledge of braids is needed to read them. They separate two questions that receive different answers for braid groups on three or more strands. The weaker notion <a href="#Bd03256cd">Definition DT 2.13</a> is the one established for all braid groups in <a href="#art-dt-2-6">Section 2.6</a>. The stronger notion <a href="#B18c129ed">Definition DT 2.14</a> is the subject of <a href="#art-dt-2-7">Section 2.7</a>, where the number of strands decides the answer.</p></div></div><section class="sub mj"><h4>Orderable groups</h4><p class="pre">This section defines left-orderable and bi-orderable groups. Both notions are properties of a group, stated as the existence of a strict total order with invariance under multiplication.</p><div class="item definition"><div class="env definition" id="Bd03256cd"><span class="env-head">Definition DT 2.13.</span> <p>
+Let \(G\) be a group. Then \(G\) is <em>left-orderable</em> if there is a relation \(&lt;\) on \(G\) with two properties. First, \(&lt;\) is a strict total order on \(G\), that is, it is irreflexive, transitive, and any two distinct elements are comparable. Second, \(g&lt;h\) implies \(fg&lt;fh\) for all \(f,g,h\in G\). The order is not part of the data of the property.
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 8.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Group.LeftOrderable</code> <span class="loc">Canon/OrderedGroup/Orderable.lean:19–24</span></summary><pre><code>/-- A group `G` is left-orderable when there is a strict total order on `G` that is invariant
+under multiplication on the left: `g &lt; h` implies `f * g &lt; f * h`.
+
+See more: clay-rolfsen-ordered-groups p.8 -/
+def LeftOrderable (G : Type*) [Group G] : Prop :=
+  ∃ lt : G → G → Prop, IsStrictTotalOrder G lt ∧ ∀ f g h : G, lt g h → lt (f * g) (f * h)</code></pre></details><p class="used">Used in <a href="#B7219344a">Theorem DT 2.2</a>, <a href="#B7dead137">Theorem DT 2.17</a>.</p></div><div class="item definition"><div class="env definition" id="B18c129ed"><span class="env-head">Definition DT 2.14.</span> <p>
+Let \(G\) be a group. Then \(G\) is <em>bi-orderable</em> if there is a relation \(&lt;\) on \(G\) with three properties. First, \(&lt;\) is a strict total order on \(G\), that is, it is irreflexive, transitive, and any two distinct elements are comparable. Second, \(g&lt;h\) implies \(fg&lt;fh\) for all \(f,g,h\in G\). Third, \(g&lt;h\) implies \(gf&lt;hf\) for all \(f,g,h\in G\).
+</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-clay-rolfsen-ordered-groups">Clay and Rolfsen (2015)</a>, p. 8.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Group.BiOrderable</code> <span class="loc">Canon/OrderedGroup/Orderable.lean:26–33</span></summary><pre><code>/-- A group `G` is bi-orderable when there is a strict total order on `G` that is invariant
+under multiplication on the left and on the right: `g &lt; h` implies `f * g &lt; f * h` and
+`g * f &lt; h * f`.
+
+See more: clay-rolfsen-ordered-groups p.8 -/
+def BiOrderable (G : Type*) [Group G] : Prop :=
+  ∃ lt : G → G → Prop, IsStrictTotalOrder G lt ∧
+    (∀ f g h : G, lt g h → lt (f * g) (f * h)) ∧ ∀ f g h : G, lt g h → lt (g * f) (h * f)</code></pre></details><p class="used">Used in <a href="#B1856629f">Theorem DT 2.3</a>, <a href="#Bcdc252ec">Theorem DT 2.22</a>.</p></div></section></section><section class="sec" id="art-dt-2-4"><h3 class="mj"><span class="no">2.4</span> The trichotomy</h3><div class="mj"><div class="glue"><p>The first main result is proved here from the properties of \(\sigma\)-positive braids in <a href="#art-dt-1-1">Section 1.1</a>. Two things have to be combined: that at least one of the three cases always occurs, which is <a href="#B9613b073">Proposition DT 1.2</a>, and that no two of them occur together. The second part rests on steps of the earlier chapter that carry no number of their own. The trichotomy is used again in <a href="#art-dt-2-8">Section 2.8</a>, where the three cases become the possible answers of a computation.</p></div></div><section class="sub mj"><h4>Proof of Dehornoy's trichotomy</h4><p class="pre">This section states Dehornoy's trichotomy for braids: every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial, and exactly one of the three holds.</p><div class="item theorem"><div class="env theorem" id="B4f99611c"><span class="env-head">Theorem DT 2.15.</span> <p>
+Let \(n\) be a natural number and let \(\beta\in B_n\). Then one of the following three cases holds.
+</p>
+
+<ol>
+
+<li>
+The braid \(\beta\) is \(\sigma\)-positive, it is not \(\sigma\)-negative, and \(\beta\ne1\).
+</li>
+
+<li>
+The braid \(\beta\) is not \(\sigma\)-positive, it is \(\sigma\)-negative, and \(\beta\ne1\).
+</li>
+
+<li>
+The braid \(\beta\) is not \(\sigma\)-positive, it is not \(\sigma\)-negative, and \(\beta=1\).
+</li>
+
+</ol></div><p class="srcl"><span class="lead">See more.</span> Fenn, Greene, Rolfsen, Rourke, Wiest (1998), Ordering the braid groups, §4, Dehornoy's theorem.</p><p class="firstp"><b>Remark.</b> As best we can tell, Dehornoy (1994) proved in <em>Braid groups and left distributive operations</em> that the three cases exclude one another, and that one of them always holds if words on an unbounded number of strands are allowed. That words on \(n\) strands suffice is due to Laver (unpublished) and Larue (thesis, 1994). Fenn, Greene, Rolfsen, Rourke and Wiest (1998) later gave a topological proof in <em>Ordering the braid groups</em>.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.sigma_trichotomy_proved</code> <span class="loc">Canon/Braid/Dehornoy/Proofs/Trichotomy.lean:18–46</span></summary><pre><code>/-- Dehornoy's theorem: a braid is `σ`-positive, `σ`-negative or trivial, and exactly one of the
+three holds.
+
+Route: the source (Fenn, Greene, Rolfsen, Rourke, Wiest) quotes the theorem from Dehornoy and
+recovers it with curve diagrams in the punctured disc: that at most one case holds from its
+Proposition 4.1, that at least one holds from its Theorem 4.2. Departure: no topology is used
+here. Exclusivity (Property A, in place of Proposition 4.1) is proved by Larue's argument: in
+Artin's action on a free group a word that is positive for the index i maps the i-th generator
+of the free group to an element whose reduced word ends with the inverse of that generator
+(`Braid.getLast?_toWord_prod_artinLetter`, giving `Braid.BraidGroup.mk_mk_ne_one_of_pos`).
+Comparison (Property C, in place of Theorem 4.2) is proved by a form of Dehornoy's handle
+reduction. A word is read as a walk in the finite set of
+the left divisors of a power of Garside's half twist in the positive braid monoid
+(`Braid.PositiveBraidMonoid.exists_walk`, `Braid.PositiveBraidMonoid.arena`,
+`Braid.PositiveBraidMonoid.finite_arena`); a handle, a subword that begins with a generator and
+ends with its inverse or the other way round, is removed by moving one of these two letters
+through the subword with the braid relations; and instead of Dehornoy's own termination argument the
+handles are removed by well-founded induction on the vertices of the walk, which Property A
+orders (`HandleReduction.exists_definite`, `Braid.BraidGroup.eq_one_or_exists_pos_of_walk`,
+giving `Braid.BraidGroup.eq_one_or_exists_pos`). -/
+theorem sigma_trichotomy_proved (n : ℕ) (β : BraidGroup n) :
+    (β.IsSigmaPositive ∧ ¬β.IsSigmaNegative ∧ β ≠ 1) ∨
+      (¬β.IsSigmaPositive ∧ β.IsSigmaNegative ∧ β ≠ 1) ∨
+        (¬β.IsSigmaPositive ∧ ¬β.IsSigmaNegative ∧ β = 1) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By the property that every braid is \(\sigma\)-positive, \(\sigma\)-negative or trivial <a href="#B9613b073">Proposition DT 1.2</a>, one of three cases holds. We treat each case.</p>
+<p>If \(\beta\) is \(\sigma\)-positive, then it is not \(\sigma\)-negative, by the lemma that a \(\sigma\)-positive braid is not \(\sigma\)-negative <code class="lo">Braid.BraidGroup.IsSigmaPositive.not_isSigmaNegative</code>. It is also not trivial, by <code class="lo">Braid.BraidGroup.IsSigmaPositive.ne_one</code>. This is the first case of the statement.</p>
+<p>If \(\beta\) is \(\sigma\)-negative, then it is not \(\sigma\)-positive, by <code class="lo">Braid.BraidGroup.IsSigmaNegative.not_isSigmaPositive</code>. It is not trivial, by <code class="lo">Braid.BraidGroup.IsSigmaNegative.ne_one</code>. This is the second case of the statement.</p>
+<p>If \(\beta=1\), we substitute it. The trivial braid is not \(\sigma\)-positive, by <code class="lo">Braid.BraidGroup.not_isSigmaPositive_one</code>. It is not \(\sigma\)-negative, by <code class="lo">Braid.BraidGroup.not_isSigmaNegative_one</code>. This is the third case of the statement.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Braid/Dehornoy/Proofs/Trichotomy.lean:18–46</span></summary><pre><code> by
+  rcases isSigmaPositive_or_isSigmaNegative_or_eq_one β with h | h | h
+  · exact Or.inl ⟨h, h.not_isSigmaNegative, h.ne_one⟩
+  · exact Or.inr (Or.inl ⟨h.not_isSigmaPositive, h, h.ne_one⟩)
+  · subst h
+    exact Or.inr (Or.inr ⟨not_isSigmaPositive_one, not_isSigmaNegative_one, rfl⟩)</code></pre></details><p class="used">Used in <a href="#B191c801d">Theorem DT 2.1</a>, <a href="#Bf26b4daa">Theorem DT 2.23</a>.</p></div></section></section><section class="sec" id="art-dt-2-5"><h3 class="mj"><span class="no">2.5</span> Uncountably many left-orderings</h3><div class="mj"><div class="glue"><p>The Dehornoy ordering is one left-invariant order on the braid group, and it is natural to ask how many others there are. This section answers the question for three or more strands, using results of <a href="#art-dt-1-1">Section 1.1</a>. Its theorem <a href="#B36f0dc49">Theorem DT 2.16</a> is of interest in its own right, and it is also needed at once: <a href="#art-dt-2-6">Section 2.6</a> cites it for the part of the second main result that concerns the number of orderings.</p></div></div><section class="sub mj"><h4>Uncountably many left-orderings of the braid groups</h4><p class="pre">This section states that the braid group on at least three strands has uncountably many left-orderings. The orderings are the strict total orders that are invariant under multiplication on the left.</p><div class="item theorem"><div class="env theorem" id="B36f0dc49"><span class="env-head">Theorem DT 2.16.</span> <p>
+Let \(n\) be a natural number with \(3\le n\). Then the set of relations \(&lt;\) on \(B_n\) is not countable, where the relations in the set are as follows. Each relation is a strict total order on \(B_n\). Each relation satisfies \(g&lt;h\Rightarrow fg&lt;fh\) for all \(f,g,h\in B_n\).
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this goes back to Short and Wiest, <em>Orderings of mapping class groups after Thurston</em> (1999, published 2000), where a method credited to Thurston produces uncountably many left-orderings of braid groups. Our proof is different: it changes the Dehornoy ordering on a copy of \(B_3\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.not_countable_leftInvariant</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/Uncountable.lean:355–405</span></summary><pre><code>open LeftInvariantOrder in
+/-- For `n ≥ 3` the braid group `B_n` has uncountably many strict total orders invariant under
+multiplication on the left. -/
+theorem not_countable_leftInvariant (hn : 3 ≤ n) :
+    ¬Set.Countable {lt : BraidGroup n → BraidGroup n → Prop |
+      IsStrictTotalOrder (BraidGroup n) lt ∧
+        ∀ α β β' : BraidGroup n, lt β β' → lt (α * β) (α * β')} :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Let \(P\) be the set of \(\sigma\)-positive braids of \(B_n\). Let \(S\) be the image of the shift \(B_3\to B_n\) <code class="lo">Braid.BraidGroup.shift</code>, and for a real number \(t\) let \(Q_t\) be the image in \(B_n\) of the cone \(C_t\subset B_3\) <code class="lo">Braid.BraidGroup.threeCone</code>. We apply the lemma on injective families of cones <code class="lo">LeftInvariantOrder.not_countable_of_injective_cones</code> to the family \(F_t\) obtained from \(P\) by replacing its part in \(S\) by \(Q_t\) <code class="lo">LeftInvariantOrder.replaceCone</code>.</p>
+<p>That lemma needs four properties of the family: injectivity, closure under products, absence of \(1\), and totality. We first collect facts about \(P\) and \(Q_t\).</p>
+<p><strong>Facts about \(P\).</strong> The set \(P\) is closed under products, by <a href="#B1f5a97b4">Lemma DT 1.1</a>. For \(g\ne1\), either \(g\in P\) or \(g^{-1}\in P\). Indeed, by <a href="#B9613b073">Proposition DT 1.2</a>, the braid \(g\) is \(\sigma\)-positive, or \(\sigma\)-negative, or trivial, and the last case is excluded. The braid \(1\) is not in \(P\), by <code class="lo">Braid.BraidGroup.not_isSigmaPositive_one</code>.</p>
+<p><strong>Facts about \(Q_t\).</strong> By definition, \(Q_t\subseteq S\). The set \(Q_t\) is closed under products. Indeed, let \(x,y\in C_t\). Then \(xy\in C_t\) by <code class="lo">Braid.BraidGroup.threeCone_mul</code>, and the shift is a homomorphism, so the product of the images of \(x\) and \(y\) is the image of \(xy\).</p>
+<p>The braid \(1\) is not in \(Q_t\). Suppose it were the image of \(x\in C_t\). The shift is injective <code class="lo">Braid.BraidGroup.shift_injective</code>, so \(x=1\). But \(1\notin C_t\) by <code class="lo">Braid.BraidGroup.one_notMem_threeCone</code>.</p>
+<p>Finally, let \(s\in S\) with \(s\ne1\). Write \(s\) as the image of \(x\in B_3\). Then \(x\ne1\), since the shift sends \(1\) to \(1\). By <code class="lo">Braid.BraidGroup.threeCone_total</code>, either \(x\in C_t\) or \(x^{-1}\in C_t\). So \(s\in Q_t\) or \(s^{-1}\in Q_t\), because the shift commutes with inverses.</p>
+<p><strong>The four properties.</strong> Closure under products for \(F_t\) follows from <code class="lo">LeftInvariantOrder.replaceCone_mul</code>. Its hypotheses are the closure of \(P\) and of \(Q_t\), the absence of \(1\) from \(P\), and \(Q_t\subseteq S\). It also needs that a \(\sigma\)-positive braid outside \(S\) multiplied by an element of \(S\), on either side, stays \(\sigma\)-positive. This is <code class="lo">Braid.BraidGroup.mul_pos_of_notMem_range_shift</code>.</p>
+<p>The braid \(1\) is not in \(F_t\), by <code class="lo">LeftInvariantOrder.one_notMem_replaceCone</code>, because \(1\notin Q_t\). Totality for \(F_t\) follows from <code class="lo">LeftInvariantOrder.replaceCone_total</code>. It uses totality of \(P\) and totality of \(Q_t\) on the non-trivial elements of \(S\).</p>
+<p><strong>Injectivity.</strong> Suppose \(F_t=F_{t'}\). Intersect both sides with \(S\). Since \(Q_t\subseteq S\), we have \(F_t\cap S=Q_t\) by <code class="lo">LeftInvariantOrder.replaceCone_inter</code>, and likewise for \(t'\). So \(Q_t=Q_{t'}\).</p>
+<p>The shift is injective, so its image map on subsets is injective. Hence \(C_t=C_{t'}\). The cones of different slopes are different, by <code class="lo">Braid.BraidGroup.threeCone_injective</code>. So \(t=t'\).</p>
+<p>The family \(F_t\) is therefore injective, closed under products, without \(1\), and total. The lemma on injective families of cones now shows that the set of left-invariant strict total orders on \(B_n\) is not countable.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/Uncountable.lean:355–405</span></summary><pre><code> by
+  have hPmul : ∀ a ∈ {g : BraidGroup n | g.IsSigmaPositive},
+      ∀ b ∈ {g : BraidGroup n | g.IsSigmaPositive},
+        a * b ∈ {g : BraidGroup n | g.IsSigmaPositive} := fun a ha b hb =&gt; ha.mul hb
+  have hPtot : ∀ g : BraidGroup n, g ≠ 1 →
+      g ∈ {g : BraidGroup n | g.IsSigmaPositive} ∨
+        g⁻¹ ∈ {g : BraidGroup n | g.IsSigmaPositive} := by
+    intro g hg
+    rcases isSigmaPositive_or_isSigmaNegative_or_eq_one g with h | h | h
+    · exact Or.inl h
+    · exact Or.inr h
+    · exact absurd h hg
+  have hQS : ∀ t, shift n hn '' threeCone t ⊆ ((shift n hn).range : Set (BraidGroup n)) := by
+    rintro t _ ⟨x, -, rfl⟩
+    exact ⟨x, rfl⟩
+  have hQmul : ∀ t, ∀ a ∈ shift n hn '' threeCone t, ∀ b ∈ shift n hn '' threeCone t,
+      a * b ∈ shift n hn '' threeCone t := by
+    rintro t _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+    exact ⟨x * y, threeCone_mul t x hx y hy, map_mul _ _ _⟩
+  have hQone : ∀ t, (1 : BraidGroup n) ∉ shift n hn '' threeCone t := by
+    rintro t ⟨x, hx, h⟩
+    rw [shift_injective n hn (h.trans (map_one _).symm)] at hx
+    exact one_notMem_threeCone t hx
+  have hQtot : ∀ t, ∀ s ∈ (shift n hn).range, s ≠ 1 →
+      s ∈ shift n hn '' threeCone t ∨ s⁻¹ ∈ shift n hn '' threeCone t := by
+    rintro t _ ⟨x, rfl⟩ hs
+    have hx : x ≠ 1 := by
+      rintro rfl
+      exact hs (map_one _)
+    rcases threeCone_total t x hx with h | h
+    · exact Or.inl ⟨x, h, rfl⟩
+    · exact Or.inr ⟨x⁻¹, h, map_inv _ _⟩
+  refine not_countable_of_injective_cones
+    (fun t =&gt; replaceCone {g : BraidGroup n | g.IsSigmaPositive} (shift n hn).range
+      (shift n hn '' threeCone t)) ?_
+    (fun t =&gt; replaceCone_mul hPmul not_isSigmaPositive_one
+      (fun g hg hgS s hs =&gt; mul_pos_of_notMem_range_shift hn hg hgS hs) (hQS t) (hQmul t))
+    (fun t =&gt; one_notMem_replaceCone (hQone t))
+    (fun t =&gt; replaceCone_total hPtot (hQtot t))
+  intro t t' h
+  have h1 : shift n hn '' threeCone t = shift n hn '' threeCone t' := by
+    rw [← replaceCone_inter (P := {g : BraidGroup n | g.IsSigmaPositive}) (hQS t),
+      ← replaceCone_inter (P := {g : BraidGroup n | g.IsSigmaPositive}) (hQS t')]
+    exact congrArg (· ∩ ((shift n hn).range : Set (BraidGroup n))) h
+  exact threeCone_injective (Set.image_injective.2 (shift_injective n hn) h1)</code></pre></details><p class="used">Used in <a href="#B7dead137">Theorem DT 2.17</a>.</p></div></section></section><section class="sec" id="art-dt-2-6"><h3 class="mj"><span class="no">2.6</span> Left-orderability of the braid groups</h3><div class="mj"><div class="glue"><p>Here the particular ordering of <a href="#art-dt-2-2">Section 2.2</a> meets the general notion of a left-orderable group from <a href="#art-dt-2-3">Section 2.3</a>. The main result of the section brings several claims together in one theorem, and the claim about the number of left-orderings is taken from <a href="#art-dt-2-5">Section 2.5</a>. That the ordering is transitive goes back to the product of \(\sigma\)-positive braids <a href="#B1f5a97b4">Lemma DT 1.1</a>. The theorem is used once more in <a href="#art-dt-2-8">Section 2.8</a>, for the word problem.</p></div></div><section class="sub mj"><h4>Proof that the Dehornoy ordering left-orders the braid groups</h4><p class="pre">This section states that the braid groups are left-orderable by the Dehornoy ordering. It states that the ordering is computable and that from three strands on there are uncountably many left-orderings.</p><div class="item theorem"><div class="env theorem" id="B7dead137"><span class="env-head">Theorem DT 2.17.</span> <p>
+Let \(n\) be a natural number. Then the following five statements hold.
+</p>
+
+<ol>
+
+<li>
+The Dehornoy ordering <a href="#B9112489c">Definition DT 2.12</a> is a strict total order on \(B_n\).
+</li>
+
+<li>
+For all \(\alpha,\beta,\beta'\in B_n\), if \(\beta&lt;_D\beta'\) then \(\alpha\beta&lt;_D\alpha\beta'\).
+</li>
+
+<li>
+The group \(B_n\) is left-orderable <a href="#Bd03256cd">Definition DT 2.13</a>.
+</li>
+
+<li>
+There is a computable function \(f\) from pairs of words to Booleans with the following property. For all words \(w,w'\) on \(n\) strands and all braids \(\beta,\beta'\in B_n\), suppose that \(\beta\) is the braid of \(w\) and \(\beta'\) is the braid of \(w'\). Then \(f(w,w')=\mathrm{true}\) if and only if \(\beta&lt;_D\beta'\). A word is passed to the function as a list of letters. A letter is a pair of a natural number \(k\) and a Boolean. The pair \((k,\mathrm{true})\) stands for \(\sigma_{k+1}\) and \((k,\mathrm{false})\) for \(\sigma_{k+1}^{-1}\).
+</li>
+
+<li>
+If \(3\le n\), then the set of strict total orders on \(B_n\) that are invariant under multiplication on the left is not countable. Here an order is a relation \(&lt;\) on \(B_n\) with \(g&lt;h\Rightarrow fg&lt;fh\) for all \(f,g,h\).
+</li>
+
+</ol></div><p class="srcl"><span class="lead">See more.</span> Clay, Rolfsen (2015), Ordered groups and topology, §7.2, unnumbered.</p><p class="firstp"><b>Remark.</b> As best we can tell, the left-invariant ordering and its decidability were first proved by Dehornoy (1994) in <em>Braid groups and left distributive operations</em>. That ordering is on braids with an unbounded number of strands and restricts to \(B_n\); its description by words on \(n\) strands is due to Laver (unpublished) and Larue (thesis, 1994). The uncountability of the set of left-orderings for \(n\ge 3\) is later, and appears to go back to Short and Wiest (1999, published 2000) in <em>Orderings of mapping class groups after Thurston</em>, who credit the method to Thurston.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.dehornoyLT_isStrictTotalOrder_proved</code> <span class="loc">Canon/Braid/Dehornoy/Proofs/LeftOrderable.lean:22–81</span></summary><pre><code>/-- The braid group is left-orderable, the Dehornoy ordering is a computable left-ordering of
+it, and from three strands on it has uncountably many left-orderings.
+
+Route: as in the source (Clay, Rolfsen), the three order axioms are read off from the properties
+of the set of `σ`-positive braids: it is closed under product
+(`Braid.BraidGroup.IsSigmaPositive.mul`), it does not contain the trivial braid (Property A,
+`Braid.BraidGroup.not_isSigmaPositive_one`), and every non-trivial braid or its inverse lies in
+it (Property C, `Braid.BraidGroup.isSigmaPositive_or_isSigmaNegative_or_eq_one`). Departures: the
+source proves these two properties for three strands only (its Theorem 7.13 and Problem 7.14)
+and refers to the monograph of Dehornoy, Dynnikov, Rolfsen and Wiest for the other braid groups;
+here Property A is proved for every number of strands by Larue's argument on Artin's action on a
+free group (`Braid.BraidGroup.mk_mk_ne_one_of_pos`), where Problem 7.14 has another action on it,
+and Property C by handle reduction in a finite set of divisors of a power of Garside's half twist
+(`Braid.BraidGroup.eq_one_or_exists_pos`). The source's second proof that all braid groups are
+left-orderable, from their action on the boundary of a hyperbolic surface (its Theorem 7.23), is
+not needed, nor is what it cites, as the Dehornoy ordering is a left-ordering. The source does not
+prove the computability. Here two words are compared by the sign function
+`Braid.dehornoySign` on the inverse of the first followed by the second
+(`Braid.BraidGroup.dehornoyCompare_eq_true_iff`, resting on Larue's lemma through
+`Braid.BraidGroup.dehornoySign_eq_one_iff`), and this comparison is computable
+(`Braid.BraidGroup.computable₂_dehornoyCompare`).
+The left-orderings are counted by `Braid.BraidGroup.not_countable_leftInvariant`, in place of the
+source's theorem that no group has countably infinitely many (Linnell, its Theorem 10.38): the braid
+group on three strands acts on the plane `ℤ × ℤ` by affine maps (`Braid.BraidGroup.toAffine`),
+and comparing braids by their exponent sum, then by a linear form of slope `t` on the
+translation part, then by the Dehornoy ordering gives a positive cone
+`Braid.BraidGroup.threeCone t` for every real number `t`, different numbers giving different
+cones (`Braid.BraidGroup.threeCone_injective`); the last two generators span a copy of that group
+in the braid group on at least three strands (`Braid.BraidGroup.shift_injective`) that is convex
+for the Dehornoy ordering (`Braid.BraidGroup.mul_pos_of_notMem_range_shift`), and replacing the
+cone of the Dehornoy ordering inside it by the image of the cone of a real number gives pairwise
+distinct positive cones (`LeftInvariantOrder.not_countable_of_injective_cones`). -/
+theorem dehornoyLT_isStrictTotalOrder_proved (n : ℕ) :
+    IsStrictTotalOrder (BraidGroup n) DehornoyLT ∧
+      (∀ α β β' : BraidGroup n, DehornoyLT β β' → DehornoyLT (α * β) (α * β')) ∧
+        Group.LeftOrderable (BraidGroup n) ∧
+          (∃ f : List (ℕ × Bool) → List (ℕ × Bool) → Bool,
+            Computable₂ f ∧
+              ∀ (w w' : List (Fin (n - 1) × Bool)) (β β' : BraidGroup n),
+                (w.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β →
+                  (w'.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β' →
+                    (f (w.map (Prod.map Fin.val id)) (w'.map (Prod.map Fin.val id)) = true ↔
+                      DehornoyLT β β')) ∧
+            (3 ≤ n →
+              ¬Set.Countable {lt : BraidGroup n → BraidGroup n → Prop |
+                IsStrictTotalOrder (BraidGroup n) lt ∧
+                  ∀ α β β' : BraidGroup n, lt β β' → lt (α * β) (α * β')}) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We prove the five statements in turn. First we show that the Dehornoy ordering <a href="#B9112489c">Definition DT 2.12</a> is a strict total order. It is irreflexive by <code class="lo">Braid.BraidGroup.dehornoyLT_irrefl</code>. It is transitive by <code class="lo">Braid.BraidGroup.DehornoyLT.trans</code>. For comparability, suppose that \(\beta\ne\beta'\) and that neither \(\beta&lt;_D\beta'\) nor \(\beta'&lt;_D\beta\) holds. The trichotomy of the ordering <code class="lo">Braid.BraidGroup.dehornoyLT_trichotomous</code> then says that \(\beta=\beta'\), a contradiction.</p>
+<p>Second, left invariance is the lemma that left multiplication preserves the ordering <code class="lo">Braid.BraidGroup.DehornoyLT.mul_left</code>.</p>
+<p>Third, the group \(B_n\) is left-orderable <a href="#Bd03256cd">Definition DT 2.13</a>. Indeed, the Dehornoy ordering is a strict total order by the first statement and it is left-invariant by the second.</p>
+<p>Fourth, we take for \(f\) the comparison function of words <code class="lo">Braid.BraidGroup.dehornoyCompare</code> on \(n\) strands. It is computable, by <code class="lo">Braid.BraidGroup.computable₂_dehornoyCompare</code>. Let \(w,w'\) be words and let \(\beta,\beta'\) be the products of their letters. Then \(\beta\) and \(\beta'\) are the braids of \(w\) and \(w'\), by <code class="lo">Braid.BraidGroup.mk_mk_eq_prod</code>. We rewrite the hypotheses in this form.</p>
+<p>The comparison of \(w\) and \(w'\) is true if and only if \(\overline w&lt;_D\overline{w'}\), by <code class="lo">Braid.BraidGroup.dehornoyCompare_eq_true_iff</code>. This is the required equivalence.</p>
+<p>Fifth, for \(3\le n\), the set of left-invariant strict total orders on \(B_n\) is not countable. This is the theorem on uncountably many left-orderings <a href="#B36f0dc49">Theorem DT 2.16</a>.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Braid/Dehornoy/Proofs/LeftOrderable.lean:22–81</span></summary><pre><code> by
+  have h1 : IsStrictTotalOrder (BraidGroup n) DehornoyLT :=
+    { trichotomous := fun β β' h h' =&gt;
+        ((dehornoyLT_trichotomous β β').resolve_left h).resolve_right h'
+      irrefl := dehornoyLT_irrefl
+      trans := fun _ _ _ h h' =&gt; h.trans h' }
+  have h2 : ∀ α β β' : BraidGroup n, DehornoyLT β β' → DehornoyLT (α * β) (α * β') :=
+    fun α _ _ h =&gt; h.mul_left α
+  refine ⟨h1, h2, ⟨DehornoyLT, h1, h2⟩,
+    ⟨dehornoyCompare n, computable₂_dehornoyCompare n, fun w w' β β' hβ hβ' =&gt; ?_⟩,
+    fun hn =&gt; not_countable_leftInvariant hn⟩
+  rw [← mk_mk_eq_prod] at hβ hβ'
+  subst hβ hβ'
+  exact dehornoyCompare_eq_true_iff w w'</code></pre></details><p class="used">Used in <a href="#B7219344a">Theorem DT 2.2</a>, <a href="#Bf26b4daa">Theorem DT 2.23</a>.</p></div></section></section><section class="sec" id="art-dt-2-7"><h3 class="mj"><span class="no">2.7</span> Bi-invariant orders and the failure of bi-orderability</h3><div class="mj"><div class="glue"><p>After left-orderability, the remaining question is whether an order can be invariant on both sides. The failure of bi-orderability needs only the definitions in <a href="#art-dt-2-2">Section 2.2</a> and <a href="#art-dt-2-3">Section 2.3</a>. The statement on the Dehornoy ordering also uses that a \(\sigma\)-positive braid is not \(\sigma\)-negative, which comes from <a href="#ch-dt-1">Chapter DT 1</a>. The first subsection treats bi-invariant orders in general and contains the key conjugation <a href="#Bcb2ab3e7">Lemma DT 2.19</a>. The second turns to the Dehornoy ordering itself and then states the main result <a href="#Bcdc252ec">Theorem DT 2.22</a>, which is among the theorems announced in <a href="#art-dt-2-1">Section 2.1</a>.</p></div></div><section class="sub mj"><h4>Bi-invariant orders on braid groups</h4><p class="pre">This section states that the braid group on two strands is bi-orderable and that no braid group on at least three strands is. The argument uses a conjugation that sends a braid to its inverse.</p><div class="item proposition"><div class="env proposition" id="B9a8b6540"><span class="env-head">Proposition DT 2.18.</span> <p>
+There is a relation \(&lt;\) on \(B_2\) with three properties. It is a strict total order on \(B_2\). It satisfies \(g&lt;h\Rightarrow fg&lt;fh\) for all \(f,g,h\in B_2\). It satisfies \(g&lt;h\Rightarrow gf&lt;hf\) for all \(f,g,h\in B_2\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.exists_biInvariant_two</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/BiOrder.lean:40–46</span></summary><pre><code>/-- The braid group on two strands has a strict total order that is invariant under
+multiplication on both sides: the order of the integers, pulled back by the exponent sum. -/
+theorem exists_biInvariant_two :
+    ∃ lt : BraidGroup 2 → BraidGroup 2 → Prop, IsStrictTotalOrder (BraidGroup 2) lt ∧
+      (∀ f g h : BraidGroup 2, lt g h → lt (f * g) (f * h)) ∧
+        ∀ f g h : BraidGroup 2, lt g h → lt (g * f) (h * f) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The exponent sum <code class="lo">Braid.BraidGroup.exponentSum</code> is a homomorphism from \(B_2\) to the integers, written multiplicatively. On two strands it is injective, by the lemma that the exponent sum of \(B_2\) is injective <code class="lo">Braid.BraidGroup.exponentSum_two_injective</code>.</p>
+<p>A group that embeds in the integers has a strict total order invariant on both sides, by <code class="lo">BiInvariantOrder.exists_of_injective_hom_int</code>. Applying this to the exponent sum gives the required relation on \(B_2\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/BiOrder.lean:40–46</span></summary><pre><code>  BiInvariantOrder.exists_of_injective_hom_int (exponentSum 2) exponentSum_two_injective</code></pre></details><p class="used">Used in <a href="#Bcdc252ec">Theorem DT 2.22</a>.</p></div><div class="item lemma"><div class="env lemma" id="Bcb2ab3e7"><span class="env-head">Lemma DT 2.19.</span> <p>
+Let \(n\) be a natural number and let \(\sigma_i,\sigma_j\) be letters of \(B_n\) with \(i+1=j\). Then \(\sigma_i\sigma_j\sigma_i\cdot\sigma_i\sigma_j^{-1}\cdot(\sigma_i\sigma_j\sigma_i)^{-1}\) equals \((\sigma_i\sigma_j^{-1})^{-1}\).
+</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this is a standard identity whose first appearance we cannot trace; Clay and Rolfsen (2015) set it as Problem 7.4 of <em>Ordered groups and topology</em>, in the proof that \(B_n\) is not bi-orderable for \(n\ge 3\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.garside_conj_σ_mul_inv</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/BiOrder.lean:58–63</span></summary><pre><code>/-- In a braid group the product `σ i * σ j * σ i` of two neighbouring generators conjugates
+`σ i * (σ j)⁻¹` to its inverse. -/
+theorem garside_conj_σ_mul_inv {n : ℕ} {i j : Fin (n - 1)} (hij : i.val + 1 = j.val) :
+    (σ i * σ j * σ i) * (σ i * (σ j)⁻¹) * (σ i * σ j * σ i)⁻¹ =
+      (σ i * (σ j)⁻¹ : BraidGroup n)⁻¹ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The braid relation \(\sigma_i\sigma_j\sigma_i=\sigma_j\sigma_i\sigma_j\) holds in \(B_n\) for \(i+1=j\), by <code class="lo">Braid.BraidGroup.σ_braid</code>. In any group where \(aba=bab\), the element \(aba\) conjugates \(ab^{-1}\) to its inverse, by <code class="lo">BiInvariantOrder.braid_conj_eq_inv</code>. We apply this with \(a=\sigma_i\) and \(b=\sigma_j\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/BiOrder.lean:58–63</span></summary><pre><code>  BiInvariantOrder.braid_conj_eq_inv (σ_braid hij)</code></pre></details><p class="used">Used in <a href="#B4f22452b">Proposition DT 2.21</a>.</p></div><div class="item proposition"><div class="env proposition" id="B93e07112"><span class="env-head">Proposition DT 2.20.</span> <p>
+Let \(n\) be a natural number with \(3\le n\). Let \(&lt;\) be a relation on \(B_n\) that is a strict total order. Suppose that \(g&lt;h\Rightarrow fg&lt;fh\) for all \(f,g,h\in B_n\). Suppose that \(g&lt;h\Rightarrow gf&lt;hf\) for all \(f,g,h\in B_n\). Then a contradiction follows.
+</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.false_of_biInvariant</code> <span class="loc">Canon/Lemmas/Braid/Dehornoy/BiOrder.lean:90–97</span></summary><pre><code>/-- A braid group with two neighbouring Artin generators, that is on at least three strands,
+has no strict total order that is invariant under multiplication on both sides. -/
+theorem false_of_biInvariant {n : ℕ} (hn : 3 ≤ n)
+    {lt : BraidGroup n → BraidGroup n → Prop} [IsStrictTotalOrder (BraidGroup n) lt]
+    (hl : ∀ f g h : BraidGroup n, lt g h → lt (f * g) (f * h))
+    (hr : ∀ f g h : BraidGroup n, lt g h → lt (g * f) (h * f)) : False :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(3\le n\), the two generators \(\sigma_1\) and \(\sigma_2\) exist in \(B_n\), and they are neighbours because \(1+1=2\). The braid relation \(\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2\) holds by <code class="lo">Braid.BraidGroup.σ_braid</code>. The two generators are distinct, by <code class="lo">Braid.BraidGroup.σ_ne_σ_of_succ</code>.</p>
+<p>A group with two distinct elements satisfying this relation has no strict total order invariant on both sides, by <code class="lo">BiInvariantOrder.false_of_braid_rel_of_ne</code>. Applied to \(\sigma_1\) and \(\sigma_2\) with the given order, this gives the contradiction.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Braid/Dehornoy/BiOrder.lean:90–97</span></summary><pre><code> by
+  have hij : (⟨0, by omega⟩ : Fin (n - 1)).val + 1 = (⟨1, by omega⟩ : Fin (n - 1)).val := rfl
+  exact BiInvariantOrder.false_of_braid_rel_of_ne hl hr (σ_braid hij) (σ_ne_σ_of_succ hij)</code></pre></details><p class="used">Used in <a href="#Bcdc252ec">Theorem DT 2.22</a>.</p></div></section><section class="sub mj"><h4>Bi-orderability of the braid groups: proof</h4><p class="pre">This section states that the braid group on two strands is bi-orderable and that the braid groups on at least three strands are not. It also states that the Dehornoy ordering is not invariant under multiplication on the right from three strands on.</p><div class="item proposition"><div class="env proposition" id="B4f22452b"><aside class="flag"><b>Statement.</b> The braids \(\sigma_1\sigma_2^{-1}\) and the inverse of \(\sigma_1\sigma_2\sigma_1\) serve as witnesses. The statement asserts only that some braids exist.</aside><span class="env-head">Proposition DT 2.21.</span> <p>
+Let \(n\) be a natural number with \(3\le n\). Then there are braids \(\beta,\beta',\gamma\in B_n\) with \(\beta&lt;_D\beta'\) and not \(\beta\gamma&lt;_D\beta'\gamma\).
+</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.exists_dehornoyLT_not_mul_right</code> <span class="loc">Canon/Braid/Dehornoy/Proofs/BiOrderable.lean:35–47</span></summary><pre><code>/-- The Dehornoy ordering of a braid group on at least three strands is not invariant under
+multiplication on the right: `1` is below `σ 0 * (σ 1)⁻¹`, but after multiplication on the right
+by the inverse of `σ 0 * σ 1 * σ 0` the order is reversed. -/
+theorem exists_dehornoyLT_not_mul_right {n : ℕ} (hn : 3 ≤ n) :
+    ∃ β β' γ : BraidGroup n, DehornoyLT β β' ∧ ¬DehornoyLT (β * γ) (β' * γ) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(3\le n\), the generators \(\sigma_1\) and \(\sigma_2\) exist in \(B_n\). They are neighbours. We take \(\beta=1\), \(\beta'=\sigma_1\sigma_2^{-1}\) and \(\gamma=(\sigma_1\sigma_2\sigma_1)^{-1}\).</p>
+<p>The braid \(\beta'\) is \(\sigma\)-positive, by the lemma on a generator times the inverse of its neighbour <code class="lo">Braid.BraidGroup.isSigmaPositive_σ_mul_inv</code>. So \(1&lt;_D\beta'\), by the lemma that \(1&lt;_D\beta\) means \(\beta\) is \(\sigma\)-positive <code class="lo">Braid.BraidGroup.dehornoyLT_one_left</code>.</p>
+<p>Suppose now that \(\beta\gamma&lt;_D\beta'\gamma\). By the definition of the ordering <a href="#B9112489c">Definition DT 2.12</a>, the braid \(\gamma^{-1}\beta'\gamma\) is \(\sigma\)-positive. Here we used \(\beta\gamma=\gamma\).</p>
+<p>We have \(\gamma^{-1}=\sigma_1\sigma_2\sigma_1\). So this braid equals \(\sigma_1\sigma_2\sigma_1\cdot\sigma_1\sigma_2^{-1}\cdot(\sigma_1\sigma_2\sigma_1)^{-1}\). By <a href="#Bcb2ab3e7">Lemma DT 2.19</a>, it equals \((\sigma_1\sigma_2^{-1})^{-1}\).</p>
+<p>So \((\sigma_1\sigma_2^{-1})^{-1}\) is \(\sigma\)-positive. That is, \(\beta'\) is \(\sigma\)-negative. But \(\beta'\) is \(\sigma\)-positive, and a \(\sigma\)-positive braid is not \(\sigma\)-negative, by <code class="lo">Braid.BraidGroup.IsSigmaPositive.not_isSigmaNegative</code>. This is a contradiction.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Braid/Dehornoy/Proofs/BiOrderable.lean:35–47</span></summary><pre><code> by
+  have hij : (⟨0, by omega⟩ : Fin (n - 1)).val + 1 = (⟨1, by omega⟩ : Fin (n - 1)).val := rfl
+  have hpos := isSigmaPositive_σ_mul_inv hij
+  refine ⟨1, σ ⟨0, by omega⟩ * (σ ⟨1, by omega⟩)⁻¹,
+    (σ ⟨0, by omega⟩ * σ ⟨1, by omega⟩ * σ ⟨0, by omega⟩)⁻¹, dehornoyLT_one_left.2 hpos, ?_⟩
+  intro h
+  have hconj := garside_conj_σ_mul_inv hij
+  rw [DehornoyLT, one_mul, inv_inv, ← mul_assoc, hconj] at h
+  exact hpos.not_isSigmaNegative h</code></pre></details><p class="used">Used in <a href="#Bcdc252ec">Theorem DT 2.22</a>.</p></div><div class="item theorem"><div class="env theorem" id="Bcdc252ec"><span class="env-head">Theorem DT 2.22.</span> <p>
+Four statements hold.
+</p>
+
+<ol>
+
+<li>
+The group \(B_2\) is bi-orderable <a href="#B18c129ed">Definition DT 2.14</a>.
+</li>
+
+<li>
+For every \(n\) with \(3\le n\), the group \(B_n\) is not bi-orderable.
+</li>
+
+<li>
+For every \(n\) with \(3\le n\) there are braids \(\beta,\beta',\gamma\in B_n\) with \(\beta&lt;_D\beta'\) and not \(\beta\gamma&lt;_D\beta'\gamma\).
+</li>
+
+<li>
+Let \(n\) be a natural number. Let \(\sigma_i,\sigma_j\) be letters with \(i+1=j\). Then \(\sigma_i\sigma_j\sigma_i\cdot\sigma_i\sigma_j^{-1}\cdot(\sigma_i\sigma_j\sigma_i)^{-1}=\sigma_j\sigma_i^{-1}\) in \(B_n\). Moreover \(\sigma_i\sigma_j^{-1}\ne\sigma_j\sigma_i^{-1}\) in \(B_n\).
+</li>
+
+</ol></div><p class="srcl"><span class="lead">See more.</span> Clay, Rolfsen (2015), Ordered groups and topology, §7.1, prose.</p><p class="firstp"><b>Remark.</b> As best we can tell, the case of \(B_3\) was noted by Smythe, as reported by Neuwirth (1974), and Rolfsen and Zhu (1998) proved that \(B_n\) is not bi-orderable for any \(n\ge 3\). The conjugation used here is Problem 7.4 of Clay and Rolfsen (2015), <em>Ordered groups and topology</em>. Our statement adds that the Dehornoy ordering is not right-invariant for \(n\ge 3\).</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.biOrderable_two_and_not_biOrderable_of_three_le_proved</code> <span class="loc">Canon/Braid/Dehornoy/Proofs/BiOrderable.lean:49–81</span></summary><pre><code>/-- The braid group on two strands is bi-orderable; from three strands on the braid group is not
+bi-orderable, and the Dehornoy ordering is not invariant under multiplication on the right;
+conjugation by `σ_i σ_j σ_i` sends `σ_i σ_j⁻¹` to `σ_j σ_i⁻¹` for neighbouring generators, and
+these two braids are distinct.
+
+Route: (a) the exponent sum embeds the braid group on two strands in the integers, and the
+order of the integers is pulled back (`Braid.BraidGroup.exists_biInvariant_two`); (b) Clay and
+Rolfsen, Problem 7.4: conjugation by σ_1 σ_2 σ_1 sends σ_1 σ_2⁻¹ to its inverse
+(`Braid.BraidGroup.garside_conj_σ_mul_inv`), the two generators are distinct because their
+permutations differ (`Braid.BraidGroup.σ_ne_σ_of_succ`), and for an order invariant on both sides
+a non-trivial element is not conjugate to its inverse (`Braid.BraidGroup.false_of_biInvariant`);
+(c) the same conjugation applied to 1 &lt;_D σ_1 σ_2⁻¹
+(`Braid.BraidGroup.exists_dehornoyLT_not_mul_right`), where a σ-positive braid is not σ-negative
+(`Braid.BraidGroup.IsSigmaPositive.not_isSigmaNegative`) by Property A: a σ-positive braid is not
+trivial (`Braid.BraidGroup.IsSigmaPositive.ne_one`, Larue's argument on the Artin action on a free
+group, the route of Problem 7.14). The last clause is Problem 7.4 itself, for any two neighbouring
+generators: the conjugation identity is `Braid.BraidGroup.conj_σ_mul_inv_eq`, a consequence of the
+braid relation, and the two braids are distinct because their permutations differ
+(`Braid.BraidGroup.σ_mul_inv_ne`), as the hint of the source suggests. Departure: the source leaves
+(a) and (c) to the reader. -/
+theorem biOrderable_two_and_not_biOrderable_of_three_le_proved :
+    Group.BiOrderable (BraidGroup 2) ∧
+      (∀ n : ℕ, 3 ≤ n → ¬Group.BiOrderable (BraidGroup n)) ∧
+        (∀ n : ℕ, 3 ≤ n →
+          ∃ β β' γ : BraidGroup n, DehornoyLT β β' ∧ ¬DehornoyLT (β * γ) (β' * γ)) ∧
+          ∀ (n : ℕ) (i j : Fin (n - 1)), i.val + 1 = j.val →
+            σ i * σ j * σ i * (σ i * (σ j)⁻¹) * (σ i * σ j * σ i)⁻¹ =
+                (σ j * (σ i)⁻¹ : BraidGroup n) ∧
+              (σ i * (σ j)⁻¹ : BraidGroup n) ≠ σ j * (σ i)⁻¹ :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We prove the four statements in turn.</p>
+<p><strong>First.</strong> The group \(B_2\) is bi-orderable <a href="#B18c129ed">Definition DT 2.14</a>, because the proposition on two strands <a href="#B9a8b6540">Proposition DT 2.18</a> provides a strict total order on \(B_2\) invariant on both sides.</p>
+<p><strong>Second.</strong> Let \(3\le n\). Suppose \(B_n\) were bi-orderable. Then there would be a strict total order on \(B_n\) invariant on both sides. This contradicts <a href="#B93e07112">Proposition DT 2.20</a>.</p>
+<p><strong>Third.</strong> For \(3\le n\), the required braids exist by <a href="#B4f22452b">Proposition DT 2.21</a>.</p>
+<p><strong>Fourth.</strong> Let \(i+1=j\). The first claim is the conjugation identity <code class="lo">Braid.BraidGroup.conj_σ_mul_inv_eq</code>.</p>
+<p>The second claim is that \(\sigma_i\sigma_j^{-1}\ne\sigma_j\sigma_i^{-1}\), and it is the lemma on the two braids <code class="lo">Braid.BraidGroup.σ_mul_inv_ne</code>.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Braid/Dehornoy/Proofs/BiOrderable.lean:49–81</span></summary><pre><code> by
+  refine ⟨exists_biInvariant_two, fun n hn =&gt; ?_, fun n hn =&gt; exists_dehornoyLT_not_mul_right hn,
+    fun n i j h =&gt; ⟨conj_σ_mul_inv_eq h, σ_mul_inv_ne h⟩⟩
+  rintro ⟨lt, hlt, hl, hr⟩
+  exact false_of_biInvariant hn hl hr</code></pre></details><p class="used">Used in <a href="#B1856629f">Theorem DT 2.3</a>.</p></div></section></section><section class="sec" id="art-dt-2-8"><h3 class="mj"><span class="no">2.8</span> The word problem through the sign function</h3><div class="mj"><div class="glue"><p>The last section turns the ordering into a method of calculation: given a word, one asks for the sign of its braid, and the word problem is the question whether that braid is trivial. The trichotomy of <a href="#art-dt-2-4">Section 2.4</a> provides the three possible answers. The section also draws on <a href="#art-dt-2-6">Section 2.6</a>, on <a href="#art-dt-1-2">Section 1.2</a> and on the definitions of <a href="#art-dt-2-2">Section 2.2</a>. Its theorem is the last of the main results, and only the overview in <a href="#art-dt-2-1">Section 2.1</a> refers back to it.</p></div></div><section class="sub mj"><h4>The word problem of the braid groups through the Dehornoy ordering: proof</h4><p class="pre">This section states that the Dehornoy ordering solves the word problem of the braid groups. It gives a computable function that decides whether a word is trivial, \(\sigma\)-positive or \(\sigma\)-negative.</p><div class="item theorem"><div class="env theorem" id="Bf26b4daa"><span class="env-head">Theorem DT 2.23.</span> <p>
+Two statements hold.
+</p>
+
+<ol>
+
+<li>
+For every natural number \(n\), four facts hold. The Dehornoy ordering is a strict total order on \(B_n\). For all \(\alpha,\beta,\beta'\in B_n\), \(\beta&lt;_D\beta'\) implies \(\alpha\beta&lt;_D\alpha\beta'\). For every \(\beta\in B_n\), \(1&lt;_D\beta\) if and only if \(\beta\) is \(\sigma\)-positive. Every \(\beta\in B_n\) satisfies one of the three cases below.
+<ol>
+
+<li>
+\(\beta=1\), and \(\beta\) is neither \(\sigma\)-positive nor \(\sigma\)-negative.
+</li>
+
+<li>
+\(\beta\ne1\), \(\beta\) is \(\sigma\)-positive, and \(\beta\) is not \(\sigma\)-negative.
+</li>
+
+<li>
+\(\beta\ne1\), \(\beta\) is not \(\sigma\)-positive, and \(\beta\) is \(\sigma\)-negative.
+</li>
+
+</ol>
+
+</li>
+
+<li>
+There is a computable function \(f\) from a natural number and a word to an integer with the following property. Let \(n\) be a natural number, let \(w\) be a word on \(n\) strands, and let \(\beta\) be the braid of \(w\). Then \(f(n,w)=0\) if and only if \(\beta=1\). Also \(f(n,w)=1\) if and only if \(\beta\) is \(\sigma\)-positive. Also \(f(n,w)=-1\) if and only if \(\beta\) is \(\sigma\)-negative. Finally \(f(n,w)=0\) if and only if \(\beta\) is neither \(\sigma\)-positive nor \(\sigma\)-negative. A word is passed to the function as a list of letters. A letter is a pair of a natural number \(k\) and a Boolean. The pair \((k,\mathrm{true})\) stands for \(\sigma_{k+1}\) and \((k,\mathrm{false})\) for \(\sigma_{k+1}^{-1}\).
+</li>
+
+</ol></div><p class="srcl"><span class="lead">See more.</span> Birman, Ko, Lee (1998), A new approach to the word and conjugacy problems in the braid groups, Remark 1.1, p. 5.</p><p class="firstp"><b>Remark.</b> As best we can tell, the ordering and an effective way to compare braid words with it are due to Dehornoy, in <em>Braid groups and left distributive operations</em> (1994). The word problem itself had been solved earlier, by Artin and by Garside (1969). Our statement asks for one computable function that gives the sign of a braid word for every number of strands, and the function we use is read from Artin's action on a free group. The criterion and the algorithm behind it are due to Larue (1994); see Dehornoy, Dynnikov, Rolfsen and Wiest, <em>Ordering Braids</em>, IX.1.3.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Braid.BraidGroup.dehornoy_word_problem_proved</code> <span class="loc">Canon/Braid/Dehornoy/Proofs/WordProblem.lean:52–95</span></summary><pre><code>/-- The Dehornoy ordering solves the word problem of the braid groups, by a computable function.
+
+Route: the source gives no proof; it refers to the monograph of Dehornoy, Dynnikov, Rolfsen and
+Wiest, where the word problem is solved by handle reduction of braid words. The order clauses and
+the trichotomy are `Braid.BraidGroup.dehornoyLT_isStrictTotalOrder_proved` and
+`Braid.BraidGroup.sigma_trichotomy_proved` (Property A by Larue's free-group argument, Property C by
+handle reduction in a finite set of divisors of a power of Garside's half twist). Departure: the
+algorithm exhibited is not handle reduction. It is the sign function `Braid.dehornoySign`, which
+computes Artin's action of the word on a free group by substitution and free reduction and reads the
+answer off the first generator that is moved: its values on trivial, `σ`-positive and `σ`-negative
+braids are `Braid.BraidGroup.dehornoySign_eq_zero`, `Braid.BraidGroup.dehornoySign_eq_one` and
+`Braid.BraidGroup.dehornoySign_eq_neg_one`, which rest on Larue's lemma
+`Braid.getLast?_toWord_prod_artinLetter`; it is primitive recursive (`Braid.primrec₂_dehornoySign`),
+so computable (`Braid.computable₂_dehornoySign`); and the trichotomy turns the three values into the
+three cases (`Braid.BraidGroup.dehornoySign_spec`). -/
+theorem dehornoy_word_problem_proved :
+    (∀ n : ℕ,
+        IsStrictTotalOrder (BraidGroup n) DehornoyLT ∧
+          (∀ α β β' : BraidGroup n, DehornoyLT β β' → DehornoyLT (α * β) (α * β')) ∧
+            (∀ β : BraidGroup n, DehornoyLT 1 β ↔ β.IsSigmaPositive) ∧
+              ∀ β : BraidGroup n,
+                (β = 1 ∧ ¬β.IsSigmaPositive ∧ ¬β.IsSigmaNegative) ∨
+                  (β ≠ 1 ∧ β.IsSigmaPositive ∧ ¬β.IsSigmaNegative) ∨
+                    (β ≠ 1 ∧ ¬β.IsSigmaPositive ∧ β.IsSigmaNegative)) ∧
+      ∃ f : ℕ → List (ℕ × Bool) → ℤ,
+        Computable₂ f ∧
+          ∀ (n : ℕ) (w : List (Fin (n - 1) × Bool)) (β : BraidGroup n),
+            (w.map fun p =&gt; cond p.2 (σ p.1) (σ p.1)⁻¹).prod = β →
+              (f n (w.map (Prod.map Fin.val id)) = 0 ↔ β = 1) ∧
+                (f n (w.map (Prod.map Fin.val id)) = 1 ↔ β.IsSigmaPositive) ∧
+                  (f n (w.map (Prod.map Fin.val id)) = -1 ↔ β.IsSigmaNegative) ∧
+                    (f n (w.map (Prod.map Fin.val id)) = 0 ↔
+                      ¬β.IsSigmaPositive ∧ ¬β.IsSigmaNegative) :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We prove the first statement, for a fixed \(n\). The first two facts, the strict total order and left invariance, are the first two parts of the theorem on the Dehornoy ordering <a href="#B7dead137">Theorem DT 2.17</a>.</p>
+<p>For the third fact, we unfold the definition of the ordering <a href="#B9112489c">Definition DT 2.12</a>. The relation \(1&lt;_D\beta\) means that \(1^{-1}\beta\) is \(\sigma\)-positive. Since \(1^{-1}\beta=\beta\), this says that \(\beta\) is \(\sigma\)-positive.</p>
+<p>For the fourth fact, we apply Dehornoy's trichotomy <a href="#B4f99611c">Theorem DT 2.15</a> to \(\beta\). Its three cases are exactly the three alternatives listed, with the conditions written in a different order. So we read off the alternative that holds in each case.</p>
+<p>We now prove the second statement. For the function \(f\) we take the sign function <a href="#B025d02be">Definition DT 1.8</a>. It is computable, by <code class="lo">Braid.computable₂_dehornoySign</code>.</p>
+<p>Let \(w\) be a word and let \(\beta\) be the product of its letters. By <code class="lo">Braid.BraidGroup.mk_mk_eq_prod</code>, we may replace \(\beta\) by the braid of \(w\). We apply the lemma that describes the sign on the three cases of the trichotomy <code class="lo">Braid.BraidGroup.dehornoySign_spec</code>.</p>
+<p>We feed it the trichotomy for the braid of \(w\), obtained from <a href="#B4f99611c">Theorem DT 2.15</a>. It gives the four equivalences for the values \(0\), \(1\) and \(-1\) of the sign.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Braid/Dehornoy/Proofs/WordProblem.lean:52–95</span></summary><pre><code> by
+  refine ⟨fun n =&gt; ⟨(dehornoyLT_isStrictTotalOrder_proved n).1,
+    (dehornoyLT_isStrictTotalOrder_proved n).2.1, fun β =&gt; ?_, fun β =&gt; ?_⟩,
+    dehornoySign, computable₂_dehornoySign, fun n w β hβ =&gt; ?_⟩
+  · rw [DehornoyLT, inv_one, one_mul]
+  · rcases sigma_trichotomy_proved n β with ⟨hp, hn, h1⟩ | ⟨hp, hn, h1⟩ | ⟨hp, hn, h1⟩
+    · exact Or.inr (Or.inl ⟨h1, hp, hn⟩)
+    · exact Or.inr (Or.inr ⟨h1, hp, hn⟩)
+    · exact Or.inl ⟨h1, hp, hn⟩
+  · rw [← mk_mk_eq_prod] at hβ
+    subst hβ
+    exact dehornoySign_spec w (sigma_trichotomy_proved n _)</code></pre></details><p class="used">Used in <a href="#B41b9f94e">Theorem DT 2.4</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>16 of the 54 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-birman-brendle-braids-survey">Birman, Brendle (2004), Braids: a survey. <a href="https://arxiv.org/abs/math/0409205">https://arxiv.org/abs/math/0409205</a></li><li id="lit-clay-rolfsen-ordered-groups">Clay, Rolfsen (2015), Ordered groups and topology. <a href="https://arxiv.org/abs/1511.05088">https://arxiv.org/abs/1511.05088</a></li><li id="lit-fgrrw-ordering-braid-groups">Fenn, Greene, Rolfsen, Rourke, Wiest (1998), Ordering the braid groups. <a href="https://arxiv.org/abs/math/9809013">https://arxiv.org/abs/math/9809013</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>adjacent <a href="#B8081f8ec">DT 1.25</a></li><li>after the letter \(l\) has acted <a href="#B4e390bb3">DT 1.5</a></li><li>arena <a href="#B6b5fa162">DT 1.23</a></li><li>Artin automorphism <a href="#B97ffee5a">DT 1.13</a></li><li>Artin automorphism <a href="#B3493dc8a">DT 1.15</a></li><li>Artin endomorphism <a href="#Bd3301b44">DT 1.11</a></li><li>Artin generator <a href="#B129dae2a">DT 2.8</a></li><li>Artin images of the generators <a href="#B73fad6eb">DT 1.9</a></li><li>Artin relators <a href="#B6443fbb3">DT 2.5</a></li><li>Artin's relations between positive words <a href="#B264ffc4b">DT 1.19</a></li><li>automorphism of a letter <a href="#B787a8bf4">DT 1.16</a></li><li>bi-orderable <a href="#B18c129ed">DT 2.14</a></li><li>braid group <a href="#Bda4e8957">DT 2.6</a></li><li>braid of a word <a href="#B8c5df834">DT 2.7</a></li><li>complement <a href="#B5f7b4c0e">DT 1.24</a></li><li>complement of Artin's presentation <a href="#B8174699e">DT 1.26</a></li><li>Dehornoy ordering <a href="#B9112489c">DT 2.12</a></li><li>element represented by a positive word <a href="#B3a494697">DT 1.21</a></li><li>generator <a href="#B3a86f972">DT 1.22</a></li><li>half twist <a href="#Bf1f03668">DT 1.29</a></li><li>inverse Artin endomorphism <a href="#B67059bf2">DT 1.12</a></li><li>inverse Artin images of the generators <a href="#B67c9ab43">DT 1.10</a></li><li>left-orderable <a href="#Bd03256cd">DT 2.13</a></li><li>positive braid monoid <a href="#B58e6f0c7">DT 1.20</a></li><li>reduced image <a href="#B2f2a6a56">DT 1.6</a></li><li>\(\sigma\)-negative <a href="#B2d4d26fc">DT 2.11</a></li><li>\(\sigma\)-positive <a href="#B4af04285">DT 2.10</a></li><li>\(\sigma_r\)-positive <a href="#B4a0f3d5a">DT 2.9</a></li><li>sign <a href="#B025d02be">DT 1.8</a></li><li>step of the scan <a href="#Bbdb1ff4b">DT 1.7</a></li><li>the set of Artin's braid relations <a href="#Bcb9bc4f2">DT 1.27</a></li><li>word by which \(l\) replaces \(\lambda\) <a href="#B24de1fec">DT 1.4</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

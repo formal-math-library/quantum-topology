@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Casson.Heegaard.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Casson.Heegaard.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Casson/Heegaard/Statements.lean">Lean file</a></p><section id="Casson.heegaard_formula"><h2>Casson's formula for the Casson invariant through Heegaard splittings</h2><p class="lean">statement <code>Casson.heegaard_formula</code></p><p><b>The Casson invariant via Heegaard splittings</b> (Akbulut–McCarthy).  Let <code>M</code> be an oriented integral homology 3-sphere.  There is an integer <code>n</code> with the following two properties.</p><p>First, a Casson invariant exists, and <code>n</code> is twice the Casson invariant of <code>M</code>: <code>2 * lam M = n</code> for every Casson invariant <code>lam</code>.</p><p>Second, let <code>M</code> be the union of two handlebodies <code>H₁</code> and <code>H₂</code> of a genus <code>g</code> that meet in a Heegaard surface, oriented as the boundary of <code>H₂</code>, and let <code>x₀</code> be a base point on this surface <code>H₂ ∩ H₁</code>.  Write <code>R*(X)</code> for the irreducible locus of the <code>SU(2)</code>-representation space of the fundamental group of <code>X</code> at <code>x₀</code>.</p><ul><li>Restriction to the surface maps <code>R*(H₁)</code> and <code>R*(H₂)</code> into <code>R*(H₂ ∩ H₁)</code>: there are maps <code>r₁ : R*(H₁) → R*(H₂ ∩ H₁)</code> and <code>r₂ : R*(H₂) → R*(H₂ ∩ H₁)</code> sending each class to its restriction along the inclusion of the surface.</li><li><code>R*(H₁)</code> and <code>R*(H₂)</code> are smooth manifolds of dimension <code>3 g - 3</code>, and <code>R*(H₂ ∩ H₁)</code> is a smooth manifold of dimension <code>6 g - 6</code>: trace charts cover them (<a href="../d/Canon.SU2Rep.TraceCharts.html#SU2Rep.HasTraceCharts"><code>SU2Rep.HasTraceCharts</code></a>), and orientations, diffeomorphisms, transversality and intersection numbers are all taken for the smooth structure of these charts.</li><li>The images of <code>r₁</code> and <code>r₂</code> meet in a compact subset of <code>R*(H₂ ∩ H₁)</code>.</li><li>The three manifolds have orientations that follow Casson's conventions.</li><li>There is a compactly supported isotopy <code>ψ</code> of <code>R*(H₂ ∩ H₁)</code> such that <code>ψ 1 ∘ r₁</code> is transverse to <code>r₂</code>.</li><li>For all orientations following Casson's conventions and every such isotopy <code>ψ</code>, the product of <code>(-1) ^ g</code> and the intersection number of <code>ψ 1 ∘ r₁</code> and <code>r₂</code> in <code>R*(H₂ ∩ H₁)</code> is <code>n</code>.</li></ul><p>So this product depends neither on the isotopy nor on the Heegaard splitting, and the Casson invariant of <code>M</code> is half of it.</p><dl><dt>Convention</dt><dd>Σ, which the text writes as ∂H₁ and as ∂H₂, is oriented as ∂H₂. For Σ oriented as ∂H₁ the formula is false in even genus: a trivial handle keeps the intersection number, which is -2λ(M) in every genus.</dd><dt>Catalogue</dt><dd>qt-thm-newst-033</dd><dt>First proved or stated (we believe)</dt><dd>Casson (1985), MSRI lectures.</dd></dl><details><summary>Lean code <span class="count">57 lines</span></summary><pre><code>theorem heegaard_formula
+    (M : Type) [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (o : Manifold.Orientation (𝓡 3) M) (hM : Manifold3.IsIntegralHomologySphere (𝓡 3) M) :
+    ∃ n : ℤ,
+      (∃ lam : ∀ (N : Type) [TopologicalSpace N] [T2Space N]
+            [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N],
+            Manifold.Orientation (𝓡 3) N → Manifold3.IsIntegralHomologySphere (𝓡 3) N → ℤ,
+          IsCassonInvariant lam) ∧
+      (∀ lam : ∀ (N : Type) [TopologicalSpace N] [T2Space N]
+            [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N],
+            Manifold.Orientation (𝓡 3) N → Manifold3.IsIntegralHomologySphere (𝓡 3) N → ℤ,
+          IsCassonInvariant lam → 2 * lam M o hM = n) ∧
+      ∀ (g : ℕ) (H₁ H₂ : Set M) (hs : Manifold3.IsHeegaardSplitting g H₂ H₁),
+        ∀ (x₀ : M) (hx₀ : x₀ ∈ H₂ ∩ H₁),
+        ∃ (r₁ : SU2Rep.irreducibleLocus (FundamentalGroup ↥H₁ ⟨x₀, hx₀.2⟩) →
+              SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩))
+          (r₂ : SU2Rep.irreducibleLocus (FundamentalGroup ↥H₂ ⟨x₀, hx₀.1⟩) →
+              SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩))
+          (_ : SU2Rep.HasTraceCharts (FundamentalGroup ↥H₁ ⟨x₀, hx₀.2⟩) (3 * g - 3))
+          (_ : SU2Rep.HasTraceCharts (FundamentalGroup ↥H₂ ⟨x₀, hx₀.1⟩) (3 * g - 3))
+          (_ : SU2Rep.HasTraceCharts (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩) (6 * g - 6)),
+          (∀ x, SU2Rep.RepSpace.IsRestriction (FundamentalGroup.map
+              ⟨Set.inclusion Set.inter_subset_right,
+                continuous_inclusion Set.inter_subset_right⟩ ⟨x₀, hx₀⟩) x.1 (r₁ x).1) ∧
+          (∀ x, SU2Rep.RepSpace.IsRestriction (FundamentalGroup.map
+              ⟨Set.inclusion Set.inter_subset_left,
+                continuous_inclusion Set.inter_subset_left⟩ ⟨x₀, hx₀⟩) x.1 (r₂ x).1) ∧
+          IsCompact (Set.range r₁ ∩ Set.range r₂) ∧
+            (∃ (o₁ : Manifold.Orientation (𝓡 (3 * g - 3))
+                (SU2Rep.irreducibleLocus (FundamentalGroup ↥H₁ ⟨x₀, hx₀.2⟩)))
+              (o₂ : Manifold.Orientation (𝓡 (3 * g - 3))
+                (SU2Rep.irreducibleLocus (FundamentalGroup ↥H₂ ⟨x₀, hx₀.1⟩)))
+              (oS : Manifold.Orientation (𝓡 (6 * g - 6))
+                (SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩))),
+              IsCassonOrientation g o H₂ H₁ x₀ hx₀ hs o₂ o₁ oS) ∧
+            (∃ ψ : ℝ → SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩)
+                  ≃ₘ⟮𝓡 (6 * g - 6), 𝓡 (6 * g - 6)⟯
+                  SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩),
+                Manifold.IsCompactlySupportedIsotopy (𝓡 (6 * g - 6)) ψ ∧
+                  Manifold.Transverse (𝓡 (3 * g - 3)) (𝓡 (3 * g - 3)) (𝓡 (6 * g - 6))
+                    (ψ 1 ∘ r₁) r₂) ∧
+            ∀ (o₁ : Manifold.Orientation (𝓡 (3 * g - 3))
+                (SU2Rep.irreducibleLocus (FundamentalGroup ↥H₁ ⟨x₀, hx₀.2⟩)))
+              (o₂ : Manifold.Orientation (𝓡 (3 * g - 3))
+                (SU2Rep.irreducibleLocus (FundamentalGroup ↥H₂ ⟨x₀, hx₀.1⟩)))
+              (oS : Manifold.Orientation (𝓡 (6 * g - 6))
+                (SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩))),
+              IsCassonOrientation g o H₂ H₁ x₀ hx₀ hs o₂ o₁ oS →
+              ∀ ψ : ℝ → SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩)
+                  ≃ₘ⟮𝓡 (6 * g - 6), 𝓡 (6 * g - 6)⟯
+                  SU2Rep.irreducibleLocus (FundamentalGroup ↥(H₂ ∩ H₁) ⟨x₀, hx₀⟩),
+                Manifold.IsCompactlySupportedIsotopy (𝓡 (6 * g - 6)) ψ →
+                Manifold.Transverse (𝓡 (3 * g - 3)) (𝓡 (3 * g - 3)) (𝓡 (6 * g - 6))
+                  (ψ 1 ∘ r₁) r₂ →
+                (-1) ^ g * Manifold.intersectionNumber o₁ o₂ oS (ψ 1 ∘ r₁) r₂ = n :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let M be a Hausdorff smooth 3-manifold with an orientation o (<a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation"><code>Manifold.Orientation</code></a>). Assume M is an integral homology sphere (<a href="../d/Canon.Manifold3.HomologySphere.html#Manifold3.IsIntegralHomologySphere"><code>Manifold3.IsIntegralHomologySphere</code></a>).</p><p>The theorem asserts that there is an integer n, depending only on this data, with the following properties. A Casson invariant exists (<a href="../d/Canon.Casson.Basic.html#Casson.IsCassonInvariant"><code>Casson.IsCassonInvariant</code></a>). Every Casson invariant lam satisfies 2 lam(M) = n.</p><p>Further, take any natural number g, any subsets H₁ and H₂ of M forming a genus g Heegaard splitting with H₂ listed first (<a href="../d/Canon.Manifold3.Heegaard.html#Manifold3.IsHeegaardSplitting"><code>Manifold3.IsHeegaardSplitting</code></a>), and any base point x₀ in S = H₂ ∩ H₁. Write R*(X) for <a href="../d/Canon.SU2Rep.RepSpace.html#SU2Rep.irreducibleLocus"><code>SU2Rep.irreducibleLocus</code></a> of the fundamental group of X at x₀. Then:</p><p>There are maps r₁ from R*(H₁) to R*(S) and r₂ from R*(H₂) to R*(S). They send each class to its restriction along the inclusion of S (<a href="../d/Canon.SU2Rep.RepSpace.html#SU2Rep.RepSpace.IsRestriction"><code>SU2Rep.RepSpace.IsRestriction</code></a>).</p><p>R*(H₁) and R*(H₂) have trace charts of dimension 3g - 3, and R*(S) has trace charts of dimension 6g - 6 (<a href="../d/Canon.SU2Rep.TraceCharts.html#SU2Rep.HasTraceCharts"><code>SU2Rep.HasTraceCharts</code></a>). These give the smooth structures used below.</p><p>The intersection of the images of r₁ and r₂ is compact.</p><p>The three loci admit orientations satisfying <a href="../d/Canon.Casson.Heegaard.html#Casson.IsCassonOrientation"><code>Casson.IsCassonOrientation</code></a>, taken for the ordered pair H₂, H₁.</p><p>Some compactly supported isotopy ψ of R*(S) (<a href="../d/Canon.Manifold.CompactIsotopy.html#Manifold.IsCompactlySupportedIsotopy"><code>Manifold.IsCompactlySupportedIsotopy</code></a>) makes ψ<sub>1</sub> ∘ r₁ transverse to r₂ (<a href="../d/Canon.Manifold.Intersection.html#Manifold.Transverse"><code>Manifold.Transverse</code></a>).</p><p>For all such orientations and all such ψ, (-1)<sup>g</sup> times the intersection number of ψ<sub>1</sub> ∘ r₁ with r₂, in that order, equals n (<a href="../d/Canon.Manifold.Intersection.html#Manifold.intersectionNumber"><code>Manifold.intersectionNumber</code></a>).</p><p>The genus is not required to be at least 2. Subtraction is truncated at zero, so all three dimensions are 0 when g is 0 or 1. Uniqueness of r₁ and r₂ is not asserted.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/casson-invariant.html">Casson invariant of integral homology 3-spheres</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FiniteTypeFoundations.JacobiCategory.Category</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FiniteTypeFoundations.JacobiCategory.Category</h1><p class="quiet">1 declaration. <a href="../../library/Canon/FiniteTypeFoundations/JacobiCategory/Category.lean">Lean file</a></p><section id="FiniteTypeFoundations.TsACat.monoidalCategory"><h2>monoidal structure on the category of top-substantial Jacobi diagrams</h2><p class="lean">definition <code>FiniteTypeFoundations.TsACat.monoidalCategory</code></p><p>The strict monoidal structure of <code>ᵗˢA</code>: the tensor product is the sum on objects and the disjoint union, after the colours of the second factor are shifted, on morphisms; the unit is <code>0</code>, and the associator and the unitors are the identity maps along the equalities of natural numbers.</p><dl><dt>See more</dt><dd><a href="../s/chm-functorial-lmo-invariant.html">Cheptea, Habiro, Massuyeau (2007)</a> p.21</dd></dl><pre><code>abbrev monoidalCategory : MonoidalCategory (TsACat k) :=
+  MonoidalCategory.ofTensorHom (C := TsAObj k)
+    (id_tensorHom_id := fun a b =&gt; TsA.id_tensor_id a.genus b.genus)
+    (id_tensorHom := fun _ _ _ _ =&gt; rfl)
+    (tensorHom_id := fun _ _ =&gt; rfl)
+    (tensorHom_comp_tensorHom := fun f₁ f₂ g₁ g₂ =&gt; TsA.tensor_comp g₁ g₂ f₁ f₂)
+    (associator_naturality := fun {a₁ b₁ c₁ a₂ b₂ c₂} f₁ f₂ f₃ =&gt;
+      comp_eqToHom_eq (TsAObj.ext (Nat.add_assoc _ _ _)) (TsAObj.ext (Nat.add_assoc _ _ _)) _ _
+        (TsA.recolour_tensor_tensor f₁ f₂ f₃))
+    (leftUnitor_naturality := fun f =&gt;
+      comp_eqToHom_eq (TsAObj.ext (Nat.zero_add _)) (TsAObj.ext (Nat.zero_add _)) _ _
+        (TsA.recolour_id_zero_tensor f))
+    (rightUnitor_naturality := fun f =&gt;
+      comp_eqToHom_eq (TsAObj.ext (Nat.add_zero _)) (TsAObj.ext (Nat.add_zero _)) _ _
+        (TsA.recolour_tensor_id_zero f))
+    (pentagon := fun a b c d =&gt; by
+      simp only [← id_tensor_eqToHom, ← eqToHom_tensor_id, MonoidalCategoryStruct.associator,
+        eqToIso.hom, eqToHom_trans])
+    (triangle := fun a b =&gt; by
+      simp only [← id_tensor_eqToHom, ← eqToHom_tensor_id, MonoidalCategoryStruct.associator,
+        MonoidalCategoryStruct.leftUnitor, MonoidalCategoryStruct.rightUnitor,
+        eqToIso.hom, eqToHom_trans])</code></pre><details><summary>In English</summary><p>Let <code>k</code> be a commutative ring equipped with a <code>ℚ</code>-algebra structure. This defines a monoidal category structure on <code>TsACat k</code>, with the operations given by <code>monoidalStruct</code>. The tensor product of objects <code>a</code> and <code>b</code> is the object whose genus is the sum of the genera of <code>a</code> and <code>b</code>. The tensor product of morphisms <code>x</code> and <code>y</code> is <code>TsA.tensor x y</code>. Whiskering a morphism on the left or right by an object is tensoring it on that side with the identity <code>TsA.id</code> at the genus of that object. The unit object is the object of genus 0. The associator and the left and right unitors are the isomorphisms given by <code>eqToIso</code> from equalities of objects. These equalities come respectively from associativity of addition of natural numbers, from 0 + n = n, and from n + 0 = n, applied to the genera.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

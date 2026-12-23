@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.LinkPoly.FoamEvaluation.Resolution</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.LinkPoly.FoamEvaluation.Resolution</h1><p class="quiet">1 declaration. <a href="../../library/Canon/LinkPoly/FoamEvaluation/Resolution.lean">Lean file</a></p><section id="GlFoam.DrawnDiagram.resolution"><h2>plane web resolving a drawn diagram at a chosen state</h2><p class="lean">definition <code>GlFoam.DrawnDiagram.resolution</code></p><p>The web of a choice of resolutions: the segments in no crossing keep their colours, and each crossing is replaced inside its quadrilateral by the ladder with lower rung <code>max (0, b - a) + r</code>, rungs and uprights of thickness <code>0</code> being left out.  For two strands of colour <code>1</code> the choice <code>0</code> gives the oriented smoothing and <code>1</code> the web with a middle edge of thickness <code>2</code>.</p><dl><dt>See more</dt><dd><a href="../s/khovanov-rozansky-matrix-factorizations-i.html">Khovanov, Rozansky (2008)</a> p.104; Murakami, Ohtsuki, Yamada, Homfly polynomial via an invariant of colored plane graphs, §5</dd><dt>Convention</dt><dd>with both strands pointing up the lower rung runs from right to left and the upper one from left to right; segments are numbered by the diagram.</dd></dl><details><summary>Lean code <span class="count">45 lines</span></summary><pre><code>noncomputable def resolution (r : D.State) : PlaneWeb where
+  numEdges := (D.present r).card
+  tail i := D.pieceTail (D.pieceAt r i)
+  head i := D.pieceHead (D.pieceAt r i)
+  thickness i := D.pieceThickness r (D.pieceAt r i)
+  thickness_pos i := Nat.pos_of_ne_zero (D.pieceThickness_pieceAt r i)
+  tail_ne_head i := D.pieceTail_ne_pieceHead _
+  meet i j h := D.piece_meet r (fun e =&gt; h (D.pieceAt_injective r e))
+    (D.pieceThickness_pieceAt r i) (D.pieceThickness_pieceAt r j)
+  flow p := by
+    classical
+    have e : ∀ f : D.Piece → ℝ × ℝ,
+        ∑ i ∈ Finset.univ.filter (fun i =&gt; f (D.pieceAt r i) = p),
+          D.pieceThickness r (D.pieceAt r i) = D.endWeight r f id p := by
+      intro f
+      rw [Finset.sum_filter,
+        D.sum_pieceAt r fun x =&gt; if f x = p then D.pieceThickness r x else 0]
+      exact Finset.sum_congr rfl fun x _ =&gt; by split_ifs &lt;;&gt; simp_all
+    convert (e D.pieceHead).trans ((D.piece_flow r p).1.trans (e D.pieceTail).symm) using 2
+  degree p hp := by
+    classical
+    have e : ∀ f : D.Piece → ℝ × ℝ,
+        (∑ i, if f (D.pieceAt r i) = p then 1 else 0) =
+          D.endWeight r f (fun n =&gt; min n 1) p := by
+      intro f
+      rw [D.sum_pieceAt r fun x =&gt; if f x = p then 1 else 0]
+      refine Finset.sum_congr rfl fun x _ =&gt; ?_
+      by_cases h : D.pieceThickness r x = 0
+      · simp [h]
+      · simp [h, Nat.min_eq_right (Nat.one_le_iff_ne_zero.2 h)]
+    have hc : (Finset.univ.filter fun i =&gt;
+        D.pieceTail (D.pieceAt r i) = p ∨ D.pieceHead (D.pieceAt r i) = p).card =
+        D.endWeight r D.pieceHead (fun n =&gt; min n 1) p +
+          D.endWeight r D.pieceTail (fun n =&gt; min n 1) p := by
+      rw [← e, ← e, ← Finset.sum_add_distrib, Finset.card_filter]
+      refine Finset.sum_congr rfl fun i _ =&gt; ?_
+      have := D.pieceTail_ne_pieceHead (D.pieceAt r i)
+      split_ifs &lt;;&gt; simp_all
+    have hne : (Finset.univ.filter fun i =&gt;
+        D.pieceTail (D.pieceAt r i) = p ∨ D.pieceHead (D.pieceAt r i) = p).card ≠ 0 := by
+      rcases hp with ⟨i, hi⟩ | ⟨i, hi⟩ &lt;;&gt; refine Finset.card_ne_zero.2 ⟨i, ?_⟩ &lt;;&gt; simp [hi]
+    have hm := (D.piece_flow r p).2
+    rw [← hc] at hm
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hm ⊢
+    convert hm.resolve_left hne using 3</code></pre></details><details><summary>In English</summary><p>Let D be a <code>DrawnDiagram</code> and let r be a state of D. At each crossing c, write a for the colour of <code>leftStrand</code> and b for the colour of <code>rightStrand</code>; the state r chooses a natural number r(c) with 0 ≤ r(c) ≤ min(a, b). The definition gives a <code>PlaneWeb</code>, built as follows. The candidate pieces are the segments of D together with eight ladder segments for each crossing. A segment of D has thickness equal to its colour if it satisfies <code>IsPlain</code>, meaning that it is neither the over segment nor the under segment of any crossing, and thickness 0 otherwise. The i-th ladder segment at a crossing c runs from the point of <code>node</code> at c with index <code>ladderSource</code> i to the point with index <code>ladderTarget</code> i. Its thickness is the value of <code>ladderLabel</code> at a, b, s and i, where s = max(0, b - a) + r(c). The edges of the web are exactly the candidate pieces of nonzero thickness, each with its own tail, head and thickness. They are numbered in increasing order of <code>pieceNumber</code>, which lists the segments of D first and then the ladder segments crossing by crossing.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.LinkPoly.FoamEvaluation.ColouredInvariant.html#GlFoam.DrawnDiagram.colouredMOYInvariant">Coloured MOY state sum of a drawn coloured diagram (a definition, not a theorem)</a> <code>GlFoam.DrawnDiagram.colouredMOYInvariant</code></li><li><a href="../d/Canon.LinkPoly.FoamEvaluation.Complex.html#GlFoam.DrawnDiagram.Chain">The chain module in homological degree i of the diagram's resolution cube</a> <code>GlFoam.DrawnDiagram.Chain</code></li></ul></details><details><summary>Pinnacles above <span class="count">2</span></summary><ul><li><a href="../p/mww-skein-lasagna.html">Morrison–Walker–Wedrich skein lasagna modules from Khovanov–Rozansky homology</a></li><li><a href="../p/foam-evaluation-robert-wagner.html">Robert–Wagner foam evaluation and gl<sub>N</sub> link homology</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

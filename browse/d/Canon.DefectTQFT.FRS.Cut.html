@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DefectTQFT.FRS.Cut</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DefectTQFT.FRS.Cut</h1><p class="quiet">4 declarations. <a href="../../library/Canon/DefectTQFT/FRS/Cut.lean">Lean file</a></p><section id="DefectTQFT.FRS.IsCircleCollar"><h2>Oriented collar (annular neighbourhood) of an embedded circle in the interior of a world sheet</h2><p class="lean">definition <code>DefectTQFT.FRS.IsCircleCollar</code></p><p>The map <code>f</code> of space embeds the annulus <code>|z| &lt; ε</code> of the unit sphere, oriented by the outward normal, into the inside of the oriented surface <code>X</code>, preserving orientation, and the equator goes to a circle without insertions.</p><dl><dt>See more</dt><dd><a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.18; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.20; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.19</dd><dt>Convention</dt><dd>smooth collars; no insertion lies on the circle that is cut, else cutting has no meaning; the sphere has the outward orientation, as all 2-orientations here are opposite to the source's; only <code>0 &lt; ε &lt; 1</code>.</dd></dl><pre><code>structure IsCircleCollar (X : WorldSheet k A) (f : ℝ × ℝ × ℝ → X.carrier) (ε : ℝ) : Prop where
+  /-- The width is admissible. -/
+  width : 0 &lt; ε ∧ ε &lt; 1
+  /-- The map is smooth near the annulus. -/
+  contMDiffOn : ∃ O, IsOpen O ∧ equatorialAnnulus ε ⊆ O ∧
+    ContMDiffOn 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) ∞ f O
+  /-- It is injective on the annulus. -/
+  injOn : InjOn f (equatorialAnnulus ε)
+  /-- It preserves orientation. -/
+  positive : ∀ p ∈ equatorialAnnulus ε, ∀ v w : ℝ × ℝ × ℝ,
+    p.1 * v.1 + p.2.1 * v.2.1 + p.2.2 * v.2.2 = 0 →
+    p.1 * w.1 + p.2.1 * w.2.1 + p.2.2 * w.2.2 = 0 → 0 &lt; det3 p v w →
+      IsPositivePair X.orientation (f p) (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) f p v)
+        (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) f p w)
+  /-- The annulus is inside. -/
+  interior : f '' equatorialAnnulus ε ⊆ (𝓡∂ 2).interior X.carrier
+  /-- The circle avoids the insertions. -/
+  bulk_notMem : ∀ b, X.bulkPt b ∉ f '' equator</code></pre><details><summary>In English</summary><p>Setting and helpers are as in the CircleCut entry. equatorialAnnulus ε is the set of points of the unit sphere in ℝ³ with |z| &lt; ε. Arguments: a world sheet X, a function f : ℝ³ → carrier X, and a real ε. IsCircleCollar X f ε is a proposition. It holds when all of the following hold: - (width) 0 &lt; ε &lt; 1. - (contMDiffOn) There is an open O ⊆ ℝ³ containing equatorialAnnulus ε on which f is C<sup>∞</sup> (model on ℝ³ itself into the half-plane model).</p><ul><li>(injOn) f is injective on equatorialAnnulus ε. - (positive) For every p in the annulus and all v, w in ℝ³ with p·v = 0, p·w = 0 and det3(p,v,w) &gt; 0, the pair (d f<sub>p</sub> v, d f<sub>p</sub> w) is a positive pair (IsPositivePair, as unfolded above) for X's orientation at f p. Here d f<sub>p</sub> is the unrestricted manifold derivative at p.</li><li>(interior) f maps the annulus into the manifold interior of X. - (bulk_notMem) No bulk insertion point of X lies in f(equator). What is not required: - f need not be a homeomorphism onto an open subset, only injective and smooth. - Nothing is said about f outside the annulus. - Boundary insertions are not mentioned explicitly.</li></ul></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The source lets one cut a world sheet along the image of any injective continuous map of a thin band around the equator of the sphere. The library demands in addition that the map be smooth, land in the interior and preserve orientation. A compiled example (the round sphere with reversed orientation, radial projection, width 1/2) meets the source's requirement but is rejected by the library, so the library's notion of a cutting collar is strictly narrower.</p></li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.DefectTQFT.FRS.Factorisation.Statements.html#DefectTQFT.FRS.factorisation_correlator">Bulk and boundary factorisation of world-sheet correlators</a> <code>DefectTQFT.FRS.factorisation_correlator</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/frs-tft-rcft-correlators.html">Fuchs–Runkel–Schweigert TFT construction of rational CFT correlators</a></li></ul></details></section><section id="DefectTQFT.FRS.CircleCut"><h2>Cutting a world sheet along an embedded circle and capping the two sides with discs that carry new bulk fields (a data structure).</h2><p class="lean">definition <code>DefectTQFT.FRS.CircleCut</code></p><p>A world sheet cut along the circle <code>f (equator)</code>: what is left of <code>X</code>, with the upper cap <code>z &gt; -ε</code> of the sphere glued where <code>f</code> has <code>z &lt; 0</code> and the lower cap where it has <code>z &gt; 0</code>.  The decoration of <code>X</code> is kept; the north pole carries the field <code>φ</code> with germ <code>-∂x</code>, the south pole <code>φ&#x27;</code> with germ <code>∂x</code>.  Here <code>f</code> is a collar of the circle.</p><dl><dt>See more</dt><dd><a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.19; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.18; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.11</dd><dt>Convention</dt><dd>p.11 orients <code>S²</code> by the inward normal; all 2-orientations here are reversed (<a href="../d/Canon.DefectTQFT.FRS.WorldSheet.html#DefectTQFT.FRS.WorldSheet"><code>WorldSheet</code></a>), so the caps take the outward one, as the collar does; quotient given by maps of its pieces; germs up to scale; oriented sheets; any labels, <code>i&#x27;</code>, <code>j&#x27;</code> being the source's <code>ī</code>, <code>j̄</code>.</dd></dl><details><summary>Lean code <span class="count">68 lines</span></summary><pre><code>structure CircleCut (X : WorldSheet k A) (f : ℝ × ℝ × ℝ → X.carrier) (ε : ℝ) (i j i' j' : C)
+    (φ : bulkFields k A i j) (φ' : bulkFields k A i' j') where
+  /-- The map that is cut along is a collar of the circle, of width `ε`. -/
+  collar : IsCircleCollar X f ε
+  /-- The cut world sheet. -/
+  sheet : WorldSheet k A
+  /-- The map of what is left of `X`. -/
+  rest : X.carrier → sheet.carrier
+  /-- The maps of the two caps. -/
+  cap : Bool → ℝ × ℝ × ℝ → sheet.carrier
+  /-- The rest is embedded with its orientation. -/
+  rest_smooth : ∀ x ∉ f '' equator, ContMDiffAt (𝓡∂ 2) (𝓡∂ 2) ∞ rest x ∧
+    X.orientation.PreservesAt sheet.orientation rest x ∧
+    (rest x ∈ (𝓡∂ 2).boundary sheet.carrier ↔ x ∈ (𝓡∂ 2).boundary X.carrier)
+  /-- The rest is embedded injectively. -/
+  rest_injOn : InjOn rest (f '' equator)ᶜ
+  /-- The caps are smooth. -/
+  cap_smooth : ∀ b, ∃ O, IsOpen O ∧ sphereCap ε b ⊆ O ∧
+    ContMDiffOn 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) ∞ (cap b) O
+  /-- The caps preserve orientation and lie inside. -/
+  cap_positive : ∀ b, ∀ p ∈ sphereCap ε b, cap b p ∈ (𝓡∂ 2).interior sheet.carrier ∧
+    ∀ v w : ℝ × ℝ × ℝ, p.1 * v.1 + p.2.1 * v.2.1 + p.2.2 * v.2.2 = 0 →
+      p.1 * w.1 + p.2.1 * w.2.1 + p.2.2 * w.2.2 = 0 → 0 &lt; det3 p v w →
+        IsPositivePair sheet.orientation (cap b p)
+          (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) (cap b) p v)
+          (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) (cap b) p w)
+  /-- The caps are injective and disjoint from each other. -/
+  cap_injective : ∀ b c p q, p ∈ sphereCap ε b → q ∈ sphereCap ε c → cap b p = cap c q →
+    b = c ∧ p = q
+  /-- A cap meets the rest exactly in its half of the annulus, through `f`. -/
+  overlap : ∀ x ∉ f '' equator, ∀ b, ∀ p ∈ sphereCap ε b,
+    rest x = cap b p ↔ side b * p.2.2 &lt; 0 ∧ x = f p
+  /-- The pieces cover the sheet. -/
+  cover : ∀ y, (∃ x ∉ f '' equator, rest x = y) ∨ ∃ b, ∃ p ∈ sphereCap ε b, cap b p = y
+  /-- The bulk insertions are the old ones and two new ones. -/
+  bulkEquiv : X.Bulk ⊕ Bool ≃ sheet.Bulk
+  /-- The boundary insertions are the old ones. -/
+  bdryEquiv : X.Bdry ≃ sheet.Bdry
+  /-- The old bulk insertions are kept. -/
+  bulk_old : ∀ b, sheet.bulkPt (bulkEquiv (Sum.inl b)) = rest (X.bulkPt b) ∧
+    (∃ c &gt; (0 : ℝ), tangentCoord (sheet.bulkVec (bulkEquiv (Sum.inl b))) =
+      c • tangentCoord (mfderiv (𝓡∂ 2) (𝓡∂ 2) rest (X.bulkPt b) (X.bulkVec b))) ∧
+    sheet.bulkLeft (bulkEquiv (Sum.inl b)) = X.bulkLeft b ∧
+    sheet.bulkRight (bulkEquiv (Sum.inl b)) = X.bulkRight b ∧
+    Arrow.mk (sheet.bulkField (bulkEquiv (Sum.inl b))) = Arrow.mk (X.bulkField b)
+  /-- The new insertions are at the poles. -/
+  bulk_new : ∀ b, sheet.bulkPt (bulkEquiv (Sum.inr b)) = cap b (pole b) ∧
+    (∃ c &gt; (0 : ℝ), tangentCoord (sheet.bulkVec (bulkEquiv (Sum.inr b))) =
+      c • tangentCoord (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓡∂ 2) (cap b) (pole b)
+        (-side b, (0 : ℝ), (0 : ℝ))))
+  /-- The upper pole carries `φ`. -/
+  upper_field : sheet.bulkLeft (bulkEquiv (Sum.inr true)) = i ∧
+    sheet.bulkRight (bulkEquiv (Sum.inr true)) = j ∧
+    Arrow.mk (sheet.bulkField (bulkEquiv (Sum.inr true))) = Arrow.mk φ.1
+  /-- The lower pole carries `φ'`. -/
+  lower_field : sheet.bulkLeft (bulkEquiv (Sum.inr false)) = i' ∧
+    sheet.bulkRight (bulkEquiv (Sum.inr false)) = j' ∧
+    Arrow.mk (sheet.bulkField (bulkEquiv (Sum.inr false))) = Arrow.mk φ'.1
+  /-- The old boundary insertions are kept. -/
+  bdry_old : ∀ b, sheet.bdryPt (bdryEquiv b) = rest (X.bdryPt b) ∧
+    (∃ c &gt; (0 : ℝ), tangentCoord (sheet.bdryVec (bdryEquiv b)) =
+      c • tangentCoord (mfderiv (𝓡∂ 2) (𝓡∂ 2) rest (X.bdryPt b) (X.bdryVec b))) ∧
+    sheet.bdryColour (bdryEquiv b) = X.bdryColour b ∧
+    sheet.bdrySource (bdryEquiv b) = X.bdrySource b ∧
+    sheet.bdryTarget (bdryEquiv b) = X.bdryTarget b ∧
+    Arrow.mk (sheet.bdryField (bdryEquiv b)) = Arrow.mk (X.bdryField b)
+  /-- The boundary keeps its modules. -/
+  segment_old : ∀ x y, rest x.1 = y.1 → sheet.segmentLabel y = X.segmentLabel x</code></pre></details><details><summary>In English</summary><p>Setting. Fix the following: a semiring k; a category C that is preadditive, k-linear, monoidal, monoidal preadditive, monoidal k-linear and braided (these are all instance arguments); an object A of C with a monoid-object structure (<code>MonObj</code>). The explicit arguments are: X, a <code>WorldSheet k A</code>; a map f from ℝ×ℝ×ℝ to the carrier of X; a real number ε; objects i, j, i', j' of C; φ, an element of <code>bulkFields k A i j</code>, that is, a morphism (i⊗A)⊗j → A lying in that k-submodule; φ', an element of <code>bulkFields k A i&#x27; j&#x27;</code>. The carrier of a world sheet gets its topology and its charted-space structure over the 2-dimensional Euclidean half space from the corresponding fields of the world sheet. Its manifold structure also comes from the world sheet. Smoothness is taken with respect to the half-space model 𝓡∂2. Points of ℝ×ℝ×ℝ are written p = (p1, p2, p3). The helpers mean the following. The round sphere is {p1²+p2²+p3² = 1}. The equator is the set of points of the round sphere with p3 = 0. side(true) = 1 and side(false) = −1. sphereCap(ε, b) is the set of points p of the round sphere with −ε &lt; side(b)·p3. So for b = true it is p3 &gt; −ε, and for b = false it is p3 &lt; ε. pole(true) = (0,0,1) and pole(false) = (0,0,−1). det3(a, b, c) is the usual 3×3 determinant with rows a, b, c, that is, a·(b×c). tangentCoord reads a tangent vector of the surface as the element of ℝ² that it is by definition. Scalar multiples of it are the usual ones in ℝ². IsPositivePair(o, p, u, v) means the following. There is a basis of the tangent space at p, indexed by Fin(finrank ℝ²), which is Fin 2, whose two vectors are u then v. The orientation of that basis equals the value of the orientation o at p. In other words, (u, v) is a basis that is positively oriented for o. "Derivative" below means the manifold derivative <code>mfderiv</code>. Where the map is not differentiable, that derivative is 0 by convention. CircleCut X f ε i j i' j' φ φ' is a type, not a proposition. An element consists of the following fields. (collar) A proof of <code>IsCircleCollar X f ε</code>. (sheet) A world sheet <code>sheet</code> over k and A. (rest) A map rest from the carrier of X to the carrier of sheet. (cap) A map cap : Bool × ℝ³ → carrier of sheet, written cap<sub>b</sub>. (rest_smooth) Let x be any point not in f(equator). Then rest is C<sup>∞</sup> at x (smoothness order ∞, not analytic). Rest preserves the orientations of X and sheet at x, in the sense of <a href="../d/Canon.Manifold.Orientation.html#Manifold.Orientation.PreservesAt"><code>Manifold.Orientation.PreservesAt</code></a>. Also, rest(x) lies in the manifold boundary of sheet if and only if x lies in the manifold boundary of X. (rest_injOn) rest is injective on the complement of f(equator). (cap_smooth) For each b there is an open set O ⊆ ℝ³ that contains sphereCap(ε, b) and on which cap<sub>b</sub> is C<sup>∞</sup>. Here ℝ³ has its trivial model. (cap_positive) Take each b and each p in sphereCap(ε, b). Then cap<sub>b</sub>(p) lies in the manifold interior of sheet. Moreover, take any v, w in ℝ³ that are both orthogonal to p (p·v = 0 and p·w = 0) with det3(p, v, w) &gt; 0. Then the images of v and w under the derivative of cap<sub>b</sub> at p form a positive pair for sheet's orientation at cap<sub>b</sub>(p). (cap_injective) Let p be in sphereCap(ε, b) and q in sphereCap(ε, c). If cap<sub>b</sub>(p) = cap<sub>c</sub>(q), then b = c and p = q. (overlap) Take any x not in f(equator), any b, and any p in sphereCap(ε, b). Then rest(x) = cap<sub>b</sub>(p) holds if and only if both side(b)·p3 &lt; 0 and x = f(p). (cover) Every point y of sheet is either rest(x) for some x not in f(equator), or cap<sub>b</sub>(p) for some b and some p in sphereCap(ε, b). (bulkEquiv) A bijection from Bulk(X) ⊔ Bool to Bulk(sheet). (bdryEquiv) A bijection from Bdry(X) to Bdry(sheet). (bulk_old) For each old bulk index b, write b' for the image of (inl b). Then the bulk point of b' equals rest(bulkPt<sub>X</sub> b). There is a real c &gt; 0 such that the bulk vector of b' equals c times the derivative of rest at bulkPt<sub>X</sub> b applied to bulkVec<sub>X</sub> b. The left labels agree, and the right labels agree. The bulk fields agree as objects of the arrow category (<code>Arrow.mk</code>): same source, same target, same morphism. (bulk_new) For each b in Bool, the bulk point of the image of (inr b) is cap<sub>b</sub>(pole b). Its bulk vector is a positive multiple of the derivative of cap<sub>b</sub> at pole(b) applied to (−side b, 0, 0). That vector is (−1,0,0) for b = true and (1,0,0) for b = false. (upper_field) The new index inr true has left label i and right label j, and its bulk field equals φ as an arrow. (lower_field) The new index inr false has left label i', right label j', and field φ'. (bdry_old) For each b in Bdry(X), write b' = bdryEquiv(b). Then the boundary point of b' is rest(bdryPt<sub>X</sub> b). Its boundary vector is a positive multiple of the derivative of rest at bdryPt<sub>X</sub> b applied to bdryVec<sub>X</sub> b. Colour, source and target agree, and the boundary field agrees as an arrow. (segment_old) Let x be a boundary point of X that is not a marked boundary point, and let y be a boundary point of sheet that is not a marked boundary point. If rest(x) = y, then segmentLabel of y in sheet equals segmentLabel of x in X. What is not required. There is no condition at all on rest on f(equator). Rest is not required to be continuous there, and rest and the caps are not required to glue smoothly. Sheet is not required to be a quotient or a homeomorphic reassembly, beyond cover, overlap and the injectivity conditions. Sheet is not unique; the structure is data. segment_old does not exclude points of f(equator). The range of ε is constrained only through <code>IsCircleCollar</code>.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>Cutting a world sheet along a circle is defined in the library only when the circle comes with a smooth, orientation-preserving band around it, while the source allows any injective continuous band. For the compiled example (the round sphere with reversed orientation and the radial map, width 1/2) the source's cut exists but the library has no cut at all, because its first requirement is such a band. The same cut sheet can be obtained by first reflecting the band, so the loss is one of parametrisation.</p></li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.DefectTQFT.FRS.Factorisation.Statements.html#DefectTQFT.FRS.factorisation_correlator">Bulk and boundary factorisation of world-sheet correlators</a> <code>DefectTQFT.FRS.factorisation_correlator</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/frs-tft-rcft-correlators.html">Fuchs–Runkel–Schweigert TFT construction of rational CFT correlators</a></li></ul></details></section><section id="DefectTQFT.FRS.IsIntervalCollar"><h2>Oriented collar (strip neighbourhood) of an embedded interval ending on the boundary of a world sheet, with prescribed boundary labels at its ends</h2><p class="lean">definition <code>DefectTQFT.FRS.IsIntervalCollar</code></p><p>The map <code>f</code> of the plane embeds the strip <code>|y| &lt; ε</code> of the unit disc, oriented clockwise, into the oriented surface <code>X</code>, preserving orientation and sending exactly the points of the circle to the boundary, and the chord <code>y = 0</code> goes to an interval without insertions whose end at <code>x = -1</code> is on a segment labelled <code>M</code> and whose end at <code>x = 1</code> is on one labelled <code>N</code>.</p><dl><dt>See more</dt><dd><a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.15; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.14; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.16</dd><dt>Convention</dt><dd>smooth collars; no insertion lies on the interval that is cut, else cutting has no meaning; the disc is oriented clockwise, as all 2-orientations here are opposite to the source's; only <code>0 &lt; ε &lt; 1</code>.</dd></dl><pre><code>structure IsIntervalCollar (X : WorldSheet k A) (f : ℝ × ℝ → X.carrier) (ε : ℝ)
+    (M N : Mod C A) : Prop where
+  /-- The width is admissible. -/
+  width : 0 &lt; ε ∧ ε &lt; 1
+  /-- The map is smooth on the strip. -/
+  contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) (𝓡∂ 2) ∞ f (discStrip ε)
+  /-- It is injective on the strip. -/
+  injOn : InjOn f (discStrip ε)
+  /-- The clockwise orientation goes to that of the surface. -/
+  positive : ∀ p ∈ discStrip ε, ∀ v w : ℝ × ℝ, v.1 * w.2 - v.2 * w.1 &lt; 0 →
+    IsPositivePair X.orientation (f p)
+      (mfderivWithin 𝓘(ℝ, ℝ × ℝ) (𝓡∂ 2) f (discStrip ε) p v)
+      (mfderivWithin 𝓘(ℝ, ℝ × ℝ) (𝓡∂ 2) f (discStrip ε) p w)
+  /-- The points of the circle are those that go to the boundary. -/
+  boundary : ∀ p ∈ discStrip ε, f p ∈ (𝓡∂ 2).boundary X.carrier ↔ p.1 ^ 2 + p.2 ^ 2 = 1
+  /-- The interval avoids the bulk insertions. -/
+  bulk_notMem : ∀ b, X.bulkPt b ∉ f '' chord
+  /-- The interval avoids the boundary insertions. -/
+  bdry_notMem : ∀ b, X.bdryPt b ∉ f '' chord
+  /-- The left end is on a segment labelled `M`. -/
+  left_label : ∀ x, x.1 = f (-1, 0) → X.segmentLabel x = M
+  /-- The right end is on a segment labelled `N`. -/
+  right_label : ∀ x, x.1 = f (1, 0) → X.segmentLabel x = N</code></pre><details><summary>In English</summary><p>Setting and helpers are as in the IntervalCut entry. discStrip ε is the set of points of the closed unit disc in ℝ² with |y| &lt; ε. Arguments: a world sheet X, a function f : ℝ² → carrier X, a real ε, and modules M, N in <code>CategoryTheory.Mod</code> C A. IsIntervalCollar X f ε M N is a proposition. It holds when all of the following hold: - (width) 0 &lt; ε &lt; 1. - (contMDiffOn) f is C<sup>∞</sup> on the set discStrip ε (smoothness within the set). - (injOn) f is injective on discStrip ε. - (positive) For every p in the strip and all v, w in ℝ² with v₁w₂ − v₂w₁ &lt; 0 (negatively oriented for the standard orientation of ℝ²), the pair (d<sub>S</sub> f<sub>p</sub> v, d<sub>S</sub> f<sub>p</sub> w) with S = discStrip ε is a positive pair for X's orientation at f p.</p><ul><li>(boundary) For p in the strip, f p lies on the manifold boundary of X iff p₁²+p₂² = 1.</li><li>(bulk_notMem) No bulk insertion point of X lies in f(chord). - (bdry_notMem) No boundary insertion point of X lies in f(chord). - (left_label) Every point x of ∂X minus the boundary insertion points with x = f(−1,0) has segmentLabel M.</li><li>(right_label) Every such x with x = f(1,0) has segmentLabel N. What is not required: - f need not be an open embedding. - Nothing is said about f off the strip. - The positivity condition concerns pairs that are negative in the standard orientation of ℝ², so f is orientation-reversing relative to that standard orientation.</li></ul></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.DefectTQFT.FRS.Factorisation.Statements.html#DefectTQFT.FRS.factorisation_correlator">Bulk and boundary factorisation of world-sheet correlators</a> <code>DefectTQFT.FRS.factorisation_correlator</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/frs-tft-rcft-correlators.html">Fuchs–Runkel–Schweigert TFT construction of rational CFT correlators</a></li></ul></details></section><section id="DefectTQFT.FRS.IntervalCut"><h2>Cutting a world sheet along an embedded interval between boundary segments and capping the two sides with half-discs that carry new boundary fields (a data structure).</h2><p class="lean">definition <code>DefectTQFT.FRS.IntervalCut</code></p><p>A world sheet cut along the interval <code>f (chord)</code>: what is left of <code>X</code>, with the upper cap <code>y &gt; -ε</code> of the disc glued where <code>f</code> has <code>y &lt; 0</code> and the lower cap where it has <code>y &gt; 0</code>.  The decoration of <code>X</code> is kept; <code>(0, 1)</code> carries the field <code>ψ : M ⊗ U ⟶ N</code>, <code>(0, -1)</code> the field <code>ψ&#x27; : N ⊗ U&#x27; ⟶ M</code>, both with germs along the boundary orientation.  Here <code>f</code> is a collar of the interval.</p><dl><dt>See more</dt><dd><a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.15; <a href="../s/ffrs-tft-construction-rcft.html">Fjelstad, Fuchs, Runkel, Schweigert (2005)</a> p.14</dd><dt>Convention</dt><dd>the oriented case, as <a href="../d/Canon.DefectTQFT.FRS.WorldSheet.html#DefectTQFT.FRS.WorldSheet"><code>WorldSheet</code></a>; all 2-orientations are reversed, so the disc is clockwise; quotient given by maps of its pieces; germs up to positive multiples; labels are any objects, the source's <code>U&#x27;</code> being <code>k̄</code> for <code>U = k</code>.</dd></dl><details><summary>Lean code <span class="count">68 lines</span></summary><pre><code>structure IntervalCut (X : WorldSheet k A) (f : ℝ × ℝ → X.carrier) (ε : ℝ) (M N : Mod C A)
+    (U U' : C) (ψ : boundaryFields k M N U) (ψ' : boundaryFields k N M U') where
+  /-- The map that is cut along is a collar of the interval, of width `ε`. -/
+  collar : IsIntervalCollar X f ε M N
+  /-- The cut world sheet. -/
+  sheet : WorldSheet k A
+  /-- The map of what is left of `X`. -/
+  rest : X.carrier → sheet.carrier
+  /-- The maps of the two half-discs. -/
+  cap : Bool → ℝ × ℝ → sheet.carrier
+  /-- The rest is embedded with its orientation. -/
+  rest_smooth : ∀ x ∉ f '' chord, ContMDiffAt (𝓡∂ 2) (𝓡∂ 2) ∞ rest x ∧
+    X.orientation.PreservesAt sheet.orientation rest x ∧
+    (rest x ∈ (𝓡∂ 2).boundary sheet.carrier ↔ x ∈ (𝓡∂ 2).boundary X.carrier)
+  /-- The rest is embedded injectively. -/
+  rest_injOn : InjOn rest (f '' chord)ᶜ
+  /-- The half-discs are smooth. -/
+  cap_smooth : ∀ b, ContMDiffOn 𝓘(ℝ, ℝ × ℝ) (𝓡∂ 2) ∞ (cap b) (discCap ε b)
+  /-- The half-discs preserve orientation and send the circle to the boundary. -/
+  cap_positive : ∀ b, ∀ p ∈ discCap ε b,
+    (cap b p ∈ (𝓡∂ 2).boundary sheet.carrier ↔ p.1 ^ 2 + p.2 ^ 2 = 1) ∧
+    ∀ v w : ℝ × ℝ, v.1 * w.2 - v.2 * w.1 &lt; 0 → IsPositivePair sheet.orientation (cap b p)
+      (mfderivWithin 𝓘(ℝ, ℝ × ℝ) (𝓡∂ 2) (cap b) (discCap ε b) p v)
+      (mfderivWithin 𝓘(ℝ, ℝ × ℝ) (𝓡∂ 2) (cap b) (discCap ε b) p w)
+  /-- The half-discs are injective and disjoint from each other. -/
+  cap_injective : ∀ b c p q, p ∈ discCap ε b → q ∈ discCap ε c → cap b p = cap c q →
+    b = c ∧ p = q
+  /-- A half-disc meets the rest exactly in its half of the strip, through `f`. -/
+  overlap : ∀ x ∉ f '' chord, ∀ b, ∀ p ∈ discCap ε b,
+    rest x = cap b p ↔ side b * p.2 &lt; 0 ∧ x = f p
+  /-- The pieces cover the sheet. -/
+  cover : ∀ y, (∃ x ∉ f '' chord, rest x = y) ∨ ∃ b, ∃ p ∈ discCap ε b, cap b p = y
+  /-- The bulk insertions are the old ones. -/
+  bulkEquiv : X.Bulk ≃ sheet.Bulk
+  /-- The boundary insertions are the old ones and two new ones. -/
+  bdryEquiv : X.Bdry ⊕ Bool ≃ sheet.Bdry
+  /-- The old bulk insertions are kept. -/
+  bulk_old : ∀ b, sheet.bulkPt (bulkEquiv b) = rest (X.bulkPt b) ∧
+    (∃ c &gt; (0 : ℝ), tangentCoord (sheet.bulkVec (bulkEquiv b)) =
+      c • tangentCoord (mfderiv (𝓡∂ 2) (𝓡∂ 2) rest (X.bulkPt b) (X.bulkVec b))) ∧
+    sheet.bulkLeft (bulkEquiv b) = X.bulkLeft b ∧
+    sheet.bulkRight (bulkEquiv b) = X.bulkRight b ∧
+    Arrow.mk (sheet.bulkField (bulkEquiv b)) = Arrow.mk (X.bulkField b)
+  /-- The old boundary insertions are kept. -/
+  bdry_old : ∀ b, sheet.bdryPt (bdryEquiv (Sum.inl b)) = rest (X.bdryPt b) ∧
+    (∃ c &gt; (0 : ℝ), tangentCoord (sheet.bdryVec (bdryEquiv (Sum.inl b))) =
+      c • tangentCoord (mfderiv (𝓡∂ 2) (𝓡∂ 2) rest (X.bdryPt b) (X.bdryVec b))) ∧
+    sheet.bdryColour (bdryEquiv (Sum.inl b)) = X.bdryColour b ∧
+    sheet.bdrySource (bdryEquiv (Sum.inl b)) = X.bdrySource b ∧
+    sheet.bdryTarget (bdryEquiv (Sum.inl b)) = X.bdryTarget b ∧
+    Arrow.mk (sheet.bdryField (bdryEquiv (Sum.inl b))) = Arrow.mk (X.bdryField b)
+  /-- The new insertions are at `(0, ±1)`, their germs positive on the boundary. -/
+  bdry_new : ∀ b, sheet.bdryPt (bdryEquiv (Sum.inr b)) = cap b (0, side b) ∧
+    IsBoundaryPositive sheet.orientation (sheet.bdryPt (bdryEquiv (Sum.inr b)))
+      (sheet.bdryVec (bdryEquiv (Sum.inr b)))
+  /-- The upper insertion carries `ψ`. -/
+  upper_field : sheet.bdryColour (bdryEquiv (Sum.inr true)) = U ∧
+    sheet.bdrySource (bdryEquiv (Sum.inr true)) = M ∧
+    sheet.bdryTarget (bdryEquiv (Sum.inr true)) = N ∧
+    Arrow.mk (sheet.bdryField (bdryEquiv (Sum.inr true))) = Arrow.mk ψ.1
+  /-- The lower insertion carries `ψ'`. -/
+  lower_field : sheet.bdryColour (bdryEquiv (Sum.inr false)) = U' ∧
+    sheet.bdrySource (bdryEquiv (Sum.inr false)) = N ∧
+    sheet.bdryTarget (bdryEquiv (Sum.inr false)) = M ∧
+    Arrow.mk (sheet.bdryField (bdryEquiv (Sum.inr false))) = Arrow.mk ψ'.1
+  /-- The old boundary keeps its modules. -/
+  segment_old : ∀ x y, x.1 ∉ f '' chord → rest x.1 = y.1 →
+    sheet.segmentLabel y = X.segmentLabel x</code></pre></details><details><summary>In English</summary><p>Setting. The same k, C and A as above, with the same instance arguments. The explicit arguments are: X, a <code>WorldSheet k A</code>; a map f from ℝ² to the carrier of X; a real number ε; M and N, A-modules in C (<code>Mod C A</code>); objects U and U' of C; ψ, an element of <code>boundaryFields k M N U</code>, that is, a morphism M⊗U → N in that submodule; ψ', an element of <code>boundaryFields k N M U&#x27;</code>. The carriers have their topology and charted structure from the world sheet. Points of ℝ² are written p = (p1, p2). The helpers mean the following. unitDisc is the closed disc {p1²+p2² ≤ 1}. chord is the set of points of the disc with p2 = 0, that is, [−1,1]×{0}. side(true) = 1 and side(false) = −1. discCap(ε, b) is the set of points of the disc with −ε &lt; side(b)·p2. IsPositivePair and tangentCoord are as described for CircleCut: a positively oriented basis (u, v), and the identification of a tangent vector with ℝ². IntervalCut X f ε M N U U' ψ ψ' is a type. An element consists of the following fields. (collar) A proof of <code>IsIntervalCollar X f ε M N</code>. (sheet) A world sheet <code>sheet</code>. (rest) A map rest from the carrier of X to the carrier of sheet. (cap) A map cap : Bool × ℝ² → sheet, written cap<sub>b</sub>. (rest_smooth) Let x be any point not in f(chord). Then rest is C<sup>∞</sup> at x, rest preserves orientation at x (<code>PreservesAt</code>), and rest(x) is in the boundary of sheet if and only if x is in the boundary of X. (rest_injOn) rest is injective on the complement of f(chord). (cap_smooth) Each cap<sub>b</sub> is C<sup>∞</sup> on the set discCap(ε, b), in the relative sense. This is not a condition on an open neighbourhood. (cap_positive) Take each b and each p in discCap(ε, b). Then cap<sub>b</sub>(p) lies in the manifold boundary of sheet if and only if p1²+p2² = 1. Moreover, take any v, w in ℝ² with v1·w2 − v2·w1 &lt; 0, that is, (v, w) is negatively oriented for the standard orientation of ℝ². Then the images of v and w under the derivative of cap<sub>b</sub> within discCap(ε, b) at p form a positive pair for sheet's orientation. So cap<sub>b</sub> reverses the standard orientation of ℝ². If cap<sub>b</sub> is not differentiable there, the derivative is taken as 0. (cap_injective) Let p be in discCap(ε, b) and q in discCap(ε, c). If cap<sub>b</sub>(p) = cap<sub>c</sub>(q), then b = c and p = q. (overlap) Take any x not in f(chord), any b, and any p in discCap(ε, b). Then rest(x) = cap<sub>b</sub>(p) holds if and only if side(b)·p2 &lt; 0 and x = f(p). (cover) Every point of sheet is either rest(x) for some x not in f(chord), or cap<sub>b</sub>(p) for some b and some p in discCap(ε, b). (bulkEquiv) A bijection from Bulk(X) to Bulk(sheet). (bdryEquiv) A bijection from Bdry(X) ⊔ Bool to Bdry(sheet). (bulk_old) For each b in Bulk(X), the bulk point of bulkEquiv(b) is rest(bulkPt<sub>X</sub> b). Its vector is a positive multiple of the derivative of rest applied to bulkVec<sub>X</sub> b. The left and right labels agree, and the field agrees as an arrow. (bdry_old) For each b in Bdry(X), the image of (inl b) has boundary point rest(bdryPt<sub>X</sub> b). Its vector is a positive multiple of the derivative of rest applied to bdryVec<sub>X</sub> b. Colour, source and target agree, and the field agrees as an arrow. (bdry_new) For each b in Bool, the boundary point of the image of (inr b) is cap<sub>b</sub>(0, side b). That is (0,1) for true and (0,−1) for false. The boundary vector there is <code>IsBoundaryPositive</code> for sheet's orientation at that point. (upper_field) The new index inr true has colour U, source M, target N, and field equal to ψ as an arrow. (lower_field) The new index inr false has colour U', source N, target M, and field ψ'. (segment_old) Let x be an unmarked boundary point of X that is not in f(chord), and let y be an unmarked boundary point of sheet. If rest(x) = y, then their segment labels agree. What is not required. There is no condition on rest on f(chord). The caps are not required to glue smoothly with rest. New boundary vectors are tied to the caps only by <code>IsBoundaryPositive</code>; they are not tied to a derivative of cap. Segment labels near the new boundary points are constrained only by the world-sheet axioms of sheet. The cap orientation convention is the negative one stated above. The structure is data, not a proposition.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.DefectTQFT.FRS.Factorisation.Statements.html#DefectTQFT.FRS.factorisation_correlator">Bulk and boundary factorisation of world-sheet correlators</a> <code>DefectTQFT.FRS.factorisation_correlator</code></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/frs-tft-rcft-correlators.html">Fuchs–Runkel–Schweigert TFT construction of rational CFT correlators</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

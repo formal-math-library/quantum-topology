@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.TensorCat.SurfaceDefects.DomainWalls.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.TensorCat.SurfaceDefects.DomainWalls.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/TensorCat/SurfaceDefects/DomainWalls/Statements.lean">Lean file</a></p><section id="TensorCat.domainWalls_classified"><h2>classification of domain walls between reshetikhin–turaev theories of local modules</h2><p class="lean">statement <code>TensorCat.domainWalls_classified</code></p><p><b>Surface defects between Reshetikhin–Turaev theories and Frobenius algebras.</b> Witt equivalent modular categories over <code>ℂ</code> are, up to ribbon equivalence, local modules of two haploid commutative Δ-separable symmetric Frobenius algebras <code>A</code>, <code>B</code> of one modular fusion category <code>E</code>.  For such algebras:</p><ul><li>the local modules are modular, with the twist of <code>E</code>, and <code>A</code>–<code>B</code>-bimodules form an indecomposable multifusion category <code>M</code> with pivotal structure from <code>E</code>;</li><li><code>E</code> has Reshetikhin–Turaev theories, and in the defect theory that generalised orbifolds make of each of them the regions labelled <code>A</code> and <code>B</code> carry the theories of the local modules, and the states of a sphere around a point between two lines on walls, which label this point, are the maps between the bimodules of these lines;</li><li>the labels of walls are the Δ-separable symmetric Frobenius algebras of <code>M</code>, which are semisimple, by an equivalence of bicategories, and two walls are isomorphic in the defect theory, through lines between them and points that cancel, exactly if their algebras are Morita equivalent;</li><li>every component <code>W</code> of <code>M</code> gives a ribbon Witt trivialisation of the local modules;</li><li>right modules and inclusion are equivalences i)–iv) of the bicategories of semisimple, and of Δ-separable symmetric Frobenius, algebras and of module categories, commuting on the nose with the forgetful maps; iv) keeps product and coproduct and composes unit and counit with the projection and the inclusion of <code>U</code>; right modules over an algebra of the second kind have the left trace of the underlying morphisms as module trace;</li><li>hence walls up to isomorphism correspond one-to-one to finite semisimple <code>W</code>-module categories that admit a module trace, up to equivalence, nonzero walls to nonzero categories, and indecomposable ones to indecomposable ones.</li></ul><dl><dt>Convention</dt><dd>walls and lines are given by their labels, as the source takes them from defect theory; lines compose by the tensor product over the algebra between; module categories are in <code>E</code>'s universe; zero algebras and categories are objects too; a region's theory is the orbifold by the datum of its label.</dd><dt>Catalogue</dt><dd>qt-thm-w-surface-defects-between-reshetikhinturaev-theori</dd><dt>First proved or stated (we believe)</dt><dd>Davydov, Müger, Nikshych, Ostrik (2013), The Witt group of non-degenerate braided fusion categories [Witt equivalent categories as local modules; preprint 2010]; Fuchs, Schweigert, Valentino (2012), Bicategories for boundary conditions and for surface defects in 3-d TFT [proposed the description of domain walls]; Koppen, Mulevicius, Runkel, Schweigert (2021), Domain walls between 3d phases of Reshetikhin-Turaev TQFTs [form given here].</dd></dl><details><summary>Lean code <span class="count">92 lines</span></summary><pre><code>theorem domainWalls_classified :
+    (∀ C D : LinearRibbonCat.{u, 0} ℂ, IsRibbonWittEquivalent ℂ C.twist D.twist →
+      DefectTQFT.AreLocalModulePair ℂ C.twist D.twist) ∧
+    ∀ K : LinearRibbonCat.{u, 0} ℂ,
+      let E := K.Obj
+      let θ : 𝟭 E ≅ 𝟭 E := K.twist
+      ∀ (hE : IsModular ℂ θ) (A B : E) [FrobeniusObj A] [FrobeniusObj B] [IsCommMonObj A]
+        [IsCommMonObj B] (hA : IsPhaseAlgebra ℂ θ hE.1.2.1 A) (hB : IsPhaseAlgebra ℂ θ hE.1.2.1 B),
+      letI : PivotalCategoryB E := twistPivotal θ hE.1.2.1
+      let LA := LocalMod A
+      let LB := LocalMod B
+      ∃ (_ : IsIdempotentComplete E) (_ : HasCoequalizers E)
+        (_ : ∀ X : E, PreservesColimits (tensorLeft X))
+        (_ : ∀ X : E, PreservesColimits (tensorRight X))
+        (_ : RightRigidCategory LA) (_ : RightRigidCategory LB)
+        (θA : 𝟭 LA ≅ 𝟭 LA) (θB : 𝟭 LB ≅ 𝟭 LB),
+        (((∀ N : LA, (θA.hom.app N).1 = θ.hom.app N.X) ∧
+          ∀ N : LB, (θB.hom.app N).1 = θ.hom.app N.X) ∧
+        IsModular ℂ θA ∧ IsModular ℂ θB) ∧
+        let M := BimodulesOverPair hA.2.comul_mul hB.2.comul_mul
+        ∃ (_ : RightRigidCategory M) (p : PivotalCategoryB M) (_ : HasCoequalizers M)
+          (_ : ∀ X : M, PreservesColimits (tensorLeft X))
+          (_ : ∀ X : M, PreservesColimits (tensorRight X)),
+          let AlgM := SymmetricFrobeniusAlgebra M
+          let Wall := WallLabel A B
+          let alg : Wall → Mon E := fun Φ =&gt; .mk (WallLabel.algebra Φ).obj
+          let Lab : Wall → AlgM → Prop := fun Φ Ψ =&gt;
+            letI := Ψ.frobenius
+            WallLabel.algebra Φ = BimodulesOverPair.underlyingAlgebra _ _ Ψ.obj
+          ((∃ r : ℂ, Nonempty (RTTheory ℂ θ r)) ∧ ∀ {r : ℂ} (Z : RTTheory ℂ θ r),
+            (∃ (s : ℂ) (Z' : RTTheory ℂ θA s)
+              (O : OrbifoldRTTheory (commutativeDatum hE.1 A hA.2) Z),
+              O.IsMonoidallyIsomorphic Z') ∧
+            (∃ (s : ℂ) (Z' : RTTheory ℂ θB s)
+              (O : OrbifoldRTTheory (commutativeDatum hE.1 B hB.2) Z),
+              O.IsMonoidallyIsomorphic Z') ∧
+            ∀ (Φ Φ' : Wall) (X Y : Bimod (alg Φ) (alg Φ')),
+              (WallLabel.sphereStates Z X Y : Set (X.X ⟶ Y.X)) = Set.range Bimod.Hom.hom) ∧
+          (IsUnderlyingPivotal p ∧
+            IsIndecomposableMultifusion ℂ M ∧ ∃ (U : M) (_ : Retract U (𝟙_ M)), Simple U) ∧
+          ((∃ v : Pseudofunctor Wall (FrobeniusAlgebraBicat M),
+            IsBicategoryEquivalence v ∧ ∀ Φ : Wall, Lab Φ (v.obj Φ)) ∧
+          (∀ Ψ : AlgM, ∃ Φ : Wall, Lab Φ Ψ) ∧
+          (∀ {r : ℂ} (Z : RTTheory ℂ θ r) (Φ Φ' : Wall) (Ψ Ψ' : AlgM),
+            Lab Φ Ψ → Lab Φ' Ψ' →
+              (AreIsomorphicWalls Z Φ Φ' ↔
+                Nonempty (Bicategory.Equivalence (B := FrobeniusAlgebraBicat M) Ψ Ψ'))) ∧
+          ∀ Ψ : AlgM, letI := Ψ.frobenius; IsSemisimple (RightMod Ψ.obj)) ∧
+          ∀ {U : M} (R : Retract U (𝟙_ M)) [Simple U],
+            let e := R.r ≫ R.i
+            let W := (componentSubcategory e e).FullSubcategory
+            ∃ (_ : MonoidalPreadditive W) (_ : MonoidalLinear ℂ W) (_ : RigidCategory W)
+              (_ : PivotalCategoryB W)
+              (_ : ∀ X : W, PreservesColimits (tensorLeft X))
+              (_ : ∀ X : W, PreservesColimits (tensorRight X)),
+              let AlgW := SymmetricFrobeniusAlgebra W
+              let Mods := fun F : AlgW =&gt; letI := F.frobenius; RightMod F.obj
+              let Tr := TracedModuleCategory.{0, 0, u} ℂ W
+              let Cat := fun N : Tr =&gt; N.toLinearModuleCat.carrier
+              (IsRestrictedPivotal R ∧ DefectTQFT.IsRibbonWittTrivialisation ℂ θA θB W) ∧
+              (∀ F : AlgW, ∃ Θ : ModuleTrace ℂ W (Mods F), ∀ (N : Mods F) (f : N ⟶ N),
+                  Θ.tr N f • 𝟙 (𝟙_ W) = PivotalCategoryB.leftTrace f.1) ∧
+              (∃ (i : Pseudofunctor (SemisimpleAlgebraBicat W)
+                    (ModuleCategoryBicat.{0, 0, u} ℂ W))
+                  (ii : Pseudofunctor (SemisimpleAlgebraBicat W) (SemisimpleAlgebraBicat M))
+                  (iii : Pseudofunctor (FrobeniusAlgebraBicat W)
+                    (TracedModuleCategoryBicat.{0, 0, u} ℂ W))
+                  (iv : Pseudofunctor (FrobeniusAlgebraBicat W) (FrobeniusAlgebraBicat M)),
+                (IsBicategoryEquivalence i ∧ IsBicategoryEquivalence ii ∧
+                IsBicategoryEquivalence iii ∧ IsBicategoryEquivalence iv ∧
+                IsRestriction i (rightModules (C := W) ℂ) ∧ IsRestriction ii (includedAlgebras R) ∧
+                IsRestriction iii (rightModules (C := W) ℂ) ∧
+                IsRestriction iv (includedAlgebras R)) ∧
+              ((∀ F : AlgW, letI := F.frobenius
+                letI : FrobeniusObj (iv.obj F).obj := (iv.obj F).frobenius
+                HEq Δ[(iv.obj F).obj] Δ[F.obj].hom ∧ HEq ε[(iv.obj F).obj] (ε[F.obj].hom ≫ R.i)) ∧
+              ∀ F F' : AlgW,
+                Nonempty (Bicategory.Equivalence (B := FrobeniusAlgebraBicat W) F F') ↔
+                  IsModuleEquivalent ℂ W (Mods F) (Mods F')) ∧
+              let Fits : Wall → Tr → Prop :=
+                fun Φ N =&gt; ∃ (Ψ : AlgM) (F : AlgW),
+                  Lab Φ Ψ ∧
+                  Nonempty (Bicategory.Equivalence (B := FrobeniusAlgebraBicat M) Ψ (iv.obj F)) ∧
+                  IsModuleEquivalent ℂ W (Cat N) (Mods F)
+              (∀ Φ, ∃ N, Fits Φ N) ∧ (∀ N, ∃ Φ, Fits Φ N) ∧
+              ∀ Φ Φ' N N', Fits Φ N → Fits Φ' N' →
+                (∀ {r : ℂ} (Z : RTTheory ℂ θ r),
+                  AreIsomorphicWalls Z Φ Φ' ↔ IsModuleEquivalent ℂ W (Cat N) (Cat N')) ∧
+                (¬ IsZero (alg Φ).X ↔ ∃ m : Cat N, ¬ IsZero m) ∧
+                (WallLabel.IsIndecomposable Φ ↔
+                  IsIndecomposableModuleCategory W (Cat N))) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>The statement has two parts. First, let C and D be linear ribbon categories over the complex numbers, in the sense of <code>LinearRibbonCat</code>. If their twists satisfy <code>IsRibbonWittEquivalent</code>, then they satisfy <code>AreLocalModulePair</code>. Second, let E be the underlying category of any such linear ribbon category, with twist θ, and assume that θ satisfies <code>IsModular</code>. Let A and B be commutative Frobenius algebras in E that both satisfy <code>IsPhaseAlgebra</code>. Give E the pivotal structure <code>twistPivotal</code> defined by θ. Then all of the following hold. E is idempotent complete and has coequalizers. Tensoring with any object of E on either side preserves colimits. The categories LA and LB of local modules over A and B have right rigid structures and automorphisms θA and θB of their identity functors. The components of θA and θB have the corresponding components of θ as underlying morphisms. Both θA and θB satisfy <code>IsModular</code>. Let M be the category <code>BimodulesOverPair</code> for A and B. M has a right rigid structure, a pivotal structure p and coequalizers, and tensoring with any object of M on either side preserves colimits. These structures can be chosen so that all the claims below hold. A wall means an object of <code>WallLabel A B</code>. An algebra Ψ in <code>SymmetricFrobeniusAlgebra M</code> is said to match a wall Φ if the algebra of Φ equals the underlying algebra of Ψ. Claims on field theories: For some complex number r there is an <code>RTTheory</code> for θ with parameter r. Let Z be any <code>RTTheory</code> for θ, with any parameter. Some <code>OrbifoldRTTheory</code> of Z by the <code>commutativeDatum</code> of A is monoidally isomorphic to an <code>RTTheory</code> for θA with some parameter. The same holds for B and θB. For any two walls and any two bimodules X and Y over the algebras of these walls, the set <code>WallLabel.sphereStates Z X Y</code> is exactly the set of underlying morphisms of bimodule maps from X to Y. Claims on M: The pivotal structure p satisfies <code>IsUnderlyingPivotal</code>. M is an indecomposable multifusion category over the complex numbers. The unit of M has a simple retract. Claims on walls: There is a pseudofunctor from walls to <code>FrobeniusAlgebraBicat M</code> that is an equivalence of bicategories and sends each wall to an algebra matching it. Every algebra in <code>SymmetricFrobeniusAlgebra M</code> matches some wall. For every <code>RTTheory</code> Z for θ, two walls satisfy <code>AreIsomorphicWalls Z</code> if and only if algebras matching them are equivalent in <code>FrobeniusAlgebraBicat M</code>. The right modules over each algebra in <code>SymmetricFrobeniusAlgebra M</code> form a semisimple category. Claims on components: Let U be any simple object of M with a retract R exhibiting it as a retract of the unit. Let e be the endomorphism of the unit given by the projection to U followed by the inclusion of U. Let W be the full subcategory <code>componentSubcategory e e</code>. Then W has monoidal preadditive, monoidal linear, rigid and pivotal structures, and tensoring with any object of W on either side preserves colimits. These structures can be chosen so that the remaining claims hold. They satisfy <code>IsRestrictedPivotal R</code>, and W satisfies <code>IsRibbonWittTrivialisation</code> for θA and θB. For each algebra F in <code>SymmetricFrobeniusAlgebra W</code>, the category of right F-modules has a module trace with the following property. The trace of any endomorphism f, times the identity of the unit of W, is the left trace of the underlying morphism of f. There are four pseudofunctors, each an equivalence of bicategories. The first goes from <code>SemisimpleAlgebraBicat W</code> to <code>ModuleCategoryBicat</code> over W. The second goes from <code>SemisimpleAlgebraBicat W</code> to <code>SemisimpleAlgebraBicat M</code>. The third goes from <code>FrobeniusAlgebraBicat W</code> to <code>TracedModuleCategoryBicat</code> over W. The fourth goes from <code>FrobeniusAlgebraBicat W</code> to <code>FrobeniusAlgebraBicat M</code>. The first and third are restrictions of <code>rightModules</code>, and the second and fourth are restrictions of <code>includedAlgebras R</code>, in the sense of <code>IsRestriction</code>. For each F, the comultiplication of its image under the fourth pseudofunctor is heterogeneously equal to the underlying morphism of the comultiplication of F. The counit of this image is heterogeneously equal to the underlying morphism of the counit of F followed by the inclusion of U into the unit. Two algebras F and F' are equivalent in <code>FrobeniusAlgebraBicat W</code> if and only if their categories of right modules are equivalent as W-module categories, in the sense of <code>IsModuleEquivalent</code>. Say that a wall Φ fits a <code>TracedModuleCategory</code> N over W if there are an algebra Ψ matching Φ and an algebra F in <code>SymmetricFrobeniusAlgebra W</code> with two properties. Ψ is equivalent in <code>FrobeniusAlgebraBicat M</code> to the image of F under the fourth pseudofunctor. The underlying module category of N is module equivalent to the right F-modules. Every wall fits some N, and every N is fitted by some wall. Suppose that Φ fits N and Φ' fits N'. Then, for every <code>RTTheory</code> Z for θ, Φ and Φ' satisfy <code>AreIsomorphicWalls Z</code> if and only if the underlying module categories of N and N' are module equivalent. The underlying object of the algebra of Φ is nonzero if and only if the underlying category of N has a nonzero object. Φ satisfies <code>WallLabel.IsIndecomposable</code> if and only if the underlying category of N is an indecomposable W-module category.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/rt-surface-defects.html">Surface defects in Reshetikhin–Turaev TQFTs</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

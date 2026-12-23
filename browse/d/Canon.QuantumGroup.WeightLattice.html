@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.QuantumGroup.WeightLattice</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.QuantumGroup.WeightLattice</h1><p class="quiet">1 declaration. <a href="../../library/Canon/QuantumGroup/WeightLattice.lean">Lean file</a></p><section id="QuantumGroup.Realization.weightLattice"><h2>weight lattice of a realization</h2><p class="lean">definition <code>QuantumGroup.Realization.weightLattice</code></p><p>The weight lattice <code>P</code> of a realization: the additive group of all linear forms <code>γ</code> on <code>h</code> whose value <code>γ (coroot i)</code> on every simple coroot is an integer.</p><dl><dt>See more</dt><dd><a href="../s/berenstein-zelevinsky-quantum-cluster.html">Berenstein, Zelevinsky (2005)</a> p.30</dd></dl><pre><code>def weightLattice (Rz : Realization C h) : AddSubgroup (Module.Dual ℂ h) where
+  carrier := {γ | ∀ i, ∃ n : ℤ, γ (Rz.coroot i) = n}
+  zero_mem' := fun _ =&gt; ⟨0, by simp⟩
+  add_mem' := by
+    rintro a b ha hb i
+    obtain ⟨m, hm⟩ := ha i
+    obtain ⟨n, hn⟩ := hb i
+    refine ⟨m + n, ?_⟩
+    rw [LinearMap.add_apply, Int.cast_add, ← hm, ← hn]
+  neg_mem' := by
+    rintro a ha i
+    obtain ⟨m, hm⟩ := ha i
+    refine ⟨-m, ?_⟩
+    rw [LinearMap.neg_apply, Int.cast_neg, ← hm]</code></pre><details><summary>In English</summary><p>Let <code>I</code> be a finite type, let <code>C</code> be a <a href="../d/Canon.RepresentationTheory.QuantumGroup.LusztigAlgebra.Datum.html#CartanDatum"><code>CartanDatum</code></a> on <code>I</code>, and let <code>h</code> be a complex vector space. Let <code>Rz</code> be a <code>Realization</code> of <code>C</code> on <code>h</code>. The weight lattice of <code>Rz</code> is an additive subgroup of the dual space of <code>h</code>, that is, of the space of complex-linear maps from <code>h</code> to the complex numbers. It consists of all linear forms γ on <code>h</code> such that, for every i in <code>I</code>, the value of γ on the coroot <code>Rz.coroot i</code> is an integer.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

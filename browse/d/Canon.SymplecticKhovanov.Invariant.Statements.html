@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.SymplecticKhovanov.Invariant.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.SymplecticKhovanov.Invariant.Statements</h1><p class="quiet">2 declarations. <a href="../../library/Canon/SymplecticKhovanov/Invariant/Statements.lean">Lean file</a></p><section id="SymplecticKhovanov.seidelSmith_isLinkInvariant"><h2>link invariance of symplectic Khovanov cohomology</h2><p class="lean">statement <code>SymplecticKhovanov.seidelSmith_isLinkInvariant</code></p><p><b>Seidel–Smith: symplectic Khovanov cohomology is an invariant of oriented links.</b> For <code>n ≥ 1</code> the regular values of the adjoint quotient on the slice are the configurations of <code>2n</code> distinct points with sum zero, and the fibres over them are smooth of dimension <code>2n</code>.  The slice has the Kähler form <code>-ddᶜψ</code> of an asymptotically homogeneous potential <code>ψ = slicePotential n φ</code>, any one with an exponent <code>α &gt; n</code>; there are such potentials for each <code>α &gt; n</code>.  Rescaled transport along loops of centred configurations gives every class of loops an exact symplectomorphism of the fibre, unique up to Hamiltonian isotopy, and is multiplicative; at increasing real points each braid has loops and each loop represents one braid.  There the nested matching has Lagrangians, which are compact, exact, diffeomorphic to a product of <code>n</code> two-spheres and Hamiltonian isotopic to each other, and every braid on <code>n</code> strands has data for its cohomology, whose second Lagrangian is isotopic to the monodromy image of the first, whose intersection points each have one degree, whose differential squares to zero and which have a cohomology over every commutative ring.  Braids whose closures are isotopic as oriented links, with any numbering of the components, have isomorphic cohomology in each degree, whatever the potentials and the data: over the field with two elements, where strips count without signs, and over every commutative ring.  The source states it for the integers, as an isomorphism of graded abelian groups.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-seidelsmith-symplectic-khovanov-cohomology-is-a</dd><dt>First proved or stated (we believe)</dt><dd>Seidel, Smith (2004), A link invariant from the symplectic geometry of nilpotent slices.</dd></dl><details><summary>Lean code <span class="count">77 lines</span></summary><pre><code>theorem seidelSmith_isLinkInvariant :
+    (∀ n : ℕ, 1 ≤ n →
+      (∀ μ : Fin (2 * n) → ℂ, ∑ k, μ k = 0 →
+        ((∀ y ∈ fibre n μ, Function.Surjective (fderiv ℂ (adjointQuotient n) y)) ↔
+          Function.Injective μ) ∧
+        (Function.Injective μ → (fibre n μ).Nonempty ∧
+          HigherBord.IsSubmanifold (4 * n) (fibre n μ) ∧
+          ∀ y ∈ fibre n μ,
+            Module.finrank ℂ
+              (LinearMap.ker (fderiv ℂ (adjointQuotient n) y).toLinearMap) = 2 * n)) ∧
+      (∀ c : Fin (2 * n - 1) → ℂ, ∃ μ : Fin (2 * n) → ℂ,
+        ∑ k, μ k = 0 ∧ adjointQuotient n ⁻¹' {c} = fibre n μ) ∧
+      (∀ α : ℝ, n &lt; α → ∃ φ, IsSlicePotential n α φ) ∧
+      ∀ (α : ℝ) (φ : ℕ → ℂ → ℝ), IsSlicePotential n α φ →
+      (∀ μ : Fin (2 * n) → ℂ, Function.Injective μ → ∑ k, μ k = 0 →
+        ∀ a, IsConfigurationOf μ a →
+        (∀ p : Path a a,
+          ∃ (γ : ℝ → Fin (2 * n) → ℂ) (q : Path a a) (Φ : Slice n → Slice n),
+            IsCentredLoop μ γ ∧ IsTraceOf γ q ∧ q.Homotopic p ∧
+              KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ s)) Φ) ∧
+        (∀ γ, IsCentredLoop μ γ →
+          ∃ Φ, KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ s)) Φ) ∧
+        (∀ (γ γ' : ℝ → Fin (2 * n) → ℂ) (p p' : Path a a) (Φ Φ' : Slice n → Slice n),
+          IsCentredLoop μ γ → IsCentredLoop μ γ' → IsTraceOf γ p → IsTraceOf γ' p' →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ s)) Φ →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ' s)) Φ' →
+          p.Homotopic p' →
+          AreHamiltonianIsotopicMaps (slicePotential n φ) (fibre n μ) Φ Φ') ∧
+        (∀ (γ γ' γ'' : ℝ → Fin (2 * n) → ℂ) (p p' p'' : Path a a)
+          (Φ Φ' Φ'' : Slice n → Slice n),
+          IsCentredLoop μ γ → IsCentredLoop μ γ' → IsCentredLoop μ γ'' →
+          IsTraceOf γ p → IsTraceOf γ' p' → IsTraceOf γ'' p'' →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ s)) Φ →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ' s)) Φ' →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ'' s)) Φ'' →
+          p''.Homotopic (p.trans p') →
+          AreHamiltonianIsotopicMaps (slicePotential n φ) (fibre n μ) (Φ' ∘ Φ) Φ'')) ∧
+      ∀ t : Fin (2 * n) → ℝ, StrictMono t → ∑ k, t k = 0 →
+        (∀ β : BraidGroup (2 * n), ∃ γ, IsBraidLoop t β γ) ∧
+        (∀ γ, IsCentredLoop (fun k =&gt; (t k : ℂ)) γ → ∃! β, IsBraidLoop t β γ) ∧
+        (∀ (β : BraidGroup (2 * n)) γ γ' Φ Φ', IsBraidLoop t β γ → IsBraidLoop t β γ' →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ s)) Φ →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ' s)) Φ' →
+          AreHamiltonianIsotopicMaps (slicePotential n φ) (fibre n fun k =&gt; (t k : ℂ)) Φ Φ') ∧
+        (∀ (β β' : BraidGroup (2 * n)) γ γ' γ'' Φ Φ' Φ'',
+          IsBraidLoop t β γ → IsBraidLoop t β' γ' → IsBraidLoop t (β * β') γ'' →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ s)) Φ →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ' s)) Φ' →
+          KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (γ'' s)) Φ'' →
+          AreHamiltonianIsotopicMaps (slicePotential n φ) (fibre n fun k =&gt; (t k : ℂ)) (Φ ∘ Φ')
+            Φ'') ∧
+        (∃ L, KahlerPotential.IsNestedMatchingLagrangian φ n t L) ∧
+        (∀ L, KahlerPotential.IsNestedMatchingLagrangian φ n t L →
+          IsCompactExactLagrangian (slicePotential n φ) (fibre n fun k =&gt; (t k : ℂ)) L ∧
+          IsSpherePower n L ∧
+          ∀ L', KahlerPotential.IsNestedMatchingLagrangian φ n t L' →
+            AreHamiltonianIsotopic (slicePotential n φ) (fibre n fun k =&gt; (t k : ℂ)) L L') ∧
+        ∀ β : BraidGroup n,
+          (∃ D : KahlerPotential.InvariantData φ n β, D.points = t) ∧
+          ∀ (D : KahlerPotential.InvariantData φ n β), D.points = t →
+            (∀ x, ∃! k, D.floer.HasDegree x k) ∧
+            D.floer.differential ∘ₗ D.floer.differential = 0 ∧
+            (∀ (R : Type) [CommRing R], ∃ V, D.IsCohomologyOver R V) ∧
+            ∀ Φ, KahlerPotential.IsMonodromy (slicePotential n φ) (fun s =&gt; fibre n (D.loop s)) Φ →
+              AreHamiltonianIsotopic (slicePotential n φ) (fibre n fun k =&gt; (t k : ℂ))
+                ((fun x =&gt; D.transport x (1 + D.rescaling)) '' D.lagrangian)
+                (Φ '' D.lagrangian)) ∧
+    ∀ (n n' : ℕ), 1 ≤ n → 1 ≤ n' → ∀ (α α' : ℝ) (φ φ' : ℕ → ℂ → ℝ),
+      IsSlicePotential n α φ → IsSlicePotential n' α' φ' →
+      ∀ (β : BraidGroup n) (β' : BraidGroup n') (m : ℕ)
+      (K K' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) m),
+      IsClosure β K → IsClosure β' K' → K.Equivalent K' →
+      ∀ (D : KahlerPotential.InvariantData φ n β) (D' : KahlerPotential.InvariantData φ' n' β')
+        (k : ℤ),
+        Nonempty (D.cohomology k ≃ₗ[ZMod 2] D'.cohomology k) ∧
+        ∀ (R : Type) [CommRing R] (V V' : ℤ → ModuleCat R),
+          D.IsCohomologyOver R V → D'.IsCohomologyOver R V' → Nonempty (V k ≃ₗ[R] V' k) := sorry</code></pre></details><details><summary>In English</summary><p>The theorem is a conjunction of two parts.</p><p>Part one holds for every natural number n ≥ 1 and makes the following claims.</p><ul><li class="n">(1) Let μ be a family of 2n complex numbers with sum zero. The complex derivative of <code>adjointQuotient n</code> is surjective at every point of <code>fibre n μ</code> if and only if μ is injective. If μ is injective, then <code>fibre n μ</code> is nonempty and is a submanifold in the sense of <code>HigherBord.IsSubmanifold (4 * n)</code>, and at each of its points the kernel of that derivative has complex dimension 2n.</li></ul><ul><li class="n">(2) For every family c of 2n - 1 complex numbers, there is a family μ of 2n complex numbers with sum zero such that the preimage of {c} under <code>adjointQuotient n</code> equals <code>fibre n μ</code>.</li></ul><ul><li class="n">(3) For every real α &gt; n there is a φ satisfying <code>IsSlicePotential n α φ</code>.</li></ul><ul><li class="n">(4) Let α be any real number and let φ be any family of real-valued functions on the complex numbers, indexed by the natural numbers, with <code>IsSlicePotential n α φ</code>. Below, monodromy means <a href="../d/Canon.SymplecticKhovanov.Invariant.KahlerPotential.Data.html#KahlerPotential.IsMonodromy"><code>KahlerPotential.IsMonodromy</code></a> for the potential <code>slicePotential n φ</code> and the family of fibres over the loop in question. Hamiltonian isotopy of maps and of subsets means <code>AreHamiltonianIsotopicMaps</code> and <code>AreHamiltonianIsotopic</code> for the same potential and the stated fibre. Then (4a) and (4b) hold.</li></ul><p>(4a) Let μ be an injective family of 2n complex numbers with sum zero, and let a satisfy <code>IsConfigurationOf μ a</code>.</p><ul><li>Every path p from a to a is homotopic to a path q that is the trace (<code>IsTraceOf</code>) of some centred loop γ at μ (<code>IsCentredLoop</code>) that has a monodromy map Φ.</li><li>Every centred loop at μ has a monodromy map.</li><li>If two centred loops at μ have traces that are homotopic paths from a to a, then any monodromy maps of the two loops are Hamiltonian isotopic on <code>fibre n μ</code>.</li><li>Suppose three centred loops γ, γ', γ'' at μ have traces p, p', p'' from a to a and monodromy maps Φ, Φ', Φ''. If p'' is homotopic to p followed by p', then Φ' ∘ Φ is Hamiltonian isotopic to Φ'' on <code>fibre n μ</code>.</li></ul><p>(4b) Let t be a strictly increasing family of 2n real numbers with sum zero, and consider the fibre over t, regarded as a family of complex numbers.</p><ul><li>Every braid β in <code>BraidGroup (2 * n)</code> has a loop γ with <code>IsBraidLoop t β γ</code>.</li><li>For every centred loop γ at t there is exactly one braid β with <code>IsBraidLoop t β γ</code>.</li><li>Any monodromy maps of any two loops for the same braid at t are Hamiltonian isotopic on the fibre over t.</li><li>If Φ, Φ', Φ'' are monodromy maps of loops at t for the braids β, β' and β * β' respectively, then Φ ∘ Φ' is Hamiltonian isotopic to Φ'' on the fibre over t.</li><li>There is a set L satisfying <code>KahlerPotential.IsNestedMatchingLagrangian φ n t L</code>.</li><li>Every such L is a compact exact Lagrangian in the fibre over t in the sense of <code>IsCompactExactLagrangian</code> for <code>slicePotential n φ</code>, and satisfies <code>IsSpherePower n L</code>. Any two such sets are Hamiltonian isotopic in that fibre.</li><li>For every braid β in <code>BraidGroup n</code>, there is a D in <code>KahlerPotential.InvariantData φ n β</code> whose points are t.</li><li>Every such D with points t has the following properties. Each x has exactly one k with <code>D.floer.HasDegree x k</code>. The differential <code>D.floer.differential</code> composed with itself is zero. For every commutative ring R in <code>Type</code> there is a V with <code>D.IsCohomologyOver R V</code>. For every monodromy map Φ of the loop <code>D.loop</code>, the image of <code>D.lagrangian</code> under the map sending x to <code>D.transport x (1 + D.rescaling)</code> is Hamiltonian isotopic, in the fibre over t, to the image of <code>D.lagrangian</code> under Φ.</li></ul><p>Part two concerns natural numbers n ≥ 1 and n' ≥ 1, real numbers α and α', and families φ and φ' with <code>IsSlicePotential n α φ</code> and <code>IsSlicePotential n&#x27; α&#x27; φ&#x27;</code>. Let β be in <code>BraidGroup n</code> and β' in <code>BraidGroup n&#x27;</code>. Let K and K' be links in Euclidean three-space, both with the same number m of components, such that <code>IsClosure β K</code> and <code>IsClosure β&#x27; K&#x27;</code> hold and K is equivalent to K' in the sense of <code>K.Equivalent K&#x27;</code>. Let D be any element of <code>KahlerPotential.InvariantData φ n β</code>, let D' be any element of <code>KahlerPotential.InvariantData φ&#x27; n&#x27; β&#x27;</code>, and let k be any integer. Then <code>D.cohomology k</code> and <code>D&#x27;.cohomology k</code> are linearly isomorphic over the field with two elements. Moreover, for every commutative ring R in <code>Type</code> and all integer-indexed families V and V' of R-modules with <code>D.IsCohomologyOver R V</code> and <code>D&#x27;.IsCohomologyOver R V&#x27;</code>, the modules V k and V' k are R-linearly isomorphic.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/symplectic-khovanov-abouzaid-smith.html">Symplectic and combinatorial Khovanov homology agree in characteristic zero (Abouzaid–Smith)</a></li></ul></details></section><section id="SymplecticKhovanov.abouzaidSmith_khovanov_charZero"><h2>comparison of symplectic Khovanov cohomology with Khovanov homology in characteristic zero</h2><p class="lean">statement <code>SymplecticKhovanov.abouzaidSmith_khovanov_charZero</code></p><p><b>Abouzaid–Smith: symplectic Khovanov cohomology agrees with Khovanov homology in characteristic zero.</b>  An oriented link in the three-sphere, not empty, is the closure of a braid on <code>n ≥ 1</code> strands.  Such a braid has data for its cohomology at all increasing real points with sum zero: in a smooth fibre, a compact exact Lagrangian diffeomorphic to a product of <code>n</code> two-spheres and a monodromy carrying it, up to isotopy, to the second Lagrangian.  Each intersection point of the data has one degree.  Over every field the data have a cohomology, and the signed count of strips for every coherent system of orientations is a differential.  Up to isomorphism the cohomology depends only on the oriented link, not on the data and the system; in characteristic zero its part of degree <code>k</code> is the sum of the Khovanov homology groups of bidegrees <code>(i, i - k)</code>, computed from any diagram of the link, and diagrams exist.</p><p>The left-handed trefoil shows that the conventions of the two sides fit: its cohomology is the one that Seidel and Smith find by geometry, and with the other sign of the quantum degrees, of the crossings or of both it would not be Khovanov's (<code>SymplecticKhovanov.cohomology_leftTrefoil</code>).</p><dl><dt>Catalogue</dt><dd>qt-thm-w-abouzaidsmith-symplectic-khovanov-cohomology-agr</dd><dt>First proved or stated (we believe)</dt><dd>Abouzaid, Smith (2015), Khovanov homology from Floer cohomology.</dd></dl><details><summary>Lean code <span class="count">35 lines</span></summary><pre><code>theorem abouzaidSmith_khovanov_charZero {c : ℕ}
+    (K : Knot.Link (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) c) :
+    (1 ≤ c → ∃ (n : ℕ) (β : BraidGroup n)
+      (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) c),
+      1 ≤ n ∧ IsClosure β L ∧ K.IsotopicB L.toSphere) ∧
+    (∃ (P : Diagram.PD) (oP : P.Orientation), P.IsDiagramOfSphere oP K) ∧
+    ∀ (n : ℕ) (β : BraidGroup n)
+      (L : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) c),
+      1 ≤ n → IsClosure β L → K.IsotopicB L.toSphere →
+      (∀ t : Fin (2 * n) → ℝ, StrictMono t → ∑ k, t k = 0 →
+        ∃ D : InvariantData n β, D.points = t) ∧
+      (∀ D : InvariantData n β,
+        HigherBord.IsSubmanifold (4 * n) (fibre n fun k =&gt; (D.points k : ℂ)) ∧
+        IsCompactExactLagrangian (fibre n fun k =&gt; (D.points k : ℂ)) D.lagrangian ∧
+        IsSpherePower n D.lagrangian ∧
+        (∀ x, ∃! k, D.floer.HasDegree x k) ∧
+        ∃ Φ, IsMonodromy (fun s =&gt; fibre n (D.loop s)) Φ ∧
+          AreHamiltonianIsotopic (fibre n fun k =&gt; (D.points k : ℂ))
+            ((fun x =&gt; D.transport x (1 + D.rescaling)) '' D.lagrangian)
+            (Φ '' D.lagrangian)) ∧
+      ∀ (F : Type) [Field F],
+        (∀ D : InvariantData n β, (∃ V, D.IsCohomologyOver F V) ∧
+          ∀ o : CoherentOrientation ({(D.floer.J ·)} : Set _) (D.floer.ι ⁻¹' D.lagrangian)
+              (D.floer.ι ⁻¹' (D.floer.flow 1 ''
+                ((fun x =&gt; D.transport x (1 + D.rescaling)) '' D.lagrangian))),
+            D.floer.differentialOver F o ∘ₗ D.floer.differentialOver F o = 0) ∧
+        (∀ (n' : ℕ) (β' : BraidGroup n')
+          (L' : Knot.Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) c),
+          1 ≤ n' → IsClosure β' L' → K.IsotopicB L'.toSphere →
+          ∀ (D : InvariantData n β) (D' : InvariantData n' β') (V V' : ℤ → ModuleCat F),
+            D.IsCohomologyOver F V → D'.IsCohomologyOver F V' →
+              ∀ k, Nonempty (V k ≃ₗ[F] V' k)) ∧
+        (CharZero F → ∀ (P : Diagram.PD) (oP : P.Orientation), P.IsDiagramOfSphere oP K →
+          ∀ (D : InvariantData n β) (V : ℤ → ModuleCat F), D.IsCohomologyOver F V → ∀ k,
+            Nonempty (V k ≃ₗ[F] ⨁ i : ℤ, KhovanovB.homology F P oP i (i - k))) := sorry</code></pre></details><details><summary>In English</summary><p>Let K be a link with c components in the unit sphere of Euclidean four-space, of type <a href="../d/Canon.Knot.Basic.html#Knot.Link"><code>Knot.Link</code></a>. The statement is a conjunction of three parts.</p><p>Part one: if c ≥ 1, then there are a natural number n ≥ 1, a braid β in <code>BraidGroup n</code> and a link L with c components in Euclidean three-space such that <code>IsClosure β L</code> and <code>K.IsotopicB L.toSphere</code> hold.</p><p>Part two: there are a P in <a href="../d/Canon.Diagram.Basic.html#Diagram.PD"><code>Diagram.PD</code></a> and an orientation oP of P with <code>P.IsDiagramOfSphere oP K</code>.</p><p>Part three: let n ≥ 1, let β be in <code>BraidGroup n</code>, and let L be a link with c components in Euclidean three-space. Assume <code>IsClosure β L</code> and <code>K.IsotopicB L.toSphere</code>. Then the following claims hold.</p><ul><li class="n">(1) For every strictly increasing family t of 2n real numbers with sum zero, there is a D in <code>InvariantData n β</code> with <code>D.points</code> equal to t.</li></ul><ul><li class="n">(2) Every D in <code>InvariantData n β</code> has the following properties, where the fibre means <code>fibre n</code> at <code>D.points</code> regarded as complex numbers.</li><li>The fibre satisfies <code>HigherBord.IsSubmanifold (4 * n)</code>.</li><li>The set <code>D.lagrangian</code> satisfies <code>IsCompactExactLagrangian</code> in the fibre and <code>IsSpherePower n</code>.</li><li>Each x has exactly one k with <code>D.floer.HasDegree x k</code>.</li><li>There is a Φ satisfying <code>IsMonodromy</code> for the family of fibres over <code>D.loop</code> such that two sets are related by <code>AreHamiltonianIsotopic</code> in the fibre. These are the image of <code>D.lagrangian</code> under x ↦ <code>D.transport x (1 + D.rescaling)</code> and the image of <code>D.lagrangian</code> under Φ.</li></ul><ul><li class="n">(3) For every field F in <code>Type</code>, the following hold.</li><li>For every D in <code>InvariantData n β</code> there is a V with <code>D.IsCohomologyOver F V</code>. In addition, <code>D.floer.differentialOver F o</code> composed with itself is zero for every <code>CoherentOrientation</code> o of the following kind. It is taken for the set whose only element is <code>D.floer.J</code>, and for the preimages under <code>D.floer.ι</code> of two sets. The first set is <code>D.lagrangian</code>. The second is obtained from <code>D.lagrangian</code> by applying x ↦ <code>D.transport x (1 + D.rescaling)</code> and then <code>D.floer.flow 1</code>.</li><li>Let n' ≥ 1, let β' be in <code>BraidGroup n&#x27;</code>, and let L' be a link with c components in Euclidean three-space with <code>IsClosure β&#x27; L&#x27;</code> and <code>K.IsotopicB L&#x27;.toSphere</code>. Let D be in <code>InvariantData n β</code> and D' in <code>InvariantData n&#x27; β&#x27;</code>. Let V and V' be integer-indexed families of F-modules with <code>D.IsCohomologyOver F V</code> and <code>D&#x27;.IsCohomologyOver F V&#x27;</code>. Then for every integer k there is an F-linear isomorphism between V k and V' k.</li><li>Suppose F has characteristic zero. Let P be in <a href="../d/Canon.Diagram.Basic.html#Diagram.PD"><code>Diagram.PD</code></a> with an orientation oP such that <code>P.IsDiagramOfSphere oP K</code>. Let D be in <code>InvariantData n β</code>, and let V be an integer-indexed family of F-modules with <code>D.IsCohomologyOver F V</code>. Then for every integer k there is an F-linear isomorphism between V k and the direct sum, over all integers i, of <code>KhovanovB.homology F P oP i (i - k)</code>.</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/symplectic-khovanov-abouzaid-smith.html">Symplectic and combinatorial Khovanov homology agree in characteristic zero (Abouzaid–Smith)</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

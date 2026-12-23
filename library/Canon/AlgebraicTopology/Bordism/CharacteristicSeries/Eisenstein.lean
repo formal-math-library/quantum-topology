@@ -1,0 +1,3 @@
+import Canon.AlgebraicTopology.Bordism.CharacteristicSeries
+import Canon.AlgebraicTopology.Bordism.Genus
+import Canon.NumberTheory.ModularForms.PAdicEisenstein

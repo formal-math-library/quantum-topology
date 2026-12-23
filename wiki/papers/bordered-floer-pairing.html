@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invariance and pairing in bordered Heegaard Floer homology</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-align:left}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:1.9rem;line-height:1.25;text-align:center;margin:0 0 .8rem;hyphens:none}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+.abstract{margin:0 2.4rem 2.2rem;font-size:.96rem}.abstract b{font-variant:small-caps;letter-spacing:.04em;font-weight:400}
+h2{font-weight:400;font-size:1.3rem;margin:2.4rem 0 .7rem;text-align:left;hyphens:none}h2 .no{margin-right:.5rem}
+h3{font-weight:400;font-style:italic;font-size:1.08rem;margin:1.5rem 0 .4rem;text-align:left}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.res{margin:1.1rem 0 .3rem}.res .rhead{margin:0;display:inline}.res .stmt{font-style:italic}.res.definition .stmt{font-style:normal}
+.res .stmt>p:first-child{display:inline}.res .stmt em{font-style:normal}.res .stmt mjx-container{font-style:normal}
+.alt{font-weight:400;color:var(--pencil);font-size:.9em}
+.note{font-size:.92rem;color:#45413a;margin:.2rem 0 .3rem 1.2rem}
+.proof{margin:.5rem 0 1rem}.proof .phead{display:inline;margin-right:.3rem}.proof>p:nth-child(2){display:inline}.qed{float:right}
+.recall{margin:.6rem 0}.srcl{font-size:.9rem;color:#3b3731;margin:.2rem 0 .2rem 1.2rem}ul.lit li{overflow-wrap:anywhere}
+.srcv .srcv{margin-left:0}.srcv{font-size:.9rem;margin:.25rem 0 .1rem 1.2rem;color:#3b3731}.srcv p{margin:0}.srcv.none{color:var(--pencil)}.srcv+details.fold.q,.srcv details.fold.q{margin:.05rem 0 .35rem 0}
+.rel{font-variant:small-caps;letter-spacing:.03em;border-bottom:2px solid var(--rule)}.r-same,.r-definition{border-color:#2e6b3a;color:#2e6b3a}.r-special-case,.r-more-general{border-color:#3f6b8f;color:#2b4f6f}.r-variant{border-color:#b08a3a;color:#7a5a12}
+.once{color:#9a3412;font-size:.85em}.draws{font-size:.9rem;margin:.1rem 0 .9rem;color:#3b3731;border-left:2px solid var(--rule);padding-left:.8rem}.draws p{margin:0}.draws details.fold.q{margin:.1rem 0 0}
+sup.ck{font-size:.7em;margin-left:.1em}.ck a{text-decoration:none}.ck.ok,.ck.ok a{color:#2e6b3a}.ck.part,.ck.part a{color:#9a6a00}.ck.no,.ck.no a{color:#b3261e}.ck.nt,.ck.nt a{color:var(--pencil)}
+.cknote{font-size:.88rem;margin:.2rem 0 .6rem 1.2rem;color:#5a2d0c;border-left:2px solid #d9b88a;padding-left:.7rem}
+table.cnt{font-size:.92rem;border-collapse:collapse;margin:.8rem 0}table.cnt td{padding:.12rem .9rem .12rem 0;border-bottom:1px solid var(--rule)}table.cnt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.claims,ul.bare{font-size:.92rem;padding-left:1.8rem}ol.claims li{margin:.5rem 0}.verd{color:var(--pencil);font-size:.88em}.rem{color:#45413a;font-size:.93em}.why{color:#5a2d0c}blockquote{margin:.3rem 0 .3rem .6rem;color:#45413a;font-size:.95em}
+details.leanf{font-style:normal;margin:.1rem 0 .7rem 1.2rem;text-align:left}details.leanf>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.leanf>summary code{font:inherit;color:var(--blue)}details.leanf>summary .loc{font-weight:400}
+details.leanf>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.leanf>pre code{font:inherit;white-space:pre}
+details.fold{font-size:.9rem;margin:.15rem 0 .7rem 1.2rem;text-align:left}details.fold summary{cursor:pointer;color:var(--pencil);font-size:.85rem}details.fold[open]{border-left:2px solid var(--rule);padding-left:.8rem}
+.stmt.exact{font-style:normal}.src{color:#45413a;margin:.3rem 0}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}.fl{margin:.3rem 0 0}
+ol.bib,ul.lit{font-size:.95rem;text-align:left;padding-left:2.2rem}ol.bib li::marker{content:"[" counter(list-item) "]  "}ul.lit{list-style:none;padding-left:0}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem}
+.rest{font-size:.93rem;text-align:left}p.vol{margin:1rem 0 .2rem;text-align:left}.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem;text-align:left}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{details.fold,details.leanf{display:none}body{max-width:none}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Pinnacles</p><header class="mj"><h1>Invariance and pairing in bordered Heegaard Floer homology</h1><p class="by">A paper of the Pinnacle Wiki, written from the formal library. Every result shown is formalised; its exact statement and its Lean text are one click away. <a href="bordered-floer-pairing-background.html">Background</a>.</p><div class="abstract"><b>Abstract.</b> Bordered Heegaard Floer homology attaches algebraic invariants to a compact three-manifold whose boundary is parametrised by the surface of a pointed matched circle. We present three theorems of this theory, ungraded and over the field of two elements. The first says that the type A module is well defined up to homotopy equivalence: it does not depend on the provincially admissible diagram or on the generic almost complex structure, and it agrees for equivalent bordered manifolds. The second says the same of the type D structure, over the algebra of the reversed matched circle. The third is the pairing theorem: if a closed three-manifold is glued from two bordered pieces, its hat complex is chain homotopy equivalent to the box tensor product of a type A module of one piece and a type D structure of the other, provided one of the two is bounded. The proof compares diagrams by stabilisations, isotopies and slides, studies modules near the puncture with the help of nice diagrams, and reduces type D invariance and the pairing theorem to the invariance of the type A module. We state where the formulation differs from the original one and which steps are only described.</div></header>
+<section class="mj"><h2><span class="no">1.</span> Introduction</h2>
+<p><strong>The question.</strong> Let a closed oriented three-manifold be cut along a connected surface. Can its hat Heegaard Floer complex be computed from invariants of the two pieces? Bordered Heegaard Floer homology answers this by attaching to a piece with parametrised boundary a type A module and a type D structure, and by pairing the two. The invariance of both objects and the pairing theorem are due to Lipshitz, Ozsváth and Thurston (2008). We state precise forms of these three theorems and outline the formal proof.</p>
+<p><strong>Invariance.</strong> Both bordered invariants are read off a bordered Heegaard diagram and an almost complex structure. Theorem A <a class="own" href="#r-B63420244">Theorem BV 4.7</a> says that every bordered three-manifold has a provincially admissible diagram, that generic structures on such a diagram give a type A module, and that equivalent bordered manifolds give homotopy equivalent modules, whatever diagrams and generic structures are chosen. Theorem B <a class="own" href="#r-Bc1731d1d">Theorem BV 4.8</a> is the corresponding theorem for the type D structure. If the diagram has boundary \(\mathcal Z\), the type A module is a module over \(\mathcal A(\mathcal Z)\), and the type D structure is one over \(\mathcal A(-\mathcal Z)\).</p>
+<p><strong>Pairing.</strong> Theorem C <a class="own" href="#r-B5be61af9">Theorem BV 4.12</a> concerns a closed three-manifold \(Y\) glued from two bordered pieces \(Y_1\) and \(Y_2\). It provides admissible diagrams of the pieces with bounded invariants. It then identifies the hat complex of \(Y\), up to chain homotopy equivalence, with the box tensor product of any representative of \(\widehat{CFA}(Y_1)\) and any representative of \(\widehat{CFD}(Y_2)\), as soon as one of the two representatives is bounded.</p>
+<p><strong>Relation to the literature.</strong> The formulations and the proofs differ from those of Lipshitz, Ozsváth and Thurston (2008) in the following ways.</p><ul><li>Theorem A <a class="own" href="#r-B63420244">Theorem BV 4.7</a> includes the existence of diagrams and of modules for generic structures, and it names the almost complex structure explicitly. The source treats the existence clauses separately, and its Theorem 7.17 asserts independence of the almost complex structure without naming it.</li><li>Theorem B <a class="own" href="#r-Bc1731d1d">Theorem BV 4.8</a> includes the corresponding existence clauses. As in the source, the type D structure lives over the algebra of the reversed circle.</li><li>Theorem C <a class="own" href="#r-B5be61af9">Theorem BV 4.12</a> uses the box tensor product where the theorem in the source has the \(A_\infty\) tensor product. The source introduces the former as a model of the latter. One representative is assumed bounded. Type D structures are finite-dimensional here, so the pairing is stated only for such representatives of \(\widehat{CFD}(Y_2)\). In these two respects the statement is narrower.</li><li>Everything here is ungraded, and the splitting by \(\mathrm{spin}^c\) structures, which the invariance theorems of the source take into account, is not recorded.</li><li>For a boundary of positive genus, the proofs of invariance use no continuation maps and no triangle maps. Finger moves lead to nice diagrams, where all generic structures count the same polygons, and slides are compared there. For a sphere boundary, slides are compared through the invariance of the closed hat complex under Heegaard moves, and that invariance is proved with triangle maps. Type D invariance is deduced from type A invariance by algebra, without a second count of curves. That the type A module determines the type D invariant algebraically is already stated by Lipshitz, Ozsváth and Thurston (2008, Theorem A.2).</li></ul>
+<p><strong>Strategy.</strong> The centre of the argument is the invariance of the type A module for a single bordered manifold, <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a>. Three kinds of input surround it. First, two diagrams of one manifold are brought onto a common surface and joined by moves, <a class="own" href="#r-Bd4936ed9">Proposition BV 3.28</a>. Second, one shows that a single module can serve near the punctures of two diagrams related by such a move; nice diagrams, whose regions are small polygons away from the basepoint, turn this into a question about counts of domains, <a class="own" href="#r-B0caa1969">Proposition BV 2.77</a>. Third, local statements of this kind imply invariance, <a class="ext" href="../index.html#B479aa4c8">[1, Proposition BV 3.33]</a>. Once the type A module is known to be invariant, the type D theorem is deduced from the type A theorem, and the pairing theorem follows from the type A invariance of the two pieces, <a class="ext" href="../index.html#Bd03bf2b7">[1, Proposition BV 4.10]</a>.</p>
+<p><strong>What is not set out.</strong> Several steps of the proof are available only as named steps, without a numbered statement to which the reader could be sent. The most important are the two invariance theorems, for genus zero and for positive genus, from which <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> is assembled, and the passage from type A to type D. At each such place we describe what the step gives and say that it is not set out here.</p>
+<p><strong>Organisation.</strong> Section 2 fixes the conventions. Section 3 states the three theorems. Section 4 joins diagrams by moves, and Section 5 treats nice diagrams and slides. Section 6 assembles the invariance of the type A module and deduces that of the type D structure. Section 7 proves the pairing theorem. Section 8 is a guide to the two background papers, <a class="ext" href="../index.html#paper-bv-algebra">[2]</a> and <a class="ext" href="../index.html#paper-bv-pairing">[1]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">2.</span> The setting</h2>
+<p>All coefficients are in \(\mathbb F_2\). Throughout, \(\mathcal Z\) is a pointed matched circle of genus \(k\), and \(-\mathcal Z\) is its orientation reversal <a class="ext" href="../index.html#Ba6b96b9c">[2, Definition BV 1.57]</a>. A <em>three-manifold with boundary</em> is a Hausdorff space with a smooth structure of a manifold with boundary of dimension \(3\). The notions below are those of <a class="ext" href="../index.html#paper-bv-algebra">[2]</a>. We begin with the topology.</p>
+<div class="recall"><p>A <em>pointed matched circle</em> of genus \(k\) is a matching of \(4k\) points, numbered in order, into \(2k\) pairs, such that repeating the step round the surgered circle leads from any point to any other. Genus \(0\) is allowed.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc018daad">[2, Definition BV 1.56]</a></summary><div class="stmt exact"><p>Let \(k\) be a natural number. A <em>pointed matched circle</em> \(\mathcal Z\) of genus \(k\) consists of the following data.</p>  <ol> <li>A map \(\mathrm{matching}\colon\mathrm{Fin}(4k)\to\mathrm{Fin}(2k)\), sending a point \(p\) to its pair \(\mathrm{pair}(p)\).</li>  <li>The condition that for every \(i\in\mathrm{Fin}(2k)\), exactly two points \(p\) satisfy \(\mathrm{pair}(p)=i\).</li>  <li>The condition that for all points \(p\) and \(q\) there is a natural number \(j\) with the following property. Applying the step round the surgered circle <a class="ext" href="../index.html#B918c964a">[2, Definition BV 1.55]</a> for the matching \(j\) times to \(p\) gives \(q\).</li> </ol>  <p>Genus \(0\) is allowed, and then all conditions are empty.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>BorderedFloer.PointedMatchedCircle</code> <span class="loc">Canon/BorderedFloer/PointedMatchedCircle.lean:71–84</span></summary><pre><code>/-- A *pointed matched circle* of genus `k`: an oriented circle with a basepoint and `4k` other
+points, numbered from the basepoint along the orientation, and a matching of them in `2k` pairs
+such that surgery along the pairs gives a connected one-manifold.
+
+See more: lot-bordered-heegaard-floer p.30
+Convention: only the order of the points matters, so the circle, its points and the basepoint are recorded by the numbering; the pairs are numbered too; genus zero is allowed. -/
+@[ext]
+structure PointedMatchedCircle (k : ℕ) where
+  /-- The pair of a point. -/
+  matching : Fin (4 * k) → Fin (2 * k)
+  /-- Every pair has two points. -/
+  card_fiber : ∀ i, (univ.filter fun q =&gt; matching q = i).card = 2
+  /-- The surgered circle is connected: all its gaps lie on one cycle. -/
+  connected : ∀ p q, ∃ j, (surgeryNext matching)^[j] p = q</code></pre></details></div>
+<div class="recall"><p>The <em>surface</em> \(F(\mathcal Z)\) is obtained from the closed disc, seen as a polygon with \(4k\) sides, by gluing the sides in pairs according to the matching, with directions reversed, and with all vertices identified. For \(k=0\) it is a sphere.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 30.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B960c1b76">[2, Definition BV 1.15]</a></summary><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\) <a class="ext" href="../index.html#Bc018daad">[2, Definition BV 1.56]</a>. For a side \(p\in\mathrm{Fin}(4k)\) and \(u\in[0,1]\), let \(\sigma(p,u)=e^{2\pi i(p+u)/(4k)}\) be the point at proportion \(u\) of side \(p\) of the regular polygon on the unit circle. Let \(p'\) denote the other point of the pair of \(p\).</p>  <p>The <em>surface</em> \(F(\mathcal Z)\) is the quotient of the closed unit disc, with the quotient topology, by the following gluing. Two points \(x\) and \(y\) are glued when one of two conditions holds. Either there are a side \(p\) and \(u\in[0,1]\) with \(x=\sigma(p,u)\) and \(y=\sigma(p',1-u)\). Or \(x\) and \(y\) both lie on the unit circle and both are \((4k)\)-th roots of unity. The quotient is taken by the equivalence relation generated by these identifications.</p>  <p>The surface is the closed disc with the sides glued in pairs by the matching, reversing their directions, and with one vertex. For \(k=0\) the whole boundary is one vertex and the surface is a sphere. For \(r\in[0,1]\) and a real number \(t\), write \(\mathrm{pt}(r,t)\) for the image in \(F(\mathcal Z)\) of \(re^{2\pi it}\). For \(r\) outside \([0,1]\), Lean takes \(\mathrm{pt}(r,t)\) to be the image of \(0\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.PointedMatchedCircle.Surface</code> <span class="loc">Canon/BorderedFloer/BorderedManifold.lean:50–57</span></summary><pre><code>/-- The *surface* `F(Z)` of a pointed matched circle: the closed disc, counterclockwise oriented,
+with the sides around the points glued in pairs by the matching, reversing their directions, and
+with one vertex.
+
+See more: lot-bordered-heegaard-floer p.30
+Convention: the polygon model; the marked disc is the closed disc of radius `1/2`, its basepoint is `1/2` and the point `p` sits at the angle of the middle of side `p`; for `k = 0` the whole boundary is one vertex and the surface a sphere. -/
+def Surface (Z : PointedMatchedCircle k) : Type :=
+  Quot Z.IsGlued</code></pre></details></div>
+<div class="recall"><p>A <em>bordered three-manifold</em> with boundary \(F(\mathcal Z)\) is a triple \((Y,o,\phi)\) in which \(Y\) is a compact connected three-manifold with boundary, \(o\) is an orientation, and \(\phi\colon F(\mathcal Z)\to Y\) is a topological embedding onto the boundary that preserves the boundary orientation.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 38; <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 7.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a></summary><div class="stmt exact"><p>Let \(Y\) be a smooth Hausdorff three-manifold with boundary. Let \(\mathcal Z\) be a pointed matched circle of genus \(k\), let \(o\) be an orientation of \(Y\), and let \(\phi\colon F(\mathcal Z)\to Y\) be a map.</p>  <p>The triple \((Y,o,\phi)\) is a <em>bordered three-manifold with boundary \(F(\mathcal Z)\)</em> when the following four conditions hold.</p>  <ol> <li>The space \(Y\) is compact.</li>  <li>The space \(Y\) is connected.</li>  <li>The map \(\phi\) is a topological embedding, and its image is the boundary of \(Y\).</li>  <li>The map \(\phi\) preserves the boundary orientation <a class="ext" href="../index.html#B704c1e18">[2, Definition BV 1.16]</a>.</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>BorderedFloer.IsBorderedManifold</code> <span class="loc">Canon/BorderedFloer/BorderedManifold.lean:171–186</span></summary><pre><code>/-- A *bordered three-manifold* with boundary `F(Z)`: a compact connected oriented
+three-manifold with an orientation-preserving homeomorphism from `F(Z)` onto its boundary, which
+is therefore connected.
+
+See more: lot-bordered-heegaard-floer p.38 ; lot-bordered-heegaard-floer p.7
+Convention: the manifold is smooth, Hausdorff and connected, as the source presupposes (a closed component is in no diagram); the parametrisation is a homeomorphism onto the boundary, as on p.38 (isotopy classes agree with the smooth ones for surfaces); the boundary is oriented outward normal first. -/
+structure IsBorderedManifold [T2Space Y] (Z : PointedMatchedCircle k)
+    (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y) : Prop where
+  /-- The manifold is compact. -/
+  compactSpace : CompactSpace Y
+  /-- The manifold is connected. -/
+  connectedSpace : ConnectedSpace Y
+  /-- The parametrisation is a homeomorphism onto the boundary. -/
+  isEmbedding_boundary : Topology.IsEmbedding φ ∧ range φ = (𝓡∂ 3).boundary Y
+  /-- It preserves orientation. -/
+  orientation : PreservesBoundaryOrientation Z o φ</code></pre></details></div>
+<div class="recall"><p>Two triples \((Y,o,\phi)\) and \((Y',o',\phi')\) are <em>equivalent</em> when an orientation-preserving homeomorphism \(h\colon Y\to Y'\) satisfies \(h\circ\phi=\phi'\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 38.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B85d7e6a5">[2, Definition BV 1.18]</a></summary><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle. Let \(Y\) and \(Y'\) be smooth three-manifolds with boundary, with orientations \(o\) and \(o'\) and maps \(\phi\colon F(\mathcal Z)\to Y\) and \(\phi'\colon F(\mathcal Z)\to Y'\).</p>  <p>The triples \((Y,o,\phi)\) and \((Y',o',\phi')\) are <em>equivalent</em> when there is a homeomorphism \(h\colon Y\to Y'\) that preserves orientation, in the sense of <code>HomeomorphPreserves</code> for \(o\) and \(o'\), and satisfies \(h(\phi(x))=\phi'(x)\) for every \(x\in F(\mathcal Z)\).</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.IsBorderedEquivalent</code> <span class="loc">Canon/BorderedFloer/BorderedManifold.lean:188–194</span></summary><pre><code>/-- Two bordered three-manifolds with the same boundary are equivalent: an orientation preserving
+homeomorphism commutes with the parametrisations.
+
+See more: lot-bordered-heegaard-floer p.38 -/
+def IsBorderedEquivalent {Z : PointedMatchedCircle k} (o : Manifold.Orientation (𝓡∂ 3) Y)
+    (φ : Z.Surface → Y) (o' : Manifold.Orientation (𝓡∂ 3) Y') (φ' : Z.Surface → Y') : Prop :=
+  ∃ h : Y ≃ₜ Y', o.HomeomorphPreserves o' h ∧ ∀ x, h (φ x) = φ' x</code></pre></details></div>
+<div class="recall"><p>A compact Hausdorff smooth three-manifold \(Y\) without boundary, with orientation \(o_Y\), is <em>glued from</em> bordered manifolds \((Y_1,o_1,\phi_1)\), with boundary \(F(-\mathcal Z)\), and \((Y_2,o_2,\phi_2)\), with boundary \(F(\mathcal Z)\), by topological embeddings \(j_1,j_2\) whose images cover \(Y\). The images meet exactly along the boundaries, where \(\phi_1(\bar x)\) is identified with \(\phi_2(x)\) and the bar is induced by complex conjugation of the disc. At interior points \(j_1\) and \(j_2\) are smooth and preserve orientation.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 8.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B82ed2557">[2, Definition BV 1.19]</a></summary><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle. Let \(Y_1\) and \(Y_2\) be smooth Hausdorff three-manifolds with boundary, with orientations \(o_1\), \(o_2\) and maps \(\phi_1\colon F(-\mathcal Z)\to Y_1\) and \(\phi_2\colon F(\mathcal Z)\to Y_2\). Let \(Y\) be a topological space with a smooth atlas modelled on \(\mathbb R^3\), with an orientation \(o_Y\). Let \(j_1\colon Y_1\to Y\) and \(j_2\colon Y_2\to Y\) be maps.</p>  <p>The manifold \((Y,o_Y)\) is <em>glued from</em> \((Y_1,o_1,\phi_1)\) <em>and</em> \((Y_2,o_2,\phi_2)\) by \(j_1\) and \(j_2\) when the following nine conditions hold.</p>  <ol> <li>The triple \((Y_1,o_1,\phi_1)\) is a bordered three-manifold with boundary \(F(-\mathcal Z)\), and \((Y_2,o_2,\phi_2)\) is one with boundary \(F(\mathcal Z)\) <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a>.</li>  <li>The space \(Y\) is compact.</li>  <li>The space \(Y\) is Hausdorff.</li>  <li>The map \(j_1\) is a topological embedding.</li>  <li>The map \(j_2\) is a topological embedding.</li>  <li>The union of the images of \(j_1\) and \(j_2\) is \(Y\).</li>  <li>For all \(a\in Y_1\) and \(b\in Y_2\), we have \(j_1(a)=j_2(b)\) exactly when there is \(x\in F(\mathcal Z)\) with \(a=\phi_1(\bar x)\) and \(b=\phi_2(x)\). Here \(\bar x\) is the image of \(x\) under complex conjugation of the disc.</li>  <li>At every interior point \(a\) of \(Y_1\), the map \(j_1\) is smooth of class \(C^\infty\), and it preserves orientation at \(a\) for \(o_1\) and \(o_Y\).</li>  <li>At every interior point \(b\) of \(Y_2\), the map \(j_2\) is smooth of class \(C^\infty\), and it preserves orientation at \(b\) for \(o_2\) and \(o_Y\).</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>BorderedFloer.IsBorderedGluing</code> <span class="loc">Canon/BorderedFloer/BorderedManifold.lean:196–228</span></summary><pre><code>/-- The closed oriented manifold `(M, oM)` is glued from the bordered manifolds `(Y, o, φ)` with
+boundary `F(-Z)` and `(Y', o', φ')` with boundary `F(Z)`: it is compact Hausdorff without boundary,
+by `j` and `j'` they cover it, smoothly and preserving orientation on the interiors, and they meet
+exactly in their boundaries, identified by `φ(x̄) = φ'(x)`.
+
+See more: lot-bordered-heegaard-floer p.8
+Convention: `F(-Z)` is `F(Z)` with the orientation reversed, by complex conjugation of the disc. -/
+structure IsBorderedGluing [T2Space Y] [T2Space Y'] {Z : PointedMatchedCircle k}
+    {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.reverse.Surface → Y)
+    (o' : Manifold.Orientation (𝓡∂ 3) Y') (φ' : Z.Surface → Y')
+    (oM : Manifold.Orientation (𝓡 3) M) (j : Y → M) (j' : Y' → M) : Prop where
+  /-- The two pieces are bordered manifolds, with boundaries `F(-Z)` and `F(Z)`. -/
+  bordered : IsBorderedManifold Z.reverse o φ ∧ IsBorderedManifold Z o' φ'
+  /-- The glued manifold is closed: compact, and its charts have no boundary. -/
+  compactSpace : CompactSpace M
+  /-- The glued manifold is Hausdorff. -/
+  t2Space : T2Space M
+  /-- The first piece is embedded. -/
+  isEmbedding_left : Topology.IsEmbedding j
+  /-- The second piece is embedded. -/
+  isEmbedding_right : Topology.IsEmbedding j'
+  /-- The pieces cover the manifold. -/
+  union_eq_univ : range j ∪ range j' = univ
+  /-- They meet exactly in the boundaries, identified by the parametrisations. -/
+  eq_iff : ∀ a b, j a = j' b ↔ ∃ x, a = φ (Surface.conj Z x) ∧ b = φ' x
+  /-- On the interior the first inclusion is smooth and preserves orientation. -/
+  left_interior : ∀ a, (𝓡∂ 3).IsInteriorPoint a →
+    ContMDiffAt (𝓡∂ 3) (𝓡 3) ∞ j a ∧ o.PreservesAt oM j a
+  /-- On the interior the second inclusion is smooth and preserves orientation. -/
+  right_interior : ∀ a, (𝓡∂ 3).IsInteriorPoint a →
+    ContMDiffAt (𝓡∂ 3) (𝓡 3) ∞ j' a ∧ o'.PreservesAt oM j' a</code></pre></details></div>
+<p>Next come the diagrams. The surface of a diagram is taken closed, with the puncture filled in, and carries a complex structure.</p>
+<div class="recall"><p>A <em>bordered diagram</em> \(\mathcal H\) with boundary \(\mathcal Z\) consists of a compact connected Riemann surface of genus \(g=k+a\), a puncture with a chart onto the open unit disc, \(g\) disjoint \(\beta\)-circles, \(a\) disjoint \(\alpha\)-circles, and \(2k\) \(\alpha\)-arcs, disjoint from the \(\alpha\)-circles, that run from the puncture to itself and meet one another only there. The circles of both kinds avoid the domain of the chart. In the chart the arcs are radial and leave the puncture at \(4k\) ends in the pattern of the matching. The \(\alpha\)-curves cross the \(\beta\)-circles transversely, and the complement of the puncture and the curves of either kind is connected.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 37; <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 49.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Bc5053d8c">[2, Definition BV 1.6]</a></summary><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\) <a class="ext" href="../index.html#Bc018daad">[2, Definition BV 1.56]</a>. A <em>bordered Heegaard diagram with boundary \(\mathcal Z\), with complex structure</em>, consists of the following data and conditions. Write \(\mathrm{Fin}\ n\) for the index sets and \(S^1\) for the circle. Velocities are those of <a class="ext" href="../index.html#B7ee1cc3b">[2, Definition BV 1.27]</a>.</p>  <ol> <li>A type \(\Sigma\) in the lowest universe, with a topology and a chart structure over \(\mathbb C\) that make it a Riemann surface <a class="ext" href="../index.html#B545f8b27">[2, Definition BV 1.20]</a> that is compact and connected. This is the surface with the puncture filled in.</li>  <li>A natural number \(a\), the number of \(\alpha\)-circles. The genus is \(g=k+a\).</li>  <li>A homeomorphism from \(\Sigma\) to the boundary of the standard handlebody of genus \(g\) (<a class="ref leanonly">Manifold3.handlebody</a>).</li>  <li>A point \(p\in\Sigma\), the puncture.</li>  <li>A chart \(\psi\) of \(\Sigma\) to \(\mathbb C\), that is, an open partial homeomorphism, with \(p\) in its source, \(\psi(p)=0\) and target the open unit disc. Both \(\psi\) on its source and \(\psi^{-1}\) on its target are complex differentiable.</li>  <li>Real numbers \(\mathrm{angle}_q\) for \(q\in\mathrm{Fin}(4k)\) that are strictly decreasing in \(q\), and each lie in \((-2\pi,0)\).</li>  <li>Families of maps from \(S^1\) to \(\Sigma\): circles \(\beta_j\) for \(j\in\mathrm{Fin}(k+a)\), circles \(\alpha_i\) for \(i\in\mathrm{Fin}\ a\), and arcs \(\alpha^a_i\) for \(i\in\mathrm{Fin}(2k)\).</li>  <li>Every \(\beta_j\) and every \(\alpha_i\) is a smooth embedding of \(S^1\) into \(\Sigma\) of class \(C^\infty\) whose image is disjoint from the source of \(\psi\). The images of distinct \(\beta\)-circles are disjoint, and so are those of distinct \(\alpha\)-circles.</li>  <li>Every arc \(\alpha^a_i\) is a topological embedding with \(\alpha^a_i(1)=p\). At every parameter \(s\ne1\) it is of class \(C^\infty\) with non-zero velocity. Its image is disjoint from the image of every \(\alpha_{i'}\). The images of two distinct arcs meet exactly in \(\{p\}\).</li>  <li>For every arc \(i\) and every \(z\) in the open unit disc, the point \(\psi^{-1}(z)\) lies in the image of the arc \(\alpha^a_i\) exactly when \(z=0\) or there is \(q\) with \(\mathrm{pair}(q)=i\) and \(z=|z|e^{i\,\mathrm{angle}_q}\).</li>  <li>Let \(s\) and \(t\) be parameters. If \(\alpha_i(s)=\beta_j(t)\), then \(\operatorname{Im}(\overline{v}\,v')\ne0\) for the velocities \(v\) of \(\alpha_i\) at \(s\) and \(v'\) of \(\beta_j\) at \(t\). If \(\alpha^a_i(s)=\beta_j(t)\), the same holds for the arc.</li>  <li>The complement in \(\Sigma\) of \(\{p\}\), the images of all \(\alpha_i\) and the images of all arcs is connected. The complement of \(\{p\}\) and the images of all \(\beta_j\) is connected.</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>BorderedFloer.AnalyticBorderedDiagram</code> <span class="loc">Canon/BorderedFloer/AnalyticDiagram.lean:33–100</span></summary><pre><code>/-- A *bordered Heegaard diagram* with boundary the pointed matched circle `Z`, with a complex
+structure: a closed Riemann surface of genus `g ≥ k` with a point `p`, the puncture; a chart at
+`p` in which the `4k` ends of the `2k` arcs are rays, numbered clockwise after the positive real
+axis, where the basepoint is; `g` circles `β`, `g - k` circles `α` and the arcs, loops at `p`
+otherwise disjoint; `β` crosses the `α`-curves transversely; the complement of the `α`-curves
+and that of the `β`-circles are connected. Up to diffeomorphism, the bordered diagrams on compact
+surfaces with one boundary circle are the complements of the round discs about the punctures of
+these: `BorderedFloer.CompactBorderedDiagram.exists_isComplementOfDisc`,
+`BorderedFloer.AnalyticBorderedDiagram.exists_isComplementOfDisc`.
+
+See more: lot-bordered-heegaard-floer p.37 ; lot-bordered-heegaard-floer p.49
+Convention: the surface with a cylindrical end is the complement of the point `p` in the filled surface; the arcs are closed up through `p`; the basepoint is the direction of the positive real axis of the chart. -/
+structure AnalyticBorderedDiagram {k : ℕ} (Z : PointedMatchedCircle k) : Type 1 where
+  /-- The surface with the puncture filled in. -/
+  Surface : Type
+  [topology : TopologicalSpace Surface]
+  [chartedSpace : ChartedSpace ℂ Surface]
+  [riemannSurface : RiemannSurface Surface]
+  [compactSpace : CompactSpace Surface]
+  [connectedSpace : ConnectedSpace Surface]
+  /-- The number `g - k` of α-circles. -/
+  alphaCount : ℕ
+  /-- The surface has genus `g`. -/
+  genus_spec : Nonempty (Surface ≃ₜ frontier (Manifold3.handlebody (k + alphaCount)))
+  /-- The puncture. -/
+  puncture : Surface
+  /-- The chart at the puncture. -/
+  endChart : OpenPartialHomeomorph Surface ℂ
+  /-- The chart is holomorphic in both directions, centred at the puncture, with image a disc. -/
+  endChart_spec : puncture ∈ endChart.source ∧ endChart puncture = 0 ∧
+    endChart.target = Metric.ball 0 1 ∧
+    MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) endChart endChart.source ∧
+    MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) endChart.symm endChart.target
+  /-- The directions of the ends of the arcs. -/
+  angle : Fin (4 * k) → ℝ
+  /-- The ends follow one another clockwise after the basepoint. -/
+  angle_spec : StrictAnti angle ∧ ∀ q, angle q ∈ Ioo (-(2 * π)) 0
+  /-- The β-circles. -/
+  beta : Fin (k + alphaCount) → Circle → Surface
+  /-- The α-circles. -/
+  alpha : Fin alphaCount → Circle → Surface
+  /-- The α-arcs, closed up at the parameter one by the puncture. -/
+  arc : Fin (2 * k) → Circle → Surface
+  /-- The circles are smooth, miss the chart at the puncture and are pairwise disjoint in each
+  family. -/
+  circle_spec : (∀ j, Manifold.IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, ℂ) ∞ (beta j) ∧
+      Disjoint (range (beta j)) endChart.source) ∧
+    (∀ i, Manifold.IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, ℂ) ∞ (alpha i) ∧
+      Disjoint (range (alpha i)) endChart.source) ∧
+    (Pairwise fun j j' =&gt; Disjoint (range (beta j)) (range (beta j'))) ∧
+    Pairwise fun i i' =&gt; Disjoint (range (alpha i)) (range (alpha i'))
+  /-- The arcs are simple, smooth away from the puncture, meet only there and miss the
+  α-circles. -/
+  arc_spec : (∀ i, Topology.IsEmbedding (arc i) ∧ arc i 1 = puncture ∧
+      (∀ s, s ≠ 1 → ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (arc i) s ∧ velocity (arc i) s ≠ 0) ∧
+      ∀ i', Disjoint (range (arc i)) (range (alpha i'))) ∧
+    ∀ i i', i ≠ i' → range (arc i) ∩ range (arc i') = {puncture}
+  /-- In the chart each arc is the two rays at the points of its pair. -/
+  arc_rays : ∀ i, ∀ z ∈ Metric.ball (0 : ℂ) 1, endChart.symm z ∈ range (arc i) ↔
+    z = 0 ∨ ∃ q, Z.matching q = i ∧ z = (‖z‖ : ℂ) * Complex.exp ((angle q : ℂ) * Complex.I)
+  /-- β-circles cross α-circles and arcs transversely. -/
+  transverse : (∀ i j s t, alpha i s = beta j t →
+      ((starRingEnd ℂ) (velocity (alpha i) s) * velocity (beta j) t).im ≠ 0) ∧
+    ∀ i j s t, arc i s = beta j t →
+      ((starRingEnd ℂ) (velocity (arc i) s) * velocity (beta j) t).im ≠ 0
+  /-- The complements of the two families in the punctured surface are connected. -/
+  connected : IsConnected ({puncture} ∪ (⋃ i, range (alpha i)) ∪ ⋃ i, range (arc i))ᶜ ∧
+    IsConnected ({puncture} ∪ ⋃ j, range (beta j))ᶜ</code></pre></details></div>
+<div class="recall"><p>The diagram \(\mathcal H\) <em>represents</em> \((Y,o,\phi)\) when the triple is a bordered three-manifold and the punctured surface of \(\mathcal H\) embeds in \(Y\) so as to split it, with the right coorientation, into two handlebodies. The \(\beta\)-circles bound discs on one side. On the other side the \(\alpha\)-circles bound discs, and so do the \(\alpha\)-arcs once they are completed by the corresponding core arcs in the parametrised boundary.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 38.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B627b42fe">[2, Definition BV 1.11]</a></summary><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\). Let \(\mathcal H\) be a bordered Heegaard diagram with boundary \(\mathcal Z\), surface \(\Sigma\), puncture \(p\), chart \(\psi\) and genus \(g\) <a class="ext" href="../index.html#Bc5053d8c">[2, Definition BV 1.6]</a>. Let \(Y\) be a smooth Hausdorff three-manifold with boundary, with an orientation \(o\), and let \(\phi\colon F(\mathcal Z)\to Y\) be a map.</p>  <p>The diagram \(\mathcal H\) <em>represents</em> \((Y,o,\phi)\) when \((Y,o,\phi)\) is a bordered three-manifold <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a> and there are a map \(e\colon\Sigma\to Y\), subsets \(H_\alpha\) and \(H_\beta\) of \(Y\), and a function \(\mathrm{turn}\colon\mathbb R\to\mathbb R\) with the following properties. We use these sets. Let \(C\) be the set of points \(\phi(\mathrm{pt}(1/2,t))\) for real \(t\) <a class="ext" href="../index.html#B960c1b76">[2, Definition BV 1.15]</a>. Let \(S=e(\Sigma\setminus\{p\})\cup C\). Let \(\mathrm{disc}\) be the image under \(\phi\) of the set of points \(\mathrm{pt}(r,t)\) with \(r\in[0,1/2]\). Let \(\mathrm{outside}\) be the image under \(\phi\) of the set of points \(\mathrm{pt}(r,t)\) with \(r\in[1/2,1]\). For a pair \(i\), let \(\mathrm{core}_i\) be the set of points \(\mathrm{pt}\bigl(r,(q+\tfrac12)/(4k)\bigr)\) with \(\mathrm{pair}(q)=i\) and \(r\in[1/2,1]\).</p>  <ol> <li>For every \(x\ne p\), the point \(e(x)\) is an interior point of \(Y\), the map \(e\) is of class \(C^\infty\) at \(x\), and its derivative at \(x\) is injective.</li>  <li>The restriction of \(e\) to \(\Sigma\setminus\{p\}\) is a topological embedding.</li>  <li>The function \(\mathrm{turn}\) is a reparametrisation of the boundary circle for the numbers \(\mathrm{angle}_q\) <a class="ext" href="../index.html#Bcb85aa5a">[2, Definition BV 1.10]</a>.</li>  <li>The map sending \((v_1,v_2)\) to \(\phi(\mathrm{pt}(1/2,v_1))\) if \(v_2=0\), and to \(e\bigl(\psi^{-1}(v_2e^{i\,\mathrm{turn}(v_1)})\bigr)\) otherwise, is continuous on \([0,1]\times[0,1)\).</li>  <li>We have \(H_\alpha\cup H_\beta=Y\) and \(H_\alpha\cap H_\beta=S\).</li>  <li>We have \(H_\alpha\cap\phi(F(\mathcal Z))=\mathrm{outside}\) and \(H_\beta\cap\phi(F(\mathcal Z))=\mathrm{disc}\).</li>  <li>There is a homeomorphism \(f\) from \(H_\beta\) to the standard handlebody of genus \(g\) (<a class="ref leanonly">Manifold3.handlebody</a>) such that a point \(y\) of \(H_\beta\) lies in \(S\cup\mathrm{disc}\) exactly when \(f(y)\) lies in the frontier of the handlebody.</li>  <li>There is a homeomorphism \(f\) from \(H_\alpha\) to the standard handlebody of genus \(g+k\) such that a point \(y\) of \(H_\alpha\) lies in \(S\cup\mathrm{outside}\) exactly when \(f(y)\) lies in the frontier of the handlebody.</li>  <li>For every \(j\) there is a topological embedding \(F\) of the closed unit disc into \(Y\) with image in \(H_\beta\). We have \(F(z)\in S\cup\mathrm{disc}\) exactly when \(|z|=1\). The map \(F\) sends the unit circle onto \(e(\mathrm{image}\ \beta_j)\).</li>  <li>For every \(i\in\mathrm{Fin}\ a\) there is such an embedding \(F\) with image in \(H_\alpha\) such that \(F(z)\in S\cup\mathrm{outside}\) exactly when \(|z|=1\), and \(F\) maps the unit circle onto \(e(\mathrm{image}\ \alpha_i)\).</li>  <li>For every arc \(i\) there is such an embedding \(F\) with image in \(H_\alpha\) such that \(F(z)\in S\cup\mathrm{outside}\) exactly when \(|z|=1\), and \(F\) maps the unit circle onto \(e(\mathrm{image}\ \alpha^a_i\setminus\{p\})\cup\phi(\mathrm{core}_i)\).</li>  <li>The map \(e\) is cooriented with respect to \(o\) and \(H_\beta\), in the sense of <code>IsCooriented</code>. That is, at every \(x\ne p\) there are a curve in \(Y\) that starts at \(e(x)\) and enters \(H_\beta\), and a basis of the tangent space at \(e(x)\) with orientation \(o\). Its last vector is the velocity of the curve, and its first two vectors are the derivative of \(e\) at \(x\) applied to \(1\) and to \(i\).</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.AnalyticBorderedDiagram.Represents</code> <span class="loc">Canon/BorderedFloer/AnalyticDiagram.lean:177–224</span></summary><pre><code>/-- The diagram *represents* the bordered manifold `(Y, o, φ)`; equivalently, `Y` is a fundamental
+domain of the involution of the closed manifold of the doubled diagram, its boundary identified with
+`F(Z)` by the marked disc and the handles
+(`BorderedFloer.AnalyticBorderedDiagram.represents_iff_exists_doubledDiagram`).  Every diagram
+represents a manifold (`BorderedFloer.AnalyticBorderedDiagram.exists_borderedManifold_represents`),
+and any two are diffeomorphic (`FloerTheory.BorderedSides.exists_diffeomorph_of_represents`).
+
+The punctured surface is smoothly embedded in `Y` with boundary the circle of the marked disc, the
+ends of the arcs going to its points and the basepoint to the basepoint; it splits `Y` into a
+handlebody `Hβ` of genus `g` through the marked disc, in which the β-circles bound discs, and a
+handlebody `Hα` of genus `g + k` through the rest of the boundary, in which the α-circles and the
+arcs completed by the cores of the handles of `F(Z)` bound discs; the orientation of the surface
+followed by a vector into `Hβ` is that of `Y`.
+
+See more: lot-bordered-heegaard-floer p.38
+Convention: the manifold of a diagram is described by the splitting that the source's Morse function gives, `Hα` being the side of index at most one and `Hβ` that of index at least two, with the surface oriented as the boundary of `Hα`. -/
+def Represents (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y) : Prop :=
+  IsBorderedManifold Z o φ ∧
+  ∃ (e : H.Surface → Y) (Hα Hβ : Set Y) (turn : ℝ → ℝ),
+    let S := e '' {H.puncture}ᶜ ∪ range fun t =&gt; φ (PointedMatchedCircle.Surface.markedCircle Z t)
+    let disc := φ '' PointedMatchedCircle.Surface.markedDisc Z
+    let outside := φ '' PointedMatchedCircle.Surface.markedComplement Z
+    (∀ x, x ≠ H.puncture → (𝓡∂ 3).IsInteriorPoint (e x) ∧
+      ContMDiffAt 𝓘(ℝ, ℂ) (𝓡∂ 3) ∞ e x ∧
+      Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡∂ 3) e x)) ∧
+    Topology.IsEmbedding (({H.puncture}ᶜ : Set H.Surface).domRestrict e) ∧
+    IsTurn H.angle turn ∧
+    ContinuousOn (fun v : ℝ × ℝ =&gt; if v.2 = 0 then
+        φ (PointedMatchedCircle.Surface.markedCircle Z v.1)
+      else e (H.endChart.symm ((v.2 : ℂ) * Complex.exp ((turn v.1 : ℂ) * Complex.I))))
+      (Icc 0 1 ×ˢ Ico 0 1) ∧
+    Hα ∪ Hβ = univ ∧ Hα ∩ Hβ = S ∧
+    (Hα ∩ range φ = outside ∧ Hβ ∩ range φ = disc) ∧
+    (∃ f : Hβ ≃ₜ Manifold3.handlebody H.genus, ∀ y : Hβ,
+      (y : Y) ∈ S ∪ disc ↔ (f y : ℂ × ℝ) ∈ frontier (Manifold3.handlebody H.genus)) ∧
+    (∃ f : Hα ≃ₜ Manifold3.handlebody (H.genus + k), ∀ y : Hα,
+      (y : Y) ∈ S ∪ outside ↔ (f y : ℂ × ℝ) ∈ frontier (Manifold3.handlebody (H.genus + k))) ∧
+    (∀ j, ∃ F : Metric.closedBall (0 : ℂ) 1 → Y, Topology.IsEmbedding F ∧ range F ⊆ Hβ ∧
+      (∀ z, F z ∈ S ∪ disc ↔ ‖(z : ℂ)‖ = 1) ∧
+      F '' {z | ‖(z : ℂ)‖ = 1} = e '' range (H.beta j)) ∧
+    (∀ i, ∃ F : Metric.closedBall (0 : ℂ) 1 → Y, Topology.IsEmbedding F ∧ range F ⊆ Hα ∧
+      (∀ z, F z ∈ S ∪ outside ↔ ‖(z : ℂ)‖ = 1) ∧
+      F '' {z | ‖(z : ℂ)‖ = 1} = e '' range (H.alpha i)) ∧
+    (∀ i, ∃ F : Metric.closedBall (0 : ℂ) 1 → Y, Topology.IsEmbedding F ∧ range F ⊆ Hα ∧
+      (∀ z, F z ∈ S ∪ outside ↔ ‖(z : ℂ)‖ = 1) ∧
+      F '' {z | ‖(z : ℂ)‖ = 1} = e '' (range (H.arc i) \ {H.puncture}) ∪
+        φ '' PointedMatchedCircle.Surface.handleCore Z i) ∧
+    H.IsCooriented o e Hβ</code></pre></details></div>
+<p><em>Admissible</em> and <em>provincially admissible</em> diagrams are defined through periodic domains, <a class="ext" href="../index.html#Bae4d730c">[2, Definition BV 1.12]</a> and <a class="ext" href="../index.html#B3198f386">[2, Definition BV 1.13]</a>. An <em>admissible almost complex structure</em> \(J\) on \(\mathcal H\) is a smooth path of almost complex structures on the surface, compatible with its orientation, that is split over some neighbourhood of the puncture: there it equals the given complex structure. A property holds for a <em>generic</em> such \(J\) when, for every small neighbourhood of the puncture, it holds on a dense countable intersection of open sets of the structures split over that neighbourhood, <a class="ext" href="../index.html#B320cfa06">[2, Definition BV 1.1]</a>.</p><p>We now turn to the algebra.</p>
+<div class="recall"><p>The <em>bordered algebra</em> \(\mathcal A(\mathcal Z)\) is a differential algebra whose differential is that of the strands algebra. Its distinguished orthogonal idempotents are indexed by all subsets of the \(2k\) pairs and sum to one.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 31.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B47d39438">[2, Definition BV 1.59]</a></summary><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\). The <em>bordered algebra</em> \(\mathcal A(\mathcal Z)\) <a class="ext" href="../index.html#Bc6ef4b5f">[2, Definition BV 1.58]</a>, as a differential algebra over its ground ring <a class="ext" href="../index.html#B69949ccb">[2, Definition BV 1.53]</a>, has the following data. The index set of the idempotents is the set of all subsets \(s\) of \(\mathrm{Fin}(2k)\). The differential is the differential of the strands algebra restricted to \(\mathcal A(\mathcal Z)\). The idempotent \(\mathbf I(s)\) is an element of \(\mathcal A(\mathcal Z)\). Its coefficient at a strand diagram \(f\) is \(1\) if \(f\) is a section, is horizontal and has the set \(s\) of pairs at its source. Otherwise it is \(0\).</p>  <p>All six conditions of a differential algebra over its ground ring are verified: the differential squares to zero, is a derivation, and is zero on each idempotent. The idempotents are orthogonal, sum to one and are non-zero.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.borderedDGA</code> <span class="loc">Canon/BorderedFloer/BorderedAlgebra.lean:129–142</span></summary><pre><code>/-- The bordered algebra `A(Z)` as a differential algebra over the ring of its idempotents.
+
+See more: lot-bordered-heegaard-floer p.31
+Convention: all summands `A(Z, i)` together, so the ground ring has an idempotent `I(s)` for every set `s` of pairs, of any size. -/
+noncomputable def borderedDGA {k : ℕ} (Z : PointedMatchedCircle k) :
+    GroundedDGA (MatchedAlgebra Z) (Finset (Fin (2 * k))) where
+  d := MatchedAlgebra.differential
+  d_d := MatchedAlgebra.differential_differential
+  d_mul := MatchedAlgebra.differential_mul
+  ι := MatchedAlgebra.idempotent Z
+  ι_mul_ι := MatchedAlgebra.idempotent_mul_idempotent
+  sum_ι := MatchedAlgebra.sum_idempotent
+  d_ι := MatchedAlgebra.differential_idempotent
+  ι_ne_zero := MatchedAlgebra.idempotent_ne_zero</code></pre></details></div>
+<div class="recall"><p>A <em>strictly unital right \(A_\infty\) module</em> \(M\) has a set of generators, each with an idempotent, and operations \(m_{n+1}(x,a_1,\dots,a_n)\) that are balanced over the idempotents, strictly unital, and satisfy the \(A_\infty\) relations. The set of generators may be infinite, in contrast with type D structures.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 13; <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 11.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B80d79326">[2, Definition BV 1.34]</a></summary><div class="stmt exact"><p>Let \(A\) be a ring that is an algebra over \(\mathbb F_2\), and let \(\mathcal A\) be a differential algebra over its ground ring on \(A\), with idempotents \(\iota_i\) and differential \(d\) <a class="ext" href="../index.html#B69949ccb">[2, Definition BV 1.53]</a>. A <em>strictly unital right \(A_\infty\) module</em> \(M\) over \(\mathcal A\) consists of the following data and conditions.</p>  <ol> <li>A type \(\mathrm{Gen}\) of generators, possibly infinite, in the lowest universe.</li>  <li>A map \(\mathrm{idem}\) from \(\mathrm{Gen}\) to \(I\).</li>  <li>A family \(\mathrm{op}\) from \(\mathrm{Gen}\) to \(\mathrm{Gen}\) <a class="ext" href="../index.html#B90014d86">[2, Definition BV 1.30]</a>. The value \(m_{n+1}(x,a_1,\dots,a_n)\) is \(\mathrm{op}(a_1,\dots,a_n)(x)\), a finite sum of generators.</li>  <li>The condition that \(\mathrm{op}\) is balanced over the idempotents for \(\mathrm{idem}\) and \(\mathrm{idem}\).</li>  <li>The condition that \(\mathrm{op}(1)(x)=x\) for every generator \(x\).</li>  <li>The condition that \(\mathrm{op}(a_1,\dots,a_n)=0\) whenever \(n\ge2\) and some \(a_l\) equals \(1\).</li>  <li>The \(A_\infty\) relations: \(S(\mathrm{op},\mathrm{op})(a_1,\dots,a_n)+T(\mathrm{op})(a_1,\dots,a_n)=0\) for every list, where \(S\) is the split sum <a class="ext" href="../index.html#Bf7636c16">[2, Definition BV 1.33]</a> and \(T\) the algebra terms <a class="ext" href="../index.html#Ba8e84390">[2, Definition BV 1.32]</a>.</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>BorderedFloer.AInfinityModule</code> <span class="loc">Canon/BorderedFloer/AInfinityModule.lean:63–83</span></summary><pre><code>/-- A strictly unital right A∞ module over the differential algebra `D`: a basis of generators, each
+in one idempotent of the ground ring, with operations that are multilinear over the ground ring,
+strictly unital, and satisfy the A∞ relations.
+
+See more: lot-bordered-heegaard-floer p.13 ; lot-bordered-heegaard-floer p.11
+Convention: over a dg algebra over `F₂^I`, ungraded, which p.11 allows in characteristic two, presented by a basis adapted to the idempotents; strictly unital. -/
+structure AInfinityModule (D : GroundedDGA A I) where
+  /-- The generators, finitely or infinitely many. -/
+  Gen : Type
+  /-- The idempotent of a generator. -/
+  idem : Gen → I
+  /-- The operation on a generator and the inputs, a finite sum of generators. -/
+  op : List A → Gen → Gen →₀ ZMod 2
+  /-- The operations are multilinear over the ground ring. -/
+  balanced : IsBalanced D idem idem op
+  /-- The unit acts as the identity. -/
+  op_one : ∀ x, op [1] x = Finsupp.single x 1
+  /-- The higher operations vanish on the unit. -/
+  op_one_mem : ∀ as : List A, 2 ≤ as.length → 1 ∈ as → op as = 0
+  /-- The A∞ relations. -/
+  relation : ∀ as, splitSum op op as + algebraTerms D op as = 0</code></pre></details></div>
+<div class="recall"><p>A <em>type D structure</em> \(N\) has a finite set of generators, each with an idempotent, and a matrix \(\delta^1\) over the algebra that is compatible with the idempotents and satisfies \(\delta^1\delta^1+d\delta^1=0\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 17.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#Be49a8562">[2, Definition BV 1.42]</a></summary><div class="stmt exact"><p>Let \(\mathcal A\) be a differential algebra over its ground ring with idempotents \(\iota_i\) and differential \(d\) <a class="ext" href="../index.html#B69949ccb">[2, Definition BV 1.53]</a>. A <em>type D structure</em> \((N,\delta^1)\) over \(\mathcal A\) consists of the following data.</p>  <ol> <li>A finite type \(\mathrm{Gen}\) of generators with decidable equality, in the lowest universe.</li>  <li>A map \(\mathrm{idem}\) sending each generator \(x\) to an index \(\mathrm{idem}(x)\) of an idempotent.</li>  <li>A matrix \(\delta^1\) over \(\mathcal A\) with rows and columns indexed by \(\mathrm{Gen}\). Its entry \(\delta^1_{x,y}\) is the coefficient of \(y\) in \(\delta^1x\).</li>  <li>The condition that \(\iota_{\mathrm{idem}(x)}\,\delta^1_{x,y}\,\iota_{\mathrm{idem}(y)}=\delta^1_{x,y}\) for all generators \(x\) and \(y\).</li>  <li>The condition that \(\delta^1\delta^1+d\delta^1=0\), where the first product is the matrix product and \(d\delta^1\) applies \(d\) to every entry.</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean structure · <code>BorderedFloer.TypeDStructure</code> <span class="loc">Canon/BorderedFloer/TypeDStructure.lean:32–50</span></summary><pre><code>/-- A type D structure over the differential algebra `D`: finitely many generators, each in one
+idempotent of the ground ring, and a matrix over the algebra compatible with the idempotents such
+that `(μ₂ ⊗ 1)(1 ⊗ δ)δ + (μ₁ ⊗ 1)δ` vanishes.
+
+See more: lot-bordered-heegaard-floer p.17
+Convention: over a dg algebra over `F₂^I`, ungraded and finite dimensional, presented by a basis adapted to the idempotents. -/
+structure TypeDStructure (D : GroundedDGA A I) where
+  /-- The generators. -/
+  Gen : Type
+  [fintype : Fintype Gen]
+  [decidableEq : DecidableEq Gen]
+  /-- The idempotent of a generator. -/
+  idem : Gen → I
+  /-- At `(x, y)`: the coefficient of `y` in `δ¹ x`. -/
+  δ : Matrix Gen Gen A
+  /-- The coefficient of `y` in `δ¹ x` lies in `ι(x) A ι(y)`. -/
+  idem_mul_δ_mul_idem : ∀ x y, D.ι (idem x) * δ x y * D.ι (idem y) = δ x y
+  /-- The structure equation. -/
+  relation : δ * δ + δ.map D.d = 0</code></pre></details></div>
+<div class="recall"><p>A module \(M\) over \(\mathcal A(\mathcal Z)\) <em>is</em> \(\widehat{CFA}(\mathcal H,J)\) when \(J\) is an admissible almost complex structure and the generators of \(M\) correspond to those of \(\mathcal H\) in such a way that idempotents record the occupied arcs and the coefficients of the operations are the counts of curves for \(J\). Neither genericity nor provincial admissibility is part of the definition.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 98; <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 99.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.AnalyticBorderedDiagram.IsTypeAModule</code> <span class="loc">Canon/BorderedFloer/Invariants.lean:54–62</span></summary><pre><code>/-- The A∞ module is `CFA(H, J)` for the admissible almost complex structure `J`: its generators
+are those of the diagram, each in the idempotent of its occupied arcs, and its operations count
+the curves.
+
+See more: lot-bordered-heegaard-floer p.98 ; lot-bordered-heegaard-floer p.99
+Convention: asked only for admissible `J`; the source's genericity and provincial admissibility are asked where the predicate is used, by `HoldsForGenericStructure` and `IsProvinciallyAdmissible`. -/
+def IsTypeAModule (J : H.StructureFamily) (M : AInfinityModule (borderedDGA Z)) : Prop :=
+  J ∈ H.admissibleStructures ∧ ∃ e : M.Gen ≃ H.Generator, (∀ a, M.idem a = H.occupied (e a)) ∧
+    ∀ as a b, M.op as a b = H.typeAOperation J (e a) as (e b)</code></pre></details></div>
+<div class="recall"><p>A type D structure \(N\) over \(\mathcal A(-\mathcal Z)\) <em>is</em> \(\widehat{CFD}(\mathcal H,J)\) on the same terms, except that the idempotent of a generator records the arcs it does not occupy, and the entries of \(\delta^1\) are the counts of curves.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 78; <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 79.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.AnalyticBorderedDiagram.IsTypeDStructure</code> <span class="loc">Canon/BorderedFloer/Invariants.lean:82–91</span></summary><pre><code>/-- The type D structure is `CFD(H, J)` for the admissible almost complex structure `J`: its
+generators are those of the diagram, each in the idempotent of the arcs that it does not occupy,
+and `δ¹` counts the curves.
+
+See more: lot-bordered-heegaard-floer p.78 ; lot-bordered-heegaard-floer p.79
+Convention: asked only for admissible `J`; the source's genericity and provincial admissibility are asked where the predicate is used, by `HoldsForGenericStructure` and `IsProvinciallyAdmissible`. -/
+def IsTypeDStructure (J : H.StructureFamily) (N : TypeDStructure (borderedDGA Z.reverse)) :
+    Prop :=
+  J ∈ H.admissibleStructures ∧ ∃ e : N.Gen ≃ H.Generator, (∀ a, N.idem a = (H.occupied (e a))ᶜ) ∧
+    ∀ a b, N.δ a b = H.typeDCoefficient J (e a) (e b)</code></pre></details></div>
+<div class="recall"><p>A module \(M\) <em>represents</em> \(\widehat{CFA}(Y)\) when some provincially admissible diagram \(\mathcal H\) represents \((Y,o,\phi)\) and, for generic \(J\), some module that is \(\widehat{CFA}(\mathcal H,J)\) is homotopy equivalent to \(M\). This is a relation; independence of the diagram is not built into it.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 103.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.IsTypeARepresentative</code> <span class="loc">Canon/BorderedFloer/Invariants.lean:98–107</span></summary><pre><code>/-- The module represents `CFA(Y)`: it is homotopy equivalent to the module of a provincially
+admissible diagram of the bordered manifold for a generic almost complex structure.
+
+See more: lot-bordered-heegaard-floer p.103
+Convention: a relation; that it does not depend on the diagram is the invariance theorem, which the definition does not use. -/
+def IsTypeARepresentative [T2Space Y] (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y)
+    (M : AInfinityModule (borderedDGA Z)) : Prop :=
+  ∃ H : AnalyticBorderedDiagram Z, H.Represents o φ ∧ H.IsProvinciallyAdmissible ∧
+    H.HoldsForGenericStructure fun J =&gt;
+      ∃ M', H.IsTypeAModule J M' ∧ M.IsHomotopyEquivalent M'</code></pre></details></div>
+<div class="recall"><p>A type D structure <em>represents</em> \(\widehat{CFD}(Y)\) in the same sense, with \(\widehat{CFD}(\mathcal H,J)\) in place of \(\widehat{CFA}(\mathcal H,J)\).</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 7; <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 79.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.IsTypeDRepresentative</code> <span class="loc">Canon/BorderedFloer/Invariants.lean:109–118</span></summary><pre><code>/-- The type D structure represents `CFD(Y)`: it is homotopy equivalent to the structure of a
+provincially admissible diagram of the bordered manifold for a generic almost complex structure.
+
+See more: lot-bordered-heegaard-floer p.7 ; lot-bordered-heegaard-floer p.79
+Convention: a relation; that it does not depend on the diagram is the invariance theorem, which the definition does not use. -/
+def IsTypeDRepresentative [T2Space Y] (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y)
+    (N : TypeDStructure (borderedDGA Z.reverse)) : Prop :=
+  ∃ H : AnalyticBorderedDiagram Z, H.Represents o φ ∧ H.IsProvinciallyAdmissible ∧
+    H.HoldsForGenericStructure fun J =&gt;
+      ∃ N', H.IsTypeDStructure J N' ∧ N.IsHomotopyEquivalent N'</code></pre></details></div>
+<div class="recall"><p>The <em>box tensor product</em> \(M\boxtimes N\) has as basis the pairs \((x,y)\) of generators with equal idempotents. Its differential sums, over all \(k\ge0\), the terms that feed the output of the \(k\)-fold iterate of \(\delta^1\) into the operations of \(M\). A sum with infinitely many non-zero terms is read as \(0\), so the differential is meaningful only where the sums are finite, for instance when one factor is bounded.</p><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath and Thurston (2008)</a>, p. 19.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B0dca45f2">[2, Definition BV 1.51]</a></summary><div class="stmt exact"><p>Let \(M\) and \(N\) be as above. Let \(V\) be the space of finitely supported functions from the set of pairs \((x,y)\in\mathrm{Gen}(M)\times\mathrm{Gen}(N)\) with \(\mathrm{idem}(x)=\mathrm{idem}(y)\) to \(\mathbb F_2\).</p>  <p>The <em>differential</em> of \(M\boxtimes N\) is the \(\mathbb F_2\)-linear map from \(V\) to \(V\) that sends a basis element \(p\) to \(\sum_{q}c(p,q)\,q\). Here \(q\) runs over these pairs and \(c(p,q)=\sum_{k\ge0}\) of the term through \(\delta^k\) from \(p\) to \(q\) <a class="ext" href="../index.html#B34b8e65b">[2, Definition BV 1.50]</a>. Both sums are finite sums in the sense of Lean, which are \(0\) when infinitely many terms are non-zero.</p></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.boxDifferential</code> <span class="loc">Canon/BorderedFloer/BoxTensor.lean:35–45</span></summary><pre><code>/-- The differential of the box tensor product `M ⊠ N`, as a linear map on the vector space
+spanned by the pairs of generators in the same idempotent.
+
+See more: lot-bordered-heegaard-floer p.19
+Convention: an infinite sum is read as zero; used where `M` or `N` is bounded, when the sums are finite. -/
+noncomputable def boxDifferential (M : AInfinityModule D) (N : TypeDStructure D) :
+    ({p : M.Gen × N.Gen // M.idem p.1 = N.idem p.2} →₀ ZMod 2) →ₗ[ZMod 2]
+      ({p : M.Gen × N.Gen // M.idem p.1 = N.idem p.2} →₀ ZMod 2) :=
+  Finsupp.linearCombination (ZMod 2) fun p =&gt;
+    ∑ᶠ q : {p : M.Gen × N.Gen // M.idem p.1 = N.idem p.2},
+      Finsupp.single q (∑ᶠ k : ℕ, boxTerm M N k p.1 q.1)</code></pre></details></div>
+<div class="recall"><p>Linear endomorphisms \(d_V\) and \(d_W\) of vector spaces over \(\mathbb F_2\) are <em>chain homotopy equivalent</em> when there are linear maps \(V\to W\) and \(W\to V\) that commute with them and are inverse to each other up to homotopy.</p><p class="srcl"><span class="lead">See more.</span> A textbook notion.</p><details class="fold"><summary>Exact statement of <a class="ext" href="../index.html#B031bedb7">[2, Definition BV 1.52]</a></summary><div class="stmt exact"><p>Let \(V\) and \(W\) be vector spaces over \(\mathbb F_2\), with linear maps \(d_V\colon V\to V\) and \(d_W\colon W\to W\). The maps \(d_V\) and \(d_W\) are <em>chain homotopy equivalent</em> when there are linear maps \(f\colon V\to W\), \(g\colon W\to V\), \(h\colon V\to V\) and \(k\colon W\to W\) with the following four properties.</p>  <ol> <li>We have \(d_Wf=fd_V\).</li>  <li>We have \(d_Vg=gd_W\).</li>  <li>We have \(gf=\mathrm{id}+d_Vh+hd_V\).</li>  <li>We have \(fg=\mathrm{id}+d_Wk+kd_W\).</li> </ol></div></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.IsChainHomotopyEquivalent</code> <span class="loc">Canon/BorderedFloer/BoxTensor.lean:47–56</span></summary><pre><code>/-- Two vector spaces over the field with two elements with endomorphisms, read as ungraded
+chain complexes, are homotopy equivalent: chain maps in both directions have composites that
+differ from the identities by the boundaries of homotopies.
+
+See more: standard textbooks -/
+def IsChainHomotopyEquivalent {V W : Type*} [AddCommGroup V] [Module (ZMod 2) V] [AddCommGroup W]
+    [Module (ZMod 2) W] (dV : V →ₗ[ZMod 2] V) (dW : W →ₗ[ZMod 2] W) : Prop :=
+  ∃ (f : V →ₗ[ZMod 2] W) (g : W →ₗ[ZMod 2] V) (h : V →ₗ[ZMod 2] V) (k : W →ₗ[ZMod 2] W),
+    dW ∘ₗ f = f ∘ₗ dV ∧ dV ∘ₗ g = g ∘ₗ dW ∧
+      g ∘ₗ f = LinearMap.id + dV ∘ₗ h + h ∘ₗ dV ∧ f ∘ₗ g = LinearMap.id + dW ∘ₗ k + k ∘ₗ dW</code></pre></details></div>
+<p>On the closed side, a pointed Heegaard diagram <a class="ext" href="../index.html#B483f74ed">[2, Definition BV 1.60]</a> has a hat complex whose differential \(\partial_J\) counts, modulo two, holomorphic disks of Maslov index one in the symmetric product of the surface, <a class="ext" href="../index.html#B143b31a1">[2, Definition BV 1.66]</a> and <a class="ext" href="../index.html#B6223bbd4">[2, Definition BV 1.70]</a>. Here \(J\) is a path of nearly symmetric almost complex structures, and genericity for such paths is fixed in <a class="ext" href="../index.html#Bd79de1fc">[2, Definition BV 1.77]</a>. In Theorem C the diagram carries analytic data, <a class="ext" href="../index.html#B53210ebe">[2, Definition BV 1.67]</a>. These include the condition that no non-constant holomorphic sphere in the symmetric product passes through a generator. There, generic means generic among the paths with values in some neighbourhood of the complex structure of the symmetric product, <a class="ext" href="../index.html#Bcb79bbf2">[2, Definition BV 1.68]</a>. Where a count is not finite or an index is not unique, the definitions of <a class="ext" href="../index.html#paper-bv-algebra">[2]</a> read it as \(0\).</p>
+</section>
+<section class="mj"><h2><span class="no">3.</span> The main results</h2>
+<p>We state the two invariance theorems first and then the pairing theorem. All three are theorems of Lipshitz, Ozsváth and Thurston (2008), in the formulations explained in the Introduction.</p>
+<div class="res theorem" id="r-B63420244"><p class="rhead"><b>Theorem A <span class="alt">(Theorem BV 4.7)</span>.</b></p><div class="stmt"><p>Let \(\mathcal Z\) be a pointed matched circle.</p><ol><li>Every bordered three-manifold with boundary \(F(\mathcal Z)\) is represented by a provincially admissible bordered diagram with boundary \(\mathcal Z\).</li><li>There is a family assigning to each bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\) a set \(\mathrm{gen}(\mathcal H)\) of paths of real-linear endomorphisms of the tangent spaces of its surface, with the following properties.<ul><li>For every \(\mathcal H\), a generic admissible almost complex structure on \(\mathcal H\) belongs to \(\mathrm{gen}(\mathcal H)\).</li><li>If \(\mathcal H\) is provincially admissible and represents a bordered three-manifold, then for every \(J\in\mathrm{gen}(\mathcal H)\) there is a strictly unital right \(A_\infty\) module over \(\mathcal A(\mathcal Z)\) that is \(\widehat{CFA}(\mathcal H,J)\).</li><li>Let \(\mathcal H\) and \(\mathcal H'\) be provincially admissible and represent equivalent bordered three-manifolds. Let \(J\in\mathrm{gen}(\mathcal H)\) and \(J'\in\mathrm{gen}(\mathcal H')\). If \(M\) is \(\widehat{CFA}(\mathcal H,J)\) and \(M'\) is \(\widehat{CFA}(\mathcal H',J')\), then \(M\) and \(M'\) are homotopy equivalent.</li></ul></li></ol></div></div><p class="note">The exact statement also records the set-theoretic universes in which the two manifolds lie; they may differ.</p><p class="srcl"><span class="lead">See more.</span> Lipshitz, Ozsvath, Thurston (2008), Bordered Heegaard Floer homology: Invariance and pairing, pdf p. 103.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Lipshitz, Ozsváth and Thurston (2008), in <em>Bordered Heegaard Floer homology: Invariance and pairing</em>. The statement here spells out the existence of a provincially admissible diagram and the meaning of a generic almost complex structure.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\), and let \(u\) and \(v\) be two universe levels. The following two statements hold.</p>
+<p>First, let \(Y\) be a topological space in the universe \(u\), Hausdorff and with a smooth structure of a manifold with boundary of dimension \(3\). Let \(o\) be an orientation of \(Y\) and \(\phi\colon F(\mathcal Z)\to Y\) a map. If \((Y,o,\phi)\) is a bordered three-manifold with boundary \(F(\mathcal Z)\), <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a>, then there is a bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\) that represents \((Y,o,\phi)\) and is provincially admissible.</p>
+<p>Second, there is a family assigning to each bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\) a set \(\mathrm{gen}(\mathcal H)\) of paths of real-linear endomorphisms of the tangent spaces of its surface, with the following three properties.</p>
+<ol>
+<li>For every bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\), membership in \(\mathrm{gen}(\mathcal H)\) holds for a generic admissible almost complex structure on \(\mathcal H\): for every small neighbourhood of the puncture, on a dense countable intersection of open sets of the structures split over it.</li>
+<li>Let \(Y,o,\phi\) be as above, in the universe \(u\), and let \(\mathcal H\) represent \((Y,o,\phi)\) and be provincially admissible. Then for every \(J\) in \(\mathrm{gen}(\mathcal H)\), there is a strictly unital right \(A_\infty\) module \(M\) over \(\mathcal A(\mathcal Z)\) such that \(M\) is \(\widehat{CFA}(\mathcal H,J)\), <a class="ext" href="../index.html#B80d79326">[2, Definition BV 1.34]</a> and <a class="ext" href="../index.html#B47d39438">[2, Definition BV 1.59]</a>.</li>
+<li>Let \((Y,o,\phi)\) be as above in the universe \(u\), and let \((Y',o',\phi')\) be the same kind of data in the universe \(v\). Suppose that they are equivalent, <a class="ext" href="../index.html#B85d7e6a5">[2, Definition BV 1.18]</a>. Let \(\mathcal H\) represent \((Y,o,\phi)\) and \(\mathcal H'\) represent \((Y',o',\phi')\), both provincially admissible. Then, for all \(J\) in \(\mathrm{gen}(\mathcal H)\) and \(J'\) in \(\mathrm{gen}(\mathcal H')\), and all modules \(M,M'\) such that \(M\) is \(\widehat{CFA}(\mathcal H,J)\) and \(M'\) is \(\widehat{CFA}(\mathcal H',J')\), the modules \(M\) and \(M'\) are homotopy equivalent.</li>
+</ol></div><p class="src"><a href="../index.html#B63420244">Open Theorem BV 4.7 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>BorderedFloer.typeAModule_invariant_proved</code> <span class="loc">Canon/BorderedFloer/Invariants/Proofs/Invariance.lean:25–70</span></summary><pre><code>/-- **Invariance of the type A module.**
+
+Route: as in the source, each Heegaard move keeps the module.
+* Provincially admissible diagrams exist by
+  `FloerTheory.Bordered.exists_represents_provinciallyAdmissible`, and their counts form an
+  A-infinity module by `FloerTheory.Bordered.holdsForGenericStructure_typeA`.
+* Heegaard moves through provincially admissible diagrams are `FurtherProofs.exists_moves`.
+* Other complex structures give the same module by
+  `FurtherProofs.BorderedInvariance.haveNearModule_self`.
+* Isotopies are `FurtherProofs.BorderedInvariance.HaveNearModule.of_isBetaIsotopy`.
+* Slides of β-circles are `FurtherProofs.BorderedSlides.haveNearModule_of_isBetaSlide`, those of
+  α-circles and α-arcs `FurtherProofs.BorderedInvariance.HaveNearModule.of_alphaSlide`.
+* Stabilisations are `FurtherProofs.BorderedInvariance.haveNearModule_of_baseStabilisations`.
+
+Departures: there are no continuation maps and no triangle maps.  Fingers lead to nice diagrams,
+where all generic structures count the same polygons
+(`FurtherProofs.BorderedInvariance.curveCount_eq_ncard_of_isNiceBordered`).  A finger cancels
+generators in pairs, and a slide is made in one square of a nice diagram.  A manifold whose boundary
+is a sphere is treated apart (`FurtherProofs.BorderedSphere.typeAInvariant`). -/
+theorem typeAModule_invariant_proved {k : ℕ} (Z : PointedMatchedCircle k) :
+    (∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+        [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+        (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y), IsBorderedManifold Z o φ →
+        ∃ H : AnalyticBorderedDiagram Z, H.Represents o φ ∧ H.IsProvinciallyAdmissible) ∧
+      ∃ generic : ∀ H : AnalyticBorderedDiagram Z,
+          Set (ℝ → ∀ a : H.Surface, TangentSpace 𝓘(ℝ, ℂ) a →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) a),
+        (∀ H : AnalyticBorderedDiagram Z, H.HoldsForGenericStructure
+          fun (J : ℝ → ∀ a : H.Surface, TangentSpace 𝓘(ℝ, ℂ) a →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) a) =&gt;
+            J ∈ generic H) ∧
+        (∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+            [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+            (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y)
+            (H : AnalyticBorderedDiagram Z), H.Represents o φ → H.IsProvinciallyAdmissible →
+            ∀ J ∈ generic H, ∃ M : AInfinityModule (borderedDGA Z), H.IsTypeAModule J M) ∧
+        ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+          [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+          (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y) {Y' : Type v}
+          [TopologicalSpace Y'] [T2Space Y'] [ChartedSpace (EuclideanHalfSpace 3) Y']
+          [IsManifold (𝓡∂ 3) ∞ Y'] (o' : Manifold.Orientation (𝓡∂ 3) Y') (φ' : Z.Surface → Y'),
+          IsBorderedEquivalent o φ o' φ' →
+          ∀ H H' : AnalyticBorderedDiagram Z, H.Represents o φ → H.IsProvinciallyAdmissible →
+            H'.Represents o' φ' → H'.IsProvinciallyAdmissible →
+            ∀ J ∈ generic H, ∀ J' ∈ generic H',
+            ∀ M M' : AInfinityModule (borderedDGA Z), H.IsTypeAModule J M →
+              H'.IsTypeAModule J' M' → M.IsHomotopyEquivalent M' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>By <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a>, the type A invariance statement <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a> holds for every bordered three-manifold with boundary \(F(\mathcal Z)\). A further reduction takes this as its hypothesis and gives all the clauses: the existence of provincially admissible diagrams, a generic set of structures for each diagram, the existence of the modules, and the comparison for equivalent manifolds. That reduction is not set out here. The stages behind <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> are described in Sections 4 to 6.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The statement has the shape of the result that the invariance theorem for the type A module follows from the invariance of the modules of any two diagrams of one manifold, <a class="ref leanonly">FloerTheory.Bordered.exists_genericSets_typeA</a>.</p>
+<p>That result says the following. Provincially admissible diagrams exist. There is a generic set of structures for each diagram. Its members give modules. Equivalent bordered manifolds give homotopy equivalent modules.</p>
+<p>Its hypothesis is the type A invariance statement <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a> for every bordered three-manifold \((Y,o,\phi)\) with boundary \(F(\mathcal Z)\), <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a>.</p>
+<p>This hypothesis is supplied by the invariance of the type A module <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a>, applied to each bordered three-manifold.</p>
+<p>So the statement follows by one application of that result.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/BorderedFloer/Invariants/Proofs/Invariance.lean:25–70</span></summary><pre><code>  FloerTheory.Bordered.exists_genericSets_typeA fun _ _ h =&gt; FurtherProofs.typeAInvariant h</code></pre></details>
+<p><em>Remark.</em> The same statement also appears as <a class="ext" href="../index.html#Be30a7052">[1, Theorem BV 4.1]</a>. Compared with the theorem of Lipshitz, Ozsváth and Thurston (2008), the existence clauses and the sets \(\mathrm{gen}(\mathcal H)\) are additions to the formulation. Informally, the sets \(\mathrm{gen}(\mathcal H)\) are chosen once, before any manifold is named, so a structure need not be chosen anew for each comparison.</p>
+<div class="res theorem" id="r-Bc1731d1d"><p class="rhead"><b>Theorem B <span class="alt">(Theorem BV 4.8)</span>.</b></p><div class="stmt"><p>Let \(\mathcal Z\) be a pointed matched circle.</p><ol><li>Every bordered three-manifold with boundary \(F(\mathcal Z)\) is represented by a provincially admissible bordered diagram with boundary \(\mathcal Z\).</li><li>There is a family assigning to each bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\) a set \(\mathrm{gen}(\mathcal H)\) of paths of real-linear endomorphisms of the tangent spaces of its surface, with the following properties.<ul><li>For every \(\mathcal H\), a generic admissible almost complex structure on \(\mathcal H\) belongs to \(\mathrm{gen}(\mathcal H)\).</li><li>If \(\mathcal H\) is provincially admissible and represents a bordered three-manifold, then for every \(J\in\mathrm{gen}(\mathcal H)\) there is a type D structure over \(\mathcal A(-\mathcal Z)\) that is \(\widehat{CFD}(\mathcal H,J)\).</li><li>Let \(\mathcal H\) and \(\mathcal H'\) be provincially admissible and represent equivalent bordered three-manifolds. Let \(J\in\mathrm{gen}(\mathcal H)\) and \(J'\in\mathrm{gen}(\mathcal H')\). If \(N\) is \(\widehat{CFD}(\mathcal H,J)\) and \(N'\) is \(\widehat{CFD}(\mathcal H',J')\), then \(N\) and \(N'\) are homotopy equivalent.</li></ul></li></ol></div></div><p class="note">The exact statement also records the set-theoretic universes in which the two manifolds lie; they may differ.</p><p class="srcl"><span class="lead">See more.</span> Lipshitz, Ozsvath, Thurston (2008), Bordered Heegaard Floer homology: Invariance and pairing, pdf p. 7.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Lipshitz, Ozsváth and Thurston (2008), in <em>Bordered Heegaard Floer homology: Invariance and pairing</em>. The statement here spells out the existence of a provincially admissible diagram and the meaning of a generic almost complex structure.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\), and let \(u\) and \(v\) be two universe levels. The following two statements hold.</p>
+<p>First, let \(Y\) be a topological space in the universe \(u\), Hausdorff and with a smooth structure of a manifold with boundary of dimension \(3\). Let \(o\) be an orientation of \(Y\) and \(\phi\colon F(\mathcal Z)\to Y\) a map. If \((Y,o,\phi)\) is a bordered three-manifold with boundary \(F(\mathcal Z)\), <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a>, then there is a bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\) that represents \((Y,o,\phi)\) and is provincially admissible.</p>
+<p>Second, there is a family assigning to each bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\) a set \(\mathrm{gen}(\mathcal H)\) of paths of real-linear endomorphisms of the tangent spaces of its surface, with the following three properties.</p>
+<ol>
+<li>For every bordered diagram \(\mathcal H\) with boundary \(\mathcal Z\), membership in \(\mathrm{gen}(\mathcal H)\) holds for a generic admissible almost complex structure on \(\mathcal H\): for every small neighbourhood of the puncture, on a dense countable intersection of open sets of the structures split over it.</li>
+<li>Let \(Y,o,\phi\) be as above, in the universe \(u\), and let \(\mathcal H\) represent \((Y,o,\phi)\) and be provincially admissible. Then for every \(J\) in \(\mathrm{gen}(\mathcal H)\), there is a type D structure \(N\) over \(\mathcal A(-\mathcal Z)\) such that \(N\) is \(\widehat{CFD}(\mathcal H,J)\), <a class="ext" href="../index.html#Be49a8562">[2, Definition BV 1.42]</a> and <a class="ext" href="../index.html#B47d39438">[2, Definition BV 1.59]</a>.</li>
+<li>Let \((Y,o,\phi)\) be as above in the universe \(u\), and let \((Y',o',\phi')\) be the same kind of data in the universe \(v\). Suppose that they are equivalent, <a class="ext" href="../index.html#B85d7e6a5">[2, Definition BV 1.18]</a>. Let \(\mathcal H\) represent \((Y,o,\phi)\) and \(\mathcal H'\) represent \((Y',o',\phi')\), both provincially admissible. Then, for all \(J\) in \(\mathrm{gen}(\mathcal H)\) and \(J'\) in \(\mathrm{gen}(\mathcal H')\), and all type D structures \(N,N'\) such that \(N\) is \(\widehat{CFD}(\mathcal H,J)\) and \(N'\) is \(\widehat{CFD}(\mathcal H',J')\), the structures \(N\) and \(N'\) are homotopy equivalent.</li>
+</ol></div><p class="src"><a href="../index.html#Bc1731d1d">Open Theorem BV 4.8 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>BorderedFloer.typeDStructure_invariant_proved</code> <span class="loc">Canon/BorderedFloer/Invariants/Proofs/TypeDInvariance.lean:25–73</span></summary><pre><code>/-- **Invariance of the type D structure.**
+
+Route: as in the source, each Heegaard move keeps the invariant, here by way of the type A module.
+* The type D structure of a generic complex structure is a twist of the type A module
+  (`FloerTheory.BorderedTwist.isTypeDStructure_module`), and homotopy equivalent modules have homotopy
+  equivalent twists (`FloerTheory.BorderedTwist.isHomotopyEquivalent_typeD`).
+* Provincially admissible diagrams exist by
+  `FloerTheory.Bordered.exists_represents_provinciallyAdmissible`.
+* Heegaard moves through provincially admissible diagrams are `FurtherProofs.exists_moves`.
+* Other complex structures give the same module by
+  `FurtherProofs.BorderedInvariance.haveNearModule_self`.
+* Isotopies are `FurtherProofs.BorderedInvariance.HaveNearModule.of_isBetaIsotopy`.
+* Slides of β-circles are `FurtherProofs.BorderedSlides.haveNearModule_of_isBetaSlide`, those of
+  α-circles and α-arcs `FurtherProofs.BorderedInvariance.HaveNearModule.of_alphaSlide`.
+* Stabilisations are `FurtherProofs.BorderedInvariance.haveNearModule_of_baseStabilisations`.
+
+Departures: the algebra of the twist replaces a second count of curves.  There are no continuation
+maps and no triangle maps: fingers lead to nice diagrams, where all generic structures count the
+same polygons (`FurtherProofs.BorderedInvariance.curveCount_eq_ncard_of_isNiceBordered`).  A
+manifold whose boundary is a sphere is treated apart
+(`FurtherProofs.BorderedSphere.typeAInvariant`). -/
+theorem typeDStructure_invariant_proved {k : ℕ} (Z : PointedMatchedCircle k) :
+    (∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+        [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+        (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y), IsBorderedManifold Z o φ →
+        ∃ H : AnalyticBorderedDiagram Z, H.Represents o φ ∧ H.IsProvinciallyAdmissible) ∧
+      ∃ generic : ∀ H : AnalyticBorderedDiagram Z,
+          Set (ℝ → ∀ a : H.Surface, TangentSpace 𝓘(ℝ, ℂ) a →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) a),
+        (∀ H : AnalyticBorderedDiagram Z, H.HoldsForGenericStructure
+          fun (J : ℝ → ∀ a : H.Surface, TangentSpace 𝓘(ℝ, ℂ) a →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) a) =&gt;
+            J ∈ generic H) ∧
+        (∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+            [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+            (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y)
+            (H : AnalyticBorderedDiagram Z), H.Represents o φ → H.IsProvinciallyAdmissible →
+            ∀ J ∈ generic H, ∃ N : TypeDStructure (borderedDGA Z.reverse), H.IsTypeDStructure J N) ∧
+        ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+          [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+          (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y) {Y' : Type v}
+          [TopologicalSpace Y'] [T2Space Y'] [ChartedSpace (EuclideanHalfSpace 3) Y']
+          [IsManifold (𝓡∂ 3) ∞ Y'] (o' : Manifold.Orientation (𝓡∂ 3) Y') (φ' : Z.Surface → Y'),
+          IsBorderedEquivalent o φ o' φ' →
+          ∀ H H' : AnalyticBorderedDiagram Z, H.Represents o φ → H.IsProvinciallyAdmissible →
+            H'.Represents o' φ' → H'.IsProvinciallyAdmissible →
+            ∀ J ∈ generic H, ∀ J' ∈ generic H',
+            ∀ N N' : TypeDStructure (borderedDGA Z.reverse), H.IsTypeDStructure J N →
+              H'.IsTypeDStructure J' N' → N.IsHomotopyEquivalent N' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The theorem is deduced from the type A theorem. The invariance of the type A module <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> gives the full type A statement, as in the proof of <a class="own" href="#r-B63420244">Theorem BV 4.7</a>. A reduction then derives the type D clauses, over \(\mathcal A(-\mathcal Z)\), from the type A clauses. For a generic structure the type D structure is an algebraic twist of the type A module, and homotopy equivalent modules have homotopy equivalent twists. This reduction is a named step that is not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The statement for the type D structure follows from the one for the type A module. This uses the result that the clauses of the type D theorem follow from those of the type A theorem, <a class="ref leanonly">FloerTheory.BorderedInvariance.typeD_invariant_of_typeA</a>.</p>
+<p>This result takes as hypothesis the statement of the type A invariance theorem. That statement says that provincially admissible diagrams exist, that each diagram has a generic set of structures, that the modules exist, and that they are homotopy equivalent.</p>
+<p>It is obtained from the invariance of the type A module <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a>, by the result that the type A statement follows from the invariance of each bordered manifold, <a class="ref leanonly">FloerTheory.Bordered.exists_genericSets_typeA</a>.</p>
+<p>We apply the first result to this statement. Its conclusion is the statement for the type D structures over \(\mathcal A(-\mathcal Z)\), <a class="ext" href="../index.html#Be49a8562">[2, Definition BV 1.42]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/BorderedFloer/Invariants/Proofs/TypeDInvariance.lean:25–73</span></summary><pre><code>  FloerTheory.BorderedInvariance.typeD_invariant_of_typeA
+    (FloerTheory.Bordered.exists_genericSets_typeA fun _ _ h =&gt; FurtherProofs.typeAInvariant h)</code></pre></details>
+<p><em>Remark.</em> The same statement also appears as <a class="ext" href="../index.html#B1d764038">[1, Theorem BV 4.2]</a>. Lipshitz, Ozsváth and Thurston (2008) first state the invariance for manifolds with parametrised boundary and then give a more precise version, for each \(\mathrm{spin}^c\) structure, which names the choices of which the invariant is independent. They work with differential modules, and the formulation here is in terms of type D structures.</p>
+<div class="res theorem" id="r-B5be61af9"><p class="rhead"><b>Theorem C <span class="alt">(Theorem BV 4.12)</span>.</b></p><div class="stmt"><p>Let \((Y_1,o_1,\phi_1)\) be a bordered three-manifold with boundary \(F(-\mathcal Z)\) and let \((Y_2,o_2,\phi_2)\) be one with boundary \(F(\mathcal Z)\). Let \(Y\) be a compact Hausdorff smooth three-manifold without boundary, with orientation \(o_Y\), glued from them by maps \(j_1\) and \(j_2\).</p><ol><li>There is an admissible bordered diagram \(\mathcal H\) with boundary \(-\mathcal Z\) that represents \((Y_1,o_1,\phi_1)\) such that, for a generic admissible almost complex structure \(J\) on \(\mathcal H\), there is a bounded strictly unital right \(A_\infty\) module over \(\mathcal A(-\mathcal Z)\) that is \(\widehat{CFA}(\mathcal H,J)\).</li><li>There is an admissible bordered diagram \(\mathcal H'\) with boundary \(\mathcal Z\) that represents \((Y_2,o_2,\phi_2)\) such that, for a generic admissible almost complex structure \(J\) on \(\mathcal H'\), there is a bounded type D structure over \(\mathcal A(-\mathcal Z)\) that is \(\widehat{CFD}(\mathcal H',J)\).</li><li>Let \(M\) be a strictly unital right \(A_\infty\) module and \(N\) a type D structure, both over \(\mathcal A(-\mathcal Z)\), such that \(M\) represents \(\widehat{CFA}(Y_1)\), \(N\) represents \(\widehat{CFD}(Y_2)\), and \(M\) or \(N\) is bounded. Let \(D\) be a pointed Heegaard diagram with analytic data of \((Y,o_Y)\), whose surface is the intersection of the two handlebodies, and suppose that \(D\) is admissible with the basepoint avoided. Then, for a generic path \(J\) of nearly symmetric almost complex structures, the hat differential \(\partial_J\) of \(D\) and the differential of \(M\boxtimes N\) are chain homotopy equivalent.</li></ol></div></div><p class="note">The exact statement also records the set-theoretic universes in which the three manifolds lie.</p><p class="srcl"><span class="lead">See more.</span> Lipshitz, Ozsvath, Thurston (2008), Bordered Heegaard Floer homology: Invariance and pairing, pdf p. 8.</p><p class="firstp"><b>Remark.</b> As best we can tell, this pairing theorem was first proved by Lipshitz, Ozsváth and Thurston (2008), in <em>Bordered Heegaard Floer homology: Invariance and pairing</em>. The statement here uses the box tensor product, with one factor bounded, and spells out the existence of admissible diagrams with bounded invariants.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\). Let \(Y_1\), \(Y_2\) and \(Y\) be topological spaces in fixed universes, Hausdorff, where \(Y_1\) and \(Y_2\) carry the smooth structure of a manifold with boundary of dimension \(3\). Let \(Y\) be compact and carry the smooth structure of a manifold of dimension \(3\) without boundary. Let \(o_1,o_2,o_Y\) be orientations. Let \(\phi_1\colon F(-\mathcal Z)\to Y_1\) and \(\phi_2\colon F(\mathcal Z)\to Y_2\) be maps, and let \(j_1\colon Y_1\to Y\) and \(j_2\colon Y_2\to Y\) be maps.</p>
+<p>Suppose that \((Y_1,o_1,\phi_1)\) is a bordered three-manifold with boundary \(F(-\mathcal Z)\) and that \((Y_2,o_2,\phi_2)\) is one with boundary \(F(\mathcal Z)\), <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a>. Suppose that \(Y\) is glued from them by \(j_1\) and \(j_2\), <a class="ext" href="../index.html#B82ed2557">[2, Definition BV 1.19]</a>. Then the following three statements hold.</p>
+<ol>
+<li>There is a bordered diagram \(\mathcal H\) with boundary \(-\mathcal Z\) that represents \((Y_1,o_1,\phi_1)\) and is admissible. For a generic admissible almost complex structure \(J\) on \(\mathcal H\), there is a strictly unital right \(A_\infty\) module \(M\) over \(\mathcal A(-\mathcal Z)\) that is bounded and is \(\widehat{CFA}(\mathcal H,J)\).</li>
+<li>There is a bordered diagram \(\mathcal H'\) with boundary \(\mathcal Z\) that represents \((Y_2,o_2,\phi_2)\) and is admissible. For a generic admissible almost complex structure \(J\) on \(\mathcal H'\), there is a bounded type D structure \(N\) over \(\mathcal A(-\mathcal Z)\) that is \(\widehat{CFD}(\mathcal H',J)\).</li>
+<li>Let \(M\) be a strictly unital right \(A_\infty\) module over \(\mathcal A(-\mathcal Z)\) and let \(N\) be a type D structure over \(\mathcal A(-\mathcal Z)\). Suppose that \(M\) represents \(\widehat{CFA}(Y_1)\) and \(N\) represents \(\widehat{CFD}(Y_2)\), <a class="ext" href="../index.html#Bf822de19">[2, Definition BV 1.4]</a> and <a class="ext" href="../index.html#B434ac01c">[2, Definition BV 1.5]</a>. Suppose that \(M\) or \(N\) is bounded. Let \(D\) be a pointed Heegaard diagram with analytic data of \((Y,o_Y)\), whose surface is the intersection of the two handlebodies, and suppose that \(D\) is admissible with the basepoint avoided. Then, for a generic path \(J\) of nearly symmetric almost complex structures, the hat differential \(\partial_J\) of \(D\) and the box tensor differential of \(M\) and \(N\) are chain homotopy equivalent. See <a class="ext" href="../index.html#B0dca45f2">[2, Definition BV 1.51]</a> and <a class="ext" href="../index.html#B031bedb7">[2, Definition BV 1.52]</a>.</li>
+</ol></div><p class="src"><a href="../index.html#B5be61af9">Open Theorem BV 4.12 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>BorderedFloer.boxDifferential_homotopyEquivalent_hatBoundaryMap_proved</code> <span class="loc">Canon/BorderedFloer/Invariants/Proofs/Pairing.lean:27–81</span></summary><pre><code>/-- **The pairing theorem**: `BorderedFloer.boxDifferential_homotopyEquivalent_hatBoundaryMap`.
+
+Route: the proof of Lipshitz, Ozsváth and Thurston by nice diagrams.
+* Every bordered manifold has an admissible nice diagram (`FurtherProofs.exists_isNiceBordered`).
+* Two such diagrams glue to a nice diagram (`BorderedFloer.Gluing.isNiceDiagram_gluedDiagram`) of
+  the closed manifold (`BorderedFloer.Gluing.isDiagramOf_gluedDiagram`).
+* In a nice bordered diagram a generic structure counts the rigid polygons and half-strips, so the
+  higher operations vanish (`FloerTheory.BorderedPairing.exists_countsRigid_of_generic`).
+* In the glued diagram it counts the empty bigons and rectangles, by the theorem of Sarkar and Wang
+  (`FloerAnalysis.counts_in_nice_diagrams_polygonDomain`), and these match
+  (`FloerTheory.BorderedPairing.exists_nice_pairing`).
+* Admissible diagrams have bounded modules
+  (`FloerTheory.BorderedPairing.exists_isTypeAModule_isBounded`,
+  `FloerTheory.BorderedPairing.exists_isTypeDStructure_isBounded`).
+* Other diagrams follow from the invariance of the bordered invariants
+  (`FurtherProofs.typeAInvariant`, `FloerTheory.Bordered.typeDInvariant`) and of the closed complex
+  (`FloerTheory.HatInvariance.holdsForGenericPath_isChainHomotopyEquivalent`).
+
+Departures: the box tensor product of representatives, one of them bounded, replaces the derived
+tensor product (`BorderedFloer.isChainHomotopyEquivalent_of_representatives`), and nice diagrams
+come from finger moves alone. -/
+theorem boxDifferential_homotopyEquivalent_hatBoundaryMap_proved {k : ℕ}
+    (W : PointedMatchedCircle k) {Y₁ : Type*} [TopologicalSpace Y₁] [T2Space Y₁]
+    [ChartedSpace (EuclideanHalfSpace 3) Y₁] [IsManifold (𝓡∂ 3) ∞ Y₁]
+    (o₁ : Manifold.Orientation (𝓡∂ 3) Y₁) (φ₁ : W.reverse.Surface → Y₁)
+    (h₁ : IsBorderedManifold W.reverse o₁ φ₁) {Y₂ : Type*} [TopologicalSpace Y₂] [T2Space Y₂]
+    [ChartedSpace (EuclideanHalfSpace 3) Y₂] [IsManifold (𝓡∂ 3) ∞ Y₂]
+    (o₂ : Manifold.Orientation (𝓡∂ 3) Y₂) (φ₂ : W.Surface → Y₂) (h₂ : IsBorderedManifold W o₂ φ₂)
+    {Y : Type*} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y] [IsManifold (𝓡 3) ∞ Y]
+    (oY : Manifold.Orientation (𝓡 3) Y) (j₁ : Y₁ → Y) (j₂ : Y₂ → Y)
+    (hj : IsBorderedGluing o₁ φ₁ o₂ φ₂ oY j₁ j₂) :
+    (∃ H : AnalyticBorderedDiagram W.reverse, H.Represents o₁ φ₁ ∧ H.IsAdmissible ∧
+        H.HoldsForGenericStructure fun
+            (J : ℝ → ∀ a : H.Surface, TangentSpace 𝓘(ℝ, ℂ) a →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) a) =&gt;
+          ∃ M : AInfinityModule (borderedDGA W.reverse), H.IsTypeAModule J M ∧ M.IsBounded) ∧
+      (∃ H : AnalyticBorderedDiagram W, H.Represents o₂ φ₂ ∧ H.IsAdmissible ∧
+        H.HoldsForGenericStructure fun
+            (J : ℝ → ∀ a : H.Surface, TangentSpace 𝓘(ℝ, ℂ) a →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) a) =&gt;
+          ∃ N : TypeDStructure (borderedDGA W.reverse), H.IsTypeDStructure J N ∧ N.IsBounded) ∧
+      ∀ (M : AInfinityModule (borderedDGA W.reverse))
+        (N : TypeDStructure (borderedDGA W.reverse)),
+        IsTypeARepresentative o₁ φ₁ M → IsTypeDRepresentative o₂ φ₂ N →
+        M.IsBounded ∨ N.IsBounded →
+        ∀ D : HeegaardFloer.AnalyticDiagram oY,
+          Manifold3.IsAdmissibleDiagram (D.lowerBody ∩ D.upperBody)
+            (fun i =&gt; D.inclusion ∘ D.lower i) (fun i =&gt; D.inclusion ∘ D.upper i)
+            {D.inclusion D.basepoint} →
+          D.HoldsForGenericPath fun
+              (J : ℝ → ∀ x : SymmetricProductSpace D.Surface (D.genus + 1 - 1),
+                TangentSpace 𝓘(ℝ, Fin (D.genus + 1 - 1) → ℂ) x →L[ℝ]
+                  TangentSpace 𝓘(ℝ, Fin (D.genus + 1 - 1) → ℂ) x) =&gt;
+            IsChainHomotopyEquivalent (D.hatBoundaryMap J) (boxDifferential M N) :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The three clauses are those of <a class="ext" href="../index.html#Bd03bf2b7">[1, Proposition BV 4.10]</a>, which derives them from the type A invariance statements <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a> of the two pieces. Both pieces are bordered three-manifolds by hypothesis, so <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> supplies these statements, once for the boundary \(F(-\mathcal Z)\) and once for \(F(\mathcal Z)\). See Section 7 for the role of the closed hat complex.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The statement is the one of <a class="ext" href="../index.html#Bd03bf2b7">[1, Proposition BV 4.10]</a>, which derives the three clauses from the invariance of the type A modules of the two pieces. So it suffices to verify the hypotheses of that result.</p>
+<p>The gluing hypothesis is the same. The type A invariance statements <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a> for \((Y_1,o_1,\phi_1)\) and \((Y_2,o_2,\phi_2)\) follow from the invariance of the type A module <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a>.</p>
+<p>We apply that invariance to \((Y_1,o_1,\phi_1)\), which is a bordered three-manifold by hypothesis. We apply it to \((Y_2,o_2,\phi_2)\) in the same way.</p>
+<p>This gives the three clauses of the pairing theorem. The first two give admissible diagrams with bounded invariants. The last gives the chain homotopy equivalence of the hat differential with the box tensor differential.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/BorderedFloer/Invariants/Proofs/Pairing.lean:27–81</span></summary><pre><code>  FurtherProofs.pairing_of_typeA hj (FurtherProofs.typeAInvariant h₁)
+    (FurtherProofs.typeAInvariant h₂)</code></pre></details>
+<p><em>Remark.</em> The same statement also appears as <a class="ext" href="../index.html#B4fd2f438">[1, Theorem BV 4.3]</a>. Lipshitz, Ozsváth and Thurston (2008) state the theorem with the \(A_\infty\) tensor product where Theorem C has \(\boxtimes\). Every pointed matched circle is the reversal of another, so it is no restriction that both invariants are over \(\mathcal A(-\mathcal Z)\). The boundedness of one factor matters for the meaning of the last clause, because infinite sums in the box tensor differential are read as \(0\), <a class="ext" href="../index.html#B0dca45f2">[2, Definition BV 1.51]</a>. Type D structures have finitely many generators, as those coming from bordered diagrams do, and the theorem makes no statement about larger representatives of \(\widehat{CFD}(Y_2)\).</p>
+</section>
+<section class="mj"><h2><span class="no">4.</span> Joining two diagrams of one manifold</h2>
+<p>The definitions leave everything about independence of choices to be proved, and the first task is to compare two diagrams of the same bordered manifold. This stage is carried out in <a class="ext" href="../index.html#paper-bv-pairing">[1]</a>, with the notions of diagram and admissibility from <a class="ext" href="../index.html#paper-bv-algebra">[2]</a>.</p><p>The moves that keep the surface are isotopies of the \(\beta\)-circles <a class="ext" href="../index.html#Bae169949">[1, Definition BV 3.16]</a> and of the \(\alpha\)-curves <a class="ext" href="../index.html#Baec28c98">[1, Definition BV 3.17]</a>, handleslides <a class="ext" href="../index.html#Bb546663e">[1, Definition BV 3.18]</a>, <a class="ext" href="../index.html#B8c486202">[1, Definition BV 3.19]</a>, and arc slides <a class="ext" href="../index.html#B94d54149">[1, Definition BV 3.22]</a>. A surface step is defined in <a class="ext" href="../index.html#Bbf30e396">[1, Definition BV 3.23]</a>. Admissibility has to be kept along the way, and this is built into the relation used for the comparison.</p>
+<div class="res definition" id="r-B86539819"><p class="rhead"><b>Definition BV 3.24.</b></p><div class="stmt"><p>Let \(\mathcal H\) and \(\mathcal H'\) be bordered diagrams with boundary \(\mathcal Z\). They are <em>joined on the surface</em> if a finite chain of diagrams, possibly of length zero, leads from \(\mathcal H\) to \(\mathcal H'\) such that any two consecutive diagrams are related by a surface step in one of the two directions and every diagram after the first is provincially admissible.</p></div></div><p class="note">The first diagram of the chain is not required to be provincially admissible.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal H\) and \(\mathcal H'\) be bordered diagrams with boundary \(\mathcal Z\). They are <em>joined on the surface</em> if \((\mathcal H,\mathcal H')\) lies in the reflexive transitive closure of the following relation. A diagram \(A\) is related to a diagram \(B\) when \(B\) is provincially admissible and either \((A,B)\) or \((B,A)\) is a surface step, as in <a class="ext" href="../index.html#Bbf30e396">[1, Definition BV 3.23]</a>.</p>
+<p>So a chain of such relations leads from \(\mathcal H\) to \(\mathcal H'\). Every diagram of the chain after the first is provincially admissible. The first diagram \(\mathcal H\) is not required to be.</p></div><p class="src"><a href="../index.html#B86539819">Open Definition BV 3.24 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FloerTheory.BorderedMoves.IsJoinedOnSurface</code> <span class="loc">Canon/Lemmas/FloerTheory/BorderedMoves/SurfaceSteps.lean:31–35</span></summary><pre><code>/-- Isotopies, slides and their inverses lead from the first diagram to the second through
+provincially admissible diagrams. -/
+def IsJoinedOnSurface (H H' : AnalyticBorderedDiagram Z) : Prop :=
+  Relation.ReflTransGen
+    (fun A B =&gt; B.IsProvinciallyAdmissible ∧ (IsSurfaceStep A B ∨ IsSurfaceStep B A)) H H'</code></pre></details>
+<p>Two diagrams of one manifold may have different genus, so moves on a fixed surface cannot suffice. The missing move is a stabilisation in the region of the basepoint <a class="ext" href="../index.html#B85933eee">[1, Definition BV 3.25]</a>, applied to the shrunk diagram <a class="ext" href="../index.html#Bc149d191">[1, Definition BV 3.26]</a>. The next result says that these stabilisations and the surface steps are enough, provided that the \(\alpha\)-arcs leave the puncture in standard directions.</p>
+<div class="res proposition" id="r-Bd4936ed9"><p class="rhead"><b>Proposition BV 3.28.</b></p><div class="stmt"><p>Let \(\mathcal H\) and \(\mathcal H'\) be provincially admissible bordered diagrams with boundary \(\mathcal Z\) that represent the same \((Y,o,\phi)\). Suppose that in both diagrams the direction of every end \(q\) is \(-\mu_q\), where \(\mu_q\) is the middle angle of <a class="ext" href="../index.html#B0479435f">[1, Definition BV 3.27]</a>. Then there are provincially admissible bordered diagrams \(\mathcal K\) and \(\mathcal K'\) with boundary \(\mathcal Z\) that are joined on the surface, such that \(\mathcal K\) is reached from \(\mathcal H\), and \(\mathcal K'\) from \(\mathcal H'\), by finitely many steps, possibly none. Each step passes from a diagram \(A\) to a stabilisation, in the region of the basepoint, of the shrunk diagram of \(A\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, these moves, with the stabilisations first and in the region of the basepoint, were first given by Lipshitz in the thesis <em>A Heegaard-Floer invariant of bordered 3-manifolds</em> (2006). Lipshitz, Ozsváth and Thurston, in <em>Bordered Heegaard Floer homology: Invariance and pairing</em> (2008, published 2018), keep the diagrams provincially admissible along the way. Here the directions at the ends are also fixed.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\). Let \(\mathcal H\) and \(\mathcal H'\) be bordered diagrams with boundary \(\mathcal Z\). Let \(Y\) be a smooth Hausdorff manifold with boundary of dimension \(3\), with an orientation \(o\) and a map \(\phi\colon F(\mathcal Z)\to Y\).</p>
+<p>Suppose that \(\mathcal H\) and \(\mathcal H'\) represent \((Y,o,\phi)\). Suppose that, in both diagrams, the direction of every end \(q\) is \(-\mu_q\), where \(\mu_q\) is the middle angle of <a class="ext" href="../index.html#B0479435f">[1, Definition BV 3.27]</a>. Suppose that \(\mathcal H\) and \(\mathcal H'\) are provincially admissible.</p>
+<p>Then there are bordered diagrams \(\mathcal K\) and \(\mathcal K'\) with boundary \(\mathcal Z\) with the following properties. The diagram \(\mathcal K\) is reached from \(\mathcal H\) by finitely many steps, possibly none. Each step goes from a diagram \(A\) to a diagram \(B\) such that there is a stabilisation in the region of the basepoint, <a class="ext" href="../index.html#B85933eee">[1, Definition BV 3.25]</a>, from the shrunk diagram of \(A\), <a class="ext" href="../index.html#Bc149d191">[1, Definition BV 3.26]</a>, to \(B\).</p>
+<p>The diagram \(\mathcal K'\) is reached from \(\mathcal H'\) in the same way. Both \(\mathcal K\) and \(\mathcal K'\) are provincially admissible. They are joined on the surface, in the sense of <a class="own" href="#r-B86539819">Definition BV 3.24</a>.</p></div><p class="src"><a href="../index.html#Bd4936ed9">Open Proposition BV 3.28 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FurtherProofs.exists_moves</code> <span class="loc">Canon/Lemmas/FurtherProofs/BorderedMoves/Proofs/Moves.lean:83–100</span></summary><pre><code>/-- **Diagrams of one bordered manifold**, provincially admissible and with the middle angles,
+become after stabilisations diagrams joined on one surface. -/
+theorem exists_moves {o : Manifold.Orientation (𝓡∂ 3) M} {φ : Z.Surface → M}
+    (h : H.Represents o φ) (h' : H'.Represents o φ) (ha : ∀ q, H.angle q = -midAngle q)
+    (ha' : ∀ q, H'.angle q = -midAngle q) (hH : H.IsProvinciallyAdmissible)
+    (hH' : H'.IsProvinciallyAdmissible) :
+    ∃ K K' : AnalyticBorderedDiagram Z,
+      Relation.ReflTransGen (fun A B =&gt; Nonempty (BaseStabilisation (shrunk A) B)) H K ∧
+      Relation.ReflTransGen (fun A B =&gt; Nonempty (BaseStabilisation (shrunk A) B)) H' K' ∧
+      K.IsProvinciallyAdmissible ∧ K'.IsProvinciallyAdmissible ∧ IsJoinedOnSurface K K' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The idea is to place both diagrams at middle levels of height functions on one bordism, where they can be compared on one surface. Since \((Y,o,\phi)\) is a bordered three-manifold <a class="ext" href="../index.html#B1d1161c4">[2, Definition BV 1.17]</a>, there is an oriented bordism from a closed oriented surface to the empty surface, with a map from \(F(\mathcal Z)\), that is again a bordered three-manifold and is represented by every diagram that represents \((Y,o,\phi)\). In particular both given diagrams represent it. One then passes to a model of its interior, a three-manifold without boundary, for the comparison. Because the ends have the middle angles, each diagram can be placed at a middle level of a height function on the bordism. Two diagrams placed in this way become joined on one surface after stabilisations in the region of the basepoint. These steps are not set out here.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The idea is to place both diagrams at middle levels of height functions on one bordism, where they can be compared on one surface.</p>
+<p>Since \((Y,o,\phi)\) is a bordered three-manifold, there is a closed oriented surface \(N\) and an oriented bordism \(W\) from \(N\) to the empty surface, <a class="ref leanonly">FloerTheory.BorderedSides.exists_bordismModel</a>. It comes with a map \(\psi\) from \(F(\mathcal Z)\) to \(W\).</p>
+<p>The triple formed by \(W\), its orientation and \(\psi\) is again a bordered three-manifold. Every diagram that represents \((Y,o,\phi)\) also represents this triple.</p>
+<p>In particular \(\mathcal H\) and \(\mathcal H'\) both represent the triple on \(W\). The bordism is in the sense of <a class="ref leanonly">BordismB</a>, and the empty surface is that of <a class="ref leanonly">BordismB.ClosedOrientedManifold.empty</a>.</p>
+<p>Next choose an interior model of \(W\), <a class="ref leanonly">Sutured.EndFlow.exists_interiorModel</a>. This is a three-manifold \(P\) without boundary, with a local diffeomorphism \(\iota\) from \(P\) onto the interior of \(W\).</p>
+<p>By the result that a represented diagram is realised at a middle level, <a class="ref leanonly">FurtherProofs.exists_middle_of_represents</a>, applied to \(\mathcal H\), we obtain a height function \(f\) on \(W\) with a field \(v\) that raises it.</p>
+<p>The height function has the properties of <a class="ref leanonly">BorderedFloer.IsTopHeight</a>. We also obtain a level \(c\) strictly between the values \(\mathrm{low}\) and \(\mathrm{high}\) of its critical points of index one and two.</p>
+<p>Moreover \(\mathcal H\) is placed at the side where \(f\circ\iota\) is below \(c\), in the sense of <a class="ref leanonly">FloerTheory.BorderedSides.IsPlaced</a>. The parts of this side that are compressed are compressed only by the circles of \(\mathcal H\), in the sense of <a class="ref leanonly">FloerTheory.BorderedSides.IsExact</a>.</p>
+<p>The result applies because the direction of every end \(q\) of \(\mathcal H\) is \(-\mu_q\), where \(\mu_q\) is the middle angle <a class="ext" href="../index.html#B0479435f">[1, Definition BV 3.27]</a>. It also needs the representation of the triple on \(W\) obtained above.</p>
+<p>Applying the same result to \(\mathcal H'\) gives a height function \(f'\), a field \(v'\), a level \(c'\), and a placement and compression statement for \(\mathcal H'\). The bordism and the interior model are the same as before.</p>
+<p>We now apply the lemma on diagrams placed at middle levels of one bordism. Its hypotheses are the interior model, the fact that the boundary of \(W\) is embedded, the two sets of data for \(f\) and \(f'\), the levels \(c\) and \(c'\), and the two placements.</p>
+<p>It also uses that \(\mathcal H\) and \(\mathcal H'\) are provincially admissible, and that their ends have the middle angles. The lemma says that two such diagrams become joined on one surface after stabilisations in the region of the basepoint.</p>
+<p>Its conclusion gives the diagrams \(\mathcal K\) and \(\mathcal K'\) with the properties required. The diagram \(\mathcal K\) is reached from \(\mathcal H\) by steps that are stabilisations, <a class="ext" href="../index.html#B85933eee">[1, Definition BV 3.25]</a>, from the shrunk diagram of the previous one, <a class="ext" href="../index.html#Bc149d191">[1, Definition BV 3.26]</a>.</p>
+<p>The diagram \(\mathcal K'\) is reached from \(\mathcal H'\) in the same way. Both are provincially admissible, and they are joined on the surface in the sense of <a class="own" href="#r-B86539819">Definition BV 3.24</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/FurtherProofs/BorderedMoves/Proofs/Moves.lean:83–100</span></summary><pre><code> by
+  obtain ⟨N, W, ψ, hW, hmodel⟩ := exists_bordismModel h.1
+  obtain ⟨P, _, _, _, _, ι, hι⟩ := exists_interiorModel W.carrier
+  obtain ⟨f, v, δ, low, high, top, c, e, hf, hc, he, hx⟩ :=
+    exists_middle_of_represents W (hmodel _ h) ha hι
+  obtain ⟨f', v', δ', low', high', top', c', e', hf', hc', he', hx'⟩ :=
+    exists_middle_of_represents W (hmodel _ h') ha' hι
+  exact exists_isJoinedOnSurface_of_middle hι hW.isEmbedding_boundary.2.le hf hf' hc hc' he hx hH
+    he' hx' hH' ha ha'</code></pre></details>
+<p>The condition on the directions of the ends is a normalisation. It is removed in the next stages by comparing each diagram with one that has the middle angles at its ends; this comparison appears among the hypotheses of the invariance criterion <a class="ext" href="../index.html#B479aa4c8">[1, Proposition BV 3.33]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">5.</span> Nice diagrams, slides and modules near the puncture</h2>
+<p>The previous stage left a chain of elementary moves, and it remains to see that each move preserves the type A module up to homotopy equivalence. This stage too is carried out in <a class="ext" href="../index.html#paper-bv-pairing">[1]</a>.</p><p>The comparison is local at the puncture. Two diagrams have a common module near their punctures when one module serves near every diagram matched to either of them, <a class="ext" href="../index.html#B47cbfab4">[1, Definition BV 3.32]</a>. To establish this for a slide one has to control counts of holomorphic curves, and this is where nice diagrams enter.</p>
+<div class="res definition" id="r-Bf3a410e0"><p class="rhead"><b>Definition BV 3.39.</b></p><div class="stmt"><p>Let \(\mathcal H\) be a bordered diagram. Let \(A\) be the union of its \(\alpha\)-curves and the puncture, let \(B\) be the union of its \(\beta\)-circles, and let \(L\) be the set of points in the direction of the basepoint, which is the image of \((0,1)\) under the inverse of the chart at the puncture. The diagram is <em>nice</em> if every point of \(A\cap B\) has a crossing chart for \(A\) and \(B\), defined on the whole surface, and every component \(R\) of the complement of \(A\cup B\) that misses \(L\) is of one of two kinds:</p><ul><li>\(R\) misses the domain of the chart at the puncture, is homeomorphic to an open disc, and has \(2\) or \(4\) corners <a class="ext" href="../index.html#Bb9c38c47">[1, Definition BV 3.38]</a>;</li><li>\(R\) is an end rectangle <a class="ext" href="../index.html#Bdebc566c">[1, Definition BV 3.37]</a> between two consecutive ends \(q\) and \(q+1\), and has \(2\) corners.</li></ul></div></div><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal H\) be a bordered diagram. Write \(\mathcal A\) for the set of points of its \(\alpha\)-curves together with the puncture, and \(\mathcal B\) for the set of points of its \(\beta\)-circles. Write \(L\) for the set of points in the direction of the basepoint, the image of \((0,1)\) under \(r\mapsto\varepsilon^{-1}(r)\). The diagram is <em>nice</em> if the following two conditions hold.</p>
+<ol>
+<li>For every point \(p\) of \(\mathcal A\cap\mathcal B\), there is a crossing chart at \(p\) for \(\mathcal A\) and \(\mathcal B\), defined on the whole surface.</li>
+<li>For every point \(x\) outside \(\mathcal A\cup\mathcal B\), let \(R_x\) be the connected component of \(x\) in the complement of \(\mathcal A\cup\mathcal B\). If \(R_x\) misses \(L\), then one of the two cases (a) and (b) holds.</li>
+</ol>
+<p>In case (a), three things hold. The region \(R_x\) misses the source of the chart \(\varepsilon\). It is homeomorphic to the open unit disc in \(\mathbb C\). It has \(2\) corners or it has \(4\) corners with respect to \(\mathcal A\) and \(\mathcal B\), in the sense of <a class="ext" href="../index.html#Bb9c38c47">[1, Definition BV 3.38]</a>.</p>
+<p>In case (b), there are ends \(q\) and \(q'\) with \(q'=q+1\) as numbers. The region \(R_x\) is an end rectangle between \(q\) and \(q'\) in the sense of <a class="ext" href="../index.html#Bdebc566c">[1, Definition BV 3.37]</a>, and it has \(2\) corners.</p></div><p class="src"><a href="../index.html#Bf3a410e0">Open Definition BV 3.39 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.Gluing.IsNiceBordered</code> <span class="loc">Canon/Lemmas/BorderedFloer/Gluing/NiceBordered.lean:96–109</span></summary><pre><code>/-- The diagram is nice: its crossings have crossing charts, and every region that misses the
+direction of the basepoint is either off the chart at the puncture and a bigon or a square, or a
+rectangle at the puncture between consecutive ends with two corners. -/
+def IsNiceBordered : Prop :=
+  (∀ p ∈ H.alphaSet ∩ H.betaSet, ∃ c, IsCrossingChart univ H.alphaSet H.betaSet p c) ∧
+  ∀ x, x ∉ H.alphaSet ∪ H.betaSet →
+    Disjoint (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x) H.baseRay →
+    (Disjoint (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x) H.endChart.source ∧
+        Nonempty (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x ≃ₜ ball (0 : ℂ) 1) ∧
+        (HasCorners H.alphaSet H.betaSet 2 (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x) ∨
+          HasCorners H.alphaSet H.betaSet 4 (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x))) ∨
+      ∃ q q' : Fin (4 * k), q'.val = q.val + 1 ∧
+        IsEndRectangle H q q' (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x) ∧
+        HasCorners H.alphaSet H.betaSet 2 (connectedComponentIn (H.alphaSet ∪ H.betaSet)ᶜ x)</code></pre></details>
+<p>Informally, away from the basepoint a nice diagram consists of bigons and squares, together with rectangles that run into the puncture. Nice diagrams, and the use of finger moves to reach them, are due to <a class="lit" href="#lit-sarkar-wang-algorithm-heegaard-floer">Sarkar and Wang (2006)</a>; the bordered version is that of Lipshitz, Ozsváth and Thurston (2008). Diagrams are made nice by finger moves <a class="ext" href="../index.html#B283d7f0b">[1, Definition BV 2.47]</a>, which are defined on a surface without puncture obtained as follows.</p>
+<div class="recall"><p>Given a bordered diagram with boundary \(-\mathcal Z\), called a cap, and one with boundary \(\mathcal Z\), the <em>capped surface</em> is the surface glued from the two. The gluing is a conformal sewing along the punctures <a class="ext" href="../index.html#Be2488bdf">[1, Definition BV 2.29]</a>.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>FurtherProofs.BorderedNice.Capped</code> <span class="loc">Canon/Lemmas/FurtherProofs/BorderedNice/Proofs/Stage.lean:74–75</span></summary><pre><code>/-- The capped surface. -/
+abbrev Capped : Type := GluedSurface C H</code></pre></details></div>
+<p>The pattern of curves on a surface is then encoded combinatorially. A curve system <a class="ext" href="../index.html#Bc808ddf7">[1, Definition BV 2.10]</a> has darts, each consisting of a crossing and one of its four quadrants <a class="ext" href="../index.html#B5454b936">[1, Definition BV 2.13]</a>, and a curve frame chooses oriented bands along the circles <a class="ext" href="../index.html#Ba64b9db2">[1, Definition BV 2.20]</a>.</p>
+<div class="recall"><p>A curve frame of a curve system on a smooth surface determines a <em>square map</em>, a combinatorial model whose corners are the darts of the system. Its involutions are given by the steps along edges and the flips of darts, and a dart is marked when its region contains a base point.</p><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>Canon.Floer.Heegaard.CurveSystem.CurveFrame.toSquareMap</code> <span class="loc">Canon/Other/Proofs/Lemmas/Floer/Heegaard/Nice/DiagramMap.lean:39–81</span></summary><pre><code>/-- The map of a transverse system, marked where the region has a base point. -/
+@[simps]
+def toSquareMap : SquareMap where
+  Dart := H.Dart
+  finite :=
+    have := F.finite_crossings.to_subtype
+    inferInstance
+  sA := F.edgeStep true
+  sB := F.edgeStep false
+  fA := H.flipDart true
+  fB := H.flipDart false
+  parity d := decide (d.2.val % 2 = 1)
+  marked d := ∃ i, H.base i ∈ H.regionSet (dartRegion F.isTransverse d)
+  sA_sA := F.involutive_edgeStep true
+  sB_sB := F.involutive_edgeStep false
+  fA_fA d := Prod.ext rfl (flipSide_flipSide true d.2)
+  fB_fB d := Prod.ext rfl (flipSide_flipSide false d.2)
+  fA_fB d := Prod.ext rfl (flipSide_comm d.2)
+  sA_fA := edgeStep_flipDart true
+  sB_fB := edgeStep_flipDart false
+  parity_sA d := by
+    have := edgeStep_mod_two (F := F) true d
+    simp only [← decide_not, decide_eq_decide]
+    omega
+  parity_sB d := by
+    have := edgeStep_mod_two (F := F) false d
+    simp only [← decide_not, decide_eq_decide]
+    omega
+  parity_fA d := by
+    have := flipSide_mod_two true d.2
+    show decide ((flipSide true d.2).val % 2 = 1) = !decide (d.2.val % 2 = 1)
+    rw [← decide_not, decide_eq_decide]
+    omega
+  parity_fB d := by
+    have := flipSide_mod_two false d.2
+    show decide ((flipSide false d.2).val % 2 = 1) = !decide (d.2.val % 2 = 1)
+    rw [← decide_not, decide_eq_decide]
+    omega
+  sA_ne_fA := F.edgeStep_ne_flipDart true
+  sB_ne_fB := F.edgeStep_ne_flipDart false
+  fA_ne_fB d h := (show ∀ q, flipSide true q ≠ flipSide false q by decide) d.2 (congrArg Prod.snd h)
+  marked_sA d := by rw [dartRegion_edgeStep]
+  marked_sB d := by rw [dartRegion_edgeStep]</code></pre></details></div>
+<p>Rigid domains from one generator to another with a prescribed sequence of chords <a class="ext" href="../index.html#B213da57c">[1, Definition BV 2.75]</a> are counted modulo two <a class="ext" href="../index.html#B0b4306ff">[1, Definition BV 2.76]</a>. The following result, whose statement we give in full, turns a relation between such counts into a relation between modules. In it, the generators of one diagram are those of the other together with cancelling pairs. The counts are assumed to be related as in the elimination of these pairs, for the empty sequence of chords and for a single proper chord, and the conclusion is that one module serves near the punctures of both diagrams.</p>
+<div class="res proposition" id="r-B0caa1969"><p class="rhead"><b>Proposition BV 2.77.</b></p><div class="stmt"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\) with \(k\neq0\). Let \(\mathcal H\) and \(\mathcal H'\) be bordered diagrams with boundary \(\mathcal Z\), and let \(\mathcal L\) be a bordered diagram with boundary \(-\mathcal Z\). Write \(n_{\mathcal H}\) for the count of <a class="ext" href="../index.html#B0b4306ff">[1, Definition BV 2.76]</a>.</p>
+<p>Suppose that \(\mathcal H\) and \(\mathcal H'\) are nice, <a class="own" href="#r-Bf3a410e0">Definition BV 3.39</a>, and provincially admissible. Let \(P\) be a finite type, in a fixed universe. Let \(\sigma\) be a bijection from the generators of \(\mathcal H'\) to \((\mathrm{Gen}(\mathcal H)\sqcup P)\sqcup P\). Let \(\varphi\colon\mathrm{Gen}(\mathcal H)\times P\to\mathbb Z/2\) and \(r\colon P\to\mathbb R\) be functions.</p>
+<p>For a generator \(\mathbf x\) of \(\mathcal H\) and \(p\in P\), write \(u_{\mathbf x}=\sigma^{-1}(\mathrm{inl}\,\mathrm{inl}\,\mathbf x)\), \(v_p=\sigma^{-1}(\mathrm{inr}\,p)\) and \(w_p=\sigma^{-1}(\mathrm{inl}\,\mathrm{inr}\,p)\). Write \(\langle\rangle\) for the empty sequence and \(\langle\{c\}\rangle\) for the sequence whose only term is the one-element set \(\{c\}\) of chords. Suppose the following.</p>
+<ol>
+<li>For every generator \(\mathbf x\) of \(\mathcal H\), the set of arcs occupied by \(u_{\mathbf x}\) equals that occupied by \(\mathbf x\).</li>
+<li>For every \(\mathbf x\) and \(p\) with \(\varphi(\mathbf x,p)\neq0\), the set of arcs occupied by \(v_p\) equals that occupied by \(\mathbf x\).</li>
+<li>For every \(p\), we have \(n_{\mathcal H'}(v_p,w_p;\langle\rangle)=1\).</li>
+<li>For all \(p,q\) with \(n_{\mathcal H'}(v_p,w_q;\langle\rangle)\neq0\) and \(p\neq q\), we have \(r(p)&lt;r(q)\).</li>
+<li>For all \(\mathbf x\) and \(q\), the count \(n_{\mathcal H'}(u_{\mathbf x},w_q;\langle\rangle)\) equals \(\sum_{p}\varphi(\mathbf x,p)\,n_{\mathcal H'}(v_p,w_q;\langle\rangle)\).</li>
+<li>For every proper chord \(c\) of \(\mathcal Z\), <a class="ext" href="../index.html#B0d947094">[1, Definition BV 2.73]</a>, and all \(\mathbf x\) and \(q\), we have \(n_{\mathcal H'}(u_{\mathbf x},w_q;\langle\{c\}\rangle)=0\).</li>
+<li>For every proper chord \(c\) and all \(p\) and \(q\), we have \(n_{\mathcal H'}(v_p,w_q;\langle\{c\}\rangle)=0\).</li>
+<li>For every sequence \(S\) that is empty or is \(\langle\{c\}\rangle\) for a proper chord \(c\), and all generators \(\mathbf x,\mathbf y\) of \(\mathcal H\), the count \(n_{\mathcal H}(\mathbf x,\mathbf y;S)\) equals \(n_{\mathcal H'}(u_{\mathbf x},u_{\mathbf y};S)+\sum_{p}\varphi(\mathbf x,p)\,n_{\mathcal H'}(v_p,u_{\mathbf y};S)\).</li>
+</ol>
+<p>Then one module serves near the punctures of \(\mathcal H\) and \(\mathcal H'\), <a class="ext" href="../index.html#B47cbfab4">[1, Definition BV 3.32]</a>.</p></div></div><p class="note">The diagram \(\mathcal L\) with boundary \(-\mathcal Z\) is a hypothesis that does not occur in the conclusion. It is used in the proof, as a cap.</p><p class="firstp"><b>Remark.</b> As best we can tell, this has not appeared in print in this form; it serves the invariance argument used here, by comparing the modules of two nice bordered diagrams whose generators differ by cancelling pairs.</p><details class="fold"><summary>Source</summary><p class="src"><span class="lead">Margin flag.</span> <b>Hypotheses.</b> The diagram \(\mathcal L\) is a hypothesis that does not occur in the conclusion.</p><p class="src"><a href="../index.html#B0caa1969">Open Proposition BV 2.77 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FurtherProofs.BorderedInvariance.HaveNearModule.of_elimination</code> <span class="loc">Canon/Lemmas/FurtherProofs/BorderedSlides/Proofs/RigidElimination.lean:41–88</span></summary><pre><code>/-- **Elimination of pairs for nice diagrams**, in terms of the numbers of rigid domains. -/
+theorem HaveNearModule.of_elimination (L : AnalyticBorderedDiagram Z.reverse)
+    (hn : Gluing.IsNiceBordered H) (hn' : Gluing.IsNiceBordered H')
+    (hH : H.IsProvinciallyAdmissible) (hH' : H'.IsProvinciallyAdmissible)
+    {P : Type*} [Fintype P] (σ : H'.Generator ≃ (H.Generator ⊕ P) ⊕ P)
+    (φ : H.Generator → P → ZMod 2) (r : P → ℝ)
+    (hi : ∀ x, H'.occupied (σ.symm (.inl (.inl x))) = H.occupied x)
+    (hφ : ∀ x p, φ x p ≠ 0 → H'.occupied (σ.symm (.inr p)) = H.occupied x)
+    (hd : ∀ p, rigidCount H' (σ.symm (.inr p)) (σ.symm (.inl (.inr p))) [] = 1)
+    (ht : ∀ p q, rigidCount H' (σ.symm (.inr p)) (σ.symm (.inl (.inr q))) [] ≠ 0 → p ≠ q →
+      r p &lt; r q)
+    (hz : ∀ x q, rigidCount H' (σ.symm (.inl (.inl x))) (σ.symm (.inl (.inr q))) [] =
+      ∑ p, φ x p * rigidCount H' (σ.symm (.inr p)) (σ.symm (.inl (.inr q))) [])
+    (h₁ : ∀ c ∈ properChords Z, ∀ x q,
+      rigidCount H' (σ.symm (.inl (.inl x))) (σ.symm (.inl (.inr q))) [{c}] = 0)
+    (h₂ : ∀ c ∈ properChords Z, ∀ p q,
+      rigidCount H' (σ.symm (.inr p)) (σ.symm (.inl (.inr q))) [{c}] = 0)
+    (hc : ∀ ρs, (ρs = [] ∨ ∃ c ∈ properChords Z, ρs = [{c}]) → ∀ x y, rigidCount H x y ρs =
+      rigidCount H' (σ.symm (.inl (.inl x))) (σ.symm (.inl (.inl y))) ρs +
+        ∑ p, φ x p * rigidCount H' (σ.symm (.inr p)) (σ.symm (.inl (.inl y))) ρs) :
+    HaveNearModule H H' :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The idea is to turn counts of rigid domains into counts of curves for a generic structure, and then to cancel the pairs of generators algebraically. Since both diagrams are nice <a class="own" href="#r-Bf3a410e0">Definition BV 3.39</a> and provincially admissible, each has a module that is generic for every diagram identified with it off the puncture; the cap enters at this point. The existence of these modules is a named step that is not set out here. For each diagram one then finds a structure \(J\) and a homotopy equivalent module that is \(\widehat{CFA}\) of the diagram for \(J\) <a class="ext" href="../index.html#Bbc970463">[2, Definition BV 1.2]</a>. This connects the operations of the module with the counts of domains <a class="ext" href="../index.html#B0b4306ff">[1, Definition BV 2.76]</a>, and the hypotheses on these counts allow the pairs to be cancelled.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>The idea is to turn the counts of rigid domains into counts of curves for a generic structure, and then to cancel the pairs of generators of \(\mathcal H'\) by an algebraic argument.</p>
+<p>Since \(\mathcal H\) is nice and provincially admissible, there is a module \(M\) that is generic for every diagram identified with \(\mathcal H\) off the puncture, <a class="ref leanonly">FurtherProofs.BorderedInvariance.exists_hasGenericModule_of_isNiceBordered</a>. The cap \(\mathcal L\) enters here. The same gives a module \(M'\) for \(\mathcal H'\).</p>
+<p>Next we prove an auxiliary claim about a nice provincially admissible diagram \(\mathcal K\) with a module \(N\) that is generic for it. There are a structure \(J\) and a module \(N'\) with three properties.</p>
+<p>The module \(N'\) is \(\widehat{CFA}(\mathcal K,J)\). It is homotopy equivalent to \(N\). For the empty chord sequence and for a sequence with one proper chord, the number of curves from \(\mathbf x\) to \(\mathbf y\) equals the count of rigid domains <a class="ext" href="../index.html#B0b4306ff">[1, Definition BV 2.76]</a>.</p>
+<p>To prove the claim, note first that a generic structure on a provincially admissible diagram gives a type A module, <a class="ref leanonly">FloerTheory.Bordered.holdsForGenericStructure_typeA</a>. Generic properties can be intersected, <a class="ref leanonly">BorderedFloer.holdsForGenericStructure_and</a>. So a generic structure has both this property and the property of having module \(N\).</p>
+<p>A property of generic structures holds for some admissible structure, <a class="ref leanonly">BorderedFloer.exists_of_holdsForGenericStructure</a>. This gives a neighbourhood \(V\) of the puncture, a structure \(J\) split over \(V\), and a module \(N'\) that is \(\widehat{CFA}(\mathcal K,J)\). It is homotopy equivalent to \(N\).</p>
+<p>In nice diagrams the curves without chords and with one proper chord are counted by the rigid domains for every such structure, <a class="ref leanonly">FurtherProofs.BorderedInvariance.curveCount_eq_ncard_of_isNiceBordered</a>. This gives the third property, and the claim follows.</p>
+<p>We apply the claim to \(\mathcal H\) with the module \(M\), using that a diagram is identified with itself, <a class="ref leanonly">FurtherProofs.BorderedInvariance.EndMatch.refl</a>. This gives \(J\), \(N\) and a homotopy equivalence \(e\) from \(N\) to \(M\), together with the counts.</p>
+<p>We apply it to \(\mathcal H'\) with \(M'\). This gives \(J'\), \(N'\), a homotopy equivalence \(e'\) and the counts for \(\mathcal H'\).</p>
+<p>For \(\mathcal H'\) the counts with the empty sequence agree with the rigid counts. So do the counts with one proper chord. We call these the empty-sequence count and the one-chord count.</p>
+<p>We now show that \(N\) and \(N'\) are homotopy equivalent, by the criterion for the elimination of pairs in terms of counts, <a class="ref leanonly">FurtherProofs.isHomotopyEquivalent_of_eliminationCount</a>. The subalgebra of single chords of \(\mathcal A(\mathcal Z)\) is closed under the differential, <a class="ref leanonly">FurtherProofs.d_mem_chordSubalgebra</a>.</p>
+<p>The quotient by this subalgebra is acyclic, <a class="ref leanonly">FurtherProofs.exists_add_d_mem_chordSubalgebra</a>. This gives the two algebraic inputs of the criterion.</p>
+<p>The criterion also needs eight statements on curve counts for \(\mathcal H'\). The first two are the hypotheses (1) and (2) on occupied arcs, which carry over unchanged.</p>
+<p>Hypothesis (3) becomes the statement on curve counts by rewriting with the empty-sequence count and then using (3). Hypothesis (4) holds in the same way, since the empty-sequence count turns a non-zero curve count into a non-zero rigid count.</p>
+<p>Hypothesis (5) follows by rewriting with the empty-sequence count on both sides and using (5). This is a direct rewriting, so a simplification finishes it.</p>
+<p>For hypotheses (6) and (7) we rewrite with the one-chord count and then use (6) and (7) respectively. The last statement compares the curve counts of \(\mathcal H\) and \(\mathcal H'\). We obtain it from (8) by rewriting both sides with the counts of the claim.</p>
+<p>The criterion now applies, and it shows that \(N\) and \(N'\) are homotopy equivalent.</p>
+<p>Homotopy equivalence is symmetric <a class="ref leanonly">BorderedFloer.AInfinityModule.IsHomotopyEquivalent.symm</a> and transitive <a class="ref leanonly">BorderedFloer.AInfinityModule.IsHomotopyEquivalent.trans</a>. So \(M\) is homotopy equivalent to \(M'\), by going from \(M\) to \(N\) by the inverse of \(e\), from \(N\) to \(N'\), and from \(N'\) to \(M'\) by \(e'\).</p>
+<p>We take \(M'\) as the module that serves near the punctures. Near the puncture of \(\mathcal H\), the whole surface serves as the neighbourhood. If \(\mathcal T\) is identified with \(\mathcal H\) by a surface match that preserves all the curves, <a class="ref leanonly">FurtherProofs.BorderedInvariance.EndMatch.ofSurfaceMatch</a>, then \(\mathcal T\) has the generic module \(M\).</p>
+<p>An equivalent module serves as well, <a class="ref leanonly">FurtherProofs.BorderedGlue.HasGenericModule.congr</a>. So \(\mathcal T\) has the generic module \(M'\). The same neighbourhood argument, without the change of module, shows that \(\mathcal H'\) has the generic module \(M'\) near its puncture. This shows that one module serves near the punctures of \(\mathcal H\) and \(\mathcal H'\) in the sense of <a class="ext" href="../index.html#B47cbfab4">[1, Definition BV 3.32]</a>.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/FurtherProofs/BorderedSlides/Proofs/RigidElimination.lean:41–88</span></summary><pre><code> by
+  obtain ⟨M, hM⟩ := exists_hasGenericModule_of_isNiceBordered L hn hH
+  obtain ⟨M', hM'⟩ := exists_hasGenericModule_of_isNiceBordered L hn' hH'
+  have hgen : ∀ (K : AnalyticBorderedDiagram Z) (N : AInfinityModule (borderedDGA Z)),
+      Gluing.IsNiceBordered K → K.IsProvinciallyAdmissible → HasGenericModule N K →
+      ∃ (J : K.StructureFamily) (N' : AInfinityModule (borderedDGA Z)), K.IsTypeAModule J N' ∧
+        N'.IsHomotopyEquivalent N ∧ ∀ ρs, (ρs = [] ∨ ∃ c ∈ properChords Z, ρs = [{c}]) → ∀ x y,
+          K.curveCount J x y ρs = rigidCount K x y ρs := fun K N hK hK' hN =&gt; by
+    obtain ⟨V, hV, hp, -, J, hJ, h, N', hN'⟩ := exists_of_holdsForGenericStructure K
+      (holdsForGenericStructure_and K hN
+        (FloerTheory.Bordered.holdsForGenericStructure_typeA K hK'))
+    exact ⟨J, N', hN', h N' hN', fun ρs hρ x y =&gt;
+      curveCount_eq_ncard_of_isNiceBordered L hK (hV.mem_nhds hp) hJ hρ x y⟩
+  obtain ⟨J, N, hN, e, hJ⟩ := hgen H M hn hH (hM H ⟨.refl H⟩)
+  obtain ⟨J', N', hN', e', hJ'⟩ := hgen H' M' hn' hH' (hM' H' ⟨.refl H'⟩)
+  have hnil := hJ' [] (.inl rfl)
+  have hchord : ∀ c ∈ properChords Z, ∀ x y, H'.curveCount J' x y [{c}] = rigidCount H' x y [{c}] :=
+    fun c hc =&gt; hJ' _ (.inr ⟨c, hc, rfl⟩)
+  have eN : N.IsHomotopyEquivalent N' := isHomotopyEquivalent_of_eliminationCount
+    (fun _ =&gt; d_mem_chordSubalgebra) (fun _ =&gt; exists_add_d_mem_chordSubalgebra) hn hn' σ φ r hi hφ
+    (fun p =&gt; by rw [hnil, hd]) (fun p q =&gt; by rw [hnil]; exact ht p q)
+    (fun x q =&gt; by simp only [hnil, hz]) (fun c hc x q =&gt; by rw [hchord c hc, h₁ c hc])
+    (fun c hc p q =&gt; by rw [hchord c hc, h₂ c hc])
+    (fun ρs hρ x y =&gt; by simp only [hJ ρs hρ, hJ' ρs hρ, hc ρs hρ]) hN hN'
+  have eM := e.symm.trans (eN.trans e')
+  exact ⟨M', ⟨univ, Filter.univ_mem, fun T f fa fb fc _ _ _ =&gt;
+      (hM T ⟨.ofSurfaceMatch f fa fb fc⟩).congr eM⟩,
+    ⟨univ, Filter.univ_mem, fun T f fa fb fc _ _ _ =&gt; hM' T ⟨.ofSurfaceMatch f fa fb fc⟩⟩⟩</code></pre></details>
+<p>Two results of <a class="ext" href="../index.html#paper-bv-pairing">[1]</a> treat slides directly. A slide inside the tip of a finger gives one module near the punctures of two nice diagrams, when the generators and rigid counts match those of the square map before and after the slide, <a class="ext" href="../index.html#B00eadf18">[1, Proposition BV 2.93]</a>. For non-zero genus, a handleslide of one \(\beta\)-circle over another, inside a pair of pants and between provincially admissible diagrams, keeps the module near the puncture under two conditions, <a class="ext" href="../index.html#Beeb6374b">[1, Proposition BV 2.95]</a>. There must be an admissible diagram of non-zero genus with boundary \(-\mathcal Z\). After an isotopy, the pants must also contain a tip site for the two circles, in a polygonal stage whose unmarked regions are small. For the second, the pair of pants is modelled in the plane by round circles <a class="ext" href="../index.html#B2144d89c">[1, Definition BV 2.80]</a> and then placed on the surface <a class="ext" href="../index.html#B2c07d304">[1, Definition BV 2.83]</a>.</p>
+</section>
+<section class="mj"><h2><span class="no">6.</span> Invariance of the type A module and of the type D structure</h2>
+<p>The previous stages supply a chain of moves and local comparisons along it, and it remains to assemble them into an invariance statement for one bordered manifold. This is done in <a class="ext" href="../index.html#paper-bv-pairing">[1]</a>. The statement to be proved is the following.</p>
+<div class="res definition" id="r-B3a262dc4"><p class="rhead"><b>Definition BV 4.4.</b></p><div class="stmt"><p>Let \(Y\) be a three-manifold with boundary, with an orientation \(o\) and a map \(\phi\colon F(\mathcal Z)\to Y\). The <em>type A invariance statement</em> for \((Y,o,\phi)\) is the following proposition. Let \(\mathcal H\) and \(\mathcal H'\) be provincially admissible bordered diagrams with boundary \(\mathcal Z\) that represent \((Y,o,\phi)\). Then, for a generic admissible almost complex structure \(J\) on \(\mathcal H\) and then a generic admissible almost complex structure \(J'\) on \(\mathcal H'\), every \(\widehat{CFA}(\mathcal H,J)\) and every \(\widehat{CFA}(\mathcal H',J')\) are homotopy equivalent \(A_\infty\) modules over \(\mathcal A(\mathcal Z)\).</p></div></div><p class="note">The claim is universal over the modules, so it holds trivially if none exists. The existence of modules is a separate clause of Theorem A.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\). Let \(Y\) be a topological space, in a fixed universe, that is Hausdorff and carries a smooth structure of a manifold with boundary of dimension \(3\). Let \(o\) be an orientation of \(Y\) and let \(\phi\colon F(\mathcal Z)\to Y\) be a map. The <em>type A invariance statement</em> for \((Y,o,\phi)\) is the following proposition.</p>
+<p>Let \(\mathcal H\) and \(\mathcal H'\) be bordered diagrams with boundary \(\mathcal Z\). Suppose that \(\mathcal H\) represents \((Y,o,\phi)\) and is provincially admissible. Suppose that \(\mathcal H'\) represents \((Y,o,\phi)\) and is provincially admissible.</p>
+<p>Then, for a generic admissible almost complex structure \(J\) on \(\mathcal H\) and then a generic admissible almost complex structure \(J'\) on \(\mathcal H'\), the following holds. Every \(\widehat{CFA}(\mathcal H,J)\) and every \(\widehat{CFA}(\mathcal H',J')\) are homotopy equivalent \(A_\infty\) modules over \(\mathcal A(\mathcal Z)\). The claim is universal over the modules, so it holds trivially if none exists.</p></div><p class="src"><a href="../index.html#B3a262dc4">Open Definition BV 4.4 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.TypeAInvariant</code> <span class="loc">Canon/Lemmas/BorderedFloer/BoxTensor/Representatives.lean:33–39</span></summary><pre><code>/-- The type A modules of any two diagrams of the manifold are homotopy equivalent for generic
+structures. -/
+def TypeAInvariant (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y) : Prop :=
+  ∀ H H' : AnalyticBorderedDiagram Z, H.Represents o φ → H.IsProvinciallyAdmissible →
+    H'.Represents o φ → H'.IsProvinciallyAdmissible →
+    H.HoldsForGenericStructure fun J =&gt; H'.HoldsForGenericStructure fun J' =&gt;
+      ∀ M M', H.IsTypeAModule J M → H'.IsTypeAModule J' M' → M.IsHomotopyEquivalent M'</code></pre></details>
+<div class="res proposition" id="r-Bffa4c134"><p class="rhead"><b>Proposition BV 4.6.</b></p><div class="stmt"><p>The type A invariance statement holds for every bordered three-manifold \((Y,o,\phi)\) with boundary \(F(\mathcal Z)\).</p></div></div><p class="firstp"><b>Remark.</b> As best we can tell, the invariance of the type A module of a bordered three-manifold was first proved by Lipshitz, Ozsváth and Thurston (2008), in <em>Bordered Heegaard Floer homology: Invariance and pairing</em>. The statement here compares any two provincially admissible diagrams of one manifold, for generic almost complex structures.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\) be a pointed matched circle of genus \(k\). Let \(Y\) be a topological space, in a fixed universe, that is Hausdorff and carries a smooth structure of a manifold with boundary of dimension \(3\). Let \(o\) be an orientation of \(Y\) and let \(\phi\colon F(\mathcal Z)\to Y\) be a map. Suppose that \((Y,o,\phi)\) is a bordered three-manifold with boundary \(F(\mathcal Z)\).</p>
+<p>Then the type A invariance statement for \((Y,o,\phi)\) holds, <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a>.</p></div><p class="src"><a href="../index.html#Bffa4c134">Open Proposition BV 4.6 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean statement · <code>FurtherProofs.typeAInvariant</code> <span class="loc">Canon/BorderedFloer/Invariants/Proofs/TypeAInvariance.lean:22–30</span></summary><pre><code>/-- **Invariance of the type A module.** -/
+theorem typeAInvariant {k : ℕ} {Z : PointedMatchedCircle k} {Y : Type*} [TopologicalSpace Y]
+    [T2Space Y] [ChartedSpace (EuclideanHalfSpace 3) Y] [IsManifold (𝓡∂ 3) ∞ Y]
+    {o : Manifold.Orientation (𝓡∂ 3) Y} {φ : Z.Surface → Y} (h : IsBorderedManifold Z o φ) :
+    TypeAInvariant o φ :=</code></pre></details><div class="proof"><p class="phead"><em>Sketch of proof.</em></p><p>The proof distinguishes whether the genus \(k\) of \(\mathcal Z\) is zero. If \(k=0\), the boundary is a sphere and an invariance theorem for matched circles of genus zero gives the statement. If \(k\) is positive, an invariance theorem for boundaries of positive genus applies. Both theorems are named steps that are not set out here. In outline, invariance is obtained by following the type A module through Heegaard moves of the kinds discussed in Sections 4 and 5.</p></div><details class="fold"><summary>Full proof</summary><div class="proof"><p>We split according to whether the genus \(k\) of \(\mathcal Z\) is zero.</p>
+<p>Suppose \(k=0\). Then the invariance theorem for a matched circle of genus zero applies, and it gives the type A invariance statement for \((Y,o,\phi)\), <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a>. This case is treated on its own.</p>
+<p>Suppose \(k>0\). Then \(k\) is not zero. The invariance theorem for a boundary of positive genus <a class="ref leanonly">FurtherProofs.BorderedSlides.typeAInvariant</a> applies to the bordered three-manifold \((Y,o,\phi)\) and gives the statement.</p><span class="qed">∎</span></div></details><details class="leanf tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/BorderedFloer/Invariants/Proofs/TypeAInvariance.lean:22–30</span></summary><pre><code> by
+  rcases k.eq_zero_or_pos with rfl | hk
+  · exact BorderedSphere.typeAInvariant
+  · have : NeZero k := ⟨hk.ne'⟩
+    exact BorderedSlides.typeAInvariant h</code></pre></details>
+<p>The following numbered results are related to these two cases. In general, the type A module is an invariant when one module serves near the puncture of each provincially admissible diagram, near the punctures of diagrams related by slides, and near those of each diagram and one with the middle angles at the ends, provided that there is an admissible diagram of non-zero genus with boundary \(-\mathcal Z\), <a class="ext" href="../index.html#B479aa4c8">[1, Proposition BV 3.33]</a>. For a matched circle of genus zero, joined nice closed diagrams of genus at least two give homotopy equivalent modules, <a class="ext" href="../index.html#Bbbe86c5d">[1, Proposition BV 3.56]</a>, and a slide gives a module near the puncture, <a class="ext" href="../index.html#B76b0c2a5">[1, Proposition BV 3.57]</a>. The separate treatment of the sphere fits the hypothesis of non-zero genus in <a class="own" href="#r-B0caa1969">Proposition BV 2.77</a>.</p>
+<p>Theorem A <a class="own" href="#r-B63420244">Theorem BV 4.7</a> now follows by the reduction described in its sketch. What changes in the passage from <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> to Theorem A is the order of the choices. In the type A invariance statement the second structure is generic after the first has been chosen, and both diagrams represent one manifold. In Theorem A there is one set of structures for each diagram, and the manifolds need only be equivalent.</p><p>For the type D structure there is a parallel statement about one manifold.</p>
+<div class="res definition" id="r-B77c361b2"><p class="rhead"><b>Definition BV 4.5.</b></p><div class="stmt"><p>With \((Y,o,\phi)\), \(\mathcal H\) and \(\mathcal H'\) as in <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a>, the <em>type D invariance statement</em> for \((Y,o,\phi)\) is the proposition that, for a generic admissible almost complex structure \(J\) on \(\mathcal H\) and then a generic admissible almost complex structure \(J'\) on \(\mathcal H'\), every \(\widehat{CFD}(\mathcal H,J)\) and every \(\widehat{CFD}(\mathcal H',J')\) are homotopy equivalent type D structures over \(\mathcal A(-\mathcal Z)\).</p></div></div><p class="note">As before, the claim holds trivially if no such structures exist.</p><details class="fold"><summary>Exact statement</summary><p class="fl"><b>Exact statement.</b></p><div class="stmt exact"><p>Let \(\mathcal Z\), \(Y\), \(o\) and \(\phi\) be as in <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a>. The <em>type D invariance statement</em> for \((Y,o,\phi)\) is the following proposition.</p>
+<p>Let \(\mathcal H\) and \(\mathcal H'\) be bordered diagrams with boundary \(\mathcal Z\). Suppose that \(\mathcal H\) represents \((Y,o,\phi)\) and is provincially admissible. Suppose that \(\mathcal H'\) represents \((Y,o,\phi)\) and is provincially admissible.</p>
+<p>Then, for a generic admissible almost complex structure \(J\) on \(\mathcal H\) and then a generic admissible almost complex structure \(J'\) on \(\mathcal H'\), the following holds. Every \(\widehat{CFD}(\mathcal H,J)\) and every \(\widehat{CFD}(\mathcal H',J')\) are homotopy equivalent type D structures over \(\mathcal A(-\mathcal Z)\). The claim is universal over the structures, so it holds trivially if none exists.</p></div><p class="src"><a href="../index.html#B77c361b2">Open Definition BV 4.5 in the wiki</a></p></details><details class="leanf tex2jax_ignore"><summary>Lean definition · <code>BorderedFloer.TypeDInvariant</code> <span class="loc">Canon/Lemmas/BorderedFloer/BoxTensor/Representatives.lean:41–47</span></summary><pre><code>/-- The type D structures of any two diagrams of the manifold are homotopy equivalent for generic
+structures. -/
+def TypeDInvariant (o : Manifold.Orientation (𝓡∂ 3) Y) (φ : Z.Surface → Y) : Prop :=
+  ∀ H H' : AnalyticBorderedDiagram Z, H.Represents o φ → H.IsProvinciallyAdmissible →
+    H'.Represents o φ → H'.IsProvinciallyAdmissible →
+    H.HoldsForGenericStructure fun J =&gt; H'.HoldsForGenericStructure fun J' =&gt;
+      ∀ N N', H.IsTypeDStructure J N → H'.IsTypeDStructure J' N' → N.IsHomotopyEquivalent N'</code></pre></details>
+<p>The invariance of the type D structure is reduced to that of the type A module. The proof of Theorem B <a class="own" href="#r-Bc1731d1d">Theorem BV 4.8</a> takes the complete type A statement, with its clauses on diagrams, generic sets, existence and homotopy equivalence, and derives the type D clauses from it.</p>
+</section>
+<section class="mj"><h2><span class="no">7.</span> The pairing theorem</h2>
+<p>With invariance established, it remains to relate the invariants of two pieces to the hat complex of the manifold glued from them. This last stage is carried out in <a class="ext" href="../index.html#paper-bv-pairing">[1]</a>; the box tensor product and the closed hat complex are those of <a class="ext" href="../index.html#paper-bv-algebra">[2]</a>.</p>
+<p>The central result is <a class="ext" href="../index.html#Bd03bf2b7">[1, Proposition BV 4.10]</a>. Its hypotheses are that \(Y\) is glued from \(Y_1\) and \(Y_2\) in the sense of <a class="ext" href="../index.html#B82ed2557">[2, Definition BV 1.19]</a> and that the type A invariance statement <a class="own" href="#r-B3a262dc4">Definition BV 4.4</a> holds for both pieces. Its conclusion consists of the three clauses of Theorem C. The first two provide admissible diagrams with bounded invariants, and the third provides the equivalence with the box tensor product. Only type A invariance is assumed, also for the piece \(Y_2\) that contributes a type D structure.</p>
+<p>The third clause allows an arbitrary suitable diagram \(D\) of the closed manifold, which need not be assembled from diagrams of the pieces. One input of this clause is the invariance of the hat complex of a closed connected manifold under a change of admissible diagram, <a class="ext" href="../index.html#B6d433903">[1, Theorem BV 4.9]</a>. The clause is also stated in <a class="ext" href="../index.html#paper-bv-pairing">[1]</a> with its other inputs as hypotheses, <a class="ext" href="../index.html#Bfa5ca704">[1, Theorem BV 4.11]</a>.</p><p>The proof follows the one by nice diagrams that Lipshitz, Ozsváth and Thurston (2008) give. Every bordered manifold has an admissible nice diagram, obtained here by finger moves alone, and diagrams of the two pieces glue to a nice diagram of the closed manifold. There the differential counts empty bigons and rectangles, by a theorem of Sarkar and Wang (2006). In the bordered diagrams rigid polygons and half-strips are counted, and the counts match. Other diagrams and representatives are reached by invariance.</p><p>The moves of pointed diagrams, namely isotopy, handleslide, stabilisation and diffeomorphism, are defined in <a class="ext" href="../index.html#B0e946321">[1, Definition BV 3.9]</a>; being joined by them through admissible diagrams is defined in <a class="ext" href="../index.html#Bbfa19392">[1, Definition BV 3.11]</a>.</p>
+<p>To finish the proof of Theorem C <a class="own" href="#r-B5be61af9">Theorem BV 4.12</a>, one applies <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> twice: to \((Y_1,o_1,\phi_1)\), with the matched circle \(-\mathcal Z\), and to \((Y_2,o_2,\phi_2)\), with \(\mathcal Z\). Both hypotheses of <a class="ext" href="../index.html#Bd03bf2b7">[1, Proposition BV 4.10]</a> on invariance are then satisfied, and its conclusion is the theorem.</p><p>The first two clauses concern the boundedness that the third asks of one of the two representatives. They provide admissible diagrams of the two pieces whose invariants are bounded for generic structures.</p>
+</section>
+<section class="mj"><h2><span class="no">8.</span> A guide to the background</h2>
+<p>The background of this paper is contained in two papers.</p><p><a class="ext" href="../index.html#paper-bv-algebra">[2]</a> supplies the language of all three theorems: pointed matched circles and their algebras, \(A_\infty\) modules, type D structures and the box tensor product, bordered three-manifolds and their diagrams, and the hat complex of a pointed diagram. It defines what it means for a module or a type D structure to be the invariant of a diagram, <a class="ext" href="../index.html#Bbc970463">[2, Definition BV 1.2]</a> and <a class="ext" href="../index.html#Bbff8fc98">[2, Definition BV 1.3]</a>, or to represent that of a manifold, <a class="ext" href="../index.html#Bf822de19">[2, Definition BV 1.4]</a> and <a class="ext" href="../index.html#B434ac01c">[2, Definition BV 1.5]</a>. It is used for Sections 2 and 3 and at every later stage.</p>
+<p><a class="ext" href="../index.html#paper-bv-pairing">[1]</a> carries out the proof. For Section 4 it supplies the moves of bordered diagrams and the result that two diagrams are joined after stabilisations, <a class="own" href="#r-Bd4936ed9">Proposition BV 3.28</a>. For Section 5 it supplies curve systems, square maps, nice diagrams and the invariance under slides, with <a class="own" href="#r-B0caa1969">Proposition BV 2.77</a> as the principal comparison. For Sections 6 and 7 it supplies the invariance of the type A module <a class="own" href="#r-Bffa4c134">Proposition BV 4.6</a> and the reductions of the type D theorem and of the pairing theorem to it.</p>
+</section><section id="refs"><h2>References</h2><h3>The papers under this pinnacle</h3><p class="vol"><b>Bordered Floer invariants and the pairing theorem</b></p><ol class="bib"><li value="1"><a href="../index.html#paper-bv-pairing"><em>Moves of diagrams, nice diagrams and the invariance and pairing theorems</em></a></li><li value="2"><a href="../index.html#paper-bv-algebra"><em>Bordered algebra, bordered diagrams and the Floer complexes</em></a></li></ol><h3>Literature</h3><ul class="lit"><li id="lit-lot-bordered-heegaard-floer">Lipshitz, Ozsvath, Thurston (2008), Bordered Heegaard Floer homology: Invariance and pairing. <a href="https://arxiv.org/abs/0810.0687">https://arxiv.org/abs/0810.0687</a></li><li id="lit-sarkar-wang-algorithm-heegaard-floer">Sarkar, Wang (2006), An algorithm for computing some Heegaard Floer homologies. <a href="https://arxiv.org/abs/math/0607777">https://arxiv.org/abs/math/0607777</a></li></ul><h3>First proved or stated, as best we can tell</h3><ul class="lit"><li>Lipshitz, Ozsváth, Thurston (2008), Bordered Heegaard Floer homology: Invariance and pairing</li></ul></section><p class="foot">Links on result numbers open the wiki (../index.html). This paper was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});}
+ /* folds are typeset when first opened; everything else in order */
+ [].forEach.call(document.querySelectorAll('details.fold'),function(d){d.classList.add('tex2jax_ignore');
+  d.addEventListener('toggle',function(){if(d.open&&!d.dataset.mj){d.classList.remove('tex2jax_ignore');typeset(d);}});});
+ [].forEach.call(document.querySelectorAll('.mj'),typeset);
+ /* a citation that points into a fold opens it */
+ function reveal(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details');}el.scrollIntoView();}
+ window.addEventListener('hashchange',reveal);
+})();
+</script>
+</body></html>

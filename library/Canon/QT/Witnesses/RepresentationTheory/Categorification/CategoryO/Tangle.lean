@@ -1,0 +1,5 @@
+import Canon.RepresentationTheory.Categorification.CategoryO.Tangle
+
+namespace QT.Witnesses.RepresentationTheory.Categorification.CategoryO.Tangle
+
+end QT.Witnesses.RepresentationTheory.Categorification.CategoryO.Tangle

@@ -1,0 +1,1 @@
+import Canon.Lemmas.FurtherTheorems.IntegralTransforms.FullMonoidal

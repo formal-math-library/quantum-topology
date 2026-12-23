@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DefectTQFT.AGS.MappingClassAction.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DefectTQFT.AGS.MappingClassAction.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DefectTQFT/AGS/MappingClassAction/Statements.lean">Lean file</a></p><section id="DefectTQFT.AGS.mappingClassGroup_acts_on_moduliAlgebra"><h2>mapping class group action on the truncated moduli algebra</h2><p class="lean">statement <code>DefectTQFT.AGS.mappingClassGroup_acts_on_moduliAlgebra</code></p><p><b>The mapping class group acts on the truncated moduli algebra by inner automorphisms implementing the Reshetikhin–Turaev representation.</b></p><p>Let <code>C</code> be the Cartan datum of a simple Lie algebra with lacing number <code>m</code> and index <code>D</code>, let <code>k ≥ 1</code> and <code>s = exp(π i / (m (k + h<sup>∨</sup>) D))</code>, so that <code>q = s ^ D = exp(π i / (m (k + h<sup>∨</sup>)))</code>, with short roots of squared length <code>2</code>.  On the category <code>T</code> of tilting modules of the quantum group at <code>q</code> the universal R-matrix gives the braiding and the ribbon element the twist, both written along a reduced word <code>w₀</code> of the longest element of the Weyl group.  The irreducible modules of nonzero quantum dimension in <code>T</code> are the indecomposable ones whose highest weights are the dominant weights of level <code>k</code>.  The semisimple truncation of <code>T</code> is its semisimplification <code>Q</code>, the quotient by the negligible morphisms.  It is modular, and these modules are its simple objects.  Projections <code>π</code> of the invariant elements of the loop algebra of genus <code>g</code> onto the moduli algebra <code>End(V<sub>g</sub>)</code> exist; let <code>π</code> be one.  For a closed surface of genus <code>g</code>, on which fat graphs with one vertex exist, and every such fat graph:</p><ul><li>every diffeomorphism has a lift fixing the loop around the cilium, and every such lift induces exactly one endomorphism of the loop algebra, an automorphism; there is exactly one action <code>α</code> of the mapping classes on <code>End(V<sub>g</sub>)</code> in which the class of a diffeomorphism acts as all its lifts do;</li><li>every class acts on <code>End(V<sub>g</sub>)</code> as conjugation by an invertible element, unique up to a nonzero scalar, so a projective representation <code>r</code> on <code>V<sub>g</sub></code> results;</li><li>every simple closed curve <code>c</code> with a Dehn twist is represented by the class <code>w</code> of a simple loop at the vertex, as a curve through it; for every such <code>w</code> the twist acts trivially if <code>w = 1</code>, and otherwise is implemented by the inverse ribbon element <code>π(∑ v<sub>K</sub>⁻¹ χ<sup>K</sup>)</code> over the circle <code>x</code>, one of <code>w</code> and <code>w⁻¹</code>, whose characters are <code>c<sub>x</sub><sup>I</sup> = κ<sub>I</sub> tr<sub>q</sub>(M<sup>I</sup>(x))</code>;</li><li>Reshetikhin–Turaev theories of <code>Q</code> exist, and one linear isomorphism of state spaces carries <code>r</code> to the quantum representation.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-mapping-class-group-acts-on-the-truncated-moduli</dd><dt>Convention</dt><dd>mapping classes: diffeomorphisms up to smooth isotopy (AS p.39), on closed surfaces the same as by homeomorphisms; composing with the canonical isomorphism is read as the map induced by a lift fixing the cilium loop; twists right-handed, graph read against the orientation, so the element is v⁻¹.</dd><dt>First proved or stated (we believe)</dt><dd>Alekseev, Schomerus (1995), Representation theory of Chern–Simons observables [stated, with partial proof].</dd></dl><details><summary>Lean code <span class="count">75 lines</span></summary><pre><code>theorem mappingClassGroup_acts_on_moduliAlgebra {I : Type} [Fintype I] [DecidableEq I]
+    (C : CartanDatum I) (hC : C.IsSimple) (k : ℕ) (hk : 1 ≤ k) (s : ℂˣ)
+    (hs : (s : ℂ) = Complex.exp (Real.pi * Complex.I /
+      (C.lacingNumber * (k + C.dualCoxeterNumber) * C.index)))
+    (w₀ : List I) (hw : C.IsLongestWord w₀) :
+    haveI : Fact C.IsFiniteType := ⟨hC.1⟩
+    let Tilt := Tilting.isTilting C (s ^ C.index)
+    let T : Type 1 := Tilt.FullSubcategory
+    ∃ (_ : Fact (∀ M, Tilt M → Tilt Mᘁ)) (_ : Tilt.IsMonoidal) (_ : BraidedCategory T)
+      (θ : 𝟭 T ≅ 𝟭 T),
+      (∀ (X Y : T) (t : (X.obj ⊗ Y.obj).V),
+        (β_ X Y).hom.hom t = RestrictedUq.braiding C s X.obj.ρ Y.obj.ρ w₀ t) ∧
+      (∀ (X : T) (v : X.obj.V), (θ.hom.app X).hom v = RestrictedUq.twist C s X.obj.ρ w₀ v) ∧
+      (∀ X : T, Simple X.obj ∧ PivotalCategoryB.dim X ≠ 0 ↔
+        ∃ x : C.levelWeights k, Tilting.IsIndecomposableTilting C (s ^ C.index) x X.obj) ∧
+      let N := TensorIdeal.negligible ℂ T
+      let θQ := TensorIdeal.Quotient.natIsoId N θ
+      let Q : Type 1 := TensorCat.Semisimplification ℂ T
+      ∃ (_ : TensorCat.IsFusion ℂ Q) (_ : HasFiniteBiproducts Q)
+        (_ : Finite (TensorCat.SimpleClass Q)),
+      TensorCat.IsModular ℂ θQ ∧
+      (∃ e : C.levelWeights k ≃ TensorCat.SimpleClass Q,
+        ∀ x : C.levelWeights k, ∃ X : T,
+          Tilting.IsIndecomposableTilting C (s ^ C.index) (x : I → ℤ) X.obj ∧
+            Nonempty ((e x).out ≅ N.quotientMonoidalFunctor.1.obj X)) ∧
+      Nonempty (BraidedCategory.CoendAlgebra Q) ∧
+      ∀ F : BraidedCategory.CoendAlgebra Q,
+        ∃ _ : ∀ X : Q, (tensorLeft X).IsLeftAdjoint,
+          ∀ g : ℕ,
+            let V := ReshetikhinTuraev.stateSpace ℂ Q g
+            let EndV := Module.End ℂ V
+            let AutV := V ≃ₗ[ℂ] V
+            let Proj := (𝟙_ Q ⟶ (_root_.AGS.graphAlgebra F g).X) →ₗ[ℂ] EndV
+            (∃ π : Proj, IsModuliProjection ℂ θQ F g Fin.elim0 π) ∧
+            ∀ π : Proj, IsModuliProjection ℂ θQ F g Fin.elim0 π →
+            ∀ (S : DGGPR.DecoratedSurface Q) (hS : S.marks = ∅),
+              let X := S.surface.carrier
+              let o := S.surface.orientation
+              Surface.IsOfType X g 0 0 →
+              let Γ := Surface.Mod o (∅ : Set X)
+              let P := standardPattern g
+              let W := FreeGroup (Fin (2 * g))
+              Nonempty (FatGraph P o) ∧
+              ∀ e : FatGraph P o,
+                (∀ f : Surface.diffeoGroup o (∅ : Set X), (∃ ρ : MulAut W, IsLift g 0 e f ρ) ∧
+                  ∀ ρ : MulAut W, IsLift g 0 e f ρ →
+                    ∃ φ : GluingPattern.algebra P F ≅ GluingPattern.algebra P F, ∀ φ',
+                      FurtherTheory.AGS.IsMonodromyEndomorphism θQ P F ρ.toMonoidHom φ' ↔
+                        φ' = φ.hom) ∧
+                ∃ (α : Γ →* (EndV ≃ₐ[ℂ] EndV)) (r : Γ →* LinearEquiv.ProjGenLinGroup ℂ V),
+                  (∀ α' : Γ →* (EndV ≃ₐ[ℂ] EndV), α' = α ↔
+                    ∀ (f : Surface.diffeoGroup o (∅ : Set X)) (ρ : MulAut W) φ, IsLift g 0 e f ρ →
+                      FurtherTheory.AGS.IsMonodromyEndomorphism θQ P F ρ.toMonoidHom φ →
+                        ∀ x, α' (QuotientGroup.mk f) (π x) = π (x ≫ φ.hom)) ∧
+                  (∀ m (h : AutV), r m = QuotientGroup.mk h ↔ ∀ x, α m x = h.conj x) ∧
+                  (∀ h h' : AutV, h.conj = h'.conj →
+                    ∃ a : ℂ, a ≠ 0 ∧ h'.toLinearMap = a • h.toLinearMap) ∧
+                  (∀ (c : Set X) (t : Γ), Surface.IsDehnTwist o ∅ c t →
+                    (∃ w : W, IsSimpleLoopWord P w ∧ IsCurveWord e c w) ∧
+                    ∀ w : W, IsSimpleLoopWord P w → IsCurveWord e c w →
+                      (w = 1 → r t = 1) ∧ (w ≠ 1 → ∃ x, (x = w ∨ x = w⁻¹) ∧
+                        ∃ κ : 𝟭 Q ≅ 𝟭 Q, κ ≪≫ κ = θQ.symm ∧ ∃ M N, ∃ h : AutV,
+                          FurtherTheory.AGS.IsPathMonodromy κ P F x M ∧
+                          (∀ Y : Q, _root_.AGS.quantumTrace θQ N Y =
+                            _root_.AGS.quantumCharacter κ M Y) ∧
+                          LinearEquiv.toLinearMap h = π (dehnTwistElement ℂ θQ N) ∧
+                            r t = QuotientGroup.mk h)) ∧
+                  ∀ D : ℂ, D ^ 2 = TensorCat.premodularDim ℂ θQ →
+                    Nonempty (RTTheory ℂ θQ D) ∧
+                    ∀ Z : RTTheory ℂ θQ D,
+                      ∃ L : V ≃ₗ[ℂ] Z.obj S, ∀ m (h : AutV),
+                        r m = QuotientGroup.mk h →
+                        quantumRepresentation Z.isGraphTQFT.1 S hS m =
+                          QuotientGroup.mk (L.symm ≪≫ₗ h ≪≫ₗ L) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let <code>C</code> be a simple Cartan datum on a finite index type <code>I</code> with decidable equality. Let <code>k</code> be a natural number with k at least 1. Let <code>s</code> be the nonzero complex number exp(pi i / (m (k + h) d)), where m is the lacing number, h the dual Coxeter number and d the index of <code>C</code>. Let <code>w₀</code> be a longest word for <code>C</code>. Let <code>T</code> be the full subcategory of tilting modules for <code>C</code> at the parameter s<sup>d</sup>. Then tilting modules are closed under right duals and form a monoidal subcategory. There are also a braiding on <code>T</code> and a natural automorphism <code>θ</code> of the identity functor of <code>T</code> such that all of the following holds. The braiding is given by <code>RestrictedUq.braiding</code> along <code>w₀</code>, and <code>θ</code> is given by <code>RestrictedUq.twist</code> along <code>w₀</code>. An object of <code>T</code> has a simple underlying module and nonzero dimension if and only if it is an indecomposable tilting module for some weight in <code>C.levelWeights k</code>. Let <code>Q</code> be the semisimplification of <code>T</code>, and let <code>θQ</code> be the automorphism of its identity functor induced by <code>θ</code>. Then <code>Q</code> has a fusion structure, finite biproducts and finitely many classes of simple objects, and it is modular with respect to <code>θQ</code>. There is a bijection from the level <code>k</code> weights to the classes of simple objects of <code>Q</code>. For each weight x, the chosen representative of its class is isomorphic to the image in <code>Q</code> of some indecomposable tilting module for x. A coend algebra of <code>Q</code> exists. For every coend algebra <code>F</code> of <code>Q</code>, tensoring on the left with any object of <code>Q</code> is a left adjoint functor, and the following holds for every natural number <code>g</code>. Let <code>V</code> be the state space of <code>Q</code> in genus <code>g</code>. Consider linear maps to End(V) from the space of morphisms from the unit object to the graph algebra of <code>F</code> in genus <code>g</code>. At least one such map is a moduli projection with no marked points. Let <code>π</code> be any such moduli projection. Let <code>S</code> be any decorated surface over <code>Q</code> with no marks whose carrier is of type (g, 0, 0). Let <code>Γ</code> be its mapping class group <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.Mod"><code>Surface.Mod</code></a> with empty marked set, let <code>P</code> be the standard pattern of genus <code>g</code>, and let <code>W</code> be the free group on 2g generators. Then a fat graph with pattern <code>P</code> exists on the surface, and the following holds for every such fat graph <code>e</code>. First, every element f of the diffeomorphism group <a href="../d/Canon.Surface.MappingClassGroup.html#Surface.diffeoGroup"><code>Surface.diffeoGroup</code></a> has a lift to an automorphism of <code>W</code>, in the sense of <code>IsLift</code>. For every lift of f, there is exactly one monodromy endomorphism of the algebra of <code>P</code> and <code>F</code>, and it is an isomorphism. Second, there are a group homomorphism <code>α</code> from <code>Γ</code> to the algebra automorphisms of End(V) and a group homomorphism <code>r</code> from <code>Γ</code> to the projective general linear group of <code>V</code> with the following five properties. (1) <code>α</code> is the only homomorphism of its kind satisfying this rule: for every diffeomorphism f, every lift of f, every monodromy endomorphism φ of that lift and every x in the domain of <code>π</code>, the class of f sends π(x) to π(x followed by φ). (2) For every mapping class m and every linear automorphism h of <code>V</code>, r(m) is the class of h if and only if α(m) is conjugation by h. (3) If two linear automorphisms of <code>V</code> give the same conjugation, then the second is a nonzero scalar multiple of the first. (4) Let c be a subset of the surface and let t be a mapping class that is a Dehn twist along c. Then some word in <code>W</code> is both a simple loop word for <code>P</code> and a curve word for c. For every such word w, if w = 1 then r(t) = 1. If w is not 1, then there are an x equal to w or its inverse, an automorphism κ of the identity functor of <code>Q</code> whose square is the inverse of <code>θQ</code>, data M and N, and a linear automorphism h of <code>V</code>, as follows. M is a path monodromy of x with respect to κ. For every object Y of <code>Q</code>, the quantum trace of N at Y with respect to <code>θQ</code> equals the quantum character of M at Y with respect to κ. The map h equals the image under <code>π</code> of the <code>dehnTwistElement</code> of N, and r(t) is the class of h. (5) Let D be any complex number whose square is the premodular dimension of <code>Q</code> with respect to <code>θQ</code>. Then a theory of type <code>RTTheory</code> for <code>θQ</code> and D exists. For every such theory Z there is a linear isomorphism L from <code>V</code> to Z(S) with the following property. Whenever r(m) is the class of h, the quantum representation of Z sends m to the class of L h L<sup>(-1)</sup>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/ags-combinatorial-quantisation.html">Alekseev–Grosse–Schomerus combinatorial quantisation of moduli of flat connections</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.ThreeManifold.HeegaardFloer.PointedDiagram</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.ThreeManifold.HeegaardFloer.PointedDiagram</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Topology/ThreeManifold/HeegaardFloer/PointedDiagram.lean">Lean file</a></p><section id="PointedHeegaardDiagram"><h2>A combinatorial multi-pointed Heegaard diagram: circles cut into arcs, intersection points, regions and basepoints</h2><p class="lean">definition <code>PointedHeegaardDiagram</code></p><p>A pointed Heegaard diagram (Σ, α, β, w) with <code>k</code> basepoints on a closed connected oriented surface Σ of genus <code>g</code>, recorded by its combinatorics: the points of α ∩ β (each on one α and one β circle, with a crossing sign and a region in each of its four corners), the oriented arcs of the <code>g + k − 1</code> α circles and <code>g + k − 1</code> β circles (with their ends, <code>none</code> for a circle meeting no circle of the other family, and the regions on their left and right), the regions (the components of Σ ∖ (α ∪ β)), and for each basepoint the region containing it. Each component of Σ ∖ α and of Σ ∖ β holds exactly one basepoint. Y, f, the flow and the positions of the basepoints are forgotten; this is not the link diagram (Σ, α, β, w, z).</p><dl><dt>See more</dt><dd>Sucharit Sarkar and Jiajun Wang, An algorithm for computing some Heegaard Floer homologies, §2.1 (pdf pp. 2–3) and §2.2 (the region, pdf p. 3).</dd><dt>Catalogue</dt><dd>qt-def-pointed-heegaard-diagram.</dd></dl><details><summary>Lean code <span class="count">83 lines</span></summary><pre><code>structure PointedHeegaardDiagram where
+  /-- The genus of Σ. -/
+  g : ℕ
+  /-- The number of basepoints. -/
+  k : ℕ
+  one_le_k : 1 ≤ k
+  /-- The points of α ∩ β. -/
+  Point : Type
+  [instFintypePoint : Fintype Point]
+  /-- The α circle and the β circle through a point. -/
+  alphaOf : Point → Fin (g + k - 1)
+  betaOf : Point → Fin (g + k - 1)
+  /-- The arcs of the α circles. -/
+  AlphaArc : Type
+  [instFintypeAlphaArc : Fintype AlphaArc]
+  /-- The arcs of the β circles. -/
+  BetaArc : Type
+  [instFintypeBetaArc : Fintype BetaArc]
+  alphaCircle : AlphaArc → Fin (g + k - 1)
+  betaCircle : BetaArc → Fin (g + k - 1)
+  /-- `some (tail, head)`, or `none` for a point-free circle. -/
+  alphaEnds : AlphaArc → Option (Point × Point)
+  betaEnds : BetaArc → Option (Point × Point)
+  /-- The regions, the components of Σ ∖ (α ∪ β). -/
+  Region : Type
+  [instFintypeRegion : Fintype Region]
+  alphaLeft : AlphaArc → Region
+  alphaRight : AlphaArc → Region
+  betaLeft : BetaArc → Region
+  betaRight : BetaArc → Region
+  /-- The crossing sign: `true` when the α direction followed by the β direction is a positive
+  frame of Σ. -/
+  positive : Point → Bool
+  /-- `corner p s t`: the region at `p` on side `s` of α and side `t` of β (`true` = left). -/
+  corner : Point → Bool → Bool → Region
+  alphaEnds_circle : ∀ a p q, alphaEnds a = some (p, q) →
+    alphaOf p = alphaCircle a ∧ alphaOf q = alphaCircle a
+  betaEnds_circle : ∀ b p q, betaEnds b = some (p, q) →
+    betaOf p = betaCircle b ∧ betaOf q = betaCircle b
+  alpha_tail : ∀ p, ∃! a, ∃ q, alphaEnds a = some (p, q)
+  alpha_head : ∀ q, ∃! a, ∃ p, alphaEnds a = some (p, q)
+  beta_tail : ∀ p, ∃! b, ∃ q, betaEnds b = some (p, q)
+  beta_head : ∀ q, ∃! b, ∃ p, betaEnds b = some (p, q)
+  alphaCircle_surjective : Function.Surjective alphaCircle
+  betaCircle_surjective : Function.Surjective betaCircle
+  alpha_pointFree : ∀ a a', alphaEnds a = none → alphaCircle a' = alphaCircle a → a' = a
+  beta_pointFree : ∀ b b', betaEnds b = none → betaCircle b' = betaCircle b → b' = b
+  /-- The arcs of one α circle form one cycle. -/
+  alpha_oneCycle : ∀ a a', alphaCircle a = alphaCircle a' → Relation.ReflTransGen
+    (fun x y =&gt; ∃ p q r, alphaEnds x = some (p, q) ∧ alphaEnds y = some (q, r)) a a'
+  beta_oneCycle : ∀ b b', betaCircle b = betaCircle b' → Relation.ReflTransGen
+    (fun x y =&gt; ∃ p q r, betaEnds x = some (p, q) ∧ betaEnds y = some (q, r)) b b'
+  /-- The sides of an α arc are the corners at its ends that the signs prescribe. -/
+  alpha_corner : ∀ a p q, alphaEnds a = some (p, q) →
+    alphaLeft a = corner p true (!positive p) ∧ alphaRight a = corner p false (!positive p) ∧
+    alphaLeft a = corner q true (positive q) ∧ alphaRight a = corner q false (positive q)
+  beta_corner : ∀ b p q, betaEnds b = some (p, q) →
+    betaLeft b = corner p (positive p) true ∧ betaRight b = corner p (positive p) false ∧
+    betaLeft b = corner q (!positive q) true ∧ betaRight b = corner q (!positive q) false
+  /-- Σ is connected: the regions are joined across the arcs. -/
+  connected : ∀ r r', Relation.EqvGen (fun x y =&gt; (∃ a, alphaLeft a = x ∧ alphaRight a = y) ∨
+    (∃ b, betaLeft b = x ∧ betaRight b = y)) r r'
+  /-- 2 − 2g = Σ_R χ(R) − #(arcs with ends) + #points, χ(R) = 2 − #(boundary cycles of R); a
+  dart is an arc with a direction (`true` = along it) and the region on its left; a dart
+  arriving at `p` turns into the dart of the other family leaving `p` whose direction the sign
+  fixes; a point-free dart is a cycle of its own. -/
+  euler_eq : (2 - 2 * (g : ℤ)) = (∑ R : Region, (2 - (Nat.card (Quot (fun d d' : {d : (AlphaArc ⊕
+    BetaArc) × Bool // d.1.elim (fun a =&gt; cond d.2 (alphaLeft a) (alphaRight a))
+      (fun b =&gt; cond d.2 (betaLeft b) (betaRight b)) = R} =&gt;
+    d.1.1.isLeft ≠ d'.1.1.isLeft ∧ ∃ p q q',
+      (d.1.1.elim alphaEnds betaEnds).map (fun e =&gt; cond d.1.2 e e.swap) = some (q, p) ∧
+      (d'.1.1.elim alphaEnds betaEnds).map (fun e =&gt; cond d'.1.2 e e.swap) = some (p, q') ∧
+      d'.1.2 = (positive p == (d.1.1.isLeft == d.1.2)))) : ℤ))) -
+    ((Nat.card {a // (alphaEnds a).isSome} : ℤ) + Nat.card {b // (betaEnds b).isSome}) +
+    Nat.card Point
+  /-- The region of each basepoint. -/
+  basepoint : Fin k → Region
+  /-- Each component of Σ ∖ α (a class of regions joined across β arcs) holds one basepoint. -/
+  existsUnique_alpha : ∀ r, ∃! i,
+    Relation.EqvGen (fun x y =&gt; ∃ b, betaLeft b = x ∧ betaRight b = y) r (basepoint i)
+  /-- Each component of Σ ∖ β holds one basepoint. -/
+  existsUnique_beta : ∀ r, ∃! i,
+    Relation.EqvGen (fun x y =&gt; ∃ a, alphaLeft a = x ∧ alphaRight a = y) r (basepoint i)</code></pre></details><details><summary>In English</summary><p>A term of this structure is a bundle of data and laws. The structure lives in the universe of types of level 1 (Type 1), because some of its fields are types. Write D for the finite set {0, 1, ..., g+k-2}. This is Fin (g + k - 1), with natural-number subtraction. Because k ≥ 1, the subtraction never truncates. D is empty exactly when g = 0 and k = 1. The members of D index both the alpha circles and the beta circles. DATA. (1) Natural numbers g and k, with the law 1 ≤ k. (2) A type Point, with a chosen Fintype instance. This is a finite enumeration, and it is stored as data. (3) Maps alphaOf : Point → D and betaOf : Point → D. (4) Types AlphaArc and BetaArc, each with a chosen Fintype instance. (5) Maps alphaCircle : AlphaArc → D and betaCircle : BetaArc → D. (6) Maps alphaEnds : AlphaArc → Option (Point × Point) and betaEnds : BetaArc → Option (Point × Point). An arc either has no endpoints (value none), or it has an ordered pair (p, q). We call p its tail and q its head. (7) A type Region, with a chosen Fintype instance. (8) Maps alphaLeft, alphaRight : AlphaArc → Region and betaLeft, betaRight : BetaArc → Region. (9) A map positive : Point → Bool. (10) A map corner : Point → Bool → Bool → Region. (11) A map basepoint : {0, ..., k-1} → Region. LAWS. (a) alphaEnds_circle: if alphaEnds a = (p, q), then alphaOf p = alphaCircle a and alphaOf q = alphaCircle a. betaEnds_circle is the same with betaEnds, betaOf and betaCircle.</p><ul><li class="n">(b) alpha_tail: every point p is the tail of exactly one alpha arc. That is, there is exactly one a for which alphaEnds a = (p, q) for some q. alpha_head: every point q is the head of exactly one alpha arc. beta_tail and beta_head say the same for beta arcs.</li><li class="n">(c) alphaCircle and betaCircle are surjective onto D.</li><li class="n">(d) alpha_pointFree: if alphaEnds a = none and alphaCircle a' = alphaCircle a, then a' = a. So an alpha arc without endpoints is the only alpha arc on its circle. beta_pointFree is the same for beta arcs.</li><li class="n">(e) alpha_oneCycle: whenever alphaCircle a = alphaCircle a', a' is reachable from a in zero or more steps of the following relation. There is a step x → y when there exist points p, q, r with alphaEnds x = (p, q) and alphaEnds y = (q, r), so y's tail is x's head. This is the reflexive-transitive closure, taken in that direction. The hypothesis is symmetric in a and a', so reachability holds both ways. beta_oneCycle is the same for beta arcs.</li><li class="n">(f) alpha_corner: if alphaEnds a = (p, q), then four equations hold:</li><li>alphaLeft a = corner p true (not positive p);</li><li>alphaRight a = corner p false (not positive p);</li><li>alphaLeft a = corner q true (positive q);</li><li>alphaRight a = corner q false (positive q).</li></ul><ul><li class="n">(g) beta_corner: if betaEnds b = (p, q), then four equations hold:</li><li>betaLeft b = corner p (positive p) true;</li><li>betaRight b = corner p (positive p) false;</li><li>betaLeft b = corner q (not positive q) true;</li><li>betaRight b = corner q (not positive q) false.</li></ul><ul><li class="n">(h) connected: any two regions r and r' are related by the equivalence relation generated by the following relation. x ~ y holds when some alpha arc has left x and right y, or some beta arc has left x and right y.</li><li class="n">(i) euler_eq: the following equation holds in the integers, with all cardinalities cast to integers.</li></ul><p>2 − 2g = Σ<sub>R</sub> (2 − N<sub>R</sub>) − (A + B) + |Point|.</p><p>The sum runs over all regions R. A is the number of alpha arcs a with alphaEnds a ≠ none. B is the number of beta arcs with betaEnds ≠ none. All cardinalities are Nat.card, and all the types involved are finite. N<sub>R</sub> is defined as follows. Let S<sub>R</sub> be the set of pairs d = (e, s), where e is an alpha arc or a beta arc, s is a Bool, and side(e, s) = R. Here side(alpha a, true) = alphaLeft a, side(alpha a, false) = alphaRight a, and likewise for beta arcs. The oriented ends of d are defined as follows. Take the endpoint pair of e, or none. If s is true, keep the pair as (tail, head). If s is false, swap it. N<sub>R</sub> is the number of classes of S<sub>R</sub> under the equivalence relation generated by the following relation. d = (e, s) is related to d' = (e', s') when all three conditions hold:</p><ul><li>exactly one of e and e' is an alpha arc;</li><li>there are points p, q, q' such that the oriented ends of d are (q, p) and the oriented ends of d' are (p, q');</li><li>s' is the Bool value of [positive p = ([e is alpha] = s)]. The equalities in the last condition are Boolean equality (==). Elements whose arc has no endpoints are never related to anything, so each forms its own class.</li><li class="n">(j) existsUnique_alpha: for every region r there is exactly one i &lt; k such that r and basepoint i are equivalent. The equivalence is the one generated by the relation "some beta arc has left x and right y". Note that the alpha-named law uses beta arcs.</li><li class="n">(k) existsUnique_beta: the same as (j), using alpha arcs. WHAT IS NOT REQUIRED. - alphaOf and betaOf are constrained only through (a). Since every point is a tail, (a) determines them. They need not be surjective.</li><li>Nothing relates the alpha data and the beta data at a point, other than through corner. - corner need not be injective or surjective. - Left and right regions of an arc may coincide. - Regions are not required to be discs. Nothing topological is present. - positive is an arbitrary Bool. - Region is nonempty only because k ≥ 1 and basepoint exists. - Distinct basepoints are forced to be inequivalent only as implied by the uniqueness in (j) and (k). - The Fintype instances are part of the data. So two diagrams that differ only in the chosen enumeration are different terms.</li></ul></details><details><summary>Used by <span class="count">3</span></summary><ul class="names"><li><a href="../d/Canon.Topology.ThreeManifold.HeegaardFloer.AdmissibleDiagram.html#PointedHeegaardDiagram.IsAdmissible">(Weak) admissibility of a pointed Heegaard diagram</a> <code>PointedHeegaardDiagram.IsAdmissible</code></li><li><a href="../d/Canon.Topology.ThreeManifold.HeegaardFloer.EmptyPolygon.html#PointedHeegaardDiagram.IsEmptyEmbeddedGon">Empty embedded 2n-gon connecting two generators (combinatorial version)</a> <code>PointedHeegaardDiagram.IsEmptyEmbeddedGon</code></li><li><a href="../d/Canon.Topology.ThreeManifold.HeegaardFloer.AdmissibleDiagram.html#PointedHeegaardDiagram.Generator">Generator of a pointed Heegaard diagram (an unordered tuple of intersection points)</a> <code>PointedHeegaardDiagram.Generator</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

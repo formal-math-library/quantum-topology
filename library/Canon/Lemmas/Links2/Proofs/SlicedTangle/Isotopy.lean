@@ -1,0 +1,171 @@
+import Canon.Lemmas.Links2.Proofs.Diagram.TuraevMoves
+import Canon.Lemmas.Links2.Proofs.SlicedTangle.Layers
+
+/-!
+# Isotopy of sliced diagrams without coupons
+
+Sliced diagrams are isotopic when Turaev's moves carry one to the other
+(`Canon.SlicedTangle.Equivalent`). Without coupons these moves are, on the layers of the diagrams,
+the official moves of regular isotopy (`Diagram.Layered.Move`) together with the framed first move,
+in which a curl changes the side of its strand.
+
+## Main results
+
+* `Published2.Links.SlicedTangle.equivalent_iff`
+-/
+
+namespace Published2.Links.SlicedTangle
+
+open Diagram.Layered (Piece Layer)
+open Canon (TangleEnd)
+open Canon.SlicedTangle (Generator Slice NoCoupon)
+open LayeredIsotopy
+
+universe u w x
+
+variable {κ : Type u} {Λ : Type w} {N : Type x} {φ : TangleEnd κ ≃ Λ}
+  {e : (Σ s t, NoCoupon κ s t) ≃ N} {τ : Λ → Λ} {d c : N → List Λ}
+
+/-- A move of slices is one of Turaev's moves of layers. -/
+theorem turaev_of_move (hτ : ∀ a, φ a.flip = τ (φ a)) (hd : ∀ p, d (e p) = p.1.map φ)
+    (hc : ∀ p, c (e p) = p.2.1.map φ) {v v' : List (Slice κ (NoCoupon κ))}
+    (h : Canon.SlicedTangle.Move v v') :
+    Turaev τ d c (v.map (layerEquiv φ e)) (v'.map (layerEquiv φ e)) := by
+  have flip : ∀ a : TangleEnd κ, φ a = τ (φ a.flip) := fun a => by
+    rw [← hτ, TangleEnd.flip_flip]
+  cases h with
+  | interchange g h m =>
+    have := Turaev.interchange (τ := τ) (d := d) (c := c) (pieceEquiv φ e g) (pieceEquiv φ e h)
+      (m.map φ)
+    rw [dom_pieceEquiv hτ hd, dom_pieceEquiv hτ hd, cod_pieceEquiv hτ hc, cod_pieceEquiv hτ hc,
+      ← List.map_append, ← List.map_append, ← List.map_append, ← List.map_append] at this
+    exact this
+  | curl a o =>
+    have := Turaev.curl (τ := τ) (d := d) (c := c) (φ a) o
+    rw [← hτ] at this
+    simpa [layerEquiv, pieceEquiv] using this
+  | crossingPair a b o => exact .second (φ a) (φ b) o
+  | triangle a b c => exact .third (φ a) (φ b) (φ c)
+  | zigzagLeft a =>
+    have := Turaev.zigzag' (τ := τ) (d := d) (c := c) (φ a.flip)
+    rw [← flip] at this
+    simpa [layerEquiv, pieceEquiv] using this
+  | zigzagRight a =>
+    simpa [layerEquiv, pieceEquiv] using Turaev.zigzag (τ := τ) (d := d) (c := c) (φ a)
+  | slideCup x a o =>
+    have := Turaev.slideCup (τ := τ) (d := d) (c := c) (φ x) (φ a) o
+    rw [← hτ] at this
+    simpa [layerEquiv, pieceEquiv] using this
+  | slideCap x a o =>
+    have := Turaev.slideCap (τ := τ) (d := d) (c := c) (φ x) (φ a.flip) o
+    rw [← flip] at this
+    simpa [layerEquiv, pieceEquiv] using this
+
+/-- One of Turaev's moves of layers is a move of slices. -/
+theorem move_of_turaev (hτ : ∀ a, φ a.flip = τ (φ a)) (hd : ∀ p, d (e p) = p.1.map φ)
+    (hc : ∀ p, c (e p) = p.2.1.map φ) {M M' : List (Layer Λ N)} (h : Turaev τ d c M M') :
+    Canon.SlicedTangle.Move (M.map (layerEquiv φ e).symm) (M'.map (layerEquiv φ e).symm) := by
+  have flip : ∀ x, φ.symm (τ x) = (φ.symm x).flip := fun x => by
+    rw [Equiv.symm_apply_eq, hτ, φ.apply_symm_apply]
+  have src : ∀ g : Piece Λ N, (g.dom τ d).map φ.symm = ((pieceEquiv φ e).symm g).src := fun g => by
+    conv_lhs => rw [← (pieceEquiv φ e).apply_symm_apply g, dom_pieceEquiv hτ hd]
+    simp
+  have tgt : ∀ g : Piece Λ N, (g.cod τ c).map φ.symm = ((pieceEquiv φ e).symm g).tgt := fun g => by
+    conv_lhs => rw [← (pieceEquiv φ e).apply_symm_apply g, cod_pieceEquiv hτ hc]
+    simp
+  cases h with
+  | interchange g h m =>
+    have := Canon.SlicedTangle.Move.interchange ((pieceEquiv φ e).symm g) ((pieceEquiv φ e).symm h)
+      (m.map φ.symm)
+    simpa [layerEquiv, src, tgt] using this
+  | curl x o =>
+    simpa [layerEquiv, pieceEquiv, flip, Piece.cup, Piece.cap, Piece.cross] using
+      Canon.SlicedTangle.Move.curl (Coupon := NoCoupon κ) (φ.symm x) o
+  | second x y o => exact .crossingPair (φ.symm x) (φ.symm y) o
+  | third x y z => exact .triangle (φ.symm x) (φ.symm y) (φ.symm z)
+  | zigzag x => exact .zigzagRight (φ.symm x)
+  | zigzag' x =>
+    simpa [layerEquiv, pieceEquiv, flip, Piece.cup, Piece.cap] using
+      Canon.SlicedTangle.Move.zigzagLeft (Coupon := NoCoupon κ) (φ.symm x).flip
+  | slideCup z x o =>
+    simpa [layerEquiv, pieceEquiv, flip, Piece.cup, Piece.cross] using
+      Canon.SlicedTangle.Move.slideCup (Coupon := NoCoupon κ) (φ.symm z) (φ.symm x) o
+  | slideCap z x o =>
+    simpa [layerEquiv, pieceEquiv, flip, Piece.cap, Piece.cross] using
+      Canon.SlicedTangle.Move.slideCap (Coupon := NoCoupon κ) (φ.symm z) (φ.symm x).flip o
+  | slideNode z f o => exact (e.symm f).2.2.elim
+
+/-- Without coupons the moves that generate isotopy are Turaev's moves. -/
+theorem isotopyMove_iff {v v' : List (Slice κ (NoCoupon κ))} :
+    Canon.SlicedTangle.IsotopyMove v v' ↔ Canon.SlicedTangle.Move v v' := by
+  refine ⟨fun h => h.elim id ?_, .inl⟩
+  rintro (⟨_, _, box, _⟩ | ⟨_, _, box, _⟩) <;> exact box.elim
+
+/-- **Moves of slices and of layers.** If the moves `P` of slices are the moves `R` of their layers,
+then the equivalence of sliced diagrams generated by `P` is that of layered diagrams generated by
+`R`. -/
+theorem locallyEquivalent_iff (hτ : ∀ a, φ a.flip = τ (φ a)) (hd : ∀ p, d (e p) = p.1.map φ)
+    (hc : ∀ p, c (e p) = p.2.1.map φ) {P : List (Slice κ (NoCoupon κ)) →
+      List (Slice κ (NoCoupon κ)) → Prop} {R : List (Layer Λ N) → List (Layer Λ N) → Prop}
+    (h : ∀ v v', P v v' ↔ R (v.map (layerEquiv φ e)) (v'.map (layerEquiv φ e)))
+    {s t : List (TangleEnd κ)} (D D' : Canon.SlicedTangle κ (NoCoupon κ) s t) :
+    Canon.SlicedTangle.LocallyEquivalent P D D' ↔
+      Generated τ d c R (s.map φ) (t.map φ) (diagramEquiv hτ hd hc s t D).1
+        (diagramEquiv hτ hd hc s t D').1 := by
+  let E := diagramEquiv hτ hd hc s t
+  constructor
+  · intro H
+    induction H with
+    | rel D D' H =>
+      obtain ⟨B, C, v, v', l, r, hv, hD, hD'⟩ := H
+      refine .of_replaces ⟨B.map (layerEquiv φ e), C.map (layerEquiv φ e), _, _, l.map φ, r.map φ,
+        (h v v').1 hv, ?_, ?_⟩ (E D).2 (E D').2
+      · simp [diagramEquiv, hD, Function.comp_def, layerEquiv_whisker]
+      · simp [diagramEquiv, hD', Function.comp_def, layerEquiv_whisker]
+    | refl D => exact .refl (E D).2
+    | symm D D' _ ih => exact ih.symm
+    | trans D D' D'' _ _ ih ih' => exact ih.trans ih'
+  · rintro ⟨_, _, H⟩
+    suffices ∀ A A' : {A : List (Layer Λ N) // Diagram.Layered.IsPath τ d c (s.map φ) A (t.map φ)},
+        Relation.EqvGen (fun A A' => Replaces R A.1 A'.1) A A' →
+        Canon.SlicedTangle.LocallyEquivalent P (E.symm A) (E.symm A') by
+      exact E.left_inv D ▸ E.left_inv D' ▸ this _ _ H
+    have hw : ∀ (l : Layer Λ N) (p q : List Λ), (layerEquiv φ e).symm (l.whisker p q) =
+        ((layerEquiv φ e).symm l).whisker (p.map φ.symm) (q.map φ.symm) := fun l p q => by
+      rw [Equiv.symm_apply_eq, layerEquiv_whisker]
+      simp [Function.comp_def]
+    intro A A' H
+    induction H with
+    | rel A A' H =>
+      obtain ⟨B, C, M, M', p, q, hM, hA, hA'⟩ := H
+      refine .rel _ _ ⟨B.map (layerEquiv φ e).symm, C.map (layerEquiv φ e).symm,
+        M.map (layerEquiv φ e).symm, M'.map (layerEquiv φ e).symm, p.map φ.symm, q.map φ.symm,
+        (h _ _).2 (by simpa [Function.comp_def] using hM), ?_, ?_⟩
+      · simp [E, diagramEquiv, hA, Function.comp_def, hw]
+      · simp [E, diagramEquiv, hA', Function.comp_def, hw]
+    | refl A => exact .refl _
+    | symm A A' _ ih => exact .symm _ _ ih
+    | trans A A' A'' _ _ ih ih' => exact .trans _ _ _ ih ih'
+
+/-- The moves of slices are Turaev's moves of layers. -/
+theorem move_iff_turaev (hτ : ∀ a, φ a.flip = τ (φ a)) (hd : ∀ p, d (e p) = p.1.map φ)
+    (hc : ∀ p, c (e p) = p.2.1.map φ) {v v' : List (Slice κ (NoCoupon κ))} :
+    Canon.SlicedTangle.Move v v' ↔
+      Turaev τ d c (v.map (layerEquiv φ e)) (v'.map (layerEquiv φ e)) :=
+  ⟨turaev_of_move hτ hd hc, fun h => by simpa [Function.comp_def] using move_of_turaev hτ hd hc h⟩
+
+/-- **Isotopy of sliced diagrams without coupons** is the equivalence of layered diagrams that is
+generated by the official moves of regular isotopy and the framed first move. -/
+theorem equivalent_iff (hτ : ∀ a, φ a.flip = τ (φ a)) (hd : ∀ p, d (e p) = p.1.map φ)
+    (hc : ∀ p, c (e p) = p.2.1.map φ) {s t : List (TangleEnd κ)}
+    (D D' : Canon.SlicedTangle κ (NoCoupon κ) s t) :
+    Canon.SlicedTangle.Equivalent D D' ↔
+      Generated τ d c (Framed τ d c) (s.map φ) (t.map φ) (diagramEquiv hτ hd hc s t D).1
+        (diagramEquiv hτ hd hc s t D').1 := by
+  rw [generated_framed_iff fun x => by
+    obtain ⟨a, rfl⟩ := φ.surjective x
+    rw [← hτ, ← hτ, TangleEnd.flip_flip]]
+  exact locallyEquivalent_iff hτ hd hc
+    (fun v v' => isotopyMove_iff.trans (move_iff_turaev hτ hd hc)) D D'
+
+end Published2.Links.SlicedTangle

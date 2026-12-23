@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.BlobComplex.Fields</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.BlobComplex.Fields</h1><p class="quiet">2 declarations. <a href="../../library/Canon/BlobComplex/Fields.lean">Lean file</a></p><section id="BlobComplex.CollaringHomeo"><h2>collaring homeomorphism of a manifold</h2><p class="lean">definition <code>BlobComplex.CollaringHomeo</code></p><p>A <b>collaring homeomorphism</b>: a collar <code>Y × I</code> is attached to <code>M</code> along a part <code>Y</code> of the boundary, the product structure extends to a bicollar, and a homeomorphism <code>M ∪ (Y × I) ≅ M</code> is the identity outside the bicollar and preserves its fibres.</p><dl><dt>See more</dt><dd><a href="../s/morrison-walker-blob-complex.html">Morrison, Walker (2010)</a> p.16</dd><dt>Convention</dt><dd>the bicollar is <code>Y</code> times the closed interval from <code>-1</code> to <code>1</code>, the collar its half from <code>0</code> to <code>1</code>; its part with parameter above <code>-1</code> is open, and outside that part the homeomorphism is the identity.</dd></dl><pre><code>structure CollaringHomeo (M : Manifold (k + 1)) where
+  /-- The part `Y` of the boundary. -/
+  base : Manifold k
+  /-- Its inclusion. -/
+  incl : C(base, M.boundary)
+  incl_injective : Function.Injective incl
+  /-- The manifold `M ∪ (Y × I)`. -/
+  total : Manifold (k + 1)
+  /-- The gluing of the collar to `M`. -/
+  attach : Gluing (M.sum base.prodInterval) total
+  /-- The seam is `Y`. -/
+  seamEquiv : base ≃ₜ attach.seam
+  attach_fst : ∀ p, (attach.fst (seamEquiv p)).1 = Sum.inl (incl p).1
+  attach_snd : ∀ p, (attach.snd (seamEquiv p)).1 = Sum.inr (p, 0)
+  /-- The bicollar. -/
+  collar : C(base × Icc (-1 : ℝ) 1, total)
+  collar_injective : Function.Injective collar
+  isOpen_collar : IsOpen (collar '' {q | -1 &lt; (q.2 : ℝ)})
+  collar_of_nonneg : ∀ p (t : unitInterval) (s : Icc (-1 : ℝ) 1), (s : ℝ) = t →
+    collar (p, s) = attach.proj (Sum.inr (p, t))
+  collar_of_nonpos : ∀ p (s : Icc (-1 : ℝ) 1), (s : ℝ) ≤ 0 →
+    ∃ m, collar (p, s) = attach.proj (Sum.inl m)
+  /-- The homeomorphism onto `M`. -/
+  homeo : total ≃ₜ M
+  homeo_outside : ∀ m : M, attach.proj (Sum.inl m) ∉ collar '' {q | -1 &lt; (q.2 : ℝ)} →
+    homeo (attach.proj (Sum.inl m)) = m
+  homeo_fibre : ∀ p t, ∃ s : Icc (-1 : ℝ) 1, (s : ℝ) ≤ 0 ∧
+    attach.proj (Sum.inl (homeo (collar (p, t)))) = collar (p, s)</code></pre><details><summary>In English</summary><p>Let <code>M</code> be a (k+1)-dimensional manifold. A collaring homeomorphism of <code>M</code> consists of the following data and conditions. There is a k-dimensional manifold Y (<code>base</code>) with an injective continuous map <code>incl</code> from Y to the boundary of <code>M</code>. There is a (k+1)-dimensional manifold <code>total</code> and a gluing <code>attach</code> from the disjoint union of <code>M</code> and Y x [0,1] to <code>total</code>. There is a homeomorphism from Y to the seam of this gluing. Under it, the first seam map sends each p in Y to the point <code>incl</code> p of <code>M</code>, and the second sends p to the point (p, 0) of Y x [0,1]. There is an injective continuous map <code>collar</code> from Y x [-1,1] to <code>total</code>. The image under <code>collar</code> of the points with parameter greater than -1 is open in <code>total</code>. For s in [0,1], <code>collar</code> (p, s) is the image in <code>total</code> of the point (p, s) of the attached Y x [0,1]. For s at most 0, <code>collar</code> (p, s) is the image in <code>total</code> of some point of <code>M</code>. Finally, there is a homeomorphism <code>homeo</code> from <code>total</code> to <code>M</code> with two properties. First, if the image in <code>total</code> of a point m of <code>M</code> is not in the open set above, then <code>homeo</code> sends that image to m. Second, for every p in Y and t in [-1,1], the point <code>homeo</code> (<code>collar</code> (p, t)) of <code>M</code> has image in <code>total</code> equal to <code>collar</code> (p, s) for some s in [-1,0].</p></details></section><section id="BlobComplex.SystemOfFields"><h2>n-dimensional system of fields</h2><p class="lean">definition <code>BlobComplex.SystemOfFields</code></p><p>An <code>n</code>-dimensional system of fields: a set of fields on every manifold of dimension at most <code>n</code>, functorial in homeomorphisms, with boundary restriction, disjoint union, gluing (with and without corners), splittings and product fields.</p><dl><dt>See more</dt><dd><a href="../s/morrison-walker-blob-complex.html">Morrison, Walker (2010)</a> p.14; <a href="../s/morrison-walker-blob-complex.html">Morrison, Walker (2010)</a> p.15; <a href="../s/morrison-walker-blob-complex.html">Morrison, Walker (2010)</a> p.58</dd><dt>Convention</dt><dd>manifolds compact topological (source: PL); <code>S</code> is <code>Set</code>, one of its two examples (combinations: p.20); none above dim n, one on ∅; one partial associative gluing; finitely many fields split on a dense set of homeos, also rel ∂ (p.15 'most', p.58), not asked open; extended isotopy keeps ∂-values.</dd></dl><details><summary>Lean code <span class="count">116 lines</span></summary><pre><code>structure SystemOfFields (n : ℕ) : Type 1 where
+  /-- The fields on a manifold. -/
+  Field : ∀ {k : ℕ}, Manifold k → Type
+  isEmpty_field : ∀ {k : ℕ} (X : Manifold k), n &lt; k → IsEmpty (Field X)
+  nonempty_unique_field : ∀ {k : ℕ} (X : Manifold k), k ≤ n → IsEmpty X →
+    Nonempty (Unique (Field X))
+  /-- The action of homeomorphisms. -/
+  map : ∀ {k : ℕ} {X Y : Manifold k}, (X ≃ₜ Y) → Field X ≃ Field Y
+  map_refl : ∀ {k : ℕ} (X : Manifold k) x, map (Homeomorph.refl X) x = x
+  map_trans : ∀ {k : ℕ} {X Y Z : Manifold k} (e : X ≃ₜ Y) (e' : Y ≃ₜ Z) x,
+    map (e.trans e') x = map e' (map e x)
+  /-- Boundary restriction. -/
+  bd : ∀ {k : ℕ} {X : Manifold (k + 1)}, Field X → Field X.boundary
+  bd_map : ∀ {k : ℕ} {X Y : Manifold (k + 1)} (e : X ≃ₜ Y) x,
+    bd (map e x) = map (Manifold.boundaryMap e) (bd x)
+  /-- Fields on a disjoint union are pairs of fields. -/
+  sumEquiv : ∀ {k : ℕ} (X Y : Manifold k), Field X × Field Y ≃ Field (X.sum Y)
+  map_sumEquiv : ∀ {k : ℕ} {X X' Y Y' : Manifold k} (e : X ≃ₜ X') (e' : Y ≃ₜ Y') x y,
+    map (e.sumCongr e' : X.sum Y ≃ₜ X'.sum Y') (sumEquiv X Y (x, y)) =
+      sumEquiv X' Y' (map e x, map e' y)
+  map_sumComm : ∀ {k : ℕ} (X Y : Manifold k) x y,
+    map (Homeomorph.sumComm X Y : X.sum Y ≃ₜ Y.sum X) (sumEquiv X Y (x, y)) =
+      sumEquiv Y X (y, x)
+  map_sumAssoc : ∀ {k : ℕ} (X Y Z : Manifold k) x y z,
+    map (Homeomorph.sumAssoc X Y Z : (X.sum Y).sum Z ≃ₜ X.sum (Y.sum Z))
+        (sumEquiv _ _ (sumEquiv X Y (x, y), z)) =
+      sumEquiv _ _ (x, sumEquiv Y Z (y, z))
+  bd_sumEquiv : ∀ {k : ℕ} (X Y : Manifold (k + 1)) x y,
+    bd (sumEquiv X Y (x, y)) =
+      map (Manifold.boundarySum X Y) (sumEquiv _ _ (bd x, bd y))
+  /-- Gluing. -/
+  glue : ∀ {k : ℕ} {X W : Manifold (k + 1)}, Gluing X W → Field X → Option (Field W)
+  isSome_glue : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W) (R : Manifold k)
+    (h : GluingSequence ((g.seam.sum g.seam).sum R) X.boundary),
+    (∀ p, h.proj (Sum.inl p) = g.seams p) →
+      ∀ x a r, glueAlong map glue h (sumEquiv _ R (sumEquiv g.seam g.seam (a, a), r)) =
+          some (bd x) → (glue g x).isSome
+  /-- A field that glues splits along the boundary of the seam, the rest of the boundary being
+  embedded, and restricts to one field on the two copies of the seam. -/
+  exists_split_of_isSome_glue : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W)
+    (R : Manifold k) (h : GluingSequence ((g.seam.sum g.seam).sum R) X.boundary),
+    (∀ p, h.proj (Sum.inl p) = g.seams p) → Function.Injective (fun r =&gt; h.proj (Sum.inr r)) →
+      ∀ x, (glue g x).isSome → ∃ a r,
+        glueAlong map glue h (sumEquiv _ R (sumEquiv g.seam g.seam (a, a), r)) = some (bd x)
+  glue_injective : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W) x y,
+    (glue g x).isSome → glue g x = glue g y → x = y
+  glue_map : ∀ {k : ℕ} {X X' W W' : Manifold (k + 1)} (g : Gluing X W) (g' : Gluing X' W')
+    (e : X ≃ₜ X') (e' : W ≃ₜ W'), (∀ p, g'.proj (e p) = e' (g.proj p)) →
+      ∀ x, glue g' (map e x) = (glue g x).map (map e')
+  glue_sumEquiv : ∀ {k : ℕ} {X W Z V : Manifold (k + 1)} (g₁ : Gluing X W) (g₂ : Gluing Z V)
+    (g' : Gluing (X.sum Z) (W.sum V)), (∀ p, g'.proj (Sum.inl p) = Sum.inl (g₁.proj p)) →
+      (∀ p, g'.proj (Sum.inr p) = Sum.inr (g₂.proj p)) →
+      ∀ x z, glue g' (sumEquiv X Z (x, z)) =
+        (glue g₁ x).bind fun w =&gt; (glue g₂ z).map fun v =&gt; sumEquiv W V (w, v)
+  bd_glue : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W) (R : Manifold k)
+    (h : GluingSequence ((g.seam.sum g.seam).sum R) X.boundary)
+    (h' : GluingSequence R W.boundary),
+    (∀ p, h.proj (Sum.inl p) = g.seams p) →
+      (∀ r, (h'.proj r).1 = g.proj (h.proj (Sum.inr r)).1) →
+      ∀ x w a r, glueAlong map glue h (sumEquiv _ R (sumEquiv g.seam g.seam (a, a), r)) =
+          some (bd x) →
+        glue g x = some w → glueAlong map glue h' r = some (bd w)
+  bd_glue_congr : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W) x y w,
+    bd x = bd y → glue g x = some w → ∃ w', glue g y = some w' ∧ bd w = bd w'
+  glue_assoc : ∀ {k : ℕ} {X W : Manifold k} (h h' : GluingSequence X W), h.proj = h'.proj →
+    ∀ x w w', glueAlong map glue h x = some w → glueAlong map glue h' x = some w' → w = w'
+  /-- Product fields. -/
+  prod : ∀ {k : ℕ} (Y : Manifold k), k &lt; n → Field Y → Field Y.prodInterval
+  map_prod : ∀ {k : ℕ} {Y Y' : Manifold k} (hk : k &lt; n) (e : Y ≃ₜ Y')
+    (f : Y.prodInterval ≃ₜ Y'.prodInterval), (∀ p, (f p).1 = e p.1) →
+      ∀ c, map f (prod Y hk c) = prod Y' hk (map e c)
+  prod_sumEquiv : ∀ {k : ℕ} (X Y : Manifold k) (hk : k &lt; n) x y,
+    map (Homeomorph.sumProdDistrib :
+        (X.sum Y).prodInterval ≃ₜ X.prodInterval.sum Y.prodInterval)
+        (prod _ hk (sumEquiv X Y (x, y))) =
+      sumEquiv _ _ (prod X hk x, prod Y hk y)
+  bd_prod_end : ∀ {k : ℕ} (Y : Manifold k) (hk : k &lt; n) c (i : C(Y, Y.prodInterval.boundary))
+    (t : unitInterval), (t = 0 ∨ t = 1) → (∀ y, (i y).1 = (y, t)) →
+      RestrictsTo map glue sumEquiv (bd (prod Y hk c)) i c
+  bd_prod_side : ∀ {k : ℕ} (Y : Manifold (k + 1)) (hk : k + 1 &lt; n) (hk' : k &lt; n) c
+    (i : C(Y.boundary.prodInterval, Y.prodInterval.boundary)),
+    (∀ p, (i p).1 = (p.1.1, p.2)) →
+      RestrictsTo map glue sumEquiv (bd (prod Y hk c)) i (prod Y.boundary hk' (bd c))
+  glue_prod : ∀ {k : ℕ} {X W : Manifold (k + 1)} (hk : k + 1 &lt; n) (g : Gluing X W)
+    (g' : Gluing X.prodInterval W.prodInterval), (∀ p, g'.proj p = (g.proj p.1, p.2)) →
+      ∀ x w, glue g x = some w → glue g' (prod X hk x) = some (prod W hk w)
+  glue_prod_interval : ∀ {k : ℕ} (Y : Manifold k) (hk : k &lt; n)
+    (g : Gluing (Y.prodInterval.sum Y.prodInterval) Y.prodInterval),
+    (∀ (y : Y) (t : unitInterval), (g.proj (Sum.inl (y, t))).1 = y ∧
+      ((g.proj (Sum.inl (y, t))).2 : ℝ) = t / 2 ∧
+      (g.proj (Sum.inr (y, t))).1 = y ∧
+      ((g.proj (Sum.inr (y, t))).2 : ℝ) = (1 + t) / 2) →
+      ∀ c, glue g (sumEquiv _ _ (prod Y hk c, prod Y hk c)) = some (prod Y hk c)
+  exists_extendedIsotopic_glue : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W)
+    (R : Manifold k) (h : GluingSequence ((g.seam.sum g.seam).sum R) X.boundary)
+    (h' : GluingSequence R W.boundary),
+    (∀ p, h.proj (Sum.inl p) = g.seams p) →
+      (∀ r, (h'.proj r).1 = g.proj (h.proj (Sum.inr r)).1) →
+      ∀ w r, glueAlong map glue h' r = some (bd w) →
+        ∃ w' x, ExtendedIsotopic map glue sumEquiv bd prod w w' ∧ glue g x = some w'
+  exists_dense_splittable : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W) (R : Manifold k)
+    (h : GluingSequence ((g.seam.sum g.seam).sum R) X.boundary)
+    (h' : GluingSequence R W.boundary),
+    (∀ p, h.proj (Sum.inl p) = g.seams p) →
+      (∀ r, (h'.proj r).1 = g.proj (h.proj (Sum.inr r)).1) →
+      ∀ (m : ℕ) (w : Fin m → Field W), Dense {f : {f : C(W, W) // IsHomeomorph f} |
+        ∀ i, ∃ x, glueAlong map glue (.glue g (.homeo f.2.homeomorph)) x = some (w i)}
+  exists_dense_splittable_rel : ∀ {k : ℕ} {X W : Manifold (k + 1)} (g : Gluing X W)
+    (R : Manifold k) (h : GluingSequence ((g.seam.sum g.seam).sum R) X.boundary)
+    (h' : GluingSequence R W.boundary),
+    (∀ p, h.proj (Sum.inl p) = g.seams p) →
+      (∀ r, (h'.proj r).1 = g.proj (h.proj (Sum.inr r)).1) →
+      ∀ (m : ℕ) (w : Fin m → Field W) (r : Fin m → Field R),
+        (∀ i, glueAlong map glue h' (r i) = some (bd (w i))) →
+          Dense {f : {f : C(W, W) // IsHomeomorph f ∧ ∀ p : W.boundary, f p.1 = p.1} |
+            ∀ i, ∃ x, glueAlong map glue (.glue g (.homeo f.2.1.homeomorph)) x = some (w i)}</code></pre></details><details><summary>In English</summary><p>Let n be a natural number. An n-dimensional system of fields consists of the following data and conditions.</p><p>Fields and homeomorphisms. Each manifold X of each dimension k has a set of fields <code>Field X</code>. This set is empty if k &gt; n. It has exactly one element if k is at most n and X is empty. Each homeomorphism from X to Y induces a bijection <code>map</code> from the fields on X to the fields on Y. Identities act as identities, and composites act as composites.</p><p>Boundaries. Each field on a (k+1)-manifold X has a boundary restriction <code>bd</code>, which is a field on the boundary of X. Restriction commutes with homeomorphisms.</p><p>Disjoint unions. Pairs of a field on X and a field on Y correspond bijectively to fields on the disjoint union of X and Y. This bijection is compatible with disjoint unions of homeomorphisms, with swapping the two summands, with reassociating three summands, and with boundary restriction.</p><p>Gluing. For each gluing g from a (k+1)-manifold X to a (k+1)-manifold W, there is a partial map <code>glue g</code> from fields on X to fields on W. A gluing sequence is a finite succession of gluings followed by a homeomorphism. Fields are glued along it by applying the partial gluing maps in turn and then the homeomorphism.</p><p>Two terms are used below. A boundary decomposition for g is a k-manifold R with a gluing sequence h from the disjoint union of two copies of the seam of g and R to the boundary of X, such that the projection of h agrees with the seam maps of g on the two copies. A compatible sequence is a gluing sequence h' from R to the boundary of W whose projection sends each r in R to the image under g of the point h(r) of X.</p><p>The gluing conditions are as follows.</p><ul><li class="n">(1) Take any boundary decomposition and a field x on X. If some field a on the seam, used on both copies, and some field r on R glue along h to <code>bd x</code>, then <code>glue g x</code> is defined.</li><li class="n">(2) Conversely, if <code>glue g x</code> is defined and the projection of h is injective on R, then such a and r exist.</li><li class="n">(3) If <code>glue g x</code> is defined and equals <code>glue g y</code>, then x = y.</li><li class="n">(4) If homeomorphisms of the sources and targets of two gluings commute with the projections, then they commute with the partial gluing maps, including where these are defined.</li><li class="n">(5) Suppose a gluing between disjoint unions has as its projection the disjoint union of the projections of two gluings. Then it glues a pair of fields exactly when both fields glue separately, and the result is the pair of results.</li><li class="n">(6) Take a boundary decomposition and a compatible sequence. If a, a and r glue along h to <code>bd x</code>, and x glues to w, then r glues along h' to <code>bd w</code>.</li><li class="n">(7) If x and y have the same boundary restriction and x glues along g to w, then y glues along g to some w' with the same boundary restriction as w.</li><li class="n">(8) If two gluing sequences from X to W have the same projection and a field glues along both, then the two results are equal.</li></ul><p>Product fields. For k &lt; n, each field c on a k-manifold Y has a product field on Y x [0,1]. The conditions are as follows.</p><ul><li class="n">(1) Let e be a homeomorphism from Y to Y', and let f be a homeomorphism from Y x [0,1] to Y' x [0,1] whose first coordinate is e of the first coordinate. Then f takes the product field of c to the product field of the image of c under e.</li><li class="n">(2) Products are compatible with disjoint unions.</li><li class="n">(3) The boundary restriction of the product field of c restricts to c on each end, Y x {0} and Y x {1}.</li><li class="n">(4) If Y has dimension k+1 &lt; n, the boundary restriction of the product field of c restricts, on the boundary of Y times [0,1], to the product field of <code>bd c</code>. In (3) and (4), a field d on a manifold restricts to a field a on a piece Z, with a given continuous map i from Z, in this sense. For every manifold R and every gluing sequence from the disjoint union of Z and R whose projection is i on Z and injective on R, some field on R together with a glues to d.</li><li class="n">(5) Let g be a gluing from X to W in dimension k+1 &lt; n, and let g' be a gluing from X x [0,1] to W x [0,1] whose projection is that of g times the identity. If x glues along g to w, then the product field of x glues along g' to the product field of w.</li><li class="n">(6) Consider a gluing of two copies of Y x [0,1] to Y x [0,1] that sends (y, t) to (y, t/2) on the first copy and to (y, (1+t)/2) on the second. It glues two copies of the product field of c to the product field of c.</li></ul><p>Splitting up to extended isotopy. Extended isotopy is the equivalence relation on fields on a manifold generated by two kinds of step, each required to preserve the boundary restriction. One kind applies a homeomorphism isotopic to the identity through homeomorphisms fixing the boundary pointwise. The other kind glues the field to a product field on the collar of a collaring homeomorphism, and then applies its homeomorphism back to the manifold. Take a gluing g from X to W with a boundary decomposition and a compatible sequence h'. If w is a field on W and some field on R glues along h' to <code>bd w</code>, then w is extended isotopic to a field that is <code>glue g x</code> for some field x on X.</p><p>Dense splitting. Take again g with a boundary decomposition and a compatible sequence h', and finitely many fields w<sub>i</sub> on W. Consider the self-homeomorphisms f of W such that every w<sub>i</sub> is obtained from some field on X by gluing along g and then applying f. These f are dense in the space of all self-homeomorphisms of W, topologized as a subspace of the continuous maps from W to W. If moreover each <code>bd w<sub>i</sub></code> is obtained by gluing some field on R along h', then the f with this property that fix the boundary of W pointwise are dense in the space of all self-homeomorphisms of W that fix the boundary pointwise.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

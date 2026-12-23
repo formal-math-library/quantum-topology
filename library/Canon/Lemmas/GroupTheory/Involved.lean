@@ -1,0 +1,125 @@
+/-
+Elementary rules for the groups involved in a group.
+-/
+import Canon.GroupTheory.Involved
+import Mathlib.GroupTheory.Perm.Closure
+import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.SetTheory.Cardinal.Finite
+
+/-!
+# Rules for involved groups
+
+* `Group.IsInvolved.of_finite_image`: a subquotient of the image in a finite group is involved.
+* `Group.IsInvolved.quotient`: a quotient by a normal subgroup that the map kills.
+* `Group.IsInvolved.of_prod`: passage to a subgroup with at most two cosets.
+* `Group.exists_injective_two_generated`: a finite group embeds in a finite group with two
+  generators.
+-/
+
+namespace Group
+
+open Function
+
+variable {G M F : Type*} [Group G] [Group M] [Group F]
+
+namespace IsInvolved
+
+/-- A quotient of a subgroup of the image of `G` in a finite group is involved in `G`. -/
+theorem exists_of_finite_image [Finite M] (ρ : G →* M) (Q : Subgroup M) (f : Q →* F)
+    (hf : ∀ u : F, ∃ (x : G) (hx : ρ x ∈ Q), f ⟨ρ x, hx⟩ = u) :
+    ∃ g : Q.comap ρ →* F, (Q.comap ρ).FiniteIndex ∧ Surjective g ∧
+      ∀ (x : G) (hx : ρ x ∈ Q), g ⟨x, hx⟩ = f ⟨ρ x, hx⟩ := by
+  refine ⟨f.comp (ρ.subgroupComap Q), ?_, fun u => ?_, fun x hx => rfl⟩
+  · have : ρ.ker.FiniteIndex := inferInstance
+    exact Subgroup.finiteIndex_of_le (fun x hx => by
+      rw [Subgroup.mem_comap, MonoidHom.mem_ker.1 hx]; exact one_mem Q)
+  · obtain ⟨x, hx, h⟩ := hf u
+    exact ⟨⟨x, hx⟩, h⟩
+
+/-- What is involved in the image of a homomorphism is involved in its source. -/
+theorem of_range (χ : G →* M) (h : IsInvolved F χ.range) : IsInvolved F G := by
+  obtain ⟨H, hH, f, hf⟩ := h
+  refine ⟨H.comap χ.rangeRestrict, ⟨?_⟩, f.comp (χ.rangeRestrict.subgroupComap H), hf.comp ?_⟩
+  · rw [Subgroup.index_comap_of_surjective H χ.rangeRestrict_surjective]
+    exact hH.index_ne_zero
+  · rintro ⟨y, hy⟩
+    obtain ⟨x, rfl⟩ := χ.rangeRestrict_surjective y
+    exact ⟨⟨x, hy⟩, rfl⟩
+
+/-- A subgroup of an involved finite group is involved. -/
+theorem of_injective {T : Type*} [Group T] [Finite T] {i : F →* T} (hi : Injective i)
+    (h : IsInvolved T G) : IsInvolved F G := by
+  obtain ⟨H, hH, f, hf⟩ := h
+  let e : F ≃* i.range := MonoidHom.ofInjective hi
+  refine ⟨(i.range.comap f).map H.subtype, ⟨?_⟩,
+    (e.symm.toMonoidHom.comp (f.subgroupComap i.range)).comp
+      ((i.range.comap f).equivMapOfInjective _ H.subtype_injective).symm.toMonoidHom, ?_⟩
+  · rw [Subgroup.index_map_subtype, Subgroup.index_comap_of_surjective _ hf]
+    exact mul_ne_zero Subgroup.FiniteIndex.index_ne_zero hH.index_ne_zero
+  · refine (e.symm.surjective.comp ?_).comp (MulEquiv.surjective _)
+    rintro ⟨y, hy⟩
+    obtain ⟨x, rfl⟩ := hf y
+    exact ⟨⟨x, hy⟩, rfl⟩
+
+/-- A map that kills a normal subgroup makes its target involved in the quotient. -/
+theorem quotient (N : Subgroup G) [N.Normal] {H : Subgroup G} (hH : H.FiniteIndex) (hN : N ≤ H)
+    {f : H →* F} (hf : Surjective f) (hker : ∀ x : H, (x : G) ∈ N → f x = 1) :
+    IsInvolved F (G ⧸ N) := by
+  have hsub : ∀ x : G, (x : G ⧸ N) ∈ H.map (QuotientGroup.mk' N) → x ∈ H := by
+    rintro x ⟨y, hy, hxy⟩
+    simpa using mul_mem hy (hN (QuotientGroup.eq.1 hxy))
+  let π : H →* H.map (QuotientGroup.mk' N) := (QuotientGroup.mk' N).subgroupMap H
+  refine ⟨H.map (QuotientGroup.mk' N), ⟨?_⟩,
+    π.liftOfSurjective ((QuotientGroup.mk' N).subgroupMap_surjective H)
+      ⟨f, fun x hx => MonoidHom.mem_ker.2 (hker x ?_)⟩, ?_⟩
+  · rw [Subgroup.index_map_eq _ (QuotientGroup.mk'_surjective N) (by simpa using hN)]
+    exact hH.index_ne_zero
+  · exact (QuotientGroup.eq_one_iff (x : G)).1 (congrArg Subtype.val hx)
+  · intro u
+    obtain ⟨x, rfl⟩ := hf u
+    exact ⟨π x, MonoidHom.liftOfRightInverse_comp_apply _ _ _ _ _⟩
+
+/-- If `F × F` is involved in `G` then `F` is involved in each subgroup with at most two cosets. -/
+theorem of_prod {R : Subgroup G} (hR : ∀ c d : G, c ∉ R → d ∉ R → c⁻¹ * d ∈ R)
+    (h : IsInvolved (F × F) G) : IsInvolved F R := by
+  obtain ⟨H, hH, f, hf⟩ := h
+  let L : Subgroup R := H.subgroupOf R
+  have hL : L.FiniteIndex := inferInstanceAs (H.subgroupOf R).FiniteIndex
+  let g : L →* F × F := f.comp
+    ((R.subtype.comp L.subtype).codRestrict H fun x => x.2)
+  suffices (Surjective fun x => (g x).1) ∨ Surjective fun x => (g x).2 by
+    rcases this with h1 | h1
+    · exact ⟨L, hL, (MonoidHom.fst F F).comp g, h1⟩
+    · exact ⟨L, hL, (MonoidHom.snd F F).comp g, h1⟩
+  refine or_iff_not_imp_left.2 fun hfst => ?_
+  simp only [Surjective, not_forall, not_exists] at hfst
+  obtain ⟨u, hu⟩ := hfst
+  intro v
+  obtain ⟨x₁, hx₁⟩ := hf (u, 1)
+  obtain ⟨x₂, hx₂⟩ := hf (u, v)
+  have h1 : (x₁ : G) ∉ R := fun hm => hu ⟨⟨x₁, hm⟩, x₁.2⟩ (congrArg Prod.fst hx₁)
+  have h2 : (x₂ : G) ∉ R := fun hm => hu ⟨⟨x₂, hm⟩, x₂.2⟩ (congrArg Prod.fst hx₂)
+  refine ⟨⟨⟨_, hR _ _ h1 h2⟩, mul_mem (inv_mem x₁.2) x₂.2⟩, ?_⟩
+  change (f (x₁⁻¹ * x₂)).2 = v
+  simp [hx₁, hx₂]
+
+end IsInvolved
+
+/-- Every finite group embeds in a finite group generated by two elements. -/
+theorem exists_injective_two_generated (F : Type*) [Group F] [Finite F] :
+    ∃ (n : ℕ) (i : F →* Equiv.Perm (Fin n)) (p r : Equiv.Perm (Fin n)),
+      Injective i ∧ Subgroup.closure {p, r} = ⊤ := by
+  have := Fintype.ofFinite F
+  let n := Fintype.card F + 2
+  let ι : F ⊕ Fin 2 ≃ Fin n := Fintype.equivFinOfCardEq (by simp [n])
+  refine ⟨n, ι.permCongrHom.toMonoidHom.comp ((Equiv.Perm.sumCongrHom F (Fin 2)).comp
+      ((MonoidHom.inl _ _).comp (MulAction.toPermHom F F))),
+    finRotate n, Equiv.swap 0 (finRotate n 0), ?_, ?_⟩
+  · refine (ι.permCongrHom.injective.comp (Equiv.Perm.sumCongrHom_injective.comp ?_))
+    intro a b hab
+    have := congrArg (fun q : Equiv.Perm F × Equiv.Perm (Fin 2) => q.1 1) hab
+    simpa using this
+  · exact Equiv.Perm.closure_cycle_adjacent_swap isCycle_finRotate support_finRotate 0
+
+end Group

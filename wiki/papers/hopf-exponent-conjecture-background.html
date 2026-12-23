@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Exponent of a Semisimple Hopf Algebra: Background to Kashina's Conjecture</title><style>
+:root{--paper:#fbfaf6;--ink:#1f1d1a;--pencil:#6b665c;--rule:#d9d3c4;--blue:#274b8f}
+*{box-sizing:border-box}html{background:var(--paper);scroll-padding-top:1rem}
+body{margin:0 auto;max-width:46rem;padding:3rem 1.4rem 6rem;color:var(--ink);font:1.08rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.kicker{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin:0 0 1.6rem}
+h1{font-weight:400;font-size:2rem;line-height:1.25;text-align:center;margin:0 0 .8rem}
+.by{text-align:center;color:var(--pencil);font-size:.95rem;margin:0 0 2rem}
+h2{font-weight:400;font-size:1.45rem;line-height:1.3;margin:3.2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+h2 .no{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:.2rem}
+h3{font-weight:400;font-size:1.22rem;margin:2.4rem 0 .5rem}h3 .no{margin-right:.5rem;color:var(--pencil)}
+h4{font-weight:600;font-size:1.02rem;margin:1.7rem 0 .3rem}
+p{margin:.55rem 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.role{font-variant:small-caps;letter-spacing:.04em;color:#2e6b3a;font-size:.8em;margin-left:.4rem}
+.glue{margin:.6rem 0}.intro{margin:.6rem 0}.pre{color:#34302a}
+.item{margin:1.15rem 0 .5rem}
+.env-head{font-weight:700}.env-head+p{display:inline}.env>p{margin:.45rem 0}
+.item.theorem .env:not(.proof),.item.lemma .env:not(.proof),.item.proposition .env:not(.proof),.item.corollary .env:not(.proof){font-style:italic}
+.item .env:not(.proof) em{font-style:normal;font-weight:600}.item.definition .env em{font-style:italic;font-weight:400}
+.env mjx-container{font-style:normal}.env.proof{margin:.5rem 0 .6rem;font-style:normal}.env.proof .env-head{font-weight:400;font-style:italic}.qed{float:right}
+aside.flag{display:block;font-style:normal;font-size:.9rem;color:#45413a;margin:.4rem 0 .2rem 1.2rem;border-left:2px solid var(--rule);padding-left:.7rem}
+code.lo{font:.8em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+.srcl{font-size:.9rem;font-style:normal;color:#3b3731;margin:.25rem 0 .1rem 1.2rem}.lead{font-variant:small-caps;letter-spacing:.04em;color:var(--pencil)}
+ul.lit{list-style:none;padding-left:0;font-size:.95rem}ul.lit li{margin:.35rem 0;padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+.used{font-size:.85rem;color:var(--pencil);margin:.15rem 0 .2rem 1.2rem}
+details.lean{font-style:normal;margin:.15rem 0 .5rem 1.2rem}details.lean>summary{cursor:pointer;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pencil);overflow-wrap:anywhere}
+details.lean>summary code{font:inherit;color:var(--blue)}details.lean>summary .loc{font-weight:400}
+details.lean>pre{margin:.3rem 0 0;padding:.8rem .9rem;overflow-x:auto;border:1px solid var(--rule);background:#f4f1e8;font:.74rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}details.lean>pre code{font:inherit;white-space:pre}
+ol.toc{list-style:none;padding-left:0}ol.toc>li{margin:.7rem 0}ol.toc ol{list-style:none;padding-left:1.2rem;font-size:.93rem;color:#3b3731}
+ol.conv li{margin:.4rem 0}.at{color:var(--pencil);font-size:.9em}.n{color:var(--pencil);font-size:.82em}
+ul.idx{list-style:none;padding-left:0;columns:2;column-gap:2rem;font-size:.9rem}ul.idx li{margin:.1rem 0;break-inside:avoid;padding-left:1rem;text-indent:-1rem}
+.foot{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:.8rem;color:var(--pencil);font-size:.85rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+nav.side{display:none}
+@media (min-width:82rem){body{margin-left:max(21rem,calc(50vw - 15rem))}
+ nav.side{display:block;position:fixed;left:0;top:0;bottom:0;width:19rem;overflow:auto;padding:1.4rem 1rem 2rem 1.2rem;border-right:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+ nav.side p{margin:.2rem 0 .5rem;font-variant:small-caps;letter-spacing:.06em;color:var(--pencil)}nav.side details{margin:.45rem 0}nav.side summary{cursor:pointer}
+ nav.side ol{list-style:none;padding-left:1rem;margin:.2rem 0 .5rem;color:#3b3731}nav.side li{margin:.2rem 0}nav.side a.top{display:block;margin:.3rem 0}}
+@media print{details.lean,nav.side{display:none}body{max-width:none;margin:0}}
+.firstp{margin:.45rem 0 .45rem 0}</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{"Sph":"\\mathbb{S}","Disc":"\\mathbb{D}","llbracket":"[\\![","rrbracket":"]\\!]","AA":"\\mathring{A}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","N":"\\mathbb{N}","C":"\\mathbb{C}","Sk":"\\mathcal{S}","supp":"\\operatorname{supp}","var":"\\operatorname{var}","id":"\\operatorname{id}","rank":"\\operatorname{rank}","Span":"\\operatorname{span}","im":"\\operatorname{im}","interior":"\\operatorname{int}","cl":"\\operatorname{cl}","op":"\\mathrm{op}","Hom":"\\mathrm{Hom}","Map":"\\mathrm{Map}","Fun":"\\mathrm{Fun}","Alg":"\\mathrm{Alg}","ev":"\\mathrm{ev}","pt":"\\mathrm{pt}","fr":"\\mathrm{fr}","PBord":"\\mathrm{PBord}","cB":"\\mathcal{B}","boldsymbol":["\\pmb{#1}",1],"bm":["\\pmb{#1}",1]},autoload:{boldsymbol:[]}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="../../third_party/mathjax/mathjax.js" defer></script>
+</head><body>
+<nav class="side mj"><p>Contents</p><a class="top" href="#preface">Preface</a><a class="top" href="#conventions">Conventions</a><details><summary><a href="#ch-he-1">HE 1. Sweedler powers, R-matrices and the triangular case</a></summary><ol><li><a href="#art-he-1-1">1.1 Sweedler powers and the exponent</a> <span class="n">2</span></li><li><a href="#art-he-1-2">1.2 Universal R-matrices</a> <span class="n">6</span></li><li><a href="#art-he-1-3">1.3 Involutory Hopf algebras</a> <span class="n">1</span></li><li><a href="#art-he-1-4">1.4 Powers in the transmuted coalgebra</a> <span class="n">5</span></li></ol></details><details><summary><a href="#ch-he-2">HE 2. The Drinfeld double and the cube bound</a></summary><ol><li><a href="#art-he-2-1">2.1 The dual of a Hopf algebra</a> <span class="n">1</span></li><li><a href="#art-he-2-2">2.2 The Drinfeld double</a> <span class="n">5</span></li><li><a href="#art-he-2-3">2.3 Determinants on the double</a> <span class="n">1</span></li><li><a href="#art-he-2-4">2.4 Sweedler powers from the Drinfeld element</a> <span class="n">4</span></li><li><a href="#art-he-2-5">2.5 The cube bound of Etingof and Gelaki</a> <span class="n">2</span></li></ol></details><details><summary><a href="#ch-he-3">HE 3. The three results on the exponent</a></summary><ol><li><a href="#art-he-3-1">3.1 The statements of the three results</a> <span class="n">3</span></li><li><a href="#art-he-3-2">3.2 The exponent in the triangular case</a> <span class="n">1</span></li><li><a href="#art-he-3-3">3.3 The cube bound on the exponent</a> <span class="n">1</span></li></ol></details><a class="top" href="#refs">References</a><a class="top" href="#index">Index of terms</a></nav><p class="kicker"><a href="../index.html">Pinnacle Wiki</a> · Background</p><header class="mj"><h1>The Exponent of a Semisimple Hopf Algebra: Background to Kashina's Conjecture</h1><p class="by">The background for <em>Kashina's exponent conjecture for semisimple Hopf algebras</em>: every definition, statement and proof its results rely on, in reading order. The results and the architecture of their proof are set out in <a href="hopf-exponent-conjecture.html">the paper</a>.</p></header><section class="mj" id="preface"><h2>Preface</h2><div class="glue"><p>The exponent of a Hopf algebra \(H\) is the least positive \(n\) for which the \(n\)-th Sweedler power map is trivial. This book concerns three statements that bound it when \(H\) is finite-dimensional and semisimple over \(\mathbb C\). All three can be found in Etingof and Gelaki (1999), who prove the last two and attribute the first to Kashina.</p><ul><li>Kashina's conjecture, <a href="#B4d2d3860">Conjecture HE 3.1</a>, says that the exponent divides \(\dim_{\mathbb C}H\). It is stated here and not proved.</li><li>The triangular case, <a href="#B4af8bf5a">Theorem HE 3.4</a>, gives the same bound when \(H\) has a triangular element. It is proved.</li><li>The cube bound, <a href="#B4efa1d79">Theorem HE 3.5</a>, says that the exponent divides \((\dim_{\mathbb C}H)^{3}\), with no further assumption on \(H\). It is proved.</li></ul><p>The reader is assumed to know linear algebra, tensor products, modules over an algebra, and the basic language of bialgebras and Hopf algebras: comultiplication, counit, antipode and convolution. Sweedler powers, the exponent, universal R-matrices and the Drinfeld double are defined in the text.</p><p>The chapters are meant to be read in order, and none cites a later one for its results. Two of them are background. <a href="#ch-he-1">Chapter HE 1</a> fixes the definitions used throughout and proves the result on powers of the identity that the triangular case needs. <a href="#ch-he-2">Chapter HE 2</a> builds on it, and uses the Drinfeld element of the double to obtain the results behind the cube bound. <a href="#ch-he-3">Chapter HE 3</a> holds the main results and draws on both. Both theorems need <a href="#ch-he-2">Chapter HE 2</a>. The triangular case takes only <a href="#B7e00a3d1">Proposition HE 2.12</a> from it, which supplies the trivial power assumed in <a href="#B7a5ed6a1">Proposition HE 1.14</a>. A reader interested only in that case can read <a href="#ch-he-1">Chapter HE 1</a>, accept <a href="#B7e00a3d1">Proposition HE 2.12</a> without its proof, and turn to <a href="#ch-he-3">Chapter HE 3</a>.</p></div></section><section class="mj" id="conventions"><h2>Conventions</h2><ol class="conv"><li><p>\(H\) denotes a Hopf algebra over \(k\), with comultiplication \(\Delta\), counit \(\varepsilon\) and antipode \(S\). In the main results \(k=\mathbb C\), and \(H\) is finite-dimensional and semisimple.</p></li><li><p>The Sweedler power map \(\psi^{n}\colon H\to H\) is the \(n\)-th power of the identity map in the convolution monoid of linear endomorphisms of \(H\). Informally, \(\psi^{n}(h)=\sum h_{(1)}h_{(2)}\cdots h_{(n)}\).</p> <span class="at">(<a href="#Bdd03e6de">Definition HE 1.1</a>)</span></li><li><p>When a power of the identity of \(H\) is said to equal \(1\), the power is a convolution power and \(1\) is the unit of the convolution monoid, the map \(h\mapsto\varepsilon(h)\,1\).</p></li><li><p>The exponent \(\exp(H)\) is the least positive \(n\) with \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\). If there is no such \(n\), then \(\exp(H)=0\), and this value stands for infinity.</p> <span class="at">(<a href="#B9163893e">Definition HE 1.2</a>)</span></li><li><p>For a two-tensor \(\mathcal R\in H\otimes H\), the elements \(\mathcal R_{12}\), \(\mathcal R_{13}\) and \(\mathcal R_{23}\) are its images under the three leg embeddings. These are defined in <a href="#B6e201e54">Definition HE 1.3</a>, <a href="#Bc3572b0a">Definition HE 1.4</a> and <a href="#Bdb2ab256">Definition HE 1.5</a> respectively.</p></li><li><p>An element \(\mathcal R\in H\otimes H\) is triangular if it is a universal R-matrix, in the sense of <a href="#B93661ce4">Definition HE 1.6</a>, and \(\mathcal R_{21}\mathcal R=1\). Here \(\mathcal R_{21}\) is the flip of \(\mathcal R\).</p> <span class="at">(<a href="#B9b4f4a8e">Definition HE 1.7</a>)</span></li><li><p>A Hopf algebra \(H\) is involutory if \(S(S(x))=x\) for every \(x\in H\).</p> <span class="at">(<a href="#Bea00eb5f">Definition HE 1.9</a>)</span></li><li><p>The Drinfeld element is defined for any two-tensor, not only for a universal R-matrix. In <a href="#ch-he-2">Chapter HE 2</a> the letter \(u\) denotes the Drinfeld element of the canonical R-matrix \(\mathcal R_{D}\) of the double.</p> <span class="at">(<a href="#B16300b3a">Definition HE 1.8</a>)</span></li><li><p>\(H^{*}\) denotes the dual of \(H\), with the convolution product.</p> <span class="at">(<a href="#B4091eda7">Definition HE 2.1</a>)</span></li><li><p>The Drinfeld double \(D(H)\) is a Hopf algebra on the module \(H^{*}\otimes H\). Its elements are written with the form first, as in \(f\otimes h\). Its canonical R-matrix \(\mathcal R_{D}\) is defined in <a href="#Bb6806c61">Definition HE 2.6</a>.</p> <span class="at">(<a href="#Bef8d7cdc">Definition HE 2.5</a>)</span></li></ol></section><section id="contents" class="mj"><h2>Contents</h2><ol class="toc"><li><a href="#ch-he-1">Chapter HE 1. Sweedler powers, R-matrices and the triangular case</a><ol><li><a href="#art-he-1-1">1.1 Sweedler powers and the exponent</a> <span class="n">2</span></li><li><a href="#art-he-1-2">1.2 Universal R-matrices</a> <span class="n">6</span></li><li><a href="#art-he-1-3">1.3 Involutory Hopf algebras</a> <span class="n">1</span></li><li><a href="#art-he-1-4">1.4 Powers in the transmuted coalgebra</a> <span class="n">5</span></li></ol></li><li><a href="#ch-he-2">Chapter HE 2. The Drinfeld double and the cube bound</a><ol><li><a href="#art-he-2-1">2.1 The dual of a Hopf algebra</a> <span class="n">1</span></li><li><a href="#art-he-2-2">2.2 The Drinfeld double</a> <span class="n">5</span></li><li><a href="#art-he-2-3">2.3 Determinants on the double</a> <span class="n">1</span></li><li><a href="#art-he-2-4">2.4 Sweedler powers from the Drinfeld element</a> <span class="n">4</span></li><li><a href="#art-he-2-5">2.5 The cube bound of Etingof and Gelaki</a> <span class="n">2</span></li></ol></li><li><a href="#ch-he-3">Chapter HE 3. The three results on the exponent</a> <span class="role">main results</span><ol><li><a href="#art-he-3-1">3.1 The statements of the three results</a> <span class="n">3</span></li><li><a href="#art-he-3-2">3.2 The exponent in the triangular case</a> <span class="n">1</span></li><li><a href="#art-he-3-3">3.3 The cube bound on the exponent</a> <span class="n">1</span></li></ol></li></ol></section><section class="chap" id="ch-he-1"><h2 class="mj"><span class="no">Chapter HE 1.</span> Sweedler powers, R-matrices and the triangular case</h2><div class="mj"><div class="glue"><p>This chapter supplies the language of the whole book and one of the two bounds on which its main results rest. It relies on no other chapter, so reading can begin here.</p><p>Both later chapters draw on it. <a href="#ch-he-2">Chapter HE 2</a> uses its definitions on the way to the cube bound for involutory Hopf algebras. <a href="#ch-he-3">Chapter HE 3</a> uses them for all three main results, and takes the closing proposition of this chapter as the source of the triangular case, <a href="#B4af8bf5a">Theorem HE 3.4</a>. Kashina's conjecture itself, <a href="#B4d2d3860">Conjecture HE 3.1</a>, is stated in that chapter but not proved.</p><p>Four items deserve particular attention. The exponent, <a href="#B9163893e">Definition HE 1.2</a>, is the invariant that the main results concern. Universal R-matrices, <a href="#B93661ce4">Definition HE 1.6</a>, and triangular elements, <a href="#B9b4f4a8e">Definition HE 1.7</a>, provide the extra structure needed for the triangular case. The chapter ends with <a href="#B7a5ed6a1">Proposition HE 1.14</a>, which turns the existence of some trivial positive power of the identity into the triviality of one particular power, the one given by the dimension. A reader interested mainly in the cube bound can read the first three sections and go on to <a href="#ch-he-2">Chapter HE 2</a>, returning to the last section for the triangular case.</p></div><div class="intro"><p>This chapter gives the definitions on which the statements about the exponent rest. It also proves a result on powers of the identity in the triangular case. Chapter <a href="#ch-he-3">HE 3</a> uses this result in the triangular case of the exponent statement.</p>
+<p>The chapter first defines the Sweedler power \(\psi^{n}\) <a href="#Bdd03e6de">Definition HE 1.1</a> as the \(n\)-th convolution power of the identity of \(H\). It then defines the exponent \(\exp(H)\) <a href="#B9163893e">Definition HE 1.2</a> as the least positive \(n\) with \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\). When no such \(n\) exists, the exponent is \(0\), which stands for infinity.</p>
+<p>Next come the universal R-matrices. The three leg embeddings <a href="#B6e201e54">Definition HE 1.3</a>, <a href="#Bc3572b0a">Definition HE 1.4</a> and <a href="#Bdb2ab256">Definition HE 1.5</a> send an element \(\mathcal R\in H\otimes H\) to \(\mathcal R_{12}\), \(\mathcal R_{13}\) and \(\mathcal R_{23}\). They are used to define a universal R-matrix <a href="#B93661ce4">Definition HE 1.6</a> and a triangular element <a href="#B9b4f4a8e">Definition HE 1.7</a>, which is a universal R-matrix with \(\mathcal R_{21}\mathcal R=1\). The Drinfeld element <a href="#B16300b3a">Definition HE 1.8</a> is defined for any two-tensor. The chapter also defines involutory Hopf algebras <a href="#Bea00eb5f">Definition HE 1.9</a>, those with \(S(S(x))=x\) for all \(x\).</p>
+<p>The principal result is <a href="#B7a5ed6a1">Proposition HE 1.14</a>. Let \(H\) be a nontrivial finite-dimensional involutory Hopf algebra over \(\mathbb C\) with a triangular element. Suppose some positive power of the identity of \(H\) in the convolution monoid equals \(1\). Then the \((\dim_{\mathbb C}H)\)-th power equals \(1\).</p>
+<p>The argument passes to the transmuted coalgebra \(H_{\mathcal R}\) <a href="#B739afa15">Definition HE 1.10</a>, which has the underlying module \(H\) and the braided comultiplication \(\Delta_{\mathcal R}\). The evaluation equivalence <a href="#B10b0df83">Definition HE 1.11</a> identifies the convolution algebra on \(H_{\mathcal R}\) with that on \(H\). It carries the identity of \(H\) to the element <a href="#B516c9063">Definition HE 1.12</a>. The lemma <a href="#B6350757c">Lemma HE 1.13</a> proves the corresponding statement for that element.</p>
+<p>Standing notation: \(H\) is a Hopf algebra over a field \(k\) with comultiplication \(\Delta\), counit \(\varepsilon\) and antipode \(S\). The letter \(\mathcal R\) is a two-tensor \(\sum\alpha\otimes\beta\) in \(H\otimes H\), and \(\mathcal R_{21}\) is its flip. The letter \(n\) is a natural number, and \(\dim H\) is \(\dim_{\mathbb C}H\).</p>
+</div></div><section class="sec" id="art-he-1-1"><h3 class="mj"><span class="no">1.1</span> Sweedler powers and the exponent</h3><div class="mj"><div class="glue"><p>The two definitions of this section are needed wherever the book speaks of exponents. They presuppose no earlier section, and the second is built on the first: the power map <a href="#Bdd03e6de">Definition HE 1.1</a> comes before the exponent <a href="#B9163893e">Definition HE 1.2</a>. All three sections that hold the main results, <a href="#art-he-3-1">Section 3.1</a>, <a href="#art-he-3-2">Section 3.2</a> and <a href="#art-he-3-3">Section 3.3</a>, refer back to this one, as does <a href="#art-he-2-5">Section 2.5</a> in the chapter on the Drinfeld double. The value 0 deserves care, since it stands for an infinite exponent.</p></div></div><section class="sub mj"><h4>Sweedler powers and exponents</h4><p class="pre">This section defines the Sweedler power maps of a bialgebra as convolution powers of the identity. It then defines the exponent of a bialgebra as the least positive power that is trivial. The exponent is the invariant that Kashina's conjecture concerns.</p><div class="item definition"><div class="env definition" id="Bdd03e6de"><span class="env-head">Definition HE 1.1.</span> <p>Let \(k\) be a commutative semiring. Let \(H\) be a semiring that is a bialgebra over \(k\). Let \(n\) be a natural number.</p>
+<p>The <em>Sweedler power map</em> \(\psi^{n}\colon H\to H\) is the \(n\)-th power of the identity map of \(H\) in the convolution monoid of \(k\)-linear endomorphisms of \(H\).</p>
+<p>Informally \(\psi^{n}(h)=\sum h_{(1)}h_{(2)}\cdots h_{(n)}\). In particular \(\psi^{0}(h)=\varepsilon(h)\,1\) and \(\psi^{1}=\mathrm{id}\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-linchenko-montgomery-frobenius-schur-theorem-hopf">Linchenko and Montgomery (2000)</a>, p. 2.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.sweedlerPower</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower.lean:29–36</span></summary><pre><code>/-- The `n`-th *Sweedler power* map `h ↦ h^[n] = ∑ h₍₁₎ h₍₂₎ ⋯ h₍ₙ₎` of a bialgebra: the
+`n`-th power of the identity map in the convolution monoid of linear endomorphisms. So the
+`0`-th power is `h ↦ ε h • 1` and the first is the identity.
+
+See more: linchenko-montgomery-frobenius-schur-theorem-hopf p.2
+Convention: any bialgebra over a commutative semiring; `n = 0` gives the convolution unit `h ↦ ε h • 1`. -/
+noncomputable def sweedlerPower (n : ℕ) : A →ₗ[R] A :=
+  (toConv (LinearMap.id (R := R) (M := A)) ^ n).ofConv</code></pre></details><p class="used">Used in <a href="#B9163893e">Definition HE 1.2</a>, <a href="#Ba81f28ba">Proposition HE 2.13</a>, <a href="#B4d2d3860">Conjecture HE 3.1</a>, <a href="#Bb2d30866">Theorem HE 3.2</a>, <a href="#B215d27e2">Theorem HE 3.3</a>, <a href="#B4af8bf5a">Theorem HE 3.4</a>, <a href="#B4efa1d79">Theorem HE 3.5</a>.</p></div><div class="item definition"><div class="env definition" id="B9163893e"><span class="env-head">Definition HE 1.2.</span> <p>Let \(k\) be a commutative semiring. Let \(H\) be a semiring that is a bialgebra over \(k\).</p>
+<p>The <em>exponent</em> \(\exp(H)\) is a natural number. It is the infimum of the set of natural numbers \(n\) such that \(n\) is positive and \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\). Here \(\psi^{n}\) is as in <a href="#Bdd03e6de">Definition HE 1.1</a>.</p>
+<p>If no such \(n\) exists, the set is empty and \(\exp(H)=0\). The value \(0\) then stands for infinity.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-ksz-higher-frobenius-schur-indicators">Kashina, Sommerhäuser and Zhu (2006)</a>, p. 15.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.exponent</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower.lean:38–46</span></summary><pre><code>/-- The *exponent* of a bialgebra: the least positive `n` with
+`∑ h₍₁₎ h₍₂₎ ⋯ h₍ₙ₎ = ε h • 1` for every `h`, that is, the exponent of the regular
+representation. When no such `n` exists the exponent is `0`, standing for infinity. For a group
+algebra over a nontrivial ring it is the exponent of the group.
+
+See more: ksz-higher-frobenius-schur-indicators p.15
+Convention: Kashina's exponent, by Sweedler powers of the identity, for any bialgebra; Etingof and Gelaki's definition, twisted by the square of the antipode, agrees with it in the involutory case only; infinity is recorded as `0`. -/
+noncomputable def exponent : ℕ :=
+  sInf {n : ℕ | 0 &lt; n ∧ ∀ h : A, sweedlerPower R A n h = counit (R := R) h • (1 : A)}</code></pre></details><p class="used">Used in <a href="#Ba81f28ba">Proposition HE 2.13</a>, <a href="#B4d2d3860">Conjecture HE 3.1</a>, <a href="#Bb2d30866">Theorem HE 3.2</a>, <a href="#B215d27e2">Theorem HE 3.3</a>, <a href="#B4af8bf5a">Theorem HE 3.4</a>, <a href="#B4efa1d79">Theorem HE 3.5</a>.</p></div></section></section><section class="sec" id="art-he-1-2"><h3 class="mj"><span class="no">1.2</span> Universal R-matrices</h3><div class="mj"><div class="glue"><p>The triangular case of the exponent statement needs a Hopf algebra with additional structure, and this section provides it. It can be read independently of <a href="#art-he-1-1">Section 1.1</a>. The leg embeddings are auxiliary; the notions to retain are the universal R-matrix <a href="#B93661ce4">Definition HE 1.6</a>, its triangular specialisation <a href="#B9b4f4a8e">Definition HE 1.7</a> and the Drinfeld element <a href="#B16300b3a">Definition HE 1.8</a>. Within this chapter they prepare for <a href="#art-he-1-4">Section 1.4</a>. Later, <a href="#art-he-2-3">Section 2.3</a> and <a href="#art-he-2-4">Section 2.4</a> draw on this section in the study of the Drinfeld double, and <a href="#art-he-3-1">Section 3.1</a> and <a href="#art-he-3-2">Section 3.2</a> do so among the main results.</p></div></div><section class="sub mj"><h4>Universal R-matrices</h4><p class="pre">This section defines three embeddings of a two-fold tensor power of a Hopf algebra into its threefold tensor power. It uses them to define universal R-matrices and triangular structures. It also defines the Drinfeld element of a two-tensor.</p><div class="item definition"><div class="env definition" id="B6e201e54"><span class="env-head">Definition HE 1.3.</span> <p>Let \(k\) be a commutative ring. Let \(H\) be a Hopf algebra over \(k\).</p>
+<p>The <em>12-leg embedding</em> is the \(k\)-algebra map \(H\otimes H\to(H\otimes H)\otimes H\) with \(\alpha\otimes\beta\mapsto(\alpha\otimes\beta)\otimes1\), which sends \(\mathcal R\) to \(\mathcal R_{12}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.leg12</code> <span class="loc">Canon/Hopf/Quasitriangular.lean:32–35</span></summary><pre><code>/-- The embedding `α ⊗ β ↦ α ⊗ β ⊗ 1` of `A ⊗ A` into the triple tensor power: it sends a
+two-tensor `R` to `R₁₂`. -/
+def leg12 : A ⊗[k] A →ₐ[k] (A ⊗[k] A) ⊗[k] A :=
+  Algebra.TensorProduct.includeLeft</code></pre></details><p class="used">Used in <a href="#B93661ce4">Definition HE 1.6</a>.</p></div><div class="item definition"><div class="env definition" id="Bc3572b0a"><span class="env-head">Definition HE 1.4.</span> <p>Let \(k\) be a commutative ring. Let \(H\) be a Hopf algebra over \(k\).</p>
+<p>The <em>13-leg embedding</em> is the \(k\)-algebra map \(H\otimes H\to(H\otimes H)\otimes H\) with \(\alpha\otimes\beta\mapsto(\alpha\otimes1)\otimes\beta\), which sends \(\mathcal R\) to \(\mathcal R_{13}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.leg13</code> <span class="loc">Canon/Hopf/Quasitriangular.lean:37–40</span></summary><pre><code>/-- The embedding `α ⊗ β ↦ α ⊗ 1 ⊗ β` of `A ⊗ A` into the triple tensor power: it sends a
+two-tensor `R` to `R₁₃`. -/
+def leg13 : A ⊗[k] A →ₐ[k] (A ⊗[k] A) ⊗[k] A :=
+  Algebra.TensorProduct.map Algebra.TensorProduct.includeLeft (AlgHom.id k A)</code></pre></details><p class="used">Used in <a href="#B93661ce4">Definition HE 1.6</a>.</p></div><div class="item definition"><div class="env definition" id="Bdb2ab256"><span class="env-head">Definition HE 1.5.</span> <p>Let \(k\) be a commutative ring. Let \(H\) be a Hopf algebra over \(k\).</p>
+<p>The <em>23-leg embedding</em> is the \(k\)-algebra map \(H\otimes H\to(H\otimes H)\otimes H\) with \(\alpha\otimes\beta\mapsto(1\otimes\alpha)\otimes\beta\), which sends \(\mathcal R\) to \(\mathcal R_{23}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.leg23</code> <span class="loc">Canon/Hopf/Quasitriangular.lean:42–45</span></summary><pre><code>/-- The embedding `α ⊗ β ↦ 1 ⊗ α ⊗ β` of `A ⊗ A` into the triple tensor power: it sends a
+two-tensor `R` to `R₂₃`. -/
+def leg23 : A ⊗[k] A →ₐ[k] (A ⊗[k] A) ⊗[k] A :=
+  Algebra.TensorProduct.map Algebra.TensorProduct.includeRight (AlgHom.id k A)</code></pre></details><p class="used">Used in <a href="#B93661ce4">Definition HE 1.6</a>.</p></div><div class="item definition"><div class="env definition" id="B93661ce4"><span class="env-head">Definition HE 1.6.</span> <p>Let \(k\) be a commutative ring. Let \(H\) be a Hopf algebra over \(k\). Let \(\mathcal R\in H\otimes H\).</p>
+<p>The element \(\mathcal R\) is a <em>universal R-matrix</em> of \(H\) if it satisfies four conditions. The legs \(\mathcal R_{12}\), \(\mathcal R_{13}\) and \(\mathcal R_{23}\) are those of <a href="#B6e201e54">Definition HE 1.3</a>, <a href="#Bc3572b0a">Definition HE 1.4</a> and <a href="#Bdb2ab256">Definition HE 1.5</a>.</p>
+<ol>
+<li>The element \(\mathcal R\) is invertible in the algebra \(H\otimes H\).</li>
+<li>For all \(x\in H\), \(\mathcal R\,\Delta(x)=\Delta^{\mathrm{op}}(x)\,\mathcal R\). Here \(\Delta^{\mathrm{op}}\) is \(\Delta\) followed by the flip of the two factors.</li>
+<li>\((\Delta\otimes\mathrm{id})(\mathcal R)=\mathcal R_{13}\mathcal R_{23}\) in \((H\otimes H)\otimes H\).</li>
+<li>\((\mathrm{id}\otimes\Delta)(\mathcal R)=\mathcal R_{13}\mathcal R_{12}\). The left side lies in \(H\otimes(H\otimes H)\) and is read in \((H\otimes H)\otimes H\) through the inverse of the associator.</li>
+</ol>
+<p>A Hopf algebra with such an \(\mathcal R\) is quasitriangular.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-habiro-bottom-tangles">Habiro (2005)</a>, p. 41; <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 215; <a class="lit" href="#lit-habiro-le-unified-simple-lie">Habiro and Le (2016)</a>, p. 15.</p><details class="lean tex2jax_ignore"><summary>Lean structure · <code>Hopf.IsUniversalRMatrix</code> <span class="loc">Canon/Hopf/Quasitriangular.lean:47–65</span></summary><pre><code>/-- A universal R-matrix for a Hopf algebra `A` over `k`: an invertible element `R` of
+`A ⊗ A` with `R Δ(x) = Δᵒᵖ(x) R` for all `x` (that is, `R Δ(x) R⁻¹ = Δᵒᵖ(x)`),
+`(Δ ⊗ id)(R) = R₁₃ R₂₃` and `(id ⊗ Δ)(R) = R₁₃ R₁₂`. A Hopf algebra equipped with a
+universal R-matrix is a quasitriangular Hopf algebra.
+
+See more: habiro-bottom-tangles p.41
+See more: egno-tensor-categories p.215
+See more: habiro-le-unified-simple-lie p.15 -/
+structure IsUniversalRMatrix (R : A ⊗[k] A) : Prop where
+  /-- `R` is invertible in the algebra `A ⊗ A`. -/
+  isUnit : IsUnit R
+  /-- `R Δ(x) = Δᵒᵖ(x) R`, where `Δᵒᵖ` is `Δ` followed by the flip of the two factors. -/
+  mul_comul : ∀ x : A,
+    R * Coalgebra.comul (R := k) x = TensorProduct.comm k A A (Coalgebra.comul (R := k) x) * R
+  /-- `(Δ ⊗ id)(R) = R₁₃ R₂₃`. -/
+  comul_fst : (Coalgebra.comul (R := k) (A := A)).rTensor A R = leg13 k R * leg23 k R
+  /-- `(id ⊗ Δ)(R) = R₁₃ R₁₂`, read in `(A ⊗ A) ⊗ A` through the associator. -/
+  comul_snd : (TensorProduct.assoc k A A A).symm
+      ((Coalgebra.comul (R := k) (A := A)).lTensor A R) = leg13 k R * leg12 k R</code></pre></details><p class="used">Used in <a href="#B9b4f4a8e">Definition HE 1.7</a>.</p></div><div class="item definition"><div class="env definition" id="B9b4f4a8e"><span class="env-head">Definition HE 1.7.</span> <p>Let \(k\) be a commutative ring. Let \(H\) be a Hopf algebra over \(k\). Let \(\mathcal R\in H\otimes H\).</p>
+<p>The element \(\mathcal R\) is <em>triangular</em> if it has two properties.</p>
+<ol>
+<li>It is a universal R-matrix of \(H\), in the sense of <a href="#B93661ce4">Definition HE 1.6</a>.</li>
+<li>\(\mathcal R_{21}\mathcal R=1\) in \(H\otimes H\). Here \(\mathcal R_{21}\) is the flip of \(\mathcal R\), and it is the left factor of the product.</li>
+</ol>
+<p>Equivalently \(\mathcal R^{-1}=\mathcal R_{21}\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 215.</p><details class="lean tex2jax_ignore"><summary>Lean structure · <code>Hopf.IsTriangular</code> <span class="loc">Canon/Hopf/Quasitriangular.lean:67–73</span></summary><pre><code>/-- A triangular structure: a universal R-matrix `R` that is unitary, `R₂₁ R = 1`, that is,
+`R⁻¹ = R₂₁`, where `R₂₁` is the flip of `R`.
+
+See more: egno-tensor-categories p.215 -/
+structure IsTriangular (R : A ⊗[k] A) : Prop extends IsUniversalRMatrix k R where
+  /-- `R₂₁ R = 1`. -/
+  flip_mul : TensorProduct.comm k A A R * R = 1</code></pre></details><p class="used">Used in <a href="#B739afa15">Definition HE 1.10</a>, <a href="#B6350757c">Lemma HE 1.13</a>, <a href="#B7a5ed6a1">Proposition HE 1.14</a>, <a href="#Bb2d30866">Theorem HE 3.2</a>, <a href="#B4af8bf5a">Theorem HE 3.4</a>.</p></div><div class="item definition"><div class="env definition" id="B16300b3a"><span class="env-head">Definition HE 1.8.</span> <p>Let \(k\) be a commutative ring. Let \(H\) be a Hopf algebra over \(k\) with antipode \(S\). Let \(\mathcal R\in H\otimes H\) be any two-tensor.</p>
+<p>The <em>Drinfeld element</em> \(u\in H\) of \(\mathcal R\) is obtained in three steps. Apply \(S\) to the second tensor factor, swap the two factors, and multiply them.</p>
+<p>For \(\mathcal R=\sum\alpha\otimes\beta\) this gives \(u=\sum S(\beta)\,\alpha\). No hypothesis on \(\mathcal R\) is made.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-habiro-bottom-tangles">Habiro (2005)</a>, p. 42; <a class="lit" href="#lit-habiro-le-unified-simple-lie">Habiro and Le (2016)</a>, p. 15.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.drinfeldElement</code> <span class="loc">Canon/Hopf/Quasitriangular.lean:75–81</span></summary><pre><code>/-- The Drinfeld element `u = ∑ S(β) α` of a two-tensor `R = ∑ α ⊗ β`, where `S` is the
+antipode.
+
+See more: habiro-bottom-tangles p.42
+See more: habiro-le-unified-simple-lie p.15 -/
+def drinfeldElement (R : A ⊗[k] A) : A :=
+  LinearMap.mul' k A (TensorProduct.comm k A A ((HopfAlgebra.antipode k).lTensor A R))</code></pre></details><p class="used">Used in <a href="#Bb226fb96">Proposition HE 2.7</a>, <a href="#B4d6df825">Lemma HE 2.9</a>, <a href="#Bab54a0a1">Proposition HE 2.10</a>, <a href="#Bf64fa1ea">Proposition HE 2.11</a>.</p></div></section></section><section class="sec" id="art-he-1-3"><h3 class="mj"><span class="no">1.3</span> Involutory Hopf algebras</h3><div class="mj"><div class="glue"><p>This short section isolates a condition on the antipode, <a href="#Bea00eb5f">Definition HE 1.9</a>, under which both bounds of the book are first obtained. It depends on neither of the preceding sections. The condition is a hypothesis of the result on powers in <a href="#art-he-1-4">Section 1.4</a>, which serves the triangular case. It returns in <a href="#art-he-2-4">Section 2.4</a> and <a href="#art-he-2-5">Section 2.5</a>, in the chapter that proves the cube bound for involutory Hopf algebras.</p></div></div><section class="sub mj"><h4>Integrals of Hopf algebras</h4><p class="pre">This section defines when a Hopf algebra is involutory, meaning that its antipode squares to the identity.</p><div class="item definition"><div class="env definition" id="Bea00eb5f"><span class="env-head">Definition HE 1.9.</span> <p>Let \(k\) be a commutative semiring. Let \(H\) be a semiring that is a Hopf algebra over \(k\), with antipode \(S\).</p>
+<p>The Hopf algebra \(H\) is <em>involutory</em> if \(S(S(x))=x\) for every \(x\in H\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-muger-subfactors-categories-i">Muger (2003)</a>, p. 54; <a class="lit" href="#lit-kuperberg-noninvolutory-hopf">Kuperberg (1997)</a>, p. 3; <a class="lit" href="#lit-barrett-westbury-pl-invariants">Barrett and Westbury (1996)</a>, p. 24.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.IsInvolutory</code> <span class="loc">Canon/Hopf/Integral.lean:86–93</span></summary><pre><code>/-- A Hopf algebra `A` over `R` with antipode `S` is *involutory* (or involutive) when
+`S (S x) = x` for every `x`.
+
+See more: muger-subfactors-categories-i p.54
+See more: kuperberg-noninvolutory-hopf p.3
+See more: barrett-westbury-pl-invariants p.24 -/
+def IsInvolutory : Prop :=
+  ∀ x : A, HopfAlgebra.antipode R (HopfAlgebra.antipode R x) = x</code></pre></details><p class="used">Used in <a href="#B6350757c">Lemma HE 1.13</a>, <a href="#B7a5ed6a1">Proposition HE 1.14</a>, <a href="#B4d6df825">Lemma HE 2.9</a>, <a href="#Bab54a0a1">Proposition HE 2.10</a>, <a href="#Bf64fa1ea">Proposition HE 2.11</a>, <a href="#B7e00a3d1">Proposition HE 2.12</a>.</p></div></section></section><section class="sec" id="art-he-1-4"><h3 class="mj"><span class="no">1.4</span> Powers in the transmuted coalgebra</h3><div class="mj"><div class="glue"><p>Here the chapter reaches its principal result, <a href="#B7a5ed6a1">Proposition HE 1.14</a>, which <a href="#art-he-3-2">Section 3.2</a> uses for the triangular case of the exponent statement. The section combines the triangular structures of <a href="#art-he-1-2">Section 1.2</a> with the involutory condition of <a href="#art-he-1-3">Section 1.3</a>. Its first subsection contains only definitions: it sets up the transmuted coalgebra <a href="#B739afa15">Definition HE 1.10</a> and the means of passing between it and the original Hopf algebra. The second specialises to complex Hopf algebras, where a lemma on the transmuted side comes before the proposition about the Hopf algebra itself.</p></div></div><section class="sub mj"><h4>Powers in the transmutation of a triangular Hopf algebra</h4><p class="pre">This section introduces the transmuted coalgebra of a triangular structure on a Hopf algebra. It also identifies convolution algebras on the transmuted coalgebra with those on the Hopf algebra, as used for Sweedler powers.</p><div class="item definition"><div class="env definition" id="B739afa15"><span class="env-head">Definition HE 1.10.</span> <p>Let \(k\) be a field. Let \(H\) be a Hopf algebra over \(k\). Let \(\mathcal R\in H\otimes H\) and let \(hR\) be a proof that \(\mathcal R\) is triangular, in the sense of <a href="#B9b4f4a8e">Definition HE 1.7</a>.</p>
+<p>The <em>transmuted coalgebra</em> \(H_{\mathcal R}\) has the module \(H\) as underlying module. Its comultiplication is the braided comultiplication \(\Delta_{\mathcal R}\) built from \(\mathcal R\), and its counit is that of \(H\).</p>
+<p>The proof \(hR\) is an argument of the definition. It does not enter into the underlying module.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.Triangular.Transmuted</code> <span class="loc">Canon/Lemmas/Hopf/Triangular/TransmutedPower.lean:27–30</span></summary><pre><code>/-- The underlying module of `A`, as a coalgebra for the braided comultiplication of a triangular
+structure. -/
+@[nolint unusedArguments]
+def Transmuted (_hR : IsTriangular k R) := A</code></pre></details><p class="used">Used in <a href="#B10b0df83">Definition HE 1.11</a>.</p></div><div class="item definition"><div class="env definition" id="B10b0df83"><span class="env-head">Definition HE 1.11.</span> <p>Let \(k\) be a field. Let \(H\) be a Hopf algebra over \(k\). Let \(\mathcal R\in H\otimes H\) be triangular, with proof \(hR\). Let \(B\) be a ring that is a \(k\)-algebra.</p>
+<p>The <em>evaluation equivalence</em> is a \(k\)-linear equivalence from the convolution algebra \(\mathrm{Hom}_k(H_{\mathcal R},B)\) onto \(\mathrm{Hom}_k(H,B)\), where \(H_{\mathcal R}\) is as in <a href="#B739afa15">Definition HE 1.10</a>.</p>
+<p>It sends a linear map to the same underlying function. Its inverse sends a linear map \(f\colon H\to B\) to \(f\) itself, regarded in the convolution algebra.</p>
+<p>The convolution product on \(\mathrm{Hom}_k(H_{\mathcal R},B)\) uses \(\Delta_{\mathcal R}\). It differs from the product on \(\mathrm{Hom}_k(H,B)\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.Triangular.ev</code> <span class="loc">Canon/Lemmas/Hopf/Triangular/TransmutedPower.lean:64–71</span></summary><pre><code>/-- An element of the convolution algebra of the transmuted coalgebra as a linear map on `A`. -/
+noncomputable def ev : WithConv (Transmuted hR →ₗ[k] B) ≃ₗ[k] (A →ₗ[k] B) where
+  toFun x := x.ofConv
+  invFun f := toConv f
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl</code></pre></details><p class="used">Used in <a href="#B516c9063">Definition HE 1.12</a>.</p></div><div class="item definition"><div class="env definition" id="B516c9063"><span class="env-head">Definition HE 1.12.</span> <p>Let \(k\) be a field. Let \(H\) be a Hopf algebra over \(k\). Let \(\mathcal R\in H\otimes H\) be triangular, with proof \(hR\).</p>
+<p>The <em>identity element of the transmuted convolution algebra</em> is the element of \(\mathrm{Hom}_k(H_{\mathcal R},H)\) that corresponds to \(\mathrm{id}_H\) under the inverse of the equivalence of <a href="#B10b0df83">Definition HE 1.11</a>, taking \(B=H\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.Triangular.toSelf</code> <span class="loc">Canon/Lemmas/Hopf/Triangular/TransmutedPower.lean:95–96</span></summary><pre><code>/-- The identity of `A` in the convolution algebra. -/
+noncomputable def toSelf : WithConv (Transmuted hR →ₗ[k] A) := (ev hR).symm LinearMap.id</code></pre></details><p class="used">Used in <a href="#B6350757c">Lemma HE 1.13</a>.</p></div></section><section class="sub mj"><h4>Periods in the transmutation of a triangular complex Hopf algebra</h4><p class="pre">This section shows that for an involutory triangular complex Hopf algebra, a trivial positive power forces the power with exponent the dimension to be trivial. It states this for the transmuted coalgebra and for Sweedler powers.</p><div class="item lemma"><div class="env lemma" id="B6350757c"><span class="env-head">Lemma HE 1.13.</span> <p>Let \(H\) be a nontrivial ring that is a Hopf algebra over \(\mathbb C\), of finite dimension over \(\mathbb C\). Let \(\mathcal R\in H\otimes H\) be triangular, in the sense of <a href="#B9b4f4a8e">Definition HE 1.7</a>. Suppose \(H\) is involutory, in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>.</p>
+<p>Let \(N\) be a positive natural number. Suppose \(\tau^{N}=1\), where \(\tau\) is the element of <a href="#B516c9063">Definition HE 1.12</a> and the power is taken in the convolution algebra \(\mathrm{Hom}_{\mathbb C}(H_{\mathcal R},H)\).</p>
+<p>Then \(\tau^{\dim_{\mathbb C}H}=1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.Triangular.toSelf_pow_finrank_eq_one</code> <span class="loc">Canon/Lemmas/Hopf/Triangular/ExponentDvd.lean:212–279</span></summary><pre><code>/-- If some positive transmuted power of the identity is trivial, so is the `dim A`-th. -/
+theorem toSelf_pow_finrank_eq_one {N : ℕ} (hN : 0 &lt; N) (hNP : toSelf hR ^ N = 1) :
+    toSelf hR ^ finrank ℂ A = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(\Phi\) for the algebra of linear forms on \(H_{\mathcal R}\), with the convolution product. Write \(\varphi_m\) for the form <code class="lo">Hopf.Triangular.powForm</code> of index \(m\), for each natural number \(m\).</p>
+<p>Let \(\sigma\colon\Phi\to\mathrm{Hom}_{\mathbb C}(H_{\mathcal R},H)\) be the ring homomorphism <code class="lo">Hopf.Triangular.scalar</code> that multiplies a form by the unit of \(H\). The aim is to show that \(\sigma(1)\,\tau^{\dim H}=\sigma(1)\).</p>
+<p>Define elements \(E_m\in\Phi\) by recursion. Put \(E_0=1\), and put \(E_{m+1}=E_m\,(1-\varphi_{m+1})\). Thus \(E_{m+1}\) is obtained from \(E_m\) by removing its part along \(\varphi_{m+1}\).</p>
+<p>First, each \(\varphi_m\) lies in the subring of invariant forms <code class="lo">Hopf.Triangular.invariantForms</code>, by <code class="lo">Hopf.Triangular.powForm_mem</code>. Invariant forms commute with every form, by <code class="lo">Hopf.Triangular.commute_of_mem</code>. Hence each \(\varphi_m\) commutes with every element of \(\Phi\).</p>
+<p>Second, by <code class="lo">Hopf.Triangular.powForm_mul_self</code>, each \(\varphi_m\) is idempotent, so that \(\varphi_m\varphi_m=\varphi_m\).</p>
+<p>Third, each \(E_m\) is an invariant form. We argue by induction on \(m\). The unit is invariant, and invariant forms are closed under products and differences. So \(E_{m+1}=E_m(1-\varphi_{m+1})\) is invariant when \(E_m\) is.</p>
+<p>Fourth, each \(E_m\) is idempotent. Again we use induction, and \(E_0=1\) is idempotent. For the step, \(E_m\) is invariant, so it commutes with \(1-\varphi_{m+1}\).</p>
+<p>The element \(1-\varphi_{m+1}\) is idempotent because \(\varphi_{m+1}\) is. A product of two commuting idempotents is idempotent, so \(E_{m+1}\) is idempotent.</p>
+<p>Fifth, we show that \(E_m\varphi_i=0\) whenever \(0\lt i\le m\). We argue by induction on \(m\). For \(m=0\) there is no such \(i\), and the claim is empty.</p>
+<p>For the step, take \(0\lt i\le m+1\). We have \(E_{m+1}\varphi_i=E_m\,(1-\varphi_{m+1})\varphi_i\), by the definition of \(E_{m+1}\). Two cases arise.</p>
+<p>Suppose first that \(i\lt m+1\). Then \(\varphi_i\) commutes with \(1-\varphi_{m+1}\), so the product equals \((E_m\varphi_i)(1-\varphi_{m+1})\). The induction hypothesis gives \(E_m\varphi_i=0\), and so the product is zero.</p>
+<p>Suppose next that \(i=m+1\). Then \((1-\varphi_{m+1})\varphi_{m+1}=\varphi_{m+1}-\varphi_{m+1}\varphi_{m+1}\). This is zero by idempotence, and so \(E_{m+1}\varphi_{m+1}=0\).</p>
+<p>Sixth, we show that \(E_N=0\). Write \(N=M+1\), which is possible because \(N\) is positive. Then \(E_N=E_M(1-\varphi_N)\).</p>
+<p>Since \(\tau^{N}=1\), the form \(\varphi_N\) equals \(1\), by <code class="lo">Hopf.Triangular.powForm_eq_one</code>. Hence \(1-\varphi_N=0\), and so \(E_N=0\).</p>
+<p>Seventh, we show that \(\sigma(E_m\varphi_{m+1})\,\tau^{\dim H}=\sigma(E_m\varphi_{m+1})\) for every \(m\). Put \(f=E_m\varphi_{m+1}\). If \(f=0\), both sides are zero, and there is nothing to prove.</p>
+<p>Suppose that \(f\neq0\). Then \(f\) is invariant, as a product of the invariant forms \(E_m\) and \(\varphi_{m+1}\). It is also idempotent, as a product of the commuting idempotents \(E_m\) and \(\varphi_{m+1}\).</p>
+<p>Moreover \(f\varphi_{m+1}=E_m\varphi_{m+1}\varphi_{m+1}=f\), by idempotence of \(\varphi_{m+1}\). Since \(\tau^N=1\) with \(N\) positive, <code class="lo">Hopf.Triangular.scalar_mul_toSelf_pow</code> applies. It gives \(\sigma(f)\,\tau^{m+1}=\sigma(f)\).</p>
+<p>Next let \(0\lt i\lt m+1\). Since \(\varphi_{m+1}\) commutes with \(\varphi_i\), we have \(f\varphi_i=E_m\varphi_i\varphi_{m+1}\). This is zero by the fifth step, because \(i\le m\).</p>
+<p>So \(f\) is a nonzero invariant idempotent that fixes \(\tau^{m+1}\) and annihilates the forms \(\varphi_i\) of smaller positive index. By <code class="lo">Hopf.Triangular.dvd_finrank_of_powForm</code>, the number \(m+1\) divides \(\dim H\). Write \(\dim H=(m+1)q\).</p>
+<p>Then \(\tau^{\dim H}=(\tau^{m+1})^{q}\). We show by induction on \(q\) that \(\sigma(f)\,(\tau^{m+1})^{q}=\sigma(f)\). For \(q=0\) this is trivial.</p>
+<p>For the step, \(\sigma(f)\,(\tau^{m+1})^{q+1}=\sigma(f)\,(\tau^{m+1})^{q}\,\tau^{m+1}\). By the induction hypothesis this equals \(\sigma(f)\,\tau^{m+1}\), which equals \(\sigma(f)\) by the relation found above.</p>
+<p>Eighth, we prove by induction on \(j\le N\) that \(\sigma(E_{N-j})\,\tau^{\dim H}=\sigma(E_{N-j})\). For \(j=0\), we have \(E_N=0\) by the sixth step, so both sides are zero.</p>
+<p>For the step, take \(j+1\le N\) and write \(N-j=m+1\). Then \(N-(j+1)=m\). From \(E_{m+1}=E_m-E_m\varphi_{m+1}\) we obtain \(E_m=E_{m+1}+E_m\varphi_{m+1}\).</p>
+<p>Apply \(\sigma\), which is additive, and multiply by \(\tau^{\dim H}\). The term \(\sigma(E_{m+1})\,\tau^{\dim H}\) equals \(\sigma(E_{m+1})\) by the induction hypothesis.</p>
+<p>The term \(\sigma(E_m\varphi_{m+1})\,\tau^{\dim H}\) equals \(\sigma(E_m\varphi_{m+1})\) by the seventh step. Adding the two terms gives \(\sigma(E_m)\,\tau^{\dim H}=\sigma(E_m)\).</p>
+<p>Finally take \(j=N\) in the eighth step. Since \(E_0=1\) and \(\sigma\) is a ring homomorphism, we get \(\tau^{\dim H}=1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/Triangular/ExponentDvd.lean:212–279</span></summary><pre><code> by
+  set φ := powForm hR with hφ
+  let H : ℕ → WithConv (Transmuted hR →ₗ[ℂ] ℂ) :=
+    fun m =&gt; Nat.rec 1 (fun i h =&gt; h * (1 - φ (i + 1))) m
+  have hHs : ∀ m, H (m + 1) = H m * (1 - φ (m + 1)) := fun m =&gt; rfl
+  have hφc : ∀ m x, Commute (φ m) x := fun m x =&gt; commute_of_mem hR (powForm_mem hR hS m) x
+  have hφi : ∀ m, φ m * φ m = φ m := powForm_mul_self hR hS
+  have hmem : ∀ m, H m ∈ invariantForms hR := by
+    intro m
+    induction m with
+    | zero =&gt; exact one_mem _
+    | succ m ih =&gt; exact mul_mem ih (sub_mem (one_mem _) (powForm_mem hR hS _))
+  have hidem : ∀ m, IsIdempotentElem (H m) := by
+    intro m
+    induction m with
+    | zero =&gt; exact IsIdempotentElem.one
+    | succ m ih =&gt;
+      exact ih.mul_of_commute (commute_of_mem hR (hmem m) _) (IsIdempotentElem.one_sub (hφi _))
+  have horth : ∀ m i, 0 &lt; i → i ≤ m → H m * φ i = 0 := by
+    intro m
+    induction m with
+    | zero =&gt; intro i h0 h1; omega
+    | succ m ih =&gt;
+      intro i h0 h1
+      rw [hHs, mul_assoc]
+      rcases Nat.lt_or_ge i (m + 1) with hlt | hge
+      · rw [(hφc i (1 - φ (m + 1))).symm.eq, ← mul_assoc, ih i h0 (by omega), zero_mul]
+      · rw [le_antisymm h1 hge, sub_mul, one_mul, hφi, sub_self, mul_zero]
+  have hHN : H N = 0 := by
+    obtain ⟨M, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN.ne'
+    rw [hHs, hφ, powForm_eq_one hR hS hNP, sub_self, mul_zero]
+  have hfix : ∀ m, scalar hR A (H m * φ (m + 1)) * toSelf hR ^ finrank ℂ A =
+      scalar hR A (H m * φ (m + 1)) := by
+    intro m
+    set f := H m * φ (m + 1) with hf
+    rcases eq_or_ne f 0 with h0 | h0
+    · simp [h0]
+    · have hfm : f ∈ invariantForms hR := mul_mem (hmem m) (powForm_mem hR hS _)
+      have hfi : IsIdempotentElem f :=
+        (hidem m).mul_of_commute (commute_of_mem hR (hmem m) _) (hφi _)
+      have hfd : scalar hR A f * toSelf hR ^ (m + 1) = scalar hR A f :=
+        scalar_mul_toSelf_pow hR hS hfm hfi (by rw [hf, mul_assoc, hφi]) hN hNP
+      obtain ⟨q, hq⟩ := dvd_finrank_of_powForm hR hS hfm hfi h0 (Nat.succ_pos m) hfd
+        fun i h1 h2 =&gt; by
+          rw [hf, mul_assoc, (hφc (m + 1) (φ i)).eq, ← mul_assoc,
+            horth m i h1 (by omega), zero_mul]
+      rw [hq, pow_mul]
+      clear hq
+      induction q with
+      | zero =&gt; simp
+      | succ q ih =&gt; rw [pow_succ, ← mul_assoc, ih, hfd]
+  have main : ∀ j, j ≤ N →
+      scalar hR A (H (N - j)) * toSelf hR ^ finrank ℂ A = scalar hR A (H (N - j)) := by
+    intro j
+    induction j with
+    | zero =&gt; simp [hHN]
+    | succ j ih =&gt;
+      intro hj
+      obtain ⟨m, hm⟩ : ∃ m, N - j = m + 1 := ⟨N - j - 1, by omega⟩
+      have hm' : N - (j + 1) = m := by omega
+      have hsplit : H m = H (m + 1) + H m * φ (m + 1) := by
+        rw [hHs, mul_sub, mul_one, sub_add_cancel]
+      rw [hm', hsplit, map_add, add_mul, hfix m]
+      rw [hm] at ih
+      rw [ih (by omega)]
+  simpa [H] using main N le_rfl</code></pre></details><p class="used">Used in <a href="#B7a5ed6a1">Proposition HE 1.14</a>.</p></div><div class="item proposition"><div class="env proposition" id="B7a5ed6a1"><aside class="flag"><b>Hypotheses.</b> The hypotheses include that \(H\) is nontrivial and that \(\mathcal R\) is triangular. The conclusion does not mention \(\mathcal R\).</aside><span class="env-head">Proposition HE 1.14.</span> <p>Let \(H\) be a nontrivial ring that is a Hopf algebra over \(\mathbb C\), of finite dimension over \(\mathbb C\). Let \(\mathcal R\in H\otimes H\) be triangular, in the sense of <a href="#B9b4f4a8e">Definition HE 1.7</a>. Suppose \(H\) is involutory, in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>.</p>
+<p>Let \(N\) be a positive natural number. Suppose the \(N\)-th power of \(\mathrm{id}_H\) in the convolution monoid of linear endomorphisms of \(H\) equals \(1\).</p>
+<p>Then the \((\dim_{\mathbb C}H)\)-th power of \(\mathrm{id}_H\) in that monoid equals \(1\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this follows from a theorem first proved by Etingof and Gelaki in <em>On the exponent of finite-dimensional Hopf algebras</em> (1998, published 1999): the exponent of a triangular semisimple Hopf algebra in characteristic zero divides its dimension. The version here assumes in addition that some positive convolution power of the identity is trivial, which always holds in this setting.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.Triangular.convPow_id_finrank_eq_one</code> <span class="loc">Canon/Lemmas/Hopf/Triangular/ExponentDvd.lean:281–287</span></summary><pre><code>/-- The `dim A`-th Sweedler power of an involutory triangular complex Hopf algebra is trivial, when
+some positive one is. -/
+theorem convPow_id_finrank_eq_one {N : ℕ} (hN : 0 &lt; N)
+    (hNP : toConv (LinearMap.id (R := ℂ) (M := A)) ^ N = 1) :
+    toConv (LinearMap.id (R := ℂ) (M := A)) ^ finrank ℂ A = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <code class="lo">Hopf.Triangular.toSelf_pow_eq_one_iff</code>, the element \(\tau^m\) equals \(1\) exactly when the \(m\)-th power of \(\mathrm{id}_H\) does. The hypothesis therefore gives \(\tau^{N}=1\).</p>
+<p>Now <a href="#B6350757c">Lemma HE 1.13</a> applies, since \(H\) is involutory and triangular. It gives \(\tau^{\dim H}=1\).</p>
+<p>Using <code class="lo">Hopf.Triangular.toSelf_pow_eq_one_iff</code> once more, in the other direction, the \((\dim_{\mathbb C}H)\)-th power of \(\mathrm{id}_H\) equals \(1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/Triangular/ExponentDvd.lean:281–287</span></summary><pre><code> by
+  exact (toSelf_pow_eq_one_iff hR hS _).mp
+    (toSelf_pow_finrank_eq_one hR hS hN ((toSelf_pow_eq_one_iff hR hS N).mpr hNP))</code></pre></details><p class="used">Used in <a href="#B4af8bf5a">Theorem HE 3.4</a>.</p></div></section></section></section><section class="chap" id="ch-he-2"><h2 class="mj"><span class="no">Chapter HE 2.</span> The Drinfeld double and the cube bound</h2><div class="mj"><div class="glue"><p>This chapter supplies the book with its bound on the exponent that does not ask for a triangular structure. The method is to pass from a Hopf algebra to a larger one, its Drinfeld double, and to bring information about one element of the double back to the Hopf algebra.</p><p>The chapter relies on <a href="#ch-he-1">Chapter HE 1</a> for Sweedler powers, the exponent, R-matrices, the Drinfeld element and involutory Hopf algebras. Its results are used in <a href="#ch-he-3">Chapter HE 3</a>, where the cube bound <a href="#B4efa1d79">Theorem HE 3.5</a> is one of the main results of the book.</p><p>Four items deserve particular attention. The first is the Drinfeld double itself, <a href="#Bef8d7cdc">Definition HE 2.5</a>, on which the later sections rest. The second is <a href="#Bb226fb96">Proposition HE 2.7</a>, the determinant lemma of Etingof and Gelaki. The third is <a href="#Bf64fa1ea">Proposition HE 2.11</a>, which turns conditions on the simple modules of the double into a trivial power of the identity. The last is <a href="#Ba81f28ba">Proposition HE 2.13</a>, which gives the bound for semisimple Hopf algebras. A reader who wants only the outcome can begin with <a href="#art-he-2-5">Section 2.5</a> and return to the earlier sections as they are cited.</p></div><div class="intro"><p>This chapter builds the Drinfeld double of a finite-dimensional Hopf algebra and uses its Drinfeld element to bound the exponent. Chapter <a href="#ch-he-3">HE 3</a> uses the cube bound proved here.</p>
+<p>The chapter first defines the dual \(H^{*}\) <a href="#B4091eda7">Definition HE 2.1</a>, with the convolution product. The module \(H^{*}\otimes H\) <a href="#Bf927979e">Definition HE 2.2</a> carries elements \(f\otimes h\) with the form first. Two inclusions <a href="#B9305713a">Definition HE 2.3</a> and <a href="#B181400a2">Definition HE 2.4</a> map \(H^{*}\) and \(H\) into it. The Drinfeld double \(D(H)\) <a href="#Bef8d7cdc">Definition HE 2.5</a> is the Hopf algebra on this module. Its canonical R-matrix \(\mathcal R_{D}\) <a href="#Bb6806c61">Definition HE 2.6</a> is built from the two inclusions.</p>
+<p>The Drinfeld element of a two-tensor is defined in Chapter <a href="#ch-he-1">HE 1</a> (<a href="#B16300b3a">Definition HE 1.8</a>), which also defines universal R-matrices (<a href="#B93661ce4">Definition HE 1.6</a>). The result <a href="#Bb226fb96">Proposition HE 2.7</a> concerns the Drinfeld element \(u\) of \(\mathcal R_{D}\). For every algebra map \(\rho\colon D(H)\to\mathrm{End}_k(V)\) with \(V\) finite-dimensional, \(\det(\rho(u))^{(\dim_kH)^{2}}=1\).</p>
+<p>The chapter then relates \(u\) to Sweedler powers. The antipode action map <a href="#Bf7773a90">Definition HE 2.8</a> sends \(D(H)\) linearly to \(\mathrm{End}_k(H)\). For an involutory \(H\) <a href="#Bea00eb5f">Definition HE 1.9</a>, the lemma <a href="#B4d6df825">Lemma HE 2.9</a> expresses \(\theta(uz)\) as a convolution product. From it, <a href="#Bab54a0a1">Proposition HE 2.10</a> shows that \(u^{m}=1\) forces the \(m\)-th power of the identity of \(H\) to equal \(1\). The result <a href="#Bf64fa1ea">Proposition HE 2.11</a>, for \(k\) algebraically closed and \(\dim_kH\) non-zero in \(k\), gives the \((MN)\)-th power when simple \(D(H)\)-modules have dimension dividing \(M\) and determinant of \(u\) with \(N\)-th power \(1\). The determinant result <a href="#Bb226fb96">Proposition HE 2.7</a> has the form of the second hypothesis, with \(N=(\dim_kH)^{2}\).</p>
+<p>The principal results are <a href="#B7e00a3d1">Proposition HE 2.12</a> and <a href="#Ba81f28ba">Proposition HE 2.13</a>. Let \(k\) be algebraically closed of characteristic zero. For an involutory finite-dimensional \(H\), the \((\dim_kH)^{3}\)-th power of the identity equals \(1\). When \(H\) is semisimple, the Sweedler power \(\psi^{n}\) <a href="#Bdd03e6de">Definition HE 1.1</a> is trivial for some \(n\ge1\), and the exponent <a href="#B9163893e">Definition HE 1.2</a> divides \((\dim_kH)^{3}\).</p>
+<p>Standing notation: \(H\) is a Hopf algebra over \(k\) with antipode \(S\), and \(H^{*}\) is its dual. The elements \(f\) are in \(H^{*}\) and \(h\) in \(H\). The letter \(u\) is the Drinfeld element of \(\mathcal R_{D}\), and \((e_i)\) and \((e^{i})\) are a basis of \(H\) and its dual basis.</p>
+</div></div><section class="sec" id="art-he-2-1"><h3 class="mj"><span class="no">2.1</span> The dual of a Hopf algebra</h3><div class="mj"><div class="glue"><p>The Drinfeld double is assembled from two pieces, a Hopf algebra and its dual, and this section prepares the second of them. It draws on no earlier section, and its single definition, <a href="#B4091eda7">Definition HE 2.1</a>, fixes the meaning of \(H^{*}\) for the rest of the chapter. Only <a href="#art-he-2-2">Section 2.2</a> cites it directly; the later sections meet the dual through the double constructed there.</p></div></div><section class="sub mj"><h4>The dual of a finite free Hopf algebra: structure maps</h4><p class="pre">This section defines the linear dual of a module. When the module is a coalgebra, the dual carries the convolution product.</p><div class="item definition"><div class="env definition" id="B4091eda7"><span class="env-head">Definition HE 2.1.</span> <p>Let \(k\) be a commutative semiring. Let \(H\) be a \(k\)-module.</p>
+<p>The <em>dual</em> \(H^{*}\) is the type of \(k\)-linear forms \(H\to k\), wrapped in the convolution type of Mathlib.</p>
+<p>When \(H\) is a coalgebra, the convolution product is \((fg)(x)=\sum f(x_{(1)})\,g(x_{(2)})\) for \(\Delta(x)=\sum x_{(1)}\otimes x_{(2)}\). Its unit is the counit \(\varepsilon\) of \(H\). With this product \(H^{*}\) is the dual algebra of the coalgebra \(H\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-loday-vallette-algebraic-operads">Loday and Vallette (2012)</a>, p. 26.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.Dual</code> <span class="loc">Canon/Hopf/Dual.lean:28–35</span></summary><pre><code>/-- The linear dual `H*` of an `R`-module `H`: the `R`-linear forms on `H`. It is the type
+`WithConv (H →ₗ[R] R)`, on which Mathlib puts the convolution product as soon as `H` is a
+coalgebra: `(f * g) x = ∑ f x₁ * g x₂` for `Δ x = ∑ x₁ ⊗ x₂`, with unit the counit of `H`.
+With this product it is the dual algebra of the coalgebra `H`.
+
+See more: loday-vallette-algebraic-operads p.26 -/
+def Dual (R H : Type*) [CommSemiring R] [AddCommMonoid H] [Module R H] : Type _ :=
+  WithConv (H →ₗ[R] R)</code></pre></details><p class="used">Used in <a href="#Bf927979e">Definition HE 2.2</a>.</p></div></section></section><section class="sec" id="art-he-2-2"><h3 class="mj"><span class="no">2.2</span> The Drinfeld double</h3><div class="mj"><div class="glue"><p>Here the dual from <a href="#art-he-2-1">Section 2.1</a> is joined to the original Hopf algebra. The first subsection provides the underlying module and the maps into it; the second gives that module its Hopf algebra structure and uses the same maps to build the canonical R-matrix <a href="#Bb6806c61">Definition HE 2.6</a>. The Drinfeld element of this R-matrix is the object studied next: <a href="#art-he-2-3">Section 2.3</a> considers its determinants, and <a href="#art-he-2-4">Section 2.4</a> its relation to powers of the identity.</p></div></div><section class="sub mj"><h4>The Drinfeld double of a finite-dimensional Hopf algebra: structure maps</h4><p class="pre">This section defines the module underlying the Drinfeld double of a Hopf algebra. It also defines the two inclusions of the dual and of the Hopf algebra into it.</p><div class="item definition"><div class="env definition" id="Bf927979e"><span class="env-head">Definition HE 2.2.</span> <p>Let \(k\) be a commutative semiring. Let \(H\) be a \(k\)-module.</p>
+<p>The <em>underlying module of the Drinfeld double</em> is the tensor product \(H^{*}\otimes H\) of the dual <a href="#B4091eda7">Definition HE 2.1</a> with \(H\).</p>
+<p>The element \(f\otimes h\) stands for the product of \(f\in H^{*}\) and \(h\in H\) in the double. The order is form before element. The source writes the elements as \(hf\), on \(H\otimes H^{*}\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble.Carrier</code> <span class="loc">Canon/Hopf/DrinfeldDouble.lean:34–39</span></summary><pre><code>/-- The module that underlies the Drinfeld double of `H`: the tensor product `H* ⊗ H` of the
+dual `Hopf.Dual k H` with `H`. The element `f ⊗ h` stands for the product of `f ∈ H*` and
+`h ∈ H` in the double. The order is form before element; the source writes elements in the
+order `h f`, on `H ⊗ H*`. -/
+def Carrier (k H : Type*) [CommSemiring k] [AddCommMonoid H] [Module k H] : Type _ :=
+  Dual k H ⊗[k] H</code></pre></details><p class="used">Used in <a href="#B9305713a">Definition HE 2.3</a>, <a href="#Bef8d7cdc">Definition HE 2.5</a>.</p></div><div class="item definition"><div class="env definition" id="B9305713a"><span class="env-head">Definition HE 2.3.</span> <p>Let \(k\) be a field. Let \(H\) be a Hopf algebra over \(k\).</p>
+<p>The <em>inclusion of the dual</em> \(\iota_{H^{*}}\colon H^{*}\to H^{*}\otimes H\) is the \(k\)-linear map \(f\mapsto f\otimes1\). Here the target is the module of <a href="#Bf927979e">Definition HE 2.2</a>.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble.inl</code> <span class="loc">Canon/Hopf/DrinfeldDouble.lean:73–75</span></summary><pre><code>/-- The inclusion `f ↦ f ⊗ 1` of the dual into the Drinfeld double, as a linear map. -/
+def inl : Dual k H →ₗ[k] Carrier k H :=
+  (TensorProduct.mk k (Dual k H) H).flip 1</code></pre></details><p class="used">Used in <a href="#Bb6806c61">Definition HE 2.6</a>.</p></div><div class="item definition"><div class="env definition" id="B181400a2"><span class="env-head">Definition HE 2.4.</span> <p>Let \(k\) be a field. Let \(H\) be a Hopf algebra over \(k\).</p>
+<p>The <em>inclusion of the Hopf algebra</em> \(\iota_{H}\colon H\to H^{*}\otimes H\) is the \(k\)-linear map \(h\mapsto1\otimes h\). Here \(1\) is the unit of \(H^{*}\), which is the counit \(\varepsilon\) of \(H\).</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble.inr</code> <span class="loc">Canon/Hopf/DrinfeldDouble.lean:77–80</span></summary><pre><code>/-- The inclusion `h ↦ 1 ⊗ h` of `H` into the Drinfeld double, as a linear map; here `1` is the
+unit of the dual, the counit of `H`. -/
+def inr : H →ₗ[k] Carrier k H :=
+  TensorProduct.mk k (Dual k H) H 1</code></pre></details><p class="used">Used in <a href="#Bb6806c61">Definition HE 2.6</a>.</p></div></section><section class="sub mj"><h4>The Drinfeld double as a Hopf algebra</h4><p class="pre">This section defines the Drinfeld double of a finite-dimensional Hopf algebra as an object of the category of Hopf algebras. It also defines the canonical R-matrix of the double.</p><div class="item definition"><div class="env definition" id="Bef8d7cdc"><span class="env-head">Definition HE 2.5.</span> <p>Let \(k\) be a field. Let \(H\) be a finite-dimensional Hopf algebra over \(k\).</p>
+<p>The <em>Drinfeld double</em> \(D(H)\) is the Hopf algebra on the module \(H^{*}\otimes H\) of <a href="#Bf927979e">Definition HE 2.2</a>. It is an object of the category of Hopf algebras over \(k\).</p>
+<p>The element \(f\otimes h\) is the product of the form \(f\) and the element \(h\). Forms multiply as in \(H^{*}\), and elements multiply as in \(H\).</p>
+<p>The two kinds of element are exchanged by the relation \(hf=\sum\langle f_{(1)},h_{(1)}\rangle\langle f_{(3)},S^{-1}h_{(3)}\rangle f_{(2)}h_{(2)}\). The unit is \(1\otimes1\).</p>
+<p>The coproduct, counit and antipode are those of \(H\) and of \(H^{*}\) with the opposite coproduct. The source writes elements in the order \(hf\), so its double lives on \(H\otimes H^{*}\).</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 182.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble</code> <span class="loc">Canon/Hopf/DrinfeldDoubleHopfAlgebra.lean:61–73</span></summary><pre><code>/-- The Drinfeld double (quantum double) `D(H)` of a finite-dimensional Hopf algebra `H` over a
+field `k`: the Hopf algebra on `H* ⊗ H`, for the dual `H* = Hopf.Dual k H`, in which `f ⊗ h` is
+the product of the form `f` and the element `h`, forms and elements multiply among themselves
+as in `H*` and in `H`, and `h f = ∑ ⟨f₁, h₁⟩ ⟨f₃, S⁻¹ h₃⟩ f₂ h₂`. Its product is
+`Hopf.DrinfeldDouble.mul`, with unit `1 ⊗ 1`; its coproduct, counit and antipode are
+`Hopf.DrinfeldDouble.comul`, `Hopf.DrinfeldDouble.counit` and `Hopf.DrinfeldDouble.antipode`,
+those of `H` and of the dual with the opposite coproduct.
+
+See more: egno-tensor-categories p.182
+Convention: elements are written in the order `f h`, form before element, on `H* ⊗ H`; the source writes them in the order `h f`, on `H ⊗ H*`, and presents the same algebra by generators and relations. -/
+noncomputable abbrev DrinfeldDouble (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
+    [FiniteDimensional k H] : HopfAlgCat k :=
+  HopfAlgCat.of k (DrinfeldDouble.Carrier k H)</code></pre></details><p class="used">Used in <a href="#Bb6806c61">Definition HE 2.6</a>, <a href="#Bf7773a90">Definition HE 2.8</a>.</p></div><div class="item definition"><div class="env definition" id="Bb6806c61"><span class="env-head">Definition HE 2.6.</span> <p>Let \(k\) be a field. Let \(H\) be a finite-dimensional Hopf algebra over \(k\).</p>
+<p>The <em>canonical R-matrix</em> \(\mathcal R_{D}\in D(H)\otimes D(H)\) of the double is the image of a canonical element. That element is the tensor of \(H\otimes H^{*}\) that corresponds to the identity map of \(H\).</p>
+<p>Its first factor is sent into \(D(H)\) by <a href="#B181400a2">Definition HE 2.4</a>. Its second factor is sent there by <a href="#B9305713a">Definition HE 2.3</a>, after identifying the linear dual of \(H\) with \(H^{*}\).</p>
+<p>For any basis \((e_i)\) of \(H\) with dual basis \((e^{i})\), this gives \(\mathcal R_{D}=\sum(1\otimes e_i)\otimes(e^{i}\otimes1)\). The definition of <a href="#Bef8d7cdc">Definition HE 2.5</a> is used.</p></div><p class="srcl"><span class="lead">See more.</span> <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 216; <a class="lit" href="#lit-egno-tensor-categories">Etingof et al. (2015)</a>, p. 181.</p><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble.rMatrix</code> <span class="loc">Canon/Hopf/DrinfeldDoubleHopfAlgebra.lean:79–88</span></summary><pre><code>/-- The canonical R-matrix of the Drinfeld double: `R = ∑ (1 ⊗ eᵢ) ⊗ (eⁱ ⊗ 1)` for any basis
+`eᵢ` of `H` with dual basis `eⁱ`. It is the image of the canonical element of `H ⊗ H*`, the
+tensor that corresponds to the identity map of `H` under `H* ⊗ H ≃ End H`, under the two
+inclusions of `H` and of the dual.
+
+See more: egno-tensor-categories p.216
+See more: egno-tensor-categories p.181 -/
+noncomputable def rMatrix : DrinfeldDouble k H ⊗[k] DrinfeldDouble k H :=
+  TensorProduct.map (inr k H) (inl k H ∘ₗ (Dual.linearEquiv k H).symm.toLinearMap)
+    (TensorProduct.comm k (Module.Dual k H) H ((dualTensorHomEquiv k H H).symm LinearMap.id))</code></pre></details><p class="used">Used in <a href="#Bb226fb96">Proposition HE 2.7</a>, <a href="#B4d6df825">Lemma HE 2.9</a>, <a href="#Bab54a0a1">Proposition HE 2.10</a>, <a href="#Bf64fa1ea">Proposition HE 2.11</a>.</p></div></section></section><section class="sec" id="art-he-2-3"><h3 class="mj"><span class="no">2.3</span> Determinants on the double</h3><div class="mj"><div class="glue"><p>This section supplies the representation-theoretic half of the argument for the cube bound. It combines the double of <a href="#art-he-2-2">Section 2.2</a> with the notion of Drinfeld element from <a href="#ch-he-1">Chapter HE 1</a>, <a href="#B16300b3a">Definition HE 1.8</a>. Its one result, <a href="#Bb226fb96">Proposition HE 2.7</a>, is not needed in <a href="#art-he-2-4">Section 2.4</a>, so the two sections can be read in either order. They meet in <a href="#art-he-2-5">Section 2.5</a>, where the control of determinants obtained here is put to use.</p></div></div><section class="sub mj"><h4>Determinants on the Drinfeld double</h4><p class="pre">This section states the lemma of Etingof and Gelaki on the determinant of the Drinfeld element of a Drinfeld double in a finite-dimensional representation.</p><div class="item proposition"><div class="env proposition" id="Bb226fb96"><span class="env-head">Proposition HE 2.7.</span> <p>Let \(k\) be a field. Let \(H\) be a finite-dimensional Hopf algebra over \(k\). Let \(V\) be a finite-dimensional \(k\)-vector space.</p>
+<p>Let \(\rho\colon D(H)\to\mathrm{End}_k(V)\) be a \(k\)-algebra map. Let \(u\) be the Drinfeld element <a href="#B16300b3a">Definition HE 1.8</a> of the canonical R-matrix <a href="#Bb6806c61">Definition HE 2.6</a> of \(D(H)\).</p>
+<p>Then \(\det(\rho(u))^{(\dim_kH)^{2}}=1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.DrinfeldDouble.det_apply_drinfeldElement_pow_sq</code> <span class="loc">Canon/Lemmas/Hopf/DoubleDeterminant.lean:330–352</span></summary><pre><code>/-- **The lemma of Etingof and Gelaki on the Drinfeld element.** For the Drinfeld element `u` of
+the double of a Hopf algebra of dimension `n`, `det (ρ u) ^ (n ^ 2) = 1`. -/
+theorem det_apply_drinfeldElement_pow_sq :
+    LinearMap.det (ρ (drinfeldElement k (rMatrix k H))) ^ (Module.finrank k H ^ 2) = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(D=D(H)\) and let \(L\) be the left regular representation of \(D\) on itself. Let \(u\) be the Drinfeld element and let \(\mathcal R_D\) be the canonical R-matrix of \(D\). Write \(\mathcal R_D^{21}\) for its flip.</p>
+<p>By <code class="lo">Hopf.DrinfeldDouble.isUniversalRMatrix_rMatrix</code>, the element \(\mathcal R_D\) is a universal R-matrix. So Drinfeld's formula <code class="lo">Hopf.IsUniversalRMatrix.comul_drinfeldElement_mul</code> gives \(\Delta(u)\,\mathcal R_D^{21}\mathcal R_D=u\otimes u\) in \(D\otimes D\).</p>
+<p>Let \(\Pi\) be the action <code class="lo">Hopf.pairRep</code> of \(D\otimes D\) on \(D\otimes V\), with \(L\) on the first factor and \(\rho\) on the second. It is an algebra map, so \(\det\circ\,\Pi\) is multiplicative. Applying it to the formula gives three determinants on the left and one on the right.</p>
+<p>On the right, \(\Pi(u\otimes u)\) is the tensor product of \(L(u)\) and \(\rho(u)\). By <code class="lo">Hopf.det_tensorProduct_map</code>, its determinant is \(\det(L(u))^{\dim V}\,\det(\rho(u))^{\dim D}\).</p>
+<p>Next we compute \(\det\Pi(\Delta(u))\). By definition <code class="lo">Hopf.tensorRep</code>, \(\Pi(\Delta(u))\) is the action of \(u\) on the tensor product of the regular representation with \(\rho\).</p>
+<p>By <code class="lo">Hopf.legTwistEquiv_conj</code>, the equivalence <code class="lo">Hopf.legTwistEquiv</code> conjugates \(L(u)\otimes\mathrm{id}_V\) into this action. Conjugate maps have equal determinants, by <code class="lo">Hopf.det_linearEquiv_conj</code>.</p>
+<p>So \(\det\Pi(\Delta(u))=\det(L(u)\otimes\mathrm{id}_V)\). By <code class="lo">Hopf.det_tensorProduct_map</code> again, this equals \(\det(L(u))^{\dim V}\), since the determinant of the identity is \(1\).</p>
+<p>The element \(u\) is a unit, by <code class="lo">Hopf.IsUniversalRMatrix.isUnit_drinfeldElement</code>, because \(\mathcal R_D\) is a universal R-matrix. So \(L(u)\) is invertible, and its determinant is a unit. Therefore \(\det(L(u))^{\dim V}\) is a unit.</p>
+<p>Now the flipped R-matrix. By <code class="lo">Hopf.det_pairRep_comm</code>, the determinant of \(\Pi(\mathcal R_D^{21})\) equals the determinant of \(\mathcal R_D\) acting on \(V\otimes D\), with \(\rho\) on the first factor and \(L\) on the second.</p>
+<p>That determinant is \(1\), by <code class="lo">Hopf.DrinfeldDouble.det_pairRep_rMatrix_lmul</code>. The determinant of \(\Pi(\mathcal R_D)\) is also \(1\), by <code class="lo">Hopf.DrinfeldDouble.det_pairRep_lmul_rMatrix</code>.</p>
+<p>Substituting, the identity reads \(\det(L(u))^{\dim V}=\det(L(u))^{\dim V}\,\det(\rho(u))^{\dim D}\). By <code class="lo">Hopf.DrinfeldDouble.finrank_eq_sq</code>, the dimension of \(D\) is \((\dim_kH)^{2}\).</p>
+<p>Cancelling the unit \(\det(L(u))^{\dim V}\) on both sides gives \(\det(\rho(u))^{(\dim_kH)^{2}}=1\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/DoubleDeterminant.lean:330–352</span></summary><pre><code> by
+  set D := DrinfeldDouble k H
+  let L := Algebra.lmul k D
+  set u := drinfeldElement k (rMatrix k H) with hu
+  have hR := isUniversalRMatrix_rMatrix k H
+  have h := congrArg (fun z =&gt; LinearMap.det (pairRep L ρ z)) hR.comul_drinfeldElement_mul
+  simp only [map_mul, pairRep_tmul, det_tensorProduct_map, ← hu] at h
+  have hT : LinearMap.det (pairRep L ρ (Coalgebra.comul (R := k) u)) =
+      LinearMap.det (L u) ^ Module.finrank k V := by
+    change LinearMap.det (tensorRep L ρ u) = _
+    rw [← legTwistEquiv_conj, det_linearEquiv_conj, det_tensorProduct_map, LinearMap.det_id,
+      one_pow, mul_one]
+  have hne : IsUnit (LinearMap.det (L u) ^ Module.finrank k V) :=
+    (IsUnit.map (LinearMap.det (M := D)) (hR.isUnit_drinfeldElement.map L)).pow _
+  have h21 : LinearMap.det (pairRep L ρ (TensorProduct.comm k D D (rMatrix k H))) =
+      LinearMap.det (pairRep ρ L (rMatrix k H)) := det_pairRep_comm L ρ _
+  rw [hT] at h
+  erw [h21, det_pairRep_rMatrix_lmul ρ, det_pairRep_lmul_rMatrix ρ] at h
+  rw [mul_one, finrank_eq_sq] at h
+  exact (hne.mul_eq_left.1 (by simpa using h.symm))</code></pre></details><p class="used">Used in <a href="#B7e00a3d1">Proposition HE 2.12</a>.</p></div></section></section><section class="sec" id="art-he-2-4"><h3 class="mj"><span class="no">2.4</span> Sweedler powers from the Drinfeld element</h3><div class="mj"><div class="glue"><p>The task here is to carry information from the double back to the Hopf algebra from which it was built. The section uses the constructions of <a href="#art-he-2-2">Section 2.2</a> together with material from <a href="#art-he-1-2">Section 1.2</a> and <a href="#art-he-1-3">Section 1.3</a>. The antipode action map <a href="#Bf7773a90">Definition HE 2.8</a> comes first, followed by a lemma on its values. Two propositions then give criteria for a trivial power of the identity: one from a power of the Drinfeld element, the other from its action on simple modules. <a href="#art-he-2-5">Section 2.5</a> builds on this work.</p></div></div><section class="sub mj"><h4>The Drinfeld element of the double of an involutory Hopf algebra</h4><p class="pre">This section relates the Drinfeld element of the double of a Hopf algebra to convolution powers of the identity of that Hopf algebra. It first defines a linear map from the double to the endomorphisms of the Hopf algebra.</p><div class="item definition"><div class="env definition" id="Bf7773a90"><span class="env-head">Definition HE 2.8.</span> <p>Let \(k\) be a field. Let \(H\) be a finite-dimensional Hopf algebra over \(k\) with antipode \(S\).</p>
+<p>The <em>antipode action map</em> is the \(k\)-linear map \(D(H)\to\mathrm{End}_k(H)\) with \(f\otimes h\mapsto(x\mapsto f(S(x))\,h)\). Here \(D(H)\) is as in <a href="#Bef8d7cdc">Definition HE 2.5</a> and \(f\) is viewed as a function on \(H\).</p>
+<p>It is defined by lifting a bilinear map on \(H^{*}\times H\) to the tensor product. The bilinearity conditions are verified in the definition.</p>
+<p>It is only a linear map of vector spaces, not an algebra map.</p></div><details class="lean tex2jax_ignore"><summary>Lean definition · <code>Hopf.DrinfeldDouble.toEndAntipode</code> <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:42–51</span></summary><pre><code>variable (k H) in
+/-- The linear map `f ⊗ h ↦ (x ↦ f(S x) h)` from the double to the endomorphisms of `H`. -/
+noncomputable def toEndAntipode : DrinfeldDouble k H →ₗ[k] H →ₗ[k] H :=
+  TensorProduct.lift
+    (LinearMap.mk₂ k
+      (fun f h =&gt; ((Dual.linearEquiv k H f) ∘ₗ HopfAlgebra.antipode k).smulRight h)
+      (fun f g h =&gt; by ext x; simp [add_smul])
+      (fun r f h =&gt; by ext x; simp [mul_smul])
+      (fun f h g =&gt; by ext x; simp [smul_add])
+      (fun r f h =&gt; by ext x; simp [smul_comm r]))</code></pre></details><p class="used">Used in <a href="#B4d6df825">Lemma HE 2.9</a>.</p></div><div class="item lemma"><div class="env lemma" id="B4d6df825"><span class="env-head">Lemma HE 2.9.</span> <p>Let \(k\) be a field. Let \(H\) be a finite-dimensional Hopf algebra over \(k\). Let \(u\) be the Drinfeld element <a href="#B16300b3a">Definition HE 1.8</a> of the canonical R-matrix <a href="#Bb6806c61">Definition HE 2.6</a> of \(D(H)\).</p>
+<p>Suppose \(H\) is involutory, in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>. Let \(z\in D(H)\). Let \(\theta\) be the map of <a href="#Bf7773a90">Definition HE 2.8</a>.</p>
+<p>Then \(\theta(uz)\) equals the convolution product of \(\mathrm{id}_H\) with \(\theta(z)\) in the convolution monoid of linear endomorphisms of \(H\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.DrinfeldDouble.toEndAntipode_drinfeldElement_mul</code> <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:67–114</span></summary><pre><code>/-- Multiplication by the Drinfeld element becomes convolution with the identity. -/
+theorem toEndAntipode_drinfeldElement_mul (hS : IsInvolutory k H) (z : DrinfeldDouble k H) :
+    toEndAntipode k H (drinfeldElement k (rMatrix k H) * z) =
+      (toConv (LinearMap.id : H →ₗ[k] H) * toConv (toEndAntipode k H z)).ofConv :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We use the fact <code class="lo">Hopf.DrinfeldDouble.induction_inl_mul_inr</code> that a property of elements of \(D(H)\) holds for all of them as soon as it holds for \(0\), is preserved by sums, and holds for every product \((f\otimes1)(1\otimes h)\). Take the property that \(\theta(uz)\) equals the convolution product of \(\mathrm{id}_H\) with \(\theta(z)\).</p>
+<p>For \(z=0\), both sides are zero, and a direct simplification checks this.</p>
+<p>For a sum \(z=s+t\), the map \(\theta\) is additive, and multiplication in \(D(H)\) and convolution both distribute over sums. So the property for \(s\) and \(t\) gives it for \(s+t\).</p>
+<p>It remains to treat \(z=\iota_{H^{*}}(f)\,\iota_{H}(h)\) with \(f\in H^{*}\) and \(h\in H\). Fix a basis \((b_i)\) of \(H\) with coordinate forms \((b^{i})\).</p>
+<p>First we write \(u\) in this basis. By <code class="lo">Hopf.drinfeldElement_eq</code>, the element \(u\) is the image of the canonical R-matrix under the map <code class="lo">Hopf.drinfeldMap</code>. By <code class="lo">Hopf.DrinfeldDouble.rMatrix_eq_sum</code>, the canonical R-matrix is \(\sum_i\iota_H(b_i)\otimes\iota_{H^{*}}(b^{i})\).</p>
+<p>The map sends \(\alpha\otimes\beta\) to \(S(\beta)\alpha\), by <code class="lo">Hopf.drinfeldMap_tmul</code>. Here \(S\) is the antipode of \(D(H)\). By <code class="lo">Hopf.DrinfeldDouble.antipode_def</code> and <code class="lo">Hopf.DrinfeldDouble.antipode_inl</code>, the antipode of \(D(H)\) sends \(\iota_{H^{*}}(g)\) to \(\iota_{H^{*}}(g\circ S^{-1})\).</p>
+<p>Hence \(u=\sum_i\iota_{H^{*}}(b^{i}\circ S^{-1})\,\iota_H(b_i)\).</p>
+<p>Second, we compute \(u\,\iota_{H^{*}}(f)\,\iota_H(h)\). By <code class="lo">Hopf.DrinfeldDouble.drinfeldElement_rMatrix_comm</code>, the element \(u\) is central in \(D(H)\), because \(H\) is involutory. So we may move \(\iota_{H^{*}}(f)\) to the left of \(u\).</p>
+<p>Expanding \(u\) and distributing, each summand is \(\iota_{H^{*}}(f)\,\iota_{H^{*}}(b^{i}\circ S^{-1})\,\iota_H(b_i)\,\iota_H(h)\). By <code class="lo">Hopf.DrinfeldDouble.inl_mul_inl</code> and <code class="lo">Hopf.DrinfeldDouble.inr_mul_inr</code>, the two forms multiply as forms and the two elements multiply as elements.</p>
+<p>Therefore \(u\,\iota_{H^{*}}(f)\,\iota_H(h)=\sum_i\iota_{H^{*}}\bigl(f\,(b^{i}\circ S^{-1})\bigr)\,\iota_H(b_ih)\).</p>
+<p>Third, we evaluate both sides of the claim at \(x\in H\). Write \(\Delta(x)=\sum_j x'_j\otimes x''_j\) as a finite sum. The convolution product of \(\mathrm{id}_H\) with a map \(g\) sends \(x\) to \(\sum_j x'_j\,g(x''_j)\).</p>
+<p>By <code class="lo">Hopf.DrinfeldDouble.toEndAntipode_inl_mul_inr</code>, the map \(\theta\) sends \(\iota_{H^{*}}(g)\,\iota_H(k)\) to \(y\mapsto g(S(y))\,k\). So the left side evaluates each form \(f\,(b^{i}\circ S^{-1})\) at \(S(x)\) and multiplies the result by \(b_ih\).</p>
+<p>Precisely, the left side equals \(\sum_i\bigl(f\,(b^{i}\circ S^{-1})\bigr)(S(x))\;b_ih\). The right side equals \(\sum_j x'_j\,f(S(x''_j))\,h\).</p>
+<p>Fourth, we expand the product of forms. By <code class="lo">Hopf.Dual.mul_apply_eq_dualDistrib</code>, the value \((f\,g)(y)\) is the pairing of \(f\otimes g\) with \(\Delta(y)\). By <code class="lo">Hopf.comul_antipode_eq_sum</code>, we have \(\Delta(S(x))=\sum_jS(x''_j)\otimes S(x'_j)\).</p>
+<p>Take \(g=b^{i}\circ S^{-1}\). Then \(g(S(x'_j))=b^{i}(x'_j)\), by <code class="lo">Hopf.DrinfeldDouble.antipodeInv_antipode</code>. Hence \(\bigl(f\,g\bigr)(S(x))=\sum_jf(S(x''_j))\,b^{i}(x'_j)\).</p>
+<p>Substituting, the left side becomes the double sum \(\sum_i\sum_jf(S(x''_j))\,b^{i}(x'_j)\,b_ih\). We exchange the two sums.</p>
+<p>For fixed \(j\), the expansion of \(x'_j\) in the basis gives \(\sum_ib^{i}(x'_j)\,b_i=x'_j\). So the inner sum is \(f(S(x''_j))\,x'_jh\), which is the \(j\)-th term of the right side.</p>
+<p>The two sides agree at every \(x\), and this completes the proof.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:67–114</span></summary><pre><code> by
+  refine induction_inl_mul_inr k H (p := fun z =&gt;
+    toEndAntipode k H (drinfeldElement k (rMatrix k H) * z) =
+      (toConv (LinearMap.id : H →ₗ[k] H) * toConv (toEndAntipode k H z)).ofConv) ?_ ?_ ?_ z
+  · simp
+  · intro s t hs ht
+    rw [mul_add, map_add, hs, ht, map_add, toConv_add, mul_add, ofConv_add]
+  · intro f h
+    classical
+    let b := Module.finBasis k H
+    have hu : drinfeldElement k (rMatrix k H) = ∑ i,
+        inl k H (dualPrecomp k (antipodeInv k H) ((Dual.linearEquiv k H).symm (b.coord i))) *
+          inr k H (b i) := by
+      rw [drinfeldElement_eq, rMatrix_eq_sum k H b, map_sum]
+      refine Finset.sum_congr rfl fun i _ =&gt; ?_
+      rw [drinfeldMap_tmul, antipode_def, antipode_inl]
+    have e : drinfeldElement k (rMatrix k H) * (inl k H f * inr k H h) = ∑ i,
+        inl k H (f * dualPrecomp k (antipodeInv k H) ((Dual.linearEquiv k H).symm (b.coord i))) *
+          inr k H (b i * h) := by
+      rw [← mul_assoc, ← drinfeldElement_rMatrix_comm hS, hu, Finset.mul_sum, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun i _ =&gt; ?_
+      rw [← mul_assoc, inl_mul_inl, mul_assoc, inr_mul_inr]
+    ext x
+    rw [e, map_sum, LinearMap.sum_apply]
+    rw [(ℛ k x).convMul_apply, ofConv_toConv, ofConv_toConv]
+    refine (Finset.sum_congr rfl fun i _ =&gt; toEndAntipode_inl_mul_inr _ _ _).trans ?_
+    refine Eq.trans ?_ (Finset.sum_congr rfl fun j _ =&gt;
+      congrArg ((ℛ k x).left j * ·) (toEndAntipode_inl_mul_inr f h ((ℛ k x).right j)).symm)
+    have hx : ∀ i, (f * dualPrecomp k (antipodeInv k H) ((Dual.linearEquiv k H).symm (b.coord i)))
+        (HopfAlgebra.antipode k x) = ∑ j ∈ (ℛ k x).index,
+          f (HopfAlgebra.antipode k ((ℛ k x).right j)) * b.coord i ((ℛ k x).left j) := by
+      intro i
+      rw [Dual.mul_apply_eq_dualDistrib, comul_antipode_eq_sum (ℛ k x).index (ℛ k x).left
+        (ℛ k x).right (ℛ k x).eq.symm]
+      simp only [map_sum, Dual.dualDistrib_tmul, dualPrecomp_apply]
+      refine Finset.sum_congr rfl fun j _ =&gt; ?_
+      rw [antipodeInv_antipode]
+      rfl
+    simp only [hx, Finset.sum_smul, mul_smul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ =&gt; ?_
+    rw [← Finset.smul_sum, mul_smul_comm]
+    congr 1
+    conv_rhs =&gt; rw [← b.sum_repr ((ℛ k x).left j), Finset.sum_mul]
+    simp</code></pre></details><p class="used">Used in <a href="#Bab54a0a1">Proposition HE 2.10</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bab54a0a1"><span class="env-head">Proposition HE 2.10.</span> <p>Let \(k\) be a field. Let \(H\) be a finite-dimensional Hopf algebra over \(k\). Let \(u\) be the Drinfeld element <a href="#B16300b3a">Definition HE 1.8</a> of the canonical R-matrix <a href="#Bb6806c61">Definition HE 2.6</a> of \(D(H)\).</p>
+<p>Suppose \(H\) is involutory, in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>. Let \(m\) be a natural number. Suppose \(u^{m}=1\) in \(D(H)\).</p>
+<p>Then the \(m\)-th power of \(\mathrm{id}_H\) in the convolution monoid of linear endomorphisms of \(H\) equals \(1\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki in <em>On the exponent of finite-dimensional Hopf algebras</em> (1998, published 1999), where the exponent is shown to equal the order of the Drinfeld element of the double. The statement here is one direction of that result, for involutory Hopf algebras.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.DrinfeldDouble.convPow_id_eq_one_of_pow_drinfeldElement</code> <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:116–128</span></summary><pre><code>/-- If `u ^ m = 1` for the Drinfeld element `u` of the double of an involutory Hopf algebra, then
+the `m`-th Sweedler power of `H` is trivial. -/
+theorem convPow_id_eq_one_of_pow_drinfeldElement (hS : IsInvolutory k H) {m : ℕ}
+    (hm : drinfeldElement k (rMatrix k H) ^ m = 1) :
+    toConv (LinearMap.id : H →ₗ[k] H) ^ m = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>We first show that \(\theta(u^{j})\) is the \(j\)-th convolution power of \(\mathrm{id}_H\), for every natural number \(j\). We argue by induction on \(j\).</p>
+<p>For \(j=0\), we have \(\theta(1)\) equal to the convolution unit, by <code class="lo">Hopf.DrinfeldDouble.toEndAntipode_one</code>. This is the zeroth power of \(\mathrm{id}_H\).</p>
+<p>For the step, write \(u^{j+1}=u\,u^{j}\) and write the \((j+1)\)-th convolution power as \(\mathrm{id}_H\) times the \(j\)-th. By <a href="#B4d6df825">Lemma HE 2.9</a>, the value \(\theta(u\,u^{j})\) is the convolution product of \(\mathrm{id}_H\) with \(\theta(u^{j})\).</p>
+<p>By the induction hypothesis, this is the \((j+1)\)-th convolution power of \(\mathrm{id}_H\).</p>
+<p>Now take \(j=m\). Since \(u^{m}=1\), the \(m\)-th convolution power of \(\mathrm{id}_H\) is \(\theta(1)\), which is the convolution unit. The passage between convolution elements and maps is injective, so the powers are equal as elements.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:116–128</span></summary><pre><code> by
+  have h : ∀ j, toEndAntipode k H (drinfeldElement k (rMatrix k H) ^ j) =
+      (toConv (LinearMap.id : H →ₗ[k] H) ^ j).ofConv := by
+    intro j
+    induction j with
+    | zero =&gt; rw [pow_zero, pow_zero, toEndAntipode_one]
+    | succ j ih =&gt; rw [pow_succ', pow_succ', toEndAntipode_drinfeldElement_mul hS, ih, toConv_ofConv]
+  apply ofConv_injective
+  rw [← h, hm, toEndAntipode_one]</code></pre></details><p class="used">Used in <a href="#Bf64fa1ea">Proposition HE 2.11</a>.</p></div><div class="item proposition"><div class="env proposition" id="Bf64fa1ea"><span class="env-head">Proposition HE 2.11.</span> <p>Let \(k\) be an algebraically closed field, and let \(H\) be a finite-dimensional Hopf algebra over \(k\). Let \(k\) and \(H\) have universe levels \(u\) and \(v\).</p>
+<p>Let \(u_D\) be the Drinfeld element <a href="#B16300b3a">Definition HE 1.8</a> of the canonical R-matrix <a href="#Bb6806c61">Definition HE 2.6</a> of \(D(H)\). Suppose \(H\) is involutory, in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>. Suppose \(\dim_kH\) is non-zero in \(k\).</p>
+<p>Let \(M\) and \(N\) be natural numbers. Suppose the following holds for every simple \(D(H)\)-module \(V\) that is also a \(k\)-vector space in the universe of level \(\max(u,v)\), with \(k\) acting compatibly.</p>
+<ol>
+<li>\(\dim_kV\) divides \(M\).</li>
+<li>The determinant of the action of \(u_D\) on \(V\), as a \(k\)-linear map, has \(N\)-th power equal to \(1\).</li>
+</ol>
+<p>Then the \((MN)\)-th power of \(\mathrm{id}_H\) in the convolution monoid of linear endomorphisms of \(H\) equals \(1\).</p></div><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.DrinfeldDouble.convPow_id_eq_one_of_forall_simple</code> <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:130–181</span></summary><pre><code>/-- If on every simple module the determinant of the Drinfeld element is killed by the power `N`
+and the dimension divides `M`, then the `M * N`-th Sweedler power is trivial. -/
+theorem convPow_id_eq_one_of_forall_simple [IsAlgClosed k] (hS : IsInvolutory k H)
+    (hd : (Module.finrank k H : k) ≠ 0) {M N : ℕ}
+    (h : ∀ (V : Type (max u v)) [AddCommGroup V] [Module k V] [Module (DrinfeldDouble k H) V]
+      [IsScalarTower k (DrinfeldDouble k H) V], IsSimpleModule (DrinfeldDouble k H) V →
+        Module.finrank k V ∣ M ∧
+          LinearMap.det (Algebra.lsmul k k V (drinfeldElement k (rMatrix k H))) ^ N = 1) :
+    toConv (LinearMap.id : H →ₗ[k] H) ^ (M * N) = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Write \(D=D(H)\), and let \(u\) be the Drinfeld element of the canonical R-matrix. By <a href="#Bab54a0a1">Proposition HE 2.10</a>, it suffices to prove that \(u^{MN}=1\) in \(D\).</p>
+<p>Since \(H\) is involutory and \(\dim_kH\) is non-zero in \(k\), the ring \(D\) is semisimple, by <code class="lo">Hopf.DrinfeldDouble.isSemisimpleRing_of_isInvolutory</code>.</p>
+<p>We claim that \(u^{MN}x=x\) for every \(x\in D\). Taking \(x=1\) then gives the result. By Mathlib's <code>IsSemisimpleModule.sSup_simples_eq_top</code>, a semisimple module is the sum of its simple submodules.</p>
+<p>So \(x\) lies in the sum of the simple left ideals of \(D\). By induction over this sum, it is enough to check the claim for \(x=0\), to check that it is preserved by sums, and to check it on each simple left ideal \(S\).</p>
+<p>The cases of \(0\) and of sums are immediate, since multiplication by \(u^{MN}\) is additive.</p>
+<p>Let \(S\) be a simple left ideal and let \(y\in S\). As a \(k\)-subspace of \(D\), the module \(S\) is finite-dimensional, and it is non-zero because it is simple.</p>
+<p>Since \(k\) is algebraically closed, Mathlib's <code>Module.End.exists_eigenvalue</code> gives an eigenvalue \(c\) of the action of \(u\) on \(S\). Choose an eigenvector \(v\ne0\).</p>
+<p>Let \(E\) be the set of \(w\in S\) with \(uw=cw\). It is closed under addition and contains \(0\). It is also closed under multiplication by any \(d\in D\), because \(u\) is central, by <code class="lo">Hopf.DrinfeldDouble.drinfeldElement_rMatrix_comm</code>. Indeed \(u(dw)=d(uw)=c(dw)\).</p>
+<p>So \(E\) is a submodule of the simple module \(S\). It contains \(v\ne0\), so it is not zero, and hence \(E=S\). Thus \(u\) acts on \(S\) as the scalar \(c\).</p>
+<p>Now apply the hypothesis to \(S\). It gives \(\dim_kS\mid M\), so \(M=(\dim_kS)\,t\) for some natural number \(t\). It also gives \(\det(u\mid S)^{N}=1\).</p>
+<p>Since \(u\) acts as \(c\), its determinant on \(S\) is \(c^{\dim_kS}\). Hence \((c^{\dim_kS})^{N}=1\).</p>
+<p>Therefore \(c^{MN}=c^{(\dim_kS)\,t\,N}=\bigl((c^{\dim_kS})^{N}\bigr)^{t}=1\).</p>
+<p>Next, \(u^{j}w=c^{j}w\) for all \(j\) and all \(w\in S\), by induction on \(j\). For \(j=0\) this is trivial, and the step multiplies by \(u\) once more.</p>
+<p>Taking \(j=MN\) and \(w=y\), we get \(u^{MN}y=c^{MN}y=y\). This proves the claim on \(S\), and so for every \(x\in D\).</p>
+<p>Finally \(u^{MN}\cdot1=1\), so \(u^{MN}=1\), as required.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/DoubleSweedlerPower.lean:130–181</span></summary><pre><code> by
+  apply convPow_id_eq_one_of_pow_drinfeldElement hS
+  set u := drinfeldElement k (rMatrix k H)
+  have : IsSemisimpleRing (DrinfeldDouble k H) := isSemisimpleRing_of_isInvolutory k H hS hd
+  have key : ∀ x : DrinfeldDouble k H, u ^ (M * N) • x = x := by
+    intro x
+    have hx : x ∈ sSup {S : Submodule (DrinfeldDouble k H) (DrinfeldDouble k H) |
+        IsSimpleModule (DrinfeldDouble k H) S} := by
+      rw [IsSemisimpleModule.sSup_simples_eq_top]
+      trivial
+    rw [sSup_eq_iSup'] at hx
+    refine Submodule.iSup_induction _ (motive := fun y =&gt; u ^ (M * N) • y = y) hx ?_ (smul_zero _)
+      fun y z hy hz =&gt; by rw [smul_add, hy, hz]
+    rintro ⟨S, hS'⟩ y hy
+    have hS' : IsSimpleModule (DrinfeldDouble k H) S := hS'
+    have : FiniteDimensional k S :=
+      inferInstanceAs (FiniteDimensional k (S.restrictScalars k))
+    have : Nontrivial S := IsSimpleModule.nontrivial (DrinfeldDouble k H) S
+    obtain ⟨c, hc⟩ := Module.End.exists_eigenvalue (Algebra.lsmul k k S u)
+    obtain ⟨v, hv⟩ := hc.exists_hasEigenvector
+    let E : Submodule (DrinfeldDouble k H) S :=
+      { carrier := {w | u • w = c • w}
+        add_mem' := fun {a b} ha hb =&gt; by
+          simp only [Set.mem_ofPred_eq] at ha hb ⊢
+          rw [smul_add, ha, hb, smul_add]
+        zero_mem' := by simp
+        smul_mem' := fun d w hw =&gt; by
+          simp only [Set.mem_ofPred_eq] at hw ⊢
+          rw [← mul_smul, ← drinfeldElement_rMatrix_comm hS d, mul_smul, hw, smul_comm] }
+    have hE : E = ⊤ := (IsSimpleOrder.eq_bot_or_eq_top E).resolve_left fun h0 =&gt; hv.2
+      ((Submodule.mem_bot _).1 (h0 ▸ (show v ∈ E from hv.apply_eq_smul)))
+    have hu : ∀ w : S, u • w = c • w := fun w =&gt; (hE ▸ Submodule.mem_top : w ∈ E)
+    obtain ⟨⟨t, ht⟩, hdet⟩ := h S hS'
+    have hc' : c ^ (M * N) = 1 := by
+      have hl : Algebra.lsmul k k S u = c • LinearMap.id := LinearMap.ext hu
+      rw [hl, LinearMap.det_smul, LinearMap.det_id, mul_one] at hdet
+      rw [ht, mul_right_comm, pow_mul, pow_mul, hdet, one_pow]
+    have hpow : ∀ j : ℕ, ∀ w : S, u ^ j • w = c ^ j • w := by
+      intro j
+      induction j with
+      | zero =&gt; simp
+      | succ j ih =&gt; intro w; rw [pow_succ, mul_smul, hu, smul_comm, ih, pow_succ', mul_smul]
+    simpa [hc'] using congrArg Subtype.val (hpow (M * N) ⟨y, hy⟩)
+  simpa using key 1</code></pre></details><p class="used">Used in <a href="#B7e00a3d1">Proposition HE 2.12</a>.</p></div></section></section><section class="sec" id="art-he-2-5"><h3 class="mj"><span class="no">2.5</span> The cube bound of Etingof and Gelaki</h3><div class="mj"><div class="glue"><p>The two lines of the chapter come together here: the determinants of <a href="#art-he-2-3">Section 2.3</a> and the passage to Sweedler powers of <a href="#art-he-2-4">Section 2.4</a>. The involutory case, <a href="#B7e00a3d1">Proposition HE 2.12</a>, comes first, and the semisimple case, <a href="#Ba81f28ba">Proposition HE 2.13</a>, follows in the language of the exponent introduced in <a href="#art-he-1-1">Section 1.1</a>. The section is cited in <a href="#art-he-3-3">Section 3.3</a>, which contains the main result <a href="#B4efa1d79">Theorem HE 3.5</a>, and also in <a href="#art-he-3-2">Section 3.2</a>, which contains the theorem on triangular Hopf algebras.</p></div></div><section class="sub mj"><h4>The cube bound of Etingof and Gelaki</h4><p class="pre">This section shows that the cube of the dimension gives a trivial Sweedler power for an involutory Hopf algebra. It deduces that the exponent of a semisimple Hopf algebra divides the cube of its dimension.</p><div class="item proposition"><div class="env proposition" id="B7e00a3d1"><span class="env-head">Proposition HE 2.12.</span> <p>Let \(k\) be an algebraically closed field of characteristic zero. Let \(H\) be a ring that is a finite-dimensional Hopf algebra over \(k\). Suppose \(H\) is involutory, in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>.</p>
+<p>Then the \((\dim_kH)^{3}\)-th power of \(\mathrm{id}_H\) in the convolution monoid of linear endomorphisms of \(H\) equals \(1\).</p></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki in <em>On the exponent of finite-dimensional Hopf algebras</em> (1998, published 1999). The statement here is the characteristic zero case, with the hypothesis that the Hopf algebra is involutory in place of semisimplicity.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.convPow_id_finrank_cube</code> <span class="loc">Canon/Lemmas/Hopf/ExponentCube.lean:32–51</span></summary><pre><code>/-- The Sweedler power with index the cube of the dimension is trivial on an involutory Hopf
+algebra. -/
+theorem convPow_id_finrank_cube (hS : IsInvolutory k H) :
+    toConv (LinearMap.id : H →ₗ[k] H) ^ (Module.finrank k H ^ 3) = 1 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>Since \(1\ne0\) in a Hopf algebra over a field, by <code class="lo">Hopf.one_ne_zero_of_hopfAlgebra</code>, the ring \(H\) is non-trivial. Put \(n=\dim_kH\). Then \(n\) is positive, and it is non-zero in \(k\) because \(k\) has characteristic zero.</p>
+<p>Let \(D=D(H)\). Since \(H\) is involutory and \(n\ne0\) in \(k\), the ring \(D\) is semisimple, by <code class="lo">Hopf.DrinfeldDouble.isSemisimpleRing_of_isInvolutory</code>.</p>
+<p>Write \(n^{3}=n\cdot n^{2}\). We apply <a href="#Bf64fa1ea">Proposition HE 2.11</a> with \(M=n\) and \(N=n^{2}\). Its hypotheses on \(H\) hold. It remains to check two conditions for each simple \(D\)-module \(V\).</p>
+<p>First we show that \(\dim_kV\) divides \(n\). For this it suffices to show that \((\dim_kV)^{2}\) divides \(n^{2}\), by Mathlib's <code>Nat.pow_dvd_pow_iff</code>, which says that \(a^{2}\mid b^{2}\) if and only if \(a\mid b\).</p>
+<p>By <code class="lo">Hopf.DrinfeldDouble.finrank_eq_sq</code>, we have \(n^{2}=\dim_kD\). The algebra \(D\) is involutory, by <code class="lo">Hopf.DrinfeldDouble.isInvolutory</code>. Its canonical R-matrix is factorizable, by <code class="lo">Hopf.DrinfeldDouble.isFactorizable_rMatrix</code>.</p>
+<p>Hence <code class="lo">Hopf.IsFactorizable.sq_finrank_dvd</code> applies to \(D\) and \(V\). It gives \((\dim_kV)^{2}\mid\dim_kD\), as wanted.</p>
+<p>Second we show that \(\det(u\mid V)^{n^{2}}=1\), where \(u\) is the Drinfeld element. The module \(V\) is finite-dimensional over \(k\), because it is finitely generated over \(D\) and \(D\) is finite-dimensional.</p>
+<p>So <a href="#Bb226fb96">Proposition HE 2.7</a> applies to the action of \(D\) on \(V\). It gives exactly \(\det(u\mid V)^{(\dim_kH)^{2}}=1\).</p>
+<p>Both conditions hold, so the \(n\cdot n^{2}\)-th power of \(\mathrm{id}_H\) equals \(1\). This is the claim.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/ExponentCube.lean:32–51</span></summary><pre><code> by
+  have : Nontrivial H := nontrivial_of_ne 1 0 (one_ne_zero_of_hopfAlgebra k H)
+  set n := Module.finrank k H with hn
+  have hd : (n : k) ≠ 0 := Nat.cast_ne_zero.2 Module.finrank_pos.ne'
+  have : IsSemisimpleRing (DrinfeldDouble k H) :=
+    DrinfeldDouble.isSemisimpleRing_of_isInvolutory k H hS hd
+  rw [show n ^ 3 = n * n ^ 2 by ring]
+  refine DrinfeldDouble.convPow_id_eq_one_of_forall_simple hS hd
+    fun V _ _ _ _ hV =&gt; ⟨?_, ?_⟩
+  · refine (Nat.pow_dvd_pow_iff two_ne_zero).1 ?_
+    rw [← DrinfeldDouble.finrank_eq_sq k H]
+    exact (DrinfeldDouble.isFactorizable_rMatrix k H).sq_finrank_dvd
+      (DrinfeldDouble.isInvolutory k H hS) V
+  · have : FiniteDimensional k V := by
+      have : Module.Finite (DrinfeldDouble k H) V := inferInstance
+      exact Module.Finite.trans (DrinfeldDouble k H) V
+    exact DrinfeldDouble.det_apply_drinfeldElement_pow_sq (Algebra.lsmul k k V)</code></pre></details><p class="used">Used in <a href="#Ba81f28ba">Proposition HE 2.13</a>, <a href="#B4af8bf5a">Theorem HE 3.4</a>.</p></div><div class="item proposition"><div class="env proposition" id="Ba81f28ba"><span class="env-head">Proposition HE 2.13.</span> <p>Let \(k\) be an algebraically closed field of characteristic zero. Let \(H\) be a ring that is a finite-dimensional Hopf algebra over \(k\). Suppose \(H\) is semisimple as a ring. Here \(\psi^{n}\) and \(\exp(H)\) are as in <a href="#Bdd03e6de">Definition HE 1.1</a> and <a href="#B9163893e">Definition HE 1.2</a>.</p>
+<p>Then both of the following hold.</p>
+<ol>
+<li>There is \(n\ge1\) such that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</li>
+<li>\(\exp(H)\) divides \((\dim_kH)^{3}\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki in <em>On the exponent of finite-dimensional Hopf algebras</em> (1998, published 1999). Their result covers Hopf algebras that are both semisimple and cosemisimple; the statement here is the characteristic zero case.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exponent_dvd_finrank_cube_of_isSemisimpleRing</code> <span class="loc">Canon/Lemmas/Hopf/ExponentCube.lean:53–66</span></summary><pre><code>/-- A semisimple Hopf algebra has a trivial Sweedler power of positive index, and its exponent
+divides the cube of its dimension. -/
+theorem exponent_dvd_finrank_cube_of_isSemisimpleRing [IsSemisimpleRing H] :
+    (∃ n : ℕ, 1 ≤ n ∧ ∀ h : H, sweedlerPower k H n h = counit (R := k) h • (1 : H)) ∧
+      exponent k H ∣ Module.finrank k H ^ 3 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <code class="lo">Hopf.isInvolutory_of_isSemisimpleRing</code>, the antipode of the semisimple algebra \(H\) is an involution, so \(H\) is involutory. As before, \(H\) is non-trivial by <code class="lo">Hopf.one_ne_zero_of_hopfAlgebra</code>.</p>
+<p>Put \(n=\dim_kH\). By <a href="#B7e00a3d1">Proposition HE 2.12</a>, the \(n^{3}\)-th convolution power of \(\mathrm{id}_H\) equals \(1\).</p>
+<p>For the first part, take the index \(n^{3}\). It is at least \(1\), because \(n\) is positive, by Mathlib's <code>Module.finrank_pos</code>. By <code class="lo">Hopf.convPow_id_eq_one_iff</code>, the trivial power of the identity means that \(\psi^{n^{3}}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</p>
+<p>For the second part, unfolding the definitions of \(\exp(H)\) and \(\psi^{m}\) shows that \(\exp(H)\) is the least positive \(m\) with \(\psi^{m}(h)=\varepsilon(h)\,1\) for all \(h\), or \(0\) if there is none. By <code class="lo">Hopf.sInf_convPow_id_eq_orderOf</code>, this is the order of \(\mathrm{id}_H\) in the convolution monoid.</p>
+<p>Since the \(n^{3}\)-th power of \(\mathrm{id}_H\) equals \(1\), its order divides \(n^{3}\). This is Mathlib's <code>orderOf_dvd_of_pow_eq_one</code>. So \(\exp(H)\) divides \((\dim_kH)^{3}\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/Lemmas/Hopf/ExponentCube.lean:53–66</span></summary><pre><code> by
+  have hS := isInvolutory_of_isSemisimpleRing k H
+  have : Nontrivial H := nontrivial_of_ne 1 0 (one_ne_zero_of_hopfAlgebra k H)
+  have h := convPow_id_finrank_cube hS
+  refine ⟨⟨_, Nat.one_le_pow _ _ Module.finrank_pos, (convPow_id_eq_one_iff _).1 h⟩, ?_⟩
+  have hexp : exponent k H = orderOf (toConv (LinearMap.id : H →ₗ[k] H)) := by
+    simp only [exponent, sweedlerPower]
+    exact sInf_convPow_id_eq_orderOf
+  rw [hexp]
+  exact orderOf_dvd_of_pow_eq_one h</code></pre></details></section></section></section>
+<div class="back lazy"></div>
+</main>
+<script id="nameidx" type="application/json">[["Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank", "B4d2d3860", "Theorem 1.1"], ["Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_of_isTriangular", "Bb2d30866", "Theorem 1.2"], ["Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_cube", "B215d27e2", "Theorem 1.3"], ["Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_of_isTriangular_proved", "B4af8bf5a", "Theorem 1.4"], ["Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_cube_proved", "B4efa1d79", "Theorem 1.5"], ["Hopf.sweedlerPower", "Bdd03e6de", "Definition 2.1"], ["Hopf.exponent", "B9163893e", "Definition 2.2"], ["Hopf.leg12", "B6e201e54", "Definition 2.3"], ["Hopf.leg13", "Bc3572b0a", "Definition 2.4"], ["Hopf.leg23", "Bdb2ab256", "Definition 2.5"], ["Hopf.IsUniversalRMatrix", "B93661ce4", "Definition 2.6"], ["Hopf.IsTriangular", "B9b4f4a8e", "Definition 2.7"], ["Hopf.drinfeldElement", "B16300b3a", "Definition 2.8"], ["Hopf.IsInvolutory", "Bea00eb5f", "Definition 2.9"], ["Hopf.Triangular.Transmuted", "B739afa15", "Definition 2.10"], ["Hopf.Triangular.ev", "B10b0df83", "Definition 2.11"], ["Hopf.Triangular.toSelf", "B516c9063", "Definition 2.12"], ["Hopf.Triangular.toSelf_pow_finrank_eq_one", "B6350757c", "Lemma 2.13"], ["Hopf.Triangular.convPow_id_finrank_eq_one", "B7a5ed6a1", "Proposition 2.14"], ["Hopf.Dual", "B4091eda7", "Definition 3.1"], ["Hopf.DrinfeldDouble.Carrier", "Bf927979e", "Definition 3.2"], ["Hopf.DrinfeldDouble.inl", "B9305713a", "Definition 3.3"], ["Hopf.DrinfeldDouble.inr", "B181400a2", "Definition 3.4"], ["Hopf.DrinfeldDouble", "Bef8d7cdc", "Definition 3.5"], ["Hopf.DrinfeldDouble.rMatrix", "Bb6806c61", "Definition 3.6"], ["Hopf.DrinfeldDouble.det_apply_drinfeldElement_pow_sq", "Bb226fb96", "Proposition 3.7"], ["Hopf.DrinfeldDouble.toEndAntipode", "Bf7773a90", "Definition 3.8"], ["Hopf.DrinfeldDouble.toEndAntipode_drinfeldElement_mul", "B4d6df825", "Lemma 3.9"], ["Hopf.DrinfeldDouble.convPow_id_eq_one_of_pow_drinfeldElement", "Bab54a0a1", "Proposition 3.10"], ["Hopf.DrinfeldDouble.convPow_id_eq_one_of_forall_simple", "Bf64fa1ea", "Proposition 3.11"], ["Hopf.convPow_id_finrank_cube", "B7e00a3d1", "Proposition 3.12"], ["Hopf.exponent_dvd_finrank_cube_of_isSemisimpleRing", "Ba81f28ba", "Proposition 3.13"]]</script><p class="used">Used in <a href="#B4efa1d79">Theorem HE 3.5</a>.</p></div></section></section></section><section class="chap" id="ch-he-3"><h2 class="mj"><span class="no">Chapter HE 3.</span> The three results on the exponent <span class="role">main results</span></h2><div class="mj"><div class="glue"><p>This chapter closes the book: it holds the main results, and no other chapter depends on it. Both earlier chapters lead here. <a href="#ch-he-1">Chapter HE 1</a> supplies the language of Sweedler powers, exponents and triangular elements, together with the result on involutory Hopf algebras behind the triangular case. <a href="#ch-he-2">Chapter HE 2</a> supplies the work on the Drinfeld double that leads to the cube bound.</p><p>All three main results are stated in Etingof and Gelaki (1999), who prove the two theorems and attribute the conjecture to Kashina (1999). They do not have the same standing, and the reader should keep them apart:</p><ul><li><a href="#B4d2d3860">Conjecture HE 3.1</a> is Kashina's conjecture. It is stated as a conjecture, and this book contains no proof of it.</li><li><a href="#B4af8bf5a">Theorem HE 3.4</a> is proved, and gives the bound of the conjecture for triangular Hopf algebras.</li><li><a href="#B4efa1d79">Theorem HE 3.5</a> is proved without a triangular element, and gives a weaker bound.</li></ul><p>A reader who wants only the statements can begin with <a href="#art-he-3-1">Section 3.1</a> and look up the definitions in <a href="#ch-he-1">Chapter HE 1</a> as they are needed. The two proofs are best read after both earlier chapters, since each of them draws on <a href="#art-he-2-5">Section 2.5</a>.</p></div><div class="intro"><p>This chapter states three results on the exponent of a finite-dimensional semisimple Hopf algebra \(H\) over \(\mathbb C\). The exponent \(\exp(H)\) is the least positive \(n\) with \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\). Here \(\psi^{n}\) is the Sweedler power of <a href="#Bdd03e6de">Definition HE 1.1</a>, and the exponent is defined in <a href="#B9163893e">Definition HE 1.2</a>. Both come from Chapter <a href="#ch-he-1">HE 1</a>. Each of the three results says that such an \(n\) exists and that \(\exp(H)\) divides a bound.</p>
+<p>The first result is Kashina's conjecture <a href="#B4d2d3860">Conjecture HE 3.1</a>. It says that \(\exp(H)\) divides \(\dim_{\mathbb C}H\). The paper states this conjecture and does not prove it.</p>
+<p>The second result <a href="#Bb2d30866">Theorem HE 3.2</a> is the triangular case. It adds the assumption that \(H\) has a triangular element \(\mathcal R\in H\otimes H\), in the sense of <a href="#B9b4f4a8e">Definition HE 1.7</a>, and keeps the bound \(\dim_{\mathbb C}H\). The chapter proves it in <a href="#B4af8bf5a">Theorem HE 3.4</a>. The proof relies on <a href="#B7a5ed6a1">Proposition HE 1.14</a> of Chapter <a href="#ch-he-1">HE 1</a>, which concerns involutory Hopf algebras in the sense of <a href="#Bea00eb5f">Definition HE 1.9</a>.</p>
+<p>The third result <a href="#B215d27e2">Theorem HE 3.3</a> is the cube bound. It asserts that \(\exp(H)\) divides \((\dim_{\mathbb C}H)^{3}\), with no further assumption on \(H\). The chapter proves it in <a href="#B4efa1d79">Theorem HE 3.5</a>. The proof relies on <a href="#B7e00a3d1">Proposition HE 2.12</a> and <a href="#Ba81f28ba">Proposition HE 2.13</a> of Chapter <a href="#ch-he-2">HE 2</a>.</p>
+<p>The chapter thus reduces the triangular case and the cube bound to results of Chapters <a href="#ch-he-1">HE 1</a> and <a href="#ch-he-2">HE 2</a>. The conjecture stays open in this paper. Throughout, \(H\) is a Hopf algebra over \(k\), here \(k=\mathbb C\), with comultiplication \(\Delta\), counit \(\varepsilon\) and antipode \(S\). The letter \(n\) is a natural number, and \(\mathcal R\) is a two-tensor in \(H\otimes H\).</p>
+</div></div><section class="sec" id="art-he-3-1"><h3 class="mj"><span class="no">3.1</span> The statements of the three results</h3><div class="mj"><div class="glue"><p>Placing the three statements side by side lets the reader compare their hypotheses and their bounds before any proof begins. The section draws mostly on <a href="#art-he-1-1">Section 1.1</a>, and once on <a href="#art-he-1-2">Section 1.2</a>. The conjecture comes first, followed by the two statements that the chapter proves: <a href="#Bb2d30866">Theorem HE 3.2</a> is settled in <a href="#art-he-3-2">Section 3.2</a> and <a href="#B215d27e2">Theorem HE 3.3</a> in <a href="#art-he-3-3">Section 3.3</a>. Nothing else in the book relies on <a href="#B4d2d3860">Conjecture HE 3.1</a>, so leaving it open does not affect the other two results.</p></div></div><section class="sub mj"><h4>The exponent of a semisimple complex Hopf algebra</h4><p class="pre">This section states three results on the exponent of a finite-dimensional semisimple complex Hopf algebra. The first is Kashina's exponent conjecture, which is stated here and not proved in the library. The triangular case and the cube bound are proved in files of their own.</p><div class="item theorem"><div class="env theorem" id="B4d2d3860"><aside class="flag"><b>Proof.</b> This is Kashina's exponent conjecture for semisimple Hopf algebras over \(\mathbb C\). The library only states it and does not prove it.</aside><span class="env-head">Conjecture HE 3.1.</span> <p>Let \(H\) be a ring that is a Hopf algebra over \(\mathbb C\). Suppose \(H\) is finite-dimensional over \(\mathbb C\) and semisimple as a ring.</p>
+<p>Then both of the following hold. Here \(\psi^{n}\) and \(\exp(H)\) are as in <a href="#Bdd03e6de">Definition HE 1.1</a> and <a href="#B9163893e">Definition HE 1.2</a>.</p>
+<ol>
+<li>There is \(n\ge1\) such that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</li>
+<li>\(\exp(H)\) divides \(\dim_{\mathbb C}H\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki (1999), On the exponent of finite-dimensional Hopf algebras, p. 2 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this conjecture is due to Kashina (1999), in <em>On the order of the antipode of Hopf algebras in \({}^H_H YD\)</em>. Etingof and Gelaki (1999) attribute it to Kashina and state it for semisimple and cosemisimple Hopf algebras over any field. The complex case is stated here without proof.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Statements.lean:29–36</span></summary><pre><code>/-- Kashina's conjecture: for a finite-dimensional semisimple complex Hopf algebra some
+positive Sweedler power map is `h ↦ ε h • 1`, and the least such index divides the dimension.
+
+Catalogue: qt-thm-w-kashina-s-exponent-conjecture-for-semisimple-hop
+First proved or stated (we believe): Kashina (1999), On the order of the antipode of Hopf algebras in H^H YD. -/
+theorem exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank
+    {H : Type*} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H] :
+    (∃ n : ℕ, 1 ≤ n ∧ ∀ h : H, sweedlerPower ℂ H n h = counit (R := ℂ) h • (1 : H)) ∧
+      exponent ℂ H ∣ Module.finrank ℂ H :=</code></pre></details><p class="noproof"><em>No proof is given.</em> This is an open conjecture, and the library only states it.</p></div><div class="item theorem"><div class="env theorem" id="Bb2d30866"><span class="env-head">Theorem HE 3.2.</span> <p>Let \(H\) be a ring that is a Hopf algebra over \(\mathbb C\). Suppose \(H\) is finite-dimensional over \(\mathbb C\) and semisimple as a ring.</p><p>Let \(\mathcal R\in H\otimes H\) be triangular, in the sense of <a href="#B9b4f4a8e">Definition HE 1.7</a>.</p>
+<p>Then both of the following hold. Here \(\psi^{n}\) and \(\exp(H)\) are as in <a href="#Bdd03e6de">Definition HE 1.1</a> and <a href="#B9163893e">Definition HE 1.2</a>.</p>
+<ol>
+<li>There is \(n\ge1\) such that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</li>
+<li>\(\exp(H)\) divides \(\dim_{\mathbb C}H\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki (1999) in <em>On the exponent of finite-dimensional Hopf algebras</em>, in Section 4 of the preprint, which was first public in 1998. Their result holds over any field of characteristic zero. The statement here is restricted to the complex numbers and spells out that the exponent is finite.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_of_isTriangular</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Statements.lean:38–46</span></summary><pre><code>/-- The exponent of a triangular semisimple complex Hopf algebra of finite dimension is finite
+and divides the dimension.
+
+Catalogue: qt-thm-w-exponent-divides-dimension-for-triangular-semisi
+First proved or stated (we believe): Etingof, Gelaki (1999), On the exponent of finite-dimensional Hopf algebras. -/
+theorem exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_of_isTriangular
+    {H : Type*} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H]
+    (R : H ⊗[ℂ] H) (hR : IsTriangular ℂ R) :
+    (∃ n : ℕ, 1 ≤ n ∧ ∀ h : H, sweedlerPower ℂ H n h = counit (R := ℂ) h • (1 : H)) ∧
+      exponent ℂ H ∣ Module.finrank ℂ H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B4af8bf5a">Theorem HE 3.4</a>, whose statement is the same.</p><span class="qed">∎</span></div></div><div class="item theorem"><div class="env theorem" id="B215d27e2"><span class="env-head">Theorem HE 3.3.</span> <p>Let \(H\) be a ring that is a Hopf algebra over \(\mathbb C\). Suppose \(H\) is finite-dimensional over \(\mathbb C\) and semisimple as a ring.</p>
+<p>Then both of the following hold. Here \(\psi^{n}\) and \(\exp(H)\) are as in <a href="#Bdd03e6de">Definition HE 1.1</a> and <a href="#B9163893e">Definition HE 1.2</a>.</p>
+<ol>
+<li>There is \(n\ge1\) such that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</li>
+<li>\(\exp(H)\) divides \((\dim_{\mathbb C}H)^{3}\).</li>
+</ol></div><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki (1999) in <em>On the exponent of finite-dimensional Hopf algebras</em>, in Section 4 of the preprint, which was first public in 1998. Their result holds over any field, for Hopf algebras that are semisimple and cosemisimple. The statement here is restricted to the complex numbers and spells out that the exponent is finite.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_cube</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Statements.lean:48–55</span></summary><pre><code>/-- The exponent of a semisimple complex Hopf algebra of finite dimension is finite and divides
+the cube of the dimension.
+
+Catalogue: qt-thm-w-cube-bound-on-the-exponent-of-a-semisimple-hopf
+First proved or stated (we believe): Etingof, Gelaki (1999), On the exponent of finite-dimensional Hopf algebras. -/
+theorem exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_cube
+    {H : Type*} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H] :
+    (∃ n : ℕ, 1 ≤ n ∧ ∀ h : H, sweedlerPower ℂ H n h = counit (R := ℂ) h • (1 : H)) ∧
+      exponent ℂ H ∣ Module.finrank ℂ H ^ 3 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>The Lean file states this result with its proof left out, by the library's convention; the proof is that of <a href="#B4efa1d79">Theorem HE 3.5</a>, whose statement is the same.</p><span class="qed">∎</span></div></div></section></section><section class="sec" id="art-he-3-2"><h3 class="mj"><span class="no">3.2</span> The exponent in the triangular case</h3><div class="mj"><div class="glue"><p>The single theorem here, <a href="#B4af8bf5a">Theorem HE 3.4</a>, provides the proof promised for <a href="#Bb2d30866">Theorem HE 3.2</a> in <a href="#art-he-3-1">Section 3.1</a>. Its chief ingredient is <a href="#B7a5ed6a1">Proposition HE 1.14</a>, a result about involutory Hopf algebras. The section draws on <a href="#art-he-1-1">Section 1.1</a>, <a href="#art-he-1-2">Section 1.2</a> and <a href="#art-he-1-4">Section 1.4</a>, and also on <a href="#art-he-2-5">Section 2.5</a>. The triangular case therefore needs something from <a href="#ch-he-2">Chapter HE 2</a> as well, and a reader coming straight from <a href="#ch-he-1">Chapter HE 1</a> should expect one reference to that later material.</p></div></div><section class="sub mj"><h4>The exponent in the triangular case</h4><p class="pre">This section proves the triangular case of the exponent statement of Etingof and Gelaki. The exponent of a triangular semisimple complex Hopf algebra of finite dimension is finite and divides the dimension.</p><div class="item theorem"><div class="env theorem" id="B4af8bf5a"><span class="env-head">Theorem HE 3.4.</span> <p>Let \(H\) be a ring that is a Hopf algebra over \(\mathbb C\). Suppose \(H\) is finite-dimensional over \(\mathbb C\) and semisimple as a ring.</p><p>Let \(\mathcal R\in H\otimes H\) be triangular, in the sense of <a href="#B9b4f4a8e">Definition HE 1.7</a>.</p>
+<p>Then both of the following hold. Here \(\psi^{n}\) and \(\exp(H)\) are as in <a href="#Bdd03e6de">Definition HE 1.1</a> and <a href="#B9163893e">Definition HE 1.2</a>.</p>
+<ol>
+<li>There is \(n\ge1\) such that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</li>
+<li>\(\exp(H)\) divides \(\dim_{\mathbb C}H\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki (1999), On the exponent of finite-dimensional Hopf algebras, p. 5 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki (1999) in <em>On the exponent of finite-dimensional Hopf algebras</em>, in Section 4 of the preprint, which was first public in 1998. Their result holds over any field of characteristic zero. The statement here is restricted to the complex numbers and spells out that the exponent is finite.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_of_isTriangular_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Proofs/Triangular.lean:20–46</span></summary><pre><code>/-- **The triangular case of Etingof and Gelaki.** The exponent of a triangular semisimple
+complex Hopf algebra of finite dimension is finite and divides the dimension.
+
+Route: not the published one, which extends the field, twists the Hopf algebra into a group algebra
+by Deligne's theorem on Tannakian categories and uses that twists keep the exponent. Larson–Radford
+(`Hopf.isInvolutory_of_isSemisimpleRing`) gives `S² = id`, and the bound by the cube of the
+dimension (`Hopf.convPow_id_finrank_cube`) gives some trivial power. The Sweedler powers are carried
+to the powers of the identity of the transmuted coalgebra (`Hopf.Triangular.compare_convPow_id`),
+which are coalgebra maps as it is cocommutative for the symmetry
+(`Hopf.Triangular.dualBraidedComul_pow_apply`). The invariant idempotent forms
+`Hopf.Triangular.powForm` then act on iterated tensor products with natural traces, which gives
+`Hopf.Triangular.dvd_finrank_of_powForm` and so `Hopf.Triangular.convPow_id_finrank_eq_one`. -/
+theorem exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_of_isTriangular_proved
+    {H : Type*} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H]
+    (R : H ⊗[ℂ] H) (hR : IsTriangular ℂ R) :
+    (∃ n : ℕ, 1 ≤ n ∧ ∀ h : H, sweedlerPower ℂ H n h = counit (R := ℂ) h • (1 : H)) ∧
+      exponent ℂ H ∣ Module.finrank ℂ H :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>By <code class="lo">Hopf.isInvolutory_of_isSemisimpleRing</code>, the antipode of the semisimple algebra \(H\) is an involution, so \(H\) is involutory. The ring \(H\) is non-trivial by <code class="lo">Hopf.one_ne_zero_of_hopfAlgebra</code>. Put \(n=\dim_{\mathbb C}H\), which is positive.</p>
+<p>The cube bound <a href="#B7e00a3d1">Proposition HE 2.12</a> shows that the \(n^{3}\)-th convolution power of \(\mathrm{id}_H\) equals \(1\). The number \(n^{3}\) is positive.</p>
+<p>Now <a href="#B7a5ed6a1">Proposition HE 1.14</a> applies, because \(\mathcal R\) is triangular and \(H\) is involutory. It gives that the \(n\)-th convolution power of \(\mathrm{id}_H\) equals \(1\).</p>
+<p>For the first part, take the index \(n\), which is at least \(1\). By <code class="lo">Hopf.convPow_id_eq_one_iff</code>, the trivial power of the identity means that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</p>
+<p>For the second part, unfolding the definitions shows that \(\exp(H)\) is the least positive index with this property, or \(0\) if there is none. By <code class="lo">Hopf.sInf_convPow_id_eq_orderOf</code>, this is the order of \(\mathrm{id}_H\) in the convolution monoid.</p>
+<p>Since the \(n\)-th power of \(\mathrm{id}_H\) equals \(1\), the order divides \(n\), by Mathlib's <code>orderOf_dvd_of_pow_eq_one</code>. So \(\exp(H)\) divides \(\dim_{\mathbb C}H\).</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Proofs/Triangular.lean:20–46</span></summary><pre><code> by
+  have hS := isInvolutory_of_isSemisimpleRing ℂ H
+  have : Nontrivial H := nontrivial_of_ne 1 0 (one_ne_zero_of_hopfAlgebra ℂ H)
+  have h := Triangular.convPow_id_finrank_eq_one hR hS (pow_pos Module.finrank_pos 3)
+    (convPow_id_finrank_cube hS)
+  refine ⟨⟨_, Module.finrank_pos, (convPow_id_eq_one_iff _).1 h⟩, ?_⟩
+  have hexp : exponent ℂ H = orderOf (toConv (LinearMap.id : H →ₗ[ℂ] H)) := by
+    simp only [exponent, sweedlerPower]
+    exact sInf_convPow_id_eq_orderOf
+  rw [hexp]
+  exact orderOf_dvd_of_pow_eq_one h</code></pre></details><p class="used">Used in <a href="#Bb2d30866">Theorem HE 3.2</a>.</p></div></section></section><section class="sec" id="art-he-3-3"><h3 class="mj"><span class="no">3.3</span> The cube bound on the exponent</h3><div class="mj"><div class="glue"><p>Here the assumption of a triangular element is dropped, and the price is a larger bound. The theorem <a href="#B4efa1d79">Theorem HE 3.5</a> provides the proof of <a href="#B215d27e2">Theorem HE 3.3</a>, stated in <a href="#art-he-3-1">Section 3.1</a>. The substance of the argument lies in <a href="#ch-he-2">Chapter HE 2</a>, through <a href="#B7e00a3d1">Proposition HE 2.12</a> and <a href="#Ba81f28ba">Proposition HE 2.13</a>; from <a href="#ch-he-1">Chapter HE 1</a> the section cites only <a href="#art-he-1-1">Section 1.1</a>. It makes no use of <a href="#art-he-3-2">Section 3.2</a>, so the two proofs of this chapter can be read in either order.</p></div></div><section class="sub mj"><h4>The cube bound on the exponent</h4><p class="pre">This section proves the cube bound of Etingof and Gelaki. The exponent of a semisimple complex Hopf algebra of finite dimension is finite and divides the cube of the dimension.</p><div class="item theorem"><div class="env theorem" id="B4efa1d79"><span class="env-head">Theorem HE 3.5.</span> <p>Let \(H\) be a ring that is a Hopf algebra over \(\mathbb C\). Suppose \(H\) is finite-dimensional over \(\mathbb C\) and semisimple as a ring.</p>
+<p>Then both of the following hold. Here \(\psi^{n}\) and \(\exp(H)\) are as in <a href="#Bdd03e6de">Definition HE 1.1</a> and <a href="#B9163893e">Definition HE 1.2</a>.</p>
+<ol>
+<li>There is \(n\ge1\) such that \(\psi^{n}(h)=\varepsilon(h)\,1\) for all \(h\in H\).</li>
+<li>\(\exp(H)\) divides \((\dim_{\mathbb C}H)^{3}\).</li>
+</ol></div><p class="srcl"><span class="lead">See more.</span> Etingof, Gelaki (1999), On the exponent of finite-dimensional Hopf algebras, p. 5 of the preprint.</p><p class="firstp"><b>Remark.</b> As best we can tell, this was first proved by Etingof and Gelaki (1999) in <em>On the exponent of finite-dimensional Hopf algebras</em>, in Section 4 of the preprint, which was first public in 1998. Their result holds over any field, for Hopf algebras that are semisimple and cosemisimple. The statement here is restricted to the complex numbers and spells out that the exponent is finite.</p><details class="lean tex2jax_ignore"><summary>Lean statement · <code>Hopf.exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_cube_proved</code> <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Proofs/CubeBound.lean:18–34</span></summary><pre><code>/-- **The cube bound of Etingof and Gelaki.** The exponent of a semisimple complex Hopf algebra
+of finite dimension is finite and divides the cube of the dimension.
+
+Route: as published, by the Drinfeld element `u` of the double. Larson–Radford is
+`Hopf.isInvolutory_of_isSemisimpleRing`; the double is then semisimple by
+`Hopf.DrinfeldDouble.isSemisimpleRing_of_isInvolutory`; that `u ^ m = 1` makes the `m`-th
+Sweedler power trivial is `Hopf.DrinfeldDouble.convPow_id_eq_one_of_pow_drinfeldElement`. The
+dimension of a simple module of the double divides that of the algebra, as factorizability gives
+`Hopf.IsFactorizable.sq_finrank_dvd`. The lemma `det (u | V) ^ (d ^ 2) = 1` is
+`Hopf.DrinfeldDouble.det_apply_drinfeldElement_pow_sq`, from
+`Hopf.det_pairRep_pow_of_rTensor_comul` and Drinfeld's formula
+`Hopf.IsUniversalRMatrix.comul_drinfeldElement_mul`. -/
+theorem exists_sweedlerPower_eq_counit_and_exponent_dvd_finrank_cube_proved
+    {H : Type*} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H] :
+    (∃ n : ℕ, 1 ≤ n ∧ ∀ h : H, sweedlerPower ℂ H n h = counit (R := ℂ) h • (1 : H)) ∧
+      exponent ℂ H ∣ Module.finrank ℂ H ^ 3 :=</code></pre></details><div class="env proof"><span class="env-head">Proof.</span> <p>This is <a href="#Ba81f28ba">Proposition HE 2.13</a> for the base field \(\mathbb C\), which is algebraically closed of characteristic zero.</p><span class="qed">∎</span></div><details class="lean tex2jax_ignore"><summary>Lean proof <span class="loc">Canon/RingTheory/HopfAlgebra/SweedlerPower/Proofs/CubeBound.lean:18–34</span></summary><pre><code>  exponent_dvd_finrank_cube_of_isSemisimpleRing</code></pre></details><p class="used">Used in <a href="#B215d27e2">Theorem HE 3.3</a>.</p></div></section></section></section><section id="refs"><h2>References</h2><p>12 of the 32 numbered items carry a pointer to further reading, printed beneath them; the others have none recorded. These pointers were written by AI. They say where the notion or result can be found, and are not always the text that was used.</p><ul class="lit"><li id="lit-barrett-westbury-pl-invariants">Barrett, Westbury (1996), Invariants of piecewise-linear 3-manifolds. <a href="https://arxiv.org/abs/hep-th/9311155">https://arxiv.org/abs/hep-th/9311155</a></li><li id="lit-egno-tensor-categories">Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories. <a href="https://math.mit.edu/~etingof/egnobookfinal.pdf">https://math.mit.edu/~etingof/egnobookfinal.pdf</a></li><li id="lit-habiro-bottom-tangles">Habiro (2005), Bottom tangles and universal invariants. <a href="https://arxiv.org/abs/math/0505219">https://arxiv.org/abs/math/0505219</a></li><li id="lit-habiro-le-unified-simple-lie">Habiro, Le (2016), Unified quantum invariants for integral homology spheres associated with simple Lie algebras. <a href="https://arxiv.org/abs/1503.03549">https://arxiv.org/abs/1503.03549</a></li><li id="lit-ksz-higher-frobenius-schur-indicators">Kashina, Sommerhäuser, Zhu (2006), On higher Frobenius–Schur indicators. <a href="https://arxiv.org/abs/math/0311199">https://arxiv.org/abs/math/0311199</a></li><li id="lit-kuperberg-noninvolutory-hopf">Kuperberg (1997), Non-involutory Hopf algebras and 3-manifold invariants. <a href="https://arxiv.org/abs/q-alg/9712047">https://arxiv.org/abs/q-alg/9712047</a></li><li id="lit-linchenko-montgomery-frobenius-schur-theorem-hopf">Linchenko, Montgomery (2000), A Frobenius–Schur theorem for Hopf algebras. <a href="https://arxiv.org/abs/math/0004097">https://arxiv.org/abs/math/0004097</a></li><li id="lit-loday-vallette-algebraic-operads">Loday, Vallette (2012), Algebraic Operads. <a href="https://www.math.univ-paris13.fr/~vallette/Operads.pdf">https://www.math.univ-paris13.fr/~vallette/Operads.pdf</a></li><li id="lit-muger-subfactors-categories-i">Muger (2003), From subfactors to categories and topology I: Frobenius algebras in and Morita equivalence of tensor categories. <a href="https://arxiv.org/abs/math/0111204">https://arxiv.org/abs/math/0111204</a></li></ul></section><section class="mj" id="index"><h2>Index of terms</h2><ul class="idx"><li>12-leg embedding <a href="#B6e201e54">HE 1.3</a></li><li>13-leg embedding <a href="#Bc3572b0a">HE 1.4</a></li><li>23-leg embedding <a href="#Bdb2ab256">HE 1.5</a></li><li>antipode action map <a href="#Bf7773a90">HE 2.8</a></li><li>canonical R-matrix <a href="#Bb6806c61">HE 2.6</a></li><li>Drinfeld double <a href="#Bef8d7cdc">HE 2.5</a></li><li>Drinfeld element <a href="#B16300b3a">HE 1.8</a></li><li>dual <a href="#B4091eda7">HE 2.1</a></li><li>evaluation equivalence <a href="#B10b0df83">HE 1.11</a></li><li>exponent <a href="#B9163893e">HE 1.2</a></li><li>identity element of the transmuted convolution algebra <a href="#B516c9063">HE 1.12</a></li><li>inclusion of the dual <a href="#B9305713a">HE 2.3</a></li><li>inclusion of the Hopf algebra <a href="#B181400a2">HE 2.4</a></li><li>involutory <a href="#Bea00eb5f">HE 1.9</a></li><li>Sweedler power map <a href="#Bdd03e6de">HE 1.1</a></li><li>transmuted coalgebra <a href="#B739afa15">HE 1.10</a></li><li>triangular <a href="#B9b4f4a8e">HE 1.7</a></li><li>underlying module of the Drinfeld double <a href="#Bf927979e">HE 2.2</a></li><li>universal R-matrix <a href="#B93661ce4">HE 1.6</a></li></ul></section><p class="foot">Every numbered item is formalised; its Lean text is in the fold beneath it. Links marked as leaving the book open the wiki (../index.html). This text was written by AI from the formal library; no mathematician has refereed it. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0).</p>
+<script>
+(function(){
+ var ready=new Promise(function(res){(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(res);else setTimeout(w,50);})();});
+ var queue=ready;
+ function typeset(el){if(el.dataset.mj)return queue;el.dataset.mj='1';queue=queue.then(function(){return MathJax.typesetPromise([el]);}).catch(function(e){console.error(e);});return queue;}
+ var all=[].slice.call(document.querySelectorAll('.mj'));
+ /* what is on screen is typeset first; the rest follows in reading order while the reader reads */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeset(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px'});all.forEach(function(el){io.observe(el);});}
+ function jump(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;var m=el.closest('.mj')||el.querySelector('.mj');if(m)typeset(m).then(function(){el.scrollIntoView();});}
+ window.addEventListener('hashchange',jump);jump();
+ var k=0;(function next(){while(k<all.length&&all[k].dataset.mj)k++;if(k>=all.length){document.documentElement.dataset.typeset='done';return;}typeset(all[k]).then(function(){setTimeout(next,0);});})();
+})();
+</script>
+</body></html>

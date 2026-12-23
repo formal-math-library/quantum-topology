@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FieldTheoryResults.SurgeryHQFT.Presentation</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FieldTheoryResults.SurgeryHQFT.Presentation</h1><p class="quiet">2 declarations. <a href="../../library/Canon/FieldTheoryResults/SurgeryHQFT/Presentation.lean">Lean file</a></p><section id="FieldTheoryResults.SurgeryHQFT.SurgeryPresentation"><h2>surgery presentation of a filling by a closed braid with coupons</h2><p class="lean">definition <code>FieldTheoryResults.SurgeryHQFT.SurgeryPresentation</code></p><p>A <b>surgery presentation</b> of the closed filling <code>P</code>: a framed link and a coloured graph in space, drawn as the closure of a braid word on <code>slots</code> strands with the coupons side by side on one page, with a map from the complement in the 3-sphere that exhibits the manifold as surgery on the link and carries the drawn graph, thickened, onto that of <code>P</code>.  A map homotopic to that of <code>P</code> sends the space high above the page to <code>x</code>; along it the meridian of each slot has the degree that the labels of the row give, and <code>shift c</code> is the element that joins the viewer to the track of the coupon <code>c</code>.</p><dl><dt>See more</dt><dd><a href="../s/turaev-virelizier-3-dimensional-homotopy.html">Turaev, Virelizier (2019)</a> p.27; <a href="../s/turaev-virelizier-3-dimensional-homotopy.html">Turaev, Virelizier (2019)</a> p.28</dd><dt>Convention</dt><dd>only drawings of link and graph as one closed braid with coupons on one page, arcs passing it any number of times; blackboard framing; the viewer is on the side of the framing, so pictures are the source's seen from the back, which reverses rows as the products are (see <a href="../d/Canon.FieldTheoryResults.SurgeryHQFT.RibbonGraph.html#FieldTheoryResults.SurgeryHQFT.RibbonGraph"><code>RibbonGraph</code></a>); meridians clockwise in the picture, as for <a href="../d/Canon.DefectTQFT.HQFT.SurgeryInvariant.html#DefectTQFT.IsXBraidSurgery"><code>DefectTQFT.IsXBraidSurgery</code></a>.</dd></dl><details><summary>Lean code <span class="count">72 lines</span></summary><pre><code>structure SurgeryPresentation (P : Filling S φ) where
+  /-- The number of slots. -/
+  slots : ℕ
+  /-- The number of components of the surgery link. -/
+  components : ℕ
+  /-- The braid word. -/
+  word : List (Fin (slots - 1) × Bool)
+  /-- The page of the coupons, from left to right: coupons and strands that pass it. -/
+  segments : List (Fin P.graph.coupons ⊕ (G × (P.graph.Arc ⊕ Fin components)))
+  segments_perm : (segments.filterMap Sum.getLeft?).Perm (List.finRange P.graph.coupons)
+  /-- The element by which the labels at a coupon are moved. -/
+  shift : Fin P.graph.coupons → G
+  /-- The degree of a component of the link. -/
+  linkDegree : Fin components → G
+  length_eq : (layerTop P.drawnInputs shift segments).length = slots
+  row_eq : wordRow (Sum.elim P.colouring.degree linkDegree) word
+    (layerBottom P.drawnOutputs shift segments) = layerTop P.drawnInputs shift segments
+  /-- The slot at which an arc starts. -/
+  slot : P.graph.Arc → Fin slots
+  slot_eq : ∀ a, (slot a : ℕ) = P.firstSlot segments a.1 + a.2
+  /-- The number of turns of an arc. -/
+  turns : P.graph.Arc → ℕ
+  turns_pos : ∀ a, 0 &lt; turns a
+  turns_end : ∀ a, (Braid.strandPerm word ^ turns a) (slot a) = slot (P.graph.perm a)
+  turns_between : ∀ a i, 0 &lt; i → i &lt; turns a →
+    ∀ a', (Braid.strandPerm word ^ i) (slot a) ≠ slot a'
+  /-- A slot on each component of the link. -/
+  componentSlot : Fin components → Fin slots
+  componentSlot_label : ∀ c, ∃ t,
+    (layerTop P.drawnInputs shift segments)[(componentSlot c : ℕ)]? = some (t, Sum.inr c)
+  componentSlot_unique : ∀ c c',
+    (Braid.strandPerm word).SameCycle (componentSlot c) (componentSlot c') → c = c'
+  cover : ∀ i : Fin slots, (∃ a j, j &lt; turns a ∧ (Braid.strandPerm word ^ j) (slot a) = i) ∨
+    ∃ c, (Braid.strandPerm word).SameCycle (componentSlot c) i
+  /-- The surgery link. -/
+  link : Knot.Link (𝓡 3) (EuclideanSpace ℝ (Fin 3)) components
+  link_eq : ∀ c (s : ℝ), link c s =
+    spacePoint slots
+      (drawnPoint word (componentSlot c)
+        (Function.minimalPeriod (Braid.strandPerm word) (componentSlot c) * s))
+      (Function.minimalPeriod (Braid.strandPerm word) (componentSlot c) * s)
+  /-- The framing of the link. -/
+  tube : Knot.Tube link.toSphere
+  framing_eq : ∀ c, (tube.corePair c).sphereLinkingNumber 0 1 =
+    ReshetikhinTuraev.linkingMatrix word
+      (ReshetikhinTuraev.Component.mk word (componentSlot c))
+      (ReshetikhinTuraev.Component.mk word (componentSlot c))
+  /-- The surgery map. -/
+  surgery : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → P.bare.W
+  isSurgeryMap : Manifold3.IsSurgeryMap (Manifold.sphereOrientation 3) tube 0 1
+    P.bare.orientation.toOrientation surgery
+  coupon_eq : ∀ c, ∀ q ∈ box, P.graph.coupon c q =
+    surgery (Knot.stereoInv (drawnCoupon slots (P.firstSlot segments c) (P.graph.size c) q))
+  arc_eq : ∀ a, ∀ q ∈ box,
+    P.graph.arc a q = surgery (Knot.stereoInv (drawnArc word (slot a) (turns a) q))
+  /-- The map seen from the viewer. -/
+  viewed : C(↥P.graph.supportᶜ, X)
+  /-- The homotopy to it. -/
+  homotopy : P.map.Homotopy viewed
+  viewed_high : ∀ p : EuclideanSpace ℝ (Fin 3), 1 ≤ p 2 →
+    ∀ h, viewed ⟨surgery (Knot.stereoInv p), h⟩ = x
+  meridian : ∀ i : Fin slots, ∃ (p : Path x x) (a : G × (P.graph.Arc ⊕ Fin components)),
+    (layerTop P.drawnInputs shift segments)[(i : ℕ)]? = some a ∧
+    LiesAlong viewed (fun s =&gt; surgery (Knot.stereoInv
+      (spacePoint slots (slotLoop i s) (Real.pi / 2)))) p ∧
+    φ (FundamentalGroup.Concat.mk p) = strandDegree (Sum.elim P.colouring.degree linkDegree) a
+  shift_eq : ∀ c, ∃ p : Path x (viewed (P.graph.couponBase c)),
+    LiesAlong viewed (fun s =&gt; surgery (Knot.stereoInv (spacePoint slots
+      (((P.firstSlot segments c : ℝ) - 3 / 8 + ((P.graph.size c : ℝ) - 1 / 4) / 2 : ℝ) -
+        (1 - 7 / 8 * s : ℝ) * Complex.I) 0))) p ∧
+    φ (FundamentalGroup.Concat.mk ((p.trans (homotopy.evalAt (P.graph.couponBase c)).symm).trans
+      (P.colouring.couponTrack c).symm)) = shift c</code></pre></details><details><summary>In English</summary><p>Let X be a topological space with a point x, let k be a field and let G be a group. Let C be a preadditive k-linear monoidal category with a braided G-crossed structure S, of type <code>BraidedGCrossed k G C</code>. Let φ be a group isomorphism from <code>FundamentalGroup.Concat X x</code> to G, and let P be a <code>Filling S φ</code>. A surgery presentation of P consists of the following data and conditions.</p><p>Combinatorial data. There are a number n of slots, a number m of link components, and a braid word, which is a list of pairs of an index in <code>Fin (n - 1)</code> and a Boolean. There is a list of segments. Each segment is either a coupon of the graph of P or a label, and a label is a pair of an element of G and either an arc of the graph or a link component. The coupons in the list are a permutation of the list of all coupons, so each coupon occurs exactly once. Each coupon c has an element <code>shift c</code> of G, and each link component c has a degree <code>linkDegree c</code> in G. The top row <code>layerTop</code>, formed from the coupon inputs, the shifts and the segments, has length n. The bottom row <code>layerBottom</code> is formed in the same way from the coupon outputs. Applying <code>wordRow</code> for the braid word to the bottom row gives the top row, where arcs have their degrees in the colouring of P and link components have their degrees <code>linkDegree</code>.</p><p>Arcs and components. Each arc a has a starting slot, which is the first slot of the coupon <code>a.1</code> plus the position <code>a.2</code>. Each arc a also has a positive number of turns. Applying the strand permutation of the word that many times to the starting slot of a gives the starting slot of the arc <code>P.graph.perm a</code>. After a positive smaller number of applications, the result is not the starting slot of any arc. Each link component c has a chosen slot, and the label of the top row at that slot names the component c. Chosen slots of different components lie in different cycles of the strand permutation. Every slot is either reached from the starting slot of some arc in fewer steps than its number of turns, or lies in the cycle of the chosen slot of some component.</p><p>Link and framing. There is a link with m components in Euclidean 3-space. For a component c, let r be the minimal period of its chosen slot under the strand permutation. At each real parameter s, the component c is at the point of space at the angle r s over the drawn point, at that angle, of the strand from the chosen slot. There is a tube around the corresponding link in the 3-sphere. For each c, the linking number of the two curves of <code>tube.corePair c</code> is the diagonal entry of the linking matrix of the word at the component of the chosen slot of c.</p><p>Surgery map. There is a function from the unit sphere in Euclidean 4-space to the manifold <code>P.bare.W</code>. It satisfies <code>Manifold3.IsSurgeryMap</code> for the orientation <code>Manifold.sphereOrientation 3</code> of the sphere, the tube, the parameters 0 and 1, and the orientation of <code>P.bare</code>. On <code>box</code>, each coupon map of the graph of P is the drawn coupon followed by inverse stereographic projection and the surgery map. The same holds for each arc map and the drawn arc with its starting slot and number of turns.</p><p>Map to X. There are a continuous map <code>viewed</code> from the complement of the support of the graph to X and a homotopy from the map of P to <code>viewed</code>. Below, the image of a point of space means its image under inverse stereographic projection followed by the surgery map. If a point of space has third coordinate at least 1 and its image lies in the complement of the support, then <code>viewed</code> sends that image to x. For each slot i there are a loop p at x and a label a, where a is the entry of the top row at i. The loop p lies along <code>viewed</code>, in the sense of <code>LiesAlong</code>, over the image of the loop <code>slotLoop i</code> drawn at the angle π/2. The isomorphism φ sends the class of p to the <code>strandDegree</code> of a.</p><p>Shifts. For each coupon c there is a path p from x to the value of <code>viewed</code> at the base point of c. It lies along <code>viewed</code> over the image of a straight segment on the page at the angle 0. The real part on this segment is constantly f - 3/8 + (z - 1/4)/2, where f is the first slot of c and z is its size, and the imaginary part runs from -1 to -1/8. Follow p by the reverse of the track of the base point under the homotopy, and then by the reverse of the coupon track of c in the colouring of P. The isomorphism φ sends the class of the resulting loop to <code>shift c</code>.</p></details></section><section id="FieldTheoryResults.SurgeryHQFT.SurgeryPresentation.value"><h2>value of a surgery presentation</h2><p class="lean">definition <code>FieldTheoryResults.SurgeryHQFT.SurgeryPresentation.value</code></p><p>The value <code>Δ<sup>(-m-1)</sup> ∑<sub>λ</sub> (∏ dim λ(c)) F(Ω<sub>λ</sub>)</code> of a presentation with <code>m</code> link components, over the colourings of the components by the representatives <code>R</code> of their degrees.</p><dl><dt>See more</dt><dd><a href="../s/turaev-virelizier-3-dimensional-homotopy.html">Turaev, Virelizier (2019)</a> p.28</dd><dt>Convention</dt><dd>the anomaly free formula; <code>D</code> stands for the canonical rank <code>Δ</code>.</dd></dl><pre><code>def value (D : k) (N : G → ℕ) (R : ∀ a, Fin (N a) → C)
+    (hR : ∀ a i, S.grading.component a (R a i)) : k :=
+  D ^ (-(Q.components : ℤ) - 1) * ∑ l : ∀ c, Fin (N (Q.linkDegree c)),
+    (∏ c, PivotalCategoryB.scalarDim k (R _ (l c))) *
+      couponBraidTrace S (Q.drawnColour N R l) P.drawnInputs P.drawnOutputs Q.shift
+        (Q.drawnHom N R l) (Sum.elim P.colouring.degree Q.linkDegree)
+        (fun a =&gt; match a with
+          | .inl a =&gt; P.colouring.colour_mem a
+          | .inr c =&gt; hR _ (l c))
+        Q.word Q.segments Q.row_eq</code></pre><details><summary>In English</summary><p>Let Q be a surgery presentation of a filling P, with m link components, in the setting of <code>SurgeryPresentation</code>. Assume also that C is right rigid and has a pivotal structure <code>PivotalCategoryB</code>. Let D be an element of the field k. For each a in G, let N a be a natural number and let R a i, for i in <code>Fin (N a)</code>, be objects of C that lie in the component a of the grading of S. The value is an element of k. It is D to the power -m - 1 times a sum over all choices l of an index l c in <code>Fin (N (Q.linkDegree c))</code> for each link component c. The term of l is a product of two factors. The first factor is the product over all c of the scalar dimensions of the objects R (Q.linkDegree c) (l c). The second factor is the <code>couponBraidTrace</code> of the braid word and segments of Q, with the shifts and degrees of Q. In this trace the arcs have their colours in the colouring of P, each link component c has the colour R (Q.linkDegree c) (l c), and the coupons carry the morphisms of the colouring of P, transported along equalities of objects. The definition does not require D to be nonzero or to be a rank of C, and it does not require the objects R a i to be simple or to represent all simple objects.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.StatementNotions.SignedStepMap</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.StatementNotions.SignedStepMap</h1><p class="quiet">1 declaration. <a href="../../library/Canon/StatementNotions/SignedStepMap.lean">Lean file</a></p><section id="StatementNotions.IsSignedStepMap"><h2>Integral Floer isomorphism of a single move between Heegaard pairs</h2><p class="lean">definition <code>StatementNotions.IsSignedStepMap</code></p><p>The isomorphism <code>e</code> of Floer groups of flavour <code>f</code> over the integers is <i>that of a step</i>, a single move from the Heegaard pair at the vertex <code>n</code> to the one at <code>n&#x27;</code>, for the systems of orientations <code>o</code> and <code>o&#x27;</code> that correspond under the move.  The moves and their isomorphisms are:</p><ul><li>with the pair fixed, a change from <code>o</code> to an equivalent system, which differs from it by signs <code>ε</code> at the generators, with <code>x ↦ ε x x</code>; so the negative of the identity is one;</li><li>a diffeomorphism isotopic to the identity, with the matching of generators;</li><li>with the embedded diagram fixed, another complex structure and another path of almost complex structures, with a map of this change;</li><li>isotopies and handleslides of the upper or of the lower circles, with the signed count of triangles for one regular choice of the data;</li><li>a stabilisation of a strongly admissible diagram with a long neck, with <code>x ↦ x × c</code> for the stretched path, followed by the change from this path to the given one.</li></ul><p>A move made backwards, as a destabilisation, has the inverse isomorphism.</p><dl><dt>See more</dt><dd><a href="../s/jtz-naturality-mapping-class.html">Juhász, Thurston, Zemke (2012)</a> p.98; <a href="../s/ozsvath-szabo-holomorphic-disks.html">Ozsváth, Szabó (2001)</a> p.66; <a href="../s/ozsvath-szabo-holomorphic-disks.html">Ozsváth, Szabó (2001)</a> p.92</dd><dt>Convention</dt><dd>every flavour; besides the moves of the passages, changes to equivalent systems of orientations, diffeomorphisms isotopic to the identity and inverses are steps; a stabilisation ends with the change from the stretched path to that at <code>n&#x27;</code>; that composites depend on their ends up to sign is a theorem.</dd></dl><details><summary>Lean code <span class="count">53 lines</span></summary><pre><code>inductive IsSignedStepMap : ∀ (n n' : FloerVertex X f s) (o : n.diagram.Orientations)
+    (o' : n'.diagram.Orientations), (integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o') → Prop
+  /-- A change to an equivalent system of orientations. -/
+  | signs {n : FloerVertex X f s} {o o' : n.diagram.Orientations} (ε : n.diagram.Generator → ℤˣ)
+      (hε : DifferBySigns o o' (n.diagram.spinGenerators s) ε)
+      (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n o')
+      (he : IsInducedBySignedRelation (fun x y =&gt; x = y) ε o o' f n.path n.path
+        (n.diagram.spinGenerators s) (n.diagram.spinGenerators s) e.toLinearMap) :
+      IsSignedStepMap n n o o' e
+  /-- A diffeomorphism isotopic to the identity. -/
+  | diffeomorphism {n n' : FloerVertex X f s} {o : n.diagram.Orientations}
+      {o' : n'.diagram.Orientations} (d : BasedDiffeomorphism X X) (hd : d.IsIsotopicToId)
+      (h : n.diagram.Surface ≃ₜ n'.diagram.Surface)
+      (hh : IsTransport d.toDiffeomorph n.diagram n.path n'.diagram n'.path h)
+      (Φ : n.diagram.SymProduct ≃ₘ^∞⟮𝓘(ℝ, Fin (n.diagram.genus + 1 - 1) → ℂ),
+        𝓘(ℝ, Fin (n'.diagram.genus + 1 - 1) → ℂ)⟯ n'.diagram.SymProduct)
+      (hΦ : ∀ x, Carries h x (Φ x)) (ho : IsImageOrientation Φ n.path n'.path o o')
+      (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o')
+      (he : IsInducedBySignedRelation (Carries h) 1 o o' f n.path n'.path
+        (n.diagram.spinGenerators s) (n'.diagram.spinGenerators s) e.toLinearMap) :
+      IsSignedStepMap n n' o o' e
+  /-- A change of the complex structure of the surface and of the path. -/
+  | perturbation {n n' : FloerVertex X f s} {o : n.diagram.Orientations}
+      {o' : n'.diagram.Orientations} (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o')
+      (he : IsSignedPerturbation o o' e) : IsSignedStepMap n n' o o' e
+  /-- Isotopies and handleslides of the upper circles. -/
+  | upper {n n' : FloerVertex X f s} {o : n.diagram.Orientations} {o' : n'.diagram.Orientations}
+      (σ : UpperTriangleStep f s n.diagram n.path n'.diagram n'.path)
+      (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o')
+      (he : IsSignedUpperMap σ o o' e.toLinearMap) : IsSignedStepMap n n' o o' e
+  /-- Isotopies and handleslides of the lower circles. -/
+  | lower {n n' : FloerVertex X f s} {o : n.diagram.Orientations} {o' : n'.diagram.Orientations}
+      (σ : LowerTriangleStep f s n.diagram n.path n'.diagram n'.path)
+      (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o')
+      (he : IsSignedLowerMap σ o o' e.toLinearMap) : IsSignedStepMap n n' o o' e
+  /-- A stabilisation with a long neck. -/
+  | stabilisation {n n' : FloerVertex X f s} {o : n.diagram.Orientations}
+      {o' : n'.diagram.Orientations} (K : StabilisationDatum n.diagram n.path)
+      (hs : n.diagram.IsAdmissibleFor Flavour.minus s) (hK : K.IsGeneralPosition s) (ε : ℝ)
+      (J' : n'.diagram.StructurePath) (stretched : IsStretchedStabilisation K ε n'.diagram J')
+      (long : IsLongNeck K ε s J')
+      (m : n.diagram.integralHomology o n.path f (n.diagram.spinGenerators s) →ₗ[ℤ[X]]
+        n'.diagram.integralHomology o' J' f (n'.diagram.spinGenerators s))
+      (hm : IsSignedStabilisationMap K ε J' o o' m)
+      (c : n'.diagram.integralHomology o' J' f (n'.diagram.spinGenerators s) →ₗ[ℤ[X]]
+        n'.diagram.integralHomology o' n'.path f (n'.diagram.spinGenerators s))
+      (hc : IsSignedStripCount o' J' n'.path c)
+      (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o') (he : e.toLinearMap = c ∘ₗ m) :
+      IsSignedStepMap n n' o o' e
+  /-- A move made backwards. -/
+  | symm {n n' : FloerVertex X f s} {o : n.diagram.Orientations} {o' : n'.diagram.Orientations}
+      (e : integralGroup n o ≃ₗ[ℤ[X]] integralGroup n' o') (h : IsSignedStepMap n n' o o' e) :
+      IsSignedStepMap n' n o' o e.symm</code></pre></details><details><summary>In English</summary><p>Fix a based three-manifold X (<code>BasedThreeManifold</code>), a flavour f (<code>Flavour</code>) and a vector field class s (<a href="../d/Canon.EulerStructure.VectorFieldClass.html#Manifold.VectorFieldClass"><code>Manifold.VectorFieldClass</code></a>). Take vertices n, n' (<code>FloerVertex</code>), orientation systems o, o' on their diagrams (<code>AnalyticDiagram.Orientations</code>), and a ℤ[X]-linear isomorphism e from <code>integralGroup</code> n o to <code>integralGroup</code> n' o'. The predicate on e is generated by exactly these cases.</p><ul><li class="n">(1) n = n'. The systems differ by signs ε on the generators for s (<code>StatementNotions.DifferBySigns</code>), and e is induced by equality of generators with signs ε (<code>IsInducedBySignedRelation</code>).</li></ul><ul><li class="n">(2) A based self-diffeomorphism of X, isotopic to the identity (<code>BasedDiffeomorphism.IsIsotopicToId</code>), transports diagram and path through a surface homeomorphism h (<code>IsTransport</code>). A smooth diffeomorphism of symmetric products follows h (<code>Carries</code>) and takes o to o' (<code>IsImageOrientation</code>). Then e is induced by matching generators, with all signs 1.</li></ul><ul><li class="n">(3) e satisfies <code>IsSignedPerturbation</code>.</li></ul><ul><li class="n">(4) e is a signed map of an upper triangle step (<code>UpperTriangleStep</code>, <code>IsSignedUpperMap</code>).</li></ul><ul><li class="n">(5) The same for a lower step (<code>LowerTriangleStep</code>, <code>IsSignedLowerMap</code>).</li></ul><ul><li class="n">(6) The diagram of n is admissible for <code>Flavour.minus</code> and s (<code>AnalyticDiagram.IsAdmissibleFor</code>), whatever f is. A <code>StabilisationDatum</code> in general position (<code>StabilisationDatum.IsGeneralPosition</code>) gives the diagram of n' with a stretched path J' (<code>AnalyticDiagram.StructurePath</code>, <code>IsStretchedStabilisation</code>) and long neck (<code>IsLongNeck</code>). Then e = c ∘ m. Here m is a signed stabilisation map (<code>IsSignedStabilisationMap</code>) into the homology for J' (<code>AnalyticDiagram.integralHomology</code>). The map c is a signed strip count from J' to the path of n' (<code>IsSignedStripCount</code>).</li></ul><ul><li class="n">(7) e is the inverse of an isomorphism already satisfying the predicate.</li></ul><p>There is no closure under composition. Neither uniqueness of e nor independence of choices is asserted. Case (1) allows minus the identity. Apart from <code>StatementNotions.DifferBySigns</code>, the file does not show the outer namespaces of the project's names, so they are given as visible.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

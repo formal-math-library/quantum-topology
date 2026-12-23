@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.Knot.Tangle.MorseBead</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.Knot.Tangle.MorseBead</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Topology/Knot/Tangle/MorseBead.lean">Lean file</a></p><section id="FramedTangle.morseBeadOnWire"><h2>An explicit framed "bead on a wire" tangle: a small tilted loop around a vertical strand.</h2><p class="lean">definition <code>FramedTangle.morseBeadOnWire</code></p><details><summary>Lean code <span class="count">128 lines</span></summary><pre><code>noncomputable def FramedTangle.morseBeadOnWire : FramedTangle TangleSkeleton.beadOnWire where
+  width := 2
+  height := 1
+  width_pos := two_pos
+  height_pos := one_pos
+  circ _ z := !₂[1 + (z : ℂ).re / 2, (z : ℂ).im / 2, 1 / 2 + (z : ℂ).re / 4]
+  arc _ s := !₂[1, 0, s]
+  circ_contDiff _ := by
+    simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    exact contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+  arc_contDiff _ := contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+  circ_deriv_ne_zero _ t h := by
+    have hc : ContDiff ℝ ∞ fun t =&gt; !₂[1 + cos t / 2, sin t / 2, 1 / 2 + cos t / 4] :=
+      contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+    simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im] at h
+    have d0 := (PiLp.hasFDerivAt_apply 2 _ (0 : Fin 3)).comp_hasDerivAt t
+      ((hc.differentiable (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) t).hasDerivAt
+    have d1 := (PiLp.hasFDerivAt_apply 2 _ (1 : Fin 3)).comp_hasDerivAt t
+      ((hc.differentiable (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) t).hasDerivAt
+    rw [h, map_zero] at d0 d1
+    have e0 := (((hasDerivAt_cos t).div_const 2).const_add 1).unique d0
+    have e1 := ((hasDerivAt_sin t).div_const 2).unique d1
+    nlinarith [sin_sq_add_cos_sq t]
+  arc_deriv_ne_zero _ s _ h := by
+    have hc : ContDiff ℝ ∞ fun s : ℝ =&gt; !₂[(1 : ℝ), 0, s] :=
+      contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+    have d := (PiLp.hasFDerivAt_apply 2 _ (2 : Fin 3)).comp_hasDerivAt s
+      ((hc.differentiable (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) s).hasDerivAt
+    rw [h, map_zero] at d
+    exact one_ne_zero ((hasDerivAt_id s).unique d)
+  injective := by
+    rintro (⟨i, z⟩ | ⟨j, s, hs⟩) (⟨i', z'⟩ | ⟨j', s', hs'⟩) h &lt;;&gt;
+      simp only [Sum.elim_inl, Sum.elim_inr] at h &lt;;&gt;
+      have h0 := congrArg (· 0) h &lt;;&gt; have h1 := congrArg (· 1) h &lt;;&gt;
+      have h2 := congrArg (· 2) h &lt;;&gt;
+      simp only [Fin.isValue, one_div, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        add_right_inj, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, div_left_inj', add_eq_left,
+        div_eq_zero_iff, or_false, left_eq_add] at h0 h1 h2
+    · obtain rfl : i = i' := Subsingleton.elim (α := Fin 1) i i'
+      rw [Circle.ext (Complex.ext h0 h1)]
+    · exact absurd (Complex.ext (by simp only [Complex.zero_re]; linarith)
+        (by simp only [Complex.zero_im]; linarith)) z.coe_ne_zero
+    · exact absurd (Complex.ext (by simp only [Complex.zero_re]; linarith)
+        (by simp only [Complex.zero_im]; linarith)) z'.coe_ne_zero
+    · obtain rfl : j = j' := Subsingleton.elim (α := Fin 1) j j'
+      subst h2; rfl
+  topX _ := 1
+  bottomX _ := 1
+  topX_strictMono a b h :=
+    absurd h (by rw [Subsingleton.elim (α := Fin 1) a b]; exact lt_irrefl _)
+  bottomX_strictMono a b h :=
+    absurd h (by rw [Subsingleton.elim (α := Fin 1) a b]; exact lt_irrefl _)
+  topX_mem _ := ⟨one_pos, one_lt_two⟩
+  bottomX_mem _ := ⟨one_pos, one_lt_two⟩
+  arc_end j b := by cases b &lt;;&gt; rfl
+  circ_mem _ z := by
+    have hr := abs_le.1 ((Complex.abs_re_le_norm z).trans_eq (Circle.norm_coe z))
+    have hi := abs_le.1 ((Complex.abs_im_le_norm z).trans_eq (Circle.norm_coe z))
+    simp only [tangleBoxInterior, mem_setOf_eq, mem_Ioo, PiLp.toLp_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ &lt;;&gt; linarith [hr.1, hr.2, hi.1, hi.2]
+  arc_mem _ s hs := by
+    simp only [tangleBoxInterior, mem_setOf_eq, mem_Ioo, PiLp.toLp_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+    exact ⟨⟨one_pos, one_lt_two⟩, ⟨neg_one_lt_zero, one_pos⟩, hs⟩
+  circFrame _ z := !₂[(z : ℂ).re, (z : ℂ).im, 0]
+  arcFrame _ _ := !₂[0, 1, 0]
+  circFrame_contDiff _ := by
+    simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    exact contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+  arcFrame_contDiff _ := contDiff_const
+  circFrame_ne _ t c h := by
+    have hc : ContDiff ℝ ∞ fun t =&gt; !₂[1 + cos t / 2, sin t / 2, 1 / 2 + cos t / 4] :=
+      contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+    simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im] at h
+    have d0 := (PiLp.hasFDerivAt_apply 2 _ (0 : Fin 3)).comp_hasDerivAt t
+      ((hc.differentiable (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) t).hasDerivAt
+    have d1 := (PiLp.hasFDerivAt_apply 2 _ (1 : Fin 3)).comp_hasDerivAt t
+      ((hc.differentiable (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) t).hasDerivAt
+    have e0 := (((hasDerivAt_cos t).div_const 2).const_add 1).unique d0
+    have e1 := ((hasDerivAt_sin t).div_const 2).unique d1
+    have h0 : cos t =
+        c * deriv (fun t =&gt; !₂[1 + cos t / 2, sin t / 2, 1 / 2 + cos t / 4]) t 0 := by
+      simpa only [Fin.isValue, Matrix.cons_val_zero, PiLp.smul_apply, smul_eq_mul] using
+        congrArg (· 0) h
+    have h1 : sin t =
+        c * deriv (fun t =&gt; !₂[1 + cos t / 2, sin t / 2, 1 / 2 + cos t / 4]) t 1 := by
+      simpa only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, PiLp.smul_apply,
+        smul_eq_mul] using congrArg (· 1) h
+    rw [PiLp.proj_apply] at e0 e1; rw [← e0] at h0; rw [← e1] at h1
+    have h2 : cos t * cos t + sin t * sin t = 0 := by linear_combination cos t * h0 + sin t * h1
+    nlinarith [sin_sq_add_cos_sq t]
+  arcFrame_ne _ s _ c h := by
+    have hc : ContDiff ℝ ∞ fun s : ℝ =&gt; !₂[(1 : ℝ), 0, s] :=
+      contDiff_euclidean.2 fun i =&gt; by
+      fin_cases i &lt;;&gt; simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] &lt;;&gt;
+        fun_prop
+    have d := (PiLp.hasFDerivAt_apply 2 _ (2 : Fin 3)).comp_hasDerivAt s
+      ((hc.differentiable (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) s).hasDerivAt
+    have d2 : deriv (fun s : ℝ =&gt; !₂[(1 : ℝ), 0, s]) s 2 = 1 :=
+      ((hasDerivAt_id s).unique d).symm
+    have h2 : (0 : ℝ) = c * deriv (fun s : ℝ =&gt; !₂[(1 : ℝ), 0, s]) s 2 := by
+      simpa only [Fin.isValue, zero_eq_mul, Matrix.cons_val, PiLp.smul_apply, smul_eq_mul] using
+        congrArg (· 2) h
+    have h1 : (1 : ℝ) = c * deriv (fun s : ℝ =&gt; !₂[(1 : ℝ), 0, s]) s 1 := by
+      simpa only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, PiLp.smul_apply,
+        smul_eq_mul] using congrArg (· 1) h
+    rw [d2, mul_one] at h2; rw [← h2, zero_mul] at h1; exact one_ne_zero h1
+  arcFrame_end _ _ := rfl</code></pre></details><details><summary>In English</summary><p>This is a noncomputable definition with no arguments and no hypotheses. It is a specific element of <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#FramedTangle"><code>FramedTangle</code></a> over the skeleton beadOnWire, that is, a term of <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#FramedTangle"><code>FramedTangle</code></a>(beadOnWire).</p><p>The helper beadOnWire is the <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton"><code>TangleSkeleton</code></a> obtained by applying <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.withCircles"><code>TangleSkeleton.withCircles</code></a> with the number 1 to <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.twist"><code>TangleSkeleton.twist</code></a> 1. The proofs in the source treat each index set as Fin 1: the circles, the arcs, the top endpoints and the bottom endpoints. So the skeleton has one circle component, one arc, one top endpoint and one bottom endpoint. That reading comes from the proofs, not from any unfolding of <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.twist"><code>TangleSkeleton.twist</code></a> or <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#TangleSkeleton.withCircles"><code>TangleSkeleton.withCircles</code></a>.</p><p>Notation. A point written ⟨a, b, c⟩ below is the vector (a, b, c) placed in Euclidean 3-space <code>EuclideanSpace</code> ℝ (Fin 3), with the usual L² structure. Coordinates are indexed 0, 1, 2, and we call them x, y, z. A point w of <code>Circle</code> is a unit complex number. Re w and Im w are the real and imaginary parts of w viewed in ℂ.</p><p>Underlying <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#Tangle"><code>Tangle</code></a> data:</p><ul><li>width = 2 and height = 1. The required facts 0 &lt; width and 0 &lt; height hold.</li><li>The circle map sends each circle index and each unit complex number w to ⟨1 + Re w / 2, Im w / 2, 1/2 + Re w / 4⟩. This is a closed curve centred at (1, 0, 1/2). It lies in a tilted plane spanned by (1/2, 0, 1/4) and (0, 1/2, 0). It is an ellipse with semi-axes √5/4 and 1/2, not a round circle.</li></ul><ul><li>The arc map sends each arc index and each real s to ⟨1, 0, s⟩. This is the vertical line x = 1, y = 0. It is defined for all real s, but only s in [0, 1] matters for the laws.</li></ul><ul><li>topX sends the top endpoint to 1. bottomX sends the bottom endpoint to 1.</li></ul><p>The <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#Tangle"><code>Tangle</code></a> laws that the definition proves, for these data:</p><ul><li>For the circle, t ↦ circ(exp(i t)) is C<sup>∞</sup> on ℝ. Here exp(i t) is <code>Circle.exp</code> t. The arc map s ↦ ⟨1, 0, s⟩ is C<sup>∞</sup> on ℝ.</li></ul><ul><li>The derivative in t of circ(exp(i t)) is never zero, for every real t. The derivative of the arc map is nonzero at every s in the closed interval [0, 1].</li></ul><ul><li>Injectivity holds on the disjoint union of two sets: pairs (circle index, unit complex number), and pairs (arc index, s in the unit interval [0, 1]). The map sends such a pair to the corresponding point. The circle part never meets the line x = 1, y = 0, since that would need Re w = Im w = 0.</li></ul><ul><li>topX and bottomX are strictly monotone. This is trivial on a one-element index set.</li><li>Each topX and bottomX value lies in the open interval (0, width) = (0, 2).</li><li>The endpoint condition holds. For each arc j and boolean b, evaluate the arc at 1 if b is true and at 0 if b is false. The result equals ⟨topX k, 0, height⟩ = ⟨1, 0, 1⟩ when the skeleton's endpoint bijection sends (j, b) to top endpoint k. It equals ⟨bottomX k, 0, 0⟩ = ⟨1, 0, 0⟩ when the bijection sends (j, b) to bottom endpoint k. The proof checks this by direct computation in both cases of b. So in this skeleton (j, true) goes to the top endpoint and (j, false) to the bottom endpoint.</li></ul><ul><li>Every circle point lies in the set tangleBoxInterior(width, height). Every arc point with s in the open interval (0, 1) lies there too. The proofs unfold this set to three conditions: the x-coordinate in (0, width), the y-coordinate in (−1, 1), and the z-coordinate in (0, height).</li></ul><p>Frame data of the <a href="../d/Canon.Topology.Knot.Tangle.Basic.html#FramedTangle"><code>FramedTangle</code></a>:</p><ul><li>circFrame sends each circle index and unit complex number w to ⟨Re w, Im w, 0⟩. This is the horizontal radial direction.</li></ul><ul><li>arcFrame sends each arc index and each real s to the constant vector ⟨0, 1, 0⟩.</li></ul><p>Frame laws proved:</p><ul><li>t ↦ circFrame(exp(i t)) is C<sup>∞</sup>. The arc frame is C<sup>∞</sup> because it is constant.</li><li>For every real t and every real c, circFrame(exp(i t)) ≠ c times the derivative at t of circ(exp(i t)).</li></ul><ul><li>For every s in [0, 1] and every real c, arcFrame(s) ≠ c times the derivative of the arc at</li><li class="n">s. The case c = 0 is included in both laws, so each frame vector is nonzero.</li></ul><ul><li>At both arc ends, s = 1 when b is true and s = 0 when b is false, the arc frame equals ⟨0, 1, 0⟩.</li></ul><p>What a reader might expect but the Lean does not require or state:</p><ul><li>Nothing asserts that the loop is linked with the strand, or states any linking number. The strand does pass through the loop's centre (1, 0, 1/2).</li></ul><ul><li>Nothing asserts any Morse or height-function property, despite the name.</li><li>The loop is not required to be a round circle, and it is not one.</li><li>The frames are only required to be nowhere parallel to the tangent, not orthogonal to it. The chosen frames do happen to be orthogonal.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

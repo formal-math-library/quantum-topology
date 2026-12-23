@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CobordismLurie.StandardEquivariant</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CobordismLurie.StandardEquivariant</h1><p class="quiet">4 declarations. <a href="../../library/Canon/CobordismLurie/StandardEquivariant.lean">Lean file</a></p><section id="CobordismLurie.stdSingularGroup"><h2>Singular simplicial set of a topological group as a group object</h2><p class="lean">definition <code>CobordismLurie.stdSingularGroup</code></p><p>The structure of a group object of simplicial sets on the singular complex of a topological group <code>G</code>: singular simplices of one dimension are multiplied and inverted pointwise on the standard simplex, and the unit is the constant simplex at <code>1</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><details><summary>Lean code <span class="count">36 lines</span></summary><pre><code>@[reducible]
+noncomputable def stdSingularGroup (G : Type u) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : GrpObj (TopCat.toSSet.obj (TopCat.of G)) where
+  one :=
+    { app := fun n =&gt; ↾fun _ =&gt; singularSimplex (ContinuousMap.const _ (1 : G))
+      naturality := fun n m θ =&gt; by
+        ext x
+        exact singularSimplex_ext fun _ =&gt; rfl }
+  mul :=
+    { app := fun n =&gt; ↾fun p =&gt; singularSimplex
+        ((TopCat.of G).toSSetObjEquiv n p.1 * (TopCat.of G).toSSetObjEquiv n p.2 :
+          C(stdSimplex ℝ (Fin (n.unop.len + 1)), G))
+      naturality := fun n m θ =&gt; by
+        ext p
+        exact singularSimplex_ext fun _ =&gt; rfl }
+  one_mul := by
+    ext n p
+    exact singularSimplex_ext fun _ =&gt; one_mul _
+  mul_one := by
+    ext n p
+    exact singularSimplex_ext fun _ =&gt; mul_one _
+  mul_assoc := by
+    ext n p
+    exact singularSimplex_ext fun _ =&gt; mul_assoc _ _ _
+  inv :=
+    { app := fun n =&gt; ↾fun σ =&gt; singularSimplex
+        (((TopCat.of G).toSSetObjEquiv n σ : C(stdSimplex ℝ (Fin (n.unop.len + 1)), G))⁻¹)
+      naturality := fun n m θ =&gt; by
+        ext p
+        exact singularSimplex_ext fun _ =&gt; rfl }
+  left_inv := by
+    ext n σ
+    exact singularSimplex_ext fun _ =&gt; inv_mul_cancel _
+  right_inv := by
+    ext n σ
+    exact singularSimplex_ext fun _ =&gt; mul_inv_cancel _</code></pre></details><details><summary>In English</summary><p>Arguments: a type G in universe u. Instance arguments: a group structure, a topology, and the assumption that G is a topological group. What is defined. A group-object structure on Sing(G) in the monoidal category of simplicial sets with the cartesian (levelwise product) monoidal structure. Sing is as in the entry for stdSingularAction: n-simplices correspond to continuous maps Δ<sup>n</sup> → G, where Δ<sup>n</sup> = {t ∈ ℝ<sup>n+1</sup> : t<sub>i</sub> ≥ 0, Σ t<sub>i</sub> = 1}. Fields: - Unit: a map from the monoidal unit (the terminal simplicial set, one simplex in each degree) to Sing(G). In degree n it sends the unique simplex to the constant map Δ<sup>n</sup> → G with value 1.</p><ul><li>Multiplication: a map Sing(G) ⊗ Sing(G) → Sing(G). In degree n it sends a pair (σ, τ) to the pointwise product t ↦ σ(t)·τ(t).</li><li>Inverse: a map Sing(G) → Sing(G). In degree n it sends σ to the pointwise inverse t ↦ σ(t)⁻¹.</li></ul><p>Each of these three maps is proved natural. Laws, each proved pointwise from the group laws of G: - left unit and right unit: the unit followed by multiplication is the identity, up to the unitors;</p><ul><li>associativity of multiplication, up to the associator; - left and right inverse: multiplying by the inverse on the appropriate side equals the composite of the map to the terminal object with the unit.</li></ul><p>The definition is marked reducible. It is a definition, not an instance. Not required: no commutativity, and no separation axioms on G.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CobordismLurie.StandardEquivariant.html#CobordismLurie.stdSingularEquivariantMap">Comparison map from the simplicial set of continuous equivariant maps to the equivariant internal hom of singular complexes</a> <code>CobordismLurie.stdSingularEquivariantMap</code></li></ul></details></section><section id="CobordismLurie.stdSingularAction"><h2>Induced action of the singular simplicial group Sing(G) on Sing(Y)</h2><p class="lean">definition <code>CobordismLurie.stdSingularAction</code></p><p>The action of the singular simplicial group of a topological group <code>G</code> on the singular complex of a space <code>Y</code> with a continuous action of <code>G</code>: at each point <code>t</code> of the standard simplex a simplex <code>g</code> sends a simplex <code>σ</code> to <code>g t • σ t</code>.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><pre><code>@[reducible]
+noncomputable def stdSingularAction (G Y : Type u) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [TopologicalSpace Y] [MulAction G Y] [ContinuousSMul G Y] :
+    ModObj (TopCat.toSSet.obj (TopCat.of G)) (TopCat.toSSet.obj (TopCat.of Y)) where
+  smul :=
+    { app := fun n =&gt; ↾fun p =&gt; singularSimplex
+        ⟨fun t =&gt; ((TopCat.of G).toSSetObjEquiv n p.1 t : G) •
+            ((TopCat.of Y).toSSetObjEquiv n p.2 t : Y),
+          ((TopCat.of G).toSSetObjEquiv n p.1).continuous.smul
+            ((TopCat.of Y).toSSetObjEquiv n p.2).continuous⟩
+      naturality := fun n m θ =&gt; by
+        ext p
+        exact singularSimplex_ext fun _ =&gt; rfl }
+  one_smul := by
+    ext n p
+    exact singularSimplex_ext fun _ =&gt; one_smul G _
+  mul_smul := by
+    ext n p
+    exact singularSimplex_ext fun _ =&gt; mul_smul (α := G) _ _ _</code></pre><details><summary>In English</summary><p>Arguments: a universe level u and types G, Y in universe u. Instance arguments: a group structure on G, a topology on G, the assumption that G is a topological group (multiplication and inversion continuous), a topology on Y, a multiplicative action of G on Y (so 1•y = y and (gh)•y = g•(h•y)), and continuity of the action map G × Y → Y. Notation. For a topological space X, Sing(X) is the image of X under Mathlib's singular-simplicial-set functor from topological spaces to simplicial sets. Its n-simplices correspond bijectively to continuous maps Δ<sup>n</sup> → X. Here Δ<sup>n</sup> is the standard topological simplex {t ∈ ℝ<sup>n+1</sup> : t<sub>i</sub> ≥ 0, Σ t<sub>i</sub> = 1}, indexed by i = 0,…,n, with the subspace topology. The helper "singularSimplex" is the inverse of this bijection: it sends a continuous map Δ<sup>n</sup> → X to the corresponding n-simplex. What is defined. A module-object structure (a left action object) of the monoid object Sing(G) on the object Sing(Y), in the monoidal category of simplicial sets. The monoid-object structure on Sing(G) is an instance argument that the printed type does not show. The proofs below only use pointwise group laws in G, which fits the pointwise structure of <code>stdSingularGroup</code>. The monoidal product of simplicial sets used here is the levelwise cartesian product: an n-simplex of Sing(G) ⊗ Sing(Y) is a pair (σ, τ) of an n-simplex of Sing(G) and an n-simplex of Sing(Y). Fields: - The action map Sing(G) ⊗ Sing(Y) → Sing(Y). In degree n it sends (σ, τ) to the singular simplex t ↦ σ(t) • τ(t) for t ∈ Δ<sup>n</sup>. Here σ and τ are read as continuous maps Δ<sup>n</sup> → G and Δ<sup>n</sup> → Y. This map is continuous because the action is jointly continuous. Naturality in n is proved.</p><ul><li>Law one_smul: the unit of Sing(G), tensored with the identity of Sing(Y) and followed by the action, agrees with the left unitor.</li><li>Law mul_smul: the two ways of acting, multiplying in Sing(G) first or acting twice, agree up to the associator.</li></ul><p>Both laws hold because they hold pointwise in G. The definition is marked reducible. It is a definition, not an instance. Not required: no freeness or properness of the action, no Hausdorff or other condition on Y or G, and G and Y lie in the same universe.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CobordismLurie.StandardEquivariant.html#CobordismLurie.stdSingularEquivariantMap">Comparison map from the simplicial set of continuous equivariant maps to the equivariant internal hom of singular complexes</a> <code>CobordismLurie.stdSingularEquivariantMap</code></li></ul></details></section><section id="CobordismLurie.stdTopEquivariantHom"><h2>Simplicial set of continuous equivariant families of maps P → Y</h2><p class="lean">definition <code>CobordismLurie.stdTopEquivariantHom</code></p><p>The simplicial set <code>Hom_G(P, Y)</code> of continuous equivariant maps between two spaces with actions of a group <code>G</code>: an <code>l</code>-simplex is a continuous map <code>P × Δ<sup>l</sup> → Y</code>, on the standard simplex, that commutes with the action, <code>G</code> fixing the parameter; a simplicial operator acts by precomposition with the affine map of simplices that it induces.</p><dl><dt>See more</dt><dd><a href="../s/lurie-classification-tft-cobordism-hypothesis.html">Lurie (2009)</a> p.46</dd><dt>Convention</dt><dd>the space of equivariant maps is taken as the simplicial set of maps out of the products with simplices; only equivariance and continuity are required, so any action will do.</dd></dl><pre><code>noncomputable def stdTopEquivariantHom (G P Y : Type u) [TopologicalSpace P] [TopologicalSpace Y]
+    [SMul G P] [SMul G Y] : SSet.{u} where
+  obj n := {f : C(P × stdSimplex ℝ (Fin (n.unop.len + 1)), Y) //
+    ∀ (g : G) (p : P) (t : stdSimplex ℝ (Fin (n.unop.len + 1))), f (g • p, t) = g • f (p, t)}
+  map θ := ↾fun f =&gt;
+    ⟨f.1.comp ((ContinuousMap.id P).prodMap (stdSimplexOperator θ.unop)),
+      fun g p t =&gt; f.2 g p (stdSimplexOperator θ.unop t)⟩
+  map_id n := by
+    apply ConcreteCategory.hom_ext
+    intro f
+    refine Subtype.ext (ContinuousMap.ext fun x =&gt; ?_)
+    exact congrArg (fun t =&gt; f.1 (x.1, t)) (stdSimplexOperator_id x.2)
+  map_comp {n m k} θ τ := by
+    apply ConcreteCategory.hom_ext
+    intro f
+    refine Subtype.ext (ContinuousMap.ext fun x =&gt; ?_)
+    exact congrArg (fun t =&gt; f.1 (x.1, t)) (stdSimplexOperator_comp τ.unop θ.unop x.2)</code></pre><details><summary>In English</summary><p>Arguments: types G, P, Y in a universe u. Instance arguments: a topology on P, a topology on Y, and bare scalar-multiplication operations G × P → P and G × Y → Y. No group structure on G, no action axioms, no topology on G and no continuity of the operations are assumed. What is defined. A simplicial set whose set of n-simplices is the set of continuous maps f : P × Δ<sup>n</sup> → Y satisfying f(g•p, t) = g•f(p, t) for all g ∈ G, p ∈ P and t ∈ Δ<sup>n</sup>. Here Δ<sup>n</sup> = {t ∈ ℝ<sup>n+1</sup> : t<sub>i</sub> ≥ 0, Σ t<sub>i</sub> = 1}, indexed by i = 0,…,n, with the subspace topology, and P × Δ<sup>n</sup> has the product topology. Simplicial operators. A simplicial operator is a morphism n → m of the opposite simplex category, that is, a monotone map θ : [m] → [n]. It sends f to the composite (p, s) ↦ f(p, θ<sub>*</sub>(s)) for s ∈ Δ<sup>m</sup>. Here θ<sub>*</sub> : Δ<sup>m</sup> → Δ<sup>n</sup> is given by (θ<sub>*</sub> s)<sub>j</sub> = Σ<sub>i : θ(i) = j</sub> s<sub>i</sub>. The composite is again equivariant. The functor laws (identity and composition) are proved. Not required: continuity in the G-variable, any topology on the mapping space (simplices are plain continuous maps), and that G acts by group actions at all.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.CobordismLurie.StandardEquivariant.html#CobordismLurie.stdSingularEquivariantMap">Comparison map from the simplicial set of continuous equivariant maps to the equivariant internal hom of singular complexes</a> <code>CobordismLurie.stdSingularEquivariantMap</code></li></ul></details></section><section id="CobordismLurie.stdSingularEquivariantMap"><h2>Comparison map from the simplicial set of continuous equivariant maps to the equivariant internal hom of singular complexes</h2><p class="lean">definition <code>CobordismLurie.stdSingularEquivariantMap</code></p><p>Passage to singular complexes, from the simplicial set of continuous equivariant maps to the simplicial set of maps of singular complexes that commute strictly with the singular simplicial group of <code>G</code>. A simplex <code>f : P × Δ<sup>l</sup> → Y</code> goes to the family that sends a simplicial operator <code>b</code> and a singular simplex <code>σ</code> of <code>P</code> to <code>t ↦ f (σ t, |b| t)</code>; in particular an equivariant map goes to composition with it.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd></dl><pre><code>noncomputable def stdSingularEquivariantMap (G P Y : Type u) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [TopologicalSpace P] [MulAction G P] [ContinuousSMul G P]
+    [TopologicalSpace Y] [MulAction G Y] [ContinuousSMul G Y] :
+    stdTopEquivariantHom G P Y ⟶
+      (equivariantHom (TopCat.toSSet.obj (TopCat.of G)) (TopCat.toSSet.obj (TopCat.of P))
+        (TopCat.toSSet.obj (TopCat.of Y))).toSSet where
+  app n := ↾fun f =&gt;
+    ⟨{ app := fun c b =&gt; ↾fun σ =&gt; singularSimplex
+        (f.1.comp (((TopCat.of P).toSSetObjEquiv c σ :
+          C(stdSimplex ℝ (Fin (c.unop.len + 1)), P)).prodMk (stdSimplexOperator b.unop)))
+       naturality := fun {c d} θ b =&gt; by
+        ext σ
+        refine singularSimplex_ext fun t =&gt; ?_
+        exact congrArg (fun s =&gt; f.1 ((TopCat.of P).toSSetObjEquiv c σ
+          (stdSimplexOperator θ.unop t), s)) (stdSimplexOperator_comp θ.unop b.unop t) },
+      fun c b g σ =&gt; singularSimplex_ext fun t =&gt; f.2 _ _ _⟩
+  naturality n m θ := by
+    ext f
+    refine Subtype.ext (Functor.HomObj.ext (funext fun c =&gt; funext fun b =&gt; ?_))
+    ext σ
+    refine singularSimplex_ext fun t =&gt; ?_
+    exact congrArg (fun s =&gt; f.1 ((TopCat.of P).toSSetObjEquiv c σ t, s))
+      (stdSimplexOperator_comp b.unop θ.unop t).symm</code></pre><details><summary>In English</summary><p>Arguments: types G, P, Y in a universe u. Instance arguments: a group structure on G, a topology on G, the assumption that G is a topological group, a topology on P, a multiplicative action of G on P that is continuous, a topology on Y, and a multiplicative action of G on Y that is continuous. What is defined. A morphism of simplicial sets from <a href="../d/Canon.CobordismLurie.StandardEquivariant.html#CobordismLurie.stdTopEquivariantHom"><code>CobordismLurie.stdTopEquivariantHom</code></a> G P Y to the simplicial set underlying the subcomplex <a href="../d/Canon.HigherCat.Equivariant.html#HigherCat.equivariantHom"><code>HigherCat.equivariantHom</code></a>(Sing G, Sing P, Sing Y) of the internal hom simplicial set from Sing P to Sing Y. Here Sing is the singular simplicial set functor and ⊗ is the cartesian product, as in the entry for stdSingularAction. The monoid structure on Sing G and the actions on Sing P and Sing Y that <a href="../d/Canon.HigherCat.Equivariant.html#HigherCat.equivariantHom"><code>HigherCat.equivariantHom</code></a> needs are instance arguments found by Lean and not shown. The available ones are those of <a href="../d/Canon.CobordismLurie.StandardEquivariant.html#CobordismLurie.stdSingularGroup"><code>CobordismLurie.stdSingularGroup</code></a> and <a href="../d/Canon.CobordismLurie.StandardEquivariant.html#CobordismLurie.stdSingularAction"><code>CobordismLurie.stdSingularAction</code></a>. Value in degree n. Take an n-simplex of the source: a continuous map f : P × Δ<sup>n</sup> → Y with f(g•p, t) = g•f(p, t). An n-simplex of the internal hom is described here as the following data, natural in c: - one datum for each c and each morphism b from n to c in the opposite simplex category, that is, a simplicial operator b' : [c] → [n];</p><ul><li>that datum is a function from the c-simplices of Sing P to the c-simplices of Sing Y. The function assigned to f sends a singular c-simplex σ : Δ<sup>c</sup> → P to the singular c-simplex t ↦ f(σ(t), b'<sub>*</sub>(t)). Here b'<sub>*</sub> : Δ<sup>c</sup> → Δ<sup>n</sup> is the affine map induced by b'. On coordinates it is (b'<sub>*</sub> t)<sub>j</sub> = Σ<sub>i : b'(i) = j</sub> t<sub>i</sub>; this is the helper stdSimplexOperator. Naturality in c is proved. Membership in the subcomplex <a href="../d/Canon.HigherCat.Equivariant.html#HigherCat.equivariantHom"><code>HigherCat.equivariantHom</code></a> is proved from the equivariance of f. Naturality of the whole map in n is proved. Not claimed: that this map is an isomorphism, injective, a weak equivalence, or has any other property.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

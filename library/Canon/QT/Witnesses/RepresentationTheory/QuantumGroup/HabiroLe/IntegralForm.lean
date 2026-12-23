@@ -1,0 +1,6 @@
+import Canon.RepresentationTheory.QuantumGroup.HabiroLe.IntegralForm
+import Canon.RepresentationTheory.QuantumGroup.HabiroLe.IntegralForm.Sanity
+
+namespace QT.Witnesses.RepresentationTheory.QuantumGroup.HabiroLe.IntegralForm
+
+end QT.Witnesses.RepresentationTheory.QuantumGroup.HabiroLe.IntegralForm

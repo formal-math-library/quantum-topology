@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Sutured.Floer.DecomposedDiagram</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Sutured.Floer.DecomposedDiagram</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Sutured/Floer/DecomposedDiagram.lean">Lean file</a></p><section id="FurtherNotions.DecomposedDiagram"><h2>decomposed diagram data for two pairs of curve families</h2><p class="lean">definition <code>FurtherNotions.DecomposedDiagram</code></p><p>A surface diagram <code>(Σ, α, β, P)</code> and an identification of the curves <code>α&#x27;</code>, <code>β&#x27;</code> on <code>Σ&#x27;</code> with its <i>decomposed diagram</i> <code>D(P) = (Σ&#x27;, α&#x27;, β&#x27;, P<sub>A</sub>, P<sub>B</sub>, p)</code>.</p><p>The region <code>P</code> is bounded by disjoint edges <code>A</code> and <code>B</code>, one of each at every vertex; the lower curves miss <code>B</code> and the upper ones miss <code>A</code>.  The projection <code>p</code> from <code>Σ&#x27;</code> to <code>Σ</code> is a local biholomorphism, one to one over the outside of <code>P</code>, and over <code>P</code> there are two copies <code>P<sub>A</sub></code> and <code>P<sub>B</sub></code>, of which the first keeps only the edges <code>A</code> and the second only the edges <code>B</code>.  The lower curves are lifted to the first copy, the upper ones to the second.</p><dl><dt>See more</dt><dd><a href="../s/juhasz-floer-homology-surface.html">Juhasz (2006)</a> p.17; <a href="../s/juhasz-floer-homology-surface.html">Juhasz (2006)</a> p.16; <a href="../s/juhasz-floer-homology-surface.html">Juhasz (2006)</a> p.11</dd><dt>Convention</dt><dd><code>Σ</code> and <code>Σ&#x27;</code> are the interiors of the source's surfaces, as in a balanced diagram, so the vertices of <code>P</code>, all on the boundary of the surface, are absent, its edges are open arcs or circles, near a vertex <code>P</code> is a half strip between an edge <code>A</code> and an edge <code>B</code>, and how <code>P</code> runs into the ends of the surface is left free; the curves may be any subsets.</dd></dl><details><summary>Lean code <span class="count">47 lines</span></summary><pre><code>structure DecomposedDiagram {S S' : Type*} [TopologicalSpace S] [ChartedSpace ℂ S]
+    [RiemannSurface S] [TopologicalSpace S'] [ChartedSpace ℂ S'] [RiemannSurface S'] {ι ι' : Type*}
+    (α β : ι → Set S) (α' β' : ι' → Set S') where
+  /-- The region `P`. -/
+  region : Set S
+  /-- The edges `A`. -/
+  edgeA : Set S
+  /-- The edges `B`. -/
+  edgeB : Set S
+  /-- The copy `P_A` of the region. -/
+  copyA : Set S'
+  /-- The copy `P_B` of the region. -/
+  copyB : Set S'
+  /-- The projection `p`. -/
+  proj : S' → S
+  /-- The region is a closed subsurface. -/
+  isSubsurface : IsSubsurface region
+  /-- The edges make up its boundary. -/
+  frontier_region : frontier region = edgeA ∪ edgeB
+  /-- Both sets of edges are closed. -/
+  isClosed_edges : IsClosed edgeA ∧ IsClosed edgeB
+  /-- They are disjoint. -/
+  disjoint_edges : Disjoint edgeA edgeB
+  /-- At every vertex an edge `A` meets an edge `B`. -/
+  hasCorners : HasCorners region edgeA edgeB
+  /-- The lower curves miss the edges `B`. -/
+  disjoint_lower : ∀ i, Disjoint (α i) edgeB
+  /-- The upper curves miss the edges `A`. -/
+  disjoint_upper : ∀ i, Disjoint (β i) edgeA
+  /-- The projection is a local biholomorphism. -/
+  isLocalDiffeomorph : IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) ω proj
+  /-- It is one to one over the outside of the region. -/
+  bijOn_outside : BijOn proj (proj ⁻¹' region)ᶜ regionᶜ
+  /-- Over the region there are the two copies. -/
+  preimage_region : proj ⁻¹' region = copyA ∪ copyB
+  /-- Both copies are closed. -/
+  isClosed_copies : IsClosed copyA ∧ IsClosed copyB
+  /-- They are disjoint. -/
+  disjoint_copies : Disjoint copyA copyB
+  /-- The first is the region without the edges `B`. -/
+  bijOn_copyA : BijOn proj copyA (region \ edgeB)
+  /-- The second is the region without the edges `A`. -/
+  bijOn_copyB : BijOn proj copyB (region \ edgeA)
+  /-- The lower curves are lifted off the second copy. -/
+  range_lower : range α' = range fun i =&gt; proj ⁻¹' α i \ copyB
+  /-- The upper curves are lifted off the first copy. -/
+  range_upper : range β' = range fun i =&gt; proj ⁻¹' β i \ copyA</code></pre></details><details><summary>In English</summary><p>Let S and S' be Riemann surfaces. Let <code>α</code> and <code>β</code> be families of arbitrary subsets of S with a common index type, and let <code>α&#x27;</code> and <code>β&#x27;</code> be families of arbitrary subsets of S' with a common index type, possibly different from the first. A <code>DecomposedDiagram α β α&#x27; β&#x27;</code> consists of subsets P, A and B of S, subsets P<sub>A</sub> and P<sub>B</sub> of S', and a map p from S' to S, subject to the following conditions. The set P is closed. For every frontier point q of P there is a real-valued function on S that is smooth at q in the real sense, has nonzero differential at q, and is such that the points x near q lie in P exactly when the function is nonnegative at x. The frontier of P is the union of A and B, and A and B are closed and disjoint. There is a finite, possibly empty, set of closed embeddings of [0, 1] × [0, ∞) into S with images in P. For each of these embeddings, the preimage of A is exactly the side where the first coordinate is 0, and the preimage of B is exactly the side where the first coordinate is 1. The closure of the part of P outside the images of all these embeddings is compact. Every member of <code>α</code> is disjoint from B, and every member of <code>β</code> is disjoint from A. The map p is a local biholomorphism. It restricts to a bijection from the complement of the preimage of P onto the complement of P. The preimage of P under p is the union of P<sub>A</sub> and P<sub>B</sub>, which are closed and disjoint. The map p restricts to a bijection from P<sub>A</sub> onto P minus B, and to a bijection from P<sub>B</sub> onto P minus A. The subsets of S' occurring in <code>α&#x27;</code> are exactly the sets obtained by removing P<sub>B</sub> from the preimage under p of a member of <code>α</code>. The subsets of S' occurring in <code>β&#x27;</code> are exactly the sets obtained by removing P<sub>A</sub> from the preimage under p of a member of <code>β</code>. These last two conditions compare collections of subsets, without matching indices or counting repetitions.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The library's notion of a 'decomposed diagram' is supposed to start from a region of the surface that is a polygon touching the surface's edge only at its corners. A compiled example shows the library also accepts a region that is the entire surface (the plane, doubled into two copies), which the source does not allow. The relaxation is disclosed in the library's own convention note, but the notion still admits objects outside the source's definition.</p></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

@@ -1,0 +1,113 @@
+/-
+The pairing with the first Chern class does not depend on the frame, the field and the dual map.
+-/
+import Canon.Lemmas.FurtherProofs.RationalSurgery.Manifold.PeriodSum
+import Canon.Lemmas.FurtherProofs.RationalSurgery.SeibergWitten.FrameForm
+import Canon.Lemmas.FurtherProofs.RationalSurgery.SeibergWitten.HalfChernIndependence
+import Canon.Lemmas.FurtherProofs.RationalSurgery.SeibergWitten.HalfChernPairing
+import Canon.SeibergWitten.TuraevClass
+import Mathlib.Analysis.CStarAlgebra.Classes
+
+/-!
+# Uniqueness of the pairing with the first Chern class
+
+The degree of `(θ, n)` does not change when `θ` is multiplied by `exp (2 π i g)` for a real
+function `g`, and by the independence of the half Chern form it does not depend on the positive
+frame and on the field in its class.
+
+* `SeibergWitten.degree_eq_of_lift`: two maps to the circle differing by such a factor.
+-/
+
+open scoped Manifold ContDiff Topology Real
+open Set Manifold FurtherProofs.RationalSurgery.Manifold Module MeasureTheory
+
+noncomputable section
+
+namespace FurtherProofs.RationalSurgery.SeibergWitten
+
+open _root_.SeibergWitten
+open SeibergWitten.IsHalfChernClass (halfChernForm)
+
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [CompactSpace M] [BoundarylessManifold I M]
+  {e : Fin 3 → (x : M) → TangentSpace I x}
+
+/-- The degree with `exp (2 π i g)` is zero. -/
+theorem degree_exp_eq_zero (o : Manifold.Orientation I M)
+    (he : IsLocalFrameOn I (EuclideanSpace ℝ (Fin 3)) ∞ e univ)
+    (ho : ∀ x, ((he.toBasisAt (mem_univ x)).reindex
+      (finCongr finrank_euclideanSpace_fin.symm)).orientation = o.toFun x)
+    {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
+    (hexp : ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x => Complex.exp (2 * π * g x * Complex.I))
+    {u : (x : M) → TangentSpace I x}
+    (hu : ContMDiff I (I.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞
+      (fun x => (⟨x, u x⟩ : TangentBundle I M))) (hu0 : ∀ x, u x ≠ 0) :
+    IsTuraevClass.degree o he (fun x => Complex.exp (2 * π * g x * Complex.I)) u = 0 := by
+  borelize M
+  have h1 : ∀ x, ‖Complex.exp (2 * π * g x * Complex.I)‖ = 1 := fun x => by
+    have : (2 * π * g x * Complex.I : ℂ) = ((2 * π * g x : ℝ) : ℂ) * Complex.I := by
+      push_cast; ring
+    rw [this, Complex.norm_exp_ofReal_mul_I]
+  have hv : ContMDiff I (I.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞
+      (fun x => (⟨x, e 0 x⟩ : TangentBundle I M)) := contMDiff_totalSpace_of_isLocalFrameOn he 0
+  have hv0 : ∀ x, e 0 x ≠ 0 := fun x => by
+    simpa using (he.toBasisAt (mem_univ x)).ne_zero 0
+  refine (integral_wedgeOne_halfChernForm_eq_of_frameCurl o he ho hexp h1 hu hu0 hv hv0
+    (U := ∅) (V := univ) isOpen_empty isOpen_univ (by simp) (f := g) (fun x _ => hg x)
+    (fun l x _ => angularForm_exp_apply I ((hg x).mdifferentiableAt (by simp)) _)
+    (μ := fun _ _ => 0) (fun l x hx => hx.elim) (fun k x hx => hx.elim)).trans ?_
+  exact integral_wedgeOne_halfChernForm_of_direction_const o he _ (e 0) (Pi.single 0 1)
+    fun y => congrFun (direction_frame_eq he 0) y
+
+/-- Two maps to the circle differing by a factor `exp (2 π i g)` give the same degree. -/
+theorem degree_eq_of_lift (o : Manifold.Orientation I M)
+    (he : IsLocalFrameOn I (EuclideanSpace ℝ (Fin 3)) ∞ e univ)
+    (ho : ∀ x, ((he.toBasisAt (mem_univ x)).reindex
+      (finCongr finrank_euclideanSpace_fin.symm)).orientation = o.toFun x)
+    {θ θ' : M → ℂ} (hθ : ContMDiff I 𝓘(ℝ, ℂ) ∞ θ) (hθ' : ContMDiff I 𝓘(ℝ, ℂ) ∞ θ')
+    (hθ'1 : ∀ x, ‖θ' x‖ = 1) {g : M → ℝ} (hg : Continuous g)
+    (h : ∀ x, θ x = θ' x * Complex.exp (2 * π * g x * Complex.I))
+    {u : (x : M) → TangentSpace I x}
+    (hu : ContMDiff I (I.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞
+      (fun x => (⟨x, u x⟩ : TangentBundle I M))) (hu0 : ∀ x, u x ≠ 0) :
+    IsTuraevClass.degree o he θ u = IsTuraevClass.degree o he θ' u := by
+  borelize M
+  have hne : ∀ x, θ' x ≠ 0 := fun x h0 => by simpa [h0] using hθ'1 x
+  have hE : ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x => Complex.exp (2 * π * g x * Complex.I) := by
+    have : (fun x => Complex.exp (2 * π * g x * Complex.I)) =
+        fun x => starRingEnd ℂ (θ' x) * θ x := by
+      funext x
+      rw [h x, ← mul_assoc, ← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq,
+        hθ'1 x]
+      simp
+    rw [this]
+    exact (contDiff_mul (𝕜 := ℝ) (𝔸 := ℂ)).comp_contMDiff
+      ((Complex.conjCLE.contDiff.comp_contMDiff hθ').prodMk_space hθ)
+  have hgs : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := contMDiff_of_contMDiff_exp I hg hE
+  have hzero := degree_exp_eq_zero o he ho hgs hE hu hu0
+  unfold IsTuraevClass.degree at hzero ⊢
+  rw [integral_wedgeOne_angularForm_halfChernForm o he ho hE he u hu hu0] at hzero
+  rw [integral_wedgeOne_angularForm_halfChernForm o he ho hθ he u hu hu0,
+    integral_wedgeOne_angularForm_halfChernForm o he ho hθ' he u hu hu0]
+  have hn := contMDiff_direction he u hu hu0
+  have hint : ∀ {F : M → ℂ}, ContMDiff I 𝓘(ℝ, ℂ) ∞ F →
+      Integrable (fun x => ∑ k : Fin 3, angularForm I F x (fun _ => e k x)
+        * areaComponent e (direction he u) (k + 1) (k + 2) x) (frameVolume e) := by
+    intro F hF
+    have := isLocallyFiniteMeasure_frameVolume he
+    exact (continuous_finsetSum _ fun k _ => (contMDiff_angularForm_frame he hF k).continuous.mul
+      (contMDiff_areaComponent he hn _ _).continuous).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have hsplit : ∀ x, angularForm I θ x = angularForm I θ' x +
+      angularForm I (fun y => Complex.exp (2 * π * g y * Complex.I)) x := fun x => by
+    rw [show θ = fun y => θ' y * Complex.exp (2 * π * g y * Complex.I) from funext h]
+    refine angularForm_mul I ((hθ' x).mdifferentiableAt (by simp))
+      ((hE x).mdifferentiableAt (by simp)) (hθ'1 x) ?_
+    have : (2 * π * g x * Complex.I : ℂ) = ((2 * π * g x : ℝ) : ℂ) * Complex.I := by
+      push_cast; ring
+    rw [this, Complex.norm_exp_ofReal_mul_I]
+  simp only [hsplit, ContinuousAlternatingMap.add_apply, add_mul, Finset.sum_add_distrib]
+  rw [integral_add (hint hθ') (hint hE), mul_add, hzero, add_zero]
+
+end FurtherProofs.RationalSurgery.SeibergWitten

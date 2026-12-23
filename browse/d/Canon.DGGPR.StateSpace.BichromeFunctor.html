@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.DGGPR.StateSpace.BichromeFunctor</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.DGGPR.StateSpace.BichromeFunctor</h1><p class="quiet">1 declaration. <a href="../../library/Canon/DGGPR/StateSpace/BichromeFunctor.lean">Lean file</a></p><section id="DGGPR.IsBichromeTQFT"><h2>symmetric monoidal functor on admissible bichrome cobordisms</h2><p class="lean">definition <code>DGGPR.IsBichromeTQFT</code></p><p>The data <code>obj</code>, <code>map</code>, <code>μ</code>, <code>ε</code> form a <b>symmetric monoidal functor</b> from the category of admissible cobordisms with bichrome graphs, with disjoint union and the empty surface, to <code>V</code>: <code>map</code> is constant on diffeomorphism classes, takes identity cylinders to identities and composites to composites, <code>μ</code> is natural, and <code>μ</code>, <code>ε</code> agree with associators, unitors and symmetries, which are the mapping cylinders of the canonical diffeomorphisms of disjoint unions.</p><dl><dt>See more</dt><dd><a href="../s/rggpr-3-dimensional-tqfts.html">De Renzi, Gainutdinov, Geer, Patureau-Mirand, Runkel (2019)</a> p.28; <a href="../s/rggpr-3-dimensional-tqfts.html">De Renzi, Gainutdinov, Geer, Patureau-Mirand, Runkel (2019)</a> p.36</dd><dt>Convention</dt><dd>a morphism is given by its representatives and every representative of each operation is taken; <code>V</code> is any symmetric monoidal category, for the source the vector spaces; <code>f ≫ g</code> is <code>f</code> followed by <code>g</code>.</dd></dl><details><summary>Lean code <span class="count">46 lines</span></summary><pre><code>structure IsBichromeTQFT {V : Type w} [Category.{w'} V] [MonoidalCategory V] [SymmetricCategory V]
+    (obj : DecoratedSurface C → V)
+    (map : ∀ {S T : DecoratedSurface C} (M : BichromeCobordism i S T),
+      M.IsAdmissible → (obj S ⟶ obj T))
+    (μ : ∀ S T : DecoratedSurface C, obj S ⊗ obj T ≅ obj (S.sum T))
+    (ε : 𝟙_ V ≅ obj DecoratedSurface.empty) : Prop where
+  /-- Composites go to composites. -/
+  map_comp : ∀ {S T U : DecoratedSurface C} (M₁ : BichromeCobordism i S T)
+    (M₂ : BichromeCobordism i T U) (X : BichromeCobordism i S U) (h₁ : M₁.IsAdmissible)
+    (h₂ : M₂.IsAdmissible) (h : X.IsAdmissible),
+    M₁.toDecorated.IsGluing M₂.toDecorated X.toDecorated → map X h = map M₁ h₁ ≫ map M₂ h₂
+  /-- `μ` is natural. -/
+  μ_natural : ∀ {S T S' T' : DecoratedSurface C} (M : BichromeCobordism i S T)
+    (M' : BichromeCobordism i S' T') (X : BichromeCobordism i (S.sum S') (T.sum T'))
+    (hM : M.IsAdmissible) (hM' : M'.IsAdmissible) (hX : X.IsAdmissible),
+    M.toDecorated.IsDisjointUnion M'.toDecorated
+      (cast (by rw [DecoratedSurface.blue_sum, DecoratedSurface.blue_sum]) X.toDecorated) →
+      (map M hM ⊗ₘ map M' hM') ≫ (μ T T').hom = (μ S S').hom ≫ map X hX
+  /-- Diffeomorphic cobordisms have the same image. -/
+  map_congr : ∀ {S T : DecoratedSurface C} (M M' : BichromeCobordism i S T)
+    (h : M.IsAdmissible) (h' : M'.IsAdmissible),
+    M.toDecorated.IsDiffeomorphic M'.toDecorated → map M h = map M' h'
+  /-- Identity cylinders go to identities. -/
+  map_id : ∀ (S : DecoratedSurface C) (I : BichromeCobordism i S S) (h : I.IsAdmissible),
+    I.IsMappingCylinder (Diffeomorph.refl _ _ _) → map I h = 𝟙 (obj S)
+  /-- The associativity condition. -/
+  associativity : ∀ (S T U : DecoratedSurface C)
+    (A : BichromeCobordism i ((S.sum T).sum U) (S.sum (T.sum U))) (h : A.IsAdmissible),
+    A.IsMappingCylinder (ClosedOrientedManifold.sumAssoc S.surface T.surface U.surface) →
+      ((μ S T).hom ▷ obj U) ≫ (μ (S.sum T) U).hom ≫ map A h =
+        (α_ (obj S) (obj T) (obj U)).hom ≫ (obj S ◁ (μ T U).hom) ≫ (μ S (T.sum U)).hom
+  /-- The left unit condition. -/
+  left_unitality : ∀ (S : DecoratedSurface C)
+    (L : BichromeCobordism i (DecoratedSurface.empty.sum S) S) (h : L.IsAdmissible),
+    L.IsMappingCylinder (ClosedOrientedManifold.emptySum S.surface) →
+      (λ_ (obj S)).hom = (ε.hom ▷ obj S) ≫ (μ DecoratedSurface.empty S).hom ≫ map L h
+  /-- The right unit condition. -/
+  right_unitality : ∀ (S : DecoratedSurface C)
+    (R : BichromeCobordism i (S.sum DecoratedSurface.empty) S) (h : R.IsAdmissible),
+    R.IsMappingCylinder (ClosedOrientedManifold.sumEmpty S.surface) →
+      (ρ_ (obj S)).hom = (obj S ◁ ε.hom) ≫ (μ S DecoratedSurface.empty).hom ≫ map R h
+  /-- The symmetry condition. -/
+  braided : ∀ (S T : DecoratedSurface C) (B : BichromeCobordism i (S.sum T) (T.sum S))
+    (h : B.IsAdmissible),
+    B.IsMappingCylinder (ClosedOrientedManifold.sumComm S.surface T.surface) →
+      (μ S T).hom ≫ map B h = (β_ (obj S) (obj T)).hom ≫ (μ T S).hom</code></pre></details><details><summary>In English</summary><p>Let C be a rigid monoidal category, let F be an object of C, and let i be a family of morphisms, one from X tensor the left dual of X to F for each object X of C. Let V be a symmetric monoidal category. The data consist of four parts. First, <code>obj</code> assigns an object of V to each decorated surface over C. Second, <code>map</code> assigns a morphism from <code>obj S</code> to <code>obj T</code> to each admissible bichrome cobordism, relative to i, from S to T. Third, <code>μ</code> gives, for all decorated surfaces S and T, an isomorphism from <code>obj S</code> tensor <code>obj T</code> to <code>obj</code> of the disjoint union of S and T. Fourth, <code>ε</code> is an isomorphism from the unit object of V to <code>obj</code> of the empty decorated surface. <code>IsBichromeTQFT obj map μ ε</code> is the proposition that the following eight conditions hold, where all bichrome cobordisms mentioned are admissible. (1) Composition: if X from S to U is a gluing, as a decorated cobordism, of M₁ from S to T and M₂ from T to U, then <code>map X</code> is <code>map M₁</code> followed by <code>map M₂</code>. (2) Naturality of <code>μ</code>: let M go from S to T, let M' go from S' to T', and let X go from the disjoint union of S and S' to the disjoint union of T and T'. Suppose the decorated cobordism of X is a disjoint union of those of M and M', after identifying the blue marked points of each disjoint union of surfaces with the disjoint union of their blue marked points by <code>DecoratedSurface.blue_sum</code>. Then the tensor product of <code>map M</code> and <code>map M&#x27;</code> followed by <code>μ T T&#x27;</code> equals <code>μ S S&#x27;</code> followed by <code>map X</code>. (3) Diffeomorphism invariance: if M and M' from S to T are diffeomorphic as decorated cobordisms, then <code>map M</code> equals <code>map M&#x27;</code>. (4) Identities: if I from S to S is a mapping cylinder of the identity diffeomorphism, then <code>map I</code> is the identity of <code>obj S</code>. (5) Associativity: let A be a mapping cylinder of the associativity diffeomorphism from (S disjoint union T) disjoint union U to S disjoint union (T disjoint union U). Then <code>μ S T</code> tensored with the identity of <code>obj U</code>, followed by <code>μ</code> for S disjoint union T and U, followed by <code>map A</code>, equals the associator of V, followed by the identity of <code>obj S</code> tensored with <code>μ T U</code>, followed by <code>μ</code> for S and T disjoint union U. (6) Left unit: if L is a mapping cylinder of the canonical diffeomorphism from the disjoint union of the empty surface and S to S, then the left unitor of <code>obj S</code> equals <code>ε</code> tensored with the identity of <code>obj S</code>, followed by <code>μ</code> for the empty surface and S, followed by <code>map L</code>. (7) Right unit: if R is a mapping cylinder of the canonical diffeomorphism from the disjoint union of S and the empty surface to S, then the right unitor of <code>obj S</code> equals the identity of <code>obj S</code> tensored with <code>ε</code>, followed by <code>μ</code> for S and the empty surface, followed by <code>map R</code>. (8) Symmetry: if B is a mapping cylinder of the swap diffeomorphism from S disjoint union T to T disjoint union S, then <code>μ S T</code> followed by <code>map B</code> equals the braiding of <code>obj S</code> and <code>obj T</code> followed by <code>μ T S</code>. Each condition is required for all decorated surfaces and all admissible bichrome cobordisms of the stated kinds.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

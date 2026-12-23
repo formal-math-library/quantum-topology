@@ -1,0 +1,171 @@
+/-
+The ring of integral Laurent polynomials in several variables: the elements `tᵢ - 1`.
+-/
+import Mathlib.Algebra.MonoidAlgebra.Basic
+import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.Ideal.Maps
+
+/-!
+# The elements `tᵢ - 1` of `ℤ[ℤⁿ]`
+
+In the group ring `ℤ[ℤⁿ]`, the ring of integral Laurent polynomials in the variables
+`t₁, …, tₙ`, the element `tᵢ - 1` generates the kernel of the ring homomorphism that sets
+`tᵢ = 1`, so it is prime, and `tᵢ - 1`, `tⱼ - 1` are relatively prime for `i ≠ j`.
+
+* `AddMonoidAlgebra.isNoetherianRing_int_pi`: the ring `ℤ[ℤⁿ]` is Noetherian.
+* `AddMonoidAlgebra.prime_single_sub_one`: `tᵢ - 1` is prime.
+* `AddMonoidAlgebra.isRelPrime_single_sub_one`: `tᵢ - 1` and `tⱼ - 1` are relatively prime.
+-/
+
+namespace AddMonoidAlgebra
+
+variable {n : ℕ}
+
+/-- The ring `ℤ[ℤⁿ]` of integral Laurent polynomials in `n` variables is Noetherian. -/
+theorem isNoetherianRing_int_pi (n : ℕ) : IsNoetherianRing (AddMonoidAlgebra ℤ (Fin n → ℤ)) :=
+  Algebra.FiniteType.isNoetherianRing ℤ _
+
+/-- The endomorphism of `ℤⁿ` that replaces the `i`-th coordinate by `0`. -/
+def killCoord (i : Fin n) : (Fin n → ℤ) →+ (Fin n → ℤ) :=
+  AddMonoidHom.id _ - (AddMonoidHom.single (fun _ : Fin n => ℤ) i).comp
+    (Pi.evalAddMonoidHom (fun _ : Fin n => ℤ) i)
+
+/-- The endomorphism that kills the `i`-th coordinate, in formulas. -/
+theorem killCoord_apply (i : Fin n) (a : Fin n → ℤ) : killCoord i a = a - Pi.single i (a i) :=
+  rfl
+
+/-- The powers of the variable `tᵢ` are congruent to `1` modulo `tᵢ - 1`. -/
+theorem single_single_sub_one_mem (i : Fin n) (k : ℤ) :
+    (single (Pi.single i k : Fin n → ℤ) (1 : ℤ) - 1 : AddMonoidAlgebra ℤ (Fin n → ℤ)) ∈
+      Ideal.span {(single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) - 1 :
+        AddMonoidAlgebra ℤ (Fin n → ℤ))} := by
+  set t : AddMonoidAlgebra ℤ (Fin n → ℤ) := single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) with ht
+  have hgen : t - 1 ∈ Ideal.span {t - 1} := Ideal.subset_span rfl
+  have hstep : ∀ k : ℤ, (single (Pi.single i (k + 1) : Fin n → ℤ) (1 : ℤ) :
+      AddMonoidAlgebra ℤ (Fin n → ℤ)) = single (Pi.single i k : Fin n → ℤ) (1 : ℤ) * t := by
+    intro k
+    rw [ht, single_mul_single, mul_one, ← Pi.single_add]
+  induction k using Int.induction_on with
+  | zero =>
+    rw [Pi.single_zero, ← one_def, sub_self]
+    exact Submodule.zero_mem _
+  | succ k ih =>
+    have h : (single (Pi.single i ((k : ℤ) + 1) : Fin n → ℤ) (1 : ℤ) - 1 :
+        AddMonoidAlgebra ℤ (Fin n → ℤ)) =
+        single (Pi.single i (k : ℤ) : Fin n → ℤ) (1 : ℤ) * (t - 1) +
+          (single (Pi.single i (k : ℤ) : Fin n → ℤ) (1 : ℤ) - 1) := by
+      rw [hstep]
+      ring
+    rw [h]
+    exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hgen) ih
+  | pred k ih =>
+    have h : (single (Pi.single i (-(k : ℤ) - 1) : Fin n → ℤ) (1 : ℤ) - 1 :
+        AddMonoidAlgebra ℤ (Fin n → ℤ)) =
+        (single (Pi.single i (-(k : ℤ)) : Fin n → ℤ) (1 : ℤ) - 1) -
+          single (Pi.single i (-(k : ℤ) - 1) : Fin n → ℤ) (1 : ℤ) * (t - 1) := by
+      have h1 := hstep (-(k : ℤ) - 1)
+      rw [sub_add_cancel] at h1
+      rw [h1]
+      ring
+    rw [h]
+    exact Ideal.sub_mem _ ih (Ideal.mul_mem_left _ _ hgen)
+
+/-- Every element of `ℤ[ℤⁿ]` is congruent modulo `tᵢ - 1` to its image under `tᵢ ↦ 1`. -/
+theorem sub_mapDomainRingHom_killCoord_mem (i : Fin n) (x : AddMonoidAlgebra ℤ (Fin n → ℤ)) :
+    x - mapDomainRingHom ℤ (killCoord i) x ∈
+      Ideal.span {(single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) - 1 :
+        AddMonoidAlgebra ℤ (Fin n → ℤ))} := by
+  induction x using AddMonoidAlgebra.induction_on with
+  | of a =>
+    rw [of_apply, toAdd_ofAdd]
+    have h1 : mapDomainRingHom ℤ (killCoord i) (single a (1 : ℤ)) =
+        single (killCoord i a) (1 : ℤ) := mapDomain_single
+    have h2 : (single a (1 : ℤ) : AddMonoidAlgebra ℤ (Fin n → ℤ)) =
+        single (killCoord i a) (1 : ℤ) * single (Pi.single i (a i) : Fin n → ℤ) (1 : ℤ) := by
+      rw [single_mul_single, mul_one, killCoord_apply, sub_add_cancel]
+    rw [h1]
+    nth_rewrite 1 [h2]
+    have h3 : single (killCoord i a) (1 : ℤ) * single (Pi.single i (a i) : Fin n → ℤ) (1 : ℤ) -
+        single (killCoord i a) (1 : ℤ) = single (killCoord i a) (1 : ℤ) *
+          (single (Pi.single i (a i) : Fin n → ℤ) (1 : ℤ) - 1) := by
+      ring
+    rw [h3]
+    exact Ideal.mul_mem_left _ _ (single_single_sub_one_mem i (a i))
+  | add x y hx hy =>
+    have h : x + y - mapDomainRingHom ℤ (killCoord i) (x + y) =
+        (x - mapDomainRingHom ℤ (killCoord i) x) + (y - mapDomainRingHom ℤ (killCoord i) y) := by
+      rw [map_add]
+      ring
+    rw [h]
+    exact Ideal.add_mem _ hx hy
+  | smul c x hx =>
+    have h : c • x - mapDomainRingHom ℤ (killCoord i) (c • x) =
+        c • (x - mapDomainRingHom ℤ (killCoord i) x) := by
+      rw [map_zsmul, smul_sub]
+    rw [h]
+    exact Submodule.smul_of_tower_mem _ c hx
+
+/-- The kernel of the ring homomorphism `tᵢ ↦ 1` of `ℤ[ℤⁿ]` is generated by `tᵢ - 1`. -/
+theorem ker_mapDomainRingHom_killCoord (i : Fin n) :
+    RingHom.ker (mapDomainRingHom ℤ (killCoord i)) =
+      Ideal.span {(single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) - 1 :
+        AddMonoidAlgebra ℤ (Fin n → ℤ))} := by
+  apply le_antisymm
+  · intro x hx
+    have h := sub_mapDomainRingHom_killCoord_mem i x
+    rwa [RingHom.mem_ker.1 hx, sub_zero] at h
+  · rw [Ideal.span_le, Set.singleton_subset_iff]
+    change mapDomainRingHom ℤ (killCoord i) _ = 0
+    have h1 : mapDomainRingHom ℤ (killCoord i) (single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ)) =
+        single (killCoord i (Pi.single i 1)) (1 : ℤ) := mapDomain_single
+    rw [map_sub, map_one, h1, killCoord_apply, Pi.single_eq_same, sub_self, ← one_def, sub_self]
+
+/-- The element `tᵢ - 1` of `ℤ[ℤⁿ]` is prime. -/
+theorem prime_single_sub_one (i : Fin n) :
+    Prime (single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) - 1 : AddMonoidAlgebra ℤ (Fin n → ℤ)) := by
+  have h0 : (single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) - 1 :
+      AddMonoidAlgebra ℤ (Fin n → ℤ)) ≠ 0 := by
+    intro h
+    rw [sub_eq_zero, one_def] at h
+    have h1 := (single_left_inj (one_ne_zero (α := ℤ))).1 h
+    have h2 := congrFun h1 i
+    simp at h2
+  rw [← Ideal.span_singleton_prime h0, ← ker_mapDomainRingHom_killCoord]
+  exact RingHom.ker_isPrime _
+
+/-- For `i ≠ j` the elements `tᵢ - 1` and `tⱼ - 1` of `ℤ[ℤⁿ]` are relatively prime. -/
+theorem isRelPrime_single_sub_one {i j : Fin n} (hij : i ≠ j) :
+    IsRelPrime (single (Pi.single i 1 : Fin n → ℤ) (1 : ℤ) - 1 : AddMonoidAlgebra ℤ (Fin n → ℤ))
+      (single (Pi.single j 1 : Fin n → ℤ) (1 : ℤ) - 1) := by
+  rw [(prime_single_sub_one i).irreducible.isRelPrime_iff_not_dvd]
+  intro hdvd
+  have hmem : (single (Pi.single j 1 : Fin n → ℤ) (1 : ℤ) - 1 : AddMonoidAlgebra ℤ (Fin n → ℤ)) ∈
+      RingHom.ker (mapDomainRingHom ℤ (killCoord i)) := by
+    rw [ker_mapDomainRingHom_killCoord]
+    exact Ideal.mem_span_singleton.2 hdvd
+  have h1 : mapDomainRingHom ℤ (killCoord i) (single (Pi.single j 1 : Fin n → ℤ) (1 : ℤ)) =
+      single (killCoord i (Pi.single j 1)) (1 : ℤ) := mapDomain_single
+  rw [RingHom.mem_ker, map_sub, map_one, h1, killCoord_apply, Pi.single_eq_of_ne hij,
+    Pi.single_zero, sub_zero, sub_eq_zero, one_def] at hmem
+  have h2 := congrFun ((single_left_inj (one_ne_zero (α := ℤ))).1 hmem) j
+  simp at h2
+
+/-- For `i ≠ j` the elements `tᵢ⁻¹ - 1` and `tⱼ⁻¹ - 1` of `ℤ[ℤⁿ]` are relatively prime. -/
+theorem isRelPrime_single_neg_sub_one {i j : Fin n} (hij : i ≠ j) :
+    IsRelPrime
+      (single (-(Pi.single i 1 : Fin n → ℤ)) (1 : ℤ) - 1 : AddMonoidAlgebra ℤ (Fin n → ℤ))
+      (single (-(Pi.single j 1 : Fin n → ℤ)) (1 : ℤ) - 1) := by
+  have key : ∀ a : Fin n → ℤ, (single (-a) (1 : ℤ) - 1 : AddMonoidAlgebra ℤ (Fin n → ℤ)) =
+      -single (-a) (1 : ℤ) * (single a (1 : ℤ) - 1) := by
+    intro a
+    rw [mul_sub, mul_one, neg_mul, single_mul_single, neg_add_cancel, mul_one, ← one_def]
+    ring
+  have hu : ∀ a : Fin n → ℤ, IsUnit (-single (-a) (1 : ℤ) : AddMonoidAlgebra ℤ (Fin n → ℤ)) :=
+    fun a => (IsUnit.of_mul_eq_one (single a (1 : ℤ)) (by
+      rw [single_mul_single, neg_add_cancel, mul_one, one_def])).neg
+  rw [key, key]
+  exact (isRelPrime_mul_unit_left_left (hu _)).2
+    ((isRelPrime_mul_unit_left_right (hu _)).2 (isRelPrime_single_sub_one hij))
+
+end AddMonoidAlgebra

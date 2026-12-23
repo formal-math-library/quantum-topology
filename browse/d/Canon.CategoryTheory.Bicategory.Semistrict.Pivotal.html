@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.CategoryTheory.Bicategory.Semistrict.Pivotal</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.CategoryTheory.Bicategory.Semistrict.Pivotal</h1><p class="quiet">1 declaration. <a href="../../library/Canon/CategoryTheory/Bicategory/Semistrict/Pivotal.lean">Lean file</a></p><section id="CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal"><h2>Pivotal structure (object duals with cusps, swallowtails and twist data) over a planar-pivotal semistrict monoidal bicategory</h2><p class="lean">definition <code>CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal</code></p><p>A <i>pivotal structure</i> on a monoidal planar pivotal 2-category <code>P</code> with underlying Gray monoid <code>M</code>, unit object <code>I</code> and tensor product <code>⊠</code>: for each object <code>A</code> a dual object <code>A# = dualObj A</code>, fold 1-morphisms <code>i<sub>A</sub> = coev A : I ⟶ A# ⊠ A</code> and <code>e<sub>A</sub> = ev A : A ⊠ A# ⟶ I</code>, and invertible cusp 2-morphisms <code>C<sub>A</sub> = cuspC A</code> from <code>(e<sub>A</sub> ⊠ A) ∘ (A ⊠ i<sub>A</sub>)</code> to <code>𝟙 A</code> and <code>D<sub>A</sub> = cuspD A</code> from <code>𝟙 A#</code> to <code>(A# ⊠ e<sub>A</sub>) ∘ (i<sub>A</sub> ⊠ A#)</code>, such that</p><ul><li>(C1) the two swallowtail equations hold;</li><li>(C2) <code>I# = I</code> and <code>(A ⊠ X)# = X# ⊠ A#</code>;</li><li>(C3) <code>i<sub>I</sub> = e<sub>I</sub> = 𝟙 I</code>, <code>i<sub>A ⊠ X</sub> = (X# ⊠ i<sub>A</sub> ⊠ X) ∘ i<sub>X</sub></code> and <code>e<sub>A ⊠ X</sub> = e<sub>A</sub> ∘ (A ⊠ e<sub>X</sub> ⊠ A#)</code>;</li><li>(C4) <code>C<sub>I</sub></code> and <code>D<sub>I</sub></code> are identities, and <code>C<sub>A ⊠ X</sub></code> and <code>D<sub>A ⊠ X</sub></code> are the composites of the cusps of <code>A</code> and <code>X</code> with the interchangers <code>φ<sub>e<sub>X</sub>, i<sub>A</sub></sub></code> and <code>φ<sub>i<sub>A</sub>, e<sub>X</sub></sub></code>;</li><li>(C5) the chosen adjoint of <code>e<sub>A</sub></code> is <code>i<sub>A#</sub></code>;</li><li>(C6) the mate of <code>D<sub>A</sub></code> under the chosen adjunctions is <code>C<sub>A#</sub></code>;</li><li>(C7) <code>A## = A</code>;</li><li>(C8) for every 1-morphism <code>f</code> the right-over twist <code>θ<sub>f</sub></code> from the left mate <code>#f</code> to the right mate <code>f#</code> is the mate <code>(θ<sub>f*</sub>)*</code> of the right-over twist of the chosen adjoint <code>f*</code>.</li></ul><p>A composite of 2-morphisms is formed when the target of each is equal to the source of the next, and an equation between 2-morphisms with equal sources and equal targets is read along these equalities.</p><dl><dt>See more</dt><dd><a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.50; <a href="../s/douglas-reutter-fusion-2-categories-4-manifolds.html">Douglas, Reutter (2018)</a> p.51</dd></dl><details><summary>Lean code <span class="count">122 lines</span></summary><pre><code>structure Pivotal {M : SemistrictMonoidal B} (P : M.PlanarPivotal) where
+  /-- The dual object `A#` of an object `A`. -/
+  dualObj : B → B
+  /-- The fold `i_A : I ⟶ A# ⊠ A`. -/
+  coev (A : B) : M.tensorUnit ⟶ M.tensorObj (dualObj A) A
+  /-- The fold `e_A : A ⊠ A# ⟶ I`. -/
+  ev (A : B) : M.tensorObj A (dualObj A) ⟶ M.tensorUnit
+  /-- The cusp `C_A` from `(e_A ⊠ A) ∘ (A ⊠ i_A)` to `𝟙 A`. -/
+  cuspC (A : B) : snake M dualObj coev ev A ≅ 𝟙 A
+  /-- The cusp `D_A` from `𝟙 A#` to `(A# ⊠ e_A) ∘ (i_A ⊠ A#)`. -/
+  cuspD (A : B) : 𝟙 (dualObj A) ≅ dualSnake M dualObj coev ev A
+  swallowtail_ev (A : B) :
+    ∃ (h₁ : _ = _) (h₂ : _ = _) (h₃ : _ = _) (h₄ : _ = _),
+      eqToHom h₁ ≫ ((M.tensorLeft A).map (cuspD A).hom ▷ ev A) ≫ eqToHom h₂ ≫
+        ((eqToHom (congrArg (M.tensorObj A) (M.tensorObj_unit_left (dualObj A)).symm) ≫
+            (M.tensorLeft A).obj ((M.tensorRight (dualObj A)).obj (coev A)) ≫
+            eqToHom (by simp only [M.tensorObj_assoc] :
+              M.tensorObj A (M.tensorObj (M.tensorObj (dualObj A) A) (dualObj A)) =
+                M.tensorObj (M.tensorObj A (dualObj A)) (M.tensorObj A (dualObj A)))) ◁
+          ((M.interchange (ev A) (ev A)).hom ▷
+            eqToHom (M.tensorObj_unit_left M.tensorUnit))) ≫
+        eqToHom h₃ ≫ ((M.tensorRight (dualObj A)).map (cuspC A).hom ▷ ev A) ≫ eqToHom h₄ =
+      𝟙 (ev A)
+  swallowtail_coev (A : B) :
+    ∃ (h₁ : _ = _) (h₂ : _ = _) (h₃ : _ = _) (h₄ : _ = _),
+      eqToHom h₁ ≫ (coev A ◁ (M.tensorRight A).map (cuspD A).hom) ≫ eqToHom h₂ ≫
+        (eqToHom (M.tensorObj_unit_left M.tensorUnit).symm ◁
+          ((M.interchange (coev A) (coev A)).hom ▷
+            (eqToHom (by simp only [M.tensorObj_assoc] :
+                M.tensorObj (M.tensorObj (dualObj A) A) (M.tensorObj (dualObj A) A) =
+                  M.tensorObj (dualObj A) (M.tensorObj (M.tensorObj A (dualObj A)) A)) ≫
+              (M.tensorLeft (dualObj A)).obj ((M.tensorRight A).obj (ev A)) ≫
+              eqToHom (congrArg (M.tensorObj (dualObj A)) (M.tensorObj_unit_left A))))) ≫
+        eqToHom h₃ ≫ (coev A ◁ (M.tensorLeft (dualObj A)).map (cuspC A).hom) ≫ eqToHom h₄ =
+      𝟙 (coev A)
+  dualObj_unit : dualObj M.tensorUnit = M.tensorUnit
+  dualObj_tensorObj (A X : B) :
+    dualObj (M.tensorObj A X) = M.tensorObj (dualObj X) (dualObj A)
+  coev_unit : coev M.tensorUnit = eqToHom (by rw [dualObj_unit, M.tensorObj_unit_left])
+  ev_unit : ev M.tensorUnit = eqToHom (by rw [dualObj_unit, M.tensorObj_unit_left])
+  coev_tensorObj (A X : B) :
+    coev (M.tensorObj A X) =
+      coev X ≫ eqToHom (congrArg (M.tensorObj (dualObj X)) (M.tensorObj_unit_left X).symm) ≫
+        (M.tensorLeft (dualObj X)).obj ((M.tensorRight X).obj (coev A)) ≫
+        eqToHom (by simp only [dualObj_tensorObj, M.tensorObj_assoc])
+  ev_tensorObj (A X : B) :
+    ev (M.tensorObj A X) =
+      eqToHom (by simp only [dualObj_tensorObj, M.tensorObj_assoc]) ≫
+        (M.tensorLeft A).obj ((M.tensorRight (dualObj A)).obj (ev X)) ≫
+        eqToHom (congrArg (M.tensorObj A) (M.tensorObj_unit_left (dualObj A))) ≫ ev A
+  cuspC_unit : ∃ h : _ = _, (cuspC M.tensorUnit).hom = eqToHom h
+  cuspD_unit : ∃ h : _ = _, (cuspD M.tensorUnit).hom = eqToHom h
+  cuspC_tensorObj (A X : B) :
+    ∃ (h₁ : _ = _) (h₂ : _ = _) (h₃ : _ = _),
+      (cuspC (M.tensorObj A X)).hom =
+        eqToHom h₁ ≫
+        ((eqToHom (M.tensorObj_unit_right (M.tensorObj A X)).symm ≫
+            (M.tensorLeft (M.tensorObj A X)).obj (coev X) ≫
+            eqToHom (by
+              simp only [M.tensorObj_assoc, M.tensorObj_unit_right] :
+              M.tensorObj (M.tensorObj A X) (M.tensorObj (dualObj X) X) =
+                M.tensorObj A (M.tensorObj
+                  (M.tensorObj (M.tensorObj X (dualObj X)) M.tensorUnit) X))) ◁
+          ((M.tensorLeft A).map ((M.tensorRight X).map (M.interchange (ev X) (coev A)).hom) ▷
+            (eqToHom (by
+                simp only [M.tensorObj_assoc, M.tensorObj_unit_left] :
+                M.tensorObj A (M.tensorObj
+                    (M.tensorObj M.tensorUnit (M.tensorObj (dualObj A) A)) X) =
+                  M.tensorObj (M.tensorObj A (dualObj A)) (M.tensorObj A X)) ≫
+              (M.tensorRight (M.tensorObj A X)).obj (ev A) ≫
+              eqToHom (M.tensorObj_unit_left (M.tensorObj A X))))) ≫
+        eqToHom h₂ ≫
+        ((M.tensorLeft A).map (cuspC X).hom ▷
+            (M.tensorRight X).obj (snake M dualObj coev ev A)) ≫
+        ((M.tensorLeft A).obj (𝟙 X) ◁ (M.tensorRight X).map (cuspC A).hom) ≫ eqToHom h₃
+  cuspD_tensorObj (A X : B) :
+    ∃ (h₁ : _ = _) (h₂ : _ = _) (h₃ : _ = _),
+      eqToHom (dualObj_tensorObj A X).symm ◁
+          ((cuspD (M.tensorObj A X)).hom ▷ eqToHom (dualObj_tensorObj A X)) =
+        eqToHom h₁ ≫
+          ((M.tensorRight (dualObj A)).map (cuspD X).hom ▷
+            (M.tensorLeft (dualObj X)).obj (𝟙 (dualObj A))) ≫
+          ((M.tensorRight (dualObj A)).obj (dualSnake M dualObj coev ev X) ◁
+            (M.tensorLeft (dualObj X)).map (cuspD A).hom) ≫
+          eqToHom h₂ ≫
+          ((eqToHom (M.tensorObj_unit_left (M.tensorObj (dualObj X) (dualObj A))).symm ≫
+              (M.tensorRight (M.tensorObj (dualObj X) (dualObj A))).obj (coev X) ≫
+              eqToHom (by
+                simp only [M.tensorObj_assoc, M.tensorObj_unit_left] :
+                M.tensorObj (M.tensorObj (dualObj X) X)
+                    (M.tensorObj (dualObj X) (dualObj A)) =
+                  M.tensorObj (dualObj X) (M.tensorObj
+                    (M.tensorObj M.tensorUnit (M.tensorObj X (dualObj X))) (dualObj A)))) ◁
+            ((M.tensorLeft (dualObj X)).map
+                ((M.tensorRight (dualObj A)).map (M.interchange (coev A) (ev X)).hom) ▷
+              (eqToHom (by
+                  simp only [M.tensorObj_assoc, M.tensorObj_unit_right] :
+                  M.tensorObj (dualObj X) (M.tensorObj
+                      (M.tensorObj (M.tensorObj (dualObj A) A) M.tensorUnit) (dualObj A)) =
+                    M.tensorObj (M.tensorObj (dualObj X) (dualObj A))
+                      (M.tensorObj A (dualObj A))) ≫
+                (M.tensorLeft (M.tensorObj (dualObj X) (dualObj A))).obj (ev A) ≫
+                eqToHom (M.tensorObj_unit_right (M.tensorObj (dualObj X) (dualObj A)))))) ≫
+          eqToHom h₃
+  dualObj_dualObj (A : B) : dualObj (dualObj A) = A
+  dual_ev (A : B) :
+    P.dual (ev A) = coev (dualObj A) ≫
+      eqToHom (congrArg (fun Z =&gt; M.tensorObj Z (dualObj A)) (dualObj_dualObj A))
+  mate_cuspD (A : B) :
+    ∃ (h₁ : _ = _) (h₂ : _ = _),
+      conjugateEquiv (P.adj (dualSnake M dualObj coev ev A)) (P.adj (𝟙 (dualObj A)))
+          (cuspD A).hom =
+        eqToHom h₁ ≫ (cuspC (dualObj A)).hom ≫ eqToHom h₂
+  twist_eq {A X : B} (f : A ⟶ X) :
+    ∃ (θ : leftMate M dualObj coev ev dualObj_dualObj f ⟶ rightMate M dualObj coev ev f)
+      (θ' : leftMate M dualObj coev ev dualObj_dualObj (P.dual f) ⟶
+        rightMate M dualObj coev ev (P.dual f)) (h₁ : _ = _) (h₂ : _ = _),
+      IsRightOverTwist M dualObj coev ev dualObj_dualObj P cuspC cuspD f θ ∧
+      IsRightOverTwist M dualObj coev ev dualObj_dualObj P cuspC cuspD (P.dual f) θ' ∧
+      θ = eqToHom h₁ ≫
+        conjugateEquiv (P.adj (rightMate M dualObj coev ev (P.dual f)))
+          (P.adj (leftMate M dualObj coev ev dualObj_dualObj (P.dual f))) θ' ≫ eqToHom h₂</code></pre></details><details><summary>In English</summary><p>SETTING AND NOTATION. B is a type of objects carrying a <code>CategoryTheory.Bicategory</code> instance (universes u for objects, v for 1-cells, w for 2-cells) and an instance that this bicategory is strict. Strict means that composition of 1-cells is associative and unital on the nose, and that the associators and unitors are the canonical 2-cells coming from those equalities. Two arguments are fixed. The first is M, a <code>SemistrictMonoidal</code> structure on B (implicit). The second is P, a <code>SemistrictMonoidal.PlanarPivotal</code> structure on M (explicit). A <code>Pivotal P</code> is a piece of data, not a proposition. It lives in the universe max(u, v, w). Write I for the tensor unit of M and A⊗X for its tensor of objects. M provides the equalities I⊗A = A, A⊗I = A and (A⊗X)⊗Y = A⊗(X⊗Y). For a 1-cell f: X→Y, write A⊗f : A⊗X→A⊗Y for the value of the functor "tensorLeft A" of M, and f⊗A : X⊗A→Y⊗A for the value of "tensorRight A". For a 2-cell α, A⊗α and α⊗A denote the images of α under these functors. Write g;h for composition of 1-cells or of 2-cells in diagrammatic order (first g, then h). Write f◁β for left whiskering of a 2-cell β by a 1-cell f, and α▷g for right whiskering of a 2-cell α by a 1-cell g. "eq" means the canonical 1-cell or 2-cell produced from an equality of objects or of 1-cells; it is an identity up to that equality. For f: A→A' and g: X→X', <code>interchange</code>(f,g) is M's invertible 2-cell (A⊗g);(f⊗X') ≅ (f⊗X);(A'⊗g). dual and adj are those of the underlying <code>PlanarPivotal</code> of P. dual reverses 1-cells, and adj(f) is an adjunction f ⊣ dual(f) with a unit and a counit. <code>conjugateEquiv</code>(adj₁, adj₂) is Mathlib's bijection sending 2-cells g⇒f to 2-cells between the right adjoints. When adj₁ is for f and adj₂ is for g, it sends g⇒f to dual f ⇒ dual g. HELPERS. These are stated for a function d on objects, a family i<sub>A</sub> : I → d(A)⊗A and a family e<sub>A</sub> : A⊗d(A) → I. (a) snake(A) : A → A is the composite A = A⊗I, then A⊗i<sub>A</sub>, then re-association A⊗(dA⊗A) = (A⊗dA)⊗A, then e<sub>A</sub>⊗A, then I⊗A = A. (b) dualSnake(A) : dA → dA is the composite dA = I⊗dA, then i<sub>A</sub>⊗dA, then re-association (dA⊗A)⊗dA = dA⊗(A⊗dA), then dA⊗e<sub>A</sub>, then dA⊗I = dA. (c) leftMate(f), for f: A→X, is a 1-cell dX → dA and needs dd: d(d Z) = Z for all Z. It is the composite dX = dX⊗I, then dX⊗(i<sub>dA</sub> followed by eq d(dA)⊗dA = A⊗dA), then dX⊗(f⊗dA), then re-association to (dX⊗X)⊗dA, then (eq dX⊗X = dX⊗d(dX) followed by e<sub>dX</sub>)⊗dA, then I⊗dA = dA. (d) rightMate(f) : dX → dA is the composite dX = I⊗dX, then i<sub>A</sub>⊗dX, then re-association to dA⊗(A⊗dX), then dA⊗(f⊗dX), then dA⊗e<sub>X</sub>, then dA⊗I = dA. (e) rightMateMap(α), for a 2-cell α: g⇒h between 1-cells A→X, is a 2-cell rightMate(g) ⇒ rightMate(h). It is dA⊗(α⊗dX), right-whiskered by (dA⊗e<sub>X</sub>; eq) and left-whiskered by the first three 1-cells of rightMate. (f) IsRightOverTwist(f, θ) also takes cC<sub>A</sub> : snake(A) ≅ 1<sub>A</sub> and cD<sub>A</sub> : 1<sub>dA</sub> ≅ dualSnake(A). For θ : leftMate(f) ⇒ rightMate(f), it is the proposition that there are equalities h₁,…,h₇ of 1-cells for which θ equals the following composite of seven steps, each followed by eq hₖ. (1) cD<sub>X</sub>.hom ▷ leftMate(f). (2) rightMateMap(unit of adj(dual f)) ▷ leftMate(f). (3) rightMateMap(dual f ◁ (cC<sub>A</sub>.inv ▷ f)) ▷ leftMate(f). (4) The inverse of <code>interchange</code>(i<sub>X</sub>;(dX⊗dual f), i<sub>A</sub>), tensored on the right with dX. It is left-whiskered by eq dX = (I⊗I)⊗dX. It is right-whiskered by the following 1-cells in order: re-association ((dX⊗A)⊗(dA⊗A))⊗dX = dX⊗((A⊗dA)⊗(A⊗dX)); dX⊗(e<sub>A</sub>⊗(A⊗dX)); eq; dX⊗(f⊗dX); dX⊗e<sub>X</sub>; eq; leftMate(f). (5) The forward 2-cell of <code>interchange</code>(leftMate(f), (f⊗dX);e<sub>X</sub>), right-whiskered by eq dA⊗I = dA. It is left-whiskered by (eq; i<sub>A</sub>⊗dX; re-association; rightMate(dual f)⊗(A⊗dX)). (6) (counit of adj(leftMate f))⊗(A⊗dX), right-whiskered by (dA⊗(f⊗dX); dA⊗e<sub>X</sub>; eq). It is left-whiskered by (eq; i<sub>A</sub>⊗dX; re-association). (7) eq h₇. FIELDS. Write d, i, e for dualObj, coev, ev. (1) dualObj d: a function from objects to objects. (2) coev: for each A a 1-cell i<sub>A</sub> : I → dA⊗A. (3) ev: for each A a 1-cell e<sub>A</sub> : A⊗dA → I. (4) cuspC: for each A an invertible 2-cell snake(A) ≅ 1<sub>A</sub>. (5) cuspD: for each A an invertible 2-cell 1<sub>dA</sub> ≅ dualSnake(A). The direction is reversed compared with cuspC. (6) swallowtail_ev: for each A there are equalities h₁,…,h₄ such that a composite 2-cell e<sub>A</sub> ⇒ e<sub>A</sub> equals the identity of e<sub>A</sub>. The equalities are: h₁: e<sub>A</sub> = (A⊗1<sub>dA</sub>);e<sub>A</sub>. h₂: (A⊗dualSnake A);e<sub>A</sub> equals (eq; A⊗(i<sub>A</sub>⊗dA); eq);((A⊗dA)⊗e<sub>A</sub>);(e<sub>A</sub>⊗I);eq. h₃: (eq; A⊗(i<sub>A</sub>⊗dA); eq);(e<sub>A</sub>⊗(A⊗dA));(I⊗e<sub>A</sub>);eq equals (snake A⊗dA);e<sub>A</sub>. h₄: (1<sub>A</sub>⊗dA);e<sub>A</sub> = e<sub>A</sub>. The composite is: eq h₁; (A⊗cuspD<sub>A</sub>.hom)▷e<sub>A</sub>; eq h₂; then (eq A⊗dA = A⊗(I⊗dA); A⊗(i<sub>A</sub>⊗dA); re-association to (A⊗dA)⊗(A⊗dA)) ◁ (interchange(e<sub>A</sub>,e<sub>A</sub>).hom ▷ eq I⊗I = I); eq h₃; (cuspC<sub>A</sub>.hom⊗dA)▷e<sub>A</sub>; eq h₄. (7) swallowtail_coev: for each A there are equalities h₁,…,h₄ such that a composite 2-cell i<sub>A</sub> ⇒ i<sub>A</sub> equals the identity of i<sub>A</sub>. The equalities are: h₁: i<sub>A</sub> = i<sub>A</sub>;(1<sub>dA</sub>⊗A). h₂: i<sub>A</sub>;(dualSnake A⊗A) equals eq;(I⊗i<sub>A</sub>);(i<sub>A</sub>⊗(dA⊗A));eq;dA⊗(e<sub>A</sub>⊗A);eq. h₃: eq;(i<sub>A</sub>⊗I);((dA⊗A)⊗i<sub>A</sub>);eq;dA⊗(e<sub>A</sub>⊗A);eq equals i<sub>A</sub>;(dA⊗snake A). h₄: i<sub>A</sub>;(dA⊗1<sub>A</sub>) = i<sub>A</sub>. The composite is: eq h₁; i<sub>A</sub>◁(cuspD<sub>A</sub>.hom⊗A); eq h₂; then (eq I = I⊗I) ◁ (interchange(i<sub>A</sub>,i<sub>A</sub>).hom ▷ (re-association (dA⊗A)⊗(dA⊗A) = dA⊗((A⊗dA)⊗A); dA⊗(e<sub>A</sub>⊗A); eq dA⊗(I⊗A) = dA⊗A)); eq h₃; i<sub>A</sub>◁(dA⊗cuspC<sub>A</sub>.hom); eq h₄. (8) dualObj_unit: d(I) = I. (9) dualObj_tensorObj: d(A⊗X) = dX⊗dA for all A, X. The order is reversed. (10) coev_unit: i<sub>I</sub> is the eq 1-cell I = d(I)⊗I. (11) ev_unit: e<sub>I</sub> is the eq 1-cell I⊗d(I) = I. (12) coev_tensorObj: i<sub>A⊗X</sub> = i<sub>X</sub>; eq dX⊗X = dX⊗(I⊗X); dX⊗(i<sub>A</sub>⊗X); eq dX⊗((dA⊗A)⊗X) = d(A⊗X)⊗(A⊗X). (13) ev_tensorObj: e<sub>A⊗X</sub> = eq (A⊗X)⊗d(A⊗X) = A⊗((X⊗dX)⊗dA); A⊗(e<sub>X</sub>⊗dA); eq A⊗(I⊗dA) = A⊗dA; e<sub>A</sub>. (14) cuspC_unit: there is an equality h: snake(I) = 1<sub>I</sub> with cuspC<sub>I</sub>.hom = eq h. (15) cuspD_unit: there is an equality h: 1<sub>dI</sub> = dualSnake(I) with cuspD<sub>I</sub>.hom = eq h. (16) cuspC_tensorObj: for all A, X there are equalities h₁, h₂, h₃ such that cuspC<sub>A⊗X</sub>.hom equals the following composite. First eq h₁. Here h₁ says that snake(A⊗X) equals L;(A⊗((X⊗dX)⊗i<sub>A</sub>;e<sub>X</sub>⊗(dA⊗A))⊗X);R. Next, L ◁ ((A⊗(interchange(e<sub>X</sub>,i<sub>A</sub>).hom⊗X)) ▷ R). Here L is (eq A⊗X = (A⊗X)⊗I; (A⊗X)⊗i<sub>X</sub>; eq to A⊗(((X⊗dX)⊗I)⊗X)), and R is (eq A⊗((I⊗(dA⊗A))⊗X) = (A⊗dA)⊗(A⊗X); e<sub>A</sub>⊗(A⊗X); eq I⊗(A⊗X) = A⊗X). Next eq h₂. Here h₂ identifies the resulting 1-cell with (A⊗snake X);(snake A⊗X). Next (A⊗cuspC<sub>X</sub>.hom) ▷ (snake A⊗X), then (A⊗1<sub>X</sub>) ◁ (cuspC<sub>A</sub>.hom⊗X). Last eq h₃, with h₃: (A⊗1<sub>X</sub>);(1<sub>A</sub>⊗X) = 1<sub>A⊗X</sub>. (17) cuspD_tensorObj: for all A, X there are equalities h₁, h₂, h₃ such that two 2-cells agree. The left side is cuspD<sub>A⊗X</sub>.hom conjugated by the equality d(A⊗X) = dX⊗dA: it is left-whiskered by eq dX⊗dA = d(A⊗X) and right-whiskered by eq d(A⊗X) = dX⊗dA. The right side is the following composite. First eq h₁, where h₁ says eq;1<sub>d(A⊗X)</sub>;eq = (1<sub>dX</sub>⊗dA);(dX⊗1<sub>dA</sub>). Then (cuspD<sub>X</sub>.hom⊗dA) ▷ (dX⊗1<sub>dA</sub>). Then (dualSnake X⊗dA) ◁ (dX⊗cuspD<sub>A</sub>.hom). Then eq h₂. Then L' ◁ ((dX⊗(interchange(i<sub>A</sub>,e<sub>X</sub>).hom⊗dA)) ▷ R'). Here L' is (eq dX⊗dA = I⊗(dX⊗dA); i<sub>X</sub>⊗(dX⊗dA); eq to dX⊗((I⊗(X⊗dX))⊗dA)), and R' is (eq dX⊗(((dA⊗A)⊗I)⊗dA) = (dX⊗dA)⊗(A⊗dA); (dX⊗dA)⊗e<sub>A</sub>; eq (dX⊗dA)⊗I = dX⊗dA). Last eq h₃, where h₃ identifies the final 1-cell with eq;dualSnake(A⊗X);eq. (18) dualObj_dualObj: d(dA) = A for all A. (19) dual_ev: dual(e<sub>A</sub>) = i<sub>dA</sub>; eq d(dA)⊗dA = A⊗dA. (20) mate_cuspD: for each A there are equalities h₁: dual(dualSnake A) = snake(dA) and h₂: 1<sub>dA</sub> = dual(1<sub>dA</sub>). With them, <code>conjugateEquiv</code>(adj(dualSnake A), adj(1<sub>dA</sub>)) applied to cuspD<sub>A</sub>.hom equals eq h₁; cuspC<sub>dA</sub>.hom; eq h₂. (21) twist_eq: for every 1-cell f: A→X (A and X implicit) there exist 2-cells θ : leftMate(f) ⇒ rightMate(f) and θ' : leftMate(dual f) ⇒ rightMate(dual f). There also exist equalities h₁: leftMate(f) = dual(rightMate(dual f)) and h₂: dual(leftMate(dual f)) = rightMate(f). These satisfy three conditions: IsRightOverTwist(f, θ) holds; IsRightOverTwist(dual f, θ') holds; and θ = eq h₁; <code>conjugateEquiv</code>(adj(rightMate(dual f)), adj(leftMate(dual f)))(θ'); eq h₂. All mates here are formed with d, i, e and dualObj_dualObj, and IsRightOverTwist uses P, cuspC and cuspD. NOT REQUIRED. The following are not imposed. The cusps are not required to be identities except at I, and they are not required to be natural. No relation between dual(i<sub>A</sub>) and e-data is imposed; only dual_ev is required. dualObj_dualObj is not required to be compatible with dualObj_unit or dualObj_tensorObj. d is not extended to 1-cells. θ and θ' are only required to exist. They are not data, not unique and not required to be invertible. Each "there exist equalities hₖ" merely asserts that the displayed 1-cells are equal and supplies the needed casts.</p></details><details><summary>Used by <span class="count">10</span></summary><ul class="names"><li><a href="../d/Canon.DouglasReutter.Invariant.html#DouglasReutter.IsStateSum">"z is the Douglas–Reutter state sum of the oriented triangulation"</a> <code>DouglasReutter.IsStateSum</code></li><li><a href="../d/Canon.CategoryTheory.Bicategory.Semistrict.Spherical.html#CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal.backTrace">Back trace of an endo-2-cell (closing with the evaluation on the right dual)</a> <code>CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal.backTrace</code></li><li><a href="../d/Canon.DouglasReutter.CanonicalState.html#DouglasReutter.State.canonicalState">Canonical state: the tensor product over all tetrahedra of the copairing elements</a> <code>DouglasReutter.State.canonicalState</code></li><li><a href="../d/Canon.DouglasReutter.CanonicalState.html#DouglasReutter.State.canonicalValue">Contracted product of 10j-symbols (the state-sum weight of one fixed state)</a> <code>DouglasReutter.State.canonicalValue</code></li><li><a href="../d/Canon.DouglasReutter.PentagonComposition.html#DouglasReutter.SimplexLabel.shortSideDual">Dual (transpose) of the short-side map via trace pairings</a> <code>DouglasReutter.SimplexLabel.shortSideDual</code></li><li><a href="../d/Canon.CategoryTheory.Bicategory.Semistrict.Spherical.html#CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal.frontTrace">Front trace of an endo-2-cell (closing with the evaluation of the dual object)</a> <code>CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal.frontTrace</code></li><li><a href="../d/Canon.DouglasReutter.TenJAction.html#DouglasReutter.State.tenJAction">Linear functional on the tensor product of tetrahedral associator spaces whose value on pure tensors is the product of 10j-symbols (the Douglas–Reutter state-sum functional)</a> <code>DouglasReutter.State.tenJAction</code></li><li><a href="../d/Canon.CategoryTheory.Bicategory.Semistrict.Spherical.html#CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal.IsSpherical">Sphericality of a pivotal semistrict monoidal bicategory, tested on 2-endomorphisms of identity 1-morphisms</a> <code>CategoryTheory.Bicategory.SemistrictMonoidal.Pivotal.IsSpherical</code></li><li><a href="../d/Canon.DouglasReutter.State.html#DouglasReutter.State.pairing">Trace pairing between the two associator spaces of a tetrahedron</a> <code>DouglasReutter.State.pairing</code></li><li><a href="../d/Canon.DouglasReutter.PentagonComposition.html#DouglasReutter.SimplexLabel.longSideDual">Transpose of the long side of the pentagon with respect to the trace pairings.</a> <code>DouglasReutter.SimplexLabel.longSideDual</code></li></ul></details><details><summary>Pinnacles above <span class="count">2</span></summary><ul><li><a href="../p/dijkgraaf-witten-crane-yetter.html">Dijkgraaf–Witten theory and the Crane–Yetter invariant</a></li><li><a href="../p/douglas-reutter-fusion-2-categories.html">Douglas–Reutter state-sum invariant of 4-manifolds from fusion 2-categories</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

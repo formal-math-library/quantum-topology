@@ -1,0 +1,106 @@
+import Canon.Lemmas.SatakeTheory.Package.LanglandsSatake.Fibre.FamilyMovedInjective
+import Canon.Lemmas.SatakeTheory.Package.LanglandsSatake.Fibre.FamilyMovedModule
+
+/-!
+# The family of classes of the lowest part of a family
+
+Let `π : T' ⟶ T` be a family over a curve, `b : L ⟶ K` a map on `T'`, as the lowest part of a
+direct image of `K'` from `X`, and let the direct image of `L` to `T` be a module `N`.  When `b` is
+a monomorphism on one fibre and `N` has constant direct image, the adjunct of `b` is a family of
+classes by codimension from `f^* N` into `K'` along which the classes of the functions of `T` move
+injectively.  Here `K` is often the direct image of `K'` along a map `q : X ⟶ T'` over `π`.
+
+## Main results
+
+* `LanglandsSatake.exists_codimensionClasses_of_fibre_mono`
+* `LanglandsSatake.exists_codimensionClasses_of_composite`: for a direct image to `T'`.
+-/
+
+universe u t
+
+open CategoryTheory Limits Pretriangulated AlgebraicGeometry DerivedGeometry TopologicalSpace
+  DerivedCategory ClassicalLanglands ClassicalLanglands.ProperComparison
+  SatakePackage.ClassicalLanglands.ProperComparison CategoryTheory.Abelian
+
+noncomputable section
+
+namespace SatakePackage.LanglandsSatake
+
+open _root_.LanglandsSatake
+
+open SatakePackage
+
+attribute [local instance] SheafOfModules.hasExt HasFiniteBiproducts.of_hasFiniteProducts
+
+/-- The direct image along a composite, up to a shift. -/
+theorem nonempty_push_iso_of_comp {k : Type u} [Field k] {H : SmoothVariety k → Type*}
+    [∀ X, Category (H X)] [∀ X, HasShift (H X) ℤ] [∀ X, HasZeroObject (H X)]
+    [∀ X, Preadditive (H X)] [∀ X (n : ℤ), (shiftFunctor (H X) n).Additive]
+    [∀ X, Pretriangulated (H X)] (O : ProperComparison.Operations H) {X T' T : SmoothVariety k}
+    (q : X ⟶ T') (π : T' ⟶ T) {f : X ⟶ T} (hq : q ≫ π = f) {K : H T'} {M : H X} (n : ℤ)
+    (e : K ≅ ((O.push q).obj M)⟦n⟧) :
+    Nonempty ((O.push π).obj K ≅ ((O.push f).obj M)⟦n⟧) := by
+  subst hq
+  exact ⟨(O.push π).mapIso e ≪≫ ((O.push π).commShiftIso n).app _ ≪≫
+    (shiftFunctor _ n).mapIso ((O.pushComp q π).some.app M)⟩
+
+variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
+  [∀ X : Over (Spec (CommRingCat.of k)),
+    HasDerivedCategory.{u + 1} (SheafOfModules.{u} (differentialOperatorSheaf X))]
+  {P : HolonomicPreservation.{u + 1} k} (I : HolonomicInputs P) {X T S T₀ : SmoothVariety k}
+  [Smooth X.obj.hom] [Smooth T.obj.hom] [CompactSpace X.obj.left] (f : X ⟶ T) [Smooth f.hom.left]
+  [PreservesFiniteLimits (modulePullback f.hom)] [PreservesFiniteColimits (modulePullback f.hom)]
+  [SmoothOfRelativeDimension 1 S.obj.hom] [(I.operations.pull (toPoint S)).Full]
+  [(I.operations.pull (toPoint S)).Faithful] (base : T ⟶ S) (i : T₀ ⟶ T) (f₀ : T₀ ⟶ point)
+  (p : point ⟶ S)
+  (hp : IsPullback (toSchemeHom i) (toSchemeHom f₀) (toSchemeHom base) (toSchemeHom p))
+  {ι : Type t} [Finite ι] {V : ι → SmoothVariety k} (j : ∀ n, V n ⟶ T)
+  [∀ n, IsOpenImmersion (toSchemeHom (j n))]
+  (hdisj : Pairwise fun n n' =>
+    (toSchemeHom (j n)).opensRange ⊓ (toSchemeHom (j n')).opensRange = ⊥)
+  (hcov : ⨆ n, (toSchemeHom (j n)).opensRange = ⊤) (e : ι → ℕ)
+  [∀ n, SmoothOfRelativeDimension (e n) (j n ≫ base).hom.left]
+  {T' T₀' : SmoothVariety k} (π : T' ⟶ T) (i' : T₀' ⟶ T') (g₀ : T₀' ⟶ T₀)
+  (hsq : IsPullback (toSchemeHom i') (toSchemeHom g₀) (toSchemeHom π) (toSchemeHom i))
+  {L K : Hol.{u + 1} T'} (b : L ⟶ K) [Mono ((I.operations.pull i').map b)]
+  (hL : constantObjects I.operations S
+    ((I.operations.push base).obj ((I.operations.push π).obj L)))
+  {N : SheafOfModules.{u} (differentialOperatorSheaf T.obj)}
+  (eN : (holonomicComplexes T.obj).ι.obj ((I.operations.push π).obj L) ≅
+    (singleFunctor _ 0).obj N)
+  {K' : SheafOfModules.{u} (differentialOperatorSheaf X.obj)} (δ : ℕ)
+  (eK : (holonomicComplexes T.obj).ι.obj ((I.operations.push π).obj K) ≅
+    ((directImage f.hom).obj ((singleFunctor _ 0).obj K'))⟦-(δ : ℤ)⟧)
+
+include hp hdisj hcov e hsq b hL eN eK in
+/-- **The family of the lowest part moves the classes of the functions injectively.** -/
+theorem exists_codimensionClasses_of_fibre_mono :
+    ∃ Ψ ∈ codimensionClasses f.hom δ N K', ∀ O : SheafOfModules.{u} (differentialOperatorSheaf
+      T.obj), (O ≅ structureModule T.obj) → Function.Injective fun x : ∀ m, Ext O N m =>
+        gradedComp (LanglandsSatake.gradedMap (modulePullback f.hom) x) Ψ := by
+  let a := eN.inv ≫ (holonomicComplexes T.obj).ι.map ((I.operations.push π).map b) ≫ eK.hom
+  obtain ⟨Ψ, hΨ, hinj⟩ := exists_codimensionClasses_injective f.hom δ a
+  refine ⟨Ψ, hΨ, fun O u => hinj O fun m y y' hy => ?_⟩
+  let c := (shiftFunctor (DerivedCategory _) (-(m : ℤ))).mapIso ((singleFunctor _ 0).mapIso u)
+  refine (cancel_epi c.inv).1 (injective_comp_single_of_fibre_mono I base i f₀ p hp j hdisj hcov e π
+    i' g₀ hsq b hL eN eK (-(m : ℤ)) ?_)
+  simpa only [Category.assoc] using congrArg (c.inv ≫ ·) hy
+
+include hp hdisj hcov e hsq b hL eN in
+/-- **The same for the direct image along a composite** `f = q ≫ π`. -/
+theorem exists_codimensionClasses_of_composite (q : X ⟶ T') (hq : q ≫ π = f)
+    (hK' : IsHolonomicDModule K')
+    (eq : K ≅ ((P.holPush q).obj
+        ⟨(singleFunctor _ 0).obj K', holonomicComplexes_single _ hK'⟩)⟦-(δ :
+      ℤ)⟧) :
+    ∃ Ψ ∈ codimensionClasses f.hom δ N K', ∀ O : SheafOfModules.{u} (differentialOperatorSheaf
+      T.obj), (O ≅ structureModule T.obj) → Function.Injective fun x : ∀ m, Ext O N m =>
+        gradedComp (LanglandsSatake.gradedMap (modulePullback f.hom) x) Ψ := by
+  obtain ⟨e₀⟩ := nonempty_push_iso_of_comp I.operations q π hq (-(δ : ℤ)) eq
+  exact exists_codimensionClasses_of_fibre_mono I f base i f₀ p hp j hdisj hcov e π i' g₀ hsq b hL
+    eN δ ((holonomicComplexes T.obj).ι.mapIso e₀ ≪≫
+      ((holonomicComplexes T.obj).ι.commShiftIso (-(δ : ℤ))).app _)
+
+end SatakePackage.LanglandsSatake
+
+end

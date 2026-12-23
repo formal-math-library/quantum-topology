@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.FurtherTheorems.MooreTachikawa.ScalingProduct</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.FurtherTheorems.MooreTachikawa.ScalingProduct</h1><p class="quiet">2 declarations. <a href="../../library/Canon/FurtherTheorems/MooreTachikawa/ScalingProduct.lean">Lean file</a></p><section id="FurtherTheorems.MooreTachikawa.Scaling.prodCoaction"><h2>coaction of the diagonal scaling on a tensor product</h2><p class="lean">definition <code>FurtherTheorems.MooreTachikawa.Scaling.prodCoaction</code></p><p>The coaction of the diagonal scaling of a product.</p><pre><code>def prodCoaction (s : Scaling P) (t : Scaling Q) :
+    RightComodule ℂ (LaurentPolynomial ℂ) (A ⊗[ℂ] B) where
+  coact := (RightComodule.tensorAlgHom s.coactAlgHom t.coactAlgHom).toLinearMap
+  coassoc := (s.isAlgebraCoaction.tensor t.isAlgebraCoaction).coassoc
+  coact_counit := (s.isAlgebraCoaction.tensor t.isAlgebraCoaction).coact_counit</code></pre><details><summary>In English</summary><p>Let A and B be commutative algebras over the complex numbers, with Poisson algebra structures P and Q respectively. Given a scaling s of P and a scaling t of Q, this defines a right comodule structure on the tensor product of A and B over the complex numbers. The coacting coalgebra is the Laurent polynomial algebra over the complex numbers. The coaction map is the linear map underlying the algebra homomorphism that <code>RightComodule.tensorAlgHom</code> forms from the coaction homomorphisms of s and t.</p></details></section><section id="FurtherTheorems.MooreTachikawa.Scaling.prod"><h2>diagonal scaling on a tensor product of Poisson algebras</h2><p class="lean">definition <code>FurtherTheorems.MooreTachikawa.Scaling.prod</code></p><p>The diagonal scaling of a product.</p><pre><code>def prod (s : Scaling P) (t : Scaling Q) : Scaling (P.tensorProduct Q) where
+  coaction := s.prodCoaction t
+  coact_one := map_one (RightComodule.tensorAlgHom s.coactAlgHom t.coactAlgHom)
+  coact_mul := map_mul (RightComodule.tensorAlgHom s.coactAlgHom t.coactAlgHom)
+  scale_bracket z u v := by
+    simp only [formAction_prodCoaction]
+    induction u using TensorProduct.induction_on with
+    | zero =&gt; simp
+    | add u u' hu hu' =&gt; simp only [map_add, LinearMap.add_apply, smul_add, hu, hu']
+    | tmul a b =&gt;
+      induction v using TensorProduct.induction_on with
+      | zero =&gt; simp
+      | add v v' hv hv' =&gt; simp only [map_add, smul_add, hv, hv']
+      | tmul c d =&gt;
+        simp only [PoissonAlgebra.tensorProduct, PoissonAlgebra.tensorProductBracket_tmul, map_add,
+          Algebra.TensorProduct.map_tmul, map_mul, ← s.act_bracket, ← t.act_bracket, smul_add,
+          smul_tmul', tmul_smul]</code></pre><details><summary>In English</summary><p>Let A and B be commutative algebras over the complex numbers, with Poisson algebra structures P and Q respectively. Given a scaling s of P and a scaling t of Q, this defines a scaling of the tensor product Poisson algebra <code>P.tensorProduct Q</code> on the tensor product of A and B over the complex numbers. Its coaction is <code>prodCoaction</code> of s and t.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.AlgebraicGeometry.Hamiltonian.Algebra.html#HamiltonianAlgebra.prod">Product of two Hamiltonian algebras, on the tensor product</a> <code>HamiltonianAlgebra.prod</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

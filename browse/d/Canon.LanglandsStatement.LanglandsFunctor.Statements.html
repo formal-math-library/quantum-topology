@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.LanglandsStatement.LanglandsFunctor.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.LanglandsStatement.LanglandsFunctor.Statements</h1><p class="quiet">3 declarations. <a href="../../library/Canon/LanglandsStatement/LanglandsFunctor/Statements.lean">Lean file</a></p><section id="LanglandsStatement.coarseFunctor"><h2>existence and uniqueness of the coarse langlands functor</h2><p class="lean">statement <code>LanglandsStatement.coarseFunctor</code></p><p>The coarse Langlands functor.  For every Satake functor of a pinned connected reductive group <code>G</code> there is a colimit-preserving functor from half-twisted crystals on the stack of <code>G</code>-bundles to sheaves on the stack of local systems of the dual group that intertwines Hecke functors with evaluations and whose global sections are the vacuum coefficient; it is unique up to natural equivalence and carries compact objects to eventually coconnective ones.  The half-twisted crystals are compactly generated.</p><dl><dt>See more</dt><dd><a href="../s/glc-i-construction-functor.html">Gaitsgory, Raskin (2024)</a> p.14</dd><dt>Catalogue</dt><dd>qt-thm-w-gl-coarse-functor</dd><dt>First proved or stated (we believe)</dt><dd>Faergeman, Raskin (2022), Non-vanishing of geometric Whittaker coefficients for reductive groups [coarse functor, input to boundedness]; Gaitsgory, Raskin (2024), Proof of the geometric Langlands conjecture I: construction of the functor [half-twisted form and boundedness]; Drinfeld, Gaitsgory (2015), Compact generation of the category of D-modules on the stack of G-bundles on a curve [compact generation].</dd><dt>Convention</dt><dd>Vect-linearity is part of being a Langlands functor; the square root of det on Bun<sub>N</sub> is any constant line squaring to its pullback, and the claim holds for each; existence of the objects named is part of the claim.</dd></dl><details><summary>Lean code <span class="count">66 lines</span></summary><pre><code>theorem coarseFunctor (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (X : Over (Spec (CommRingCat.of k))) [IsSmoothProjectiveCurve X.hom]
+    (θ : SatakeTheory.CanonicalSquareRoot X.hom)
+    (H : Type u) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (hG : HopfAlgebra.IsReductive k H) [ConnectedSpace (PrimeSpectrum H)]
+    {Λ : Type u} [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (P : HopfAlgebra.Pinning k H Λ)
+    (Hd : Type u) [CommRing Hd] [HopfAlgebra k Hd] (hGd : HopfAlgebra.IsReductive k Hd)
+    [ConnectedSpace (PrimeSpectrum Hd)]
+    (Pd : HopfAlgebra.Pinning k Hd (Module.Dual ℤ Λ)) (hdual : P.IsDual Pd) :
+    (∃ (BG : Prestack k) (η : classifyingPoints k Hd ⟶ BG.obj), IsClassifyingStack k Hd η) ∧
+    ∀ (BG : Prestack k) (η : classifyingPoints k Hd ⟶ BG.obj), IsClassifyingStack k Hd η →
+      let LS := localSystems X BG
+      let B := bunStack X ((Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of k)))
+      let T := ((Spec (CommRingCat.of (AddMonoidAlgebra k Λ))).asOver (Spec (CommRingCat.of k)))
+      (∃ (L : StackLine B) (F : SchemeTorsor T X)
+          (χN : (bunUnipotentStack P.toBorelTorus X F).toBasedCategory ⥤ᵇ
+            (ClassicalPrestack.affineLine k).toBasedCategory)
+          (e : (Prestack.QCoh (ClassicalPrestack.affineLine k).deRham : SSet.{u + 1}) _⦋0⦌)
+          (d : ℤ),
+        IsDetLine L ∧ IsRhoTorsor P.toBorelTorus θ.lineBundle.obj F ∧
+          IsExtensionCharacter P F χN ∧ IsExponentialCrystal e ∧
+          (BorelTorus.BunFixedTorus.toBase (P := P.toBorelTorus) (C := X)
+            (F := F)).IsSmoothOfDimension d ∧
+          ∃ (V : ModuleCat.{u} k) (_ : Module.Invertible k V),
+            Nonempty (StackLine.Iso ((StackLine.constant _ V).tensor (StackLine.constant _ V))
+              (StackLine.pullback (X := B) (bunUnipotentToBunGroup P.toBorelTorus X F) L))) ∧
+      ∀ L : StackLine B,
+        IsDetLine L →
+        InfinityCat.IsCompactlyGenerated.{u} (halfTwisted L : SSet.{u + 1}) ∧
+        ∀ (F : SchemeTorsor T X)
+          (χN : (bunUnipotentStack P.toBorelTorus X F).toBasedCategory ⥤ᵇ
+            (ClassicalPrestack.affineLine k).toBasedCategory)
+          (e : (Prestack.QCoh (ClassicalPrestack.affineLine k).deRham : SSet.{u + 1}) _⦋0⦌)
+          (d : ℤ),
+          IsRhoTorsor P.toBorelTorus θ.lineBundle.obj F → IsExtensionCharacter P F χN →
+          IsExponentialCrystal e →
+          (BorelTorus.BunFixedTorus.toBase (P := P.toBorelTorus) (C := X)
+            (F := F)).IsSmoothOfDimension d →
+          let N := bunUnipotentStack P.toBorelTorus X F
+          let p : N.toBasedCategory ⥤ᵇ B.toBasedCategory :=
+            bunUnipotentToBunGroup P.toBorelTorus X F
+          ∀ (V : ModuleCat.{u} k) [Module.Invertible k V]
+            (i : StackLine.Iso ((StackLine.constant N V).tensor (StackLine.constant N V))
+              (L.pullback p)),
+            let pStar : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh N.deRham :=
+              (halfTwisted L).ι ≫
+                Prestack.underlyingPullback (ClassicalPrestack.deRhamMap (rootSection p i))
+            let expChar := (Prestack.underlyingPullback (ClassicalPrestack.deRhamMap χN)).app _ e
+            (∃ coeff, IsTwistedCohomology pStar expChar (2 * d) coeff) ∧
+            ∀ coeff : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh (Prestack.point k),
+              IsTwistedCohomology pStar expChar (2 * d) coeff →
+              ∀ S : representationFamily X BG ⟶ (automorphicFamily k H X : SSet.{u + 1}),
+                IsSatakeMap (H := H) (X := X) P.toBorelTorus Pd.toBorelTorus η S →
+                (∃ c : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh LS,
+                  SSet.PreservesSmallColimits.{u} c ∧ IsLanglandsFunctor η S coeff c) ∧
+                (∀ c c' : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh LS,
+                  SSet.PreservesSmallColimits.{u} c → IsLanglandsFunctor η S coeff c →
+                  SSet.PreservesSmallColimits.{u} c' → IsLanglandsFunctor η S coeff c' →
+                  AreEquivalentFunctors c c') ∧
+                ∀ c : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh LS,
+                  SSet.PreservesSmallColimits.{u} c → IsLanglandsFunctor η S coeff c →
+                  ∀ x, SSet.IsCardinalCompact.{u} Cardinal.aleph0 x →
+                    SatakeTheory.IsEventuallyCoconnective (Prestack.connectiveSheaves LS)
+                      (c.app _ x) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be an algebraically closed field of characteristic zero. Let X be a smooth projective curve over k, with a square root θ of its canonical bundle (<a href="../d/Canon.SatakeTheory.CanonicalSquareRoot.html#SatakeTheory.CanonicalSquareRoot"><code>SatakeTheory.CanonicalSquareRoot</code></a>). Let G = Spec H, where H is a commutative Hopf algebra of finite type over k that is reductive and has connected spectrum. Let Λ be a free abelian group of finite rank, and let P be a pinning of H with lattice Λ. Let Hd be a commutative Hopf algebra over k that is reductive and has connected spectrum. Let Pd be a pinning of Hd with lattice the dual of Λ, and assume that P is dual to Pd (<code>IsDual</code>). Then there are a prestack BG and a map η from <code>classifyingPoints k Hd</code> to BG satisfying <code>IsClassifyingStack</code>. Moreover, the following holds for every such BG and η. Write LS for <code>localSystems X BG</code>, B for the stack <code>bunStack</code> of G-bundles on X, and T for the torus Spec k[Λ]. For a T-torsor F on X, write N for <code>bunUnipotentStack P.toBorelTorus X F</code> and p for the map <code>bunUnipotentToBunGroup</code> from N to B. Call (F, χN, e, d) admissible if the following four conditions hold. F is a T-torsor on X satisfying <code>IsRhoTorsor</code> for the line bundle of θ. χN is a map from N to the affine line satisfying <code>IsExtensionCharacter</code>. e is an object of quasi-coherent sheaves on the de Rham prestack of the affine line satisfying <code>IsExponentialCrystal</code>. d is an integer such that the structure map <code>BorelTorus.BunFixedTorus.toBase</code> for F is smooth of dimension d. (1) There are a line L on B satisfying <code>IsDetLine</code>, an admissible (F, χN, e, d), and an invertible k-module V such that the tensor square of the constant line V on N is isomorphic to the pullback of L along p. (2) For every line L on B satisfying <code>IsDetLine</code>, the infinity-category <code>halfTwisted L</code> is compactly generated. (3) Take any such L, any admissible (F, χN, e, d), any invertible k-module V, and any isomorphism i from the tensor square of the constant line V on N to the pullback of L along p. Let pStar be the inclusion of <code>halfTwisted L</code> followed by pullback along the de Rham map of <code>rootSection p i</code>. Let expChar be the pullback of e along the de Rham map of χN. Then there is a functor coeff satisfying <code>IsTwistedCohomology</code> for pStar, expChar and 2d. For every such coeff from <code>halfTwisted L</code> to quasi-coherent sheaves on the point, and every map S from <code>representationFamily X BG</code> to <code>automorphicFamily k H X</code> satisfying <code>IsSatakeMap</code> for the Borel-torus data of P and Pd and for η, three statements hold. First, there is a functor c from <code>halfTwisted L</code> to quasi-coherent sheaves on LS that preserves small colimits and satisfies <code>IsLanglandsFunctor η S coeff c</code>. Second, any two such functors are equivalent. Third, every such functor sends each compact object to an eventually coconnective object, relative to <code>Prestack.connectiveSheaves LS</code>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section><section id="LanglandsStatement.langlandsForTori"><h2>geometric langlands equivalence for tori</h2><p class="lean">statement <code>LanglandsStatement.langlandsForTori</code></p><p>Geometric Langlands for a torus.  For a torus <code>G</code> the functor from ind-coherent sheaves with nilpotent singular support to quasi-coherent sheaves on local systems of the dual torus is an equivalence, and for every Satake functor there is an equivalence from half-twisted crystals on the stack of <code>G</code>-bundles to quasi-coherent sheaves on local systems that intertwines Hecke functors with evaluations and has the vacuum coefficient as global sections.</p><dl><dt>See more</dt><dd><a href="../s/glc-i-construction-functor.html">Gaitsgory, Raskin (2024)</a> p.14</dd><dt>Catalogue</dt><dd>qt-thm-w-gl-langlands-for-tori</dd><dt>First proved or stated (we believe)</dt><dd>Laumon (1996), Transformation de Fourier généralisée; Rothstein (1996), Sheaves with connection on abelian varieties.</dd><dt>Convention</dt><dd>G is a torus when the maximal torus of its pinning is all of it; Vect-linearity is part of being a Langlands functor; the square root of det on Bun<sub>N</sub> is any constant line squaring to its pullback, and the claim holds for each; existence of the objects named is part of the claim.</dd></dl><details><summary>Lean code <span class="count">65 lines</span></summary><pre><code>theorem langlandsForTori (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (X : Over (Spec (CommRingCat.of k))) [IsSmoothProjectiveCurve X.hom]
+    (θ : X.left.Modules) (hθ : Scheme.Modules.IsLocallyFreeOfRank 1 θ)
+    (hθω : Nonempty (Scheme.Modules.tensorObj θ θ ≅ Scheme.canonicalBundle X.hom))
+    (H : Type u) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (hG : HopfAlgebra.IsReductive k H) [ConnectedSpace (PrimeSpectrum H)]
+    {Λ : Type u} [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (P : HopfAlgebra.Pinning k H Λ)
+    (Hd : Type u) [CommRing Hd] [HopfAlgebra k Hd] (hGd : HopfAlgebra.IsReductive k Hd)
+    [ConnectedSpace (PrimeSpectrum Hd)]
+    (Pd : HopfAlgebra.Pinning k Hd (Module.Dual ℤ Λ)) (hdual : P.IsDual Pd)
+    (hT : Function.Injective P.torus) :
+    (∃ (BG : Prestack k) (η : classifyingPoints k Hd ⟶ BG.obj), IsClassifyingStack k Hd η) ∧
+    ∀ (BG : Prestack k) (η : classifyingPoints k Hd ⟶ BG.obj), IsClassifyingStack k Hd η →
+      let LS := localSystems X BG
+      let C := Prestack.supportedCoherent LS (nilpotentSupport X Hd η)
+      (∃ (I : SSet.{u + 1}) (j : (C : SSet.{u + 1}) ⟶ I) (Ψ : I ⟶ Prestack.QCoh LS),
+        IsIndCompletion.{u} j ∧ SSet.PreservesSmallColimits.{u} Ψ ∧
+          AreEquivalentFunctors (j ≫ Ψ) C.ι) ∧
+      (∀ (I : SSet.{u + 1}) (j : (C : SSet.{u + 1}) ⟶ I) (Ψ : I ⟶ Prestack.QCoh LS),
+        IsIndCompletion.{u} j → SSet.PreservesSmallColimits.{u} Ψ →
+          AreEquivalentFunctors (j ≫ Ψ) C.ι → InfinityCat.IsEquivalence Ψ) ∧
+      let B := bunStack X ((Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of k)))
+      let T := ((Spec (CommRingCat.of (AddMonoidAlgebra k Λ))).asOver (Spec (CommRingCat.of k)))
+      (∃ (L : StackLine B) (F : SchemeTorsor T X)
+          (χN : (bunUnipotentStack P.toBorelTorus X F).toBasedCategory ⥤ᵇ
+            (ClassicalPrestack.affineLine k).toBasedCategory)
+          (e : (Prestack.QCoh (ClassicalPrestack.affineLine k).deRham : SSet.{u + 1}) _⦋0⦌)
+          (d : ℤ),
+        IsDetLine L ∧ IsRhoTorsor P.toBorelTorus θ F ∧ IsExtensionCharacter P F χN ∧
+          IsExponentialCrystal e ∧
+          (BorelTorus.BunFixedTorus.toBase (P := P.toBorelTorus) (C := X)
+            (F := F)).IsSmoothOfDimension d ∧
+          ∃ (V : ModuleCat.{u} k) (_ : Module.Invertible k V),
+            Nonempty (StackLine.Iso ((StackLine.constant _ V).tensor (StackLine.constant _ V))
+              (StackLine.pullback (X := B) (bunUnipotentToBunGroup P.toBorelTorus X F) L))) ∧
+      ∀ L : StackLine B,
+        IsDetLine L →
+        ∀ (F : SchemeTorsor T X)
+          (χN : (bunUnipotentStack P.toBorelTorus X F).toBasedCategory ⥤ᵇ
+            (ClassicalPrestack.affineLine k).toBasedCategory)
+          (e : (Prestack.QCoh (ClassicalPrestack.affineLine k).deRham : SSet.{u + 1}) _⦋0⦌)
+          (d : ℤ),
+          IsRhoTorsor P.toBorelTorus θ F → IsExtensionCharacter P F χN →
+          IsExponentialCrystal e →
+          (BorelTorus.BunFixedTorus.toBase (P := P.toBorelTorus) (C := X)
+            (F := F)).IsSmoothOfDimension d →
+          let N := bunUnipotentStack P.toBorelTorus X F
+          let p : N.toBasedCategory ⥤ᵇ B.toBasedCategory :=
+            bunUnipotentToBunGroup P.toBorelTorus X F
+          ∀ (V : ModuleCat.{u} k) [Module.Invertible k V]
+            (i : StackLine.Iso ((StackLine.constant N V).tensor (StackLine.constant N V))
+              (L.pullback p)),
+            let pStar : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh N.deRham :=
+              (halfTwisted L).ι ≫
+                Prestack.underlyingPullback (ClassicalPrestack.deRhamMap (rootSection p i))
+            let expChar := (Prestack.underlyingPullback (ClassicalPrestack.deRhamMap χN)).app _ e
+            (∃ coeff, IsTwistedCohomology pStar expChar (2 * d) coeff) ∧
+            ∀ coeff : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh (Prestack.point k),
+              IsTwistedCohomology pStar expChar (2 * d) coeff →
+              ∀ S : representationFamily X BG ⟶ (automorphicFamily k H X : SSet.{u + 1}),
+                IsSatakeMap (H := H) (X := X) P.toBorelTorus Pd.toBorelTorus η S →
+                ∃ c : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh LS,
+                  InfinityCat.IsEquivalence c ∧ IsLanglandsFunctor η S coeff c :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be an algebraically closed field of characteristic zero. Let X be a smooth projective curve over k. Let θ be a sheaf of modules on X that is locally free of rank 1 and whose tensor square is isomorphic to the canonical bundle. Let G = Spec H, where H is a commutative Hopf algebra of finite type over k that is reductive and has connected spectrum. Let Λ be a free abelian group of finite rank, and let P be a pinning of H with lattice Λ. Let Hd be a commutative Hopf algebra over k that is reductive and has connected spectrum. Let Pd be a pinning of Hd with lattice the dual of Λ, and assume that P is dual to Pd (<code>IsDual</code>). Assume that the map <code>P.torus</code> is injective, which expresses that G is a torus. Then there are a prestack BG and a map η from <code>classifyingPoints k Hd</code> to BG satisfying <code>IsClassifyingStack</code>. Moreover, the following holds for every such BG and η. Write LS for <code>localSystems X BG</code>, and C for the coherent sheaves on LS with support condition <code>nilpotentSupport X Hd η</code> (<code>Prestack.supportedCoherent</code>). Consider triples (I, j, Ψ) in which j from C to I is an Ind-completion, Ψ is a functor from I to quasi-coherent sheaves on LS preserving small colimits, and j followed by Ψ is equivalent to the inclusion of C. (1) Such a triple exists. (2) For every such triple, Ψ is an equivalence. Write B for the stack <code>bunStack</code> of G-bundles on X, and T for the torus Spec k[Λ]. For a T-torsor F on X, write N for <code>bunUnipotentStack P.toBorelTorus X F</code> and p for the map <code>bunUnipotentToBunGroup</code> from N to B. Call (F, χN, e, d) admissible if the following four conditions hold. F is a T-torsor on X satisfying <code>IsRhoTorsor</code> for θ. χN is a map from N to the affine line satisfying <code>IsExtensionCharacter</code>. e is an object of quasi-coherent sheaves on the de Rham prestack of the affine line satisfying <code>IsExponentialCrystal</code>. d is an integer such that the structure map <code>BorelTorus.BunFixedTorus.toBase</code> for F is smooth of dimension d. (3) There are a line L on B satisfying <code>IsDetLine</code>, an admissible (F, χN, e, d), and an invertible k-module V such that the tensor square of the constant line V on N is isomorphic to the pullback of L along p. (4) Take any line L on B satisfying <code>IsDetLine</code>, any admissible (F, χN, e, d), any invertible k-module V, and any isomorphism i from the tensor square of the constant line V on N to the pullback of L along p. Let pStar be the inclusion of <code>halfTwisted L</code> followed by pullback along the de Rham map of <code>rootSection p i</code>. Let expChar be the pullback of e along the de Rham map of χN. Then there is a functor coeff satisfying <code>IsTwistedCohomology</code> for pStar, expChar and 2d. For every such coeff from <code>halfTwisted L</code> to quasi-coherent sheaves on the point, and every map S from <code>representationFamily X BG</code> to <code>automorphicFamily k H X</code> satisfying <code>IsSatakeMap</code> for the Borel-torus data of P and Pd and for η, there is an equivalence c from <code>halfTwisted L</code> to quasi-coherent sheaves on LS satisfying <code>IsLanglandsFunctor η S coeff c</code>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section><section id="LanglandsStatement.mainEquivalence"><h2>geometric langlands equivalence with nilpotent singular support</h2><p class="lean">statement <code>LanglandsStatement.mainEquivalence</code></p><p>The geometric Langlands equivalence.  For a pinned connected reductive group <code>G</code> a Satake functor exists, and for each of them there is an equivalence from half-twisted crystals on the stack of <code>G</code>-bundles to ind-coherent sheaves with nilpotent singular support on the stack of local systems of the dual group, whose composite with the functor to quasi-coherent sheaves intertwines Hecke functors with evaluations and has the vacuum coefficient as global sections.</p><dl><dt>See more</dt><dd><a href="../s/glc-i-construction-functor.html">Gaitsgory, Raskin (2024)</a> p.15</dd><dt>Catalogue</dt><dd>qt-thm-w-gl-main-equivalence</dd><dt>First proved or stated (we believe)</dt><dd>Gaitsgory, Raskin et al. (2024), Proof of the geometric Langlands conjecture I–V.</dd><dt>Convention</dt><dd>IndCoh is any Ind-completion of Coh_Nilp and L is linear as ΨL is, Ψ being fully faithful on compact objects; the square root of det on Bun<sub>N</sub> is any constant line squaring to its pullback, and the claim holds for each; existence of the objects named is part of the claim.</dd></dl><details><summary>Lean code <span class="count">66 lines</span></summary><pre><code>theorem mainEquivalence (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (X : Over (Spec (CommRingCat.of k))) [IsSmoothProjectiveCurve X.hom]
+    (θ : X.left.Modules) (hθ : Scheme.Modules.IsLocallyFreeOfRank 1 θ)
+    (hθω : Nonempty (Scheme.Modules.tensorObj θ θ ≅ Scheme.canonicalBundle X.hom))
+    (H : Type u) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (hG : HopfAlgebra.IsReductive k H) [ConnectedSpace (PrimeSpectrum H)]
+    {Λ : Type u} [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (P : HopfAlgebra.Pinning k H Λ)
+    (Hd : Type u) [CommRing Hd] [HopfAlgebra k Hd] (hGd : HopfAlgebra.IsReductive k Hd)
+    [ConnectedSpace (PrimeSpectrum Hd)]
+    (Pd : HopfAlgebra.Pinning k Hd (Module.Dual ℤ Λ)) (hdual : P.IsDual Pd) :
+    (∃ (BG : Prestack k) (η : classifyingPoints k Hd ⟶ BG.obj), IsClassifyingStack k Hd η) ∧
+    ∀ (BG : Prestack k) (η : classifyingPoints k Hd ⟶ BG.obj), IsClassifyingStack k Hd η →
+      let LS := localSystems X BG
+      let C := Prestack.supportedCoherent LS (nilpotentSupport X Hd η)
+      (∃ (I : SSet.{u + 1}) (j : (C : SSet.{u + 1}) ⟶ I) (Ψ : I ⟶ Prestack.QCoh LS),
+        IsIndCompletion.{u} j ∧ SSet.PreservesSmallColimits.{u} Ψ ∧
+          AreEquivalentFunctors (j ≫ Ψ) C.ι) ∧
+      (∃ S : representationFamily X BG ⟶ (automorphicFamily k H X : SSet.{u + 1}),
+        IsSatakeMap (H := H) (X := X) P.toBorelTorus Pd.toBorelTorus η S) ∧
+      let B := bunStack X ((Spec (CommRingCat.of H)).asOver (Spec (CommRingCat.of k)))
+      let T := ((Spec (CommRingCat.of (AddMonoidAlgebra k Λ))).asOver (Spec (CommRingCat.of k)))
+      (∃ (L : StackLine B) (F : SchemeTorsor T X)
+          (χN : (bunUnipotentStack P.toBorelTorus X F).toBasedCategory ⥤ᵇ
+            (ClassicalPrestack.affineLine k).toBasedCategory)
+          (e : (Prestack.QCoh (ClassicalPrestack.affineLine k).deRham : SSet.{u + 1}) _⦋0⦌)
+          (d : ℤ),
+        IsDetLine L ∧ IsRhoTorsor P.toBorelTorus θ F ∧ IsExtensionCharacter P F χN ∧
+          IsExponentialCrystal e ∧
+          (BorelTorus.BunFixedTorus.toBase (P := P.toBorelTorus) (C := X)
+            (F := F)).IsSmoothOfDimension d ∧
+          ∃ (V : ModuleCat.{u} k) (_ : Module.Invertible k V),
+            Nonempty (StackLine.Iso ((StackLine.constant _ V).tensor (StackLine.constant _ V))
+              (StackLine.pullback (X := B) (bunUnipotentToBunGroup P.toBorelTorus X F) L))) ∧
+      ∀ L : StackLine B,
+        IsDetLine L →
+        ∀ (F : SchemeTorsor T X)
+          (χN : (bunUnipotentStack P.toBorelTorus X F).toBasedCategory ⥤ᵇ
+            (ClassicalPrestack.affineLine k).toBasedCategory)
+          (e : (Prestack.QCoh (ClassicalPrestack.affineLine k).deRham : SSet.{u + 1}) _⦋0⦌)
+          (d : ℤ),
+          IsRhoTorsor P.toBorelTorus θ F → IsExtensionCharacter P F χN →
+          IsExponentialCrystal e →
+          (BorelTorus.BunFixedTorus.toBase (P := P.toBorelTorus) (C := X)
+            (F := F)).IsSmoothOfDimension d →
+          let N := bunUnipotentStack P.toBorelTorus X F
+          let p : N.toBasedCategory ⥤ᵇ B.toBasedCategory :=
+            bunUnipotentToBunGroup P.toBorelTorus X F
+          ∀ (V : ModuleCat.{u} k) [Module.Invertible k V]
+            (i : StackLine.Iso ((StackLine.constant N V).tensor (StackLine.constant N V))
+              (L.pullback p)),
+            let pStar : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh N.deRham :=
+              (halfTwisted L).ι ≫
+                Prestack.underlyingPullback (ClassicalPrestack.deRhamMap (rootSection p i))
+            let expChar := (Prestack.underlyingPullback (ClassicalPrestack.deRhamMap χN)).app _ e
+            (∃ coeff, IsTwistedCohomology pStar expChar (2 * d) coeff) ∧
+            ∀ coeff : (halfTwisted L : SSet.{u + 1}) ⟶ Prestack.QCoh (Prestack.point k),
+              IsTwistedCohomology pStar expChar (2 * d) coeff →
+              ∀ S : representationFamily X BG ⟶ (automorphicFamily k H X : SSet.{u + 1}),
+                IsSatakeMap (H := H) (X := X) P.toBorelTorus Pd.toBorelTorus η S →
+                ∀ (I : SSet.{u + 1}) (j : (C : SSet.{u + 1}) ⟶ I) (Ψ : I ⟶ Prestack.QCoh LS),
+                  IsIndCompletion.{u} j → SSet.PreservesSmallColimits.{u} Ψ →
+                  AreEquivalentFunctors (j ≫ Ψ) C.ι →
+                  ∃ E : (halfTwisted L : SSet.{u + 1}) ⟶ I,
+                    InfinityCat.IsEquivalence E ∧ IsLanglandsFunctor η S coeff (E ≫ Ψ :) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let k be an algebraically closed field of characteristic zero. Let X be a smooth projective curve over k. Let θ be a sheaf of modules on X that is locally free of rank 1 and whose tensor square is isomorphic to the canonical bundle. Let G = Spec H, where H is a commutative Hopf algebra of finite type over k that is reductive and has connected spectrum. Let Λ be a free abelian group of finite rank, and let P be a pinning of H with lattice Λ. Let Hd be a commutative Hopf algebra over k that is reductive and has connected spectrum. Let Pd be a pinning of Hd with lattice the dual of Λ, and assume that P is dual to Pd (<code>IsDual</code>). Then there are a prestack BG and a map η from <code>classifyingPoints k Hd</code> to BG satisfying <code>IsClassifyingStack</code>. Moreover, the following holds for every such BG and η. Write LS for <code>localSystems X BG</code>, and C for the coherent sheaves on LS with support condition <code>nilpotentSupport X Hd η</code> (<code>Prestack.supportedCoherent</code>). Consider triples (I, j, Ψ) in which j from C to I is an Ind-completion, Ψ is a functor from I to quasi-coherent sheaves on LS preserving small colimits, and j followed by Ψ is equivalent to the inclusion of C. (1) Such a triple exists. (2) There is a map S from <code>representationFamily X BG</code> to <code>automorphicFamily k H X</code> satisfying <code>IsSatakeMap</code> for the Borel-torus data of P and Pd and for η. Write B for the stack <code>bunStack</code> of G-bundles on X, and T for the torus Spec k[Λ]. For a T-torsor F on X, write N for <code>bunUnipotentStack P.toBorelTorus X F</code> and p for the map <code>bunUnipotentToBunGroup</code> from N to B. Call (F, χN, e, d) admissible if the following four conditions hold. F is a T-torsor on X satisfying <code>IsRhoTorsor</code> for θ. χN is a map from N to the affine line satisfying <code>IsExtensionCharacter</code>. e is an object of quasi-coherent sheaves on the de Rham prestack of the affine line satisfying <code>IsExponentialCrystal</code>. d is an integer such that the structure map <code>BorelTorus.BunFixedTorus.toBase</code> for F is smooth of dimension d. (3) There are a line L on B satisfying <code>IsDetLine</code>, an admissible (F, χN, e, d), and an invertible k-module V such that the tensor square of the constant line V on N is isomorphic to the pullback of L along p. (4) Take any line L on B satisfying <code>IsDetLine</code>, any admissible (F, χN, e, d), any invertible k-module V, and any isomorphism i from the tensor square of the constant line V on N to the pullback of L along p. Let pStar be the inclusion of <code>halfTwisted L</code> followed by pullback along the de Rham map of <code>rootSection p i</code>. Let expChar be the pullback of e along the de Rham map of χN. Then there is a functor coeff satisfying <code>IsTwistedCohomology</code> for pStar, expChar and 2d. For every such coeff from <code>halfTwisted L</code> to quasi-coherent sheaves on the point, every map S as in (2), and every triple (I, j, Ψ) as above, there is an equivalence E from <code>halfTwisted L</code> to I such that E followed by Ψ satisfies <code>IsLanglandsFunctor</code> for η, S and coeff.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/geometric-langlands.html">The geometric Langlands equivalence</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

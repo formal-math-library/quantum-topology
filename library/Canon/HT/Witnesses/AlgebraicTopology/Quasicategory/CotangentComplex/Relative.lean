@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.Quasicategory.CotangentComplex.Relative
+
+namespace HT.Witnesses.AlgebraicTopology.Quasicategory.CotangentComplex.Relative
+
+end HT.Witnesses.AlgebraicTopology.Quasicategory.CotangentComplex.Relative

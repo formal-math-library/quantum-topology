@@ -1,0 +1,447 @@
+import Canon.QuantumGroup.SimplyConnectedQuantumGroup
+import Canon.QuantumGroup.AntipodeCop
+import Canon.QuantumGroup.CoOpposite
+import Canon.Lemmas.QuantumGroup.CartanExamples
+import Canon.Lemmas.QuantumGroup.CartanIndependent
+import Canon.Lemmas.QuantumGroup.GeneratorNonzero
+import Canon.Lemmas.QuantumGroup.GenericParameter
+import Canon.Lemmas.QuantumGroup.HopfOpposite
+import Canon.Lemmas.QuantumGroup.SimplyConnected
+import Mathlib.Analysis.Complex.Basic
+
+/-!
+# Tests for the simply connected quantum group
+
+* Relations: the generators `K̆_i = K_(ᾰ_i)` of the fundamental weights satisfy
+  `K̆_i E_j = q^(δ_ij d_i) E_j K̆_i` and `K̆_i F_j = q^(-δ_ij d_i) F_j K̆_i`; the commutator of
+  `E_i` and `F_i` is `(K_(α_i) - K_(α_i)⁻¹) / (q_i - q_i⁻¹)` with `α_i = ∑_j a_ji ᾰ_j`; the
+  quantum Serre relations hold.
+* Generators: for a finite index set the `E_i`, `F_i`, `K̆_i` and `K̆_i⁻¹` generate the algebra;
+  the `K_λ` are linearly independent, so that distinct weights give distinct generators.
+* The Hopf structure: the values of the coproduct, the counit and the antipode on the generators;
+  they are those of the bialgebra `Uq.bialgebraCop` and of its antipode `Uq.antipodeCop`.
+* The quantized enveloping algebra `U_q`, with group-like generators indexed by the root
+  lattice, maps to `Ŭ_q`, compatibly with the coproduct, the counit and the antipode; the map is
+  injective when the Cartan matrix has nonzero determinant, for instance in
+  types `A₁` and `B₂`; every element of `Ŭ_q` is a sum of products of a `K_λ` and an element
+  of the image.
+* Non-examples: in type `A₁` the generator `K̆` does not lie in the image of `U_q`, so that
+  `Ŭ_q` is larger; for the affine datum `A₁⁽¹⁾` the map is not injective.
+* The setting of the source: over `ℂ(v)` at `q = v` in type `A₁`, the relations
+  `K̆ E = v E K̆` and `E F - F E = (K̆² - K̆⁻²) / (v - v⁻¹)`, with `E ≠ 0` and `K̆² ≠ 1`; the
+  coproduct of `E` is not the opposite one.
+-/
+
+namespace QuantumGroup
+
+namespace CartanDatum
+
+namespace simplyConnectedQuantumGroup
+
+open scoped TensorProduct
+
+section Relations
+
+variable {I : Type*} (C : CartanDatum I) (k : Type*) [Field k] (q : kˣ)
+
+/-- `K_0 = 1`. -/
+theorem K_zero : K C k q 0 = 1 :=
+  Uq.K_zero
+
+/-- `K_λ K_μ = K_(λ + μ)`. -/
+theorem K_mul_K (x y : I → ℤ) : K C k q x * K C k q y = K C k q (x + y) :=
+  Uq.K_mul_K x y
+
+/-- `K_λ E_i = q ^ (λ, α_i) E_i K_λ`, where `(λ, α_i) = d_i x_i` for the weight `λ` with
+coordinates `x`. -/
+theorem K_mul_E (x : I → ℤ) (i : I) :
+    K C k q x * E C k q i = ((q ^ ((C.d i : ℤ) * x i) : kˣ) : k) • (E C k q i * K C k q x) :=
+  Uq.K_mul_E x i
+
+/-- `K_λ F_i = q ^ (-(λ, α_i)) F_i K_λ`. -/
+theorem K_mul_F (x : I → ℤ) (i : I) :
+    K C k q x * F C k q i = ((q ^ (-((C.d i : ℤ) * x i)) : kˣ) : k) • (F C k q i * K C k q x) :=
+  Uq.K_mul_F x i
+
+/-- The relation of the fundamental weights, `(ᾰ_i, α_j) = δ_ij d_i`:
+`K̆_i E_j = q ^ (δ_ij d_i) E_j K̆_i`. -/
+theorem K_single_mul_E [DecidableEq I] (i j : I) :
+    K C k q (Pi.single i 1) * E C k q j =
+      (((if i = j then q ^ C.d i else 1) : kˣ) : k) • (E C k q j * K C k q (Pi.single i 1)) := by
+  rw [K_mul_E]
+  by_cases h : i = j
+  · subst h
+    rw [if_pos rfl, Pi.single_eq_same, mul_one, zpow_natCast]
+  · rw [if_neg h, Pi.single_eq_of_ne (Ne.symm h), mul_zero, zpow_zero]
+
+/-- `K̆_i F_j = q ^ (-δ_ij d_i) F_j K̆_i`. -/
+theorem K_single_mul_F [DecidableEq I] (i j : I) :
+    K C k q (Pi.single i 1) * F C k q j =
+      (((if i = j then (q ^ C.d i)⁻¹ else 1) : kˣ) : k) •
+        (F C k q j * K C k q (Pi.single i 1)) := by
+  rw [K_mul_F]
+  by_cases h : i = j
+  · subst h
+    rw [if_pos rfl, Pi.single_eq_same, mul_one, zpow_neg, zpow_natCast]
+  · rw [if_neg h, Pi.single_eq_of_ne (Ne.symm h), mul_zero, neg_zero, zpow_zero]
+
+/-- The generators `K̆_i` are invertible, with inverse `K_(-ᾰ_i)`. -/
+theorem K_single_mul_K_single_neg [DecidableEq I] (i : I) :
+    K C k q (Pi.single i 1) * K C k q (Pi.single i (-1)) = 1 := by
+  rw [K_mul_K, ← Pi.single_add, add_neg_cancel, Pi.single_zero, K_zero]
+
+/-- `E_i F_i - F_i E_i = (K_(α_i) - K_(α_i)⁻¹) / (q_i - q_i⁻¹)`, where the simple root
+`α_i = ∑_j a_ji ᾰ_j` has as coordinates the `i`-th column of the Cartan matrix. -/
+theorem E_mul_F_sub (i : I) :
+    E C k q i * F C k q i - F C k q i * E C k q i =
+      (((q ^ C.d i : kˣ) : k) - ((q ^ C.d i)⁻¹ : kˣ))⁻¹ •
+        (K C k q (fun j => C.cartan j i) - K C k q (-fun j => C.cartan j i)) :=
+  Uq.E_mul_F_sub i
+
+/-- `E_i` and `F_j` commute for `i ≠ j`. -/
+theorem E_mul_F_comm {i j : I} (h : i ≠ j) : E C k q i * F C k q j = F C k q j * E C k q i :=
+  Uq.E_mul_F_comm h
+
+/-- The quantum Serre relations between the `E_i`. -/
+theorem qSerre_E {i j : I} (h : i ≠ j) :
+    qSerre k (q ^ C.d i) (C.serreExp i j) (E C k q i) (E C k q j) = 0 :=
+  Uq.qSerre_E h
+
+/-- The quantum Serre relations between the `F_i`. -/
+theorem qSerre_F {i j : I} (h : i ≠ j) :
+    qSerre k (q ^ C.d i) (C.serreExp i j) (F C k q i) (F C k q j) = 0 :=
+  Uq.qSerre_F h
+
+/-- For a finite index set the algebra is generated by the `E_i`, the `F_i`, the `K̆_i` and
+their inverses. -/
+theorem adjoin_E_F_K_single [Finite I] [DecidableEq I] :
+    Algebra.adjoin k
+      (Set.range (E C k q) ∪ Set.range (F C k q) ∪
+        (Set.range (fun i => K C k q (Pi.single i 1)) ∪
+          Set.range fun i => K C k q (Pi.single i (-1)))) = ⊤ :=
+  Uq.adjoin_E_F_K_pi_single C k q
+
+/-- The group-like generators `K_λ` are linearly independent: distinct weights give distinct
+generators, and none of them is zero. -/
+theorem linearIndependent_K : LinearIndependent k (K C k q) :=
+  Uq.linearIndependent_K k q _
+
+end Relations
+
+section Hopf
+
+variable {I : Type*} (C : CartanDatum I) (k : Type*) [Field k] (q : kˣ)
+
+/-- The coproduct on `E_i`: `Δ E_i = K_(α_i) ⊗ E_i + E_i ⊗ 1`. -/
+theorem comul_E (i : I) :
+    Coalgebra.comul (R := k) (E C k q i) =
+      K C k q (fun j => C.cartan j i) ⊗ₜ[k] E C k q i + E C k q i ⊗ₜ[k] 1 :=
+  (Uq.comulOp_E i).trans (add_comm _ _)
+
+/-- The coproduct on `F_i`: `Δ F_i = 1 ⊗ F_i + F_i ⊗ K_(α_i)⁻¹`. -/
+theorem comul_F (i : I) :
+    Coalgebra.comul (R := k) (F C k q i) =
+      1 ⊗ₜ[k] F C k q i + F C k q i ⊗ₜ[k] K C k q (-fun j => C.cartan j i) :=
+  (Uq.comulOp_F i).trans (add_comm _ _)
+
+/-- The coproduct on the group-like generators: `Δ K_λ = K_λ ⊗ K_λ`. -/
+theorem comul_K (x : I → ℤ) :
+    Coalgebra.comul (R := k) (K C k q x) = K C k q x ⊗ₜ[k] K C k q x :=
+  Uq.comulOp_K x
+
+/-- The counit vanishes on `E_i` and `F_i` and is `1` on `K_λ`. -/
+theorem counit_generators (i : I) (x : I → ℤ) :
+    Coalgebra.counit (R := k) (E C k q i) = 0 ∧ Coalgebra.counit (R := k) (F C k q i) = 0 ∧
+      Coalgebra.counit (R := k) (K C k q x) = 1 :=
+  ⟨Uq.counit_E i, Uq.counit_F i, Uq.counit_K x⟩
+
+/-- The antipode: `S E_i = -K_(α_i)⁻¹ E_i`, `S F_i = -F_i K_(α_i)` and `S K_λ = K_λ⁻¹`. -/
+theorem antipode_generators (i : I) (x : I → ℤ) :
+    HopfAlgebra.antipode k (E C k q i) = -(K C k q (-fun j => C.cartan j i) * E C k q i) ∧
+      HopfAlgebra.antipode k (F C k q i) = -(F C k q i * K C k q (fun j => C.cartan j i)) ∧
+      HopfAlgebra.antipode k (K C k q x) = K C k q (-x) :=
+  ⟨congrArg MulOpposite.unop (Uq.antipodeOp_E i), congrArg MulOpposite.unop (Uq.antipodeOp_F i),
+    congrArg MulOpposite.unop (Uq.antipodeOp_K x)⟩
+
+/-- The coproduct and the counit are those of the bialgebra structure `Uq.bialgebraCop`. -/
+theorem comul_counit_eq (a : C.simplyConnectedQuantumGroup k q) :
+    Coalgebra.comul a = (Uq.bialgebraCop k q C.weightDatum).comul a ∧
+      Coalgebra.counit a = (Uq.bialgebraCop k q C.weightDatum).counit a :=
+  ⟨rfl, rfl⟩
+
+/-- The antipode is the antipode `Uq.antipodeCop` of this bialgebra. -/
+theorem antipode_eq (a : C.simplyConnectedQuantumGroup k q) :
+    HopfAlgebra.antipode k a = Uq.antipodeCop k q C.weightDatum a :=
+  rfl
+
+end Hopf
+
+section RootLattice
+
+variable {I : Type*} (C : CartanDatum I) (k : Type*) [Field k] (q : kˣ)
+
+/-- The map `Uq.ofRootLattice` from the quantized enveloping algebra `U_q`, whose group-like
+generators are indexed by the root lattice, to the simply connected quantum group sends `E_i`
+to `E_i`, `F_i` to `F_i` and `K_i` to `K_(α_i)`. -/
+theorem ofRootLattice_generators (i : I) :
+    Uq.ofRootLattice q C.weightDatum (Uq.E k q _ i) = E C k q i ∧
+      Uq.ofRootLattice q C.weightDatum (Uq.F k q _ i) = F C k q i ∧
+      Uq.ofRootLattice q C.weightDatum (Uq.K k q _ (Finsupp.single i 1)) =
+        K C k q fun j => C.cartan j i :=
+  ⟨Uq.ofRootLattice_E q _ i, Uq.ofRootLattice_F q _ i, Uq.ofRootLattice_K_single C k q i⟩
+
+/-- The map from `U_q` respects the coproducts, that of `U_q` being the one of the source,
+`Uq.bialgebraCop`. -/
+theorem comul_ofRootLattice (x : Uq k q (RootDatum.rootLattice C)) :
+    Coalgebra.comul (R := k)
+        (Uq.ofRootLattice q C.weightDatum x : C.simplyConnectedQuantumGroup k q) =
+      Algebra.TensorProduct.map (Uq.ofRootLattice q C.weightDatum)
+        (Uq.ofRootLattice q C.weightDatum)
+        ((Uq.bialgebraCop k q (RootDatum.rootLattice C)).comul x) :=
+  Uq.comulOp_ofRootLattice x
+
+/-- The map from `U_q` respects the counits. -/
+theorem counit_ofRootLattice (x : Uq k q (RootDatum.rootLattice C)) :
+    Coalgebra.counit (R := k)
+        (Uq.ofRootLattice q C.weightDatum x : C.simplyConnectedQuantumGroup k q) =
+      (Uq.bialgebraCop k q (RootDatum.rootLattice C)).counit x :=
+  Uq.counit_ofRootLattice x
+
+/-- The map from `U_q` respects the antipodes, that of `U_q` being the one of the source,
+`Uq.antipodeCop`. -/
+theorem antipode_ofRootLattice (x : Uq k q (RootDatum.rootLattice C)) :
+    HopfAlgebra.antipode k
+        (Uq.ofRootLattice q C.weightDatum x : C.simplyConnectedQuantumGroup k q) =
+      Uq.ofRootLattice q C.weightDatum (Uq.antipodeCop k q (RootDatum.rootLattice C) x) :=
+  congrArg MulOpposite.unop (Uq.antipodeOp_ofRootLattice x)
+
+/-- When the Cartan matrix has nonzero determinant, as in finite type, `U_q` is a subalgebra
+of the simply connected quantum group: the map is injective. -/
+theorem ofRootLattice_injective [Fintype I] [DecidableEq I] (h : C.cartan.det ≠ 0) :
+    Function.Injective
+      (Uq.ofRootLattice q C.weightDatum :
+        Uq k q (RootDatum.rootLattice C) → C.simplyConnectedQuantumGroup k q) :=
+  Uq.ofRootLattice_injective (Uq.rootSum_weightLattice_injective_of_det_ne_zero C h)
+
+/-- `Ŭ_q = Ŭ_q⁰ · U_q`: every element is a sum of products of a group-like generator `K_λ`
+and an element of the image of `U_q`. -/
+theorem span_K_mul_ofRootLattice :
+    Submodule.span k {y : C.simplyConnectedQuantumGroup k q | ∃ (x : I → ℤ)
+      (u : Uq k q (RootDatum.rootLattice C)),
+        y = K C k q x * Uq.ofRootLattice q C.weightDatum u} = ⊤ :=
+  Uq.span_K_mul_ofRootLattice q (LatticeDatum.weightLattice C)
+
+/-- For a finite index set the group-like generators `K_λ` lie in the subalgebra `Ŭ_q⁰`
+generated by the `K̆_i` and their inverses. -/
+theorem K_mem_adjoin_K_single [Finite I] [DecidableEq I] (x : I → ℤ) :
+    K C k q x ∈ Algebra.adjoin k
+      (Set.range (fun i => K C k q (Pi.single i 1)) ∪
+        Set.range fun i => K C k q (Pi.single i (-1))) :=
+  Uq.K_mem_adjoin_K_pi_single C k q x
+
+end RootLattice
+
+section Examples
+
+variable (k : Type*) [Field k] (q : kˣ)
+
+/-- In type `A₁` the map from `U_q` is injective. -/
+theorem ofRootLattice_injective_typeA_one :
+    Function.Injective
+      (Uq.ofRootLattice q (typeA 1).weightDatum :
+        Uq k q (RootDatum.rootLattice (typeA 1)) → (typeA 1).simplyConnectedQuantumGroup k q) :=
+  ofRootLattice_injective _ k q (by decide)
+
+/-- In type `B₂` the map from `U_q` is injective. -/
+theorem ofRootLattice_injective_typeB2 :
+    Function.Injective
+      (Uq.ofRootLattice q typeB2.weightDatum :
+        Uq k q (RootDatum.rootLattice typeB2) → typeB2.simplyConnectedQuantumGroup k q) :=
+  ofRootLattice_injective _ k q (by decide)
+
+/-- In type `A₁` the simple root is twice the fundamental weight: `K_α = K̆ ^ 2`. -/
+theorem K_root_typeA_one :
+    K (typeA 1) k q (fun j => (typeA 1).cartan j 0) = K (typeA 1) k q (Pi.single 0 1) ^ 2 := by
+  rw [pow_two, K_mul_K]
+  congr 1
+  funext j
+  fin_cases j
+  decide
+
+/-- In type `A₁` the generator `K̆` of the fundamental weight does not lie in the image of
+`U_q`: the simply connected quantum group is larger. -/
+theorem K_single_not_mem_range_typeA_one :
+    K (typeA 1) k q (Pi.single 0 1) ∉
+      Set.range (Uq.ofRootLattice q (typeA 1).weightDatum :
+        Uq k q (RootDatum.rootLattice (typeA 1)) → (typeA 1).simplyConnectedQuantumGroup k q) := by
+  intro hmem
+  obtain ⟨μ, hμ⟩ := (Uq.K_mem_range_ofRootLattice_iff (k := k) (q := q)
+    (R := LatticeDatum.weightLattice (typeA 1)) (Pi.single 0 1)).1 hmem
+  have h := congrFun hμ 0
+  rw [Uq.rootSum_weightLattice_apply] at h
+  have h2 : (2 : ℤ) ∣ 1 := by
+    rw [show (1 : ℤ) = (Pi.single (0 : Fin 1) (1 : ℤ) : Fin 1 → ℤ) 0 from rfl, ← h]
+    refine Finset.dvd_sum fun i _ => ?_
+    rw [Subsingleton.elim i 0]
+    exact Dvd.intro_left _ rfl
+  omega
+
+/-- In type `B₂`, where `d = (1, 2)`, the generator `K̆_2` of the fundamental weight of the
+long root satisfies `K̆_2 E_2 = q² E_2 K̆_2` and commutes with `E_1`. -/
+theorem K_single_mul_E_typeB2 :
+    K typeB2 k q (Pi.single 1 1) * E typeB2 k q 1 =
+        ((q ^ 2 : kˣ) : k) • (E typeB2 k q 1 * K typeB2 k q (Pi.single 1 1)) ∧
+      K typeB2 k q (Pi.single 1 1) * E typeB2 k q 0 =
+        E typeB2 k q 0 * K typeB2 k q (Pi.single 1 1) := by
+  refine ⟨?_, ?_⟩
+  · rw [K_single_mul_E, if_pos rfl]
+    rfl
+  · rw [K_single_mul_E, if_neg (by decide), Units.val_one, one_smul]
+
+/-- For the affine datum `A₁⁽¹⁾`, whose Cartan matrix is singular, the map from `U_q` is not
+injective: it sends `K_0 K_1 ≠ 1` to `1`. -/
+theorem not_injective_ofRootLattice_affineA1 :
+    ¬ Function.Injective
+      (Uq.ofRootLattice q affineA1.weightDatum :
+        Uq k q (RootDatum.rootLattice affineA1) → affineA1.simplyConnectedQuantumGroup k q) := by
+  intro h
+  have h1 : Uq.ofRootLattice q (LatticeDatum.weightLattice affineA1)
+      (Uq.K k q _ (Finsupp.single 0 1 + Finsupp.single 1 1)) =
+      Uq.ofRootLattice q (LatticeDatum.weightLattice affineA1) (Uq.K k q _ 0) := by
+    rw [Uq.ofRootLattice_K, Uq.ofRootLattice_K, map_add, map_zero,
+      Uq.rootSum_weightLattice_single, Uq.rootSum_weightLattice_single]
+    congr 1
+    funext j
+    fin_cases j <;> decide
+  have h2 := Uq.K_injective k q _ (h h1)
+  have h3 := DFunLike.congr_fun h2 0
+  rw [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne (by decide)] at h3
+  exact absurd h3 (by decide)
+
+end Examples
+
+section Source
+
+/-- The indeterminate `v` of the field `ℂ(v)` of rational functions, as a unit. -/
+noncomputable def v : (RatFunc ℂ)ˣ :=
+  Units.mk0 RatFunc.X RatFunc.X_ne_zero
+
+/-- `v - v⁻¹ ≠ 0` in `ℂ(v)`. -/
+theorem v_sub_inv_ne_zero :
+    ((v ^ (typeA 1).d 0 : (RatFunc ℂ)ˣ) : RatFunc ℂ) -
+      (((v ^ (typeA 1).d 0)⁻¹ : (RatFunc ℂ)ˣ) : RatFunc ℂ) ≠ 0 := by
+  have h : (typeA 1).d 0 = 1 := rfl
+  rw [h, pow_one]
+  exact val_sub_val_inv_ne_zero v fun n hn => ratFuncX_zpow_eq_one n hn
+
+/-- The generator `E` in type `A₁` over `ℂ(v)` at `q = v`. -/
+noncomputable abbrev sl2E : (typeA 1).simplyConnectedQuantumGroup (RatFunc ℂ) v :=
+  E (typeA 1) (RatFunc ℂ) v 0
+
+/-- The generator `F` in type `A₁` over `ℂ(v)` at `q = v`. -/
+noncomputable abbrev sl2F : (typeA 1).simplyConnectedQuantumGroup (RatFunc ℂ) v :=
+  F (typeA 1) (RatFunc ℂ) v 0
+
+/-- The power `K̆ ^ n` in type `A₁` over `ℂ(v)` at `q = v`. -/
+noncomputable abbrev sl2K (n : ℤ) : (typeA 1).simplyConnectedQuantumGroup (RatFunc ℂ) v :=
+  K (typeA 1) (RatFunc ℂ) v (Pi.single 0 n)
+
+/-- The setting of the source in type `A₁`, over `ℂ(v)` at `q = v`: `K̆ E = v E K̆`,
+`K̆ F = v⁻¹ F K̆` and `E F - F E = (K̆² - K̆⁻²) / (v - v⁻¹)`. -/
+theorem relations_sl2 :
+    sl2K 1 * sl2E = (RatFunc.X : RatFunc ℂ) • (sl2E * sl2K 1) ∧
+      sl2K 1 * sl2F = (RatFunc.X : RatFunc ℂ)⁻¹ • (sl2F * sl2K 1) ∧
+      sl2E * sl2F - sl2F * sl2E =
+        ((RatFunc.X : RatFunc ℂ) - (RatFunc.X : RatFunc ℂ)⁻¹)⁻¹ •
+          (sl2K 1 ^ 2 - sl2K (-1) ^ 2) := by
+  have hd : (typeA 1).d 0 = 1 := rfl
+  refine ⟨?_, ?_, ?_⟩
+  · rw [K_single_mul_E, if_pos rfl, hd, pow_one]
+    rfl
+  · rw [K_single_mul_F, if_pos rfl, hd, pow_one]
+    rfl
+  · rw [E_mul_F_sub, hd, pow_one, K_root_typeA_one, pow_two, pow_two, K_mul_K, K_mul_K]
+    have h2 : (-fun j => (typeA 1).cartan j 0) =
+        (Pi.single 0 (-1) + Pi.single 0 (-1) : Fin 1 → ℤ) := by
+      funext j
+      fin_cases j
+      decide
+    rw [h2]
+    rfl
+
+/-- In the setting of the source in type `A₁` the generators `E` and `F` are not zero, and
+`K̆² = K_α` is not `1`. -/
+theorem nontrivial_sl2 : sl2E ≠ 0 ∧ sl2F ≠ 0 ∧ sl2K 1 ^ 2 ≠ 1 := by
+  have hR : (LatticeDatum.weightLattice (typeA 1)).root 0 ≠
+      -(LatticeDatum.weightLattice (typeA 1)).root 0 := by
+    intro h
+    have h1 := congrFun h 0
+    exact absurd h1 (by decide)
+  refine ⟨Uq.E_ne_zero_of_root_ne_neg _ _ _ 0 v_sub_inv_ne_zero hR,
+    Uq.F_ne_zero_of_root_ne_neg _ _ _ 0 v_sub_inv_ne_zero hR, ?_⟩
+  rw [pow_two, K_mul_K, ← K_zero]
+  intro h
+  have h1 := congrFun (Uq.K_injective _ _ _ h) 0
+  exact absurd h1 (by decide)
+
+/-- In type `A₁` a unit `c` with `c ^ 4 = 1` gives a character of the algebra: it kills `E` and
+sends `K̆ ^ n` to `c ^ n`. -/
+theorem exists_character_typeA_one {k : Type*} [Field k] (q c : kˣ) (hc : c ^ 4 = 1) :
+    ∃ χ : (typeA 1).simplyConnectedQuantumGroup k q →ₐ[k] k, χ (E (typeA 1) k q 0) = 0 ∧
+      ∀ x, χ (K (typeA 1) k q x) = ((c ^ x 0 : kˣ) : k) := by
+  have h : c ^ (typeA 1).cartan 0 0 = c ^ (-(typeA 1).cartan 0 0) := by
+    have h2 : (typeA 1).cartan 0 0 = 2 := rfl
+    rw [h2, ← mul_inv_eq_one, ← zpow_neg, ← zpow_add]
+    exact_mod_cast hc
+  refine ⟨Uq.lift (fun _ => 0) (fun _ => 0) (fun x => ((c ^ x 0 : kˣ) : k)) (by simp)
+    (fun x y => by rw [← Units.val_mul, ← zpow_add]; rfl) (by simp) (by simp) (fun i => ?_)
+    (by simp) (by simp [qSerre]) (by simp [qSerre]), Uq.lift_E .., fun x => Uq.lift_K ..⟩
+  rw [Subsingleton.elim i 0]
+  simp only [mul_zero, sub_self]
+  refine (smul_eq_zero_of_right _ (sub_eq_zero.2 ?_)).symm
+  exact congrArg Units.val h
+
+/-- In type `A₁` over a field that contains a square root of `-1 ≠ 1` the elements `K ⊗ E + E ⊗ 1`
+and `E ⊗ K + 1 ⊗ E` are distinct if `E ≠ 0`. -/
+theorem tmul_add_ne_typeA_one {k : Type*} [Field k] (q c : kˣ) (hc : (c : k) ^ 2 = -1)
+    (h2 : (2 : k) ≠ 0) (hE : E (typeA 1) k q 0 ≠ 0) :
+    K (typeA 1) k q (fun j => (typeA 1).cartan j 0) ⊗ₜ[k] E (typeA 1) k q 0 +
+        E (typeA 1) k q 0 ⊗ₜ[k] 1 ≠
+      E (typeA 1) k q 0 ⊗ₜ[k] K (typeA 1) k q (fun j => (typeA 1).cartan j 0) +
+        1 ⊗ₜ[k] E (typeA 1) k q 0 := by
+  intro h
+  obtain ⟨χ, hχE, hχK⟩ := exists_character_typeA_one q c (Units.ext (by
+    rw [Units.val_pow_eq_pow_val, show 4 = 2 * 2 from rfl, pow_mul, hc]
+    norm_num))
+  have h1 := congrArg (TensorProduct.lid k _ ∘ χ.toLinearMap.rTensor _) h
+  have h3 : ((c ^ (typeA 1).cartan 0 0 : kˣ) : k) = -1 := hc ▸ congrArg Units.val (zpow_ofNat c 2)
+  simp only [Function.comp_apply, map_add, LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply,
+    TensorProduct.lid_tmul, hχE, hχK, h3, map_one, zero_smul, add_zero, zero_add, one_smul,
+    neg_smul] at h1
+  refine hE ((smul_eq_zero.1 (?_ : (2 : k) • E (typeA 1) k q 0 = 0)).resolve_left h2)
+  rw [two_smul]
+  nth_rw 1 [← h1]
+  exact neg_add_cancel _
+
+/-- In the setting of the source in type `A₁` the coproduct of `E` is `K_α ⊗ E + E ⊗ 1`, and not the
+opposite one, `E ⊗ K_α + 1 ⊗ E`. -/
+theorem comul_E_ne_sl2 :
+    Coalgebra.comul (R := RatFunc ℂ) sl2E ≠
+      sl2E ⊗ₜ[RatFunc ℂ] K (typeA 1) (RatFunc ℂ) v (fun j => (typeA 1).cartan j 0) +
+        1 ⊗ₜ[RatFunc ℂ] sl2E := by
+  have hI : algebraMap ℂ (RatFunc ℂ) Complex.I ^ 2 = -1 := by
+    rw [← map_pow, Complex.I_sq, map_neg, map_one]
+  have h2 : (2 : RatFunc ℂ) ≠ 0 := two_ne_zero
+  have hc : algebraMap ℂ (RatFunc ℂ) Complex.I ≠ 0 := fun h => by
+    rw [h] at hI
+    norm_num at hI
+  rw [comul_E]
+  exact tmul_add_ne_typeA_one v (Units.mk0 _ hc) hI h2 nontrivial_sl2.1
+
+end Source
+
+end simplyConnectedQuantumGroup
+
+end CartanDatum
+
+end QuantumGroup

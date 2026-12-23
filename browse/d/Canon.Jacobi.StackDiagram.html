@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Jacobi.StackDiagram</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Jacobi.StackDiagram</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Jacobi/StackDiagram.lean">Lean file</a></p><section id="Jacobi.TangleDiagram.stack"><h2>Disjoint union (juxtaposition) of two tangle diagrams over the same label set</h2><p class="lean">definition <code>Jacobi.TangleDiagram.stack</code></p><p>The product of two Jacobi diagrams on the same lines, the diagram <code>D</code> placed on top of the diagram <code>E</code>: the graph is the disjoint union of the two graphs and, at every site, the legs of <code>D</code> come first and the legs of <code>E</code> after them, both in their own order. On a line of the skeleton the legs of <code>D</code> are thus met before those of <code>E</code> along the orientation of the line.</p><dl><dt>See more</dt><dd><a href="../s/le-murakami-ohtsuki.html">Le, Murakami, Ohtsuki (1998)</a> p.7</dd><dt>Convention</dt><dd>the lines are the sites, oriented downwards, so the legs of the diagram on top come first along every line; the same rule is applied at every site, whatever kind of component it stands for.</dd></dl><details><summary>Lean code <span class="count">41 lines</span></summary><pre><code>def stack (D E : TangleDiagram S) : TangleDiagram S where
+  V := D.V ⊕ E.V
+  L := D.L ⊕ E.L
+  graph := D.graph.sum E.graph
+  legs t := (D.legs t).map Sum.inl ++ (E.legs t).map Sum.inr
+  legs_nodup t := by
+    refine List.Nodup.append ((D.legs_nodup t).map Sum.inl_injective)
+      ((E.legs_nodup t).map Sum.inr_injective) ?_
+    intro a ha hb
+    obtain ⟨x, -, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨y, -, hy⟩ := List.mem_map.mp hb
+    exact Sum.inr_ne_inl hy
+  legs_disjoint t u htu := by
+    intro a ha hb
+    rcases List.mem_append.mp ha with ha | ha &lt;;&gt; rcases List.mem_append.mp hb with hb | hb
+    · obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+      obtain ⟨y, hy, hxy⟩ := List.mem_map.mp hb
+      rw [Sum.inl_injective hxy] at hy
+      exact D.legs_disjoint t u htu hx hy
+    · obtain ⟨x, -, rfl⟩ := List.mem_map.mp ha
+      obtain ⟨y, -, hy⟩ := List.mem_map.mp hb
+      exact Sum.inr_ne_inl hy
+    · obtain ⟨x, -, rfl⟩ := List.mem_map.mp ha
+      obtain ⟨y, -, hy⟩ := List.mem_map.mp hb
+      exact Sum.inl_ne_inr hy
+    · obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+      obtain ⟨y, hy, hxy⟩ := List.mem_map.mp hb
+      rw [Sum.inr_injective hxy] at hy
+      exact E.legs_disjoint t u htu hx hy
+  legs_cover l := by
+    rcases l with l | l
+    · obtain ⟨t, ht⟩ := D.legs_cover l
+      exact ⟨t, List.mem_append_left _ (List.mem_map.mpr ⟨l, ht, rfl⟩)⟩
+    · obtain ⟨t, ht⟩ := E.legs_cover l
+      exact ⟨t, List.mem_append_right _ (List.mem_map.mpr ⟨l, ht, rfl⟩)⟩
+  linked_leg v := by
+    rcases v with v | v
+    · obtain ⟨l, hl⟩ := D.linked_leg v
+      exact ⟨Sum.inl l, Diagram.Linked.sum_inl E.graph hl⟩
+    · obtain ⟨l, hl⟩ := E.linked_leg v
+      exact ⟨Sum.inr l, Diagram.Linked.sum_inr D.graph hl⟩</code></pre></details><details><summary>In English</summary><p>Arguments: a type S, given implicitly, and two objects D and E of type <a href="../d/Canon.Jacobi.TangleDiagram.html#Jacobi.TangleDiagram"><code>Jacobi.TangleDiagram</code></a> S. There are no hypotheses and no instance arguments. S is not required to be finite or to have decidable equality.</p><p>The result is a <a href="../d/Canon.Jacobi.TangleDiagram.html#Jacobi.TangleDiagram"><code>Jacobi.TangleDiagram</code></a> S, built field by field as follows.</p><p>Vertex type: the disjoint union V<sub>D</sub> ⊔ V<sub>E</sub> of the vertex types of D and E. Leg type: the disjoint union L<sub>D</sub> ⊔ L<sub>E</sub> of the leg types. The finiteness and decidable-equality structures on these two unions are the standard ones for a disjoint union. They are built from those of the components, which the helper instances take directly from the corresponding fields of D and E.</p><p>Underlying graph: the disjoint-union diagram of the graphs of D and E, a <a href="../d/Canon.Jacobi.Diagram.html#Jacobi.Diagram"><code>Jacobi.Diagram</code></a> on (V<sub>D</sub> ⊔ V<sub>E</sub>, L<sub>D</sub> ⊔ L<sub>E</sub>). A half-edge of a diagram on (V, L) is an element of (V × {0,1,2}) ⊔ L. So it is either a vertex with one of its three slots 0, 1, 2, or a leg.</p><p>The helper sumEquiv is the evident bijection between (half-edges of (V<sub>D</sub>, L<sub>D</sub>)) ⊔ (half-edges of (V<sub>E</sub>, L<sub>E</sub>)) and the half-edges of (V<sub>D</sub> ⊔ V<sub>E</sub>, L<sub>D</sub> ⊔ L<sub>E</sub>). It works as follows: a slot (v, i) of D goes to (v viewed in V<sub>D</sub> ⊔ V<sub>E</sub>, i); a leg l of D goes to l viewed in L<sub>D</sub> ⊔ L<sub>E</sub>; likewise for the slots and legs of E.</p><p>The pairing on the union is obtained in three steps. First take the permutation that acts as D's pairing on D-half-edges and as E's pairing on E-half-edges. Then transport it along this bijection, so that x ↦ e(p(e⁻¹ x)). Its two laws, involutive and with no fixed points, follow from those of D and E. Concretely, each half-edge coming from D is paired with the image of its partner in D, and the same holds for E. No new pairings are made between D and E.</p><p>Legs per label: for each t in S, legs(t) is a list. It is the list legs<sub>D</sub>(t) with every entry sent into the left summand L<sub>D</sub>, followed by (list concatenation) the list legs<sub>E</sub>(t) with every entry sent into the right summand L<sub>E</sub>. D's legs always come first.</p><p>The remaining fields are the laws required by the <a href="../d/Canon.Jacobi.TangleDiagram.html#Jacobi.TangleDiagram"><code>Jacobi.TangleDiagram</code></a> constructor. Each is proved from the corresponding law for D and E. (1) Each legs(t) has no duplicates. (2) For t ≠ u, legs(t) and legs(u) are disjoint. (3) Every leg of the union occurs in legs(t) for some t. (4) Every vertex of the union is <code>Jacobi.Diagram.Linked</code> in the union graph to some leg. A left vertex is linked to a left leg and a right vertex to a right leg, using the linking in D or in E.</p><p>What a reader might expect but the Lean does not do: despite the name "stack", this is not a vertical composition. Nothing is glued and no endpoints of D are matched with endpoints of E. It is a plain side-by-side disjoint union in which, for each label t, the two leg lists are concatenated with D's legs first. The operation is therefore not literally commutative. No compatibility between D and E is assumed.</p></details><details><summary>Minor differences from earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>minor</b><p>The source multiplies diagrams on vertical lines by placing one above the other, and such a diagram may include a closed piece that touches no line. The library's product only takes diagrams in which every piece touches a line. It is the right rule on a smaller class of diagrams.</p></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

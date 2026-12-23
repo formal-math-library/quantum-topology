@@ -1,0 +1,5 @@
+import Canon.AlgebraicTopology.Quasicategory.TangentBundle
+
+namespace HT.Witnesses.AlgebraicTopology.Quasicategory.TangentBundle
+
+end HT.Witnesses.AlgebraicTopology.Quasicategory.TangentBundle

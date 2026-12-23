@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Goldman.Ergodicity.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Goldman.Ergodicity.Statements</h1><p class="quiet">3 declarations. <a href="../../library/Canon/Goldman/Ergodicity/Statements.lean">Lean file</a></p><section id="Goldman.mappingClassGroup_preserves_goldmanMeasure"><h2>mapping class group invariance of the goldman measure</h2><p class="lean">statement <code>Goldman.mappingClassGroup_preserves_goldmanMeasure</code></p><p><b>Invariance of the Goldman measure</b> (Goldman).  Let <code>S</code> be a closed oriented surface of genus <code>g ≥ 2</code>, <code>G</code> a compact connected Lie group, <code>B</code> an invariant inner product on its Lie algebra and <code>W</code> the representations whose infinitesimal centraliser is the centre of the Lie algebra.</p><ul><li>A representation is in <code>W</code> exactly when its centraliser is finite modulo the centre; the classes of <code>W</code> are open and dense; at each of them the space of representations is smooth and <code>H¹(π; 𝔤)</code> has dimension <code>(2g - 2) dim G + 2 dim Z(G)</code>.</li><li>The classes of <code>W</code> form an orbifold of this dimension: there is an orbifold chart (<a href="../d/Canon.Goldman.OrbifoldChart.html#Goldman.IsOrbifoldChart"><code>Goldman.IsOrbifoldChart</code></a>) at every point of <code>W</code>, so they form a manifold where the centraliser is the centre.</li><li>At each point of <code>W</code> the pairing of cocycles is alternating, and its radical consists of the coboundaries: it is a symplectic form on <code>H¹(π; 𝔤)</code>.</li><li>Each element of <code>Mod(S)</code> acts on the classes through its outer automorphism of <code>π</code>, by a homeomorphism that maps the classes of <code>W</code> to themselves, and this action preserves the pairing of cocycles at every point of <code>W</code>.</li><li>There is exactly one Liouville measure of this pairing on the classes of <code>W</code>, extended by zero; its total mass is finite, and every mapping class pushes it forward to itself.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-mapping-class-group-invariance-of-the-goldman-me</dd><dt>First proved or stated (we believe)</dt><dd>Goldman (1984), The symplectic nature of fundamental groups of surfaces.</dd></dl><details><summary>Lean code <span class="count">56 lines</span></summary><pre><code>theorem mappingClassGroup_preserves_goldmanMeasure
+    {S : Type} [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
+    [IsManifold (𝓡 2) ∞ S] [PathConnectedSpace S] (oS : Manifold.Orientation (𝓡 2) S) (g : ℕ)
+    (hS : Surface.IsOfType S g 0 0) (hg : 2 ≤ g) (x : S)
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [CompleteSpace E]
+    {G : Type u} [TopologicalSpace G] [T2Space G] [CompactSpace G] [ConnectedSpace G]
+    [ChartedSpace E G] [Group G] [LieGroup 𝓘(ℝ, E) ∞ G]
+    [LieGroup 𝓘(ℝ, E) (minSmoothness ℝ 3) G]
+    (B : LinearMap.BilinForm ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hsymm : B.IsSymm) (hpos : ∀ X, X ≠ 0 → 0 &lt; B X X)
+    (hinv : ∀ (h : G) X Y, B (LieGroup.adRepresentation 𝓘(ℝ, E) G h X)
+      (LieGroup.adRepresentation 𝓘(ℝ, E) G h Y) = B X Y) :
+    let W := minimalInfinitesimalCentralizer 𝓘(ℝ, E) G (FundamentalGroup.Concat S x)
+    letI : TopologicalSpace (HomConj (FundamentalGroup.Concat S x) G) := homConjTopology _ _
+    letI : MeasurableSpace (HomConj (FundamentalGroup.Concat S x) G) := borel _
+    let d := (2 * g - 2) * Module.finrank ℝ E +
+      2 * Module.finrank ℝ (LieAlgebra.center ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    (∀ φ : FundamentalGroup.Concat S x →* G, φ ∈ W ↔
+      ((QuotientGroup.mk : G → G ⧸ Subgroup.center G) ''
+        {h | (MulAut.conj h).toMonoidHom.comp φ = φ}).Finite) ∧
+    IsOpen (HomConj.mk '' W) ∧ Dense (HomConj.mk '' W) ∧
+    (∀ φ ∈ W, IsSmoothPoint 𝓘(ℝ, E) φ ∧
+      Module.finrank ℝ (groupCohomology.H1
+          (Rep.of ((LieGroup.adRepresentation 𝓘(ℝ, E) G).comp φ))) = d) ∧
+    (∀ φ ∈ W, ∃ (D : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+        (σ : EuclideanSpace ℝ (Fin d) → (FundamentalGroup.Concat S x →* G))
+        (a : G → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),
+      IsOrbifoldChart 𝓘(ℝ, E) W φ D σ a) ∧
+    (∀ f : Surface.HomeoMod oS (∅ : Set S),
+      IsHomeomorph (outAction (G := G) (Surface.HomeoMod.outerAction oS x f)) ∧
+      Set.MapsTo (outAction (Surface.HomeoMod.outerAction oS x f))
+        (HomConj.mk '' W) (HomConj.mk '' W)) ∧
+    (∃ c, IsFundamentalGroupCycle oS x c) ∧
+    ∀ c, IsFundamentalGroupCycle oS x c →
+      (∀ f : Surface.HomeoMod oS (∅ : Set S), ∀ α : MulAut (FundamentalGroup.Concat S x),
+        Surface.HomeoMod.outerAction oS x f = QuotientGroup.mk α →
+          ∀ φ ∈ W, ∀ u v : groupCohomology.cocycles₁
+              (Rep.of ((LieGroup.adRepresentation 𝓘(ℝ, E) G).comp φ)),
+            cupPairing 𝓘(ℝ, E) B (φ.comp (α⁻¹ : MulAut _).toMonoidHom) c
+                (fun γ =&gt; u ((α⁻¹ : MulAut _) γ)) (fun γ =&gt; v ((α⁻¹ : MulAut _) γ)) =
+              cupPairing 𝓘(ℝ, E) B φ c u v) ∧
+      (∀ φ ∈ W, ∀ u : groupCohomology.cocycles₁
+            (Rep.of ((LieGroup.adRepresentation 𝓘(ℝ, E) G).comp φ)),
+          cupPairing 𝓘(ℝ, E) B φ c u u = 0 ∧
+          ((∀ v : groupCohomology.cocycles₁
+              (Rep.of ((LieGroup.adRepresentation 𝓘(ℝ, E) G).comp φ)),
+              cupPairing 𝓘(ℝ, E) B φ c u v = 0) ↔
+            ∃ X, ∀ γ, u γ = LieGroup.adRepresentation 𝓘(ℝ, E) G (φ γ) X - X)) ∧
+      ∃ ν : Measure (HomConj (FundamentalGroup.Concat S x) G),
+        IsLiouvilleMeasure 𝓘(ℝ, E) B c W ν ∧
+        (∀ ν', IsLiouvilleMeasure 𝓘(ℝ, E) B c W ν' → ν' = ν) ∧
+        ν Set.univ &lt; ⊤ ∧
+        ∀ f : Surface.HomeoMod oS (∅ : Set S),
+          ν.map (outAction (Surface.HomeoMod.outerAction oS x f)) = ν :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let S be a path-connected smooth 2-manifold with orientation oS, let g be at least 2, and suppose <code>Surface.IsOfType S g 0 0</code> holds, that is, S has genus g and the other two type parameters are zero. Let x be a point of S, and write π for <code>FundamentalGroup.Concat S x</code>. Let G be a compact, connected, Hausdorff, smooth real Lie group modelled on a finite-dimensional complete normed space E; G is also assumed to be a Lie group of regularity <code>minSmoothness ℝ 3</code>. Let B be a symmetric, positive definite bilinear form on the Lie algebra of G that is invariant under the adjoint action. Let W be the set <code>minimalInfinitesimalCentralizer</code> of homomorphisms from π to G. Give the space <code>HomConj π G</code> of conjugacy classes of homomorphisms the topology <code>homConjTopology</code> and its Borel sigma-algebra. Let d be (2g - 2) times the dimension of E plus twice the dimension of the centre of the Lie algebra. Then all of the following hold. (1) A homomorphism φ from π to G is in W if and only if the image in G modulo its centre of the set of elements h whose conjugation fixes φ is finite. (2) The set of classes of elements of W is open and dense. (3) Every φ in W satisfies <code>IsSmoothPoint</code>, and the first cohomology of π with coefficients in the Lie algebra, acted on through φ and the adjoint representation, has dimension d. (4) For every φ in W there are an open subset D of d-dimensional Euclidean space, a map σ from that Euclidean space to the homomorphisms from π to G, and a map a from G to self-maps of that Euclidean space, such that <code>IsOrbifoldChart</code> holds for W, φ, D, σ and a. (5) For every element f of <code>Surface.HomeoMod oS ∅</code>, the action on classes of its outer automorphism <code>Surface.HomeoMod.outerAction oS x f</code> is a homeomorphism and maps the classes of W into the classes of W. (6) There is a c satisfying <code>IsFundamentalGroupCycle oS x c</code>. (7) For every such c, the following four statements hold. First, let f be in <code>Surface.HomeoMod oS ∅</code>, let α be an automorphism of π representing the outer automorphism of f, let φ be in W, and let u and v be 1-cocycles for φ. Then the <code>cupPairing</code> for B and c at φ composed with the inverse of α, evaluated on u and v each composed with the inverse of α, equals the <code>cupPairing</code> for B and c at φ evaluated on u and v. Second, for every φ in W and every 1-cocycle u for φ, the pairing of u with itself is zero. Third, for the same φ and u, the pairing of u with every 1-cocycle v is zero if and only if there is an X in the Lie algebra with u(γ) = Ad(φ(γ))X - X for all γ. Fourth, there is a measure ν on the space of classes that satisfies <code>IsLiouvilleMeasure</code> for B, c and W, is the only measure that does so, has finite total mass, and is equal to its pushforward under the action of every element of <code>Surface.HomeoMod oS ∅</code>.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/goldman-ergodicity.html">Goldman and Pickrell–Xia ergodicity theorems for compact character varieties</a></li></ul></details></section><section id="Goldman.mappingClassGroup_ergodic_su2"><h2>ergodicity of the mapping class action on su(2) representation classes</h2><p class="lean">statement <code>Goldman.mappingClassGroup_ergodic_su2</code></p><p>Goldman's ergodicity theorem for <code>SU(2)</code>.  Let <code>S</code> be a closed oriented surface of genus <code>g ≥ 2</code>.  The irreducible classes in <code>X = Hom(π, SU(2))/SU(2)</code> are those whose centraliser is <code>{1, -1}</code>; they form an open dense subset, a manifold of dimension <code>6g - 6</code>.  At the class of <code>ρ</code>, which its traces determine, the tangent space is <code>H¹(π; su(2))</code>: the cocycles map onto it, with the coboundaries as kernel, <code>u</code> changing the trace of <code>δ</code> at the rate <code>Re tr (u δ ρ(δ))</code>. The class <code>[ρ ∘ α⁻¹]</code> depends only on <code>[ρ]</code> and on the mapping class.</p><p>Let <code>μ</code> be the volume of Goldman's form for <code>tr (X Y)</code> on the irreducible classes, extended by zero: it is <code>(4π²) ^ (3g - 3)</code> times the Liouville measure, which is normalised by <code>1 / (4π²)</code>. It is finite and not zero, mapping classes preserve it, and a Borel set that every mapping class maps onto itself has measure zero or a complement of measure zero.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-goldman-s-ergodicity-theorem-for-the-su-2-charac</dd><dt>First proved or stated (we believe)</dt><dd>Goldman (1997), Ergodic theory on moduli spaces.</dd></dl><details><summary>Lean code <span class="count">48 lines</span></summary><pre><code>theorem mappingClassGroup_ergodic_su2
+    {S : Type} [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
+    [IsManifold (𝓡 2) ∞ S] [PathConnectedSpace S] (oS : Manifold.Orientation (𝓡 2) S) (g : ℕ)
+    (hS : Surface.IsOfType S g 0 0) (hg : 2 ≤ g) (x : S)
+    [MeasurableSpace (SU2Rep.RepSpace (FundamentalGroup.Concat S x))]
+    [BorelSpace (SU2Rep.RepSpace (FundamentalGroup.Concat S x))] :
+    let μ : Measure (SU2Rep.RepSpace (FundamentalGroup.Concat S x)) :=
+      ENNReal.ofReal ((4 * Real.pi ^ 2) ^ (3 * g - 3)) •
+        SU2Rep.liouvilleMeasure g (FundamentalGroup.Concat S x)
+    (∀ ρ : FundamentalGroup.Concat S x →* Matrix.specialUnitaryGroup (Fin 2) ℂ,
+      SU2Rep.IsIrreducible ρ ↔ ∀ h : Matrix.specialUnitaryGroup (Fin 2) ℂ,
+        (∀ γ, h * ρ γ * h⁻¹ = ρ γ) →
+          (h : Matrix (Fin 2) (Fin 2) ℂ) = 1 ∨ (h : Matrix (Fin 2) (Fin 2) ℂ) = -1) ∧
+    IsOpen (SU2Rep.irreducibleLocus (FundamentalGroup.Concat S x)) ∧
+    Dense (SU2Rep.irreducibleLocus (FundamentalGroup.Concat S x)) ∧
+    SU2Rep.HasTraceCharts (FundamentalGroup.Concat S x) (6 * g - 6) ∧
+    (∀ ρ : FundamentalGroup.Concat S x →* Matrix.specialUnitaryGroup (Fin 2) ℂ,
+      SU2Rep.IsIrreducible ρ → SU2Rep.h1 ρ = 6 * g - 6) ∧
+    (∀ [SU2Rep.HasTraceCharts (FundamentalGroup.Concat S x) (6 * g - 6)]
+      (y : SU2Rep.irreducibleLocus (FundamentalGroup.Concat S x))
+      (ρ : FundamentalGroup.Concat S x →* Matrix.specialUnitaryGroup (Fin 2) ℂ),
+      (∀ δ, SU2Rep.RepSpace.trace δ y.1 = (Matrix.trace (ρ δ).1).re) →
+        ∃ T : (FundamentalGroup.Concat S x → SU2Rep.su2) →ₗ[ℝ] TangentSpace (𝓡 (6 * g - 6)) y,
+          let Z := {u : FundamentalGroup.Concat S x → SU2Rep.su2 |
+            ∀ γ δ, (u (γ * δ)).1 = (u γ).1 + (ρ γ).1 * (u δ).1 * (ρ γ)⁻¹.1}
+          Set.SurjOn T Z Set.univ ∧ ∀ u ∈ Z,
+            (T u = 0 ↔ ∃ X : SU2Rep.su2, ∀ γ, (u γ).1 = (ρ γ).1 * X.1 * (ρ γ)⁻¹.1 - X.1) ∧
+            ∀ δ, mfderiv (𝓡 (6 * g - 6)) 𝓘(ℝ, ℝ)
+              (fun z : SU2Rep.irreducibleLocus (FundamentalGroup.Concat S x) =&gt;
+                SU2Rep.RepSpace.trace δ z.1) y (T u) =
+                (Matrix.trace ((u δ).1 * (ρ δ).1)).re) ∧
+    μ Set.univ &lt; ⊤ ∧ μ ≠ 0 ∧
+    (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f → ∀ α β : MulAut (FundamentalGroup.Concat S x),
+      MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f) = QuotientGroup.mk α →
+      MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f) = QuotientGroup.mk β →
+        ∀ w, (∃! z, SU2Rep.RepSpace.IsRestriction (α⁻¹ : MulAut _).toMonoidHom w z) ∧
+          ∀ z, SU2Rep.RepSpace.IsRestriction (α⁻¹ : MulAut _).toMonoidHom w z →
+            SU2Rep.RepSpace.IsRestriction (β⁻¹ : MulAut _).toMonoidHom w z) ∧
+    (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f → ∀ α : MulAut (FundamentalGroup.Concat S x),
+      MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f) = QuotientGroup.mk α →
+        ∀ A : Set (SU2Rep.RepSpace (FundamentalGroup.Concat S x)), MeasurableSet A →
+          μ {z | ∃ w ∈ A, SU2Rep.RepSpace.IsRestriction (α⁻¹ : MulAut _).toMonoidHom w z} = μ A) ∧
+    ∀ A : Set (SU2Rep.RepSpace (FundamentalGroup.Concat S x)), MeasurableSet A →
+      (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f → ∀ α : MulAut (FundamentalGroup.Concat S x),
+        MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f) = QuotientGroup.mk α →
+          {z | ∃ w ∈ A, SU2Rep.RepSpace.IsRestriction (α⁻¹ : MulAut _).toMonoidHom w z} = A) →
+      μ A = 0 ∨ μ Aᶜ = 0 :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let S be a path-connected smooth 2-manifold with orientation oS, let g be at least 2, and suppose <code>Surface.IsOfType S g 0 0</code> holds, that is, S has genus g and the other two type parameters are zero. Let x be a point of S, and write π for <code>FundamentalGroup.Concat S x</code>. Give <code>SU2Rep.RepSpace π</code> its Borel sigma-algebra. Let μ be (4 pi<sup>2</sup>)^(3g - 3) times the measure <code>SU2Rep.liouvilleMeasure g π</code>. Then all of the following hold. (1) A homomorphism ρ from π to SU(2) satisfies <a href="../d/Canon.SU2Rep.Irreducible.html#SU2Rep.IsIrreducible"><code>SU2Rep.IsIrreducible</code></a> if and only if every element of SU(2) whose conjugation fixes all values of ρ is 1 or -1. (2) The set <code>SU2Rep.irreducibleLocus π</code> is open and dense. (3) <code>SU2Rep.HasTraceCharts π (6g - 6)</code> holds. (4) Every irreducible ρ has <code>SU2Rep.h1 ρ</code> equal to 6g - 6. (5) For any instance of <code>SU2Rep.HasTraceCharts π (6g - 6)</code>, let y be a point of the irreducible locus and let ρ be a homomorphism from π to SU(2) such that, for every δ in π, the trace function of δ at y is the real part of the trace of ρ(δ). Then there is a real linear map T from all functions from π to <a href="../d/Canon.SU2Rep.LieAlgebra.html#SU2Rep.su2"><code>SU2Rep.su2</code></a> to the tangent space at y with the following properties. Let Z be the set of functions u with u(γδ) = u(γ) + ρ(γ)u(δ)ρ(γ)<sup>(-1)</sup> for all γ and δ. The map T sends Z onto the whole tangent space. For u in Z, T(u) is zero if and only if there is an X in <a href="../d/Canon.SU2Rep.LieAlgebra.html#SU2Rep.su2"><code>SU2Rep.su2</code></a> with u(γ) = ρ(γ)Xρ(γ)<sup>(-1)</sup> - X for all γ. For u in Z and every δ, the derivative at y of the trace function of δ on the irreducible locus, in the direction T(u), is the real part of the trace of u(δ)ρ(δ). (6) The total mass of μ is finite, and μ is not zero. (7) Let f be a homeomorphism of S that preserves oS, and let α and β be automorphisms of π that both represent the outer automorphism given by the mapping class of f. Then for every point w of <code>SU2Rep.RepSpace π</code> there is exactly one z that is related to w by <a href="../d/Canon.SU2Rep.RepSpace.html#SU2Rep.RepSpace.IsRestriction"><code>SU2Rep.RepSpace.IsRestriction</code></a> along the inverse of α, and every such z is also related to w in this way along the inverse of β. (8) For every such f and α and every measurable set A, the set of points z that are restrictions along the inverse of α of some w in A has the same μ-measure as A. (9) Let A be a measurable set such that, for every such f and α, the set of restrictions along the inverse of α of points of A is equal to A. Then A has μ-measure zero or its complement has μ-measure zero.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/goldman-ergodicity.html">Goldman and Pickrell–Xia ergodicity theorems for compact character varieties</a></li></ul></details></section><section id="Goldman.mappingClassGroup_ergodic_of_compact_connected"><h2>mapping class group ergodicity on components for compact connected groups</h2><p class="lean">statement <code>Goldman.mappingClassGroup_ergodic_of_compact_connected</code></p><p><b>Ergodicity of mapping classes</b> (Pickrell–Xia).  Let <code>S</code> be a closed oriented surface of genus <code>g ≥ 2</code>, <code>G</code> a compact connected Lie group, <code>B</code> an invariant inner product on its Lie algebra and <code>U</code> the representations whose centraliser is the centre.</p><ul><li>The classes form a compact space; the pairing is symplectic on <code>H¹</code> at each point of <code>U</code>.</li><li>The classes of <code>U</code> are open and dense and form a smooth manifold of dimension <code>(2g - 2) dim G + 2 dim Z(G)</code>; each mapping class acts on the classes by a homeomorphism.</li><li>There is exactly one Liouville measure of Goldman's form on the classes of <code>U</code>, extended by zero; mapping classes preserve it and its null sets do not depend on <code>B</code>.</li><li>Every connected component of the space of classes is invariant and not null, and the action on it is ergodic.</li></ul><dl><dt>Catalogue</dt><dd>qt-thm-w-pickrellxia-ergodicity-for-compact-connected-str</dd><dt>First proved or stated (we believe)</dt><dd>Pickrell–Xia (2002), Ergodicity of mapping class group actions on representation varieties, I.</dd></dl><details><summary>Lean code <span class="count">54 lines</span></summary><pre><code>theorem mappingClassGroup_ergodic_of_compact_connected
+    {S : Type} [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
+    [IsManifold (𝓡 2) ∞ S] [PathConnectedSpace S] (oS : Manifold.Orientation (𝓡 2) S) (g : ℕ)
+    (hS : Surface.IsOfType S g 0 0) (hg : 2 ≤ g) (x : S)
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [CompleteSpace E]
+    {G : Type u} [TopologicalSpace G] [T2Space G] [CompactSpace G] [ConnectedSpace G]
+    [ChartedSpace E G] [Group G] [LieGroup 𝓘(ℝ, E) ∞ G]
+    [LieGroup 𝓘(ℝ, E) (minSmoothness ℝ 3) G]
+    (B : LinearMap.BilinForm ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hsymm : B.IsSymm) (hpos : ∀ X, X ≠ 0 → 0 &lt; B X X)
+    (hinv : ∀ (h : G) X Y, B (LieGroup.adRepresentation 𝓘(ℝ, E) G h X)
+      (LieGroup.adRepresentation 𝓘(ℝ, E) G h Y) = B X Y) :
+    let U := centralLocus (FundamentalGroup.Concat S x) G
+    letI : TopologicalSpace (HomConj (FundamentalGroup.Concat S x) G) := homConjTopology _ _
+    letI : MeasurableSpace (HomConj (FundamentalGroup.Concat S x) G) := borel _
+    let d := (2 * g - 2) * Module.finrank ℝ E +
+      2 * Module.finrank ℝ (LieAlgebra.center ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    IsCompact (Set.univ : Set (HomConj (FundamentalGroup.Concat S x) G)) ∧
+    IsOpen (HomConj.mk '' U) ∧ Dense (HomConj.mk '' U) ∧
+    (∃ (M : Type u) (_ : TopologicalSpace M) (_ : T2Space M)
+      (_ : ChartedSpace (EuclideanSpace ℝ (Fin d)) M) (_ : IsManifold (𝓡 d) ∞ M) (p : U → M),
+      IsSmoothQuotient 𝓘(ℝ, E) (𝓡 d) U p) ∧
+    (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f →
+      IsHomeomorph (outAction (G := G) (MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f)))) ∧
+    (∃ c, IsFundamentalGroupCycle oS x c) ∧
+    ∀ c, IsFundamentalGroupCycle oS x c →
+      (∀ φ ∈ U, ∀ u : groupCohomology.cocycles₁
+            (Rep.of ((LieGroup.adRepresentation 𝓘(ℝ, E) G).comp φ)),
+          cupPairing 𝓘(ℝ, E) B φ c u u = 0 ∧
+          ((∀ v : groupCohomology.cocycles₁
+              (Rep.of ((LieGroup.adRepresentation 𝓘(ℝ, E) G).comp φ)),
+              cupPairing 𝓘(ℝ, E) B φ c u v = 0) ↔
+            ∃ X, ∀ γ, u γ = LieGroup.adRepresentation 𝓘(ℝ, E) G (φ γ) X - X)) ∧
+      ∃ ν : Measure (HomConj (FundamentalGroup.Concat S x) G),
+        IsLiouvilleMeasure 𝓘(ℝ, E) B c U ν ∧
+        (∀ ν', IsLiouvilleMeasure 𝓘(ℝ, E) B c U ν' → ν' = ν) ∧
+        (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f →
+          ν.map (outAction (MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f))) = ν) ∧
+        (∀ B' : LinearMap.BilinForm ℝ (GroupLieAlgebra 𝓘(ℝ, E) G), B'.IsSymm →
+          (∀ X, X ≠ 0 → 0 &lt; B' X X) →
+          (∀ (h : G) X Y, B' (LieGroup.adRepresentation 𝓘(ℝ, E) G h X)
+            (LieGroup.adRepresentation 𝓘(ℝ, E) G h Y) = B' X Y) →
+          ∀ ν', IsLiouvilleMeasure 𝓘(ℝ, E) B' c U ν' → ∀ A, ν' A = 0 ↔ ν A = 0) ∧
+        ∀ y : HomConj (FundamentalGroup.Concat S x) G,
+          (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f →
+            outAction (MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f)) ''
+              connectedComponent y = connectedComponent y) ∧
+          ν (connectedComponent y) ≠ 0 ∧
+          ∀ A ⊆ connectedComponent y, MeasurableSet A →
+            (∀ f : S ≃ₜ S, oS.HomeomorphPreserves oS f →
+              outAction (MappingClassGroup.toOuterMulAut x (MappingClassGroup.mk f)) '' A = A) →
+            ν A = 0 ∨ ν (connectedComponent y \ A) = 0 :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let S be a path-connected smooth 2-manifold with orientation oS, let g be at least 2, and suppose <code>Surface.IsOfType S g 0 0</code> holds, that is, S has genus g and the other two type parameters are zero. Let x be a point of S, and write π for <code>FundamentalGroup.Concat S x</code>. Let G be a compact, connected, Hausdorff, smooth real Lie group modelled on a finite-dimensional complete normed space E; G is also assumed to be a Lie group of regularity <code>minSmoothness ℝ 3</code>. Let B be a symmetric, positive definite bilinear form on the Lie algebra of G that is invariant under the adjoint action. Let U be the set <code>centralLocus π G</code> of homomorphisms from π to G. Give the space <code>HomConj π G</code> of conjugacy classes of homomorphisms the topology <code>homConjTopology</code> and its Borel sigma-algebra. Let d be (2g - 2) times the dimension of E plus twice the dimension of the centre of the Lie algebra. Each homeomorphism f of S that preserves oS acts on the classes through the outer automorphism of π given by its mapping class. Then all of the following hold. (1) The space of classes is compact. (2) The set of classes of elements of U is open and dense. (3) There are a Hausdorff smooth manifold M of dimension d and a map p from U to M that satisfies <code>IsSmoothQuotient</code>. (4) Every orientation-preserving homeomorphism of S acts on the space of classes by a homeomorphism. (5) There is a c satisfying <code>IsFundamentalGroupCycle oS x c</code>. (6) For every such c, the following statements hold. For every φ in U and every 1-cocycle u of π with coefficients in the Lie algebra, acted on through φ and the adjoint representation, the <code>cupPairing</code> for B and c of u with itself is zero. For the same φ and u, the pairing of u with every 1-cocycle v is zero if and only if there is an X in the Lie algebra with u(γ) = Ad(φ(γ))X - X for all γ. Moreover, there is a measure ν on the space of classes with the following properties. The measure ν satisfies <code>IsLiouvilleMeasure</code> for B, c and U, and it is the only measure that does so. It is equal to its pushforward under the action of every orientation-preserving homeomorphism of S. If B' is any symmetric, positive definite, adjoint-invariant bilinear form on the Lie algebra, and ν' satisfies <code>IsLiouvilleMeasure</code> for B', c and U, then ν' and ν have measure zero on exactly the same sets. For every class y, the connected component of y is mapped onto itself by every orientation-preserving homeomorphism of S, and its ν-measure is not zero. Finally, if A is a measurable subset of the connected component of y that every orientation-preserving homeomorphism of S maps onto itself, then A has ν-measure zero or the complement of A in that component has ν-measure zero.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/goldman-ergodicity.html">Goldman and Pickrell–Xia ergodicity theorems for compact character varieties</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

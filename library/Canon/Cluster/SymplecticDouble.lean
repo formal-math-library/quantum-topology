@@ -1,0 +1,162 @@
+import Canon.Cluster.ExchangeMatrix
+import Canon.Cluster.Feed
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.RingTheory.Localization.FractionRing
+
+/-!
+# The symplectic double of a feed, its positive part and its unitary part
+
+Fock and Goncharov attach to a feed `i = (I, ε, d)` a split torus `D_i` with coordinates
+`(B_k, X_k)`, `k ∈ I`, and to a mutation of feeds in a direction `k` a birational map of these
+tori.  The symplectic double `D` is the affine closure of the scheme glued from the tori of the
+feeds reached from a given feed by mutations.  Its positive real points and a second real part
+of its complex points, the unitary part, are cut out in the tori by conditions on the
+coordinates.
+
+Here all tori are seen through their fields of rational functions, identified with the field
+of rational functions of the torus of the given feed by the mutations: a torus reached by a
+sequence of mutations is given by its exchange matrix and by its coordinates as rational
+functions on the first torus.  The ring of functions of `D` is the ring of the rational
+functions that are Laurent polynomials in the coordinates of each of these tori, and a point
+of `D` with values in a field is a homomorphism from this ring to the field.
+
+## Main definitions
+
+* `Cluster.Feed.doubleMutation ε k`: the mutation in the direction `k`, on families of
+  coordinates.
+* `Cluster.Feed.doubleChart f w`: the exchange matrix and the coordinates of the torus reached
+  from the feed `f` by the mutations in the directions listed by `w`.
+* `Cluster.Feed.doubleRing f`: the ring of functions of the symplectic double.
+* `Cluster.Feed.symplecticDouble f`: the symplectic double, a scheme.
+* `Cluster.Feed.IsUnitaryAt ε b x`: the equations of the unitary part in one torus.
+* `Cluster.Feed.doubleUnitaryPart f`: the unitary part of the complex points.
+* `Cluster.Feed.doublePositiveUnitaryParts f`: the positive part of the real points together
+  with the unitary part of the complex points.
+-/
+
+namespace Cluster.Feed
+
+open MvPolynomial
+
+variable {I : Type*} [Fintype I] [DecidableEq I]
+
+/-- The field of rational functions of the split torus with coordinates `B_k` and `X_k`,
+`k ∈ I`: the fractions of polynomials with integer coefficients in variables indexed by two
+copies of `I`, the first copy for the `B_k` and the second for the `X_k`. -/
+abbrev DoubleField (I : Type*) : Type _ :=
+  FractionRing (MvPolynomial (I ⊕ I) ℤ)
+
+/-- The mutation in the direction `k` of the tori of the symplectic double, for the exchange
+matrix `ε`, on a family `p = (B, X)` of coordinates with values in a field: the new
+coordinates are `B_i' = B_i` for `i ≠ k`, `B_k' = (B_k⁻ + X_k * B_k⁺) / (B_k * (1 + X_k))`
+with `B_k⁺ = ∏_{j : ε k j > 0} B_j ^ (ε k j)` and `B_k⁻ = ∏_{j : ε k j < 0} B_j ^ (-ε k j)`,
+`X_k' = X_k⁻¹` and `X_i' = X_i * (1 + X_k ^ (-sgn (ε i k))) ^ (-ε i k)` for `i ≠ k`.
+
+These are the pullbacks of the coordinates of the second torus along the birational map; at
+the family of the coordinate functions of the first torus, in its field of rational functions,
+the values are these pullbacks.
+
+Convention: a division by zero has the value `0`; this occurs only off the domain of the birational map. -/
+def doubleMutation {K : Type*} [Field K] (ε : Matrix I I ℤ) (k : I) (p : (I → K) × (I → K)) :
+    (I → K) × (I → K) :=
+  (Function.update p.1 k
+      ((∏ j, p.1 j ^ (-ε k j).toNat + p.2 k * ∏ j, p.1 j ^ (ε k j).toNat) /
+        (p.1 k * (1 + p.2 k))),
+    fun i => if i = k then (p.2 k)⁻¹ else p.2 i * (1 + p.2 k ^ (-(ε i k).sign)) ^ (-ε i k))
+
+/-- The torus of the symplectic double reached from the feed `f` by the mutations in the
+directions listed by `w`, the last mutation first: its exchange matrix, and its coordinates
+`(B_k, X_k)` as rational functions on the torus of `f`.  For the empty list these are the
+exchange matrix of `f` and the coordinate functions; a further mutation in a direction `k`
+mutates the exchange matrix and applies the formulas of `doubleMutation` to the coordinates.
+
+A list of directions is a walk from the base vertex in the tree whose edges at every vertex
+are labelled by `I`.  Removing two successive equal steps from a walk does not change the
+torus, so the tori are those attached to the vertices of the tree. -/
+noncomputable def doubleChart (f : Feed I) :
+    List I → Matrix I I ℤ × ((I → DoubleField I) × (I → DoubleField I))
+  | [] => (f.ε, (fun k => algebraMap (MvPolynomial (I ⊕ I) ℤ) (DoubleField I) (X (Sum.inl k)),
+      fun k => algebraMap (MvPolynomial (I ⊕ I) ℤ) (DoubleField I) (X (Sum.inr k))))
+  | k :: w => (matrixMutation id (doubleChart f w).1 k,
+      doubleMutation (doubleChart f w).1 k (doubleChart f w).2)
+
+/-- The ring of functions of a torus with coordinates `c = (B, X)` in the field of rational
+functions: the Laurent polynomials with integer coefficients in the `B_k` and the `X_k`, that
+is, the subring generated by the coordinates and their inverses. -/
+noncomputable def chartRing (c : (I → DoubleField I) × (I → DoubleField I)) :
+    Subring (DoubleField I) :=
+  Subring.closure (Set.range c.1 ∪ Set.range (fun k => (c.1 k)⁻¹) ∪ Set.range c.2 ∪
+    Set.range fun k => (c.2 k)⁻¹)
+
+/-- The coordinate `B_k` as a function on the torus with coordinates `c`. -/
+noncomputable def chartRing.coordB (c : (I → DoubleField I) × (I → DoubleField I)) (k : I) :
+    chartRing c :=
+  ⟨c.1 k, Subring.subset_closure (Or.inl (Or.inl (Or.inl ⟨k, rfl⟩)))⟩
+
+/-- The coordinate `X_k` as a function on the torus with coordinates `c`. -/
+noncomputable def chartRing.coordX (c : (I → DoubleField I) × (I → DoubleField I)) (k : I) :
+    chartRing c :=
+  ⟨c.2 k, Subring.subset_closure (Or.inl (Or.inr ⟨k, rfl⟩))⟩
+
+/-- The ring of functions of the symplectic double of the feed `f`: the rational functions on
+the torus of `f` that are Laurent polynomials in the coordinates of every torus reached from
+`f` by mutations.  These are the functions regular on the scheme glued from the tori. -/
+noncomputable def doubleRing (f : Feed I) : Subring (DoubleField I) :=
+  ⨅ w : List I, chartRing (doubleChart f w).2
+
+/-- The restriction to the functions of the symplectic double of a point `ψ`, with values in a
+ring `K`, of the torus reached by the mutations listed by `w`: the point of the symplectic
+double that lies in this torus at `ψ`. -/
+noncomputable def doublePoint (f : Feed I) {K : Type*} [Semiring K] (w : List I)
+    (ψ : chartRing (doubleChart f w).2 →+* K) : doubleRing f →+* K :=
+  ψ.comp (Subring.inclusion (iInf_le (fun w : List I => chartRing (doubleChart f w).2) w))
+
+/-- The symplectic double `D` of a feed `f`, a scheme over the integers: the affine closure of
+the scheme glued from the split tori with coordinates `(B_k, X_k)`, `k ∈ I`, one for each
+vertex of the tree of mutations of `f`, along the birational maps of `doubleMutation`; that
+is, the spectrum of the ring of the functions regular on the glued scheme.  A function on the
+glued scheme is a rational function on the torus of `f` that is a Laurent polynomial with
+integer coefficients in the coordinates of every torus.
+
+See more: fock-goncharov-quantum-dilogarithm p.15
+See more: fock-goncharov-quantum-dilogarithm p.14
+Convention: the tori are indexed by the lists of directions, the finite walks from the base vertex of the tree; a walk with two successive equal steps has the torus of the walk without them, so the tori are those of the vertices. The multipliers `d` of the feed do not enter. -/
+noncomputable def symplecticDouble (f : Feed I) : AlgebraicGeometry.Scheme :=
+  AlgebraicGeometry.Spec (CommRingCat.of (doubleRing f))
+
+/-- The equations of the unitary part of the symplectic double in a torus with exchange matrix
+`ε`, on the complex coordinates `b = (B_k)` and `x = (X_k)` of a point: `|B_k| = 1` and
+`conj (X_k) / X_k = ∏_j B_j ^ (ε k j)` for every `k`. -/
+def IsUnitaryAt (ε : Matrix I I ℤ) (b x : I → ℂ) : Prop :=
+  ∀ k, ‖b k‖ = 1 ∧ starRingEnd ℂ (x k) / x k = ∏ j, b j ^ ε k j
+
+/-- The unitary part `D^U` of the complex points of the symplectic double of a feed `f`: the
+complex points of `D` that lie in one of the tori, at a point whose coordinates `(B_k, X_k)`
+there satisfy `|B_k| = 1` and `conj (X_k) / X_k = ∏_j B_j ^ (ε k j)` for every `k`, where `ε`
+is the exchange matrix of that torus.
+
+See more: fock-goncharov-quantum-dilogarithm p.23
+Convention: a complex point of `D`, the spectrum of `doubleRing f`, is given as the ring homomorphism from `doubleRing f` to `ℂ`; a complex point of a torus is a ring homomorphism from its ring of Laurent polynomials, and the point of `D` at which it lies is its restriction. -/
+def doubleUnitaryPart (f : Feed I) : Set (doubleRing f →+* ℂ) :=
+  {φ | ∃ (w : List I) (ψ : chartRing (doubleChart f w).2 →+* ℂ),
+    IsUnitaryAt (doubleChart f w).1 (fun k => ψ (chartRing.coordB _ k))
+      (fun k => ψ (chartRing.coordX _ k)) ∧ φ = doublePoint f w ψ}
+
+/-- The positive real part `D(ℝ_{>0})` and the unitary part `D^U` of the symplectic double of
+a feed `f`, as a pair.  The first is the set of the real points of `D` that lie in one of the
+tori at a point where all the coordinates `B_k` and `X_k` of that torus are positive.  The
+second is the subset `doubleUnitaryPart f` of the complex points.
+
+See more: fock-goncharov-quantum-dilogarithm p.23
+See more: fock-goncharov-quantum-dilogarithm p.6
+Convention: a point of `D` with values in `ℝ` or `ℂ` is given as the ring homomorphism from `doubleRing f`; a point of a torus is a ring homomorphism from its ring of Laurent polynomials, and the point of `D` at which it lies is its restriction. -/
+def doublePositiveUnitaryParts (f : Feed I) :
+    Set (doubleRing f →+* ℝ) × Set (doubleRing f →+* ℂ) :=
+  ({φ | ∃ (w : List I) (ψ : chartRing (doubleChart f w).2 →+* ℝ),
+      (∀ k, 0 < ψ (chartRing.coordB _ k) ∧ 0 < ψ (chartRing.coordX _ k)) ∧
+        φ = doublePoint f w ψ},
+    doubleUnitaryPart f)
+
+end Cluster.Feed

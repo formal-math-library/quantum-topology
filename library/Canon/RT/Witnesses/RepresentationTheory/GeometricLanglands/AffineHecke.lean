@@ -1,0 +1,6 @@
+import Canon.RepresentationTheory.GeometricLanglands.AffineHecke
+import Canon.RepresentationTheory.GeometricLanglands.AffineHecke.Sanity
+
+namespace RT.Witnesses.RepresentationTheory.GeometricLanglands.AffineHecke
+
+end RT.Witnesses.RepresentationTheory.GeometricLanglands.AffineHecke

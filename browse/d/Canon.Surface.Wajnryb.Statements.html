@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Surface.Wajnryb.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Surface.Wajnryb.Statements</h1><p class="quiet">1 declaration. <a href="../../library/Canon/Surface/Wajnryb/Statements.lean">Lean file</a></p><section id="Surface.wajnryb_presentation"><h2>wajnryb's presentation of the mapping class group of a closed surface</h2><p class="lean">statement <code>Surface.wajnryb_presentation</code></p><p><b>Wajnryb.</b> Presentations of the mapping class group of a closed oriented surface of genus <code>g ≥ 1</code> on left-handed Dehn twists: two braided generators in genus one; in genus two the braid relators, a chain relator and two hyperelliptic relators; in genus three and more the braid relators, the three-chain, lantern and hyperelliptic relators.  The neighbourhood <code>N</code> of the first three curves is chosen to miss the curves from the fifth on and to meet the fourth in one arc, crossing the third once, with each boundary circle crossing the fourth once.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-wajnryb-s-presentation-of-mod-s-g-on-the-humphri</dd><dt>Convention</dt><dd>the product of mapping classes is composition, the right factor first: <code>φ (u * v)</code> is <code>φ v</code> followed by <code>φ u</code>, as the source's product <code>fg</code> is first <code>g</code>, then <code>f</code>.</dd><dt>First proved or stated (we believe)</dt><dd>Wajnryb (1983), A simple presentation for the mapping class group of an orientable surface; Birman, Wajnryb (1994), Errata: presentations of the mapping class group; Birman, Hilden (1971), On mapping class groups of closed surfaces as covering spaces.</dd></dl><details><summary>Lean code <span class="count">57 lines</span></summary><pre><code>theorem wajnryb_presentation (Sg : ClosedOriented S g) (hg : 1 ≤ g) :
+    let o := Sg.orientation
+    (∀ c : Set S, IsSimpleClosedCurve c → ∃! T : HomeoMod o (∅ : Set S), IsLeftDehnTwist o c T) ∧
+    (∀ (c : Set S) (T : HomeoMod o (∅ : Set S))
+      (h : homeoGroup o (∅ : Set S)), IsLeftDehnTwist o c T →
+        IsLeftDehnTwist o ((h : S ≃ₜ S) '' c)
+          (QuotientGroup.mk h * T * (QuotientGroup.mk h)⁻¹)) ∧
+    (g = 1 → ∀ (c : Fin 2 → Set S) (T : Fin 2 → HomeoMod o (∅ : Set S)),
+      IsCurveChain c → (∀ i, IsLeftDehnTwist o (c i) (T i)) →
+        (FreeGroup.lift T).IsPresentation
+          {of 0 * of 1 * of 0 * (of 1 * of 0 * of 1)⁻¹, (of 0 * of 1) ^ 6}) ∧
+    (2 ≤ g →
+      (∃ c : ℕ → Set S, IsCurveChain fun i : Fin (2 * g) =&gt; c (i + 1)) ∧
+      ∀ c : ℕ → Set S, IsCurveChain (fun i : Fin (2 * g) =&gt; c (i + 1)) →
+        let IsChoice : Set S → Set S → Set S → Prop := fun c₀ d N =&gt;
+          IsChainNeighbourhood (c 1) (c 2) (c 3) c₀ d N ∧
+            (∀ i, 5 ≤ i → i ≤ 2 * g → Disjoint N (c i)) ∧
+            Nonempty ((N ∩ c 4 : Set S) ≃ₜ unitInterval) ∧ CrossOnce (c 3) (N ∩ c 4) ∧
+            CrossOnce c₀ (c 4) ∧ CrossOnce d (c 4)
+        (∃ c₀ d N, IsChoice c₀ d N) ∧
+        ∀ (d N : Set S) (T : Fin (2 * g + 1) → HomeoMod o (∅ : Set S)),
+        IsChoice (c 0) d N →
+        (∀ i : Fin (2 * g + 1), IsLeftDehnTwist o (c i) (T i)) →
+        let cg : Fin (2 * g + 1) → Set S := fun i =&gt; c i
+        let x : ℕ → FreeGroup (Fin (2 * g + 1)) := fun i =&gt; of (Fin.ofNat _ i)
+        let φ := FreeGroup.lift T
+        let B := braidRelators cg
+        ((∀ i, i ≠ 0 → i ≠ 4 → i ≤ 2 * g → Disjoint (c 0) (c i)) ∧ CrossOnce (c 0) (c 4)) ∧
+        (∀ (a : Set S) (u : FreeGroup (Fin (2 * g + 1)))
+          (Ta : HomeoMod o (∅ : Set S)),
+          IsNamedConjugate o cg φ a u → IsLeftDehnTwist o a Ta →
+            φ u = Ta) ∧
+        (g = 2 → IsCurveChain ![c 1, c 2, c 3, c 4, c 0] ∧
+          let h := x 1 * x 2 * x 3 * x 4 * x 0 * x 0 * x 4 * x 3 * x 2 * x 1
+          φ.IsPresentation (B ∪ {(x 1 * x 2 * x 3 * x 4 * x 0) ^ 6, h ^ 2, ⁅h, x 1⁆})) ∧
+        (3 ≤ g →
+          ∃ (e : Fin 3 → Set S) (P : Set S) (Te : Fin 3 → HomeoMod o (∅ : Set S))
+            (last δ : Set S) (z₀ : FreeGroup (Fin (2 * g + 1)))
+            (z : Fin 3 → FreeGroup (Fin (2 * g + 1))) (y zδ : FreeGroup (Fin (2 * g + 1))),
+            IsNamedConjugate o cg φ d z₀ ∧
+            ((∀ k, IsSimpleClosedCurve (e k) ∧ IsLeftDehnTwist o (e k) (Te k) ∧
+                IsNamedConjugate o cg φ (e k) (z k)) ∧
+              IsLanternPiece P ![c 1, c 3, c 5, e 2] ∧
+              (IsPantsCut P (c 0) ∧ IsPantsCut P (e 0) ∧ IsPantsCut P (e 1)) ∧
+              φ (x 0) * Te 1 * Te 0 = φ (x 1) * φ (x 3) * φ (x 5) * Te 2) ∧
+            (IsCurveChain (Fin.snoc (fun i : Fin (2 * g) =&gt; c (i + 1)) last) ∧
+              IsNamedConjugate o cg φ last y) ∧
+            (IsSimpleClosedCurve δ ∧ IsNamedConjugate o cg φ δ zδ) ∧
+            let down := ((List.range' 1 (2 * g)).map x).reverse.prod
+            let up := ((List.range' 1 (2 * g)).map x).prod
+            let h := y * down * up * y
+            (∃ τ : homeoGroup o (∅ : Set S),
+              IsHyperellipticHomeomorph o g τ ∧
+              (QuotientGroup.mk τ : HomeoMod o (∅ : Set S)) = φ h) ∧
+            HomeoMod.FixesCurve (o := o) (φ h) δ ∧
+            φ.IsPresentation (B ∪ {(x 1 * x 2 * x 3) ^ 4 * (x 0 * z₀)⁻¹,
+              x 0 * z 1 * z 0 * (x 1 * x 3 * x 5 * z 2)⁻¹, ⁅h, zδ⁆}))) := sorry</code></pre></details><details><summary>In English</summary><p>Let S be a Hausdorff smooth surface modelled on the Euclidean plane, with a <code>ClosedOriented</code> structure of genus g, where g is at least 1. Let o be its orientation, and let Mod be the mapping class group <code>HomeoMod o ∅</code>, the quotient of <code>homeoGroup o ∅</code>. Products in Mod are compositions with the right factor applied first. Then all of the following hold.</p><ul><li class="n">(1) For every simple closed curve c in S there is exactly one element of Mod that is a left-handed Dehn twist about c.</li></ul><ul><li class="n">(2) If T in Mod is a left-handed Dehn twist about a subset c of S, and h is in <code>homeoGroup o ∅</code>, then [h] T [h]<sup>(-1)</sup> is a left-handed Dehn twist about h(c).</li></ul><ul><li class="n">(3) Suppose g = 1. Let c<sub>0</sub>, c<sub>1</sub> be any curve chain, and let T<sub>0</sub>, T<sub>1</sub> be left-handed Dehn twists about c<sub>0</sub>, c<sub>1</sub>. Then the homomorphism from the free group on a<sub>0</sub>, a<sub>1</sub> to Mod sending a<sub>i</sub> to T<sub>i</sub> is a presentation of Mod with relators a<sub>0</sub> a<sub>1</sub> a<sub>0</sub> (a<sub>1</sub> a<sub>0</sub> a<sub>1</sub>)<sup>(-1)</sup> and (a<sub>0</sub> a<sub>1</sub>)<sup>6</sup>.</li></ul><ul><li class="n">(4) Suppose g is at least 2. There is a curve chain c<sub>1</sub>, ..., c<sub>2g</sub> in S. Moreover, the following holds for every sequence of subsets c<sub>0</sub>, c<sub>1</sub>, c<sub>2</sub>, ... of S such that c<sub>1</sub>, ..., c<sub>2g</sub> is a curve chain.</li></ul><p>Call a triple (b, d, N) of subsets of S a choice if all of these conditions hold: <code>IsChainNeighbourhood</code> holds for c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub>, b, d, N; N is disjoint from c<sub>i</sub> whenever 5 ≤ i ≤ 2g; the intersection of N and c<sub>4</sub> is homeomorphic to the unit interval; c<sub>3</sub> and that intersection cross once; b and c<sub>4</sub> cross once; and d and c<sub>4</sub> cross once. Then a choice exists.</p><p>Now let d and N be any sets such that (c<sub>0</sub>, d, N) is a choice, and let T<sub>0</sub>, ..., T<sub>2g</sub> in Mod be left-handed Dehn twists about c<sub>0</sub>, ..., c<sub>2g</sub> respectively. Let F be the free group on x<sub>0</sub>, ..., x<sub>2g</sub>, let φ from F to Mod send x<sub>i</sub> to T<sub>i</sub>, and let B be the set <code>braidRelators</code> of the curves c<sub>0</sub>, ..., c<sub>2g</sub>. Below, a word u in F is said to name a set a if <code>IsNamedConjugate</code> holds for a and u relative to o, these curves and φ. Then (4a) to (4d) hold.</p><p>(4a) The curve c<sub>0</sub> is disjoint from c<sub>i</sub> for every i ≤ 2g other than 0 and 4, and c<sub>0</sub> and c<sub>4</sub> cross once.</p><p>(4b) If a word u names a subset a of S, and T<sub>a</sub> in Mod is a left-handed Dehn twist about a, then φ(u) = T<sub>a</sub>.</p><p>(4c) If g = 2, then c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub>, c<sub>4</sub>, c<sub>0</sub> is a curve chain. Also, with h = x<sub>1</sub> x<sub>2</sub> x<sub>3</sub> x<sub>4</sub> x<sub>0</sub> x<sub>0</sub> x<sub>4</sub> x<sub>3</sub> x<sub>2</sub> x<sub>1</sub>, the map φ is a presentation of Mod whose relators are those in B together with (x<sub>1</sub> x<sub>2</sub> x<sub>3</sub> x<sub>4</sub> x<sub>0</sub>)<sup>6</sup>, h<sup>2</sup> and the commutator [h, x<sub>1</sub>].</p><p>(4d) If g is at least 3, then there exist subsets e<sub>0</sub>, e<sub>1</sub>, e<sub>2</sub>, P, last and δ of S, elements E<sub>0</sub>, E<sub>1</sub>, E<sub>2</sub> of Mod, and words z, z<sub>0</sub>, z<sub>1</sub>, z<sub>2</sub>, y and w in F with all of the following properties.</p><ul><li>The word z names d.</li><li>For each k in {0, 1, 2}, e<sub>k</sub> is a simple closed curve, E<sub>k</sub> is a left-handed Dehn twist about e<sub>k</sub>, and z<sub>k</sub> names e<sub>k</sub>.</li><li><code>IsLanternPiece</code> holds for P with the curves c<sub>1</sub>, c<sub>3</sub>, c<sub>5</sub>, e<sub>2</sub>, and <code>IsPantsCut</code> holds for P with each of c<sub>0</sub>, e<sub>0</sub> and e<sub>1</sub>.</li><li>The lantern relation φ(x<sub>0</sub>) E<sub>1</sub> E<sub>0</sub> = φ(x<sub>1</sub>) φ(x<sub>3</sub>) φ(x<sub>5</sub>) E<sub>2</sub> holds.</li><li>The sequence c<sub>1</sub>, ..., c<sub>2g</sub>, last is a curve chain, and y names last.</li><li>The set δ is a simple closed curve, and w names δ.</li><li>Put h = y (x<sub>2g</sub> ... x<sub>2</sub> x<sub>1</sub>) (x<sub>1</sub> x<sub>2</sub> ... x<sub>2g</sub>) y. Some τ in <code>homeoGroup o ∅</code> satisfies <code>IsHyperellipticHomeomorph</code> for o and g and has class φ(h) in Mod.</li><li>The mapping class φ(h) fixes the curve δ in the sense of <code>HomeoMod.FixesCurve</code>.</li><li>The map φ is a presentation of Mod whose relators are those in B together with (x<sub>1</sub> x<sub>2</sub> x<sub>3</sub>)<sup>4</sup> (x<sub>0</sub> z)<sup>(-1)</sup>, x<sub>0</sub> z<sub>1</sub> z<sub>0</sub> (x<sub>1</sub> x<sub>3</sub> x<sub>5</sub> z<sub>2</sub>)<sup>(-1)</sup> and the commutator [h, w].</li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/mcg-presentation-hatcher-thurston-wajnryb.html">Hatcher–Thurston and Wajnryb presentations of mapping class groups</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

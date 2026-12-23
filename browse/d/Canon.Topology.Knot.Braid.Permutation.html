@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Topology.Knot.Braid.Permutation</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Topology.Knot.Braid.Permutation</h1><p class="quiet">3 declarations. <a href="../../library/Canon/Topology/Knot/Braid/Permutation.lean">Lean file</a></p><section id="BraidGroup.toPerm"><h2>Canonical homomorphism from the braid group to the symmetric group</h2><p class="lean">definition <code>BraidGroup.toPerm</code></p><details><summary>Lean code <span class="count">67 lines</span></summary><pre><code>def toPerm (m : ℕ) :
+    BraidGroup m →* Equiv.Perm (Fin m) :=
+  PresentedGroup.toGroup
+    (f := fun i : Fin (m - 1) =&gt;
+      Equiv.swap (⟨i, by omega⟩ : Fin m) ⟨i + 1, by omega⟩) &lt;| by
+    -- Disjoint transpositions: conjugating one by the other changes nothing.
+    have far : ∀ u v x y : Fin m, x ≠ u → x ≠ v → y ≠ u → y ≠ v →
+        Equiv.swap u v * Equiv.swap x y = Equiv.swap x y * Equiv.swap u v := by
+      intro u v x y hxu hxv hyu hyv
+      calc
+        Equiv.swap u v * Equiv.swap x y
+            = Equiv.swap (Equiv.swap u v x) (Equiv.swap u v y) * Equiv.swap u v := by
+              rw [Equiv.mul_swap_eq_swap_mul]
+        _ = Equiv.swap x y * Equiv.swap u v := by
+              rw [Equiv.swap_apply_of_ne_of_ne hxu hxv, Equiv.swap_apply_of_ne_of_ne hyu hyv]
+    -- Transpositions with one common point: their product conjugates the first to the second.
+    have touching : ∀ u v x y : Fin m, v = x → u ≠ v → u ≠ y → v ≠ y →
+        Equiv.swap u v * (Equiv.swap x y * Equiv.swap u v)
+          = Equiv.swap x y * (Equiv.swap u v * Equiv.swap x y) := by
+      rintro u v _ y rfl huv huy hvy
+      have atU : (Equiv.swap u v * Equiv.swap v y) u = v := by
+        rw [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne huv huy, Equiv.swap_apply_left]
+      have atV : (Equiv.swap u v * Equiv.swap v y) v = y := by
+        rw [Equiv.Perm.mul_apply, Equiv.swap_apply_left,
+          Equiv.swap_apply_of_ne_of_ne huy.symm hvy.symm]
+      calc
+        Equiv.swap u v * (Equiv.swap v y * Equiv.swap u v)
+            = (Equiv.swap u v * Equiv.swap v y) * Equiv.swap u v := (mul_assoc _ _ _).symm
+        _ = Equiv.swap ((Equiv.swap u v * Equiv.swap v y) u)
+              ((Equiv.swap u v * Equiv.swap v y) v) * (Equiv.swap u v * Equiv.swap v y) := by
+              rw [Equiv.mul_swap_eq_swap_mul]
+        _ = Equiv.swap v y * (Equiv.swap u v * Equiv.swap v y) := by rw [atU, atV]
+    -- The alternating words that occur in the relations.
+    have pair : ∀ x y : Fin (m - 1), CoxeterSystem.alternatingWord x y 2 = [x, y] := by
+      intro x y
+      simp only [CoxeterSystem.alternatingWord, List.concat_eq_append,
+        List.nil_append, List.cons_append]
+    have triple : ∀ x y : Fin (m - 1), CoxeterSystem.alternatingWord x y 3 = [y, x, y] := by
+      intro x y
+      simp only [CoxeterSystem.alternatingWord, List.concat_eq_append,
+        List.nil_append, List.cons_append]
+    rintro _ ⟨⟨p, q⟩, rfl⟩
+    simp only [CoxeterMatrix.braidRelation, Function.uncurry_apply_pair, Function.comp_def,
+      map_mul, map_inv, map_list_prod, mul_inv_eq_one,
+      List.map_map, FreeGroup.lift_apply_of]
+    unfold CoxeterSystem.braidWord
+    rcases eq_or_ne p q with rfl | hne
+    · rfl
+    have apart : p.val ≠ q.val := fun h =&gt; hne (Fin.ext h)
+    have flip := (CoxeterMatrix.A (m - 1)).symmetric q p
+    by_cases near : q.val + 1 = p.val ∨ p.val + 1 = q.val
+    · have entry : CoxeterMatrix.A (m - 1) p q = 3 := by
+        show (if p = q then 1 else _) = 3
+        rw [if_neg hne, if_pos near]
+      have entry' : CoxeterMatrix.A (m - 1) q p = 3 := flip.trans entry
+      simp only [entry, entry', triple, List.map_cons, List.map_nil,
+        List.prod_cons, List.prod_nil, mul_one]
+      rcases near with h | h
+      · refine touching _ _ _ _ ?_ ?_ ?_ ?_ &lt;;&gt; simp only [Ne, Fin.ext_iff] &lt;;&gt; omega
+      · refine (touching _ _ _ _ ?_ ?_ ?_ ?_).symm &lt;;&gt; simp only [Ne, Fin.ext_iff] &lt;;&gt; omega
+    · have entry : CoxeterMatrix.A (m - 1) p q = 2 := by
+        show (if p = q then 1 else _) = 2
+        rw [if_neg hne, if_neg near]
+      have entry' : CoxeterMatrix.A (m - 1) q p = 2 := flip.trans entry
+      simp only [entry, entry', pair, List.map_cons, List.map_nil,
+        List.prod_cons, List.prod_nil, mul_one]
+      refine far _ _ _ _ ?_ ?_ ?_ ?_ &lt;;&gt; simp only [Ne, Fin.ext_iff] &lt;;&gt; omega</code></pre></details><details><summary>In English</summary><p>Argument: an explicit natural number n. The value is a group homomorphism from <a href="../d/Canon.Topology.Knot.Braid.Group.html#BraidGroup"><code>BraidGroup</code></a> n (with its derived ordinary presented-group structure) to the group of permutations of Fin n = {0, ..., n-1}. In the permutation group, multiplication is composition: (στ)(x) = σ(τ(x)). It is the homomorphism induced by the presentation: <a href="../d/Canon.Topology.Knot.Braid.Group.html#BraidGroup"><code>BraidGroup</code></a> n is the presented group on generators indexed by i in Fin(n-1) with relations <a href="../d/Canon.GroupTheory.Coxeter.Basic.html#CoxeterMatrix.braidRelationsSet"><code>CoxeterMatrix.braidRelationsSet</code></a>. The homomorphism is defined by sending the generator with index i to the transposition exchanging i and i+1 in Fin n. Equivalently, it sends <a href="../d/Canon.Topology.Knot.Braid.Group.html#BraidGroup.sigma"><code>BraidGroup.sigma</code></a> i to that transposition. The accompanying proof checks that these transpositions satisfy each relation. It uses the Coxeter matrix of type A with entry 1 when i = j, 3 when |i - j| = 1, and 2 otherwise. So the map is well defined, and it is the unique homomorphism with these values on generators. Nothing is asserted about surjectivity, the kernel, or sections.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.Topology.Knot.Braid.PureBraid.html#BraidGroup.pureBraidGroup">pure braid group on n strands</a> <code>BraidGroup.pureBraidGroup</code></li><li><a href="../d/Canon.Topology.Knot.ColoredJones.SlTwoRMatrix.BraidGroupRep.html#QuantumSlTwo.braidRep">The colour-block component of the braid group action on coloured tensor products</a> <code>QuantumSlTwo.braidRep</code></li></ul></details></section><section id="BraidGroup.sigmaOfNat"><h2>Braid generator indexed by a natural number (1 out of range)</h2><p class="lean">definition <code>BraidGroup.sigmaOfNat</code></p><pre><code>def sigmaOfNat (i : ℕ) : BraidGroup n :=
+  if hi : i &lt; n - 1 then sigma ⟨i, hi⟩ else 1</code></pre><details><summary>In English</summary><p>Arguments: an implicit natural number n and a natural number k. The value is an element of <a href="../d/Canon.Topology.Knot.Braid.Group.html#BraidGroup"><code>BraidGroup</code></a> n. If k &lt; n - 1, the value is <a href="../d/Canon.Topology.Knot.Braid.Group.html#BraidGroup.sigma"><code>BraidGroup.sigma</code></a> applied to k viewed as an element of Fin(n-1). Here n - 1 is truncated natural subtraction, so for n = 0 the condition reads k &lt; 0 and always fails. Otherwise, when k ≥ n - 1, the value is the identity element 1 of the group, which is a junk default. The group structure is the ordinary one of the presented group <a href="../d/Canon.GroupTheory.Coxeter.Basic.html#CoxeterMatrix.BraidGroup"><code>CoxeterMatrix.BraidGroup</code></a> (derived instance); nothing unusual.</p></details><details><summary>Used by <span class="count">1</span></summary><ul class="names"><li><a href="../d/Canon.Topology.Knot.Braid.BandGenerator.html#BraidGroup.bandGenerator">Band generator a<sub>j,i</sub> as a conjugate of a standard generator</a> <code>BraidGroup.bandGenerator</code></li></ul></details></section><section id="BraidGroup.permBraid"><h2>positive braid word product associated to a permutation</h2><p class="lean">definition <code>BraidGroup.permBraid</code></p><pre><code>def permBraid : BraidGroup n :=
+  ((permWord τ).map sigmaOfNat).prod</code></pre><details><summary>In English</summary><p>Let n be a natural number and let τ be a permutation of {0, ..., n - 1}. <a href="../d/Canon.Topology.Knot.Braid.Permutation.html#BraidGroup.permBraid"><code>BraidGroup.permBraid</code></a> assigns to τ an element of the braid group <code>BraidGroup n</code>, whose generators <code>sigma i</code> are indexed from i = 0 to n - 2. For each y in {0, ..., n - 1}, let c(y) be the number of x &lt; y with τ(y) &lt; τ(x). The block for y is the product <code>sigma (y - 1)</code> times <code>sigma (y - 2)</code> and so on down to <code>sigma (y - c(y))</code>, which has c(y) factors. The block is the identity when c(y) = 0. The element is the product of these blocks from left to right in increasing order of y.</p></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

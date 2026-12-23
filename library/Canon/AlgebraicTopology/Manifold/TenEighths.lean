@@ -1,0 +1,4 @@
+import Canon.AlgebraicTopology.Manifold.IntersectionForm
+import Canon.RepresentationTheory.Pin2
+import Canon.AlgebraicTopology.Spectrum.Equivariant.Pin2
+import Canon.AlgebraicTopology.KTheory.Equivariant.Pin2

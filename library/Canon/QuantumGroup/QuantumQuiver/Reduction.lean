@@ -1,0 +1,258 @@
+/-
+Frobenius quantum Hamiltonian reduction with a GIT parameter.
+-/
+import Canon.QuantumGroup.QuantumQuiver.Action
+import Canon.QuantumGroup.QuantumQuiver.FrobeniusEmbedding
+import Canon.QuantumGroup.QuantumQuiver.HamiltonianLocus
+import Canon.QuantumGroup.QuantumQuiver.MomentMap
+import Canon.QuantumGroup.QuantumQuiver.Reduction.LocusFrobenius
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.RingTheory.Ideal.Span
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.Algebra.Algebra.Opposite
+
+/-!
+# The sections of the sheaf of algebras on a multiplicative quiver variety
+
+Let `Z = O(M_fr(Q, d)°)` sit in `A = D_q(Mat(Q, d))°` by quantum Frobenius, let `ξ` be scalars at
+the vertices, `I_q` their quantum moment ideal and `I` the ideal of the fibre over `ξ ^ ℓ`.  For a
+character `θ` of `GL_d` the graded algebra `S` consists, in degree `m`, of the semi-invariants of
+weight `θ ^ m` in `Z / I`, and `R` of those of the small quantum group invariants of `A / I_q`.
+The sheaf of algebras has, on the basic open set `D(f)` of `Proj S`, for `f` homogeneous of
+positive degree, the degree zero part of `R[f⁻¹]` as its sections.
+
+## Main definitions
+
+* `QuantumGroup.GlModuleAlgebra.semiInvariants σ I θ m`,
+  `QuantumGroup.QuantumGlModuleAlgebra.semiInvariants hρ hℓ hℓ1 hq ξ θ m`: the lifts of the
+  elements of degree `m` of `S` and of `R`, `ℓ` being the order of `q`.
+* `QuantumGroup.QuantumGlModuleAlgebra.smallInvariants q ξ`: the invariants of the small quantum
+  group in `A / I_q`.
+* `QuantumGroup.GlModuleAlgebra.sections σ I θ f`,
+  `QuantumGroup.QuantumGlModuleAlgebra.Sections hℓ hℓ1 hq ξ θ f`: the degree zero parts of `S[f⁻¹]`
+  and of `R[f⁻¹]`.
+* `QuantumGroup.QuantumGlModuleAlgebra.Sections.IsFraction s r k`: `s` is the fraction `r / f^k`.
+-/
+
+noncomputable section
+
+universe u v
+
+open scoped Polynomial
+
+namespace QuantumGroup
+
+open SourceTargetQuiver ReductiveDatum
+
+variable {Q : SourceTargetQuiver.{u, v}} {d : Q.I₀ → ℕ}
+
+section Degree
+
+variable {k : Type*} [CommRing k] (q : kˣ) (Q) (d) [DecidableEq Q.I₀] [LinearOrder Q.I₁]
+
+/-- The degree of a generator of `D_q(Mat(Q, d))°` at a vertex: one for a matrix starting there,
+minus one for a matrix ending there, zero for the inverses of the quantum determinants. -/
+def vertexDegree (e : Q.Entry d ⊕ (Q.I₁ ⊕ Q.I₁)) (v : Q.I₀) : ℤ :=
+  Sum.elim (fun g => (if Q.doubledSource g.1 = v then 1 else 0) -
+    (if Q.doubledTarget g.1 = v then 1 else 0)) (fun _ => 0) e
+
+/-- The part of **degree `δ`** of `D_q(Mat(Q, d))°` for the grading by the scalars at the
+vertices, `x : r → c` having degree one at `r` and minus one at `c`: the span of the products of
+generators of total degree `δ`.
+
+See more: ganev-jordan-safronov p.59
+Convention: the grading by the central torus of `GL_d`, read off the generators; the source sums these degrees over all vertices. -/
+def DetLocalizedQuantumQuiverAlgebra.degreePart (δ : Q.I₀ → ℤ) :
+    Submodule k (DetLocalizedQuantumQuiverAlgebra q Q d) :=
+  Submodule.span k {z | ∃ l : List (Q.Entry d ⊕ (Q.I₁ ⊕ Q.I₁)),
+    (∀ v, (l.map fun e => vertexDegree Q d e v).sum = δ v) ∧
+      z = (l.map fun e => RingQuot.mkAlgHom k _ (FreeAlgebra.ι k e)).prod}
+
+end Degree
+
+/-- The elements of `Z` whose class in `Z / I` is a **semi-invariant of weight `θ ^ m`**, so lies
+in `(Z / I ⊗ ℂ_(θ^(-m)))^G`: at every vertex `v`, `h_μ` multiplies the class by `m μ(θ_v, …, θ_v)`
+and `e_p`, `f_p` kill it.  On the functions on a fibre of the moment map these are the functions
+that every element `h` of the group `GL_d` multiplies by the character `θ(h) ^ m`:
+`QuantumGroup.GlModuleAlgebra.mem_semiInvariants_iff_generalLinearGroup`.
+
+See more: ganev-jordan-safronov p.45
+See more: ganev-jordan-safronov p.58
+Convention: invariants of the connected group `GL_d` are taken as those of its Lie algebra; `θ` stands for the character `∏ det ^ θ_v`. -/
+def GlModuleAlgebra.semiInvariants {Z : Type*} [CommRing Z] [Algebra ℂ Z]
+    (σ : GlModuleAlgebra d Z) (I : Ideal Z) (θ : Q.I₀ → ℤ) (m : ℕ) : Set Z :=
+  {z | ∀ v,
+    (∀ μ, (σ.atVertex v).act (envelopingAlgebra.ι _ ℂ (lieAlgebra.h (gl (d v)) ℂ μ)) z -
+      ((m : ℂ) * (μ (fun _ => θ v) : ℂ)) • z ∈ I) ∧
+    ∀ p, (σ.atVertex v).act (envelopingAlgebra.ι _ ℂ (lieAlgebra.e (gl (d v)) ℂ p)) z ∈ I ∧
+      (σ.atVertex v).act (envelopingAlgebra.ι _ ℂ (lieAlgebra.f (gl (d v)) ℂ p)) z ∈ I}
+
+/-- The **degree zero part of `S[f⁻¹]`**, for the algebra `S` of semi-invariants of `Z / I` and
+a homogeneous element `f` of degree `m` of it: the fractions `r / f^k` with `r` of degree `m k`,
+inside the localisation of `Z / I` at `f`.  For `m > 0` these are the functions on the basic open
+set `D(f)` of `Proj S`: `ShortProofs.QuiverSheaf.exists_functionsEquiv`.
+
+See more: ganev-jordan-safronov p.45
+See more: ganev-jordan-safronov p.58
+Convention: `f` is given by a lift in `Z`; the subalgebra generated by these fractions, which is their set. -/
+def GlModuleAlgebra.sections {Z : Type*} [CommRing Z] [Algebra ℂ Z] (σ : GlModuleAlgebra d Z)
+    (I : Ideal Z) (θ : Q.I₀ → ℤ) {m : ℕ} (f : σ.semiInvariants I θ m) :
+    Subalgebra ℂ (Localization.Away (Ideal.Quotient.mk I (f : Z))) :=
+  Algebra.adjoin ℂ {z | ∃ k : ℕ, ∃ r ∈ σ.semiInvariants I θ (m * k),
+    z * algebraMap (Z ⧸ I) _ (Ideal.Quotient.mk I (f : Z)) ^ k =
+      algebraMap (Z ⧸ I) _ (Ideal.Quotient.mk I r)}
+
+/-- The relation that makes the variable an inverse of `a` in the polynomials over `A`. -/
+def inverseRelation {A : Type*} [Ring A] (a : A) (x y : A[X]) : Prop :=
+  x = Polynomial.C a * Polynomial.X ∧ y = 1
+
+/-- The algebra `A[a⁻¹]`, for a central element `a`. -/
+abbrev CentralLocalization {A : Type*} [Ring A] (a : A) := RingQuot (inverseRelation a)
+
+/-- The left ideal of `A[a⁻¹]` generated by a left ideal of `A`. -/
+def localizedIdeal {A : Type*} [Ring A] [Algebra ℂ A] (a : A) (J : Submodule A A) :
+    Submodule (CentralLocalization a) (CentralLocalization a) :=
+  Submodule.span (CentralLocalization a)
+    ((fun z => RingQuot.mkAlgHom ℂ (inverseRelation a) (Polynomial.C z)) '' J)
+
+/-- The class of the fraction `r / a^k` in `A[a⁻¹] / J[a⁻¹]`. -/
+def fractionClass {A : Type*} [Ring A] [Algebra ℂ A] (a : A) (J : Submodule A A) (r : A) (k : ℕ) :
+    CentralLocalization a ⧸ localizedIdeal a J :=
+  Submodule.Quotient.mk
+    (RingQuot.mkAlgHom ℂ (inverseRelation a) (Polynomial.C r * Polynomial.X ^ k))
+
+variable [DecidableEq Q.I₀] [LinearOrder Q.I₁] [Fintype Q.I₁] {q : ℂˣ}
+
+/-- The quantum moment ideal `I_q` of the scalars `ξ`, a left ideal: a submodule of `D_q` as a
+left module over itself. -/
+abbrev reductionIdeal (q : ℂˣ) (ξ : Q.I₀ → ℂˣ) :
+    Submodule (DetLocalizedQuantumQuiverAlgebra q Q d) (DetLocalizedQuantumQuiverAlgebra q Q d) :=
+  DetLocalizedQuantumQuiverAlgebra.momentIdeal q Q d fun v => (ξ v : ℂ)
+
+/-- The elements of `D_q(Mat(Q, d))°` whose class in `D_q / I_q` is invariant under the small
+quantum group, for the action by which `D_q` is an algebra in `Rep_q(GL_d)`: modulo the left ideal
+`I_q` every `K_μ` fixes them and the undivided `E_p` and `F_p` kill them. -/
+def QuantumGlModuleAlgebra.smallInvariantLifts (q : ℂˣ) (ξ : Q.I₀ → ℂˣ) :
+    Set (DetLocalizedQuantumQuiverAlgebra q Q d) :=
+  {a | ∀ v,
+    let ρ := (DetLocalizedQuantumQuiverAlgebra.action Q d q).atVertex v
+    (∀ μ, ρ.act (RestrictedUq.K (gl (d v)).latticeDatum ℂ q μ) a - a ∈ reductionIdeal q ξ) ∧
+      ∀ p, ρ.act (RestrictedUq.E (gl (d v)).latticeDatum ℂ q p 1) a ∈ reductionIdeal q ξ ∧
+        ρ.act (RestrictedUq.F (gl (d v)).latticeDatum ℂ q p 1) a ∈ reductionIdeal q ξ}
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The **invariants of the small quantum group** `u_q(gl_d)` in `D_q(Mat(Q, d))° / I_q`: the
+classes that every `K_μ` fixes and the undivided `E_p` and `F_p` kill.  With the `K_μ` these
+generate `u_q`, so that these are the classes on which `u_q` acts by its counit:
+`QuantumGroup.ReductionSanity.smallInvariants_iff_subalgebra`.
+
+See more: ganev-jordan-safronov p.58
+Convention: the conditions on these generators give invariance under the subalgebra they generate; any unit `q` is allowed, the source taking roots of unity of odd order. -/
+def QuantumGlModuleAlgebra.smallInvariants (q : ℂˣ) (ξ : Q.I₀ → ℂˣ) :
+    Submodule ℂ (DetLocalizedQuantumQuiverAlgebra q Q d ⧸
+      DetLocalizedQuantumQuiverAlgebra.momentIdeal q Q d fun v => (ξ v : ℂ)) where
+  carrier := Submodule.Quotient.mk '' QuantumGlModuleAlgebra.smallInvariantLifts q ξ
+  add_mem' := by
+    rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+    refine ⟨a + b, fun v => ⟨fun μ => ?_, fun p => ?_⟩, rfl⟩
+    · rw [map_add, add_sub_add_comm]
+      exact add_mem ((ha v).1 μ) ((hb v).1 μ)
+    · rw [map_add, map_add]
+      exact ⟨add_mem ((ha v).2 p).1 ((hb v).2 p).1, add_mem ((ha v).2 p).2 ((hb v).2 p).2⟩
+  zero_mem' := ⟨0, fun v => by simp, rfl⟩
+  smul_mem' := by
+    rintro c _ ⟨a, ha, rfl⟩
+    refine ⟨c • a, fun v => ⟨fun μ => ?_, fun p => ?_⟩, rfl⟩
+    · rw [map_smul, ← smul_sub]
+      exact Submodule.smul_of_tower_mem _ c ((ha v).1 μ)
+    · rw [map_smul, map_smul]
+      exact ⟨Submodule.smul_of_tower_mem _ c ((ha v).2 p).1,
+        Submodule.smul_of_tower_mem _ c ((ha v).2 p).2⟩
+
+/-- The elements of `D_q(Mat(Q, d))°` whose class modulo the quantum moment ideal `I_q` of the
+scalars `ξ`, a left ideal, lies in `((D_q / I_q)^(u_q) ⊗ ℂ_(θ^(-m)))^G`, for the standard action
+`ρ`: modulo `I_q` they are fixed by every `K_μ`, killed by every `E_p^(n)` and `F_p^(n)` with
+`n ≠ 0`, and of degree `ℓ m θ_v d_v` at every vertex `v`.  These are the elements on whose class
+Lusztig's quantum group acts through its quantum Frobenius homomorphism and the character `θ ^ m`:
+`FurtherNotions.QuantumQuiver.mem_semiInvariants_iff_exists_character`.
+
+See more: ganev-jordan-safronov p.58
+Convention: on the invariants of the small quantum group `G` acts through quantum Frobenius, its semisimple part by the divided powers and its centre by the degree divided by `ℓ`, the odd order above one of the root of unity `q`. -/
+def QuantumGlModuleAlgebra.semiInvariants
+    {ρ : QuantumGlModuleAlgebra q d (DetLocalizedQuantumQuiverAlgebra q Q d)}
+    (_hρ : IsStandardAction (DetLocalizedQuantumQuiverAlgebra.gen q Q d) ρ)
+    {ℓ : ℕ} (_hℓ : Odd ℓ) (_hℓ1 : 1 < ℓ) (_hq : IsPrimitiveRoot (q : ℂ) ℓ)
+    (ξ : Q.I₀ → ℂˣ) (θ : Q.I₀ → ℤ) (m : ℕ) : Set (DetLocalizedQuantumQuiverAlgebra q Q d) :=
+  {a | (∃ b ∈ DetLocalizedQuantumQuiverAlgebra.degreePart Q d q
+      (fun v => (ℓ : ℤ) * m * θ v * d v), a - b ∈ reductionIdeal q ξ) ∧
+    ∀ v, (∀ μ, (ρ.atVertex v).act (RestrictedUq.K (gl (d v)).latticeDatum ℂ q μ) a - a ∈
+        reductionIdeal q ξ) ∧
+      ∀ p n, n ≠ 0 →
+        (ρ.atVertex v).act (RestrictedUq.E (gl (d v)).latticeDatum ℂ q p n) a ∈
+            reductionIdeal q ξ ∧
+          (ρ.atVertex v).act (RestrictedUq.F (gl (d v)).latticeDatum ℂ q p n) a ∈
+            reductionIdeal q ξ}
+
+variable {ℓ : ℕ}
+
+/-- The fractions `r / a^k`, with `r` of degree `m k`, as right multiplications on
+`D_q[a⁻¹] / I_q[a⁻¹]`: the algebra they generate in the opposite of its endomorphism algebra. -/
+def fractionAlgebra (hℓ : Odd ℓ) (hℓ1 : 1 < ℓ) (hq : IsPrimitiveRoot (q : ℂ) ℓ) (ξ : Q.I₀ → ℂˣ)
+    (θ : Q.I₀ → ℤ) (m : ℕ) (a : DetLocalizedQuantumQuiverAlgebra q Q d) :
+    Subalgebra ℂ (Module.End (CentralLocalization a)
+      (CentralLocalization a ⧸ localizedIdeal a (reductionIdeal q ξ)))ᵐᵒᵖ :=
+  Algebra.adjoin ℂ {ψ | ∃ k : ℕ,
+    ∃ r ∈ QuantumGlModuleAlgebra.semiInvariants
+        (DetLocalizedQuantumQuiverAlgebra.isStandardAction_action Q d q) hℓ hℓ1 hq ξ θ (m * k),
+      ψ.unop (Submodule.Quotient.mk 1) = fractionClass a (reductionIdeal q ξ) r k}
+
+-- The ring and algebra structures are those of the subalgebra itself.
+set_option backward.inferInstanceAs.wrap false in
+/-- The **sections on `D(f)` of the sheaf of algebras**: for a homogeneous element `f` of degree
+`m` of `S`, the degree zero part of `R[f⁻¹]`, `R` being the algebra of semi-invariants of
+`D_q / I_q` (`Supplements.exists_fraction_sections`).  Quantum Frobenius `Fr` embeds
+`O(M_fr(Q, d)°)` in `D_q` and takes `S` into `R`, and `f` acts through its image `Fr f`.  The
+algebra is generated by the fractions `r / (Fr f)^k`, `r` of degree `m k`, acting on
+`D_q[(Fr f)⁻¹] / I_q[(Fr f)⁻¹]` by right multiplication, in the opposite of the endomorphism algebra
+of that left module; each `r` gives such an endomorphism, since semi-invariants normalise `I_q`.
+
+See more: ganev-jordan-safronov p.58
+See more: ganev-jordan-safronov p.59
+Convention: the sheaf is given on the basic open sets; the product on invariants is that of right multiplication on the left module `D_q / I_q`; the algebra generated by the fractions, which is their set; `D_q` has one standard action. -/
+def QuantumGlModuleAlgebra.Sections (hℓ : Odd ℓ) (hℓ1 : 1 < ℓ) (hq : IsPrimitiveRoot (q : ℂ) ℓ)
+    (ξ : Q.I₀ → ℂˣ) (θ : Q.I₀ → ℤ) {m : ℕ}
+    (f : (FramedLocusRing.action Q d).semiInvariants
+      (FramedLocusRing.fibreIdeal ℂ Q d fun v => (ξ v : ℂ) ^ ℓ) θ m) : Type _ :=
+  ↥(fractionAlgebra hℓ hℓ1 hq ξ θ m (Supplements.locusFrobenius Q d hℓ hℓ1 hq f))
+deriving Ring, Algebra ℂ
+
+variable {hℓ : Odd ℓ} {hℓ1 : 1 < ℓ} {hq : IsPrimitiveRoot (q : ℂ) ℓ} {ξ : Q.I₀ → ℂˣ} {θ : Q.I₀ → ℤ}
+  {m : ℕ} {f : (FramedLocusRing.action Q d).semiInvariants
+    (FramedLocusRing.fibreIdeal ℂ Q d fun v => (ξ v : ℂ) ^ ℓ) θ m}
+
+/-- The endomorphism of `D_q[(Fr f)⁻¹] / I_q[(Fr f)⁻¹]` given by a section. -/
+def QuantumGlModuleAlgebra.Sections.toEnd
+    (s : QuantumGlModuleAlgebra.Sections hℓ hℓ1 hq ξ θ f) :
+    let a := Supplements.locusFrobenius Q d hℓ hℓ1 hq f
+    Module.End (CentralLocalization a)
+      (CentralLocalization a ⧸ localizedIdeal a (reductionIdeal q ξ)) :=
+  (Subtype.val s).unop
+
+/-- A section `s` on `D(f)` **is the fraction `r / f^k`**, `r` an element of `D_q(Mat(Q, d))°`:
+its right multiplication takes the class of one to the class of `r / (Fr f)^k`, where `Fr` is
+quantum Frobenius.
+
+See more: ganev-jordan-safronov p.58
+Convention: a relation, since a fraction of an element that does not normalise `I_q` is no section. -/
+def QuantumGlModuleAlgebra.Sections.IsFraction
+    (s : QuantumGlModuleAlgebra.Sections hℓ hℓ1 hq ξ θ f)
+    (r : DetLocalizedQuantumQuiverAlgebra q Q d) (k : ℕ) : Prop :=
+  s.toEnd (Submodule.Quotient.mk 1) =
+    fractionClass (Supplements.locusFrobenius Q d hℓ hℓ1 hq f) (reductionIdeal q ξ) r k
+
+end QuantumGroup
+
+end

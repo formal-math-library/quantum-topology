@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.QuantumGroup.UnrolledBraiding</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.QuantumGroup.UnrolledBraiding</h1><p class="quiet">1 declaration. <a href="../../library/Canon/QuantumGroup/UnrolledBraiding.lean">Lean file</a></p><section id="QuantumGroup.UnrolledSl2.WeightModuleB.instBraidedCategory"><h2>braiding on weight modules of the unrolled quantum group of sl(2)</h2><p class="lean">definition <code>QuantumGroup.UnrolledSl2.WeightModuleB.instBraidedCategory</code></p><p>The braiding of the tensor category of weight modules of the unrolled quantum group at <code>q = exp (π i / r)</code>, <code>r ≠ 0</code>: for weight modules <code>V</code> and <code>W</code> the isomorphism <code>c<sub>V,W</sub> : V ⊗ W → W ⊗ V</code> is <code>v ⊗ w ↦ τ (R (v ⊗ w))</code>, where <code>R</code> is the R-matrix <code>WeightModuleB.rMatrix V W</code> on <code>V ⊗ W</code> and <code>τ</code> is the flip <code>x ⊗ y ↦ y ⊗ x</code>.</p><p>The source takes <code>r ≥ 2</code>; the construction uses only <code>r ≠ 0</code>.  For <code>r = 1</code> a weight module is a finite-dimensional <code>ℂ</code>-graded vector space on which <code>E</code> and <code>F</code> are zero, and the braiding is the flip twisted by the bicharacter <code>(μ, ν) ↦ exp (π i μ ν / 2)</code> of the weights.</p><dl><dt>See more</dt><dd><a href="../s/costantino-geer-patureau-surgery-non-semisimple.html">Costantino, Geer, Patureau-Mirand (2012)</a> p.38</dd><dt>Convention</dt><dd>the source takes <code>r ≥ 2</code>; the same formula is kept for <code>r = 1</code>, outside that range: there <code>q = -1</code>, <code>E</code> and <code>F</code> act by zero, and the braiding is the flip times <code>q ^ (μ ν / 2)</code> on weight vectors of weights <code>μ</code>, <code>ν</code>.</dd></dl><pre><code>noncomputable instance instBraidedCategory : BraidedCategory (WeightModuleB r) where
+  braiding V W := (isWeightModule r).isoMk (Hopf.FDRep.isoOfLinearEquiv
+    ((rMatrixEquiv V W).trans (TensorProduct.comm ℂ V.obj.V W.obj.V))
+    (isRepHom_comm_comp_rMatrix V W))
+  braiding_naturality_right X {Y Z} f := by
+    apply ObjectProperty.hom_ext
+    apply Hopf.FDRep.hom_ext
+    change ((TensorProduct.comm ℂ X.obj.V Z.obj.V).toLinearMap ∘ₗ rMatrix X Z) ∘ₗ
+        TensorProduct.map LinearMap.id f.hom.1 =
+      TensorProduct.map f.hom.1 LinearMap.id ∘ₗ
+        ((TensorProduct.comm ℂ X.obj.V Y.obj.V).toLinearMap ∘ₗ rMatrix X Y)
+    rw [LinearMap.comp_assoc, ← map_comp_rMatrix (Hopf.IsRepHom.id X.obj.ρ) f.hom.2,
+      ← LinearMap.comp_assoc, ← LinearMap.comp_assoc, TensorProduct.map_comp_comm_eq]
+  braiding_naturality_left {X Y} f Z := by
+    apply ObjectProperty.hom_ext
+    apply Hopf.FDRep.hom_ext
+    change ((TensorProduct.comm ℂ Y.obj.V Z.obj.V).toLinearMap ∘ₗ rMatrix Y Z) ∘ₗ
+        TensorProduct.map f.hom.1 LinearMap.id =
+      TensorProduct.map LinearMap.id f.hom.1 ∘ₗ
+        ((TensorProduct.comm ℂ X.obj.V Z.obj.V).toLinearMap ∘ₗ rMatrix X Z)
+    rw [LinearMap.comp_assoc, ← map_comp_rMatrix f.hom.2 (Hopf.IsRepHom.id Z.obj.ρ),
+      ← LinearMap.comp_assoc, ← LinearMap.comp_assoc, TensorProduct.map_comp_comm_eq]
+  hexagon_forward X Y Z := by
+    apply ObjectProperty.hom_ext
+    apply Hopf.FDRep.hom_ext
+    exact hexagon_forward_linear X Y Z
+  hexagon_reverse X Y Z := by
+    apply ObjectProperty.hom_ext
+    apply Hopf.FDRep.hom_ext
+    exact hexagon_reverse_linear X Y Z</code></pre><details><summary>In English</summary><p>Let r be a nonzero natural number. This instance makes the monoidal category <code>WeightModuleB r</code> a braided category. For objects V and W, the braiding is the isomorphism from V ⊗ W to W ⊗ V whose underlying complex-linear map first applies the R-matrix <code>rMatrix V W</code> to V ⊗ W and then applies the flip sending x ⊗ y to y ⊗ x. The braiding is natural in each of the two variables and satisfies both hexagon identities.</p></details><details><summary>Used by <span class="count">2</span></summary><ul class="names"><li><a href="../d/Canon.CGP.TypicalInvariant.html#CGP.IsRenormalizedInvariant">"x is a value of the renormalized (modified-dimension) invariant of the closed diagram L", for unrolled quantum sl2 at level r</a> <code>CGP.IsRenormalizedInvariant</code></li><li><a href="../d/Canon.Export.CGP.CylinderTwist.Statements.html#Export.valueWithLoops_cylinderTwist">Invariant of a closed ribbon graph with surgery-style link labels changes by θ<sup>n</sup> under an n-fold twist inserted in a cube</a> <code>Export.valueWithLoops_cylinderTwist</code></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

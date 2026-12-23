@@ -1,0 +1,5 @@
+import Canon.RepresentationTheory.GeometricLanglands.CriticalLevel.CenterModule
+
+namespace RT.Witnesses.RepresentationTheory.GeometricLanglands.CriticalLevel.CenterModule
+
+end RT.Witnesses.RepresentationTheory.GeometricLanglands.CriticalLevel.CenterModule

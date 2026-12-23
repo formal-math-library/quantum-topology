@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.Knot.StateSurfaceGuts.Statements</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.Knot.StateSurfaceGuts.Statements</h1><p class="quiet">2 declarations. <a href="../../library/Canon/Knot/StateSurfaceGuts/Statements.lean">Lean file</a></p><section id="Knot.negEulerCharacteristic_guts_add_complexDiscNumber"><h2>guts of all-A state surfaces and the penultimate Jones coefficient</h2><p class="lean">statement <code>Knot.negEulerCharacteristic_guts_add_complexDiscNumber</code></p><p><b>Guts and the penultimate coefficient.</b> Let the connected <code>A</code>-adequate code <code>(P, o)</code> be a diagram of the link <code>K</code>, with <code>c</code> crossings and <code>v<sub>A</sub></code> circles in the all-<code>A</code> state, and let <code>b</code> be its Kauffman bracket with the value <code>1</code> on a circle, <code>LinkPoly.unitCircleBracket P</code>.  The top term of <code>b</code> is <code>±A<sup>M</sup></code> with <code>M = c + 2 v<sub>A</sub> - 2</code>, all exponents are congruent to <code>M</code> modulo <code>4</code>, and the coefficient of <code>A<sup>(M-4)</sup></code> has the absolute value of the coefficient <code>β&#x27;</code> of <code>t<sup>(k+1)</sup></code> in <code>V<sub>K</sub></code>, <code>t<sup>k</sup></code> being its lowest power.  The Jones polynomial is written in <code>T = t<sup>(1/2)</sup></code>; its coefficient of <code>t<sup>k</sup></code> is a unit and it depends only on <code>K</code>, so <code>|β&#x27;|</code> does too.  Suppose <code>β&#x27; ≠ 0</code>, and let <code>D</code> be a plane diagram with code <code>(P, o)</code>.  It has all-<code>A</code> state surfaces.  Let <code>S<sub>A</sub></code> be any of them, with its link.  Every neighbourhood of the link contains the complement of an exterior adapted to <code>S<sub>A</sub></code>.  For every adapted exterior, let <code>M<sub>A</sub></code> be the exterior cut along <code>S<sub>A</sub></code>, with the two sides of <code>S<sub>A</sub></code> for the part of the boundary on which annuli end.  Then <code>M<sub>A</sub></code> has a characteristic submanifold, and <code>χ₋(guts M<sub>A</sub>) + ‖E<sub>c</sub>‖ = |β&#x27;| - 1</code>, where <code>‖E<sub>c</sub>‖</code> is the least number of complex discs needed to span the interval bundle of the upper polyhedron of the diagram.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-guts-of-the-all-a-state-surface-and-the-penultim</dd><dt>First proved or stated (we believe)</dt><dd>Futer, Kalfagianni, Purcell (2011), Guts of surfaces and the colored Jones polynomial.</dd></dl><details><summary>Lean code <span class="count">43 lines</span></summary><pre><code>theorem negEulerCharacteristic_guts_add_complexDiscNumber {n : ℕ}
+    (K : Link (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+    (P : Diagram.PD) (o : P.Orientation) (hK : P.IsDiagramOfSphere o K) (hc : P.IsConnected)
+    (hA : P.IsAAdequate) :
+    (∃ k : ℤ, IsLeast {j | (LinkPoly.jones P o).coeff j ≠ 0} k ∧
+      |(LinkPoly.jones P o).coeff k| = 1) ∧
+    (∀ (P' : Diagram.PD) (o' : P'.Orientation), P'.IsDiagramOfSphere o' K →
+      LinkPoly.jones P' o' = LinkPoly.jones P o) ∧
+    (∀ M : ℤ,
+      M = P.numCrossings + 2 * (P.numCircles fun _ : Fin P.numCrossings =&gt; false : ℕ) - 2 →
+      |(LinkPoly.unitCircleBracket P).coeff M| = 1 ∧
+      (∀ j, (LinkPoly.unitCircleBracket P).coeff j ≠ 0 → j ≤ M ∧ 4 ∣ M - j) ∧
+      ∀ k : ℤ, IsLeast {j | (LinkPoly.jones P o).coeff j ≠ 0} k →
+        |(LinkPoly.unitCircleBracket P).coeff (M - 4)| =
+          |(LinkPoly.jones P o).coeff (k + 2)|) ∧
+    (∃ (D : Diagram.PlaneDiagram n)
+        (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+        (F : Set (EuclideanSpace ℝ (Fin 3))),
+      K.IsotopicB L.toSphere ∧ P.Presents o D ∧ D.IsAllAStateSurface L F) ∧
+    ∀ k : ℤ, IsLeast {j | (LinkPoly.jones P o).coeff j ≠ 0} k →
+      (LinkPoly.jones P o).coeff (k + 2) ≠ 0 →
+      ∀ D : Diagram.PlaneDiagram n, P.Presents o D →
+        (∃ (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+            (F : Set (EuclideanSpace ℝ (Fin 3))), D.IsAllAStateSurface L F) ∧
+        ∀ (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+          (F : Set (EuclideanSpace ℝ (Fin 3))), D.IsAllAStateSurface L F →
+          (∀ U : Set (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
+            IsOpen U → L.toSphere.carrier ⊆ U →
+              ∃ E, L.toSphere.IsExteriorAdaptedTo (stereoInv '' F) E ∧ Eᶜ ⊆ U) ∧
+          ∀ E : Set (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
+            L.toSphere.IsExteriorAdaptedTo (stereoInv '' F) E →
+            (∃ (X : Type) (_ : TopologicalSpace X) (π : X → E),
+              IsCutAlongSurface (Subtype.val ⁻¹' (stereoInv '' F)) π) ∧
+            ∀ (X : Type) [TopologicalSpace X] (π : X → E),
+              IsCutAlongSurface (Subtype.val ⁻¹' (stereoInv '' F)) π →
+                (∃ C, IsCharacteristicSubmanifold
+                  (π ⁻¹' (Subtype.val ⁻¹' (stereoInv '' F))) C) ∧
+                ∀ (C : Set X)
+                  (hC : IsCharacteristicSubmanifold
+                    (π ⁻¹' (Subtype.val ⁻¹' (stereoInv '' F))) C),
+                  (negEulerCharacteristic ↥(guts hC) : ℤ) + FurtherTheory.complexDiscNumber P =
+                    |(LinkPoly.jones P o).coeff (k + 2)| - 1 :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let K be an n-component link in the unit sphere of four-dimensional Euclidean space. Let P be a planar diagram code with orientation o that is a diagram of K. Suppose that P is connected and A-adequate. Write V for the Jones polynomial <code>LinkPoly.jones P o</code>, with exponents counted in the variable T = t<sup>(1/2)</sup>. Then the following five statements hold. (1) There is a least exponent k at which V has a nonzero coefficient, and that coefficient has absolute value 1. (2) Every oriented code that is a diagram of K has the same Jones polynomial V. (3) Let M be the number of crossings of P, plus twice the number of circles in its all-A state, minus 2. The coefficient of <code>LinkPoly.unitCircleBracket P</code> at exponent M has absolute value 1. Every exponent j at which this bracket has a nonzero coefficient satisfies j ≤ M, and 4 divides M - j. If k is the least exponent of V, then the coefficient of the bracket at M - 4 and the coefficient of V at k + 2 have the same absolute value. (4) There are a plane diagram D presented by P with o, a link L in three-dimensional Euclidean space, and a set F in that space, such that F is an all-A state surface of D with link L, and K is isotopic, in the sense of <code>IsotopicB</code>, to the image of L in the sphere. (5) Let k be the least exponent of V, and suppose that the coefficient b of V at k + 2 is nonzero. Let D be any plane diagram presented by P with o. Then D has an all-A state surface F with some link L. Moreover, the following holds for every such pair L and F. Let L' and F' be the images of L and F in the sphere. Every open set containing L' contains the complement of some exterior of L' adapted to F'. Let E be any exterior of L' adapted to F'. Then E can be cut along the part of F' in E, in the sense of <code>IsCutAlongSurface</code>. For every space X and map from X to E that form such a cutting, X has a characteristic submanifold relative to the preimage of F'. For every such characteristic submanifold, the negative Euler characteristic of its guts plus <code>FurtherTheory.complexDiscNumber P</code> equals |b| - 1.</p></details><details><summary>Serious findings of earlier audits (may have been repaired since) <span class="count">1</span></summary><ul class="issues"><li><b>compromised</b><p>By the source's own theorem, the library's count of 'complex discs' for a knot diagram should be zero for diagrams of a certain well-behaved kind. A compiled 10-crossing example of exactly that kind gets a count of at least one. The library's main formula adds this count to a topological quantity and sets the sum equal to a Jones-polynomial coefficient minus one, so for this example the formula claims something the source contradicts. Neither the topological quantity nor the coefficient was computed in Lean, so the failure is shown only on paper.</p></li></ul></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/coloured-jones-guts.html">Guts of state surfaces and the coloured Jones polynomial</a></li></ul></details></section><section id="Knot.negEulerCharacteristic_guts_of_alternating_or_montesinos"><h2>guts of state surfaces for alternating and Montesinos diagrams</h2><p class="lean">statement <code>Knot.negEulerCharacteristic_guts_of_alternating_or_montesinos</code></p><p><b>Guts of alternating and Montesinos state surfaces.</b> Let <code>(P, o)</code> be a diagram of the link <code>K</code> which is either connected, prime, reduced, twist reduced and alternating, or a reduced admissible Montesinos diagram with at least three tangles of positive slope. Then it is <code>A</code>-adequate, and no complex disc is needed: <code>‖E<sub>c</sub>‖ = 0</code>.  The coefficient <code>β&#x27;</code> of <code>t<sup>(k+1)</sup></code>, <code>t<sup>k</sup></code> being the lowest power of <code>t</code> in <code>V<sub>K</sub></code>, is zero exactly when the reduced state graph <code>G&#x27;<sub>A</sub></code> is a tree, which never happens in the Montesinos case.  For every colour <code>N ≥ 2</code> the coloured Jones polynomial with the value <code>1</code> on the unknot, divided by its monomial of highest degree in <code>A</code>, is a polynomial in <code>q = A<sup>(-4)</sup></code> whose coefficient of <code>q</code> has the absolute value <code>|β&#x27;|</code>, so <code>|β&#x27;<sub>N</sub>|</code> does not depend on <code>N</code>.  When <code>β&#x27;</code> is not zero, <code>χ₋(guts M<sub>A</sub>) = |β&#x27;| - 1 = -χ(G&#x27;<sub>A</sub>)</code>, for all state surfaces and exteriors as in <a href="../d/Canon.Knot.StateSurfaceGuts.Statements.html#Knot.negEulerCharacteristic_guts_add_complexDiscNumber"><code>Knot.negEulerCharacteristic_guts_add_complexDiscNumber</code></a>.</p><dl><dt>Catalogue</dt><dd>qt-thm-w-guts-equal-the-penultimate-coefficient-for-alter</dd><dt>First proved or stated (we believe)</dt><dd>Lackenby (2004), The volume of hyperbolic alternating link complements (alternating case); Futer, Kalfagianni, Purcell (2011), Guts of surfaces and the colored Jones polynomial (Montesinos case).</dd></dl><details><summary>Lean code <span class="count">52 lines</span></summary><pre><code>theorem negEulerCharacteristic_guts_of_alternating_or_montesinos {n : ℕ}
+    (K : Link (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) n)
+    (P : Diagram.PD) (o : P.Orientation) (hK : P.IsDiagramOfSphere o K)
+    (hP : (P.IsConnected ∧ P.IsPrime ∧ P.IsReduced ∧ FurtherTheory.IsTwistReduced P ∧
+        P.IsAlternating) ∨
+      ∃ r : List ℚ, FurtherTheory.IsAdmissibleMontesinos P r ∧ 3 ≤ r.countP (fun q =&gt; 0 &lt; q)) :
+    P.IsAAdequate ∧ FurtherTheory.complexDiscNumber P = 0 ∧
+    (∃ k : ℤ, IsLeast {j | (LinkPoly.jones P o).coeff j ≠ 0} k) ∧
+    (∃ (D : Diagram.PlaneDiagram n)
+        (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+        (F : Set (EuclideanSpace ℝ (Fin 3))),
+      K.IsotopicB L.toSphere ∧ P.Presents o D ∧ D.IsAllAStateSurface L F) ∧
+    ∀ k : ℤ, IsLeast {j | (LinkPoly.jones P o).coeff j ≠ 0} k →
+      ((LinkPoly.jones P o).coeff (k + 2) = 0 ↔
+        (P.reducedStateGraph fun _ : Fin P.numCrossings =&gt; false).Loopless ∧
+          (P.reducedStateGraph fun _ : Fin P.numCrossings =&gt; false).toSimpleGraph.IsTree) ∧
+      |(LinkPoly.jones P o).coeff (k + 2)| =
+        1 + ((P.reducedStateGraph fun _ : Fin P.numCrossings =&gt; false).edgeSet.ncard : ℤ) -
+          Nat.card (P.Circle fun _ : Fin P.numCrossings =&gt; false) ∧
+      ((∃ r : List ℚ, FurtherTheory.IsAdmissibleMontesinos P r ∧
+          3 ≤ r.countP (fun q =&gt; 0 &lt; q)) →
+        (LinkPoly.jones P o).coeff (k + 2) ≠ 0) ∧
+      (∀ N : ℕ, 2 ≤ N → ∃ J : Polynomial ℤ,
+        LinkPoly.IsLowestNormalisation (LinkPoly.coloredJonesRatio P o N) J ∧
+        |J.coeff 1| = |(LinkPoly.jones P o).coeff (k + 2)|) ∧
+      ∀ D : Diagram.PlaneDiagram n, P.Presents o D →
+        (∃ (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+            (F : Set (EuclideanSpace ℝ (Fin 3))), D.IsAllAStateSurface L F) ∧
+        ∀ (L : Link 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) n)
+          (F : Set (EuclideanSpace ℝ (Fin 3))), D.IsAllAStateSurface L F →
+          (∀ U : Set (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
+            IsOpen U → L.toSphere.carrier ⊆ U →
+              ∃ E, L.toSphere.IsExteriorAdaptedTo (stereoInv '' F) E ∧ Eᶜ ⊆ U) ∧
+          ∀ E : Set (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
+            L.toSphere.IsExteriorAdaptedTo (stereoInv '' F) E →
+            (∃ (X : Type) (_ : TopologicalSpace X) (π : X → E),
+              IsCutAlongSurface (Subtype.val ⁻¹' (stereoInv '' F)) π) ∧
+            ∀ (X : Type) [TopologicalSpace X] (π : X → E),
+              IsCutAlongSurface (Subtype.val ⁻¹' (stereoInv '' F)) π →
+                (∃ C, IsCharacteristicSubmanifold
+                  (π ⁻¹' (Subtype.val ⁻¹' (stereoInv '' F))) C) ∧
+                ∀ (C : Set X)
+                  (hC : IsCharacteristicSubmanifold
+                    (π ⁻¹' (Subtype.val ⁻¹' (stereoInv '' F))) C),
+                  (LinkPoly.jones P o).coeff (k + 2) ≠ 0 →
+                    (negEulerCharacteristic ↥(guts hC) : ℤ) =
+                        |(LinkPoly.jones P o).coeff (k + 2)| - 1 ∧
+                      |(LinkPoly.jones P o).coeff (k + 2)| - 1 =
+                        ((P.reducedStateGraph fun _ : Fin P.numCrossings =&gt; false).edgeSet.ncard :
+                            ℤ) -
+                          Nat.card (P.Circle fun _ : Fin P.numCrossings =&gt; false) :=
+  sorry</code></pre></details><details><summary>In English</summary><p>Let K be an n-component link in the unit sphere of four-dimensional Euclidean space. Let P be a planar diagram code with orientation o that is a diagram of K. Suppose that at least one of two conditions holds. The first is that P is connected, prime, reduced, twist reduced and alternating. The second, called the Montesinos condition here, is that there is a list r of rational numbers, at least three of its entries positive, for which <code>FurtherTheory.IsAdmissibleMontesinos P r</code> holds. Write V for the Jones polynomial <code>LinkPoly.jones P o</code>, with exponents counted in the variable T = t<sup>(1/2)</sup>. Then P is A-adequate, <code>FurtherTheory.complexDiscNumber P</code> is 0, and V has a least exponent with nonzero coefficient. There are also a plane diagram D presented by P with o, a link L in three-dimensional Euclidean space, and a set F in that space, such that F is an all-A state surface of D with link L, and K is isotopic, in the sense of <code>IsotopicB</code>, to the image of L in the sphere. Now let k be the least exponent of V, and let b be the coefficient of V at k + 2. Let G be the reduced state graph of the all-A state, let e be its number of edges, and let v be the number of circles in the all-A state. Then the following five statements hold. (1) The coefficient b is zero if and only if G has no loops and its associated simple graph is a tree. (2) The absolute value of b is 1 + e - v. (3) If the Montesinos condition holds, then b is nonzero. (4) For every natural number N ≥ 2 there is an integer polynomial J that is a lowest normalisation of <code>LinkPoly.coloredJonesRatio P o N</code>, in the sense of <a href="../d/Canon.ColoredJones.Tail.Normalisation.html#LinkPoly.IsLowestNormalisation"><code>LinkPoly.IsLowestNormalisation</code></a>, and whose coefficient in degree 1 has absolute value |b|. (5) Let D be any plane diagram presented by P with o. Then D has an all-A state surface F with some link L. Moreover, the following holds for every such pair L and F. Let L' and F' be the images of L and F in the sphere. Every open set containing L' contains the complement of some exterior of L' adapted to F'. Let E be any exterior of L' adapted to F'. Then E can be cut along the part of F' in E, in the sense of <code>IsCutAlongSurface</code>. For every space X and map from X to E that form such a cutting, X has a characteristic submanifold relative to the preimage of F'. For every such characteristic submanifold, if b is nonzero, then the negative Euler characteristic of its guts equals |b| - 1, and |b| - 1 equals e - v.</p></details><details><summary>Pinnacles above <span class="count">1</span></summary><ul><li><a href="../p/coloured-jones-guts.html">Guts of state surfaces and the coloured Jones polynomial</a></li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>

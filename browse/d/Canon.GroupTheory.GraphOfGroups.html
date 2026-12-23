@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-up="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon.GroupTheory.GraphOfGroups</title><link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head><body><header><nav><a class="home" href="../index.html">Quantum topology in Lean</a><a href="../dictionary.html">Dictionary</a><a href="../sources.html">Further reading</a><a href="../claims-lean-contradicts.html">Claims that Lean contradicts</a></nav><div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ol id="hits" hidden></ol></div></header><main><h1 class="path">Canon.GroupTheory.GraphOfGroups</h1><p class="quiet">1 declaration. <a href="../../library/Canon/GroupTheory/GraphOfGroups.lean">Lean file</a></p><section id="BassSerre.GraphOfGroups"><h2>Graph of groups (connected, oriented-edge version with injective edge maps)</h2><p class="lean">definition <code>BassSerre.GraphOfGroups</code></p><p>A graph of groups: a connected oriented graph <code>Γ</code>, with vertices <code>V</code> and edges <code>E</code>, every edge <code>e</code> running from its tail <code>tail e</code> to its head <code>head e</code> (loops and several edges between the same two vertices are allowed); a group <code>vertexGroup x</code> for every vertex <code>x</code>; a group <code>edgeGroup e</code> for every edge <code>e</code>; and two injective group homomorphisms <code>α e : edgeGroup e →* vertexGroup (tail e)</code> and <code>ω e : edgeGroup e →* vertexGroup (head e)</code>. No finiteness is imposed on the graph or on the groups.</p><dl><dt>See more</dt><dd>standard notion, as in textbooks</dd><dt>Convention</dt><dd>a connected graph has at least one vertex, and any two vertices are joined by a chain of edges, each traversed in either direction.</dd></dl><pre><code>structure GraphOfGroups where
+  /-- The vertices of the graph. -/
+  V : Type u
+  /-- The edges of the graph. -/
+  E : Type u
+  /-- The tail of an edge. -/
+  tail : E → V
+  /-- The head of an edge. -/
+  head : E → V
+  /-- The graph has a vertex. -/
+  nonempty : Nonempty V
+  /-- Any two vertices are joined by a chain of edges, each traversed in either direction. -/
+  connected : ∀ x y : V, Relation.ReflTransGen
+    (fun a b =&gt; ∃ e, (tail e = a ∧ head e = b) ∨ (tail e = b ∧ head e = a)) x y
+  /-- The group of a vertex. -/
+  vertexGroup : V → Type u
+  /-- The group of an edge. -/
+  edgeGroup : E → Type u
+  /-- The group structure of the group of a vertex. -/
+  [vertexGroupGroup : ∀ x, Group (vertexGroup x)]
+  /-- The group structure of the group of an edge. -/
+  [edgeGroupGroup : ∀ e, Group (edgeGroup e)]
+  /-- The homomorphism from the group of an edge to the group of its tail. -/
+  α : ∀ e, edgeGroup e →* vertexGroup (tail e)
+  /-- The homomorphism from the group of an edge to the group of its head. -/
+  ω : ∀ e, edgeGroup e →* vertexGroup (head e)
+  /-- The homomorphism to the group of the tail is injective. -/
+  α_injective : ∀ e, Function.Injective (α e)
+  /-- The homomorphism to the group of the head is injective. -/
+  ω_injective : ∀ e, Function.Injective (ω e)</code></pre><details><summary>In English</summary><p>A graph of groups is the following data, with all types in one fixed universe level u. The structure itself is a type one universe level higher.</p><ul><li class="n">(1) A type V of vertices and a type E of edges.</li><li class="n">(2) Two functions tail, head : E → V. They give each edge a starting vertex and an ending vertex.</li><li class="n">(3) A proof that V is nonempty.</li><li class="n">(4) Connectedness, stated as follows. Call vertices a and b adjacent if some edge e has tail e = a and head e = b, or tail e = b and head e = a. This relation is symmetric and ignores edge direction. Then any two vertices x and y must be joined by a finite chain x = a<sub>0</sub>, a<sub>1</sub>, ..., a<sub>n</sub> = y with n ≥ 0, where each a<sub>i</sub> is adjacent to a<sub>i+1</sub>. This is the reflexive–transitive closure of the adjacency relation. The case x = y is covered by n = 0.</li><li class="n">(5) For each vertex x, a type vertexGroup x (the vertex group G<sub>x</sub>). For each edge e, a type edgeGroup e (the edge group G<sub>e</sub>).</li><li class="n">(6) Instance arguments: a group structure on each vertexGroup x, and a group structure on each edgeGroup e. These are ordinary groups, written multiplicatively, with no special meaning attached to the operation.</li><li class="n">(7) For each edge e, a map α e : G<sub>e</sub> → G<sub>tail e</sub> and a map ω e : G<sub>e</sub> → G<sub>head e</sub>. Each is a monoid homomorphism: it preserves multiplication and sends the identity to the identity. Between groups this is the same as a group homomorphism.</li><li class="n">(8) For each edge e, α e is injective and ω e is injective. Injective means distinct elements have distinct images. There are no further laws. A reader might expect the following, and the Lean does not require or provide any of it.</li><li>Edges are plain directed edges. There is no edge-reversal involution e ↦ ē with G<sub>ē</sub> = G<sub>e</sub> and swapped maps, as in Serre's convention.</li><li>Loops (tail e = head e) and multiple edges between the same pair of vertices are allowed.</li><li>V and E need not be finite or countable. - The edge set may be empty. Connectedness then forces V to have exactly one vertex. - Nothing is required of the images of the edge groups beyond injectivity. They need not be proper, normal, or of finite index.</li><li>The structure records only the data. No fundamental group, Bass–Serre tree, or notion of isomorphism between graphs of groups is part of it.</li></ul></details></section></main><footer>Where the English text and the Lean code disagree, the Lean code counts. The text on this site was written by AI, and no mathematician has refereed the proofs or the cases where Lean contradicts a published claim. Code is licensed under Apache 2.0 and text under CC BY 4.0, Copyright 2026 Anthropic PBC. Some Lean code is adapted from Mathlib (Apache 2.0); see ATTRIBUTION.md and NOTICE in the repository.</footer></body></html>
