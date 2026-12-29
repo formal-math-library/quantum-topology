@@ -13,8 +13,13 @@ def page(f):
     try: return convert(f)
     except Exception as e:
         print('::warning::%s published unchanged: %r'%(f.relative_to(C),e),flush=True); d=O/f.relative_to(C); d.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(f,d); return False
+BLOB='https://github.com/formal-math-library/quantum-topology/blob/main/'
+def links(t):
+    """the wiki is published at site/, and the Lean files are not part of the site: link to them on GitHub"""
+    t=re.sub(r'(href=")((?:\.\./)+)wiki/',r'\1\2site/',t)
+    return re.sub(r'(href=")(?:\.\./)+(library/)',lambda m:m[1]+BLOB+m[2],t)
 def convert(f):
-    t=f.read_text(encoding='utf-8'); out=[]
+    old=f.read_text(encoding='utf-8'); t=links(old); out=[]
     body=re.split(r'((?:<pre\b.*?</pre>|<code\b.*?</code>|<head\b.*?</head>))',t,flags=re.S)
     u=''.join(x if i%2 else SUBSUP.sub(script,SUBSUP.sub(script,x)) for i,x in enumerate(body))
     for i,x in enumerate(KEEP.split(u)):
@@ -24,9 +29,9 @@ def convert(f):
     n=''.join(out)
     if '\\(' in n: n=n.replace('</head>',CONF%('../'*(len(f.relative_to(C).parts)-1))+'</head>',1)
     d=O/f.relative_to(C); d.parent.mkdir(parents=True,exist_ok=True)
-    if n!=t: d.write_text(n,encoding='utf-8')
+    if n!=old: d.write_text(n,encoding='utf-8')
     else: shutil.copyfile(f,d)
-    return n!=t
+    return n!=old
 if __name__=='__main__':
     fs=sorted((C/'browse').rglob('*.html')); rest=[f for f in (C/'browse').rglob('*') if f.is_file() and f.suffix!='.html']
     with Pool(6) as p: n=sum(p.imap_unordered(page,fs,chunksize=40))

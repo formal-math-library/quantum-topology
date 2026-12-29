@@ -92,8 +92,13 @@ def data(f):
         if u!=t: new=pack(u) if name.endswith('.txt') else u
     if new is not None: new='WIKI_DATA('+json.dumps(name)+','+json.dumps(new,ensure_ascii=False)+');\n'
     put(f.relative_to(C),new); return new is not None,count
+PLAIN=re.compile(r'(\\\(.*?\\\)|<[^>]+>|(?<=, )[A-Z]\. (?=[A-Z][a-z]+(?:,| and ))|#P\b)',re.S)   # not touched: formulas, tags, initials of a name in a list, #P
+def abstract(t):
+    """the abstract of a paper: typeset the mathematics that is written as plain text"""
+    def body(m): return m[1]+''.join(x if i%2 or not x.strip() else mathify.tex(html.unescape(x),esc=True) for i,x in enumerate(PLAIN.split(m[2]))).replace('\\(II_{1}\\)','\\(\\mathrm{II}_{1}\\)')
+    return re.sub(r'(class="abstract">)(.*?)(?=</(?:div|p|section)>)',body,t,count=1,flags=re.S)
 def paper(f):
-    t=f.read_text(encoding='utf-8') if f.suffix=='.html' else None; u=fixhtml(t) if t else t
+    t=f.read_text(encoding='utf-8') if f.suffix=='.html' else None; u=abstract(fixhtml(t)) if t else t
     put(f.relative_to(C),u if u!=t else None); return u!=t,count
 def job(a):
     count.clear()

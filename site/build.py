@@ -16,7 +16,7 @@ for f in (REPO/'wiki').iterdir():   # anything else the generator puts in wiki/
 shutil.copy(HERE/'index.html',out/'wiki/index.html'); shutil.copytree(REPO/'third_party',out/'third_party')
 shutil.move(out/'wiki',out/'site')
 (out/'wiki').mkdir()
-(out/'wiki/index.html').write_text('<!DOCTYPE html><meta http-equiv="refresh" content="0; url=../site/">\n')
+(out/'wiki/index.html').write_text('<!DOCTYPE html><script>location.replace("../site/"+location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=../site/"></noscript>\n')
 (out/'index.html').write_text('<!DOCTYPE html><meta http-equiv="refresh" content="0; url=site/">\n')
 for src,dst in ((REPO/'wiki/data',out/'site/data'),(REPO/'wiki/papers',out/'site/papers'),(REPO/'browse',out/'browse')):   # nothing may go missing
     a,b=({p.relative_to(r) for p in r.rglob('*') if p.is_file()} for r in (src,dst))

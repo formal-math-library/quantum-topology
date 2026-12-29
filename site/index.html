@@ -15,6 +15,8 @@ a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.16em}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* running head */
 .top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px double var(--rule);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:8px max(16px,3vw)}
+.read{display:flex;flex-wrap:wrap;align-items:center;gap:.6em .7em;margin:1.3em 0;font-size:1.15rem;line-height:1.3;text-align:left}
+.read a{padding:.45em 1.1em;border:1px solid var(--blue);border-radius:4px;text-decoration:none}.read .main{background:var(--blue);color:var(--paper)}.read a:hover{text-decoration:underline}
 .top button{font:400 1.02rem/1 var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2px;padding:6px 11px 5px;cursor:pointer}
 .top button:hover{border-color:var(--pencil)}
 .top .name{font:italic 400 1.3rem/1.2 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -326,8 +328,8 @@ function paras(h){if(!h)return h;return h.replace(/<p>([\s\S]*?)<\/p>/g,function
   return out.map(function(x){return '<p>'+x.replace(/\u0001(\d+)\u0002/g,function(_,i){return keep[+i];})+'</p>';}).join('');});}
 function pinnacle(slug){var p=S.pinnacles.filter(function(x){return x.slug===slug;})[0];if(!p)return missing();
   var u=SUBJ[slug],tv=vol(VOLOF[slug]);var h=crumbs([[esc(u.title),'subject-'+u.slug]])+'<h1>'+esc(p.title)+'</h1>';
-  h+='<p>'+(p.views==='both'?'<a href="papers/'+p.slug+'.html">Paper</a> · ':'')+(p.views?'<a href="papers/'+p.slug+'-background.html">Background</a>':'')+(tv?' · <a href="#vol-'+tv.code.toLowerCase()+'">Textbook: '+esc(tv.title)+'</a>':'')+'</p>';
-  h+='<p class="meta">'+p.results.length+' results · '+num(p.files)+' Lean files and '+num(p.lines)+' lines under the proofs</p>';
+  h+='<p class="read"><span>View as:</span>'+(p.views==='both'?'<a class="main" href="papers/'+p.slug+'.html">Paper</a>':'')+(p.views?'<a href="papers/'+p.slug+'-background.html">Background</a>':'')+(tv?'<a href="#vol-'+tv.code.toLowerCase()+'">Textbook</a>':'')+'</p>';
+  h+='<p class="meta">'+many(p.results.length,'result')+' · '+num(p.files)+' Lean files and '+num(p.lines)+' lines under the proofs</p>';
   if(p.results.length>1)h+='<ol class="results">'+p.results.map(function(r,i){return '<li><a data-res="'+i+'" tabindex="0">'+esc(r.name)+'</a> '+pill(p,r)+'</li>';}).join('')+'</ol>';
   p.results.forEach(function(r,ri){h+='<div class="result" id="res-'+ri+'"><h3>'+esc(r.name)+' '+pill(p,r)+'</h3>';
     h+=paras(r.html)||r.text.split(/\n\s*\n/).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
@@ -358,12 +360,12 @@ function papers(){var h='<h1>Parts</h1><p>The textbooks are divided into parts, 
   show(h,{wide:true});}
 function paper(pid){var p=S.papers[pid];if(!p)return missing();var v=vol(p.vol),i=v.papers.indexOf(pid);
   var h=crumbs([subjCrumb(v.code),[esc(v.title),'vol-'+v.code.toLowerCase()]])+'<h1>'+esc(p.title)+'</h1>';
-  h+='<p class="meta">Part '+(i+1)+' of '+v.papers.length+' in '+esc(v.title)+' · '+p.chapters.length+' chapters · '+p.articles+' articles · '+num(p.items)+' numbered results · '+p.files+' Lean files, '+num(p.lines)+' lines</p>';
+  h+='<p class="meta">Part '+(i+1)+' of '+v.papers.length+' in '+esc(v.title)+' · '+many(p.chapters.length,'chapter')+' · '+many(p.articles,'article')+' · '+many(p.items,'numbered result')+' · '+many(p.files,'Lean file')+', '+num(p.lines)+' lines</p>';
   h+='<div id="mainres"></div><h2>Summary</h2>';
   p.chapters.forEach(function(c){var ch=S.chapters[c];h+='<p><a class="chref" href="#ch-'+c+'">'+esc(ch.label)+'</a>. '+fmt(esc(ch.summary))+'</p>';});
   h+='<h2>Contents</h2>';
   p.chapters.forEach(function(c){var ch=S.chapters[c];h+='<h3><a href="#ch-'+c+'">'+esc(ch.label)+'. '+esc(ch.title)+'</a></h3><ol class="arts">';
-    ch.secs.forEach(function(s){h+='<li>'+artLink(c,s.k)+' <span class="meta">'+s.n+' results</span></li>';});h+='</ol>';});
+    ch.secs.forEach(function(s){h+='<li>'+artLink(c,s.k)+' <span class="meta">'+many(s.n,'result')+'</span></li>';});h+='</ol>';});
   h+='<div class="pager">'+(i>0?'<a href="#paper-'+v.papers[i-1]+'"><span>Previous part</span>'+esc(S.papers[v.papers[i-1]].title)+'</a>':'<span></span>')+(i<v.papers.length-1?'<a href="#paper-'+v.papers[i+1]+'" style="text-align:right;margin-left:auto"><span>Next part</span>'+esc(S.papers[v.papers[i+1]].title)+'</a>':'')+'</div>';
   show(h);
   var ids=[];p.chapters.forEach(function(c){S.chapters[c].principal.forEach(function(x){if(ids.indexOf(x)<0)ids.push(x);});});
@@ -374,9 +376,9 @@ function chapter(code){var ch=S.chapters[code];if(!ch)return missing();var p=S.p
   var mine=entryKey;view.innerHTML='<p class="meta loading">Loading…</p>';
   return chapterParts(code).then(function(parts){if(mine!==entryKey)return;
     var h=crumbs([subjCrumb(v.code),[esc(v.title),'vol-'+v.code.toLowerCase()],[esc(p.title),'paper-'+p.id]])+'<h1>'+esc(ch.label)+'. '+esc(ch.title)+'</h1>';
-    h+='<p class="meta">Chapter of the part <a href="#paper-'+p.id+'">'+esc(p.title)+'</a> · '+ch.secs.length+' articles · '+num(ch.lines)+' lines of Lean</p>';
+    h+='<p class="meta">Chapter of the part <a href="#paper-'+p.id+'">'+esc(p.title)+'</a> · '+many(ch.secs.length,'article')+' · '+num(ch.lines)+' lines of Lean</p>';
     h+=parts[0]+'<h2>Articles</h2><ol class="arts">';
-    ch.secs.forEach(function(s){h+='<li>'+artLink(code,s.k)+' <span class="meta">'+s.n+' results, '+s.mods.length+' Lean files</span></li>';});h+='</ol>';
+    ch.secs.forEach(function(s){h+='<li>'+artLink(code,s.k)+' <span class="meta">'+many(s.n,'result')+', '+many(s.mods.length,'Lean file')+'</span></li>';});h+='</ol>';
     h+='<div class="pager">'+(i>0?'<a href="#ch-'+ORDER[i-1]+'"><span>Previous chapter</span>'+esc(S.chapters[ORDER[i-1]].label)+'. '+esc(S.chapters[ORDER[i-1]].title)+'</a>':'<span></span>')+(i<ORDER.length-1?'<a href="#ch-'+ORDER[i+1]+'" style="text-align:right;margin-left:auto"><span>Next chapter</span>'+esc(S.chapters[ORDER[i+1]].label)+'. '+esc(S.chapters[ORDER[i+1]].title)+'</a>':'')+'</div>';
     show(h);});}
 
@@ -393,7 +395,7 @@ function article(code,k,itemId){var ch=S.chapters[code];if(!ch||!ch.secs[k-1])re
     show(h,{lazy:true,cur:{code:code,k:k},keep:!!itemId,context:ch.label});
     tidy();
     var h1=view.querySelector('h1.art-title');
-    if(h1){var m=document.createElement('p');m.className='meta';m.innerHTML='Article '+k+' of '+ch.secs.length+' in chapter <a href="#ch-'+code+'">'+esc(ch.label)+'</a> · '+sec.n+' numbered results · '+sec.mods.length+' Lean file'+(sec.mods.length>1?'s':'');h1.after(m);
+    if(h1){var m=document.createElement('p');m.className='meta';m.innerHTML='Article '+k+' of '+ch.secs.length+' in chapter <a href="#ch-'+code+'">'+esc(ch.label)+'</a> · '+many(sec.n,'numbered result')+' · '+many(sec.mods.length,'Lean file');h1.after(m);
       var fs=view.querySelectorAll('section.file');
       if(fs.length>1){var d=document.createElement('div');d.className='onpage';var o='<b>On this page</b><ol>';
         fs.forEach(function(f,j){f.id='file-'+j;var t=f.querySelector('h4');var c=t.cloneNode(true);var mn=c.querySelector('.modname');if(mn)mn.remove();o+='<li><a data-file="'+j+'" tabindex="0">'+c.innerHTML+'</a></li>';});
@@ -424,7 +426,7 @@ function lean(){var h='<h1>Lean names</h1><p>Type part of a Lean name to find th
   var box=document.getElementById('leanq'),res=document.getElementById('leanres');
   box.addEventListener('input',function(){var q=box.value.trim(),ws=query(q);if(q.length<3){res.innerHTML='';return;}
     items().then(function(it){var out=[],n=0;for(var id in it){if(matches(it[id].ix,ws)){n++;if(out.length<80)out.push('<li><a class="ref" href="#'+id+'">'+esc(it[id][2])+'</a> <code>'+esc(it[id][3])+'</code></li>');}}
-      res.innerHTML=n?'<p class="meta">'+n+' declarations'+(n>80?', the first 80 shown':'')+'</p><ul>'+out.join('')+'</ul>':'<p class="meta">No declaration in the wiki has this in its name.</p>';});});}
+      res.innerHTML=n?'<p class="meta">'+n+(n===1?' declaration':' declarations')+(n>80?', the first 80 shown':'')+'</p><ul>'+out.join('')+'</ul>':'<p class="meta">No declaration in the wiki has this in its name.</p>';});});}
 
 function sourceParts(){var h='<h1>Parts of the source paper</h1><p>Where an article says <i>Part N</i>, it means the part below.</p>';
   Object.keys(S.parts).forEach(function(n){var p=S.parts[n];h+='<h3>Part '+n+'. '+esc(p.title)+'</h3><p>'+p.chapters.map(function(c){return '<a class="chref" href="#ch-'+c+'">'+esc(S.chapters[c].label)+'</a>';}).join(', ')+'</p>';});
