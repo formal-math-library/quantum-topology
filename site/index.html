@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 /* running head */
 .top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px double var(--rule);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:8px max(16px,3vw)}
 .read{display:flex;flex-wrap:wrap;align-items:center;gap:.6em .7em;margin:1.3em 0;font-size:1.15rem;line-height:1.3;text-align:left}
-.read a{padding:.45em 1.1em;border:1px solid var(--blue);border-radius:4px;text-decoration:none}.read .main{background:var(--blue);color:var(--paper)}.read a:hover{text-decoration:underline}
+.read a{padding:.45em 1.1em;border:1px solid var(--blue);border-radius:4px;text-decoration:none}.read a:hover{text-decoration:underline}
 .top button{font:400 1.02rem/1 var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2px;padding:6px 11px 5px;cursor:pointer}
 .top button:hover{border-color:var(--pencil)}
 .top .name{font:italic 400 1.3rem/1.2 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -328,7 +328,7 @@ function paras(h){if(!h)return h;return h.replace(/<p>([\s\S]*?)<\/p>/g,function
   return out.map(function(x){return '<p>'+x.replace(/\u0001(\d+)\u0002/g,function(_,i){return keep[+i];})+'</p>';}).join('');});}
 function pinnacle(slug){var p=S.pinnacles.filter(function(x){return x.slug===slug;})[0];if(!p)return missing();
   var u=SUBJ[slug],tv=vol(VOLOF[slug]);var h=crumbs([[esc(u.title),'subject-'+u.slug]])+'<h1>'+esc(p.title)+'</h1>';
-  h+='<p class="read"><span>View as:</span>'+(p.views==='both'?'<a class="main" href="papers/'+p.slug+'.html">Paper</a>':'')+(p.views?'<a href="papers/'+p.slug+'-background.html">Background</a>':'')+(tv?'<a href="#vol-'+tv.code.toLowerCase()+'">Textbook</a>':'')+'</p>';
+  h+='<p class="read"><span>View:</span>'+(p.views==='both'?'<a href="papers/'+p.slug+'.html">Paper</a>':'')+(p.views?'<a href="papers/'+p.slug+'-background.html">Background</a>':'')+(tv?'<a href="#vol-'+tv.code.toLowerCase()+'">Textbook</a>':'')+'</p>';
   h+='<p class="meta">'+many(p.results.length,'result')+' · '+num(p.files)+' Lean files and '+num(p.lines)+' lines under the proofs</p>';
   if(p.results.length>1)h+='<ol class="results">'+p.results.map(function(r,i){return '<li><a data-res="'+i+'" tabindex="0">'+esc(r.name)+'</a> '+pill(p,r)+'</li>';}).join('')+'</ol>';
   p.results.forEach(function(r,ri){h+='<div class="result" id="res-'+ri+'"><h3>'+esc(r.name)+' '+pill(p,r)+'</h3>';
